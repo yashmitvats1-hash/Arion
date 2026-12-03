@@ -29,6 +29,7 @@ EVENT_KINDS = (
     "goal.replanned",
     "goal.blocked",
     "goal.unblocked",
+    "goal.work_skipped",
     "goal.approval.pending",
     "goal.approval.granted",
     "goal.approval.denied",

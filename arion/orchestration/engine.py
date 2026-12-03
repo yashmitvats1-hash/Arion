@@ -2159,8 +2159,18 @@ class ArionEngine:
             if not self._goal_run_lease_current(
                     goal_id, goal_run_claim, "post-evaluation"):
                 return gm.get_goal(goal_id)
+            if not self._clear_stale_blockers(goal_id, gm, result):
+                return gm.get_goal(goal_id)
             action = result.next_action
             if action in ("none", "paused"):
+                return gm.get_goal(goal_id)
+            if action == "skipped_work":
+                # F03: required steps of the latest plan were skipped (memory
+                # guidance) and never succeeded.  Stop cleanly and durably
+                # BLOCK the goal with an explainable blocker - a skipped step
+                # is avoided work, never completed work, and replanning in a
+                # loop would only skip it again.
+                self._block_on_skipped_work(goal_id, gm, result)
                 return gm.get_goal(goal_id)
             if action == "await_approval":
                 # approval-pending: stop cleanly; never spin on the awaiting
@@ -2320,6 +2330,46 @@ class ArionEngine:
                            TaskStatus.RUNNING):  # RUNNING = clean stop
                            # (cross-process capacity exhausted)
                     return gm.get_goal(goal_id)
+
+    def _clear_stale_blockers(self, goal_id: str, gm, result) -> bool:
+        """Drop blocker mirrors the evaluator judged stale (F03).
+
+        A `work_skipped` blocker is a mirror of "the latest plan has required
+        steps that were skipped and never succeeded".  Once that is no longer
+        true the mirror must be removed before any transition, because a
+        BLOCKED goal can only move to ACTIVE/FAILED/CANCELLED.
+
+        Returns False when a mirror could not be removed - the caller then
+        stops cleanly instead of acting on a goal whose durable state it
+        cannot prove.
+        """
+        evidence = result.evidence if isinstance(result.evidence, dict) else {}
+        for key in evidence.get("stale_blockers") or []:
+            try:
+                gm.clear_blocker(goal_id, key, reason="stale_blocker_cleared")
+            except Exception:
+                return False
+        return True
+
+    def _block_on_skipped_work(self, goal_id: str, gm, result) -> bool:
+        """Durably BLOCK a goal whose required plan steps were skipped (F03)."""
+        blocker = None
+        for candidate in (result.blockers or []):
+            if (candidate.get("key") or candidate.get("type")) == "work_skipped":
+                blocker = candidate
+                break
+        if blocker is None:
+            blocker = {
+                "type": "work_skipped",
+                "detail": "required plan steps were skipped and never succeeded",
+            }
+        gm.set_blocked(goal_id, blocker, reason="work_skipped")
+        self._emit("goal.work_skipped", task_id=None, success=False, detail={
+            "goal_id": goal_id,
+            "plan_version": blocker.get("plan_version"),
+            "steps": (blocker.get("steps") or [])[:10],
+        })
+        return True
 
     def _block_on_open_recovery(self, goal_id: str, gm) -> bool:
         """Gate the goal before planning while a mutation recovery is open (ADR-020).
@@ -4152,6 +4202,15 @@ class ArionEngine:
                     results[gid] = gm.get_goal(gid)
                     continue
                 action = result.next_action
+                if not self._clear_stale_blockers(gid, gm, result):
+                    results[gid] = gm.get_goal(gid)
+                    continue
+                if action == "skipped_work":
+                    # F03 (shared loop): skipped required work blocks the goal
+                    # durably; it consumes no worker and is never completed.
+                    self._block_on_skipped_work(gid, gm, result)
+                    results[gid] = gm.get_goal(gid)
+                    continue
                 if action == "complete":
                     if not self._goal_run_lease_current(
                             gid, goal_run_claim, "shared goal completion"):
