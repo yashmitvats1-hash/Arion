@@ -498,12 +498,14 @@ def observation_non_finite(root: Path | None = None) -> dict:
             final = engine.run_goal(goal.id)
             task = engine.goal_manager.task_history(goal.id)[-1]
             loaded = engine.storage.load_task(task.id)
+            result = loaded.steps[0].result or {}  # after a fix the step fails: no result
             return {
                 "finding": "F12", "reproduced": final.status.value == "completed",
                 "goal_status": final.status.value, "task_status": task.status.value,
-                "persisted_nan": math.isnan(loaded.steps[0].result["content"]),
-                "persisted_inf": math.isinf(loaded.steps[0].result["inf"]),
-                "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity",
+                "persisted_nan": "content" in result and math.isnan(result["content"]),
+                "persisted_inf": "inf" in result and math.isinf(result["inf"]),
+                "step_error": (loaded.steps[0].error or "")[:160],
+                "contract": "normalize_observation promises finite JSON; non-finite floats must be refused",
             }
         finally:
             engine.close()
