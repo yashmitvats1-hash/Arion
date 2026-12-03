@@ -46,13 +46,13 @@ FIXED_GATES = [
     pytest.param(repro.http_500, "F04", "HTTP 500 must not verify as a successful fetch", id="F04-http-500"),
     pytest.param(repro.approval_payload_swap, "F07", "an approval must bind the write payload", id="F07-approval-payload"),
     pytest.param(repro.redirect_allowlist_mismatch, "F08", "redirects must satisfy the policy URL boundary", id="F08-redirect-boundary"),
+    pytest.param(repro.provider_unbounded_read, "F09", "provider response size must be bounded during read", id="F09-provider-read-bound"),
 ]
 
 # UNFIXED_GATES: strict expected failures for confirmed defects that are
 # still open (tracked by issue #22).  Not product passes; each must be
 # converted to an ordinary passing regression test by its own fix PR.
 UNFIXED_GATES = [
-    pytest.param(repro.provider_unbounded_read, "F09", "provider response size must be bounded during read", id="F09-provider-read-bound"),
     pytest.param(repro.declaration_taxonomy_fail_open, "F11", "unknown risk/side-effects declarations must fail closed at registration", id="F11-declaration-taxonomy"),
     pytest.param(repro.observation_non_finite, "F12", "observation contract must reject non-finite floats", id="F12-observation-non-finite"),
 ]
