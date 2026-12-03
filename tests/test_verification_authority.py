@@ -113,6 +113,32 @@ def test_mutation_with_unknown_policy_and_no_default_fails_closed():
     assert "'made_up'" in str(exc.value)
 
 
+# ---------------------------------------------------------------------------
+# F04: a semantic registry default outranks the proposer for READ-ONLY actions
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("proposed", ["non_empty", "schema_keys", "http_status_ok", None])
+def test_semantic_default_outranks_the_proposer_for_read_only(proposed):
+    """An HTTP 500 has `status` and `body` keys; shape-only verification
+    would call that a successful fetch."""
+    spec = _spec(default={"policy": "http_status_ok", "args": {"min": 200, "max": 299}})
+    requested = VerificationPolicy(proposed) if proposed else None
+    policy, args, authority = resolve_verification_policy(spec, requested)
+    assert policy == "http_status_ok"
+    assert args == {"min": 200, "max": 299}
+    assert authority == "registry"
+
+
+def test_shape_only_default_still_leaves_read_only_explicit_policy_honoured():
+    """The F04 rule is scoped to SEMANTIC defaults: a shape-only registry
+    default does not start outranking an explicit read-only request."""
+    spec = _spec(default={"policy": "non_empty"})
+    policy, _, authority = resolve_verification_policy(
+        spec, VerificationPolicy("schema_keys", {"keys": ["content"]}))
+    assert (policy, authority) == ("schema_keys", "explicit")
+
+
 def test_custom_mutating_capability_with_explicit_known_policy_still_runs():
     """A mutating capability declaring no default is NOT bricked.
 
@@ -128,7 +154,8 @@ def test_custom_mutating_capability_with_explicit_known_policy_still_runs():
 
 def test_known_policies_match_what_verify_implements():
     assert KNOWN_VERIFICATION_POLICIES == frozenset(
-        {"non_empty", "schema_keys", "write_verified", "append_verified"}
+        {"non_empty", "schema_keys", "write_verified", "append_verified",
+         "http_status_ok"}
     )
 
 

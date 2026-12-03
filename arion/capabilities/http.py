@@ -205,7 +205,11 @@ class HttpGetCapability:
             resource_kind="url",
             resource_param="url",
             param_schema={"url": {"type": "string", "required": True}},
-            default_verification={"policy": "schema_keys", "args": {"keys": ["status", "body"]}},
+            # F04: a GET is successful only when the server answered with a
+            # 2xx status.  This is a SEMANTIC default, so the registry rule in
+            # resolve_verification_policy keeps a plan from weakening it to a
+            # shape-only policy.
+            default_verification={"policy": "http_status_ok", "args": {"min": 200, "max": 299}},
         ),
     ]
 

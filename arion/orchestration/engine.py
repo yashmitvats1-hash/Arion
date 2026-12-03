@@ -5631,6 +5631,19 @@ class ArionEngine:
             missing = [k for k in keys if k not in result]
             ok = not missing
             detail = {"policy": policy, "missing": missing}
+        elif policy == "http_status_ok":
+            # F04: the fetch succeeded only if the response status is inside
+            # the accepted range (registry default: 2xx).  A 4xx/5xx answer
+            # is a parsed response, not a successful fetch.
+            status = result.get("status")
+            low = step.verification.args.get("min", 200)
+            high = step.verification.args.get("max", 299)
+            ok = (
+                isinstance(status, int) and not isinstance(status, bool)
+                and isinstance(low, int) and isinstance(high, int)
+                and low <= status <= high
+            )
+            detail = {"policy": policy, "status": status, "min": low, "max": high}
         elif policy == "write_verified":
             # ADR-019: confirm the intended postcondition WITHOUT another
             # mutation - the capability reported the exact byte size of the

@@ -385,6 +385,18 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
     "schema_keys",
     "write_verified",
     "append_verified",
+    "http_status_ok",
+})
+
+# Policies that encode a SUCCESS CONDITION of the action's effect, not just
+# the shape of its result.  A registry default in this set outranks whatever a
+# plan proposed - for READ-ONLY actions too (issue #22 F04): shape-only
+# verification ("status" and "body" keys are present) would accept an HTTP 500
+# as a successful fetch.
+SEMANTIC_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "write_verified",
+    "append_verified",
+    "http_status_ok",
 })
 
 # The historical rehydration default (`PlanStep.from_dict`). Retained for
@@ -443,6 +455,13 @@ def resolve_verification_policy(
     req_policy = getattr(requested, "policy", None) if requested is not None else None
     req_args = dict(getattr(requested, "args", {}) or {}) if requested is not None else {}
     req_missing = not isinstance(req_policy, str) or not req_policy
+
+    if default_policy in SEMANTIC_VERIFICATION_POLICIES:
+        # F04: a semantic success condition declared by the registry cannot be
+        # weakened - or replaced - by a plan, for read-only actions as well.
+        # `schema_keys` on an HTTP result only proves the response was
+        # parsed, not that the fetch succeeded.
+        return default_policy, default_args, "registry"
 
     if not is_mutating(spec):
         # Read-only: the historical model is untouched. An unknown policy is

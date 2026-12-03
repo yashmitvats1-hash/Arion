@@ -88,7 +88,7 @@ class StepStatus(str, Enum):
 class VerificationPolicy:
     """How the orchestrator decides a step's observation is acceptable."""
 
-    policy: str  # one of: non_empty | exists | schema_keys
+    policy: str  # non_empty | schema_keys | write_verified | append_verified | http_status_ok
     args: dict[str, Any] = field(default_factory=dict)
 
 
