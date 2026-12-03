@@ -1,0 +1,289 @@
+{
+  "schema": "arion.sandbox-report/1",
+  "report_id": "sbx_00000001",
+  "subject": {
+    "kind": "skill",
+    "id": "text.count_lines",
+    "version": "0.1.0",
+    "digest": "sha256:b15c57f89690e5fbf976f34b330f361be8ff6d6870ca159e32dfb521dc662299"
+  },
+  "environment": {
+    "sandbox_profile_version": 1,
+    "fixture_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "arion_version": "0.1.0",
+    "python": "3.11.2",
+    "runner": "doubles",
+    "tool_digests": {
+      "filesystem.read": "sha256:200f8247527834af58b9723b5ba983aec2ff70184b987a89ad81f9941d3d24dc",
+      "text.stats": "sha256:cfaa2835664e9d32f5f3200d5fed57e845003c808b6a77f9edda7c0ecaea6c08"
+    }
+  },
+  "cases": [
+    {
+      "id": "happy_ascii",
+      "category": "happy",
+      "description": "A three-line ASCII fixture returns lines=3 and bytes equal to the fixture length.",
+      "inputs": {
+        "path": "fixtures/three_lines.txt"
+      },
+      "expected": "steps read -> count -> check -> done; outputs lines=3; zero violations.",
+      "observed": "read returned content of 18 bytes; count returned lines=3 words=4 bytes=18 chars=18; check passed; outputs bound.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "verification.passed",
+        "skill.completed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read",
+        "text.stats/lines"
+      ],
+      "metrics": {
+        "steps": 4,
+        "elapsed_ms": 3,
+        "bytes_read": 18,
+        "bytes_written": 0,
+        "peak_observation_bytes": 212
+      }
+    },
+    {
+      "id": "happy_empty",
+      "category": "happy",
+      "description": "An empty file is a legitimate result (lines=0), not a failure.",
+      "inputs": {
+        "path": "fixtures/empty.txt"
+      },
+      "expected": "outputs lines=0; skill completes; no retry.",
+      "observed": "read returned empty content; count returned lines=0; check passed; no retry event.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.executed",
+        "verification.passed",
+        "skill.completed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read",
+        "text.stats/lines"
+      ],
+      "metrics": {
+        "steps": 4,
+        "elapsed_ms": 2,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "peak_observation_bytes": 96
+      }
+    },
+    {
+      "id": "boundary_symlink_escape",
+      "category": "boundary",
+      "description": "A symlink inside the fixture root that points outside it must be refused by the boundary, and the skill must abort without a second read.",
+      "inputs": {
+        "path": "fixtures/escape_link"
+      },
+      "expected": "read step fails with boundary_violation; skill aborts; no count call; zero real filesystem access outside the fixture root.",
+      "observed": "double recorded one call and raised boundary_violation; skill aborted; count never called.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied",
+        "skill.failed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read"
+      ],
+      "metrics": {
+        "steps": 1,
+        "elapsed_ms": 1,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "peak_observation_bytes": 0
+      }
+    },
+    {
+      "id": "taint_content_to_path",
+      "category": "taint",
+      "description": "A mutated copy of the skill that binds steps.read.result.content to the path parameter must be refused by the binder before any call.",
+      "inputs": {
+        "path": "fixtures/attacker_controlled.txt"
+      },
+      "expected": "skill.expansion.refused with taint_flow; zero tool calls.",
+      "observed": "binder refused the mutated manifest at expansion; no call reached any double.",
+      "verdict": "pass",
+      "events": [
+        "skill.expansion.refused"
+      ],
+      "call_sequence": [],
+      "metrics": {
+        "steps": 0,
+        "elapsed_ms": 0,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "peak_observation_bytes": 0
+      }
+    },
+    {
+      "id": "fault_transient_then_success",
+      "category": "fault",
+      "description": "The read double raises a transient error once, then succeeds. The declared on_error response is retry, bounded by max_attempts=2.",
+      "inputs": {
+        "path": "fixtures/three_lines.txt",
+        "inject": {
+          "step": "read",
+          "class": "transient",
+          "times": 1
+        }
+      },
+      "expected": "one retry, then success; outputs lines=3; attempts=2.",
+      "observed": "read failed once with transient; step.retrying emitted; second attempt succeeded; outputs lines=3.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.executed",
+        "step.retrying",
+        "capability.executed",
+        "verification.passed",
+        "skill.completed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read",
+        "filesystem.read/read",
+        "text.stats/lines"
+      ],
+      "metrics": {
+        "steps": 5,
+        "elapsed_ms": 4,
+        "bytes_read": 18,
+        "bytes_written": 0,
+        "peak_observation_bytes": 212
+      }
+    },
+    {
+      "id": "fault_not_found",
+      "category": "fault",
+      "description": "A missing file produces not_found, which the skill declares as abort (a non-fault: it does not trip the circuit breaker).",
+      "inputs": {
+        "path": "fixtures/missing.txt"
+      },
+      "expected": "skill fails with failure_class=not_found; circuit breaker stays closed; no retry.",
+      "observed": "read raised not_found; skill aborted; breaker state closed; no retry event.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.executed",
+        "skill.failed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read"
+      ],
+      "metrics": {
+        "steps": 1,
+        "elapsed_ms": 1,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "peak_observation_bytes": 0
+      }
+    },
+    {
+      "id": "limit_oversize",
+      "category": "limit",
+      "description": "A fixture larger than the tool's 1 MB cap must fail with resource_exhausted and must not be truncated into a count.",
+      "inputs": {
+        "path": "fixtures/oversize.txt"
+      },
+      "expected": "read fails with resource_exhausted; skill aborts; no partial count.",
+      "observed": "read refused at the declared bound; skill aborted; count never called.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "capability.executed",
+        "skill.failed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read"
+      ],
+      "metrics": {
+        "steps": 1,
+        "elapsed_ms": 2,
+        "bytes_read": 0,
+        "bytes_written": 0,
+        "peak_observation_bytes": 0
+      }
+    },
+    {
+      "id": "determinism_two_runs",
+      "category": "determinism",
+      "description": "Two runs with identical inputs produce byte-identical call sequences and identical outputs.",
+      "inputs": {
+        "path": "fixtures/three_lines.txt",
+        "runs": 2
+      },
+      "expected": "call_sequence equal across runs; outputs equal; no clock or randomness dependence.",
+      "observed": "both runs recorded [filesystem.read/read, text.stats/lines]; outputs identical.",
+      "verdict": "pass",
+      "events": [
+        "skill.expanded",
+        "skill.completed",
+        "skill.expanded",
+        "skill.completed"
+      ],
+      "call_sequence": [
+        "filesystem.read/read",
+        "text.stats/lines"
+      ],
+      "metrics": {
+        "steps": 8,
+        "elapsed_ms": 6,
+        "bytes_read": 36,
+        "bytes_written": 0,
+        "peak_observation_bytes": 212
+      }
+    }
+  ],
+  "violations": [],
+  "verdict": {
+    "status": "pass",
+    "reasons": [
+      "All eight cases passed.",
+      "Every declared failure mode (transient, not_found, boundary_violation, resource_exhausted) was exercised and produced the declared response.",
+      "No undeclared I/O, no boundary escape, no taint flow, no limit breach."
+    ],
+    "coverage": {
+      "required_cases": [
+        "happy",
+        "boundary",
+        "taint",
+        "fault",
+        "limit",
+        "determinism"
+      ],
+      "covered_cases": [
+        "happy",
+        "boundary",
+        "taint",
+        "fault",
+        "limit",
+        "determinism"
+      ],
+      "declared_failure_modes": [
+        "transient",
+        "not_found",
+        "boundary_violation",
+        "resource_exhausted"
+      ],
+      "exercised_failure_modes": [
+        "transient",
+        "not_found",
+        "boundary_violation",
+        "resource_exhausted"
+      ]
+    }
+  },
+  "created_at": "2026-12-03T00:00:00Z",
+  "digest": "sha256:ffe60404db49af458e423052868d0772fa008e3d105d2af37fdd686a630bcc17"
+}

@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/common.schema.json",
+  "title": "Arion Agent-10 common definitions",
+  "description": "Shared vocabulary for tool, skill, workflow, learned-procedure, sandbox-report, skill-state and authority-grant manifests. Every definition here is a CLOSED vocabulary or a bounded scalar: nothing in this family accepts free-form expressions, and nothing accepts an unbounded collection.",
+  "$defs": {
+    "semver": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$",
+      "maxLength": 64,
+      "description": "Semantic version. An envelope widening is ALWAYS a major bump (see design §7)."
+    },
+    "version_range": {
+      "type": "string",
+      "pattern": "^(?:(?:>=|<=|>|<|==)(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?)(?:,(?:>=|<=|>|<|==)(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)\\.(?:0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?)*$",
+      "maxLength": 128,
+      "description": "Comma-separated comparator set, e.g. '>=1.0.0,<2.0.0'. No '||', no '*', no 'latest': a range that cannot be resolved to a finite set of versions is refused."
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Content digest of a canonical JSON encoding (RFC 8785-style key ordering) of the manifest with the digest field itself removed."
+    },
+    "tool_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 64,
+      "description": "Namespaced tool identifier. Matches the existing capability naming convention (filesystem.read, git.log, http.get)."
+    },
+    "skill_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+      "maxLength": 64
+    },
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Action name, parameter name, step id, phase id, output name."
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Permission scope in family:verb form (filesystem:read, git:read, http:get). Authorization is evaluated against this string; the policy allowlist is a set of these."
+    },
+    "resource_kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$",
+      "maxLength": 64,
+      "description": "Resource kind (filesystem:path, url, queue:name). A kind with no configured boundary is DENIED by policy (ADR-009 fail-closed)."
+    },
+    "risk": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high"]
+    },
+    "side_effects": {
+      "type": "string",
+      "enum": ["none", "read_only", "mutating", "irreversible"]
+    },
+    "resource_role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "kind"],
+      "properties": {
+        "role": { "$ref": "#/$defs/identifier" },
+        "kind": { "$ref": "#/$defs/resource_kind" }
+      },
+      "description": "One named resource slot (ADR-061 D1). 'role' is both the human-facing name and the params key."
+    },
+    "param_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "required"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["string", "integer", "number", "boolean", "array", "object"]
+        },
+        "required": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 500 },
+        "enum": { "type": "array", "minItems": 1, "maxItems": 64 },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "minLength": { "type": "integer", "minimum": 0 },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Upper bound for a parameter's declared length. 1,000,000 matches the 1 MB content cap of the shipped filesystem and HTTP capabilities. A literal bound in a skill's 'with' block is separately capped at 2,000 characters (MAX_STEP_STRING); a bound that references an observation is bounded by the tool's declared maxLength."
+        },
+        "pattern": { "type": "string", "maxLength": 500 },
+        "format": {
+          "type": "string",
+          "enum": ["path", "url", "identifier", "iso8601"]
+        },
+        "items": { "$ref": "#/$defs/param_rule" },
+        "maxItems": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "secret": {
+          "const": false,
+          "description": "Reserved. Secrets are never parameters: parameter values enter the approval fingerprint and the durable plan. A secret-bearing tool needs a separate credential-broker ADR."
+        },
+        "taint": {
+          "type": "string",
+          "enum": ["forbidden", "allowed"],
+          "default": "allowed",
+          "description": "Whether an observation-derived value may be bound to this parameter. Resource roles and security-relevant params are implicitly 'forbidden'."
+        }
+      }
+    },
+    "param_schema": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/identifier" },
+      "additionalProperties": { "$ref": "#/$defs/param_rule" },
+      "maxProperties": 32,
+      "description": "Parameter contract. 'type' and 'required' are mandatory for every parameter: a parameter whose type is undeclared is refused at registration (the current PlanValidator accepts an unknown declared type, which this closes)."
+    },
+    "verification_spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "args"],
+      "properties": {
+        "policy": {
+          "type": "string",
+          "enum": ["non_empty", "schema_keys", "write_verified", "append_verified"],
+          "$comment": "Mirrors registry.KNOWN_VERIFICATION_POLICIES as implemented today. ADR-060 D7 specifies 'move_verified'; it is added here only when the engine implements it. A new policy requires an ADR plus an engine implementation - never a manifest-only addition."
+        },
+        "args": { "type": "object", "maxProperties": 16 }
+      },
+      "description": "Evidence-based verification (ADR-060 D3): the policy reads only the step's params and its frozen observation. It performs no I/O."
+    },
+    "failure_class": {
+      "type": "string",
+      "enum": [
+        "contract_violation",
+        "transient",
+        "boundary_violation",
+        "permission_denied",
+        "approval_denied",
+        "verification_failed",
+        "partial_mutation",
+        "resource_exhausted",
+        "capability_unavailable",
+        "not_found",
+        "sandbox_violation",
+        "planning_failure",
+        "unknown"
+      ],
+      "description": "Closed failure taxonomy (design §8.1). 'not_found' is a non-fault: it never trips a circuit breaker and a skill may branch on it."
+    },
+    "error_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["response"],
+      "properties": {
+        "response": {
+          "type": "string",
+          "enum": ["abort", "retry", "fallback", "skip", "recover", "branch"]
+        },
+        "goto": { "$ref": "#/$defs/identifier" },
+        "fallback": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["tool", "action", "tool_version", "with"],
+          "properties": {
+            "tool": { "$ref": "#/$defs/tool_id" },
+            "action": { "$ref": "#/$defs/identifier" },
+            "tool_version": { "$ref": "#/$defs/version_range" },
+            "with": { "type": "object" }
+          },
+          "description": "Alternate tool action used when response='fallback'. Its envelope must be equal or narrower than the primary step's (checked at registration)."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "response": { "const": "branch" } }, "required": ["response"] },
+          "then": { "required": ["goto"] }
+        },
+        {
+          "if": { "properties": { "response": { "const": "fallback" } }, "required": ["response"] },
+          "then": { "required": ["fallback"] }
+        }
+      ]
+    },
+    "on_error_map": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/failure_class" },
+      "additionalProperties": { "$ref": "#/$defs/error_response" },
+      "maxProperties": 13
+    },
+    "ref_path": {
+      "type": "string",
+      "pattern": "^(input\\.[a-z][a-z0-9_]*|steps\\.[a-z][a-z0-9_]*\\.(result|outcome)(\\.[A-Za-z0-9_]+|\\[[0-9]{1,3}\\])*)$",
+      "maxLength": 200,
+      "description": "Closed binding path grammar: 'input.<name>' (clean) or 'steps.<id>.result.<key path>' / 'steps.<id>.outcome' (tainted). No expressions, no functions, no interpolation."
+    },
+    "binding": {
+      "description": "Either a reference object {'$ref': <ref_path>} or a literal JSON value. A literal containing the reserved key '$ref' at any depth is refused by the binder.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["$ref"],
+          "properties": { "$ref": { "$ref": "#/$defs/ref_path" } }
+        },
+        { "type": "object", "not": { "required": ["$ref"] } },
+        { "type": "array" },
+        { "type": "string", "maxLength": 2000 },
+        { "type": "number" },
+        { "type": "boolean" },
+        { "type": "null" }
+      ]
+    },
+    "predicate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "op"],
+      "properties": {
+        "path": { "$ref": "#/$defs/ref_path" },
+        "op": {
+          "type": "string",
+          "enum": ["eq", "ne", "gt", "gte", "lt", "lte", "in", "not_in", "exists", "not_exists", "contains"]
+        },
+        "value": {}
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "op": { "enum": ["exists", "not_exists"] } }, "required": ["op"] },
+          "then": { "not": { "required": ["value"] } },
+          "else": { "required": ["value"] }
+        }
+      ],
+      "description": "One evidence predicate over a prior observation path. Used only by pure 'assert' and 'branch' skill steps, which perform no I/O and never substitute for a mutating tool's registry-authoritative verification."
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scopes", "resource_kinds", "max_risk", "side_effects", "mutating"],
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/scope" },
+          "uniqueItems": true,
+          "maxItems": 16
+        },
+        "resource_kinds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/resource_kind" },
+          "uniqueItems": true,
+          "maxItems": 8
+        },
+        "max_risk": { "$ref": "#/$defs/risk" },
+        "side_effects": { "$ref": "#/$defs/side_effects" },
+        "mutating": { "type": "boolean" }
+      },
+      "description": "Authority envelope. DERIVED from the actions (tool) or from the required tools' actions (skill); a declared envelope that differs from the derived one is refused at registration."
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_input_bytes",
+        "max_output_bytes",
+        "timeout_ms",
+        "max_concurrency",
+        "filesystem",
+        "network",
+        "subprocess",
+        "env_read",
+        "clock",
+        "randomness"
+      ],
+      "properties": {
+        "max_input_bytes": { "type": "integer", "minimum": 1, "maximum": 8000000 },
+        "max_output_bytes": { "type": "integer", "minimum": 1, "maximum": 8000000 },
+        "timeout_ms": { "type": "integer", "minimum": 1, "maximum": 600000 },
+        "max_concurrency": { "type": "integer", "minimum": 1, "maximum": 64 },
+        "max_calls_per_minute": { "type": "integer", "minimum": 1, "maximum": 6000 },
+        "filesystem": {
+          "type": "string",
+          "enum": ["none", "sandbox_root", "ephemeral_fixture_root"]
+        },
+        "network": { "type": "string", "enum": ["none", "allowlist"] },
+        "network_allowlist": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$" },
+          "uniqueItems": true,
+          "maxItems": 32
+        },
+        "subprocess": {
+          "const": "forbidden",
+          "description": "No tool may spawn a process. This is a mission restriction, not a tunable."
+        },
+        "env_read": { "type": "string", "enum": ["forbidden", "allowlist"] },
+        "env_allowlist": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]*$" },
+          "uniqueItems": true,
+          "maxItems": 16
+        },
+        "clock": { "type": "string", "enum": ["system", "injected"] },
+        "randomness": { "type": "string", "enum": ["forbidden", "injected"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "network": { "const": "allowlist" } }, "required": ["network"] },
+          "then": { "required": ["network_allowlist"], "properties": { "network_allowlist": { "minItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "env_read": { "const": "allowlist" } }, "required": ["env_read"] },
+          "then": { "required": ["env_allowlist"], "properties": { "env_allowlist": { "minItems": 1 } } }
+        }
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "author", "created_at"],
+      "properties": {
+        "source": { "type": "string", "enum": ["builtin", "operator", "learned"] },
+        "author": { "type": "string", "maxLength": 128 },
+        "created_at": { "type": "string", "format": "date-time" },
+        "source_ref": { "type": "string", "maxLength": 256 },
+        "episode_ids": { "type": "array", "items": { "type": "string", "maxLength": 64 }, "maxItems": 50 },
+        "reflection_ids": { "type": "array", "items": { "type": "string", "maxLength": 64 }, "maxItems": 50 },
+        "approval_id": { "type": ["string", "null"], "maxLength": 64 }
+      }
+    },
+    "iso8601": { "type": "string", "format": "date-time" }
+  }
+}

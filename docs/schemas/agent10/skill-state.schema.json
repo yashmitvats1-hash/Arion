@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/skill-state.schema.json",
+  "title": "Arion skill runtime state (arion.skill-state/1)",
+  "description": "Durable, engine-maintained state for one (skill id, version). Kept separate from the skill manifest so the manifest stays immutable and content-addressed. Confidence is computed only from engine-verified outcomes; no planner, model or memory content can raise it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "skill_id",
+    "version",
+    "status",
+    "confidence",
+    "circuit_breaker",
+    "usage",
+    "updated_at"
+  ],
+  "properties": {
+    "schema": { "const": "arion.skill-state/1" },
+    "skill_id": { "$ref": "common.schema.json#/$defs/skill_id" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "qualified",
+        "probationary",
+        "active",
+        "deprecated",
+        "suspended",
+        "revoked",
+        "incompatible"
+      ]
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["alpha", "beta", "verified_successes", "verified_failures", "unverifiable", "half_life_days", "last_outcome_at"],
+      "properties": {
+        "alpha": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "beta": { "type": "number", "minimum": 0, "maximum": 1000000 },
+        "verified_successes": { "type": "integer", "minimum": 0 },
+        "verified_failures": { "type": "integer", "minimum": 0 },
+        "unverifiable": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Outcomes with no applicable verification. Recorded so 'the tool returned' is never confused with 'the goal was achieved'; never counted as successes."
+        },
+        "half_life_days": { "type": "number", "minimum": 1, "maximum": 3650 },
+        "last_outcome_at": { "$ref": "common.schema.json#/$defs/iso8601" }
+      },
+      "description": "Beta posterior over verified outcomes: mean = alpha / (alpha + beta). Priors alpha=1, beta=1 (mean 0.5). A boundary violation adds a fixed beta penalty and suspends the skill."
+    },
+    "circuit_breaker": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "consecutive_failures", "window"],
+      "properties": {
+        "state": { "type": "string", "enum": ["closed", "open", "half_open"] },
+        "consecutive_failures": { "type": "integer", "minimum": 0 },
+        "window": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "tripped_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+        "reason": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invocations", "last_used_at"],
+      "properties": {
+        "invocations": { "type": "integer", "minimum": 0 },
+        "last_used_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+        "pinned_tool_versions": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/tool_id" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/semver" },
+          "maxProperties": 16
+        }
+      }
+    },
+    "updated_at": { "$ref": "common.schema.json#/$defs/iso8601" }
+  }
+}

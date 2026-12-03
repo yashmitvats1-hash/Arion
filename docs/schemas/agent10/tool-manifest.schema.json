@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/tool-manifest.schema.json",
+  "title": "Arion tool manifest (arion.tool/1)",
+  "description": "Declarative description of ONE tool. A tool is Arion's existing Capability: a registered unit exposing one or more actions, each with a required scope, resource roles, risk, side-effect and verification metadata. The manifest is the durable, content-addressed form of that declaration. It adds nothing to a tool's authority: the envelope is derived from the actions and a mismatch is refused.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "kind",
+    "title",
+    "description",
+    "status",
+    "provenance",
+    "implementation",
+    "bounds",
+    "actions",
+    "envelope",
+    "compatibility"
+  ],
+  "properties": {
+    "schema": { "const": "arion.tool/1" },
+    "id": { "$ref": "common.schema.json#/$defs/tool_id" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "kind": {
+      "type": "string",
+      "enum": ["effectful", "pure"],
+      "description": "'pure' tools perform no I/O: they are deterministic functions over their parameters (for example text statistics). Pure tools declare no resource roles and are the only tools a skill may use to transform data."
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000,
+      "description": "Shown to planners in the tool catalog. Must state what the tool does AND what it cannot do."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "qualified", "active", "deprecated", "revoked"]
+    },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "implementation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module", "class", "source_digest"],
+      "properties": {
+        "module": {
+          "type": "string",
+          "maxLength": 128,
+          "allOf": [
+            { "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" },
+            {
+              "not": {
+                "pattern": "^arion\\.(orchestration|bootstrap|interfaces|state|intelligence|memory|cognition|notifications|observability|runtime)(\\.|$)"
+              },
+              "$comment": "A tool implementation may not live in a layer that owns authority, durability or the loop. This is the declarative half of the no-tool-to-tool-calls rule; the registration-time static scan enforces the import half."
+            },
+            { "not": { "const": "arion.capabilities.registry" } }
+          ],
+          "description": "Import path of the implementation module. It must not be a module of the orchestration, state, intelligence, memory, cognition, notification, observability, runtime or bootstrap layers, and it must not be the registry itself."
+        },
+        "class": { "type": "string", "pattern": "^[A-Z][A-Za-z0-9_]*$", "maxLength": 64 },
+        "source_digest": { "$ref": "common.schema.json#/$defs/digest" },
+        "constructor_params": { "$ref": "common.schema.json#/$defs/param_schema" },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$" },
+          "uniqueItems": true,
+          "maxItems": 32,
+          "description": "Import names the implementation module is allowed to use, beyond the standard library and arion.capabilities.registry. The registration-time static scan refuses any import outside this set plus the forbidden-module list."
+        }
+      }
+    },
+    "bounds": { "$ref": "common.schema.json#/$defs/bounds" },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "$ref": "#/$defs/action" }
+    },
+    "envelope": { "$ref": "common.schema.json#/$defs/envelope" },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arion", "registry_contract", "plan_schema", "verification_vocabulary", "python"],
+      "properties": {
+        "arion": { "$ref": "common.schema.json#/$defs/version_range" },
+        "registry_contract": {
+          "const": 1,
+          "description": "Version of the ADR-062 registration contract this tool was declared against."
+        },
+        "plan_schema": { "const": "1.0" },
+        "verification_vocabulary": {
+          "const": 1,
+          "description": "Version of KNOWN_VERIFICATION_POLICIES this tool's default_verification refers to."
+        },
+        "python": { "$ref": "common.schema.json#/$defs/version_range" }
+      }
+    },
+    "sandbox_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_root", "required_fixtures"],
+      "properties": {
+        "fixture_root": { "type": "boolean" },
+        "required_fixtures": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 64 },
+          "uniqueItems": true,
+          "maxItems": 32
+        },
+        "fake_transports": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 64 },
+          "uniqueItems": true,
+          "maxItems": 16
+        }
+      }
+    },
+    "qualification": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["report_id", "report_digest", "qualified_at"],
+      "properties": {
+        "report_id": { "type": "string", "maxLength": 64 },
+        "report_digest": { "$ref": "common.schema.json#/$defs/digest" },
+        "qualified_at": { "$ref": "common.schema.json#/$defs/iso8601" }
+      }
+    },
+    "deprecation": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "reason": { "type": "string", "maxLength": 500 },
+        "replaced_by": { "$ref": "common.schema.json#/$defs/tool_id" },
+        "sunset_at": { "$ref": "common.schema.json#/$defs/iso8601" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$", "maxLength": 32 },
+      "uniqueItems": true,
+      "maxItems": 16
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "pure" } }, "required": ["kind"] },
+      "then": {
+        "properties": {
+          "bounds": {
+            "properties": {
+              "filesystem": { "const": "none" },
+              "network": { "const": "none" },
+              "env_read": { "const": "forbidden" }
+            }
+          },
+          "actions": {
+            "items": {
+              "properties": {
+                "resources": { "maxItems": 0 },
+                "side_effects": { "const": "none" },
+                "risk": { "const": "none" }
+              }
+            }
+          },
+          "envelope": {
+            "properties": {
+              "resource_kinds": { "maxItems": 0 },
+              "side_effects": { "const": "none" },
+              "mutating": { "const": false }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "description",
+        "required_scope",
+        "risk",
+        "side_effects",
+        "reversible",
+        "idempotent",
+        "retry_safe",
+        "resources",
+        "param_schema",
+        "security_relevant_params",
+        "default_verification",
+        "observation_contract",
+        "failure_modes"
+      ],
+      "properties": {
+        "name": { "$ref": "common.schema.json#/$defs/identifier" },
+        "description": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "required_scope": { "$ref": "common.schema.json#/$defs/scope" },
+        "risk": { "$ref": "common.schema.json#/$defs/risk" },
+        "side_effects": { "$ref": "common.schema.json#/$defs/side_effects" },
+        "reversible": { "type": "boolean" },
+        "idempotent": { "type": "boolean" },
+        "retry_safe": { "type": "boolean" },
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/resource_role" },
+          "maxItems": 8,
+          "description": "Ordered resource-role declaration (ADR-061 D1). Every role is boundary-checked at authorization; an unresolved role refuses."
+        },
+        "param_schema": { "$ref": "common.schema.json#/$defs/param_schema" },
+        "security_relevant_params": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/identifier" },
+          "uniqueItems": true,
+          "maxItems": 16,
+          "description": "Parameter names whose VALUES enter the approval fingerprint. Must be a subset of param_schema and must not include a resource role (ADR-063 D8). Values are persisted in the fingerprint, so a secret may never appear here."
+        },
+        "default_verification": { "$ref": "common.schema.json#/$defs/verification_spec" },
+        "observation_contract": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required_keys", "max_bytes"],
+          "properties": {
+            "required_keys": {
+              "type": "array",
+              "items": { "$ref": "common.schema.json#/$defs/identifier" },
+              "minItems": 1,
+              "uniqueItems": true,
+              "maxItems": 32
+            },
+            "max_bytes": { "type": "integer", "minimum": 1, "maximum": 8000000 },
+            "outcome_vocabulary": {
+              "type": "array",
+              "items": { "type": "string", "enum": ["ok", "not_found", "empty", "partial"] },
+              "uniqueItems": true,
+              "maxItems": 4,
+              "description": "Values the observation's 'outcome' key may take. Additive to today's observations; absent means the action always returns outcome 'ok' on success."
+            }
+          }
+        },
+        "failure_modes": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/failure_class" },
+          "minItems": 1,
+          "uniqueItems": true,
+          "maxItems": 13,
+          "description": "Failure classes this action can produce. A class produced at runtime but not declared here is treated as 'unknown' and raises a contract-violation event."
+        }
+      }
+    }
+  }
+}

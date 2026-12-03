@@ -1,0 +1,220 @@
+{
+  "schema": "arion.skill/1",
+  "id": "text.count_lines",
+  "version": "0.1.0",
+  "title": "Count the lines of a text file",
+  "description": "Reads one text file inside the sandbox and returns its line, word, byte and character counts. Read-only: it never writes, never leaves the sandbox root and never fetches anything. It cannot count a binary file or a file larger than 1 MB, and it does not summarise content.",
+  "status": "probationary",
+  "provenance": {
+    "source": "learned",
+    "author": "procedure-miner",
+    "created_at": "2026-12-03T00:00:00Z",
+    "episode_ids": [
+      "ep_00000001",
+      "ep_00000002",
+      "ep_00000003",
+      "ep_00000004"
+    ],
+    "reflection_ids": [
+      "ref_00000001"
+    ],
+    "approval_id": "apr_00000001"
+  },
+  "inputs": {
+    "path": {
+      "type": "string",
+      "required": true,
+      "format": "path",
+      "maxLength": 1024
+    }
+  },
+  "outputs": {
+    "lines": {
+      "type": "integer",
+      "required": true
+    },
+    "words": {
+      "type": "integer",
+      "required": true
+    },
+    "bytes": {
+      "type": "integer",
+      "required": true
+    },
+    "chars": {
+      "type": "integer",
+      "required": true
+    }
+  },
+  "requires": [
+    {
+      "tool": "filesystem.read",
+      "version": ">=1.0.0,<2.0.0",
+      "actions": [
+        "read"
+      ]
+    },
+    {
+      "tool": "text.stats",
+      "version": ">=1.0.0,<2.0.0",
+      "actions": [
+        "lines"
+      ]
+    }
+  ],
+  "envelope": {
+    "scopes": [
+      "filesystem:read",
+      "transform:local"
+    ],
+    "resource_kinds": [
+      "filesystem:path"
+    ],
+    "max_risk": "low",
+    "side_effects": "read_only",
+    "mutating": false
+  },
+  "steps": [
+    {
+      "id": "read",
+      "kind": "tool",
+      "description": "Read the file the caller named.",
+      "depends_on": [],
+      "tool": "filesystem.read",
+      "action": "read",
+      "tool_version": ">=1.0.0,<2.0.0",
+      "with": {
+        "path": {
+          "$ref": "input.path"
+        }
+      },
+      "verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "content"
+          ]
+        }
+      },
+      "timeout_ms": 5000,
+      "retry": {
+        "max_attempts": 2,
+        "backoff_ms": 0
+      },
+      "on_error": {
+        "transient": {
+          "response": "retry"
+        },
+        "not_found": {
+          "response": "abort"
+        },
+        "boundary_violation": {
+          "response": "abort"
+        },
+        "resource_exhausted": {
+          "response": "abort"
+        }
+      }
+    },
+    {
+      "id": "count",
+      "kind": "tool",
+      "description": "Count lines in the content that was read. The content is observation-derived (tainted) and is bound only to a non-security-relevant parameter of a pure tool.",
+      "depends_on": [
+        "read"
+      ],
+      "tool": "text.stats",
+      "action": "lines",
+      "tool_version": ">=1.0.0,<2.0.0",
+      "with": {
+        "content": {
+          "$ref": "steps.read.result.content"
+        }
+      },
+      "verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "lines",
+            "words",
+            "bytes",
+            "chars"
+          ]
+        }
+      },
+      "timeout_ms": 1000
+    },
+    {
+      "id": "check",
+      "kind": "assert",
+      "description": "A count is present and non-negative. Pure: reads prior observations only, performs no I/O.",
+      "depends_on": [
+        "count"
+      ],
+      "assertions": [
+        {
+          "path": "steps.count.result.lines",
+          "op": "gte",
+          "value": 0
+        },
+        {
+          "path": "steps.count.result.bytes",
+          "op": "gte",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "kind": "return",
+      "description": "Bind the skill outputs.",
+      "depends_on": [
+        "check"
+      ],
+      "returns": {
+        "lines": {
+          "$ref": "steps.count.result.lines"
+        },
+        "words": {
+          "$ref": "steps.count.result.words"
+        },
+        "bytes": {
+          "$ref": "steps.count.result.bytes"
+        },
+        "chars": {
+          "$ref": "steps.count.result.chars"
+        }
+      }
+    }
+  ],
+  "failure_policy": {
+    "default": {
+      "response": "abort"
+    },
+    "max_fallback_depth": 0,
+    "circuit_breaker": {
+      "consecutive_failures": 3,
+      "window": 20
+    }
+  },
+  "taint_policy": "forbid",
+  "compatibility": {
+    "arion": ">=0.1.0,<0.2.0",
+    "skill_schema": "arion.skill/1",
+    "plan_schema": "1.0"
+  },
+  "qualification": {
+    "report_id": "sbx_00000001",
+    "report_digest": "sha256:ffe60404db49af458e423052868d0772fa008e3d105d2af37fdd686a630bcc17",
+    "qualified_at": "2026-12-03T00:00:00Z",
+    "tool_digests": {
+      "filesystem.read": "sha256:200f8247527834af58b9723b5ba983aec2ff70184b987a89ad81f9941d3d24dc",
+      "text.stats": "sha256:cfaa2835664e9d32f5f3200d5fed57e845003c808b6a77f9edda7c0ecaea6c08"
+    }
+  },
+  "tags": [
+    "text",
+    "read-only",
+    "count"
+  ]
+}
