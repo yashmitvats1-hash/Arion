@@ -118,6 +118,23 @@ def _iso_plus(iso: str, seconds: float) -> str:
 _RECOVERY_PERSISTENCE_MARKER = "mutation recovery persistence failed"
 
 
+class MutationIntentAlreadyJournaled(MutationIntentError):
+    """An intent row for this ``(task, step)`` ALREADY EXISTS.
+
+    Distinct from "the journal could not be written".  A row can only exist
+    because an earlier dispatch of this exact step journaled it - in this
+    process or a previous one - so the mutation MAY ALREADY HAVE BEEN
+    APPLIED and its outcome is uncertain.  Callers must fence the step into
+    recovery; they must never treat it as a clean failure (which would let a
+    goal replan and apply a replay-unsafe side effect a second time).
+
+    The journal contract defines exactly one typed refusal for the recorder:
+    a duplicate row.  Every other recorder failure (I/O, lock, schema) is a
+    different exception type and keeps the "nothing was dispatched, so no
+    side effect exists" classification.
+    """
+
+
 @dataclass
 class _GoalRunLease:
     """Exact per-goal orchestration owner carried through an owned call.
@@ -759,15 +776,22 @@ class ArionEngine:
             step.params.get(spec.resource_param)
             if getattr(spec, "resource_param", None) else None
         )
-        recorder(MutationIntent(
-            intent_id=new_id("intent"),
-            task_id=task.id,
-            step_index=step.index,
-            attempt=step.attempts,
-            capability=step.capability,
-            action=step.action,
-            resource=resource if isinstance(resource, str) else None,
-        ))
+        try:
+            recorder(MutationIntent(
+                intent_id=new_id("intent"),
+                task_id=task.id,
+                step_index=step.index,
+                attempt=step.attempts,
+                capability=step.capability,
+                action=step.action,
+                resource=resource if isinstance(resource, str) else None,
+            ))
+        except MutationIntentError as exc:
+            # The journal refused a SECOND row for this (task, step): an
+            # earlier dispatch already happened, so the outcome is uncertain
+            # (not "nothing happened").  Re-raise as the distinct type the
+            # dispatch path fences into recovery.
+            raise MutationIntentAlreadyJournaled(str(exc)) from exc
 
     def _settle_mutation_intents(
         self, task_id: str, step: PlanStep, outcome: str,
@@ -788,32 +812,39 @@ class ArionEngine:
         except Exception:
             pass
 
-    def _journal_open_steps(self, task: Task) -> set[int] | None:
-        """Step indexes with open (in-flight) mutation intents for the task.
+    def _journal_steps(self, task: Task, *, open_only: bool) -> set[int] | None:
+        """Step indexes the journal holds an intent row for.
+
+        ``open_only=True``  -> only in-flight rows (dispatch-state probe).
+        ``open_only=False`` -> every row, settled or not (resume fence).
 
         Returns ``None`` when the journal cannot be verified: the enumerator
         is absent, raises, or returns malformed rows.  ``None`` NEVER means
-        "no open intents" - an unreadable journal is an UNKNOWN, and an
-        unknown fails closed (issue #23 fourth pass): never replay, never
-        silently clear or settle intents one cannot read.
+        "no intents" - an unreadable journal is an UNKNOWN, and an unknown
+        fails closed (issue #23 fourth pass): never replay, never silently
+        clear or settle intents one cannot read.
         """
         lister = getattr(self.storage, "list_mutation_intents", None)
         if not callable(lister):
             return None
         try:
-            rows = lister(task_id=task.id, open_only=True)
+            rows = lister(task_id=task.id, open_only=open_only)
             if rows is None:
                 return None
-            open_steps: set[int] = set()
+            steps: set[int] = set()
             for row in rows:
                 index = getattr(row, "step_index", None)
                 if isinstance(index, bool) or not isinstance(index, int):
                     # Malformed row: the enumerator cannot be trusted.
                     return None
-                open_steps.add(index)
-            return open_steps
+                steps.add(index)
+            return steps
         except Exception:
             return None
+
+    def _journal_open_steps(self, task: Task) -> set[int] | None:
+        """Step indexes with OPEN (in-flight) mutation intents for the task."""
+        return self._journal_steps(task, open_only=True)
 
     def _replay_unsafe_unfinished(
         self, task: Task, step: PlanStep | None = None,
@@ -845,13 +876,30 @@ class ArionEngine:
     def _in_doubt_steps(
         self, task: Task, step: PlanStep | None = None,
     ) -> list[PlanStep] | None:
-        """Return replay-unsafe steps whose mutation intent is unsettled.
+        """Return replay-unsafe steps whose mutation outcome is not durable.
 
-        An open (in_flight) intent with no durable terminal step outcome
-        means the process died in the side-effect/persistence window: the
-        mutation MAY already have applied.  Retry-safe actions are excluded
-        (replay is their declared contract).  An unreadable journal fails
-        closed - uncertainty about dispatch state fences, never replays.
+        A journal row for a step that has NO durable terminal outcome means
+        the mutation MAY already have applied:
+
+        * an OPEN (in_flight) row - the process died in the
+          side-effect/persistence window;
+        * a SETTLED row - the journal was closed but the durable step
+          outcome it claims is missing, i.e. the process died between
+          settling the journal and persisting the outcome (the
+          ``_execute_with_retries`` settle runs before the caller's durable
+          save for steps with no lockable resource).  A settlement is only
+          corroborated by a durable terminal step; without one it is an
+          uncorroborated claim, and the outcome is treated as uncertain.
+
+        Both cases fence into recovery instead of replaying.  Before this
+        correction a settled row was read as "nothing in doubt", the step
+        failed as a CLEAN failure on the duplicate-intent refusal, and the
+        goal replanned - applying a replay-unsafe side effect a second time
+        with no operator acknowledgement.
+
+        Retry-safe actions are excluded (replay is their declared
+        contract).  An unreadable journal fails closed - uncertainty about
+        dispatch state fences, never replays.
 
         Recovery-registry availability is deliberately NOT consulted here
         (issue #23 F10): an engine that journaled the mutation but has no
@@ -870,10 +918,10 @@ class ArionEngine:
         unfinished = self._replay_unsafe_unfinished(task, step=step)
         if not unfinished:
             return []
-        open_steps = self._journal_open_steps(task)
-        if open_steps is None:
+        dispatched = self._journal_steps(task, open_only=False)
+        if dispatched is None:
             return None
-        return [c for c in unfinished if c.index in open_steps]
+        return [c for c in unfinished if c.index in dispatched]
 
     def _fence_task_on_in_doubt_mutation(
         self, task: Task, step: PlanStep | None = None,
@@ -5249,6 +5297,38 @@ class ArionEngine:
                 # executes (fail closed) and no side effect exists.
                 try:
                     self._persist_mutation_intent(task, step, spec)
+                except MutationIntentAlreadyJournaled as exc:
+                    # A row for THIS (task, step) already exists: an earlier
+                    # dispatch happened, so the mutation may already have been
+                    # applied and its outcome is uncertain.  Fence into
+                    # recovery - never a clean failure, which would let the
+                    # goal replan and apply a replay-unsafe side effect again
+                    # without an operator acknowledgement.  The step status is
+                    # left to the fence: REQUIRED recovery terminalizes it;
+                    # the no-recovery path keeps it NON-terminal with the
+                    # intent row open as evidence.
+                    step.result = None
+                    step.error = sanitize_error_text(
+                        "mutation already journaled for this step; outcome "
+                        f"uncertain; recovery required: {exc}",
+                        max_length=500,
+                    )
+                    self._emit(
+                        "mutation.requires_recovery", task_id=task.id,
+                        step_id=_step_id(step), success=False,
+                        detail={"error": step.error,
+                                "attempt": step.attempts},
+                    )
+                    reason = (
+                        "in-doubt non-retry-safe mutation (intent already "
+                        "journaled for this step; outcome unknown); recovery "
+                        "required instead of a clean failure"
+                    )
+                    if self._recovery_mechanism_usable():
+                        self._record_recovery_required(task, step, spec, reason)
+                    else:
+                        self._fail_in_doubt_without_recovery(task, step, reason)
+                    return
                 except Exception as exc:
                     step.status = StepStatus.FAILED
                     step.result = None
