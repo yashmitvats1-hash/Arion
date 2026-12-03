@@ -1705,6 +1705,45 @@ deterministic path). 16 tests failed at `main`.
   baseline failures were resolved by a two-file fix; **no pre-existing test was
   modified**, and all 8 original `test_search.py` tests pass unchanged.
 
+## Resource governor: budgeting & computational efficiency (ADR-064, Agent-11)
+
+`arion/resource/` is a pure-logic **Resource Governor** (no I/O, no network,
+no credentials — mission-restricted) that answers, per candidate plan: *may
+this run, on which model tier, at which degradation level, under which
+reservations, and why?* (bounded reason codes; never prompts or outputs).
+
+- **Budgets as reserves** (`budget.py`): per-dimension caps (tokens, calls,
+  USD, CPU, storage, network) with atomic reserve → commit(actual) → release;
+  overshoot is a typed refusal, never absorbed; scoped ledgers (`global`,
+  `goal:<id>`, `day:<date>`) with eviction that never drops in-flight
+  accounting.
+- **Estimates** (`estimator.py`): per-action cost profiles (unknown
+  capabilities penalized, never free), history blending with shrinkage, and a
+  deterministic difficulty score.
+- **Adaptive model routing** (`model_policy.py`): difficulty-banded tier
+  selection (LOCAL/SMALL/MEDIUM/LARGE) with pressure demotion, downward
+  availability walks, `local_only` placement constraints, and the
+  deterministic planner as the zero-cost floor (ADR-057 D8 preserved).
+- **Limits** (`limits.py`): sliding-window retry bounds (honoring
+  `retry_safe=False` = never retried, ADR-010) + per-fingerprint experiment
+  limits (repeated identical experiments are the silent budget killer).
+- **Caches** (`cache.py`): entry- and byte-bounded TTL cache; planning-cache
+  keys are sha256 fingerprints — a hit skips the planning *call*, never
+  validation or authorization (ADR-011 unchanged).
+- **Degradation ladder** (`degradation.py`): FULL → THROTTLED → REDUCED →
+  ESSENTIAL → PAUSED with hysteresis; one exhausted cap degrades to
+  deterministic-only, automatic PAUSED requires total exhaustion or operator
+  force.
+- **Value/cost scheduling** (`scheduling.py`): priority = aged value × weight
+  ÷ (1 + cost)^α with deterministic tie-breaks; ranks work, never authorizes
+  it (the ADR-024/026/027 machinery still gates every dispatch).
+
+Status: reference implementation + 130 tests + offline benchmark harness
+(`scripts/benchmark_agent11_resources.py`: −96.7% simulated spend across five
+workload patterns, 88% planning-cache savings, ~0.1 ms/admission overhead).
+Engine/CLI/storage integration is the follow-on milestone (ADR-064 D11;
+audit + roadmap: `docs/agent-11-resource-management-2026-12-03.md`).
+
 ## Security boundary (first slice)
 
 No shell, no subprocess, no dynamic code execution anywhere in the core.
@@ -1764,6 +1803,8 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python scripts/demo_adr023_lock_fairness.py     # fair lock-wait queue demo A-E (offline)
 .venv/bin/arion locks waiters        # tasks waiting (bounded) on mutation locks (ADR-022/023)
 .venv/bin/arion locks queue <resource>  # durable FIFO wait queue for a resource (ADR-023)
+.venv/bin/python scripts/demo_adr064_resource_governor.py # resource governor demo A-G (offline)
+.venv/bin/python scripts/benchmark_agent11_resources.py   # cost/perf benchmarks (offline)
 .venv/bin/python -m pytest
 ```
 
