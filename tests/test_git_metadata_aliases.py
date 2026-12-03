@@ -123,7 +123,6 @@ def test_case_variant_git_path_refused_by_generic_capabilities(tmp_path, variant
 def test_hard_link_alias_to_git_config_is_refused(tmp_path):
     sb = _repo(tmp_path)
     os.link(sb / ".git" / "config", sb / "alias.txt")
-    os.link(sb / ".git" / "config", sb / "docs-alias.txt") if (sb / "docs").exists() else None
     cap = FilesystemReadCapability(sb)
     with pytest.raises(CapabilityError, match="hard links") as excinfo:
         cap.execute("read", {"path": "alias.txt"})
