@@ -229,6 +229,11 @@ class GitLogCapability:
             return dirfs.open_contained_parent(
                 self.sandbox_root, full, create=False,
                 root_identity=self._root_identity,
+                # Read-only capability: it never creates, renames or unlinks
+                # an entry, so directory writability cannot redirect it; the
+                # no-follow walk is the whole guarantee.  The isolation check
+                # guards MUTATING walks only (see dirfs.require_isolated_directory).
+                require_isolation=False,
             )
         except CapabilityError as exc:
             return self._map_walk_error(exc, label)
