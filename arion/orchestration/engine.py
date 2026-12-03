@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from arion.capabilities.observations import normalize_observation
+from arion.capabilities.redirects import redirect_authorizer_scope
 from arion.capabilities.registry import (
     CapabilityError,
     CapabilityRegistry,
@@ -1794,6 +1795,27 @@ class ArionEngine:
             retry_safe=spec.retry_safe,
             resources=resolved,
         )
+
+    def _redirect_authorizer(self):
+        """Per-hop policy check for redirect-following capabilities (F08).
+
+        Returns callable(initial_url, target_url) -> bool.  The LIVE policy's
+        'url' boundary decides; a policy that exposes no such boundary, a
+        boundary without `allows`, or a boundary that raises all fail closed
+        (the hop is refused).
+        """
+        def authorize(initial: str, target: str) -> bool:
+            boundaries = getattr(self.policy, "boundaries", None)
+            boundary = boundaries.get("url") if isinstance(boundaries, dict) else None
+            allows = getattr(boundary, "allows", None)
+            if not callable(allows):
+                return False
+            try:
+                return bool(allows(target))
+            except Exception:
+                return False
+
+        return authorize
 
     def _release_mutation_lock(self, lock, task: Task, step: PlanStep) -> None:
         """Release the advisory lock after the mutation window (idempotent).
@@ -5441,9 +5463,14 @@ class ArionEngine:
                 })
             try:
                 setattr(step, "_capability_started", True)
-                raw_observation = capability.execute(
-                    step.action, dict(step.params)
-                )
+                # F08: a redirect hop is a new resource the policy never saw.
+                # Bind the per-hop policy check for this invocation so a
+                # redirect-following capability cannot leave the authorized
+                # 'url' boundary.
+                with redirect_authorizer_scope(self._redirect_authorizer()):
+                    raw_observation = capability.execute(
+                        step.action, dict(step.params)
+                    )
                 # ADR-035: verification and persistence receive one detached,
                 # JSON-compatible, finite snapshot. For a non-retry-safe
                 # mutation, a contract failure is handled by the existing
