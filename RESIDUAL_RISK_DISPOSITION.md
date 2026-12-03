@@ -1,6 +1,6 @@
 # Phase 2 / Task 2 — Residual-Risk Disposition (issue #22, PR #25)
 
-**Branch:** `arena/851b650e-arion` · **Commit:** `bda4de49b037b65b9943aeb9bc551a05dadaa66b`
+**Branch:** `arena/851b650e-arion` · **Commit:** `b9ff6c0` (code commits `841ee70`, `bda4de4`)
 **Base for comparison:** PR #25 head `7c3bce901ac84005e3a3b382fb7072da643a71ca` (merged into this branch as `830cdb1`)
 **Date:** 2026-12-03 · **Environment:** Linux, Python 3.11.2, pytest 9.2.0
 
@@ -15,7 +15,8 @@ replace the sixth-pass residual report; it disposes of the three items that repo
 
 | Run | Command | Result |
 |---|---|---|
-| Full suite at `bda4de4` | `.venv/bin/python -m pytest -ra -p no:cacheprovider` | **2251 passed, 2 skipped, 9 xfailed, 0 failed**, exit 0, 258.15 s (= the 2204 baseline + the 47 new tests; no regression) |
+| Full suite at `b9ff6c0` (final tree) | `.venv/bin/python -m pytest -ra -p no:cacheprovider` | **2251 passed, 2 skipped, 9 xfailed, 0 failed**, exit 0, 241.99 s (= the 2204 baseline + the 47 new tests; no regression) |
+| Full suite at `bda4de4` (code-only commit, same code) | same | 2251 passed, 2 skipped, 9 xfailed, 0 failed, exit 0, 258.15 s |
 | New Task 2 tests on this branch | `pytest tests/test_read_list_descriptor_containment.py tests/test_git_metadata_aliases.py tests/test_cleanup_isolation.py` | **47 passed** (13 + 19 + 15) |
 | Same three files on PR #25 head (unfixed) | `git archive 7c3bce9` + `PYTHONPATH` | **31 failed, 16 passed** (9/13, 14/19, 8/15) |
 | Focused suites (aliases, containment, staging, write/append, search, git, capabilities) | see §5 | **175 passed, 1 skipped** |
@@ -272,7 +273,7 @@ The nine strict xfails are unchanged — no existing test was relaxed, marked sk
 ## 7. Reproduction
 
 ```bash
-git checkout arena/851b650e-arion            # bda4de4
+git checkout arena/851b650e-arion            # b9ff6c0
 python3 -m venv .venv && .venv/bin/python -m pip install -U pytest==9.2.0 setuptools wheel
 .venv/bin/python -m pip install --editable . --no-deps --no-build-isolation
 .venv/bin/python -m pytest -q -p no:cacheprovider \
