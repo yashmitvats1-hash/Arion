@@ -43,6 +43,114 @@ _ACTION_TEMPLATES: dict[str, dict[str, Any]] = {
 }
 
 
+# Effects the deterministic planner has NO template for.  It can only inspect
+# (filesystem.read list/read), read git history (git.log) and fetch a URL
+# (http.get).  A goal that asks for one of these effects must be REFUSED:
+# silently planning a read of a path that happens to appear in the text turns
+# an unsupported task into a "successful" one (issue #22 F01 - "rename
+# source.txt to target.txt" used to complete as a read of source.txt).
+_UNSUPPORTED_EFFECT_VERBS = frozenset({
+    "rename", "move", "mv", "delete", "remove", "rm", "copy", "cp", "duplicate",
+    "create", "write", "append", "edit", "modify", "replace", "overwrite",
+    "truncate", "touch", "mkdir", "chmod", "chown", "symlink", "link",
+    "upload", "send", "email", "post", "put", "patch", "publish", "deploy",
+    "install", "execute", "exec", "run", "invoke", "trigger", "schedule",
+    "cancel", "approve", "reject", "purchase", "pay", "transfer", "insert",
+    "change", "update", "merge", "push", "rebase", "checkout",
+    "revert", "restore", "import", "export", "sync", "migrate",
+})
+
+# Verbs that make a goal explicitly inspection-shaped.
+_READ_INTENT_VERBS = frozenset({
+    "read", "show", "list", "view", "open", "display", "print", "cat",
+    "inspect", "summarize", "summarise", "explore", "review", "search",
+    "find", "grep", "look", "check", "examine", "describe", "explain",
+    "what", "which", "who", "where", "when", "how", "tell", "get", "fetch",
+    "download", "query", "history", "log", "diff", "status",
+})
+
+_FILENAME_TOKEN = re.compile(r"\.\w+$")
+
+# Words after which a verb reads as a REQUEST ("... and delete it", "please
+# rename ...", "the file should be deleted").  A verb anywhere else in the
+# sentence is treated as a noun/modifier ("show the change log") and does not
+# refuse an inspection goal.
+_IMPERATIVE_TRIGGERS = frozenset({
+    "and", "then", "also", "please", "to", "you", "must", "should", "will",
+    "can", "could", "would", "after", "before", "finally", "next", "first",
+    "second", "be", "been", "is", "are", "was", "were", "not", "never",
+    "do", "dont", "don't", "now",
+})
+
+
+def _prose_words(text: str) -> list[str]:
+    """Lower-cased goal words that are NOT path/URL/filename tokens.
+
+    ``post-processing.md`` and ``https://host/path`` are identifiers, not
+    requests; only the prose around them is classified.
+    """
+    words: list[str] = []
+    for raw in re.split(r"\s+", text):
+        token = raw.strip(".,;:!?\"'()[]{}").lower()
+        if not token:
+            continue
+        if "/" in token or "\\" in token or ":" in token or _FILENAME_TOKEN.search(token):
+            continue
+        words.append(token)
+    return words
+
+
+def _verb_forms(token: str) -> set[str]:
+    """A token plus its simple inflections ("renamed" -> "rename")."""
+    forms = {token}
+    if token.endswith("ied") and len(token) > 4:
+        forms.add(token[:-3] + "y")
+    if token.endswith("ies") and len(token) > 4:
+        forms.add(token[:-3] + "y")
+    if token.endswith("ing") and len(token) > 5:
+        base = token[:-3]
+        forms.add(base)
+        forms.add(base + "e")
+        if len(base) >= 3 and base[-1] == base[-2]:
+            forms.add(base[:-1])
+    if token.endswith("ed") and len(token) > 4:
+        forms.add(token[:-2])
+        forms.add(token[:-1])
+    if token.endswith("es") and len(token) > 4:
+        forms.add(token[:-2])
+    if token.endswith("s") and len(token) > 3:
+        forms.add(token[:-1])
+    return forms
+
+
+def unsupported_intent(goal_description: str) -> str | None:
+    """The unsupported effect a goal REQUESTS, or None.
+
+    Fail-closed for imperative phrasing: the first prose word, or any word
+    following a request trigger, is read as a requested effect.  A verb used
+    as a noun elsewhere in the sentence ("show the change log") is not a
+    request, and an explicitly read-shaped git-history goal ("show the last
+    merge commit") is inspection rather than a mutation request.
+
+    Documented residual: a mutation expressed only as a bare noun phrase
+    ("source.txt -> target.txt", "old.txt, gone") is not classified and still
+    reaches the read fallback.  Closing that needs semantic understanding,
+    which is what the model-backed planner is for (issue #22 F02).
+    """
+    text = goal_description.lower().strip()
+    words = _prose_words(text)
+    for index, word in enumerate(words):
+        if index > 0 and words[index - 1] not in _IMPERATIVE_TRIGGERS:
+            continue
+        for form in _verb_forms(word):
+            if form in _UNSUPPORTED_EFFECT_VERBS:
+                if (DeterministicPlanner._is_git_goal(text)
+                        and any(w in _READ_INTENT_VERBS for w in words)):
+                    return None
+                return form
+    return None
+
+
 class DeterministicPlanner:
     """Rule-based planner: map goal intents to capability actions.
 
@@ -64,6 +172,21 @@ class DeterministicPlanner:
         context: Any | None = None,
     ) -> list[PlanStep]:
         text = goal_description.lower().strip()
+
+        # F01: refuse an effect this planner cannot perform.  The fallback
+        # below would otherwise turn "rename source.txt to target.txt" into a
+        # read of source.txt and the goal would COMPLETE with the rename
+        # never done.  An unsupported intent is refused, never substituted.
+        unsupported = unsupported_intent(goal_description)
+        if unsupported is not None:
+            raise ValueError(
+                f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                f"asks for the {unsupported!r} effect, which this planner has no "
+                "template for (it can only inspect files, read git history, or "
+                "fetch a URL); refusing instead of planning a different task "
+                "(use a model-backed planner or register a capability that "
+                "performs this effect)"
+            )
 
         # HTTP-fetch goals (ADR-018): the http.get capability is used when it
         # is registered and the goal asks to fetch a URL.
@@ -109,6 +232,20 @@ class DeterministicPlanner:
                 ),
             ]
         else:
+            # An http/git goal whose capability is NOT registered must be
+            # refused, not downgraded to a read of a token in the text (the
+            # engine's missing_capability gate blocks such goals earlier; this
+            # keeps a direct planner call honest too).
+            if self._is_http_goal(text):
+                raise ValueError(
+                    f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                    "is an HTTP fetch goal but capability 'http.get' is not registered"
+                )
+            if self._is_git_goal(text):
+                raise ValueError(
+                    f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                    "is a git-history goal but capability 'git.log' is not registered"
+                )
             if not registry.has("filesystem.read"):
                 raise ValueError("capability 'filesystem.read' not registered - cannot plan")
             if "summarize" in text or "explore" in text or "inspect" in text:
