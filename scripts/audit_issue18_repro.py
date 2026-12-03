@@ -285,7 +285,8 @@ def redirect_allowlist_mismatch(root):
             "reproduced": _status(final.status) == "completed" and f"{b}/data" in transport.calls,
             "goal_status": _status(final.status), "requests": transport.calls,
             "direct_b_allowed_by_policy": engine.policy.boundaries["url"].allows(f"{b}/data"),
-            "body": task.steps[0].result.get("body"),
+            # after a fix the step fails and carries no result
+            "body": (task.steps[0].result or {}).get("body"),
         }
 
 
