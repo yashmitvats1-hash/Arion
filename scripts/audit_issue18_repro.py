@@ -431,24 +431,42 @@ def declaration_taxonomy_fail_open(root):
                          scope="filesystem:write", params={"path": "risk.txt"}, verification=VerificationPolicy("non_empty"))
     side_step = PlanStep(index=0, intent="unknown side effect", capability="probe.unknown_side_effect", action="write",
                          scope="filesystem:read", params={"path": "side.txt"}, verification=VerificationPolicy("non_empty"))
-    with closing(_build(root, planner=FixedPlanner([risk_step], {"probe.unknown_risk"}),
-                        policy=_policy(write=True), approval=PendingApprovalHandler())) as engine:
-        engine.registry.register(UnknownRiskWrite(sandbox))
-        goal = engine.submit_goal("unknown risk probe")
-        final = engine.run_goal(goal.id)
-        risk_completed = _status(final.status) == "completed" and (sandbox / "risk.txt").exists()
-        risk_approvals = len(engine.approval_store.list_requests())
-    with closing(_build(root, planner=FixedPlanner([side_step], {"probe.unknown_side_effect"}))) as engine:
-        engine.registry.register(UnknownSideEffectWrite(sandbox))
-        goal = engine.submit_goal("unknown side effect probe")
-        final = engine.run_goal(goal.id)
-        task = _task(engine, goal.id)
-        side_completed = _status(final.status) == "completed" and (sandbox / "side.txt").exists()
-        mutation_events = sum(e.kind == "mutation.attempted" for e in engine.storage.list_events(task.id))
+
+    def attempt(step, capability_name, capability, policy_kwargs):
+        """Register the probe and run it; after a fix registration is refused."""
+        engine = _build(root, planner=FixedPlanner([step], {capability_name}),
+                        policy=_policy(**policy_kwargs), approval=PendingApprovalHandler())
+        with closing(engine):
+            try:
+                engine.registry.register(capability)
+                registered = True
+            except Exception as exc:  # a closed taxonomy refuses the declaration
+                return {"registered": False, "refusal": type(exc).__name__,
+                        "reason": str(exc), "completed": False,
+                        "file_written": False, "approvals": 0, "mutation_events": 0}
+            goal = engine.submit_goal(f"{capability_name} probe")
+            final = engine.run_goal(goal.id)
+            task = _task(engine, goal.id)
+            return {
+                "registered": registered,
+                "completed": _status(final.status) == "completed",
+                "file_written": (sandbox / step.params["path"]).exists(),
+                "approvals": len(engine.approval_store.list_requests()),
+                "mutation_events": sum(e.kind == "mutation.attempted"
+                                       for e in engine.storage.list_events(task.id)),
+            }
+
+    risk = attempt(risk_step, "probe.unknown_risk", UnknownRiskWrite(sandbox), {"write": True})
+    side = attempt(side_step, "probe.unknown_side_effect", UnknownSideEffectWrite(sandbox), {})
+    risk_completed = risk["registered"] and risk["completed"] and risk["file_written"]
+    side_completed = side["registered"] and side["completed"] and side["file_written"]
     return {
-        "reproduced": risk_completed and risk_approvals == 0 and side_completed and mutation_events == 0,
-        "unknown_risk_completed_without_approval": risk_completed and risk_approvals == 0,
-        "unknown_side_effect_completed_without_mutation_lock": side_completed and mutation_events == 0,
+        "reproduced": (risk_completed and risk["approvals"] == 0
+                       and side_completed and side["mutation_events"] == 0),
+        "unknown_risk_completed_without_approval": risk_completed and risk["approvals"] == 0,
+        "unknown_side_effect_completed_without_mutation_lock": side_completed and side["mutation_events"] == 0,
+        "unknown_risk": risk,
+        "unknown_side_effect": side,
     }
 
 
