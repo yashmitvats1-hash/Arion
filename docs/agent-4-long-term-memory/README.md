@@ -1,0 +1,85 @@
+# AGENT 4 — Long-Term Memory Architecture (LTM v2 Design Package)
+
+**Status: DESIGN ONLY.** No source, test, or schema change accompanies this
+package (same convention as `docs/m9b.3-l1-a1-design-note.md`). Nothing here
+is implemented. If adopted, the normative artifact would be a new ADR
+(likely ADR-064+) plus an implementation milestone; this package is the design
+input.
+
+**Branch:** `arena/774aeba4-arion` @ `8e490ef` (from `main`).
+**Date:** 2026-12-03.
+**Method:** every claim about the existing system below was verified against
+the code on this branch (file/line references given), and every performance
+number was **measured** by running probes against the real
+`SQLiteMemoryStore` on this machine (probe methodology and raw results in
+[`01-audit-existing.md`](01-audit-existing.md) §5 and
+[`07-storage-evaluation.md`](07-storage-evaluation.md) §2). Nothing is
+assumed.
+
+## Mission
+
+Design a memory system that lets Arion accumulate reliable knowledge, preserve
+useful experience, recall relevant information, and improve future decisions
+**without becoming corrupted by false or obsolete data**.
+
+Governing restriction (from the mission): *saving information does not make
+Arion smarter. Measure actual future performance improvements.* Every design
+decision here must be falsifiable by the benchmark suite in
+[`08-benchmarks.md`](08-benchmarks.md); the suite includes a memory-off
+control arm so "memory helps" is an empirical claim, never a assumption.
+
+## What exists today (short version)
+
+Arion already has a surprisingly complete LTM v1: structured episodic memory
+with idempotent learning, deterministic reflection, guidance that changes
+plans, versioned beliefs with provenance, consolidation, operator pruning,
+strong privacy rules, and a hard authority firewall ("memory is advice, never
+permission"). The audit in [`01-audit-existing.md`](01-audit-existing.md)
+catalogues all of it and registers **13 evidence-backed gaps (G1–G13)** —
+the most consequential being that retrieval can only ever see the **50 most
+recent episodes** (recall collapses as the store grows), there is **no
+contradiction detection**, **no correction/retraction path**, **no belief
+expiration**, and **no quantitative benchmark** of whether memory actually
+improves decisions.
+
+LTM v2 (this package) keeps every v1 invariant and adds the missing layers:
+a typed semantic-claim store, FTS5-backed candidate generation, trust-tiered
+provenance, corroboration-based promotion, contradiction resolution,
+append-only corrections, fact-class TTLs, compression tiering, and a benchmark
+harness.
+
+## Package map
+
+| File | Mission task(s) | Deliverable(s) |
+|---|---|---|
+| [`01-audit-existing.md`](01-audit-existing.md) | T1 audit; supports all | gap register G1–G13 with code evidence + measured performance |
+| [`02-taxonomy-architecture.md`](02-taxonomy-architecture.md) | T2 memory-type distinctions; T3 unified design | **Memory architecture** (target diagram, principles, component map) |
+| [`03-schema.md`](03-schema.md) | T3 unified memory schema | **Database/schema proposal** (full DDL, identity rules, migration) |
+| [`04-pipeline-retrieval.md`](04-pipeline-retrieval.md) | T4 experience→knowledge; T5 retrieval | **Retrieval and consolidation pseudocode** |
+| [`05-maintenance.md`](05-maintenance.md) | T6 compression; T7 contradiction; T8 expiration | compression tiers, contradiction resolver, TTL/revalidation policy |
+| [`06-provenance-correction.md`](06-provenance-correction.md) | T9 provenance; T10 correction | trust-tier provenance model + append-only correction mechanism |
+| [`07-storage-evaluation.md`](07-storage-evaluation.md) | T11 vector vs structured vs graph vs hybrid | evaluation matrix + **storage and latency estimates** (measured + projected) |
+| [`08-benchmarks.md`](08-benchmarks.md) | T12 memory benchmarks | benchmark suite B1–B10, metrics, gates, anti-assumption protocol |
+| [`09-test-cases.md`](09-test-cases.md) | supports all | **30 memory test cases** (T01–T30) — the acceptance suite for LTM v2 |
+| [`10-threat-model.md`](10-threat-model.md) | supports all | **Threat model for memory corruption** (15 threats, mitigations, detection) |
+
+## Reading order
+
+1. `01` — what Arion has and where it breaks (evidence first).
+2. `02` — the target architecture and why each piece exists.
+3. `03` → `06` — the mechanics (schema, pipeline, maintenance, provenance).
+4. `07` — where to run it and what it costs.
+5. `08` → `09` — how we prove it works and don't regress.
+6. `10` — how it stays uncorrupted.
+
+## Non-goals (unchanged from v1 scope decisions)
+
+- Raw transcript storage, voice/GUI/browser memory, multi-agent shared memory.
+- Vector/embedding retrieval **now** (deferred behind explicit trigger
+  criteria in `07` §6 — stdlib-only policy and ADR-008 determinism argue
+  against it at current corpus sizes).
+- Memory as an authorization input (permanently out; ADR-009/012/013 firewall
+  is extended, not relaxed, by v2).
+- Autonomous self-deletion: memory is never deleted except by the existing
+  operator-invoked, dry-runnable, importance-floored `prune` seam, or by
+  status transitions (expired/retracted/quarantined) that preserve rows.
