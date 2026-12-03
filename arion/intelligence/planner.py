@@ -106,7 +106,7 @@ def _prose_tokens(text: str) -> list[tuple[str, bool]]:
         token = raw.strip(".,;:!?\"'()[]{}").lower()
         if not token:
             continue
-        clause_initial = index == 0 or previous_raw.rstrip("\"')\]}").endswith((",", ";"))
+        clause_initial = index == 0 or previous_raw.rstrip("\"')]}").endswith((",", ";"))
         previous_raw = raw
         if "/" in token or "\\" in token or ":" in token or _FILENAME_TOKEN.search(token):
             continue
@@ -252,7 +252,7 @@ class DeterministicPlanner:
                     action="get",
                     scope="http:get",
                     params={"url": url},
-                    verification=VerificationPolicy("schema_keys", {"keys": ["status", "body"]}),
+                    verification=VerificationPolicy("http_status_ok", {"min": 200, "max": 299}),
                 )
             ]
         # Git-history goals (ADR-017): the git.log capability is used when it
