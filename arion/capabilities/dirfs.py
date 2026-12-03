@@ -23,11 +23,12 @@ Security properties (regression-tested in ``tests/test_path_component_substituti
   planted symlink - fails closed and is left untouched, and no-follow means
   a planted symlink can never become the write destination.
 - Cleanup is identity-gated: a staging name is only unlinked while it still
-  resolves to the exact ``(st_dev, st_ino)`` record created here.  A stale
-  or swapped name is left alone (this narrows accidental self-clobber; an
-  omnipotent same-user adversary can still race any name-based unlink -
-  the boundary's hard guarantee is containment and no-overwrite publish,
-  not adversarial unlink-proofing).
+  resolves to the exact ``(st_dev, st_ino)`` record created here, and an
+  entry that fails that check is restored no-replace, never unlinked.  The
+  final unlink is still name-based (POSIX has no inode-conditional unlink);
+  see ``unlink_if_identity`` for the exact residual and
+  ``require_isolated_directory`` for the directory-ownership property that
+  IS enforced on every mutating walk.
 - Atomic publish: ``os.link`` (never replaces) for ``overwrite=false`` -
   a concurrent creator of the final name wins and the attempt fails with
   ``EEXIST``; ``os.rename`` (atomic replace, never follows symlinks) for
@@ -191,13 +192,38 @@ def root_identity(root) -> Tuple[int, int]:
         os.close(fd)
 
 
-def has_git_metadata_component(parts: Sequence[str]) -> bool:
-    """True when any path component names Git metadata (exact ``.git``).
+#: The one directory name that addresses Git metadata.
+GIT_METADATA_COMPONENT = ".git"
 
-    Exact-component match only: ordinary names like ``.gitmodules`` or
-    ``x.git`` are NOT metadata and must stay accessible.
+
+def is_git_metadata_component(part: str) -> bool:
+    """True when one path component names Git metadata.
+
+    Compared CASE-FOLDED (issue #22 residual-risk item 2): on a
+    case-insensitive filesystem (macOS APFS default, NTFS) ``.Git`` and
+    ``.GIT`` *are* ``.git``, so an exact case-sensitive match is silently
+    weaker there.  On a case-sensitive filesystem (Linux ext4/xfs/tmpfs)
+    this deliberately over-refuses a directory literally named ``.Git``,
+    which Git itself does not treat as metadata.  The trade is a
+    platform-INDEPENDENT rule instead of a rule that is correct only on
+    Linux; the over-refused name is vanishingly rare and never
+    security-relevant.
+
+    This predicate does NOT and cannot see inode-level aliasing (a hard
+    link to a ``.git`` file carries no ``.git`` component) - see
+    ``filesystem.read``, which refuses multi-link regular files for that
+    reason.
     """
-    return any(part == ".git" for part in parts)
+    return isinstance(part, str) and part.casefold() == GIT_METADATA_COMPONENT
+
+
+def has_git_metadata_component(parts: Sequence[str]) -> bool:
+    """True when any path component names Git metadata.
+
+    Case-folded component match: ordinary names like ``.gitmodules`` or
+    ``x.git`` are NOT metadata and stay accessible.
+    """
+    return any(is_git_metadata_component(part) for part in parts)
 
 
 def refuse_git_metadata_access(
@@ -205,14 +231,14 @@ def refuse_git_metadata_access(
 ) -> None:
     """Refuse generic access to paths addressing Git metadata (F05).
 
-    Any exact ``.git`` component - at any depth, lexical or resolved
-    through a symlink alias - targets repository metadata.  General
-    filesystem capabilities must not read, list, or search it: the
+    Any ``.git`` component (case-folded) - at any depth, lexical or
+    resolved through a symlink alias - targets repository metadata.
+    General filesystem capabilities must not read, list, or search it: the
     dedicated ``git.log`` capability is the narrow read-only metadata
     interface (descriptor-relative, symlink-refusing).
     """
     for part in rel_parts:
-        if part == ".git":
+        if is_git_metadata_component(part):
             raise CapabilityError(
                 f"refusing to {action} Git metadata (path component "
                 f"{part!r}); repository metadata is exposed only through "
@@ -223,14 +249,14 @@ def refuse_git_metadata_access(
 def refuse_git_metadata(rel_parts: Sequence[str]) -> None:
     """Refuse write targets that address Git metadata (issue #23 F05).
 
-    Any path component naming ``.git`` - at any depth - targets repository
-    metadata and is refused for general write/append capabilities.  The
-    read-only Git capability walks ``.git`` descriptor-relatively by
-    design; this guard is only for the mutating general filesystem
-    capabilities.
+    Any path component naming ``.git`` (case-folded) - at any depth -
+    targets repository metadata and is refused for general write/append
+    capabilities.  The read-only Git capability walks ``.git``
+    descriptor-relatively by design; this guard is only for the mutating
+    general filesystem capabilities.
     """
     for part in rel_parts:
-        if part == ".git":
+        if is_git_metadata_component(part):
             raise CapabilityError(
                 f"refusing to write Git metadata (path component {part!r}); "
                 "repository metadata is read-only for general filesystem "
@@ -238,35 +264,8 @@ def refuse_git_metadata(rel_parts: Sequence[str]) -> None:
             )
 
 
-def open_contained_parent(
-    root,
-    rel_parts: Sequence[str],
-    *,
-    create: bool,
-    root_identity: Optional[Tuple[int, int]] = None,
-) -> Tuple[int, Optional[str]]:
-    """Open the parent directory of ``rel_parts`` under ``root``, no-follow.
-
-    Returns ``(parent_dir_fd, leaf_name)``; the caller owns the descriptor
-    and must close it.  ``leaf_name`` is the final component (never opened
-    here).  With ``create=True`` missing intermediate directories are
-    created (mode 0o755); every created *and* existing component is then
-    re-opened with ``O_NOFOLLOW | O_DIRECTORY`` so a symlinked or
-    file-substituted component is refused, never followed.
-
-    When ``root_identity`` (pinned at capability construction via
-    ``root_identity()``) is given, the root opened here is fstat-verified
-    against it (issue #23 F05): a root name replaced between operations -
-    or a root path redirected through a swapped ANCESTOR - lands on a
-    different inode and is refused before any traversal.  Residual
-    boundary: a mount-capable attacker forging (st_dev, st_ino) is out of
-    threat model; same-user name substitution is caught.
-    """
-    require_secure_primitives()
-    parts = tuple(rel_parts)
-    if not parts:
-        raise CapabilityError("empty filesystem target; refusing to act")
-    split_rooted(parts)
+def _open_root_fd(root, root_identity: Optional[Tuple[int, int]]) -> int:
+    """Open the root directory itself, no-follow, with identity verification."""
     try:
         fd = os.open(str(root), _DIR_OPEN_FLAGS)
     except OSError as exc:
@@ -280,8 +279,33 @@ def open_contained_parent(
             raise CapabilityError(
                 f"sandbox root was replaced (refusing to operate): {root}"
             )
+    return fd
+
+
+def _walk_components(
+    root,
+    parts: Sequence[str],
+    *,
+    create: bool,
+    root_identity: Optional[Tuple[int, int]],
+    require_isolation: bool,
+) -> int:
+    """Open EVERY component of ``parts`` as a directory from the root.
+
+    One ``O_NOFOLLOW | O_DIRECTORY`` open per component, each relative to
+    the previous descriptor, so a component swapped for a symlink is
+    refused (``ELOOP``/``ENOTDIR`` + ``lstat``) instead of followed.  With
+    ``create=True`` a missing component is created (mode 0o755) and then
+    re-opened no-follow, so a symlink planted at that name is still
+    refused.  Returns the descriptor of the final component; the caller
+    owns and must close it.
+    """
+    require_secure_primitives()
+    fd = _open_root_fd(root, root_identity)
     try:
-        for name in parts[:-1]:
+        if require_isolation:
+            require_isolated_directory(fd, what=str(root))
+        for name in parts:
             try:
                 next_fd = os.open(name, _DIR_OPEN_FLAGS, dir_fd=fd)
             except FileNotFoundError:
@@ -319,10 +343,133 @@ def open_contained_parent(
                 ) from exc
             os.close(fd)
             fd = next_fd
+            if require_isolation:
+                require_isolated_directory(fd, what=name)
     except BaseException:
         os.close(fd)
         raise
+    return fd
+
+
+def require_isolated_directory(dir_fd: int, *, what: str = "directory") -> None:
+    """Refuse a directory that other principals can write to (ENFORCED).
+
+    Issue #22 residual-risk item 3 (cleanup isolation).  What the cleanup
+    design actually needs is NOT "mode 0700" - 0700 excludes other UIDs
+    only, and another process running under the SAME UID is not excluded
+    by any permission bit.  The enforceable statement is narrower and
+    checkable:
+
+    * a directory whose group/other write bits are clear cannot be
+      mutated by any principal except its owner (and root);
+    * a sticky (S_ISVTX) directory owned by THIS effective UID still
+      prevents other principals from renaming or unlinking entries they
+      do not own - which is the only substitution the name-based
+      tomb-unlink window could be abused for.
+
+    Every directory on a mutating walk (the root, each intermediate
+    component, and the parent) is checked here, so the property is
+    ENFORCED at the descriptor rather than assumed in documentation.
+    Directories created by this module use mode 0o755, which satisfies
+    the check (no group/other write).  Note what this does NOT promise:
+    isolation from a concurrent process under the same UID.  That actor
+    is inside the supported attacker model everywhere else in this
+    boundary, and for it the tomb-name window grants no capability it
+    does not already have (it can unlink any entry in a directory it can
+    write to).
+    """
+    try:
+        st = os.fstat(dir_fd)
+    except OSError as exc:  # cannot verify: fail closed
+        raise CapabilityError(
+            f"cannot verify directory isolation for {what}: {exc}"
+        ) from exc
+    mode = st.st_mode
+    if not (mode & (stat_mod.S_IWGRP | stat_mod.S_IWOTH)):
+        return
+    sticky = bool(mode & stat_mod.S_ISVTX)
+    if sticky and st.st_uid == os.geteuid():
+        return
+    raise CapabilityError(
+        f"refusing to mutate in {what}: the directory is writable by other "
+        f"principals (mode {stat_mod.S_IMODE(mode):04o}) and is not a "
+        f"sticky directory owned by this process; entries here could be "
+        f"substituted by another principal. Use a sandbox directory that is "
+        f"not group/other-writable (0755 or 0700 owned by the Arion UID)."
+    )
+
+
+def open_contained_parent(
+    root,
+    rel_parts: Sequence[str],
+    *,
+    create: bool,
+    root_identity: Optional[Tuple[int, int]] = None,
+    require_isolation: bool = True,
+) -> Tuple[int, Optional[str]]:
+    """Open the parent directory of ``rel_parts`` under ``root``, no-follow.
+
+    Returns ``(parent_dir_fd, leaf_name)``; the caller owns the descriptor
+    and must close it.  ``leaf_name`` is the final component (never opened
+    here).  With ``create=True`` missing intermediate directories are
+    created (mode 0o755); every created *and* existing component is then
+    re-opened with ``O_NOFOLLOW | O_DIRECTORY`` so a symlinked or
+    file-substituted component is refused, never followed.
+
+    When ``root_identity`` (pinned at capability construction via
+    ``root_identity()``) is given, the root opened here is fstat-verified
+    against it (issue #23 F05): a root name replaced between operations -
+    or a root path redirected through a swapped ANCESTOR - lands on a
+    different inode and is refused before any traversal.  Residual
+    boundary: a mount-capable attacker forging (st_dev, st_ino) is out of
+    threat model; same-user name substitution is caught.
+
+    ``require_isolation`` (default True) makes every directory on the walk
+    (root, intermediates, parent) satisfy ``require_isolated_directory``:
+    MUTATING operations never run in a directory other principals can
+    write to.  A READ caller passes False - a read never creates, renames
+    or unlinks an entry, so directory writability cannot redirect it and
+    the no-follow walk is the whole guarantee.
+    """
+    require_secure_primitives()
+    parts = tuple(rel_parts)
+    if not parts:
+        raise CapabilityError("empty filesystem target; refusing to act")
+    split_rooted(parts)
+    fd = _walk_components(
+        root, parts[:-1], create=create, root_identity=root_identity,
+        require_isolation=require_isolation,
+    )
     return fd, parts[-1]
+
+
+def open_contained_directory(
+    root,
+    rel_parts: Sequence[str],
+    *,
+    root_identity: Optional[Tuple[int, int]] = None,
+) -> int:
+    """Open the directory named by ``rel_parts`` under ``root``, no-follow.
+
+    Read-side counterpart of ``open_contained_parent``: EVERY component
+    (including the last) is opened as a directory, one descriptor-relative
+    ``O_NOFOLLOW | O_DIRECTORY`` open at a time, so a component swapped for
+    a symlink after validation is refused instead of followed.  ``()``
+    (the root itself) is valid and returns a descriptor on the pinned
+    root.  The caller owns and must close the descriptor.
+
+    No isolation requirement is imposed here: a read never creates,
+    renames or unlinks an entry, so directory writability by other
+    principals cannot redirect it - the no-follow walk is the guarantee.
+    """
+    require_secure_primitives()
+    parts = tuple(rel_parts)
+    split_rooted(parts)
+    return _walk_components(
+        root, parts, create=False, root_identity=root_identity,
+        require_isolation=False,
+    )
+
 
 
 def normalize_rel_parts(rel: str) -> tuple[str, ...]:
@@ -454,12 +601,28 @@ def unlink_if_identity(
     4. only the created entry is deleted (at the tomb name).
 
     Documented residual (NOT claimed away): the final unlink in step 4 is
-    name-based; a same-user attacker substituting the unpredictable tomb
-    name in that exact window can have their entry removed.  The window is
-    two syscalls on a name invented after the take; deployments requiring
-    a hard guarantee must isolate the directory (separate uid / 0700
-    ownership - the enforceable ownership assumption).  Returns True when
-    the created entry was removed.
+    name-based; POSIX has no inode-conditional unlink, so a process able
+    to write to the parent directory can substitute the unpredictable tomb
+    name in that exact window and have ITS entry removed by our unlink.
+
+    What that residual is and is not (issue #22 residual-risk item 3):
+
+    * It is confined to the held parent directory: the unlink is
+      ``dir_fd``-relative, so no entry outside that directory can ever be
+      removed by it.
+    * It grants NO new capability to the actor that can exploit it.  An
+      actor that can create/rename entries in a directory can already
+      unlink any entry in that directory directly.  The window only lets
+      it delete an entry it already had the power to delete.
+    * It is NOT closed by mode 0700.  0700 excludes other UIDs; it does
+      not isolate a second process running under the SAME UID, which is
+      the actor this boundary already treats as in-model.
+    * What IS enforced: ``require_isolated_directory`` refuses to mutate
+      in any directory (root, intermediate, parent) that other principals
+      can write to, unless it is a sticky directory owned by this UID.
+      So a different-UID principal cannot reach the window at all.
+
+    Returns True when the created entry was removed.
     """
     tomb = f".{name}.{os.urandom(8).hex()}.arion-unlink-tmp"
     try:
