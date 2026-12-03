@@ -15,15 +15,25 @@ make it effectively MANDATORY for any planned step. That is fail-closed by
 design: an implicit "the whole sandbox" resource is exactly what resource-aware
 authorization exists to prevent. A plan must name the directory it searches.
 
-F05 boundary statement (issue #23 fifth pass): this capability is
-PATH-BASED (``Path.resolve`` containment + check-then-use), NOT
-descriptor-relative under the ``dirfs`` pinned-root/no-follow boundary -
-it does not share the dirfs root-identity/component-substitution
-guarantees (residual same-user window explicitly outside F05).  What IS
-enforced: exact-``.git`` path components are refused as search targets and
-all results whose paths contain a ``.git`` component (lexical or
-resolved-through-symlink) are filtered out - repository metadata is never
-enumerated here; ``.gitmodules`` and ordinary names stay searchable.
+Boundary statement (issue #22 residual-risk item 1): this capability is
+PATH-BASED (``Path.resolve`` containment + ``rglob``), NOT descriptor-
+relative under the ``dirfs`` pinned-root/no-follow boundary, and it does
+not share the dirfs root-identity/component-substitution guarantees.  It
+is deliberately NOT part of the read/list race fix because its exposure is
+different in kind: it returns NAMES and resolved paths only - never file
+content - ``rglob`` does not descend into symlinked directories, and every
+result is re-resolved and excluded unless ``resolve()`` stays inside the
+root.  Outside content therefore cannot be returned.  The residual here is
+in-root substitution (an authorized directory serving different in-root
+names at enumeration time), which is not a sandbox escape; a subsequent
+read of any returned name is contained by the descriptor walk in
+``filesystem.read``.  What IS enforced: ``.git`` path components
+(case-folded) are refused as search targets and all results whose paths
+contain a ``.git`` component (lexical or resolved-through-symlink) are
+filtered out - repository metadata is never enumerated here;
+``.gitmodules`` and ordinary names stay searchable.  Hard-link aliases are
+invisible to a name-only search; reading one is refused by
+``filesystem.read``.
 """
 from __future__ import annotations
 from pathlib import Path, PurePosixPath
