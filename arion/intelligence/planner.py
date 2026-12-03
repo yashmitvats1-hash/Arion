@@ -76,28 +76,42 @@ _FILENAME_TOKEN = re.compile(r"\.\w+$")
 # sentence is treated as a noun/modifier ("show the change log") and does not
 # refuse an inspection goal.
 _IMPERATIVE_TRIGGERS = frozenset({
-    "and", "then", "also", "please", "to", "you", "must", "should", "will",
+    "and", "then", "also", "please", "to", "must", "should", "will",
     "can", "could", "would", "after", "before", "finally", "next", "first",
-    "second", "be", "been", "is", "are", "was", "were", "not", "never",
-    "do", "dont", "don't", "now",
+    "second", "not", "never", "do", "dont", "don't", "now",
+})
+
+# "... be deleted", "was moved": a passive request.  A passive verb in a
+# sentence that already contains a read-intent word describes a past event
+# instead ("what has been changed", "tell me which files were deleted").
+_COPULA_TRIGGERS = frozenset({"be", "been", "is", "are", "was", "were"})
+
+# "can you delete ..." - "you" only introduces a request after a modal.
+_MODALS_BEFORE_YOU = frozenset({
+    "can", "could", "would", "will", "should", "must", "do", "dont", "don't",
 })
 
 
-def _prose_words(text: str) -> list[str]:
-    """Lower-cased goal words that are NOT path/URL/filename tokens.
+def _prose_tokens(text: str) -> list[tuple[str, bool]]:
+    """(token, clause_initial) for the goal words that are NOT identifiers.
 
     ``post-processing.md`` and ``https://host/path`` are identifiers, not
-    requests; only the prose around them is classified.
+    requests; only the prose around them is classified.  A token is
+    clause-initial when it is the first token or follows a token ending in a
+    comma/semicolon ("read notes.txt, delete it").
     """
-    words: list[str] = []
-    for raw in re.split(r"\s+", text):
+    out: list[tuple[str, bool]] = []
+    previous_raw = ""
+    for index, raw in enumerate(re.split(r"\s+", text)):
         token = raw.strip(".,;:!?\"'()[]{}").lower()
         if not token:
             continue
+        clause_initial = index == 0 or previous_raw.rstrip("\"')\]}").endswith((",", ";"))
+        previous_raw = raw
         if "/" in token or "\\" in token or ":" in token or _FILENAME_TOKEN.search(token):
             continue
-        words.append(token)
-    return words
+        out.append((token, clause_initial))
+    return out
 
 
 def _verb_forms(token: str) -> set[str]:
@@ -123,32 +137,65 @@ def _verb_forms(token: str) -> set[str]:
     return forms
 
 
+def requested_effects(goal_description: str, vocabulary) -> list[str]:
+    """The effects from ``vocabulary`` that a goal REQUESTS, in prose order.
+
+    A verb is read as a request when it stands in imperative position:
+
+    - the first prose word, or the first word of a clause in base form
+      ("read notes.txt, delete it");
+    - after a request trigger ("and", "please", "to", a modal, ...);
+    - after a modal + "you" ("can you delete ...");
+    - after a copula ("be deleted", "was moved") unless a read-intent word
+      came earlier in the sentence ("what has been changed" is inspection).
+
+    A verb anywhere else is a noun/modifier ("show the change log", "the
+    report, updated last week") and is not a request.  Path/URL/filename
+    tokens are never read as requests, and an explicitly read-shaped
+    git-history goal ("show the last merge commit") is inspection.
+    """
+    text = goal_description.lower().strip()
+    tokens = _prose_tokens(text)
+    words = [token for token, _ in tokens]
+    if (DeterministicPlanner._is_git_goal(text)
+            and any(w in _READ_INTENT_VERBS for w in words)):
+        return []
+    found: list[str] = []
+    for index, (word, clause_initial) in enumerate(tokens):
+        form: str | None = None
+        if index == 0 or (clause_initial and word in vocabulary):
+            form = word if word in vocabulary else None
+        if form is None and index > 0:
+            previous = words[index - 1]
+            before_previous = words[index - 2] if index >= 2 else ""
+            if previous in _COPULA_TRIGGERS:
+                if any(w in _READ_INTENT_VERBS for w in words[:index]):
+                    continue  # descriptive passive, not a request
+            elif previous == "you":
+                if before_previous not in _MODALS_BEFORE_YOU:
+                    continue
+            elif previous not in _IMPERATIVE_TRIGGERS:
+                continue
+        if form is None:
+            for candidate in _verb_forms(word):
+                if candidate in vocabulary:
+                    form = candidate
+                    break
+        if form is not None and form not in found:
+            found.append(form)
+    return found
+
+
 def unsupported_intent(goal_description: str) -> str | None:
     """The unsupported effect a goal REQUESTS, or None.
-
-    Fail-closed for imperative phrasing: the first prose word, or any word
-    following a request trigger, is read as a requested effect.  A verb used
-    as a noun elsewhere in the sentence ("show the change log") is not a
-    request, and an explicitly read-shaped git-history goal ("show the last
-    merge commit") is inspection rather than a mutation request.
 
     Documented residual: a mutation expressed only as a bare noun phrase
     ("source.txt -> target.txt", "old.txt, gone") is not classified and still
     reaches the read fallback.  Closing that needs semantic understanding,
     which is what the model-backed planner is for (issue #22 F02).
     """
-    text = goal_description.lower().strip()
-    words = _prose_words(text)
-    for index, word in enumerate(words):
-        if index > 0 and words[index - 1] not in _IMPERATIVE_TRIGGERS:
-            continue
-        for form in _verb_forms(word):
-            if form in _UNSUPPORTED_EFFECT_VERBS:
-                if (DeterministicPlanner._is_git_goal(text)
-                        and any(w in _READ_INTENT_VERBS for w in words)):
-                    return None
-                return form
-    return None
+    found = requested_effects(goal_description, _UNSUPPORTED_EFFECT_VERBS)
+    return found[0] if found else None
 
 
 class DeterministicPlanner:

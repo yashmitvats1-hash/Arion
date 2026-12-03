@@ -11,7 +11,9 @@ with ADR-057 M3 fallback composition at the PLANNER layer:
         -> DeterministicPlanner -> identical downstream pipeline
 
 The model proposes a structured plan; the PlanValidator validates it against
-the live capability registry; authorization happens later in the orchestrator.
+the live capability registry and `goal_coverage` checks that the plan can
+actually implement the goal (issue #22 F02); authorization happens later in
+the orchestrator.
 The planner NEVER grants permissions - it resolves scope/risk/side effects
 from the registry's ActionSpec metadata. Deterministic fallback produces a
 plan that enters the SAME engine pipeline (status normalization, immutable
@@ -49,6 +51,7 @@ from typing import Any
 
 from arion.capabilities.registry import CapabilityRegistry
 from arion.intelligence.errors import PlanValidationError, PlanningError
+from arion.intelligence.goal_coverage import check_goal_coverage
 from arion.intelligence.plan_schema import PlanSchema
 from arion.intelligence.plan_validator import PlanValidator
 from arion.intelligence.planner import DeterministicPlanner
@@ -127,6 +130,14 @@ class RealModelPlanner:
             try:
                 schema: PlanSchema = self.router.plan_structured(goal_description, catalog, router_context)
                 steps = PlanValidator(registry).validate(schema)
+                # F02: goal-level semantic validation.  Structural validity is
+                # not enough - a plan that performs no effect for a goal that
+                # requests one (a read for "rename a to b") must not be
+                # accepted as the goal's implementation.  Raises the typed
+                # capability_validation category, so it is reprompted within
+                # the semantic-retry budget and then falls back / fails
+                # durably exactly like any other validation failure.
+                check_goal_coverage(goal_description, steps, registry)
                 break
             except PlanningError as exc:
                 category = exc.category

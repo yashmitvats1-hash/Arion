@@ -52,6 +52,11 @@ def _registry(tmp_path):
     "the file should be deleted",
     "do not delete notes.txt",
     "copying a.txt to b.txt",
+    "can you delete old.txt",
+    "could you move a.txt to b.txt",
+    "after you read notes.txt, delete it",
+    "a.txt was renamed to b.txt",
+    "read notes.txt, delete it",
 ])
 def test_unsupported_intents_are_refused_by_the_planner(tmp_path, goal):
     planner = DeterministicPlanner()
@@ -106,6 +111,26 @@ def test_verbs_used_as_nouns_do_not_refuse_an_inspection_goal():
     assert unsupported_intent("change the log") == "change"
     assert unsupported_intent("update docs/updates.md") == "update"
     assert unsupported_intent("import the report") == "import"
+
+
+def test_descriptive_passives_and_questions_are_not_requests():
+    """A passive verb in a sentence that already contains a read-intent word
+    describes a past event; "you" only introduces a request after a modal."""
+    assert unsupported_intent("what has been changed in notes.txt") is None
+    assert unsupported_intent("which files were deleted") is None
+    assert unsupported_intent("tell me which files were renamed") is None
+    assert unsupported_intent("what did you send") is None
+    assert unsupported_intent("show the files that were deleted") is None
+    # a clause-initial PARTICIPLE is a modifier, a clause-initial BASE FORM is
+    # a second imperative
+    assert unsupported_intent("summarize the report, updated last week") is None
+    assert unsupported_intent("show the latest commit, merged yesterday") is None
+    assert unsupported_intent("read notes.txt, delete it") == "delete"
+    assert unsupported_intent("after you read notes.txt, delete it") == "delete"
+    # the same constructions as requests are refused
+    assert unsupported_intent("a.txt was renamed to b.txt") == "rename"
+    assert unsupported_intent("can you delete old.txt") == "delete"
+    assert unsupported_intent("after you read notes.txt, delete it") == "delete"
 
 
 def test_inflected_forms_are_recognised():

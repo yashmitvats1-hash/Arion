@@ -41,13 +41,13 @@ FIXED_GATES = [
     pytest.param(repro.write_temp_symlink, "F06", "approved writes must not follow a planted temp symlink outside the sandbox", id="F06-write-temp-symlink"),
     pytest.param(repro.crash_append_duplicate, "F10", "hard-crash resume must not duplicate a non-retry-safe append", id="F10-crash-append"),
     pytest.param(repro.deterministic_rename, "F01", "unsupported rename must not complete as a read", id="F01-deterministic-rename"),
+    pytest.param(repro.model_rename, "F02", "model-proposed read must not satisfy a rename goal", id="F02-model-rename"),
 ]
 
 # UNFIXED_GATES: strict expected failures for confirmed defects that are
 # still open (tracked by issue #22).  Not product passes; each must be
 # converted to an ordinary passing regression test by its own fix PR.
 UNFIXED_GATES = [
-    pytest.param(repro.model_rename, "F02", "model-proposed read must not satisfy a rename goal", id="F02-model-rename"),
     pytest.param(repro.memory_skip, "F03", "skipping a required read must not complete the goal", id="F03-memory-skip"),
     pytest.param(repro.http_500, "F04", "HTTP 500 must not verify as a successful fetch", id="F04-http-500"),
     pytest.param(repro.approval_payload_swap, "F07", "an approval must bind the write payload", id="F07-approval-payload"),
