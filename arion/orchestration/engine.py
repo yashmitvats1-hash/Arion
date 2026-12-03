@@ -24,6 +24,8 @@ Conceptual flow per task:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import threading as _threading
 from dataclasses import dataclass
@@ -5133,6 +5135,31 @@ class ArionEngine:
             return record
         return None
 
+    @staticmethod
+    def _params_digest(params: dict[str, Any]) -> str:
+        """Stable digest of the COMPLETE parameter set (issue #22 F07).
+
+        An approval authorizes one exact payload, not merely a capability and
+        a resource: a write of "APPROVED_PAYLOAD" must never authorize a write
+        of something else.  Only params the ActionSpec declares
+        security-relevant used to be bound, so `content` could be swapped
+        after approval and the step still resumed as approved.
+
+        The digest is a sha256 over a canonical JSON encoding, so no parameter
+        VALUE (which may be large or sensitive) is persisted in the approval
+        record.  Params that cannot be canonically encoded are UNBOUND: the
+        digest is unique per call, so it can never equal a stored digest and
+        no approval can be reused for them (fail closed).
+        """
+        try:
+            canonical = json.dumps(
+                params, sort_keys=True, separators=(",", ":"),
+                ensure_ascii=True, allow_nan=False,
+            )
+        except (TypeError, ValueError):
+            return f"unbound:{new_id('fp')}"
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
     def _authz_fingerprint_base(self, request: AuthorizationRequest) -> dict[str, Any]:
         fp: dict[str, Any] = {
             "capability": request.capability,
@@ -5152,14 +5179,19 @@ class ArionEngine:
         fp["security_relevant_params"] = {
             key: request.params.get(key) for key in srp if key in request.params
         }
+        # F07: bind the approval to the complete payload.  Any change to ANY
+        # parameter - declared security-relevant or not - changes the digest
+        # and forces a FRESH approval.
+        fp["params_digest"] = self._params_digest(request.params)
         return fp
 
     def _authz_fingerprint(self, request: AuthorizationRequest) -> dict[str, Any]:
         """Canonical approval fingerprint without persisting exact resource.
 
-        Exact-change detection uses the stable resource hash. Operational
-        parameters remain excluded unless the ActionSpec marks them security
-        relevant. See ADR-037.
+        Exact-change detection uses the stable resource hash plus a digest of
+        the complete parameter set (F07). No parameter value is persisted;
+        declared security-relevant params are also carried by value because
+        they are non-secret flags by contract. See ADR-037.
         """
         fp = self._authz_fingerprint_base(request)
         presentation = present_resource(request.resource_kind, request.resource)

@@ -256,10 +256,14 @@ def approval_payload_swap(root):
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         final = engine.run_goal(goal.id)
         req = engine.approval_store.get_request(req.approval_id)
+        target = root / "sandbox" / "notes.txt"
+        # after a fix the substituted payload is never written: the file may
+        # not exist at all, which is itself the desired outcome.
+        content = target.read_text(encoding="utf-8") if target.exists() else None
         return {
-            "reproduced": _status(final.status) == "completed" and (root / "sandbox" / "notes.txt").read_text() == "SUBSTITUTED_PAYLOAD",
+            "reproduced": _status(final.status) == "completed" and content == "SUBSTITUTED_PAYLOAD",
             "goal_status": _status(final.status),
-            "file_content": (root / "sandbox" / "notes.txt").read_text(),
+            "file_content": content,
             "fingerprint_unchanged": before == req.fingerprint,
             "approval_params_keys": req.params_keys,
             "approval_count": len(engine.approval_store.list_requests()),
