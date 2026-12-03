@@ -40,6 +40,7 @@ import pytest
 from arion.capabilities import dirfs
 from arion.capabilities.append import FilesystemAppendCapability
 from arion.capabilities.filesystem import FilesystemReadCapability
+from arion.capabilities.git import GitLogCapability
 from arion.capabilities.registry import CapabilityError
 from arion.capabilities.write import FilesystemWriteCapability
 
@@ -132,6 +133,29 @@ def test_read_and_list_do_not_require_directory_isolation(tmp_path):
     cap = FilesystemReadCapability(sb)
     assert cap.execute("read", {"path": "note.txt"})["content"] == "hello"
     assert {e["name"] for e in cap.execute("list", {"path": "."})["entries"]} == {"note.txt"}
+
+
+def test_git_log_is_read_only_and_does_not_require_directory_isolation(tmp_path):
+    """Same scope pin for the other read-only capability that uses the
+    descriptor walk: ``git.log`` reads history in a group/other-writable
+    repository (it mutates nothing), while a write in the same directory is
+    refused."""
+    sb = _sandbox(tmp_path)
+    git = sb / ".git"
+    (git / "logs").mkdir(parents=True)
+    (git / "refs" / "heads").mkdir(parents=True)
+    (git / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    (git / "logs" / "HEAD").write_text(
+        "0" * 40 + " " + "a" * 40 + " Dev <dev@example.invalid> 1700000000 +0000\tcommit: init\n",
+        encoding="utf-8",
+    )
+    (git / "refs" / "heads" / "main").write_text("a" * 40 + "\n", encoding="utf-8")
+    os.chmod(sb, 0o777)
+    gcap = GitLogCapability(sb)
+    assert gcap.execute("log", {"repo": "."})["commits"]
+    wcap = FilesystemWriteCapability(sb)
+    with pytest.raises(CapabilityError, match="writable by other principals"):
+        wcap.execute("write", {"path": "out.txt", "content": "x"})
 
 
 # --------------------------------------------------------------------------
