@@ -507,7 +507,8 @@ none of the earlier matrices was re-run against the new heads except
 ### 11.1 `37d122c8@0ba6b8e` — the fix candidate · **KEEP the 11-file spine delta as the base of the fix; DISCARD the rest of the branch; REVISE before it lands**
 
 Independent validation is in `round-2.2-reproduction.md` §6: **16 of 23**
-gates closed (PR #30 closes 11), six and a half still open, and the 11-file
+gates closed (PR #30 closes 11), seven not closed — five real gaps, one partly
+closed (case 10), one expectation this oracle had to invert — and the 11-file
 spine delta applies cleanly to `main@77dad38`, where the whole of `main`'s
 suite passes with it.
 
