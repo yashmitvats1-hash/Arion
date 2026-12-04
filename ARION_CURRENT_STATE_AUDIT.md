@@ -10,6 +10,69 @@ source revision is named.
 
 ---
 
+## Update — state of this branch after the remediation work (2026-12-03)
+
+Everything from section 1 down is the audit snapshot, taken before any fix, and
+is left as written. This section records what changed on
+`arena/851b650e-arion` afterwards.
+
+| Item | Snapshot | Now |
+| --- | --- | --- |
+| F01, F02, F03, F04, F07, F08, F09, F11, F12 | open (reproduced) | fixed; each strict xfail is now an ordinary passing test |
+| F05, F06, F10 | fixed by PR #25 (the working base) | unchanged; F10's crash windows additionally verified in `F10_CRASH_RECOVERY_VERIFICATION.md` (`795894b`) |
+| R1, R2, R3 | open | contained on this branch (see `RESIDUAL_RISK_DISPOSITION.md`) |
+| R4 | open | still open: accepted boundary, with the inode-reuse caveat |
+| Issue #22 item 6 (test reliability) | open | the observed wall-clock concurrency threshold replaced by barrier/overlap evidence (`8e4fb5e`) |
+| Learning | no experiment / independent evaluation / candidate-vs-verified / correction loop | unchanged in code; `CONTINUOUS_LEARNING_DESIGN.md` is a design proposal only |
+
+One commit per finding: F01 `44e271a`, F02 `5e8203d`, F03 `4773ab3`,
+F04 `c8af969`, F07 `eb00517`, F08 `e598888`, F09 `cc32f4c`, F11 `81ffe06`,
+F12 `52c14a2`. `UNFIXED_GATES` in `tests/test_issue18_audit_regressions.py` is
+empty.
+
+Focused regression tests, run against the pre-fix tree (failed / passed):
+
+| Finding | Test file | Pre-fix result |
+| --- | --- | --- |
+| F01 | `tests/test_f01_unsupported_intents.py` (39) | does not import on the pre-fix tree (`unsupported_intent` does not exist); the behavioural evidence is the repro case `deterministic_rename`, which reproduced at the session baseline and reports `reproduced: false` now |
+| F02 | `tests/test_f02_goal_plan_coverage.py` (32) | 13 failed / 14 passed (27 tests at the time of the check) |
+| F03 | `tests/test_f03_skipped_work.py` (18) | 12 failed / 6 passed |
+| F04 | `tests/test_f04_http_status_verification.py` (31) | 22 failed / 9 passed |
+| F07 | `tests/test_f07_approval_payload_binding.py` (31) | 26 failed / 5 passed |
+| F08 | `tests/test_f08_redirect_policy_boundary.py` (14) | 11 failed / 3 passed |
+| F09 | `tests/test_f09_provider_bounded_read.py` (18) | 8 failed / 10 passed |
+| F11 | `tests/test_f11_closed_declaration_taxonomy.py` (70) | 54 failed / 16 passed, with the taxonomy guard disabled in a scratch copy |
+| F12 | `tests/test_f12_finite_observation_contract.py` (25) | 18 failed / 7 passed, with the finiteness guard disabled in a scratch copy |
+| F10 | `tests/test_f10_crash_recovery_verification.py` (30) | 9 failed / 21 passed |
+
+Clean-environment run at `c4619b1` (fresh clone of the pushed branch, fresh
+virtualenv, Python 3.11.2, pytest 9.2.0): **2577 collected, 2574 passed,
+3 skipped, 0 failed, 0 errors, 0 xfailed, exit 0** (232.28 s). The repro
+harness reports 0 of 12 cases reproduced; the controls reject 10 of 10; all 21
+demo scripts exit 0. The only commit after `c4619b1` adds this section and the
+evidence files, and changes no code. Details:
+`docs/agent_reports/evidence/issue22-clean-env-summary.txt`.
+
+The first clean-environment run, at `52c14a2`, caught two demo scripts that
+still asserted the pre-F03 behaviour (a goal whose required read was skipped
+by memory guidance was expected to be COMPLETED). They were corrected in
+`8fa9ca2`; the engine was not changed.
+
+Not changed by this session, and still outstanding:
+
+1. Independent review of PR #25 and of this branch. No PR has been approved or
+   merged by this session, and the issue #22 acceptance criterion "the
+   independent reviewer reproduces the original counterexample and confirms the
+   undesirable behaviour is no longer reachable" has not been exercised.
+2. No CI: the validated workflow text exists only in a PR #27 comment.
+3. The provenance question about `Claude Code` / Claude co-author trailers on
+   PR #25 commits.
+4. R4 (cleanup tomb-name race).
+5. M9-B.3 (V1 -> A1 -> R1 -> L1 -> V2 -> C1 -> T1) is not started; issue #22
+   sequences it after this gate is reviewed.
+
+---
+
 ## 1. Repository state (verified this session)
 
 | Item | Value | How verified |
@@ -171,6 +234,6 @@ python3 -m venv .venv
 .venv/bin/python -m pip install "pytest==9.2.0" "setuptools>=68" wheel
 .venv/bin/python -m pip install --editable . --no-deps --no-build-isolation
 .venv/bin/python -m pytest -ra -p no:cacheprovider
-.venv/bin/python scripts/audit_issue18_repro.py      # exit 1 while defects remain
+.venv/bin/python scripts/audit_issue18_repro.py      # exit 0 = every selected case still reproduces the defect
 .venv/bin/python scripts/audit_issue18_controls.py   # exit 0
 ```
