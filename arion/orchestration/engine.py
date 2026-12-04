@@ -98,6 +98,7 @@ from arion.state.models import (
 from arion.state.outcome import (
     TaskOutcome,
     describe_unsatisfied,
+    is_in_doubt,
     step_outcome,
     task_outcome,
     task_succeeded,
@@ -417,6 +418,138 @@ class ArionEngine:
             "recovery_fenced": True,
         })
         return True
+
+    # ------------------------------------------------------------------ #
+    # R22-C08: interrupted-step recovery (crash consistency)
+    # ------------------------------------------------------------------ #
+
+    def _recover_interrupted_steps(self, task: Task) -> bool:
+        """Resolve steps a crashed process left durably RUNNING.
+
+        Contract (safe by construction, no new authority):
+
+        * A RUNNING step is never evidence of success. It is resolved into one
+          of exactly two states, chosen by the ACTION's declared execution
+          semantics - never by a heuristic and never by optimism:
+            1. RETRY   - the action declares retry_safe AND idempotent AND a
+                         read-only (or effect-free) side effect, so re-executing
+                         cannot change the world twice. The step returns to
+                         PENDING and is dispatched normally (live authorization,
+                         approval, locks and verification all re-run).
+            2. IN DOUBT - anything else, including an UNKNOWN capability/action
+                         (the registry cannot vouch for it). The step becomes a
+                         durable failure with an explicit in-doubt reason, and a
+                         recovery record is committed where a registry exists,
+                         so no retry can silently re-apply an ambiguous mutation.
+        * Recovery never executes anything itself, never authorizes anything,
+          and never advances the task to a terminal success.
+
+        Returns True when the task became TERMINAL (in doubt) and the caller
+        must stop; False when the caller may continue dispatching (retry-safe
+        steps were returned to PENDING and go through the full per-step
+        pipeline again).
+        """
+        interrupted = [st for st in task.steps if st.status == StepStatus.RUNNING]
+        if not interrupted:
+            return False
+        recovered = 0
+        for step in interrupted:
+            spec = None
+            try:
+                spec = self.registry.action_spec(step.capability, step.action)
+            except Exception:
+                spec = None
+            retryable = bool(
+                spec is not None
+                and getattr(spec, "retry_safe", False)
+                and getattr(spec, "idempotent", False)
+                and getattr(spec, "side_effects", None) in ("none", "read_only")
+            )
+            if retryable:
+                step.status = StepStatus.PENDING
+                step.error = None
+                step.result = None
+                # The interrupted attempt produced no outcome at all, so it must
+                # not consume the retry budget: otherwise a crash would turn a
+                # max_attempts=1 retry-safe action into a fabricated failure
+                # ("step failed" without ever being executed to completion).
+                interrupted_attempts = step.attempts
+                step.attempts = max(0, step.attempts - 1)
+                step.guidance.append({
+                    "category": "interrupted_retry",
+                    "reason": "process interrupted while this step was RUNNING; "
+                              "action is retry-safe and idempotent",
+                    "attempts_preserved": step.attempts,
+                    "attempts_refunded": interrupted_attempts - step.attempts,
+                })
+                recovered += 1
+                self._emit(
+                    "step.recovered",
+                    task_id=task.id,
+                    step_id=_step_id(step),
+                    detail={
+                        "step_index": step.index,
+                        "decision": "retry",
+                        "action": f"{step.capability}.{step.action}",
+                        "retry_safe": True,
+                        "attempts": step.attempts,
+                    },
+                )
+                continue
+
+            # Unknown or ambiguous effect: preserve the in-doubt fence.
+            step.status = StepStatus.FAILED
+            step.result = None
+            step.error = (
+                "in doubt: process interrupted while this step was RUNNING and "
+                "the action is not retry-safe/idempotent; recovery required"
+            )
+            self._emit(
+                "step.recovered",
+                task_id=task.id,
+                step_id=_step_id(step),
+                success=False,
+                detail={
+                    "step_index": step.index,
+                    "decision": "in_doubt",
+                    "action": f"{step.capability}.{step.action}",
+                    "retry_safe": False,
+                    "reason": "unknown or non-idempotent effect",
+                },
+            )
+            if spec is not None and not retryable:
+                try:
+                    self._record_recovery_required(task, step, spec, step.error)
+                except Exception:
+                    pass
+
+        task.updated_at = utcnow()
+        in_doubt = [st for st in task.steps if st.status == StepStatus.FAILED
+                    and is_in_doubt(st.error)]
+        if in_doubt:
+            # The task is terminally fenced: a required effect may or may not
+            # have applied, so no further step may run and no success claim is
+            # possible. The canonical contract records it as a non-success.
+            # A recovery record may already have committed the failure
+            # transactionally, in which case the durable row wins and we only
+            # have to learn from it (never resurrect it).
+            try:
+                self.storage.save_task(task)
+            except TaskStateError:
+                pass
+            durable = self.storage.load_task(task.id)
+            if durable is not None and durable.status in TASK_TERMINAL_STATUSES:
+                self._record_memory(durable)
+                self._cancel_waiters_for_task(durable)
+                return True
+            self._finalize_task_outcome(task)
+            return True
+        if recovered:
+            task.status = TaskStatus.RUNNING
+        self.storage.save_task(task)
+        self._checkpoint(
+            task, reason=f"interrupted steps recovered (retry={recovered})")
+        return False
 
     def _record_recovery_required(self, task: Task, step: PlanStep, spec,
                                   reason: str) -> MutationRecovery | None:
@@ -2933,6 +3066,13 @@ class ArionEngine:
         if self._fence_task_on_open_recovery(task):
             return task
 
+        # R22-C08: resolve steps left RUNNING by a crash, from durable state.
+        # A durable RUNNING step proves the process died after dispatch; it
+        # proves nothing about whether the effect applied. Recovery therefore
+        # depends on the action's OWN execution semantics, never on optimism.
+        if self._recover_interrupted_steps(task):
+            return self.storage.load_task(task.id) or task
+
         if not task.steps:
             task = self._plan(task, goal_run_claim=goal_run_claim)
             if self._goal_is_paused(task):
@@ -4897,6 +5037,33 @@ class ArionEngine:
                 return
             step.attempts += 1
             step.status = StepStatus.RUNNING
+            # R22-C08 / issue-18 F10 (durable dispatch record). An external
+            # invocation whose effect cannot be repeated safely must be
+            # RECORDED as attempted before it is attempted, otherwise a crash
+            # inside capability.execute() leaves the durable row claiming the
+            # step never started - and restart would happily apply the
+            # non-idempotent effect a second time. Failing closed here (do not
+            # execute what we cannot durably record) keeps at-most-once
+            # dispatch for non-retry-safe actions. Retry-safe actions skip the
+            # extra write because repeating them is harmless by definition.
+            if not getattr(spec, "retry_safe", False):
+                try:
+                    self.storage.save_task(task)
+                except Exception as exc:  # noqa: BLE001 - fail closed below
+                    step.status = StepStatus.FAILED
+                    step.result = None
+                    step.error = sanitize_error_text(
+                        f"dispatch record could not be persisted; refusing to "
+                        f"execute a non-retry-safe action: {exc}",
+                        max_length=500,
+                    )
+                    self._emit(
+                        "error", task_id=task.id, step_id=_step_id(step),
+                        success=False,
+                        detail={"error": step.error,
+                                "category": "durable_dispatch"},
+                    )
+                    return
             if mutating:
                 self._emit("mutation.attempted", task_id=task.id, step_id=_step_id(step), detail={
                     "capability": getattr(capability, "name", step.capability),

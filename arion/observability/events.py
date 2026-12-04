@@ -76,6 +76,7 @@ EVENT_KINDS = (
     "planning.memory.transformation",
     "belief.derived",
     "step.skipped",
+    "step.recovered",
     "world.state.changed",
     "strategy.selected",
     "strategy.outcome",

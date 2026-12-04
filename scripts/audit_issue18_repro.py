@@ -348,9 +348,19 @@ def crash_append_duplicate(root):
         engine.run_goal(goal.id)
         req = engine.approval_store.list_requests()[0]
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
+    # The crash child runs OUTSIDE pytest, so it inherits neither rootdir nor
+    # conftest's sys.path insertion. Without an explicit PYTHONPATH the child
+    # dies with ModuleNotFoundError and `returncode != 86` would be read as
+    # "the defect did not reproduce" - a silent false green. The repo root is
+    # therefore handed to the child explicitly.
+    repo_root = str(Path(__file__).resolve().parents[1])
+    child_env = dict(os.environ)
+    child_env["PYTHONPATH"] = os.pathsep.join(
+        p for p in (repo_root, child_env.get("PYTHONPATH", "")) if p
+    )
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30,
+        capture_output=True, text=True, timeout=30, env=child_env,
     )
     after_crash = (sandbox / "journal.txt").read_text()
     if child.returncode != 86 or not (root / "crash-signal.txt").exists():

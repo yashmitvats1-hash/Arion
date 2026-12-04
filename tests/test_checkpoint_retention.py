@@ -217,6 +217,11 @@ class _SimulatedCrash(BaseException):
 class _DurableMutationCapability:
     name = "checkpoint.mutate"
     description = "append an index exactly once before checkpoint"
+    # This test double raises its simulated crash BEFORE applying the effect,
+    # so replaying the interrupted step is genuinely safe. It must therefore
+    # declare retry_safe=True: R22-C08 keeps the durable at-most-once dispatch
+    # record only for actions that are NOT retry-safe (see
+    # tests/test_r22_c08_interrupted_steps.py).
     actions = [ActionSpec(
         name="append",
         description="append index",
@@ -224,7 +229,7 @@ class _DurableMutationCapability:
         side_effects="mutating",
         reversible=False,
         idempotent=False,
-        retry_safe=False,
+        retry_safe=True,
         param_schema={"index": {"type": "integer", "required": True}},
     )]
 
