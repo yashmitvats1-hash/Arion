@@ -1803,7 +1803,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python scripts/demo_adr023_lock_fairness.py     # fair lock-wait queue demo A-E (offline)
 .venv/bin/arion locks waiters        # tasks waiting (bounded) on mutation locks (ADR-022/023)
 .venv/bin/arion locks queue <resource>  # durable FIFO wait queue for a resource (ADR-023)
-.venv/bin/python scripts/demo_resource_governor_resource_governor.py # resource governor demo A-G (offline)
+.venv/bin/python scripts/demo_resource_governor.py # resource governor demo A-G (offline)
 .venv/bin/python scripts/benchmark_agent11_resources.py   # cost/perf benchmarks (offline)
 .venv/bin/python -m pytest
 ```

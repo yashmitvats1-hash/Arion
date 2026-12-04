@@ -12,7 +12,7 @@ credentials (mission restrictions):
   F. local-only, no local model -> deterministic (never leaks to cloud)
   G. value/cost ranking         -> cheap high-value work runs first
 
-Run:  .venv/bin/python scripts/demo_resource_governor_resource_governor.py
+Run:  .venv/bin/python scripts/demo_resource_governor.py
 """
 
 from __future__ import annotations
