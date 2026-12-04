@@ -1,4 +1,4 @@
-"""ADR-064 D1/D10: ResourceGovernor end-to-end admission semantics.
+"""ADR-PENDING D1/D10: ResourceGovernor end-to-end admission semantics.
 
 Deterministic: fixed clocks, fixed prices, synthetic plans. No LLM, no
 network, no engine wiring (the governor is pure logic by design).

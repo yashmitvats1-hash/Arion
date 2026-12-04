@@ -614,6 +614,12 @@ def main() -> int:
     ap.add_argument("--quick", action="store_true",
                     help="smaller workload counts (smoke the harness)")
     ap.add_argument("--json", metavar="PATH", help="also dump raw results")
+    ap.add_argument("--seed", type=int, default=7,
+                    help="fixed RNG seed for the UNGUARDED simulated "
+                         "provider (default 7)")
+    ap.add_argument("--governed-seed", type=int, default=11,
+                    help="fixed RNG seed for the GOVERNED simulated "
+                         "provider (default 11)")
     args = ap.parse_args()
 
     if args.quick:
@@ -628,8 +634,9 @@ def main() -> int:
     levels: dict[str, str] = {}
     for name, spec in WORKLOADS.items():
         cost_cap, calls_cap = spec["budget"]
-        u = run_workload_unguarded(dict(spec))
-        g_res = run_workload_governed(dict(spec), cost_cap, calls_cap)
+        u = run_workload_unguarded(dict(spec), seed=args.seed)
+        g_res = run_workload_governed(dict(spec), cost_cap, calls_cap,
+                                      seed=args.governed_seed)
         levels[name] = g_res.final_level
         u.name, g_res.name = name, name
         results[name] = {"unguarded": u.summarize(),
@@ -676,8 +683,9 @@ def main() -> int:
                "dollars. Read governed $0.0000 rows as 'hardware-backed, "
                "no API spend', not 'free lunch'.")
     out.append("- No network, no credentials, no purchases (Agent-11 "
-               "restrictions). Deterministic seeds: provider RNG 7/11, cache "
-               "distribution 42.")
+               "restrictions). Deterministic seeds: provider RNG "
+               f"{args.seed}/{args.governed_seed}, cache distribution 42 "
+               "(set via --seed / --governed-seed).")
     out.append("")
     out.append("## 1. Workload patterns: unguarded vs governed")
     out.append("")
@@ -725,6 +733,14 @@ def main() -> int:
 
     if args.json:
         Path(args.json).write_text(json.dumps({
+            "meta": {
+                "seed_unguarded": args.seed,
+                "seed_governed": args.governed_seed,
+                "cache_seed": 42,
+                "quick": bool(args.quick),
+                "generated_utc": time.strftime(
+                    "%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            },
             "workloads": results,
             "overhead": overhead,
             "cache": cache_bench,

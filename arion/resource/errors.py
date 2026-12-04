@@ -26,7 +26,7 @@ class BudgetExhaustedError(ResourceGovernorError):
     """A budget dimension's cap would be exceeded by the requested spend.
 
     Raised by the ledger on reserve/commit/record; never swallowed silently.
-    Callers that want graceful degradation catch this and degrade (ADR-064
+    Callers that want graceful degradation catch this and degrade (ADR-PENDING
     D6) - the governor itself never retries a refused spend.
     """
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ADR-064 demo: the Resource Governor under load (fully offline).
+"""ADR-PENDING demo: the Resource Governor under load (fully offline).
 
 Shows the complete decision surface without any model, network, or
 credentials (mission restrictions):
@@ -12,7 +12,7 @@ credentials (mission restrictions):
   F. local-only, no local model -> deterministic (never leaks to cloud)
   G. value/cost ranking         -> cheap high-value work runs first
 
-Run:  .venv/bin/python scripts/demo_adr064_resource_governor.py
+Run:  .venv/bin/python scripts/demo_resource_governor_resource_governor.py
 """
 
 from __future__ import annotations
@@ -80,7 +80,7 @@ def show(title: str, adm) -> None:
 
 def main() -> int:
     print("=" * 72)
-    print("ADR-064 Resource Governor demo (offline, deterministic)")
+    print("ADR-PENDING Resource Governor demo (offline, deterministic)")
     print("=" * 72)
 
     # A/B: healthy budgets, full routing power

@@ -1,4 +1,4 @@
-"""ADR-064 D10: value/cost ranking - deterministic order, aging, budget gate."""
+"""ADR-PENDING D10: value/cost ranking - deterministic order, aging, budget gate."""
 
 from __future__ import annotations
 

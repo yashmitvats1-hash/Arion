@@ -1,4 +1,4 @@
-"""ADR-064 D7: retry + experiment limits (bounded, deterministic, windowed)."""
+"""ADR-PENDING D7: retry + experiment limits (bounded, deterministic, windowed)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Graceful degradation under resource shortage (ADR-064 D9).
+"""Graceful degradation under resource shortage (ADR-PENDING D9).
 
 When budget pressure or system pressure rises, Arion must shed load in a
 PREDICTABLE order instead of falling over or silently burning money. The

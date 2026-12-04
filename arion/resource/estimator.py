@@ -1,4 +1,4 @@
-"""Task-level resource estimation (ADR-064 D3).
+"""Task-level resource estimation (ADR-PENDING D3).
 
 Purpose: BEFORE a plan runs, know its expected cost shape - model tokens,
 dollars, CPU seconds, storage, network - so the scheduler can admit, route,
@@ -397,7 +397,7 @@ def estimate_from_history(
 
 
 # --------------------------------------------------------------------------- #
-# Difficulty assessment (feeds adaptive model selection, ADR-064 D5)
+# Difficulty assessment (feeds adaptive model selection, ADR-PENDING D5)
 # --------------------------------------------------------------------------- #
 
 _HARD_KEYWORDS = ("design", "architect", "optimize", "refactor", "prove",

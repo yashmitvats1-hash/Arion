@@ -1,4 +1,4 @@
-"""ADR-064 D3: task-level resource estimation - deterministic shapes,
+"""ADR-PENDING D3: task-level resource estimation - deterministic shapes,
 conservative unknowns, history blending, difficulty bands."""
 
 from __future__ import annotations

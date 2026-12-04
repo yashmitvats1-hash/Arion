@@ -1,9 +1,25 @@
-# ADR-064 — Resource Governor: budgeting, estimation, adaptive model routing, graceful degradation
+# ADR-PENDING — Resource Governor: budgeting, estimation, adaptive model routing, graceful degradation
 
-- **Status:** Proposed — reference implementation landed with this ADR
-  (`arion/resource/`, 130 tests, `scripts/benchmark_agent11_resources.py`);
-  engine/CLI/storage integration is the follow-on milestone (D11).
-- **Date:** 2026-12-03
+> **NUMBERING NOTE (Round 3, 2026-12-04).** This document was provisionally
+> numbered **ADR-064** in Round 1. That number collides with
+> `ADR-064-in-doubt-mutation-fencing.md` on the Agent-1 integration branch
+> (PR #30), and the Round 3 directive requires ADR numbering to be resolved
+> through a documented **central decision**, not independently invented
+> numbers. The file is therefore renamed to `ADR-PENDING-…` and every
+> in-code reference reads "ADR-PENDING Dx" until the central registry
+> assigns the real number (mechanical renumber: one `sed` over
+> `arion/resource/`, `tests/test_resource_*`, `docs/`, `scripts/` — see
+> `docs/agent11-round3-resource-governor-validation.md` §Integration).
+> Decision identifiers (D1…D11) are stable and unaffected by renumbering.
+> Historical Agent-11 reports keep their original "ADR-064" mentions as
+> evidence of what was written at the time.
+
+- **Status:** Proposed — number pending central assignment; reference
+  implementation landed with this ADR (`arion/resource/`, 199 tests across
+  12 suites as of Round 3, `scripts/benchmark_agent11_resources.py`);
+  engine/CLI/storage integration is the follow-on milestone (D11) and is
+  explicitly NOT wired this round (Round 3 restriction).
+- **Date:** 2026-12-03 (renumber-pending revision 2026-12-04)
 - **Deciders:** Arena AI (engineering agent, Agent-11 mission:
   resource management and computational efficiency)
 - **Baseline:** `8e490ef` (main). Full suite green: 2,180 collected

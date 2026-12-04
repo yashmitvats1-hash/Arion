@@ -1,4 +1,4 @@
-"""Bounded caching for plans and derived results (ADR-064 D8).
+"""Bounded caching for plans and derived results (ADR-PENDING D8).
 
 Continuous operation repeats work: the same exploration goal, the same
 repository summary, the same reflection digest. Without a cache every

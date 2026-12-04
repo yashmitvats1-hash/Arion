@@ -1,5 +1,5 @@
 """ResourceGovernor: the facade tying budgets, estimates, routing, limits,
-caching and degradation into one admission decision (ADR-064 D1/D10).
+caching and degradation into one admission decision (ADR-PENDING D1/D10).
 
 One ``admit()`` call answers, for ONE candidate plan:
 
@@ -8,7 +8,7 @@ One ``admit()`` call answers, for ONE candidate plan:
 
 The governor never executes anything and never authorizes anything. It is
 the spending gate + routing advisor the engine/CLI consult BEFORE work is
-dispatched (integration plan: ADR-064 D11). Deterministic spine remains the
+dispatched (integration plan: ADR-PENDING D11). Deterministic spine remains the
 floor: every degraded route still produces a runnable plan.
 
 Usage sketch (integration milestone wires this into the engine):

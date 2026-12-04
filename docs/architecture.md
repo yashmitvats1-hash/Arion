@@ -1705,7 +1705,7 @@ deterministic path). 16 tests failed at `main`.
   baseline failures were resolved by a two-file fix; **no pre-existing test was
   modified**, and all 8 original `test_search.py` tests pass unchanged.
 
-## Resource governor: budgeting & computational efficiency (ADR-064, Agent-11)
+## Resource governor: budgeting & computational efficiency (ADR-PENDING, Agent-11)
 
 `arion/resource/` is a pure-logic **Resource Governor** (no I/O, no network,
 no credentials — mission-restricted) that answers, per candidate plan: *may
@@ -1741,7 +1741,7 @@ reservations, and why?* (bounded reason codes; never prompts or outputs).
 Status: reference implementation + 130 tests + offline benchmark harness
 (`scripts/benchmark_agent11_resources.py`: −96.7% simulated spend across five
 workload patterns, 88% planning-cache savings, ~0.1 ms/admission overhead).
-Engine/CLI/storage integration is the follow-on milestone (ADR-064 D11;
+Engine/CLI/storage integration is the follow-on milestone (ADR-PENDING D11;
 audit + roadmap: `docs/agent-11-resource-management-2026-12-03.md`).
 
 ## Security boundary (first slice)
@@ -1803,7 +1803,7 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/python scripts/demo_adr023_lock_fairness.py     # fair lock-wait queue demo A-E (offline)
 .venv/bin/arion locks waiters        # tasks waiting (bounded) on mutation locks (ADR-022/023)
 .venv/bin/arion locks queue <resource>  # durable FIFO wait queue for a resource (ADR-023)
-.venv/bin/python scripts/demo_adr064_resource_governor.py # resource governor demo A-G (offline)
+.venv/bin/python scripts/demo_resource_governor_resource_governor.py # resource governor demo A-G (offline)
 .venv/bin/python scripts/benchmark_agent11_resources.py   # cost/perf benchmarks (offline)
 .venv/bin/python -m pytest
 ```

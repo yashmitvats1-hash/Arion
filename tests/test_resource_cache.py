@@ -1,4 +1,4 @@
-"""ADR-064 D8: bounded TTL cache + fingerprinted planning cache."""
+"""ADR-PENDING D8: bounded TTL cache + fingerprinted planning cache."""
 
 from __future__ import annotations
 

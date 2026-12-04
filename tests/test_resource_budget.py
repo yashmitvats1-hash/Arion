@@ -1,4 +1,4 @@
-"""ADR-064 D2: budget ledger - caps, reservations, fail-closed accounting.
+"""ADR-PENDING D2: budget ledger - caps, reservations, fail-closed accounting.
 
 Deterministic; no LLM, no network, no sleeps beyond a bounded concurrency
 smoke test.

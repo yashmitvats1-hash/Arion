@@ -1,5 +1,5 @@
 """Budget dimensions, caps, reservations and the durable-safe ledger
-(ADR-064 D2).
+(ADR-PENDING D2).
 
 Model
 -----

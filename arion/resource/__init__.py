@@ -1,5 +1,5 @@
 """Resource Governor: budgeting, estimation, model routing and graceful
-degradation for continuous, resource-aware operation (ADR-064, Agent-11).
+degradation for continuous, resource-aware operation (ADR-PENDING, Agent-11).
 
 Design contract (mirrors ADR-024/026 authority rules):
 

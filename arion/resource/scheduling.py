@@ -1,4 +1,4 @@
-"""Value/cost-aware task ranking (ADR-064 D10, Agent-11 task 4).
+"""Value/cost-aware task ranking (ADR-PENDING D10, Agent-11 task 4).
 
 Continuous operation always has more candidate work than budget. This module
 ranks candidates by VALUE PER UNIT COST so the cheapest path to the most

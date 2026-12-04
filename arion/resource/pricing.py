@@ -1,4 +1,4 @@
-"""Static model pricing snapshot for BUDGET PLANNING ONLY (ADR-064 D4).
+"""Static model pricing snapshot for BUDGET PLANNING ONLY (ADR-PENDING D4).
 
 The governor needs *an* order-of-magnitude cost figure to schedule against;
 it must never need network access, credentials, or a live billing API to

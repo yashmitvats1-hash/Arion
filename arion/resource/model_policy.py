@@ -1,4 +1,4 @@
-"""Adaptive model selection and local/cloud placement (ADR-064 D5/D6).
+"""Adaptive model selection and local/cloud placement (ADR-PENDING D5/D6).
 
 The policy answers ONE question per task: *which model tier should do the
 cognitive work, given difficulty, budget pressure, and placement

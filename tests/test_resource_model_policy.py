@@ -1,4 +1,4 @@
-"""ADR-064 D5/D6: adaptive model selection + local/cloud placement."""
+"""ADR-PENDING D5/D6: adaptive model selection + local/cloud placement."""
 
 from __future__ import annotations
 

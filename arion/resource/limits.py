@@ -1,4 +1,4 @@
-"""Retry and repeated-experiment limits (ADR-064 D7).
+"""Retry and repeated-experiment limits (ADR-PENDING D7).
 
 Two distinct protections, both bounded and deterministic:
 

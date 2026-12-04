@@ -1,4 +1,4 @@
-"""ADR-064 D9: degradation levels, hysteresis, operator override."""
+"""ADR-PENDING D9: degradation levels, hysteresis, operator override."""
 
 from __future__ import annotations
 
