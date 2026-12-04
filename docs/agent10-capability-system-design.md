@@ -116,18 +116,18 @@ Other measured numbers at this commit:
 
 | # | Finding | Evidence | Consequence for this mission |
 |---|---|---|---|
-| **F1** | **There is no skill layer.** Nothing exists between "one tool action" and "one goal's plan". Plans are per-goal and per-version; they are not named, reusable, parameterised or testable objects. | `PlanStep` is the only step type; `Plan` is versioned per goal (ADR-016). No skill, workflow or procedure type exists in `arion/`. | The mission's central object must be created. §2, §3.3. |
-| **F2** | **No versioning.** The registry is keyed by name; `register()` overwrites. Measured: registering a second capability named `filesystem.read` whose `read` action declares `filesystem:write` replaced the original silently. | `registry.py:345` `self._caps[capability.name] = capability`; live run in Appendix A. | A tool can be swapped for a broader one with no version, event or approval. §4.3, B03. |
-| **F3** | **Declarations are mutable after admission.** Measured: setting `spec.required_scope`, `spec.risk` and `spec.side_effects` on an admitted `ActionSpec` changed what `action_spec()` returned. `ActionSpec` is not frozen and the registry stores the same object. | Live run in Appendix A; ADR-062 "Limitation — registration-scoped, not an immutability guarantee". | Any code holding a reference to a capability can rewrite the metadata authorization reads. §10 control 1, B04. |
-| **F4** | **No qualification gate for new capabilities.** Tests are the only gate, and they run in CI, not at registration. Nothing records *which* implementation was reviewed. | `bootstrap.py` registers unconditionally; no digest, ledger or report exists. | A tool can join the boundary with no evidence attached. §4.2, §6. |
-| **F5** | **Failure typing is inconsistent and thin.** Failures are a boolean (`retry_safe`) plus a free-text `step.error`. `filesystem.read`, `write`, `append`, `git.log` and `http.get` raise `CapabilityError`; `filesystem.search` raises bare `ValueError`, so its parameter errors reach the engine's "unexpected error" branch. Retries are immediate (no backoff) up to `max_attempts=2`. | `capabilities/search.py` (`raise ValueError`); `engine._execute_attempts` (`except CapabilityError` vs `except Exception`). | There is no vocabulary to plan recovery, to distinguish a transient failure from a contract violation, or to drive a circuit breaker. §8, B20. |
-| **F6** | **Parameter validation is shallow.** `PlanValidator._validate_params` checks `required` and `type` only. An unknown declared type is accepted (`_type_ok` returns `True`). `enum`, `min`, `max`, `pattern`, `maxLength` are not enforced. `filesystem.search` **clamps** `max_results` to 100 instead of refusing. | `plan_validator.py`; `search.py` (`max_results = 100` fallback). | A plan can believe it asked for something it did not get, and a manifest cannot express a real contract. §5.2, B09. |
-| **F7** | **No taint notion.** Plan params are opaque values. Nothing distinguishes a goal-supplied value from one that came out of a tool observation. | `PlanStep.params: dict[str, Any]`; no provenance on values. | Latent today (plans are built per goal); acute the moment a skill binds one step's output into the next step's input. §5.4, B08. |
-| **F8** | **Verification is shape-or-evidence only, and "unverifiable" is barely represented.** The episode records `unverifiable` only for a succeeded step with no policy (`memory/lifecycle.py`); ADR-060 D9's three-way classification is otherwise absent. There is no semantic postcondition. | `engine._verify`; `memory/lifecycle.py:103–121`. | Confidence and selection need a trustworthy success signal; "the tool returned" must never count as "the goal was achieved". §9.3, B12, B24. |
-| **F9** | **No capability confidence and no outcome-weighted selection.** `StrategySelector` chooses among 5 named strategies from beliefs, guidance and outcome history. `MemoryGuidance` is `avoid`/`prefer`/`informational`. Neither is a per-capability record of verified outcomes. | `cognition/strategy.py`; `memory/guidance.py`. | The mission's "capability confidence" has no substrate. §9. |
-| **F10** | **The model catalog has no envelope or version.** `capabilities_summary()` exposes name, description and full `ActionSpec` dicts — including `required_scope`, `risk` and `side_effects` — but nothing about bounds, versions or what a composite would need. | `registry.capabilities_summary()`; `model_planner.plan()` passes it as the catalog. | A planner cannot reason about "what would this need" or "which version". §5.6. |
-| **F11** | **Authority is one static policy object.** `ResourcePolicy` is constructed in `bootstrap` with fixed sets; `allowed_agents` defaults to `None` (any identity). There is no per-actor, per-tool, time-bounded or revocable grant record. | `bootstrap.py`; `authz.py:288`. | "Explicitly bounded" is true of the code but not recorded as an artifact an operator can review, expire or revoke. §10.3, B25. |
-| **F12** | **The event vocabulary has no lifecycle events.** Nothing is emitted for registration, version publication, deprecation, revocation, declaration drift, sandbox runs, or skill selection/promotion/suspension. | `observability/events.py` `EVENT_KINDS` (108 kinds). | An expansion system without lifecycle audit is indistinguishable from silent permission growth. §12.4. |
+| **RF1** | **There is no skill layer.** Nothing exists between "one tool action" and "one goal's plan". Plans are per-goal and per-version; they are not named, reusable, parameterised or testable objects. | `PlanStep` is the only step type; `Plan` is versioned per goal (ADR-016). No skill, workflow or procedure type exists in `arion/`. | The mission's central object must be created. §2, §3.3. |
+| **RF2** | **No versioning.** The registry is keyed by name; `register()` overwrites. Measured: registering a second capability named `filesystem.read` whose `read` action declares `filesystem:write` replaced the original silently. | `registry.py:345` `self._caps[capability.name] = capability`; live run in Appendix A. | A tool can be swapped for a broader one with no version, event or approval. §4.3, B03. |
+| **RF3** | **Declarations are mutable after admission.** Measured: setting `spec.required_scope`, `spec.risk` and `spec.side_effects` on an admitted `ActionSpec` changed what `action_spec()` returned. `ActionSpec` is not frozen and the registry stores the same object. | Live run in Appendix A; ADR-062 "Limitation — registration-scoped, not an immutability guarantee". | Any code holding a reference to a capability can rewrite the metadata authorization reads. §10 control 1, B04. |
+| **RF4** | **No qualification gate for new capabilities.** Tests are the only gate, and they run in CI, not at registration. Nothing records *which* implementation was reviewed. | `bootstrap.py` registers unconditionally; no digest, ledger or report exists. | A tool can join the boundary with no evidence attached. §4.2, §6. |
+| **RF5** | **Failure typing is inconsistent and thin.** Failures are a boolean (`retry_safe`) plus a free-text `step.error`. `filesystem.read`, `write`, `append`, `git.log` and `http.get` raise `CapabilityError`; `filesystem.search` raises bare `ValueError`, so its parameter errors reach the engine's "unexpected error" branch. Retries are immediate (no backoff) up to `max_attempts=2`. | `capabilities/search.py` (`raise ValueError`); `engine._execute_attempts` (`except CapabilityError` vs `except Exception`). | There is no vocabulary to plan recovery, to distinguish a transient failure from a contract violation, or to drive a circuit breaker. §8, B20. |
+| **RF6** | **Parameter validation is shallow.** `PlanValidator._validate_params` checks `required` and `type` only. An unknown declared type is accepted (`_type_ok` returns `True`). `enum`, `min`, `max`, `pattern`, `maxLength` are not enforced. `filesystem.search` **clamps** `max_results` to 100 instead of refusing. | `plan_validator.py`; `search.py` (`max_results = 100` fallback). | A plan can believe it asked for something it did not get, and a manifest cannot express a real contract. §5.2, B09. |
+| **RF7** | **No taint notion.** Plan params are opaque values. Nothing distinguishes a goal-supplied value from one that came out of a tool observation. | `PlanStep.params: dict[str, Any]`; no provenance on values. | Latent today (plans are built per goal); acute the moment a skill binds one step's output into the next step's input. §5.4, B08. |
+| **RF8** | **Verification is shape-or-evidence only, and "unverifiable" is barely represented.** The episode records `unverifiable` only for a succeeded step with no policy (`memory/lifecycle.py`); ADR-060 D9's three-way classification is otherwise absent. There is no semantic postcondition. | `engine._verify`; `memory/lifecycle.py:103–121`. | Confidence and selection need a trustworthy success signal; "the tool returned" must never count as "the goal was achieved". §9.3, B12, B24. |
+| **RF9** | **No capability confidence and no outcome-weighted selection.** `StrategySelector` chooses among 5 named strategies from beliefs, guidance and outcome history. `MemoryGuidance` is `avoid`/`prefer`/`informational`. Neither is a per-capability record of verified outcomes. | `cognition/strategy.py`; `memory/guidance.py`. | The mission's "capability confidence" has no substrate. §9. |
+| **RF10** | **The model catalog has no envelope or version.** `capabilities_summary()` exposes name, description and full `ActionSpec` dicts — including `required_scope`, `risk` and `side_effects` — but nothing about bounds, versions or what a composite would need. | `registry.capabilities_summary()`; `model_planner.plan()` passes it as the catalog. | A planner cannot reason about "what would this need" or "which version". §5.6. |
+| **RF11** | **Authority is one static policy object.** `ResourcePolicy` is constructed in `bootstrap` with fixed sets; `allowed_agents` defaults to `None` (any identity). There is no per-actor, per-tool, time-bounded or revocable grant record. | `bootstrap.py`; `authz.py:288`. | "Explicitly bounded" is true of the code but not recorded as an artifact an operator can review, expire or revoke. §10.3, B25. |
+| **RF12** | **The event vocabulary has no lifecycle events.** Nothing is emitted for registration, version publication, deprecation, revocation, declaration drift, sandbox runs, or skill selection/promotion/suspension. | `observability/events.py` `EVENT_KINDS` (108 kinds). | An expansion system without lifecycle audit is indistinguishable from silent permission growth. §12.4. |
 
 Two smaller observations that matter for the design:
 
@@ -144,6 +144,19 @@ Two smaller observations that matter for the design:
   declared `maxLength` (1 MB). The design keeps both bounds: model-proposed
   literals ≤ 2,000 chars; observation-derived bindings ≤ the tool's declared
   limit (§5.5).
+
+**Scope note (integration review, 2026-12-03).** The issue-18 adversarial
+audit (PR #21, same baseline) found two registry-contract defects this audit
+missed: **F11** — `CapabilityRegistry` validates names and scope but not the
+`risk` / `side_effects` vocabularies, so an unknown string fails open
+(`registry.py:299-327`; `is_mutating` is false for `"Mutating"`); and **F12**
+— `normalize_observation` serialises without `allow_nan=False`, so a tool
+returning `NaN` / `Infinity` is accepted and persisted
+(`observations.py:64`). Both are closed by this design: `risk` and
+`side_effects` are closed enums in `common.schema.json` (§3.2) and the
+observation contract is finite JSON (§5.7 R3). They are recorded here so the
+gap in this audit is not lost. To keep the two audits apart, the findings
+below are numbered **RF1–RF12**; `F01`–`F12` always means the issue-18 audit.
 
 ### 1.4 Properties the design must preserve
 
@@ -193,13 +206,13 @@ Two consequences worth stating plainly:
 
 | This design | Arion today | Gap |
 |---|---|---|
-| Tool | `Capability` + `ActionSpec` in `CapabilityRegistry` | Needs manifest, version, digest, immutable snapshot (F2, F3, F4). |
-| Tool action | `ActionSpec` | Needs richer `param_schema` and declared bounds (F6). |
+| Tool | `Capability` + `ActionSpec` in `CapabilityRegistry` | Needs manifest, version, digest, immutable snapshot (RF2, RF3, RF4). |
+| Tool action | `ActionSpec` | Needs richer `param_schema` and declared bounds (RF6). |
 | Skill | — | New: `arion/skills/` (manifest, registry, expansion, selection). |
 | Workflow | `Goal` + `Plan` + `Task` (per run) | New: a template layer above `Goal`; the runtime machinery is reused unchanged. |
 | Learned procedure | `Episode` → `Reflection` → `MemoryGuidance` / procedural `Belief` | New: a deterministic miner that turns repeated verified patterns into *quarantined candidates*; the existing guidance loop is the evidence source, not the authority. |
-| Authority grant | `ResourcePolicy` constructed in `bootstrap` | New: a durable grant ledger compiled into a `ResourcePolicy` (F11). |
-| Qualification | tests | New: sandbox runner + report (F4). |
+| Authority grant | `ResourcePolicy` constructed in `bootstrap` | New: a durable grant ledger compiled into a `ResourcePolicy` (RF11). |
+| Qualification | tests | New: sandbox runner + report (RF4). |
 
 ### 2.4 The authority-flow invariant
 
@@ -396,7 +409,7 @@ evidence predicates over phase results), `durability` (`checkpoint`,
 
 Completion is evidence-based: a workflow is COMPLETED only when every predicate
 holds on the recorded observations. A predicate that cannot be evaluated is
-UNVERIFIABLE, which is not success (F8).
+UNVERIFIABLE, which is not success (RF8).
 
 ### 3.5 Learned-procedure record
 
@@ -609,7 +622,7 @@ enforcement (policy) and containment (capability) remain separate layers.
 | **L5** Plan bounds after expansion | ≤ `MAX_PLAN_STEPS` (100), ≤ `MAX_PARAMS_PER_STEP` (32), acyclic `depends_on`, every `goto` target exists, per-step observation budget ≤ tool `max_output_bytes` ≤ 8,000,000, per-step timeout ≤ tool `timeout_ms` | refusal — **never truncation** |
 | **L6** Verification normalization | existing ADR-060 D4/D5: registry default outranks the plan for mutations; missing/unknown policy for a mutation fails closed | `verification.refused` |
 
-L2 closes F6: an unknown declared type is refused at *registration* (the param
+L2 closes RF6: an unknown declared type is refused at *registration* (the param
 rule's `type` is a closed enum), and `max_results: 1000` is refused rather
 than clamped to 100. The capability's own defensive clamping stays as
 defence-in-depth, but the plan can no longer believe it asked for something it
@@ -694,6 +707,42 @@ The model remains an untrusted proposer. Validation (L0–L6), authorization and
 verification are unchanged in authority.
 
 ---
+
+### 5.7 Goal completion evidence
+
+Step verification answers "did this action return an acceptable
+observation?". It cannot answer "was the goal achieved?", and at `8e490ef`
+the second question is answered wrongly in three reproduced ways
+(Appendix A8):
+
+1. a step skipped from memory guidance leaves a task with no pending steps,
+   which the engine records as `completed` with zero capability executions;
+2. an unsupported intent (`rename a.txt to b.txt`) is planned as a read of
+   `a.txt` and completes with `b.txt` absent;
+3. an HTTP 500 satisfies `schema_keys[status, body]` and completes.
+
+A lexical goal-coverage gate (`arion/intelligence/goal_coverage.py` on
+`arena/851b650e-arion`) closes (2) for the verbs it knows. It is a necessary
+condition, not a boundary: `relocate a.txt to b.txt`, `turn a.txt into b.txt`
+and `wipe a.txt` still complete as reads (measured, Appendix A10).
+
+Rules:
+
+- **R1 — Skipped is not done.** A required step that was skipped leaves the
+  goal incomplete. A task with no verified-successful step never ends
+  `completed`; it ends `failed`, `blocked` or `abstained`.
+- **R2 — Completion needs evidence.** A goal completes only when every
+  required step is verified-successful *and* its declared completion evidence
+  evaluates true (the workflow `completion` predicates, §3.4). No declared
+  evidence means the goal cannot complete; `UNVERIFIABLE` is not success.
+- **R3 — Evidence is independent of the executor.** `write_verified` compares
+  the planned byte count with the number the capability reported; a capability
+  that reports the right count and writes nothing is validated `completed`
+  (measured, Appendix A8). A mutation is verified by a read-back performed by
+  the engine or by a second read-only capability, never by the mutator. The
+  observation contract is finite JSON: `NaN` / `Infinity` are rejected at L5.
+- **R4 — Lexical coverage is a filter.** Keep the goal-coverage check as an
+  intake refusal: it may refuse a plan, it may never authorise completion.
 
 ## 6. Sandbox testing of newly acquired skills — summary
 
@@ -815,7 +864,7 @@ keep pinning the old version for as long as that version remains registered.
   A source-level test forbids any other site from mapping an exception to a
   response.
 - `filesystem.search` raising `ValueError` where the others raise
-  `CapabilityError` (F5) is fixed by the tool contract: the registry wraps
+  `CapabilityError` (RF5) is fixed by the tool contract: the registry wraps
   every capability call so that a non-`CapabilityError` exception becomes
   `unknown` with the original type preserved in the event detail. A tool that
   wants a specific class must raise the typed error.
@@ -880,7 +929,7 @@ success ──▶ Episode ──▶ Reflection ──▶ guidance (prefer)
 ```
 
 - Only **verified** outcomes move confidence. An UNVERIFIABLE outcome
-  increments `unverifiable` and nothing else (F8, B24).
+  increments `unverifiable` and nothing else (RF8, B24).
 - A boundary violation adds a fixed beta penalty in addition to tripping the
   breaker, so a skill cannot recover confidence by accumulating ordinary
   successes.
@@ -984,26 +1033,55 @@ the plan's provenance, so "why this skill?" is answerable after the fact
 
 ---
 
+### 9.8 What may be written as success
+
+Selection reads memory; this section governs what memory is allowed to say.
+Measured at `8e490ef`: a task whose only step was skipped produces episode
+`completed`, reflection confidence `high`, `prefer` guidance "prior success",
+the beliefs "… is achievable" (0.675) and "Goal X is achievable with the
+current capability set" (0.9), and a `succeeded` strategy outcome; the next
+goal with the same description is planned as a skip again (Appendix A8). On
+the candidate remediation branch the goal is blocked and the strategy outcome
+disappears, but the episode, the `prefer` guidance and both beliefs are still
+written (Appendix A9).
+
+- **S1 — Outcome.** An episode is `completed` / `recovered` only if at least
+  one step is verified-successful and no required step was skipped; otherwise
+  `abstained` (a new `EPISODE_OUTCOMES` value) or `failed`.
+- **S2 — Derived success.** `prefer` guidance, "achievable" beliefs and
+  `succeeded` strategy outcomes derive only from such an episode.
+- **S3 — Verification summary.** It records `skipped` indices. A step whose
+  evidence policy was declared by neither the registry nor the plan
+  (`authority = historical_default`, the shape-only `non_empty` fallback) is
+  recorded under `unverifiable`, not `passed`. At `8e490ef` `unverifiable` is
+  structurally unreachable, because the engine always assigns that fallback.
+- **S4 — Attribution.** An `avoid` from a *failed* episode yields "X on R
+  fails (category)"; only a *denied* episode yields "not permitted by current
+  policy". `deriver.py` states this rule in its docstring and does not
+  implement it (measured: a missing file becomes a policy belief, A8).
+- **S5 — Confidence.** Only verified outcomes move it (§9.3); skipped and
+  unverifiable outcomes move nothing.
+
 ## 10. Preventing tools from silently expanding their own permissions
 
 ### 10.1 Threat model
 
 | # | Vector | Status today | Control |
 |---|---|---|---|
-| **V1** | Mutate an admitted declaration in place (scope, risk, side effects) | **Measured: possible.** `ActionSpec` is mutable; the registry stores the same object (F3) | C1, C14 |
-| **V2** | Re-register the same name with a broader declaration | **Measured: possible**, silently (F2) | C2, C9, C10 |
+| **V1** | Mutate an admitted declaration in place (scope, risk, side effects) | **Measured: possible.** `ActionSpec` is mutable; the registry stores the same object (RF3) | C1, C14 |
+| **V2** | Re-register the same name with a broader declaration | **Measured: possible**, silently (RF2) | C2, C9, C10 |
 | **V3** | Declare read-only, behave mutating | Not detectable at registration | C5, C6, C13 |
 | **V4** | Widen behaviour at runtime from a config file or environment variable | Unconstrained | C4, C5, C6 |
 | **V5** | Call another tool, or import the registry/engine/policy, to obtain authority the caller lacks | Not prevented | C4, C5, C7 |
 | **V6** | Ambient authority: credentials, environment, wall clock, network | Unconstrained | C4 |
 | **V7** | Import-time side effects | Unconstrained | C5 |
 | **V8** | Dynamic code: `eval`, `exec`, `compile`, dynamic `importlib`, dependency confusion | Unconstrained | C5 |
-| **V9** | Launder a target through an observation (taint) | Not modelled (F7) | C8 |
+| **V9** | Launder a target through an observation (taint) | Not modelled (RF7) | C8 |
 | **V10** | Change behaviour after registration (module edited on disk, hot reload) | Not detected | C1, C14 |
-| **V11** | A new tool version inherits the old version's approvals | No versions exist (F2) | C9, C10 |
+| **V11** | A new tool version inherits the old version's approvals | No versions exist (RF2) | C9, C10 |
 | **V12** | A skill or workflow widens the envelope by composition | No skills exist | C3, C12 |
 | **V13** | A learned procedure promotes itself | No procedures exist | C12, C13 |
-| **V14** | A candidate escapes the sandbox during qualification | No sandbox exists (F4) | C13 |
+| **V14** | A candidate escapes the sandbox during qualification | No sandbox exists (RF4) | C13 |
 
 ### 10.2 Controls
 
@@ -1138,6 +1216,12 @@ machine-readable: [`docs/schemas/agent10/benchmarks.json`](schemas/agent10/bench
 Every benchmark is deterministic and runs with no model and no network
 (ADR-008). Each names the failure it catches, the control it exercises, a
 target test module, and the phase that introduces it (§13.2).
+
+One cross-cutting gate sits outside B01–B25 because it defends the whole
+loop rather than one phase: `tests/test_no_false_success_invariant.py`
+asserts that skipped, denied, failed and unverified work never becomes
+validated success or reliable knowledge (task, goal, episode, guidance,
+belief, strategy outcome). Seven of its ten scenarios fail at `8e490ef`.
 
 ---
 
@@ -1326,18 +1410,24 @@ invalidates); lifecycle before recovery (recovery needs pinned versions);
 recovery before selection (confidence needs verified outcomes, which need the
 failure taxonomy).
 
-### 13.3 ADRs this design would require
+### 13.3 ADR candidates (unnumbered)
 
-| Candidate | Subject | Amends / extends |
+The central ADR registry assigns numbers; this design does not. Three other
+branches already carry a file named `ADR-064-*` for three unrelated subjects
+(in-doubt mutation fencing on PR #25 / #27, safe self-improvement on PR #28,
+resource governor on PR #29), so any number chosen here would be a guess.
+
+| # | Subject | Amends / extends |
 |---|---|---|
-| ADR-064 | Tool manifest; versioned immutable registry; snapshot authority | ADR-006, ADR-062 (closes its accepted limitation) |
-| ADR-065 | Skill layer: composition without authority; plan-time expansion; `PlanStep.kind` | ADR-004, ADR-011, ADR-016 |
-| ADR-066 | Binding grammar and taint rules | ADR-011, ADR-061 |
-| ADR-067 | Sandbox qualification, report binding, promotion gate | ADR-062 D2 (transit), ADR-008 |
-| ADR-068 | Failure taxonomy, recovery ladder, circuit breaker, bounded backoff | ADR-010, ADR-020 |
-| ADR-069 | Authority grants and the grant gate | ADR-009 |
-| ADR-070 | Skill selection, confidence, probation | ADR-013, ADR-015 |
-| ADR-071 | Pure tool family and the `transform:local` scope | ADR-006 |
+| 1 | Tool manifest; versioned immutable registry; snapshot authority | ADR-006, ADR-062 (closes its accepted limitation) |
+| 2 | Skill layer: composition without authority; plan-time expansion; `PlanStep.kind` | ADR-004, ADR-011, ADR-016 |
+| 3 | Binding grammar and taint rules | ADR-011, ADR-061 |
+| 4 | Sandbox qualification, report binding, promotion gate | ADR-062 D2 (transit), ADR-008 |
+| 5 | Failure taxonomy, recovery ladder, circuit breaker, bounded backoff | ADR-010, ADR-020 |
+| 6 | Authority grants and the grant gate | ADR-009 |
+| 7 | Skill selection, confidence, probation | ADR-013, ADR-015 |
+| 8 | Pure tool family and the `transform:local` scope | ADR-006 |
+| 9 | Success derivation: verified-successful steps, goal completion evidence, episode / guidance / belief / strategy-outcome write rules | ADR-013, ADR-014, ADR-015, ADR-060 |
 | — | Predicates influencing mutation verification | would amend ADR-060 D2; **not proposed** |
 
 ### 13.4 Explicit non-goals
@@ -1351,7 +1441,11 @@ failure taxonomy).
 - No scheduled or event triggers in v1 (`workflow.trigger.kind` is
   `const: manual`).
 - No skill nesting; no multi-agent delegation of authority.
-- No semantic postcondition DSL for mutation verification (ADR-060 D2 stands).
+- No general-purpose postcondition language. Goal completion evidence
+  (§5.7) is a bounded predicate set over observations and independent
+  read-backs, not arbitrary code; step-level mutation verification stays
+  evidence-based (ADR-060 D2) with the executor's self-report demoted to a
+  hint (R3).
 - No automatic promotion of learned procedures; no automatic migration
   between tool major versions.
 - No change to the default policy: `filesystem:write` and `http.get` stay
@@ -1369,6 +1463,10 @@ failure taxonomy).
 | Should `not_found` become a result rather than an error for read tools? | Proposed as the additive `outcome` vocabulary; each tool opts in; a behaviour change for a shipped tool needs its own decision. |
 | `transform:local` must be granted before any skill runs | Deliberate: the default policy is unchanged, so skills are inert until an operator grants the scope. |
 | The miner may propose uninteresting or over-general procedures | Quarantine + qualification + probation; rejection is cheap and audited. |
+| A lexical goal-coverage gate is bypassed by paraphrase (measured) | Intake filter only (§5.7 R4); completion requires evidence, never the absence of a known verb. |
+| Goal-level blocking alone leaves memory contaminated (measured) | §9.8 S1–S5 are write-side rules on the episode, guidance, belief and strategy-outcome paths; a goal blocker is not a substitute. |
+| Mutation verification trusts the executor (measured) | §5.7 R3: independent read-back; until then a buggy or hostile capability can be believed. |
+| `unverifiable` is unreachable, so "no evidence" is silently `non_empty` | §9.8 S3: the fallback is recorded as unverifiable, or the step is refused. |
 
 ---
 
@@ -1441,6 +1539,61 @@ than three episodes, a draft skill that is not `candidate`). One further case
 schema concern: it is refused by the binder (L4), because JSON Schema cannot
 express cross-field provenance.
 
+**A8. False success, reproduced independently at `8e490ef`** — real
+composition root (`build_engine`, memory and cognition on), one database per
+case, no model and no network. The permanent form is
+`tests/test_no_false_success_invariant.py`; the throw-away probe that produced
+the table is not committed.
+
+| Case | Result at `8e490ef` |
+|---|---|
+| read of a missing file, then the same goal again | cycle 1 `failed`; cycle 2 step `skipped`, 0 executions, task `completed`, goal `completed`, episode `completed` with `passed: []`, reflection `high`, guidance `prefer` "prior success", beliefs "… is achievable" (0.675) and "Goal 'read notes.txt' is achievable…" (0.9), strategy outcome `avoid_known_failures / succeeded` |
+| the same chain seeded by a policy denial | identical: a denial becomes `succeeded` in the next cycle |
+| `rename source.txt to target.txt` | planned as `filesystem.read.read source.txt`; goal `completed`; `target.txt` absent; episode `completed`; reflection `high`; `prefer` guidance; strategy `succeeded` |
+| a failed (not denied) read | belief "filesystem.read/read on 'notes.txt' is **not permitted by current policy**" (0.595) although no denial was recorded |
+| HTTP 500 through `FakeTransport` | `schema_keys[status, body]` passes; goal `completed`; `prefer` guidance for the URL; belief "http.get/get on '…' is achievable" |
+| a capability that reports `written: true, size: 14` and writes nothing | `write_verified` passes; task `completed`; `report.txt` absent |
+| a read-only action with no declared verification | engine applies `non_empty` with `authority: historical_default`; episode `passed: [0]`, `unverifiable: []` |
+| policy denial, single cycle (control) | task `failed`, episode `denied`, goal `active`, no success artifact — **holds** |
+| approval denial (control) | task `failed`, episode `denied` — **holds** |
+
+The retained artifacts are inputs to later decisions: both planners apply
+guidance at plan time, `StrategySelector.select` reads beliefs and outcome
+history, and episodes are retrieved into the planning context. In the
+scenarios measured the selected strategy *name* did not change, because the
+`avoid` guidance rule fires first; the decision the memory drives is the plan
+itself — the step is skipped and the goal is reported complete.
+
+**A9. The same invariant on the candidate remediation** — the test file run
+against `arena/851b650e-arion` @ `9589780` (tree extracted with
+`git archive`; nothing merged, nothing checked out):
+
+| Clause | `8e490ef` | `851b650e` |
+|---|---|---|
+| goal not completed | violated | **holds** (goal `blocked`, `work_skipped`) |
+| no `succeeded` strategy outcome | violated | **holds** |
+| task not `completed` without a verified step | violated | violated |
+| episode not `completed` without a verified step | violated | violated |
+| no `prefer` guidance without a verified step | violated | violated |
+| no "achievable" belief without a verified step | violated | violated |
+| rename postcondition | violated | **holds** for the known verbs |
+| HTTP error status | violated | **holds** |
+
+**A10. Paraphrase bypass of the lexical gate** — on `851b650e`: `rename`,
+`move` and `delete` are refused; `relocate source.txt to target.txt`,
+`turn source.txt into target.txt`, `wipe source.txt` and `trash source.txt`
+are accepted, planned as reads, and complete.
+
+**A11. Test runs** — local only. The repository has no GitHub Actions
+workflow (`GET /repos/yashmitvats1-hash/Arion/actions/workflows` returns
+`total_count: 0`), so no result below comes from CI.
+
+| Tree | Command | Result |
+|---|---|---|
+| `8e490ef` | `python -m pytest -ra -q` | 2055 collected, 2053 passed, 2 skipped, exit 0 |
+| `8e490ef` + this branch's test file | `python -m pytest tests/test_no_false_success_invariant.py -q --runxfail` | 3 passed, 7 failed (A8) |
+| this branch | `python -m pytest -ra -q` | 2065 collected, 2056 passed, 2 skipped, 7 xfailed (this file), exit 0 |
+
 ## Appendix B — File index
 
 | Path | Contents |
@@ -1458,3 +1611,5 @@ express cross-field provenance.
 | `docs/schemas/agent10/authority-grant.schema.json` | `arion.authority-grant/1` |
 | `docs/schemas/agent10/benchmarks.json` | the 25 benchmarks, machine-readable |
 | `docs/schemas/agent10/examples/` | 9 validated, digest-consistent examples |
+| `docs/agent10-integration-review-2026-12-03.md` | integration review: identification, independent test results, the false-success answer, retain / redesign / do-not-integrate, overlaps, interfaces, sequence, blockers |
+| `tests/test_no_false_success_invariant.py` | permanent end-to-end gate: skipped, denied, failed and unverified work never becomes validated success or reliable knowledge |

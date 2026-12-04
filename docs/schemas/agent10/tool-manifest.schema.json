@@ -223,6 +223,7 @@
         },
         "default_verification": { "$ref": "common.schema.json#/$defs/verification_spec" },
         "observation_contract": {
+          "description": "Every observation is finite JSON: NaN and Infinity are rejected by the engine before verification and persistence (issue-18 F12). 'outcome' is additive to today's observations.",
           "type": "object",
           "additionalProperties": false,
           "required": ["required_keys", "max_bytes"],
