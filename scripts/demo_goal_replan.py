@@ -49,7 +49,7 @@ from arion.memory.store import SQLiteMemoryStore
 from arion.observability.events import EventLogger
 from arion.orchestration.authz import RelativePathBoundary, ResourcePolicy
 from arion.orchestration.engine import ArionEngine
-from arion.state.models import GoalStatus, TaskStatus
+from arion.state.models import GoalStatus, StepStatus, TaskStatus
 from arion.state.store import SQLiteStorage
 
 FS = "filesystem:path"
@@ -349,12 +349,32 @@ def main() -> int:
     print("  old successful authorization decisions are NEVER reused after "
           "resource/action metadata changes")
 
-    # restore live metadata; the goal replans and completes (denial -> learning)
+    # Restore live metadata. The denial is remembered as an `avoid` on
+    # (read, notes.txt) and the goal explicitly asks for notes.txt, so the
+    # required read is SKIPPED - never replaced by other work - and the goal
+    # blocks on work_skipped.
+    #
+    # This check used to assert COMPLETED, and it passed for the wrong reason:
+    # a task that had skipped its required read was recorded as a `completed`
+    # episode, which produced a false `prefer` for `list .`; the next cycle
+    # substituted the read of notes.txt with a directory listing and the goal
+    # reported COMPLETED with notes.txt never read. See
+    # tests/test_false_success_memory_invariant.py.
     engine2.registry.register(FilesystemReadCapability(sandbox))
     wm2.observe("registered_capabilities", sorted(engine2.registry.list()), source="system")
     g2c = engine2.run_goal(g2b.id)
-    _checks(failures, "goal recovers after metadata restored (replan, not stale retry)",
-            g2c.status == GoalStatus.COMPLETED, g2c.status_value)
+    g2c_last = gm2.task_history(g2b.id)[-1]
+    _checks(failures, "restored metadata: required read is SKIPPED, never replaced by other work",
+            g2c.status == GoalStatus.BLOCKED
+            and any((b.get("key") or b.get("type")) == "work_skipped"
+                    for b in (g2c.blockers or []))
+            and [(s.action, s.params.get("path"), s.status) for s in g2c_last.steps]
+                == [("read", "notes.txt", StepStatus.SKIPPED)],
+            f"status={g2c.status_value} "
+            f"steps={[(s.action, s.params.get('path'), s.status.value) for s in g2c_last.steps]}")
+    _checks(failures, "no capability executed for the substituted goal (notes.txt never read)",
+            [e for e in storage2.list_events(g2c_last.id)
+             if e.kind == "capability.executed"] == [])
 
     # ------------------------------------------------------------------ #
     # Phase 6: strategy selection demonstrates blocked_missing_capability

@@ -38,7 +38,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from arion.memory.models import Episode, Reflection
+from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
 from arion.state.models import PlanStep, new_id
 
 GUIDANCE_CATEGORIES = ("avoid", "prefer", "informational")
@@ -214,15 +214,22 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "failed":
-        # target the resource of the FAILED step specifically
-        failed_step = next((f.get("step") for f in episode.failures if f.get("step") is not None), None)
+        # Work that never happened (skipped) or was never established
+        # (unverified) proves nothing about the resource: it must teach
+        # NEITHER `avoid` NOR `prefer`. Only a real execution failure does.
+        real = [f for f in episode.failures
+                if f.get("category") not in NON_EXECUTION_FAILURE_CATEGORIES]
+        if episode.failures and not real:
+            return None
+        # target the resource of the step that actually FAILED
+        failed_step = next((f.get("step") for f in real if f.get("step") is not None), None)
         entry = _entry_for_step(episode, failed_step) if failed_step is not None else None
         resource = entry.get("resource") if entry else _first_resource(episode)
         cap = entry.get("capability") if entry else cap
         act = entry.get("action") if entry else act
-        category = next((f.get("category") for f in episode.failures if f.get("category")), "execution")
+        category = next((f.get("category") for f in real if f.get("category")), "execution")
         reason = f"prior failure ({category}): " + (
-            next((f.get("error", "") for f in episode.failures), "")[:200]
+            next((f.get("error", "") for f in real), "")[:200]
         )
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, reason, base
@@ -241,6 +248,12 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "completed":
+        # Defence in depth for episodes built outside build_episode_from_task:
+        # a "completed" episode that still names skipped or unverifiable work
+        # is not a success and must never become `prefer` guidance.
+        v = episode.verification or {}
+        if v.get("skipped") or v.get("unverifiable"):
+            return None
         # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
         entry = _first_successful_resource(episode)
         resource = entry.get("resource") if entry else _first_resource(episode)
@@ -300,11 +313,26 @@ class DeterministicMemoryGuidance:
 # ---------------------------------------------------------------------------
 
 
+def _goal_names_resource(goal_description: str | None, resource: str) -> bool:
+    """True when the goal text explicitly names this exact resource.
+
+    Conservative on purpose: only an exact token match counts (surrounding
+    punctuation and quotes are stripped), so a resource the planner chose on
+    its own ("README.md" for "inspect this repository") is never treated as
+    explicitly requested.
+    """
+    if not goal_description or not resource:
+        return False
+    tokens = {t.strip(".,;:!?\"'()[]{}") for t in goal_description.split()}
+    return resource in tokens
+
+
 def apply_guidance_to_steps(
     steps: list[PlanStep],
     guidance: list[MemoryGuidance],
     resource_param_resolver: ResourceParamResolver | None = None,
     action_meta_resolver: ActionMetaResolver | None = None,
+    goal_description: str | None = None,
 ) -> PlanTransformation:
     """Re-target steps away from known-failing resources WITHOUT mutating inputs.
 
@@ -319,6 +347,13 @@ def apply_guidance_to_steps(
                                  plan with status SKIPPED and its provenance
                                  (NEVER silently deleted - the engine treats
                                  SKIPPED as an explicit terminal state)
+
+    EXPLICITLY REQUESTED WORK IS NEVER SUBSTITUTED AWAY. When `goal_description`
+    names the avoided resource itself ("read notes.txt"), doing something else
+    (another resource, or another action such as `list .`) cannot satisfy the
+    goal, and a goal that then completed would report success for work that was
+    never done. Such a step goes straight to strategy 3 (SKIPPED), which F03
+    turns into a durable `work_skipped` blocker instead of a completion.
 
     FAIL-CLOSED RESOLUTION: resource resolution must come from the capability
     registry (ActionSpec.resource_param). If NO resolver is provided, the
@@ -367,6 +402,7 @@ def apply_guidance_to_steps(
             continue
 
         s = copy.deepcopy(step)
+        goal_named = _goal_names_resource(goal_description, target)
 
         # Strategy 1: resource substitution (same capability+action, safe resource).
         # The preferred resource must NOT itself be a known-failing target
@@ -379,7 +415,7 @@ def apply_guidance_to_steps(
                 for g in avoid
             )
         )
-        if alt is not None and alt.resource and not alt_avoided:
+        if not goal_named and alt is not None and alt.resource and not alt_avoided:
             s.params[param_key] = alt.resource
             provenance = {
                 "category": "resource_substitution",
@@ -399,7 +435,7 @@ def apply_guidance_to_steps(
         # Strategy 2: action substitution (different action, same capability).
         # Same race guard: never substitute onto an avoided resource.
         alt_action = None
-        for g in prefer_by_capability.get(step.capability, []):
+        for g in ([] if goal_named else prefer_by_capability.get(step.capability, [])):
             if g.action != step.action and g.resource and not any(
                 a.capability == g.capability and a.action == g.action and a.resource == g.resource
                 for a in avoid
@@ -461,6 +497,14 @@ def apply_guidance_to_steps(
         }
         s.status = StepStatus.SKIPPED
         s.skipped_reason = hit.reason[:200] or "no safe alternative per memory guidance"
+        if goal_named:
+            # Say WHY no substitution was attempted: the goal asked for this
+            # exact resource, so only this work can satisfy it.
+            s.skipped_reason = (
+                f"{s.skipped_reason}; the goal explicitly names this resource, "
+                "so substituting other work is not allowed"
+            )[:200]
+            provenance["substitution_refused"] = True
         s.guidance.append(provenance)
         decisions.append({"step_index": step.index, **provenance})
         transformed.append(s)

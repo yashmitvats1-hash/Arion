@@ -73,6 +73,74 @@ Not changed by this session, and still outstanding:
 
 ---
 
+## Update 2 — central integration round: can Arion believe it succeeded? (2026-12-04)
+
+The integration round's special priority was: *can Arion incorrectly believe it
+completed a task, retain that belief, and base future decisions on it?* The
+answer on `9589780` was **yes, through two independent paths**. Both are closed
+on this branch and pinned by a permanent end-to-end invariant test,
+`tests/test_false_success_memory_invariant.py` (28 tests). Evidence, with
+verbatim probe output: `docs/agent_reports/evidence/integration-round-false-success.txt`.
+
+**Path A — memory recorded skipped work as success.** F03 stops the *goal* from
+completing on skipped work, but the memory layer derives its outcome from the
+*task*, and a task whose required read was skipped still reaches terminal
+COMPLETED. On `9589780` that task produced a `completed` episode, the
+reflection "All planned steps succeeded and passed verification." / "Goal ...
+is achievable", `prefer` guidance ("prior success") and the semantic belief
+"filesystem.read/read on 'notes.txt' is achievable" (confidence 0.675) — for a
+file that was never read. The belief is durable (survives restart) and flips
+the strategy selector to `capability_verified` whenever its crude token
+matcher fires.
+
+Fix (memory and cognition are informational only; no authorization path is
+touched):
+
+- `arion/memory/lifecycle.py` — a COMPLETED task is a memory success only when
+  no step was SKIPPED and no success is unverifiable; `verification["skipped"]`
+  is recorded; skipped / unverifiable steps become typed non-execution failures
+  (`skipped_work`, `unverified`).
+- `arion/memory/guidance.py` — an episode made only of non-execution failures
+  yields no guidance at all (neither `avoid` nor `prefer`); in a mixed episode
+  the `avoid` targets the step that really failed.
+- `arion/memory/reflector.py` — skipped / unverified episodes get an honest
+  "planned work did not happen or was not established" lesson.
+- `arion/cognition/deriver.py` — an "achievable" belief can only come from a
+  `completed` / `recovered` episode.
+- `arion/memory/models.py` — `NON_EXECUTION_FAILURE_CATEGORIES`.
+
+**Path B — a goal completed by doing other work.** `apply_guidance_to_steps`
+substituted a step whose resource the goal explicitly named ("read notes.txt")
+with a `prefer` from memory — another resource, or another action — and the
+plan-relative progress evaluator then reported the goal COMPLETED. On `9589780`
+this happened even with legitimate memory (a real prior success of `list .`):
+the goal "read notes.txt" completed with only a directory listing executed. The
+same path is why `scripts/demo_goal_replan.py` Phase 5 asserted COMPLETED.
+
+Fix: `apply_guidance_to_steps(..., goal_description=...)` never substitutes
+away work the goal names explicitly; such a step is SKIPPED (F03 then blocks
+the goal with `work_skipped`). Both planners pass the goal description.
+Substitution for resources the planner chose itself ("inspect this repository"
+→ README.md) is unchanged.
+
+Verification: invariant file 16 failed / 12 passed on `9589780`, 28 passed on
+this branch; full suite **2602 passed, 3 skipped, 0 failed, 0 errors, 0
+xfailed, exit 0** (226.12 s); repro 0 of 12 reproduced; controls 10 of 10
+rejected; 21 of 21 demos exit 0. One existing assertion was corrected on
+purpose: `tests/test_step_skipped.py::test_skipped_steps_persist_in_memory_provenance`
+pinned the defective `ep.outcome == "completed"`.
+
+Still open after this round (reported, not fixed here): the belief deriver
+labels every real execution failure "is not permitted by current policy";
+`_goal_related` in the strategy selector is a stop-word-blind token overlap;
+a denial-derived `avoid` is never invalidated when policy or metadata changes,
+so a goal can block forever on a transient denial; the progress evaluator
+checks the plan, not the goal's intent, so any future transformation that
+replaces required work needs the same guard.
+
+
+---
+
 ## 1. Repository state (verified this session)
 
 | Item | Value | How verified |
