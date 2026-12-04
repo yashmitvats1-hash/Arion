@@ -1,10 +1,13 @@
 # Arion — Central Integration Review (2026-12-04)
 
 **Author:** Arena (implementation agent), branch `arena/851b650e-arion`
-**Scope:** integration and validation round. No branch was merged, no PR was
-opened or closed, no ADR number was assigned, no other agent's subsystem was
-rewritten. Every existing finding, benchmark output and regression test was
-preserved; one existing assertion was corrected on purpose and is named below.
+**Scope:** integration and validation round. No branch was merged, no ADR
+number was assigned, no other agent's subsystem was rewritten. Every existing
+finding, benchmark output and regression test was preserved; one existing
+assertion was corrected on purpose and is named below. At the maintainer's
+request this branch was later opened as **PR #30** (base `main`, for
+independent review — not a merge request) and the twelve-case matrix of §9 was
+added as a test-and-docs-only commit on top of this report.
 
 ---
 
@@ -13,8 +16,8 @@ preserved; one existing assertion was corrected on purpose and is named below.
 | Item | Value |
 | --- | --- |
 | Baseline commit | `main` = `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` (branch point). Working base inside the branch: PR #25 head `7c3bce9` merged as `830cdb1`. |
-| Branch / latest commit | `arena/851b650e-arion` / code commit `30f0dee0d4d5b3a13e0875a5851d2dcc0b10389b` (this report is a docs-only commit on top). |
-| Pushed / PR state | Pushed, local == origin. **No PR exists for this branch.** Issue #22 is still OPEN. Open PRs: #16 (draft), #21, #25, #27, #28, #29 — none merged. |
+| Branch / latest commit | `arena/851b650e-arion` / code commit `30f0dee0d4d5b3a13e0875a5851d2dcc0b10389b`; this report is the docs-only commit `5c77a23` on top; the §9 matrix is a further test-and-docs-only commit. |
+| Pushed / PR state | Pushed, local == origin. **PR #30** (`arena/851b650e-arion` → `main`) is OPEN for independent review; it is not a merge request and nothing has been merged. Issue #22 is still OPEN. Other open PRs: #16 (draft), #21, #25, #27, #28, #29 — none merged. |
 | Dependencies on other agents | PR #25 (23 commits: F05/F06/F10 + audit harness) is the working base. PR #21's audit (12 findings) and repro harness are the specification. PR #27's CI design is referenced, not depended on. No dependency on #28 or #29. |
 | Overlapping / conflicting interfaces | See §4 and §5. File-level: all 7 files of #21 and all 39 files of #25/#27 overlap this branch; 8 of #25's files were changed further here. #16, #28, #29 have zero file overlap. Three different `ADR-064` documents exist. |
 | Authorization / approval boundaries | Preserved. `arion/orchestration/authz.py` and `arion/state/approvals.py` are byte-identical to `main`. No capability, verification or authz module imports memory or cognition. This round's change is confined to memory/cognition (informational) plus a planner guidance parameter. Evidence: §6, "boundary" row. |
@@ -233,3 +236,66 @@ run; PR #28's design has not been reviewed against this branch's changes.
     independent cross-check of episode verification against audit events.
 11. **`recovered` episodes yield no guidance** — a recovered success teaches
     nothing (capability gap, not a safety issue).
+
+---
+
+## 9. Round 2.1 twelve-case outcome matrix (test-and-docs-only addition)
+
+`tests/test_round21_outcome_truth.py` runs the round's section-5 matrix through
+the real engine and the real memory pipeline, with memory enabled and
+disabled, across a restart, and through a subsequent planning cycle. Result at
+this commit: **24 passed, 8 xfailed (strict), 0 failed**. The strict xfails are
+not product passes: each one is a confirmed defect registered in
+`ROUND21_UNFIXED_GATES` and fails the suite (XPASS) the moment it is fixed.
+Verbatim output: `docs/agent_reports/evidence/round21-twelve-case-matrix.txt`.
+
+| # | Case | Memory on | Memory off | Verdict |
+| --- | --- | --- | --- | --- |
+| 1 | All required steps skipped | Goal BLOCKED with `work_skipped`; episode `failed`; no `prefer`, no "achievable", no `capability_verified`; unchanged after restart | BLOCKED; no `capability.executed` event | **pass** |
+| 2 | Some required steps skipped | BLOCKED; episode `failed` with `passed=[0]`, `skipped=[1]`; the task teaches nothing positive, not even for the step that succeeded | BLOCKED | **pass** |
+| 3 | Optional step skipped, required work succeeds | Not expressible: `PlanStep` has no optionality, so every step is required and a skipped step blocks | same | **gate** `R21-C03-optional-step` |
+| 4 | Authorization denied | Task FAILED, capability never called, `permission.denied` audited; episode `denied`; guidance `avoid`/`defer`; the "not permitted by current policy" belief is legitimate here. A poisoned `prefer` in memory cannot authorize a later attempt: the live policy still decides | Task FAILED, capability never called | **pass** |
+| 5 | Capability execution fails | Task FAILED; episode `failed`; no positive knowledge — but the deriver mints "… is not permitted by current policy" from an ordinary `CapabilityError` | Task FAILED | **pass** + **gate** `R21-C05-permission-belief-from-non-authorization-failure` |
+| 6 | Valid shape, unsuccessful HTTP status | FAILED under `http_status_ok`; no positive knowledge; a 200 response still completes | FAILED | **pass** |
+| 7 | Verification unverifiable | The engine never succeeds without a verification policy. But a structural-only policy accepts an error-shaped observation (`{"error": …, "status": 404}` passes `non_empty`), and `schema_keys` with an empty `keys` list checks nothing: goal COMPLETED, `prefer` guidance and an "achievable" belief are recorded | Goal COMPLETED | **pass** (engine-level) + **gate** `R21-C07-structural-verification-is-not-outcome-verification` (3 tests) |
+| 8 | Interrupted before execution | No episode; goal not completed; after restart `run_task` completes and records exactly one `completed` episode | same, no memory | **pass** |
+| 9 | Mutation in doubt after a crash (real `os._exit` in a child process) | Not completed; the effect is applied exactly once and never repeated; step FAILED "recovery required"; a REQUIRED recovery row gates the goal; no `completed`/`recovered` episode | same | **pass** |
+| 10 | Conflicting observations across attempts | The last attempt decides; the audit trail keeps `verification.failed` before `verification.passed`; the episode keeps only the final verdict and the attempt count. Attempts that all fail end FAILED with no positive knowledge | same | **pass** (episode-level conflict record is a documented gap) |
+| 11 | False guidance already in memory | A legacy poisoned episode (outcome `completed`, required read `skipped`, no `verification["skipped"]` key) still yields `prefer` ("prior success"); a poisoned "achievable" belief stays active and selects `capability_verified` | n/a | **gate** `R21-C11-legacy-poisoned-episode`, `R21-C11-poisoned-belief` |
+| 12 | Later genuine success validates a previously failed objective | The success is recorded (`prefer` + "achievable") — but the earlier failure-derived `avoid` (importance 0.7) outranks the newer `prefer` (0.5) on the same resource and the next goal is BLOCKED with `work_skipped` | The corrected world completes normally | **pass** (recording) + **gate** `R21-C12-stale-avoid-not-corrected` |
+
+### 9.1 Code locations behind the gates (not changed — freeze)
+
+| Gate | Location | What is there today |
+| --- | --- | --- |
+| `R21-C03` | `arion/state/models.py` (`PlanStep`), `arion/orchestration/engine.py` (`_block_on_skipped_work`, `_clear_stale_blockers`), `arion/intelligence/plan_schema.py` | No optional/required distinction exists anywhere in the plan model; F03 therefore treats every skipped step as missing required work. |
+| `R21-C05` | `arion/cognition/deriver.py:72-73` | Every `avoid` guidance becomes "X on R is not permitted by current policy". The module docstring (lines 54-56) describes a separate failed-episode branch that is not implemented. |
+| `R21-C07` | `arion/orchestration/engine.py` (`_verify`, `_normalize_step_verification`), `arion/capabilities/registry.py` (`resolve_verification_policy`, `ActionSpec.default_verification`) | Structural policies (`non_empty`, `schema_keys`) are accepted as verification of the requested outcome; `schema_keys` with no `keys` computes `missing = []` and passes. |
+| `R21-C11` | `arion/memory/store.py` (`record_episode`), `arion/memory/guidance.py` (`DeterministicMemoryGuidance.build`), `arion/cognition/state.py` / `store.py` (belief supersession), `arion/cognition/strategy.py` | No validation or correction of stored knowledge against its provenance; supersession is keyed on `(category, statement)`, so a contradicting statement never supersedes the old one. |
+| `R21-C12` | `arion/memory/guidance.py` (`build` lines 283-308; `apply_guidance_to_steps` lines 377-400), `arion/memory/retrieval.py` (`retrieve` lines 83-96) | `avoid` and `prefer` for the same resource coexist (the dedup key includes `category`), `avoid` is sorted first by importance, and an `avoid` hit is acted on with no check for a same-resource, newer `prefer`; failed episodes also get +1.5 retrieval salience with recency only as a tie-break. |
+
+### 9.2 Interface assumption found while building the matrix
+
+`build_engine(..., memory=False)` also removes cognition and the **goal
+manager**, so `run_goal` raises `ValueError: goal manager not wired`. Goal-level
+outcome semantics therefore cannot be exercised with memory disabled through
+the bootstrap path; the memory-off column uses a hand-wired engine
+(`memory=None`, goal manager present, no reflector). This is recorded as an
+interface fact for the other agents' shared contract, not as a defect.
+
+### 9.3 What the matrix does and does not establish
+
+* **Established (acceptance criterion 1):** no skipped, denied, failed or
+  in-doubt outcome becomes successful knowledge, in either memory mode, and
+  the result survives a restart. Cases 1, 2, 4, 5, 6, 8, 9, 10 pass.
+* **Established (acceptance criterion 3):** authorization is unchanged. In
+  case 4 the capability is never called and a poisoned `prefer` cannot
+  authorize work; `authz.py` and `approvals.py` remain byte-identical to
+  `main`.
+* **Not established (acceptance criterion 2):** corrected knowledge does
+  **not** yet improve future decisions. Gate `R21-C12` is the direct
+  counter-example: a verified success on a resource that failed earlier does
+  not lift the earlier `avoid`.
+* **Not established:** "verified" still means "passed a structural policy"
+  (gate `R21-C07`), and knowledge already in memory is never re-validated
+  (gate `R21-C11`).
