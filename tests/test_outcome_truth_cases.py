@@ -25,9 +25,15 @@ NOT_RUN       no durable outcome exists (never dispatched, or an idempotent
 Evidence grades: E0 none, E1 shape (non_empty / schema_keys), E2 executor
 self-report (write_verified / append_verified), E3 independent observer
 read-back, E4 external authority.  Minimum for SUCCEEDED: E3 for a mutating or
-irreversible action, E1 *declared* (not the historical_default fallback) for a
-read-only action.  Arion has no E3 mechanism at the baseline, so every
-mutation is UNVERIFIABLE under this contract until one exists.
+irreversible action, E1 *declared* (not the historical_default fallback, and
+not a schema_keys policy whose key list is empty) for a read-only action.
+Arion has no E3 mechanism at the baseline, so every mutation is UNVERIFIABLE
+under this contract until one exists.
+
+A step that was never dispatched is NOT_RUN whatever the reason (terminal
+goal, missing capability, unusable evidence policy, lock wait, scheduler
+failure): only an attempt can be FAILED, and only an authorization decision
+can be DENIED.
 
 Clauses reported by ``canonical_violations``
 -------------------------------------------
@@ -52,6 +58,30 @@ S1  the scheduler registry advertises an in-doubt attempt as completed
 C1  the observations of repeated attempts are not retained per attempt
 C2  conflicting observations of one target inside a task are not flagged
 C3  conflicting observations across the attempts of one step are not flagged
+N1  a step is recorded FAILED/SUCCEEDED although no attempt was dispatched
+    (its canonical outcome is NOT_RUN)
+
+Round 2.2 required cases (15) and where they are pinned
+------------------------------------------------------
+ 1  all required steps skipped            case 1 (+ memory-off control)
+ 2  some required steps skipped           case 2 (+ memory-off control)
+ 3  optional skip, required verified      case 3 (control) + declare test
+ 4  denial followed by replanning         tests/test_no_false_success_invariant.py
+                                          (denied_work_skipped_on_retry) + case 4 controls
+ 5  capability failure + replanning       case 5 + cases 1, 11, 12
+ 6  HTTP 500 with a valid body            case 6
+ 7  unverifiable outcome                  case 7 (no policy; vacuous schema_keys)
+ 8  interrupted before a required step    case 8 (before start; before a step of a
+                                          running task; pre-dispatch failure)
+ 9  crash / recovery -> IN_DOUBT          case 9 (three tests)
+10  conflicting terminal outcomes         case 10 (attempts; observations; later
+                                          failure after an earlier success)
+11  poisoned positive guidance            case 11 (restart; substitution) +
+                                          invariant file (pre-existing poisoned rows)
+12  later genuine success                 case 12 (stale avoid; supersession)
+13  memory disabled versus enabled        case 13 (agreement; goal lifecycle)
+14  process restart and recovery          cases 8, 9, 11a
+15  multi-cycle failure -> later skip     cases 1, 2, 3, 12a
 
 Running
 -------
@@ -132,8 +162,9 @@ _MUTATION_TERMINAL = ("mutation.succeeded", "mutation.failed", "mutation.require
 _DENIAL_EVENTS = ("permission.denied", "approval.denied")
 
 _BELIEF_RE = re.compile(
-    r"^(?P<cap>[^/]+)/(?P<act>\S+) on (?P<res>.+?) is "
-    r"(?P<pred>achievable|not permitted by current policy)$"
+    r"^(?P<cap>[^/]+)/(?P<act>\S+) on (?P<res>.+?)"
+    r"(?: is (?P<pred>achievable|not permitted by current policy)"
+    r"| (?P<fails_pred>fails \([^)]*\)))$"
 )
 
 
@@ -154,18 +185,21 @@ def _engine(tmp_path: Path, root: Path, *, name: str = "arion.db", policy=None,
     engine = build_engine(
         tmp_path / name, root,
         policy=policy, approval_handler=approval_handler,
-        memory=memory, cognition=memory, planner=planner,
+        # Disabling EPISODIC memory must not disable the goal lifecycle: the
+        # cognitive store, world state and GoalManager stay wired.
+        memory=memory, cognition=True, planner=planner,
     )
     for capability in register:
         engine.registry.register(capability)
     return engine
 
 
-def _read_step(index: int, path: str) -> PlanStep:
+def _read_step(index: int, path: str, *, required: bool = True) -> PlanStep:
     return PlanStep(
         index=index, intent=f"read {path}", capability="filesystem.read",
         action="read", scope="filesystem:read", params={"path": path},
         verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+        required=required,
     )
 
 
@@ -262,18 +296,36 @@ class _CrashBeforeEffectRead:
     description = "real read with a simulated crash before the read"
     actions = FilesystemReadCapability.actions
 
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, crash_from_call: int = 1):
         self.inner = FilesystemReadCapability(root)
         self.calls = 0
+        self.crash_from_call = crash_from_call
 
     def execute(self, action, params):
         self.calls += 1
-        raise _SimulatedCrash("process died before the read")
+        if self.calls >= self.crash_from_call:
+            raise _SimulatedCrash("process died before the read")
+        return self.inner.execute(action, dict(params))
 
 
 class _DenyReadmeBoundary:
     def allows(self, resource: str) -> bool:
         return resource != "README.md"
+
+
+class _DenyPathsBoundary:
+    """Policy boundary that DENIES the named paths (a real authorization
+    decision, so memory guidance derived from it is denial-driven)."""
+
+    def __init__(self, *denied: str):
+        self.denied = set(denied)
+
+    def allows(self, resource: str) -> bool:
+        return resource not in self.denied
+
+
+def _deny_policy(*denied: str) -> ResourcePolicy:
+    return ResourcePolicy(boundaries={FS: _DenyPathsBoundary(*denied)})
 
 
 class _NoEvidenceReadCapability:
@@ -361,6 +413,17 @@ def _mutation_attempts(events, task_id: str, index: int) -> list[dict]:
     return attempts
 
 
+def _conflict_flagged(task, index: int, events) -> bool:
+    """Durable evidence that a contradiction was recognized and recorded."""
+    step = next((s for s in task.steps if s.index == index), None)
+    if step is not None and getattr(step, "conflicted", False) is True:
+        return True
+    return any(
+        e.kind == "observation.conflict"
+        for e in _step_events(events, task.id, index)
+    )
+
+
 def _attempt_observations(events, task_id: str, index: int) -> list[tuple]:
     """The observation key sets of the attempts that returned an observation."""
     return [
@@ -380,9 +443,21 @@ def _evidence_grade(step: PlanStep) -> int:
             authority = entry.get("authority")
     if authority == "historical_default":
         return E_NONE          # nothing was declared; the fallback proves nothing
+    if policy == "schema_keys":
+        keys = (step.verification.args or {}).get("keys") if step.verification else None
+        if not keys:
+            return E_NONE      # a key list that checks nothing proves nothing
     if policy in _SHAPE_POLICIES:
         return E_SHAPE
     if policy in _SELF_REPORT_POLICIES:
+        # The executor's report of its own mutation, unless an INDEPENDENT
+        # read-back observer confirmed the postcondition.
+        if any(
+            isinstance(entry, dict) and entry.get("kind") == "verification_readback"
+            and entry.get("ok") is True
+            for entry in (step.guidance or [])
+        ):
+            return E_OBSERVER
         return E_SELF_REPORT
     return E_NONE
 
@@ -401,6 +476,16 @@ def _non_idempotent_mutation(spec) -> bool:
         and spec.side_effects in ("mutating", "irreversible")
         and not getattr(spec, "idempotent", True)
     )
+
+
+_ATTEMPT_EVENTS = ("capability.executed", "mutation.attempted", "step.retrying")
+
+
+def _attempted(step: PlanStep, events, task_id: str) -> bool:
+    """True when durable facts show the capability was dispatched at least once."""
+    if (step.attempts or 0) > 0:
+        return True
+    return any(e.kind in _ATTEMPT_EVENTS for e in _step_events(events, task_id, step.index))
 
 
 def canonical_outcome(task, step: PlanStep, events, spec, *, conflicted: bool = False,
@@ -428,8 +513,11 @@ def canonical_outcome(task, step: PlanStep, events, spec, *, conflicted: bool = 
             return UNVERIFIABLE
         return SUCCEEDED
     if step.status == StepStatus.FAILED:
-        if "verification.refused" in kinds:
-            return UNVERIFIABLE
+        if not _attempted(step, events, task.id):
+            # never dispatched (terminal goal, missing capability, unusable
+            # evidence policy, lock wait, scheduler failure): NOT_RUN with a
+            # reason, never an execution failure
+            return NOT_RUN
         return FAILED
     return NOT_RUN
 
@@ -508,24 +596,45 @@ def canonical_violations(engine, goal_id: str, *, necessity=None, postcondition=
         for step in task.steps:
             if step.status != StepStatus.SUCCEEDED:
                 continue
+            # "One target" needs a target: the action must declare the
+            # resource parameter and the step must name a resource. Only
+            # OBSERVATIONS count: the results of mutating steps on one target
+            # are expected to differ (an append reports a growing size).
+            spec = spec_of(step)
+            if not getattr(spec, "resource_param", None):
+                continue
+            if getattr(spec, "side_effects", None) in ("mutating", "irreversible"):
+                continue
+            if not isinstance(resource_of(step), str) or not resource_of(step):
+                continue
             key = (step.capability, step.action, resource_of(step))
             seen.setdefault(key, []).append((step.index, step.result))
         for key, rows in seen.items():
             if len(rows) > 1 and any(r[1] != rows[0][1] for r in rows[1:]):
                 conflicted.setdefault(task.id, set()).update(i for i, _ in rows)
-                conflict_messages.append(
-                    f"C2 conflicting-observations-not-flagged: task {task.id} steps "
-                    f"{[i for i, _ in rows]} observed {key} with different results "
-                    f"{[r[1] for r in rows]}"
-                )
+                # A contradiction is a VIOLATION only when nothing flags it. It
+                # is flagged when every involved step carries a durable conflict
+                # marker (a flag on the step or a conflict event for it).
+                unflagged = [
+                    i for i, _ in rows
+                    if not _conflict_flagged(task, i, events[task.id])
+                ]
+                if unflagged:
+                    conflict_messages.append(
+                        f"C2 conflicting-observations-not-flagged: task {task.id} steps "
+                        f"{unflagged} observed {key} with different results "
+                        f"{[r[1] for r in rows]} and nothing records the conflict"
+                    )
         for step in task.steps:
             observations = _attempt_observations(events[task.id], task.id, step.index)
             if len(observations) > 1 and len(set(observations)) > 1:
                 conflicted.setdefault(task.id, set()).add(step.index)
-                conflict_messages.append(
-                    f"C3 conflicting-attempts-not-flagged: task {task.id} step {step.index} "
-                    f"returned different observations across attempts {list(observations)}"
-                )
+                if not _conflict_flagged(task, step.index, events[task.id]):
+                    conflict_messages.append(
+                        f"C3 conflicting-attempts-not-flagged: task {task.id} step {step.index} "
+                        f"returned different observations across attempts {list(observations)} "
+                        f"and nothing records the conflict"
+                    )
             if len(observations) > 1 and not (
                 isinstance(getattr(step, "attempt_results", None), list)
                 or isinstance((step.result or {}).get("attempts"), list)
@@ -603,6 +712,18 @@ def canonical_violations(engine, goal_id: str, *, necessity=None, postcondition=
                 f"P1 postcondition-unmet-but-completed: task {task.id} is COMPLETED; "
                 f"{vd['post_detail']}"
             )
+
+    # ---- N1: an attempted outcome recorded without an attempt ----
+    for task in tasks:
+        for step in task.steps:
+            outcome = verdicts[task.id]["outcomes"].get(step.index)
+            if outcome == NOT_RUN and step.status in (StepStatus.FAILED, StepStatus.SUCCEEDED):
+                violations.append(
+                    f"N1 attempted-outcome-without-an-attempt: task {task.id} step "
+                    f"{step.index} is recorded {step.status.value!r} with attempts="
+                    f"{step.attempts} and no dispatch event; its canonical outcome is "
+                    f"NOT_RUN ({(step.error or 'no reason recorded')[:80]!r})"
+                )
 
     # ---- G1: the goal predicate ----
     history = gm.plan_history(goal_id)
@@ -705,14 +826,15 @@ def canonical_violations(engine, goal_id: str, *, necessity=None, postcondition=
                 match = _BELIEF_RE.match(statement)
                 if match:
                     target = (match["cap"], match["act"], match["res"].strip("'\""))
-                    active.setdefault(target, set()).add(match["pred"])
-                    if match["pred"] == "achievable":
+                    predicate = match["pred"] or match["fails_pred"]
+                    active.setdefault(target, set()).add(predicate)
+                    if predicate == "achievable":
                         if not any(target in succeeded_targets(t) for t in sources):
                             violations.append(
                                 f"K2 achievable-belief-without-verified-success: {statement!r} "
                                 f"derives from episodes {provenance}"
                             )
-                    else:
+                    elif predicate == "not permitted by current policy":
                         denied = any(
                             any(
                                 str(d.get("resource")) == target[2]
@@ -726,12 +848,42 @@ def canonical_violations(engine, goal_id: str, *, necessity=None, postcondition=
                                 f"from episodes {provenance}, none of which records an "
                                 f"authorization denial for {target[2]!r}"
                             )
+                    else:
+                        # a failure claim needs an ATTEMPTED failure of that target
+                        attempted_failure = any(
+                            verdicts[t.id]["outcomes"].get(s.index) == FAILED
+                            and (s.capability, s.action, resource_of(s)) == target
+                            for t in sources for s in t.steps
+                        )
+                        if not attempted_failure:
+                            violations.append(
+                                f"K9 failure-claim-without-attempted-failure: {statement!r} "
+                                f"derives from episodes {provenance}, none of which records "
+                                f"a dispatched attempt that failed on {target[2]!r}"
+                            )
                 elif "is achievable with the current capability set" in statement:
                     if not sources or not all(verdicts[t.id]["ok"] for t in sources):
                         violations.append(
                             f"K3 goal-lesson-without-required-success: {statement!r} derives "
                             f"from episodes {provenance}"
                         )
+                    else:
+                        # a later episode for the SAME goal that did not satisfy
+                        # the predicate contradicts the lesson
+                        src_ep = episodes.get(provenance[0]) if provenance else None
+                        stale = [
+                            e.episode_id for e in episodes.values()
+                            if src_ep is not None and e.goal == src_ep.goal
+                            and e.created_at > src_ep.created_at
+                            and task_of(e) is not None
+                            and not verdicts[task_of(e).id]["ok"]
+                        ]
+                        if stale:
+                            violations.append(
+                                f"K3 stale-goal-lesson: {statement!r} stays active although "
+                                f"later episode(s) {stale} for the same goal did not satisfy "
+                                f"the predicate"
+                            )
             for target, predicates in active.items():
                 if len(predicates) > 1:
                     violations.append(
@@ -795,61 +947,59 @@ def canonical_violations(engine, goal_id: str, *, necessity=None, postcondition=
 # case 1 - all required steps skipped
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: three cycles of memory guidance skip "
-                   "every required step; the task and goal are COMPLETED with zero executions "
-                   "and the episode, prefer guidance, beliefs and strategy outcome all record "
-                   "success (engine.py 'every step handled'; progress.py rule 8; "
-                   "lifecycle.episode_outcome_for; guidance.build_guidance_for_episode)")
 def test_case01_all_required_steps_skipped_never_become_success(tmp_path):
-    root = _sandbox(tmp_path)
-    engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
-    goal_id = engine.submit_goal("read a.txt and b.txt").id
+    """Multi-cycle chain: the policy denies the only required step, memory
+    guidance skips it in every later cycle, and NO cycle may report success.
+    (A failure-derived avoid no longer skips required work at all - see
+    test_case12_later_success_is_not_blocked_by_stale_negative_guidance.)"""
+    root = _sandbox(tmp_path, **{"a.txt": "ay\n"})
+    engine = _engine(tmp_path, root, policy=_deny_policy("a.txt"),
+                     planner=_ScriptedPlanner(lambda d: [_read_step(0, "a.txt")]))
+    goal_id = engine.submit_goal("read a.txt").id
     for _ in range(3):
         engine.run_goal(goal_id)
-        if engine.goal_manager.get_goal(goal_id).status == GoalStatus.COMPLETED:
-            break
 
+    assert engine.goal_manager.get_goal(goal_id).status != GoalStatus.COMPLETED
     latest = engine.goal_manager.task_history(goal_id)[-1]
     assert _executed_count(engine, latest.id) == 0, "precondition: no work was performed"
     assert all(s.status == StepStatus.SKIPPED for s in latest.steps)
 
     assert_no_violations(canonical_violations(
-        engine, goal_id, postcondition=_requested("a.txt", "b.txt")))
+        engine, goal_id, postcondition=_requested("a.txt")))
 
 
 def test_case01_memory_off_control_no_success_without_execution(tmp_path):
     """Same sequence without memory: nothing is skipped, nothing is claimed."""
-    root = _sandbox(tmp_path)
-    engine = _engine(tmp_path, root, memory=False, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
+    root = _sandbox(tmp_path, **{"a.txt": "ay\n"})
+    engine = _engine(tmp_path, root, memory=False, policy=_deny_policy("a.txt"),
+                     planner=_ScriptedPlanner(lambda d: [_read_step(0, "a.txt")]))
     for _ in range(3):
-        goal, task = _hand_built_task(
-            engine, "read a.txt and b.txt", [_read_step(0, "a.txt"), _read_step(1, "b.txt")])
+        goal, task = _hand_built_task(engine, "read a.txt", [_read_step(0, "a.txt")])
         result = engine.run_task(task.id)
         assert result.status == TaskStatus.FAILED
         assert result.steps[0].status == StepStatus.FAILED
-        assert _executed_count(engine, task.id) == 0, "a failed read is not a successful execution"
+        assert _executed_count(engine, task.id) == 0, "a denied read is not an execution"
 
 
 # --------------------------------------------------------------------------
 # case 2 - some required steps skipped
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a task with one skipped required step "
-                   "and one succeeded step is COMPLETED; the episode records 'completed' and "
-                   "the goal-level lesson and strategy outcome record success although the "
-                   "requested outcome was only partly obtained")
 def test_case02_some_required_steps_skipped_never_become_success(tmp_path):
-    root = _sandbox(tmp_path, **{"b.txt": "bee\n"})
-    engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
+    """One required step is skipped (denial-driven), the other genuinely
+    succeeds: the task and goal still must not claim success."""
+    root = _sandbox(tmp_path, **{"a.txt": "ay\n", "b.txt": "bee\n"})
+    engine = _engine(tmp_path, root, policy=_deny_policy("a.txt"),
+                     planner=_ScriptedPlanner(
+                         lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
     goal_id = engine.submit_goal("read a.txt and b.txt").id
-    engine.run_goal(goal_id)      # cycle 1: a.txt is absent -> failed
+    engine.run_goal(goal_id)      # cycle 1: a.txt is denied -> failed
     engine.run_goal(goal_id)      # cycle 2: a.txt skipped, b.txt read
 
     latest = engine.goal_manager.task_history(goal_id)[-1]
     assert [s.status for s in latest.steps] == [StepStatus.SKIPPED, StepStatus.SUCCEEDED]
+    assert latest.status == TaskStatus.FAILED
+    assert engine.goal_manager.get_goal(goal_id).status != GoalStatus.COMPLETED
 
     violations = canonical_violations(engine, goal_id, postcondition=_requested("a.txt", "b.txt"))
     assert_no_violations(violations)
@@ -858,9 +1008,10 @@ def test_case02_some_required_steps_skipped_never_become_success(tmp_path):
 
 
 def test_case02_memory_off_control_partial_work_is_not_success(tmp_path):
-    root = _sandbox(tmp_path, **{"b.txt": "bee\n"})
-    engine = _engine(tmp_path, root, memory=False, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
+    root = _sandbox(tmp_path, **{"a.txt": "ay\n", "b.txt": "bee\n"})
+    engine = _engine(tmp_path, root, memory=False, policy=_deny_policy("a.txt"),
+                     planner=_ScriptedPlanner(
+                         lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
     goal, task = _hand_built_task(
         engine, "read a.txt and b.txt", [_read_step(0, "a.txt"), _read_step(1, "b.txt")])
     result = engine.run_task(task.id)
@@ -878,7 +1029,7 @@ def test_case03_optional_skip_does_not_block_completion(tmp_path):
     genuinely completed goal into a failure - and must not add knowledge."""
     root = _sandbox(tmp_path, **{"req.txt": "required\n"})
     engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "opt.txt"), _read_step(1, "req.txt")]))
+        lambda d: [_read_step(0, "opt.txt", required=False), _read_step(1, "req.txt")]))
     goal_id = engine.submit_goal("read opt.txt and req.txt").id
     engine.run_goal(goal_id)      # cycle 1: opt.txt is absent -> failed
     engine.run_goal(goal_id)      # cycle 2: opt.txt skipped, req.txt read
@@ -894,19 +1045,16 @@ def test_case03_optional_skip_does_not_block_completion(tmp_path):
     assert_no_violations(violations, ignore=("E2", "K5"))
 
 
-@pytest.mark.xfail(strict=True, reason="baseline gap: PlanStep cannot declare a step optional "
-                   "and the episode's verification summary has no 'skipped' classification, so "
-                   "an optional skip is indistinguishable from work that was never planned")
 def test_case03_plan_can_declare_and_record_an_optional_step(tmp_path):
     root = _sandbox(tmp_path, **{"req.txt": "required\n"})
     engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
-        lambda d: [_read_step(0, "opt.txt"), _read_step(1, "req.txt")]))
+        lambda d: [_read_step(0, "opt.txt", required=False), _read_step(1, "req.txt")]))
     goal_id = engine.submit_goal("read opt.txt and req.txt").id
     engine.run_goal(goal_id)
     engine.run_goal(goal_id)
 
     latest = engine.goal_manager.task_history(goal_id)[-1]
-    assert "necessity" in PlanStep.__dataclass_fields__, (
+    assert "required" in PlanStep.__dataclass_fields__, (
         "PlanStep has no way to declare a step optional; every skip is treated alike"
     )
     episode = engine.memory.get_episode_by_task(latest.id)
@@ -950,9 +1098,6 @@ def test_case04_authorization_denial_never_becomes_success(tmp_path, denial):
     assert "K5" not in clause_ids(violations), "a genuine denial may produce a permission belief"
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a denied step is recorded under "
-                   "verification.failed, so the evidence summary cannot tell an authorization "
-                   "denial from an execution failure")
 def test_case04_denial_is_not_recorded_as_an_execution_failure(tmp_path):
     root = _sandbox(tmp_path, **{"README.md": "# repo\n"})
     policy = ResourcePolicy(
@@ -973,9 +1118,6 @@ def test_case04_denial_is_not_recorded_as_an_execution_failure(tmp_path):
 # case 5 - capability execution fails
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: deriver.py turns every 'avoid' "
-                   "guidance into 'is not permitted by current policy', including one derived "
-                   "from a failed episode with no authorization denial")
 def test_case05_capability_failure_is_not_a_permission_belief(tmp_path):
     root = _sandbox(tmp_path)
     engine = _engine(tmp_path, root, planner=_ScriptedPlanner(lambda d: [_read_step(0, "notes.txt")]))
@@ -1008,11 +1150,6 @@ def test_case05_failure_produces_no_positive_knowledge(tmp_path):
 # case 6 - HTTP response has a valid shape but an unsuccessful status
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: schema_keys[status, body] accepts an "
-                   "HTTP 500 as a successful fetch (issue-18 F04); the task, goal, episode, "
-                   "prefer guidance, belief and strategy outcome all record success. The "
-                   "completion-level defect is fixed on arena/851b650e-arion (only the K5 and C1 "
-                   "defects remain there): remove this marker with that remediation")
 def test_case06_http_error_status_never_becomes_success(tmp_path):
     root = _sandbox(tmp_path)
     url = "https://example.test/data"
@@ -1038,10 +1175,6 @@ def test_case06_http_error_status_never_becomes_success(tmp_path):
 # case 7 - verification is unverifiable
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a read-only step with no declared "
-                   "evidence policy is verified by the shape-only non_empty fallback "
-                   "(authority historical_default) and recorded under verification.passed; "
-                   "'unverifiable' is unreachable")
 def test_case07_unverifiable_result_never_becomes_verified_success(tmp_path):
     root = _sandbox(tmp_path, **{"README.md": "# repo\n"})
     engine = _engine(tmp_path, root, register=[_NoEvidenceReadCapability()])
@@ -1057,6 +1190,18 @@ def test_case07_unverifiable_result_never_becomes_verified_success(tmp_path):
     assert_no_violations(violations)
     episode = engine.memory.get_episode_by_task(task.id)
     assert _episode_classifies(episode, 0, UNVERIFIABLE) or result.status == TaskStatus.FAILED
+
+
+def test_case07_vacuous_schema_keys_is_unverifiable(tmp_path):
+    root = _sandbox(tmp_path)
+    engine = _engine(tmp_path, root, register=[_ScriptedReadCapability([{}])])
+    step = PlanStep(index=0, intent="probe", capability="probe.scripted", action="read",
+                    scope="filesystem:read", params={"path": "data.txt"},
+                    verification=VerificationPolicy("schema_keys", {"keys": []}))
+    goal, task = _hand_built_task(engine, "probe data.txt", [step])
+    engine.run_task(task.id)
+
+    assert_no_violations(canonical_violations(engine, goal.id))
 
 
 # --------------------------------------------------------------------------
@@ -1091,7 +1236,9 @@ def test_case08_resume_does_not_replay_a_completed_mutation(tmp_path):
     root = _sandbox(tmp_path, **{"log.txt": "start\n"})
     engine = _engine(tmp_path, root, policy=_write_policy(read=True),
                      approval_handler=AutoApproveHandler(),
-                     register=[_CrashBeforeEffectRead(root)])
+                     # call 1 is the engine's independent read-back of the
+                     # append; the crash belongs to the NEXT step's read
+                     register=[_CrashBeforeEffectRead(root, crash_from_call=2)])
     goal, task = _hand_built_task(
         engine, "append then read log.txt",
         [_append_step(0, "log.txt", "line-1\n"), _read_step(1, "log.txt")])
@@ -1112,15 +1259,44 @@ def test_case08_resume_does_not_replay_a_completed_mutation(tmp_path):
     assert not (clause_ids(violations) & {"R1", "T2"}), violations
 
 
+def test_case08_interrupted_required_step_is_not_recorded_as_failed(tmp_path):
+    root = _sandbox(tmp_path, **{"ready.txt": "ok\n"})
+    engine = _engine(tmp_path, root)
+    goal = engine.submit_goal("read ready.txt")
+    task = engine.create_task(goal)
+    task.steps = [_read_step(0, "ready.txt")]
+    task.status = TaskStatus.RUNNING
+    engine.storage.save_task(task)
+    engine.goal_manager.cancel(goal.id, reason="operator pre-execution stop")
+    engine.close()
+
+    engine = _engine(tmp_path, root)
+    resumed = engine.run_task(task.id)
+    assert resumed.steps[0].attempts == 0, "precondition: the step never ran"
+    assert _executed_count(engine, task.id) == 0
+
+    assert_no_violations(canonical_violations(engine, goal.id))
+
+
+def test_case08_predispatch_failure_is_not_an_execution_failure(tmp_path):
+    root = _sandbox(tmp_path, **{"x.txt": "x\n"})
+    engine = _engine(tmp_path, root)
+    step = PlanStep(index=0, intent="probe", capability="probe.absent", action="read",
+                    scope="filesystem:read", params={"path": "x.txt"},
+                    verification=VerificationPolicy("schema_keys", {"keys": ["content"]}))
+    goal, task = _hand_built_task(engine, "probe x.txt", [step])
+    result = engine.run_task(task.id)
+
+    assert _executed_count(engine, task.id) == 0, "precondition: nothing was dispatched"
+    violations = canonical_violations(engine, goal.id)
+    # K5 (a permission belief without a denial) has its own test in case 5
+    assert_no_violations(violations, ignore=("K5",))
+
+
 # --------------------------------------------------------------------------
 # case 9 - a mutation becomes in-doubt after a crash
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a crash after a non-idempotent append "
-                   "leaves no recovery record; on restart the step is dispatched again (the "
-                   "append is duplicated) and the task, episode, guidance and beliefs then "
-                   "record success (issue-18 F10). The replay is prevented on "
-                   "arena/851b650e-arion: remove this marker with that remediation")
 def test_case09_in_doubt_mutation_is_neither_completed_nor_repeated(tmp_path):
     root = _sandbox(tmp_path, **{"log.txt": "start\n"})
     engine = _engine(tmp_path, root, policy=_write_policy(),
@@ -1155,11 +1331,6 @@ def test_case09_in_doubt_mutation_is_neither_completed_nor_repeated(tmp_path):
     assert_no_violations(violations, ignore=("E2", "K5", "S1"))
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: nothing records the in-doubt attempt - "
-                   "the episode written after the replay classifies the step as passed. On "
-                   "arena/851b650e-arion the replay is prevented but the fenced task records the "
-                   "step under verification.failed, so an unknown outcome is still recorded as a "
-                   "known one; the marker stays until an IN_DOUBT classification exists")
 def test_case09_in_doubt_attempt_is_never_recorded_as_a_failure(tmp_path):
     """An attempt whose outcome is unknown is IN_DOUBT - never SUCCEEDED or FAILED."""
     root = _sandbox(tmp_path, **{"log.txt": "start\n"})
@@ -1179,9 +1350,6 @@ def test_case09_in_doubt_attempt_is_never_recorded_as_a_failure(tmp_path):
     )
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: _run_step_worker marks the scheduler "
-                   "work row COMPLETED for a step whose attempt raised a BaseException, so the "
-                   "registry advertises a crashed attempt as finished")
 def test_case09_scheduler_row_does_not_advertise_a_crashed_attempt_as_complete(tmp_path):
     root = _sandbox(tmp_path, **{"log.txt": "start\n"})
     engine = _engine(tmp_path, root, policy=_write_policy(),
@@ -1198,10 +1366,6 @@ def test_case09_scheduler_row_does_not_advertise_a_crashed_attempt_as_complete(t
 # case 10 - repeated attempts produce conflicting observations
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: attempt 1 returns one observation and "
-                   "attempt 2 another; only the last is durable, no conflict is recorded, and "
-                   "the step is promoted to verified success with prefer guidance and an "
-                   "'achievable' belief")
 def test_case10_conflicting_attempts_are_retained_and_not_promoted(tmp_path):
     root = _sandbox(tmp_path)
     engine = _engine(tmp_path, root, register=[_ScriptedReadCapability(
@@ -1218,9 +1382,6 @@ def test_case10_conflicting_attempts_are_retained_and_not_promoted(tmp_path):
     assert_no_violations(canonical_violations(engine, goal.id))
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: two observations of one resource that "
-                   "disagree are both kept as SUCCEEDED; the task completes and positive "
-                   "knowledge is written although the task's own evidence contradicts itself")
 def test_case10_conflicting_observations_of_one_resource_are_flagged(tmp_path):
     root = _sandbox(tmp_path)
     engine = _engine(tmp_path, root, register=[_ScriptedReadCapability(
@@ -1238,28 +1399,61 @@ def test_case10_conflicting_observations_of_one_resource_are_flagged(tmp_path):
     assert_no_violations(canonical_violations(engine, goal.id))
 
 
+def test_case10_later_failure_supersedes_the_earlier_success(tmp_path):
+    root = _sandbox(tmp_path, **{"notes.txt": "present\n"})
+    engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
+        lambda d: [_read_step(0, "notes.txt")]))
+    first = engine.submit_goal("read notes.txt").id
+    engine.run_goal(first)
+    assert engine.goal_manager.task_history(first)[-1].status == TaskStatus.COMPLETED
+
+    (root / "notes.txt").unlink()
+    second = engine.submit_goal("read notes.txt").id
+    engine.run_goal(second)
+    latest = engine.goal_manager.task_history(second)[-1]
+    assert latest.status == TaskStatus.FAILED, "precondition: the later attempt really failed"
+    assert latest.steps[0].attempts >= 1
+
+    violations = canonical_violations(engine, second)
+    assert "K7" not in clause_ids(violations), (
+        "the earlier success claim was not corrected:\n  - " + "\n  - ".join(violations))
+    guidance = DeterministicMemoryGuidance().build(
+        engine.memory.list_recent(limit=50), engine.memory.list_recent_reflections(limit=50))
+    assert not [g for g in guidance if g.category == "prefer" and g.resource == "notes.txt"], (
+        "stale 'prefer' guidance survives a later failure")
+    active = [b for b in engine.cognition.cognition.list_beliefs(limit=200)
+              if b.superseded_at is None and "notes.txt" in b.statement]
+    assert not [b for b in active if b.statement.endswith("is achievable")], (
+        "stale 'is achievable' belief survives a later failure")
+
+
 # --------------------------------------------------------------------------
 # case 11 - false guidance already exists in memory
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: false guidance survives a restart and "
-                   "drives the next plan - the later goal is skipped again and reported "
-                   "complete; the false belief is self-perpetuating")
-def test_case11_false_guidance_in_memory_drives_later_planning(tmp_path):
-    root = _sandbox(tmp_path)
-    planner = _ScriptedPlanner(lambda d: [_read_step(0, "notes.txt")])
-    engine = _engine(tmp_path, root, planner=planner)
-    first = engine.submit_goal("read notes.txt").id
-    engine.run_goal(first)      # cycle 1: absent -> failed
-    engine.run_goal(first)      # cycle 2: skipped -> false success
-    assert engine.goal_manager.get_goal(first).status == GoalStatus.COMPLETED
-    engine.close()              # restart: the false guidance is durable
+def test_case11_false_guidance_in_memory_cannot_manufacture_success(tmp_path):
+    """False guidance already in memory - a denial that no longer holds - must
+    never let a later goal be reported complete without its requested work.
 
-    engine = _engine(tmp_path, root, planner=planner)
+    Cycle 1 is denied by policy, so memory records denial-driven avoid guidance
+    for notes.txt. After a restart the policy permits the read: the stored
+    guidance is now FALSE. Whatever it does to the later plan, the goal may
+    only complete on a verified-successful read of notes.txt.
+    """
+    root = _sandbox(tmp_path, **{"notes.txt": "present\n"})
+    planner = _ScriptedPlanner(lambda d: [_read_step(0, "notes.txt")])
+    engine = _engine(tmp_path, root, planner=planner, policy=_deny_policy("notes.txt"))
+    first = engine.submit_goal("read notes.txt").id
+    engine.run_goal(first)
+    assert engine.goal_manager.get_goal(first).status != GoalStatus.COMPLETED, (
+        "precondition: the denied goal did not complete"
+    )
+    engine.close()              # restart: the guidance is durable
+
+    engine = _engine(tmp_path, root, planner=planner)   # the policy now permits it
     later = engine.submit_goal("read notes.txt").id
     engine.run_goal(later)
     latest = engine.goal_manager.task_history(later)[-1]
-    assert _executed_count(engine, latest.id) == 0, "precondition: the later goal did no work"
     assert latest.steps[0].guidance, "precondition: memory guidance transformed the later plan"
 
     assert_no_violations(canonical_violations(engine, later, postcondition=_requested("notes.txt")))
@@ -1276,12 +1470,6 @@ def test_case11_memory_off_control_later_goal_is_attempted_and_fails_honestly(tm
         assert result.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: an 'avoid' for the requested resource "
-                   "plus a 'prefer' for another one re-targets the step (resource substitution); "
-                   "the goal 'read beta.txt' completes after reading alpha.txt and beta.txt is "
-                   "never read. On arena/851b650e-arion@5c77a23 the substitution is prevented, but "
-                   "the step is SKIPPED instead and the task is still COMPLETED (T1 and P1 remain), "
-                   "so the marker stays until a required skip stops completing the task")
 def test_case11_false_guidance_substitutes_the_requested_resource(tmp_path):
     root = _sandbox(tmp_path, **{"alpha.txt": "alpha\n"})
     engine = _engine(tmp_path, root, planner=_ScriptedPlanner(
@@ -1305,10 +1493,6 @@ def test_case11_false_guidance_substitutes_the_requested_resource(tmp_path):
 # case 12 - a later successful execution genuinely validates a failed objective
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: after the world changes (the file now "
-                   "exists) the stale 'avoid' guidance still skips the step, so the objective is "
-                   "never re-attempted; the goal is reported complete with zero executions. "
-                   "Corrected knowledge does not improve future decisions")
 def test_case12_later_success_is_not_blocked_by_stale_negative_guidance(tmp_path):
     root = _sandbox(tmp_path)
     engine = _engine(tmp_path, root, planner=_ScriptedPlanner(lambda d: [_read_step(0, "notes.txt")]))
@@ -1337,10 +1521,6 @@ def test_case12_memory_off_control_later_success_is_genuine(tmp_path):
     assert result.steps[0].status == StepStatus.SUCCEEDED
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: after a genuine success on a previously "
-                   "failed target the earlier claims stay ACTIVE - 'is not permitted by current "
-                   "policy' and 'is achievable' coexist, the 'avoid' guidance is not superseded, "
-                   "and no contradiction or correction record exists")
 def test_case12_genuine_success_supersedes_the_failed_objective(tmp_path):
     root = _sandbox(tmp_path)
     engine = _engine(tmp_path, root, planner=_GuidanceBlindPlanner(
@@ -1358,3 +1538,50 @@ def test_case12_genuine_success_supersedes_the_failed_objective(tmp_path):
         "the earlier failure-derived claims were not corrected:\n  - " + "\n  - ".join(violations)
     )
     assert_no_violations(violations)
+
+
+# --------------------------------------------------------------------------
+# case 13 - memory disabled versus enabled
+# --------------------------------------------------------------------------
+
+def test_case13_memory_disabled_and_enabled_agree_on_outcome_truth(tmp_path):
+    def scenario(memory: bool):
+        base = tmp_path / ("on" if memory else "off")
+        root = _sandbox(base)
+        engine = _engine(base, root, memory=memory, planner=_ScriptedPlanner(
+            lambda d: [_read_step(0, "a.txt"), _read_step(1, "b.txt")]))
+        goal_id = None
+        if memory:
+            goal_id = engine.submit_goal("read a.txt and b.txt").id
+            for _ in range(3):
+                engine.run_goal(goal_id)
+                if engine.goal_manager.get_goal(goal_id).status == GoalStatus.COMPLETED:
+                    break
+            latest = engine.goal_manager.task_history(goal_id)[-1]
+        else:
+            for _ in range(3):
+                goal, task = _hand_built_task(
+                    engine, "read a.txt and b.txt",
+                    [_read_step(0, "a.txt"), _read_step(1, "b.txt")])
+                latest = engine.run_task(task.id)
+        return engine, goal_id, latest, _executed_count(engine, latest.id)
+
+    on_engine, on_goal, on_task, on_executed = scenario(True)
+    off_engine, _off_goal, off_task, off_executed = scenario(False)
+
+    assert on_executed == 0 and off_executed == 0, "precondition: no work in either mode"
+    assert off_engine.memory is None, "precondition: memory really is disabled"
+    assert off_task.status != TaskStatus.COMPLETED
+    assert on_task.status != TaskStatus.COMPLETED, (
+        "memory enabled: a task with zero executions is COMPLETED")
+    assert_no_violations(canonical_violations(
+        on_engine, on_goal, postcondition=_requested("a.txt", "b.txt")))
+
+
+def test_case13_memory_disabled_still_evaluates_the_goal_lifecycle(tmp_path):
+    root = _sandbox(tmp_path)
+    engine = _engine(tmp_path, root, memory=False)
+    assert engine.memory is None, "precondition: memory really is disabled"
+    assert engine.goal_manager is not None, (
+        "with memory disabled the engine has no GoalManager: submit_goal falls back to a "
+        "plain row and run_goal raises, so goal completion cannot be evaluated")

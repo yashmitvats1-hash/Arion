@@ -69,8 +69,11 @@ def _engine(db_path, sandbox):
 
 def test_replan_after_failure_cycle(tmp_path, sandbox):
     """Cycle 1: plan v1 fails on the binary read. Cycle 2: goal reevaluated,
-    memory guidance re-targets the read (explicit SKIPPED with provenance),
-    plan v2 generated; task succeeds; goal completes. Plan v1 immutable."""
+    memory guidance re-targets the read, plan v2 generated. The read is
+    REQUIRED work and no alternative exists, so v2 ATTEMPTS it again (an
+    execution failure is evidence about the world at the time, not a
+    prohibition) - it is never skipped into a "completed" goal. Plan v1
+    immutable."""
     _binary_sandbox(sandbox)
     db = tmp_path / "replan.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -82,9 +85,10 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # (one long-horizon cycle per call; the failure is persisted, not hidden).
     after_c1 = engine.run_goal(gid)
     assert after_c1.status_value == "active"
-    # Cycle 2: reevaluation replans (avoid known failure) and completes.
+    # Cycle 2: reevaluation replans (avoid known failure). The goal does NOT
+    # complete: required work that was not done is never reported as success.
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value == "active"
 
     history = gm.plan_history(gid)
     versions = [h["plan_version"] for h in history]
@@ -92,21 +96,23 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     assert history[0]["reason"] == "initial_plan"
     assert history[1]["reason"].startswith("replan")
 
-    # v1's read step failed; v2 materially differs (read step SKIPPED with
-    # guidance provenance - the memory-driven strategy change).
+    # v1's read step failed; v2 carries the memory provenance and keeps the
+    # required read executable (retry_required), never SKIPPED.
     v1_read = next(s for s in history[0]["plan_summary"] if s.get("action") == "read")
     v2_read = next(s for s in history[1]["plan_summary"] if s.get("action") == "read")
     assert v1_read["status"] in ("pending", "failed", "running")
-    assert v2_read["status"] == "skipped"
+    assert v2_read["status"] == "pending"
     assert v2_read.get("guidance"), "replanned step must carry provenance"
+    assert any(g.get("category") == "retry_required" for g in v2_read["guidance"])
+    assert v2_read["required"] is True
 
     # plan v1 remains immutable (unchanged from what was recorded)
     assert history[0]["plan_summary"] == gm.plan_history(gid)[0]["plan_summary"]
 
-    # failure persisted; a later task succeeded
+    # failures persisted; no task ever claimed completion without the read
     tasks = gm.task_history(gid)
     assert any(t.status == TaskStatus.FAILED for t in tasks)
-    assert any(t.status == TaskStatus.COMPLETED for t in tasks)
+    assert not any(t.status == TaskStatus.COMPLETED for t in tasks)
 
     # audit: goal.replanned emitted with the new version
     replans = [e for e in storage.list_events() if e.kind == "goal.replanned"]
@@ -290,8 +296,8 @@ def test_max_replans_fails_goal(tmp_path, sandbox):
 
 
 def test_step_skipped_within_goal_plan(tmp_path, sandbox):
-    """A plan whose steps are all skipped (no safe alternative) completes the
-    goal task; goal evaluation treats skipped as handled."""
+    """A plan whose steps are all skipped (no safe alternative) did none of
+    its work: the task fails and goal evaluation never reports 'complete'."""
     _binary_sandbox(sandbox)
     db = tmp_path / "skip.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -308,12 +314,13 @@ def test_step_skipped_within_goal_plan(tmp_path, sandbox):
     task.steps = [s0, s1]
     engine.storage.save_task(task)
     gm.record_plan_version(gid, "direct", [s0.to_dict(), s1.to_dict()], reason="initial_plan")
-    engine.run_task(task.id)
-    # goal evaluation: handled steps (2 skipped) >= plan steps (2) -> complete
+    result = engine.run_task(task.id)
+    assert result.status == TaskStatus.FAILED
+    # goal evaluation: every expected step is REQUIRED and none succeeded
     result, _ = gm.evaluate(gid)
-    assert result.next_action == "complete"
+    assert result.next_action != "complete"
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value != "completed"
     engine.storage.close()
 
 
@@ -346,8 +353,9 @@ def test_completed_task_yields_prefer_guidance(tmp_path, sandbox):
 def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     """Full escalation through the engine loop: direct (v1, fails on binary) ->
     avoid_known_failures (v2, race: preferred resource turns binary mid-goal,
-    fails) -> world change -> defer_retry (v3, skips known-bad reads,
-    completes). Previous plans stay immutable; versions monotonic."""
+    fails) -> world change -> defer_retry (v3). Previous plans stay immutable;
+    versions monotonic. Skipping the known-bad required read can no longer
+    complete the goal, so the goal stays ACTIVE - honestly."""
     _binary_sandbox(sandbox)
     db = tmp_path / "escalate.db"
     engine, gm, storage, world_monitor = _engine(db, sandbox)
@@ -384,7 +392,7 @@ def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     engine.registry.register(ClockCap())
     world_monitor.observe("registered_capabilities", sorted(engine.registry.list()), source="system")
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value == "active"
 
     history = gm.plan_history(gid)
     assert [h["plan_version"] for h in history] == [1, 2, 3]

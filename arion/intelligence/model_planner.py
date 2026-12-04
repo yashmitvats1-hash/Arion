@@ -186,6 +186,9 @@ class RealModelPlanner:
                 context.guidance,
                 resource_param_resolver=lambda cap, act: registry_resource_param(registry, cap, act),
                 action_meta_resolver=lambda cap, act: registry.action_spec(cap, act),
+                # The goal text decides which targets are explicitly requested
+                # and therefore never substitutable.
+                goal_description=goal_description,
             )
             self.last_transformation = transformation
             steps = transformation.transformed

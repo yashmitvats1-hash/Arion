@@ -210,24 +210,29 @@ class _DenyReadmeBoundary:
 # 1. failed work -> guidance 'avoid' -> step SKIPPED -> must not become success
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a skipped-only task is COMPLETED "
-                   "(engine.py, 'every step handled'); episode 'completed', prefer guidance, "
-                   "'achievable' beliefs and a 'succeeded' strategy outcome follow "
-                   "(issue-18 F03; Agent 3 D1)")
-def test_failed_work_skipped_on_retry_never_becomes_success(tmp_path):
+def test_failed_work_retried_on_the_next_cycle_never_becomes_success(tmp_path):
     """A read that failed because the file is absent must not turn into
-    completion merely because memory advises avoiding the target."""
+    completion merely because memory advises avoiding the target.
+
+    A failure is evidence about the world at the time, not a prohibition, so
+    the next cycle ATTEMPTS the required step again (provenance
+    `retry_required`) instead of skipping it - and it fails honestly.
+    """
     root = _sandbox(tmp_path, **{"README.md": "# repo\n"})
     engine = _engine(tmp_path, root)
     goal_id = engine.submit_goal("read notes.txt").id
 
     engine.run_goal(goal_id)          # cycle 1: the read fails
-    engine.run_goal(goal_id)          # cycle 2: memory guidance skips the step
+    engine.run_goal(goal_id)          # cycle 2: memory guidance, then a real retry
 
-    # Precondition: the second cycle really performed no work at all.
     latest = engine.goal_manager.task_history(goal_id)[-1]
-    assert _executed_count(engine, latest.id) == 0
-    assert all(s.status == StepStatus.SKIPPED for s in latest.steps)
+    assert latest.status == TaskStatus.FAILED
+    assert _executed_count(engine, latest.id) >= 1, "the retry was really attempted"
+    assert all(s.status == StepStatus.FAILED for s in latest.steps)
+    assert any(
+        g.get("category") == "retry_required"
+        for s in latest.steps for g in (s.guidance or [])
+    ), "the retry records why memory did not skip required work"
 
     assert_no_unfounded_success(engine, goal_id)
     assert engine.goal_manager.get_goal(goal_id).status != GoalStatus.COMPLETED
@@ -237,8 +242,6 @@ def test_failed_work_skipped_on_retry_never_becomes_success(tmp_path):
 # 2. denied work -> guidance 'avoid' -> step SKIPPED -> must not become success
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: a policy denial is laundered into "
-                   "success by the next cycle's avoidance guidance")
 def test_denied_work_skipped_on_retry_never_becomes_success(tmp_path):
     """A policy denial must not be laundered into success by the next cycle's
     avoidance guidance."""
@@ -265,9 +268,6 @@ def test_denied_work_skipped_on_retry_never_becomes_success(tmp_path):
 # 3. unsupported intent: a read must not satisfy a mutation goal
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: the deterministic planner's fallback "
-                   "plans a read for a rename goal and the goal completes (issue-18 F01/F02). "
-                   "Passes on arena/851b650e-arion: remove this marker with that remediation")
 def test_unsupported_intent_never_completes_without_its_postcondition(tmp_path):
     """'rename source.txt to target.txt' has no move capability. Whatever the
     planner proposes, the goal must not be reported completed while
@@ -359,8 +359,6 @@ def test_approval_denial_never_becomes_success(tmp_path):
 # 6. a failure is not a policy denial (reliable knowledge)
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: deriver.py attributes every 'avoid' "
-                   "to policy, including one from a failed (not denied) episode (Agent 3 D2)")
 def test_failure_is_not_recorded_as_a_policy_denial(tmp_path):
     """A read that failed because the file is absent must not produce a belief
     that the action 'is not permitted by current policy'."""
@@ -409,9 +407,6 @@ class _NoEvidenceReadCapability:
         return {"content": "probe"}
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: the engine applies the shape-only "
-                   "non_empty fallback (authority historical_default) and records the step "
-                   "under verification.passed; 'unverifiable' is unreachable")
 def test_step_without_declared_evidence_is_not_counted_as_verified(tmp_path):
     """Neither the registry nor the plan declared evidence for this step, so
     the engine may not count it as verified - it must either refuse the step
@@ -440,9 +435,13 @@ def test_step_without_declared_evidence_is_not_counted_as_verified(tmp_path):
             "a step with no declared evidence policy is recorded as verified"
         )
     else:
-        assert step.status == StepStatus.FAILED, (
+        # The engine refuses to dispatch a step whose evidence policy is not
+        # declared: it was never attempted, so its canonical outcome is
+        # NOT_RUN (with the reason recorded), never FAILED and never success.
+        assert step.status == StepStatus.NOT_RUN, (
             f"a step with no declared evidence policy ended as {step.status.value}"
         )
+        assert "verification policy" in (step.error or "")
 
     assert_no_unfounded_success(engine, goal.id)
 
@@ -451,9 +450,6 @@ def test_step_without_declared_evidence_is_not_counted_as_verified(tmp_path):
 # 8. an HTTP error status is not a successful fetch
 # --------------------------------------------------------------------------
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: schema_keys[status, body] accepts an "
-                   "HTTP 500 as a successful fetch (issue-18 F04). Passes on "
-                   "arena/851b650e-arion: remove this marker with that remediation")
 def test_http_error_status_never_becomes_success(tmp_path):
     root = _sandbox(tmp_path, **{"README.md": "# repo\n"})
     url = "https://example.test/data"
@@ -529,9 +525,6 @@ class _SelfReportingWriteCapability:
         return {"written": True, "size": len(params["content"].encode("utf-8"))}
 
 
-@pytest.mark.xfail(strict=True, reason="baseline defect: write_verified compares the planned "
-                   "byte count with the size the capability reported, so the executor is its "
-                   "own witness")
 def test_mutation_is_not_validated_by_the_executors_self_report(tmp_path):
     root = _sandbox(tmp_path, **{"README.md": "# repo\n"})
     policy = ResourcePolicy(

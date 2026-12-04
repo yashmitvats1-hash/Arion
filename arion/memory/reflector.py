@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from arion.memory.models import Episode, Reflection
+from arion.memory.models import Episode, Reflection, unmet_required_steps
 from arion.state.models import new_id, utcnow
 
 CONFIDENCES = ("low", "medium", "high")
@@ -65,15 +65,35 @@ class DeterministicReflector:
             what_failed = "No step failures."
 
         if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
-            confidence = "high" if not failed else "medium"
+            unmet = unmet_required_steps(episode)
+            if unmet:
+                # "Completed" is a task label; the lesson must rest on what was
+                # ESTABLISHED. Required work that was skipped, never run or
+                # never verified proves nothing about achievability.
+                why = (f"Task completed, but required step(s) {unmet[:5]} were not "
+                       "established by verification.")
+                lesson = (f"Goal {goal!r} completed without verified success on every "
+                          "required step; do not treat it as proven achievable.")
+                recommendation = "Verify the unestablished steps before reusing this plan."
+                confidence = "low"
+            else:
+                why = "All required steps succeeded and passed verification."
+                lesson = f"Goal {goal!r} is achievable with the current capability set."
+                recommendation = "Reuse a similar plan for comparable goals."
+                confidence = "high" if not failed else "medium"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."
             lesson = "This goal requires authorization the current policy does not grant."
             recommendation = "Do not attempt this action; request policy change or human approval instead."
+            confidence = "high"
+        elif episode.outcome == "in_doubt":
+            why = ("A dispatched non-idempotent mutation never reached a terminal "
+                   "outcome; its effect on the world is unknown.")
+            lesson = (f"Goal {goal!r} has an in-doubt mutation: its outcome is "
+                      "unknown and recovery is required.")
+            recommendation = ("Resolve the recovery record before attempting this "
+                              "work again; do not repeat the mutation.")
             confidence = "high"
         elif episode.outcome == "recovered":
             why = "The task recovered after interruption (resume/re-execution)."

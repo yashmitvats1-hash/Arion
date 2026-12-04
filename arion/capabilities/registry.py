@@ -15,6 +15,7 @@ lives in the orchestration layer (ADR-006).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from collections.abc import Callable
 from typing import Any, Protocol
 
 
@@ -125,6 +126,13 @@ class ActionSpec:
     default_verification: dict[str, Any] | None = None
     security_relevant_params: list[str] = field(default_factory=list)
     resources: list[ResourceRole] = field(default_factory=list)
+    # Round 2.2: what a SUCCESSFUL observation of this action looks like, as a
+    # predicate over the observation -> (ok, reason). The engine applies it IN
+    # ADDITION to the verification policy, so a plan cannot opt out of it by
+    # declaring a weaker shape-only policy: a well-shaped error response (an
+    # HTTP 500 with a body) is not a successful fetch. Deliberately not
+    # serialized - it is executable behaviour, not metadata.
+    observation_contract: Callable[[dict[str, Any]], tuple[bool, str]] | None = None
 
     def __post_init__(self) -> None:
         """Normalize the two spellings into exactly one representation.

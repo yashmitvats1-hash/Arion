@@ -187,6 +187,14 @@ class UrlBoundary:
 # --------------------------------------------------------------------------- #
 
 
+def _http_success(observation: dict[str, Any]) -> tuple[bool, str]:
+    """An HTTP fetch succeeded only when the response status is 2xx/3xx."""
+    status = observation.get("status")
+    if isinstance(status, int) and not isinstance(status, bool) and 200 <= status < 400:
+        return True, ""
+    return False, f"HTTP status {status!r} is not a successful fetch"
+
+
 class HttpGetCapability:
     """Read-only HTTP GET: fetches one URL, bounded and origin-contained."""
 
@@ -206,6 +214,9 @@ class HttpGetCapability:
             resource_param="url",
             param_schema={"url": {"type": "string", "required": True}},
             default_verification={"policy": "schema_keys", "args": {"keys": ["status", "body"]}},
+            # A response shape is not a successful fetch: only a 2xx/3xx status
+            # is. Without this, schema_keys[status, body] validates a 500.
+            observation_contract=_http_success,
         ),
     ]
 
