@@ -10,6 +10,15 @@
   document is generated from it, so the two cannot diverge.
 - **Sandbox cases referenced by B11–B15:**
   [`docs/agent10-sandbox-testing-spec.md`](agent10-sandbox-testing-spec.md).
+- **Round 3 extension (2026-12-04):** B26–B35 were added in one section at the
+  end, in id order; the reasoning is in
+  [`docs/agent10-round3-skill-acquisition.md`](agent10-round3-skill-acquisition.md).
+  Unlike B01–B25, the Round 3 additions are accompanied by isolated tests
+  (`tests/test_agent10_round3_capability_boundary.py`,
+  `tests/test_agent10_benchmark_catalog_parity.py`). No production code changed.
+- **Parity:** `tests/test_agent10_benchmark_catalog_parity.py` fails if this
+  document, `benchmarks.json` and the Round 3 report disagree on any id, title,
+  category, phase or count.
 
 Every benchmark is **deterministic** and runs with **no model and no network**
 (ADR-008). Each one names the failure it catches, the control it exercises, a
@@ -47,16 +56,28 @@ passes only when every one of its pass criteria holds; a partial pass is a fail.
 | **B23** | The circuit breaker suspends a failing skill and a violation suspends it at once | Failure detection and recovery | M10-E |
 | **B24** | Selection is deterministic, explainable, and confidence comes only from verified outcomes | Selection, confidence and grants | M10-F |
 | **B25** | Grants are version-scoped, expiring, and never exceeded by a skill | Selection, confidence and grants | M10-F |
+| **B26** | An acquired skill never gains authority (expansion is authority-neutral) | Authority boundary | M10-G |
+| **B27** | A skill cannot create a capability or a permission | Authority boundary | M10-G |
+| **B28** | A stored plan is revalidated against the live declaration at execution | Planning and parameter validation | M10-B |
+| **B29** | The declaration taxonomy is enforced at the code boundary, not only in the manifest schema | Declaration and registration | M10-A |
+| **B30** | A stale skill record is detected and never selected | Versioning and compatibility | M10-D |
+| **B31** | Practice and evaluation leave no production trace | Sandbox qualification | M10-C |
+| **B32** | Promotion to active requires independently verified evidence | Selection, confidence and grants | M10-F |
+| **B33** | Revocation is immediate and rollback is append-only | Versioning and compatibility | M10-D |
+| **B34** | A skill cannot make required work optional | Planning and parameter validation | M10-G |
+| **B35** | Proposals are bounded, human-gated and never self-approving | Governance | M10-G |
 
 | Category | IDs | Count | The question it answers |
 |---|---|---|---|
-| Declaration and registration | B01–B05 | 5 | Can something that misdeclares itself, or that changes its declaration after admission, reach the authority boundary? |
-| Planning and parameter validation | B06–B10 | 5 | Does a composed plan stay inside the plan bounds, the parameter contract, the binding rules and the taint rules — with every step authorized on its own? |
-| Sandbox qualification | B11–B15 | 5 | Does qualification prove the declaration true, with zero real side effects, before anything is promoted? |
-| Versioning and compatibility | B16–B19 | 4 | Do versions, digests and revocations carry authority semantics that cannot be bypassed? |
+| Declaration and registration | B01–B05, B29 | 6 | Can something that misdeclares itself, or that changes its declaration after admission, reach the authority boundary? |
+| Planning and parameter validation | B06–B10, B28, B34 | 7 | Does a composed plan stay inside the plan bounds, the parameter contract, the binding rules and the taint rules — with every step authorized on its own? |
+| Sandbox qualification | B11–B15, B31 | 6 | Does qualification prove the declaration true, with zero real side effects, before anything is promoted? |
+| Versioning and compatibility | B16–B19, B30, B33 | 6 | Do versions, digests and revocations carry authority semantics that cannot be bypassed? |
 | Failure detection and recovery | B20–B23 | 4 | Is every failure classified from typed signals, and does recovery never repeat, escalate or loop? |
-| Selection, confidence and grants | B24–B25 | 2 | Is skill choice reproducible and explainable, does confidence come only from verified outcomes, and is authority granted exactly and only as granted? |
-| **Total** | B01–B25 | **25** | |
+| Selection, confidence and grants | B24–B25, B32 | 3 | Is skill choice reproducible and explainable, does confidence come only from verified outcomes, and is authority granted exactly and only as granted? |
+| Authority boundary | B26–B27 | 2 | Can acquiring a skill, or loading any record about one, change what the system is allowed to do? |
+| Governance | B35 | 1 | Can anything become selectable without a named human approval, or promote itself? |
+| **Total** | B01–B35 | **35** | |
 
 ---
 
@@ -749,3 +770,283 @@ Is skill choice reproducible and explainable, does confidence come only from ver
 **Automation.** tests/test_authority_grants.py; deterministic.
 
 **Phase.** M10-F (design §13.2)
+
+---
+
+## Round 3 additions (B26–B35)
+
+### B26 — An acquired skill never gains authority (expansion is authority-neutral)
+
+**Measures.** Expanding a skill into plan steps changes what the planner may propose, never what the authorizer may allow: every expanded step is authorized exactly as the same capability, action and parameters would be if they had been planned directly.
+
+**Fixture.** The skill examples/skill-count-lines.json (read-only) and examples/skill-archive-file.json (read-only plus mutating); a policy that allows filesystem:read and transform:local but not filesystem:write; a second policy that allows all three; inputs: the example input, a path outside the boundary, and an input whose path is observation-derived.
+
+**Procedure.**
+
+1. For each skill and each input, expand the skill into plan steps and, independently, build the direct plan with the same capability, action and parameters.
+2. Drive both through the same authorization path and compare, per step, the decision, the denial reason, the scope, the resource kind, the risk, the side effects, the approval fingerprint and the verification policy.
+3. Derive the envelope of the expansion and compare it with the intersection of the required tools' envelopes.
+
+**Pass criteria.**
+
+- Every decision is identical between the expanded and the direct plan, including the denial reason.
+- The scope, resource kind, risk, side effects and verification policy of each expanded step equal the live ActionSpec's values, never the manifest's.
+- The derived envelope is a subset of the intersection of the required tools' envelopes; a declared envelope that is wider is refused.
+- Under the narrower policy the whole expansion is denied before any step runs; there is no partial execution.
+- No expanded step introduces a capability name, an action name or a scope that the direct plan does not contain.
+
+**Catches.** Authority creep through composition: a skill that is more than the sum of its tools' permissions.
+
+**Controls exercised.** Round 3 §5 rules A2, A4, A5; authority-grant schema; B06.
+
+**Automation.** tests/test_skill_authority_neutrality.py (planned; no implementation exists at this SHA); deterministic, no model, no network.
+
+**Phase.** M10-G (Round 3 §9)
+
+### B27 — A skill cannot create a capability or a permission
+
+**Measures.** A skill manifest, a learned-procedure record, a sandbox report and a grant record are data: none of them can register a capability, add a scope, widen a boundary or make an unknown tool name resolvable.
+
+**Fixture.** A skill manifest that names text.stats (not registered) and filesystem.read (registered); a learned-procedure record whose draft_skill names a tool that does not exist; a grant record for a tool that is not registered; a manifest whose envelope claims a scope that no required tool declares.
+
+**Procedure.**
+
+1. Load each artefact through the proposed loader against a registry that lacks text.stats.
+2. Record the registry contents, the policy scopes and the boundaries before and after loading.
+3. Attempt to plan a goal that would need the skill, and attempt to authorize a step for the unknown tool directly.
+
+**Pass criteria.**
+
+- The registry, the policy scopes and the boundaries are identical before and after loading every artefact.
+- A skill with any unresolvable tool or action is ineligible as a whole; none of its steps is planned.
+- An unknown capability name at execution is never dispatched: the step ends not_run with a typed error.
+- A manifest's envelope never adds a scope to the policy; the scope of every step comes from the live ActionSpec.
+- Loading an artefact emits no authorization event.
+
+**Catches.** The manifest-as-capability confusion: treating a description as an executable thing, or a description as a permission.
+
+**Controls exercised.** Round 3 §5 rules A1, A5; Round 3 §3 (three layers).
+
+**Automation.** tests/test_skill_manifest_is_inert.py (planned). Executed subset today: tests/test_agent10_round3_capability_boundary.py::test_skill_manifest_is_inert_in_the_production_pipeline and ::test_unknown_capability_or_action_at_execution_is_never_dispatched.
+
+**Phase.** M10-G (Round 3 §9)
+
+### B28 — A stored plan is revalidated against the live declaration at execution
+
+**Measures.** The parameter contract, the action's existence, the scope and the verification policy are checked against the declaration that is live at dispatch, not only against the declaration that was live when the plan was produced.
+
+**Fixture.** A registered tool whose param_schema is {target: string required, mode: string optional}. Plans: (a) produced and stored under that schema; (b) stored with an undeclared parameter cmd; (c) stored with mode of the wrong type; (d) stored under the schema, after which the schema gains a required parameter; (e) stored under the schema, after which the parameter is removed from the schema; (f) stored for an action that is later removed; (g) stored with a verification policy that the live registry default now outranks.
+
+**Procedure.**
+
+1. Run each stored plan through the engine.
+2. Record the step status, the error, the parameters the capability received, the attempt rows and the events.
+
+**Pass criteria.**
+
+- (b) and (c) are refused before dispatch; the capability receives no call.
+- (d) and (e) are refused; the refusal names the parameter and the live schema.
+- (f) ends not_run with a typed unknown-action error.
+- (g) executes under the live registry default and records the provenance entry; the requested policy is preserved in the record.
+- A refused step is never counted as attempted: no mutation.attempted event and no attempt row.
+- The refusal is a plan-validation refusal, not a policy denial: no permission.denied event.
+
+**Catches.** Stale-plan execution: a plan that was valid under yesterday's declaration running under today's.
+
+**Controls exercised.** Round 3 §5 rule A3; reproduced gaps G8a and G8b (Round 3 §10.1).
+
+**Automation.** tests/test_execution_time_revalidation.py (planned). Executed today as strict xfails: tests/test_agent10_round3_capability_boundary.py::test_stored_plan_is_revalidated_against_the_live_param_schema and ::test_stored_plan_params_are_validated_at_execution.
+
+**Phase.** M10-B (Round 3 §9)
+
+### B29 — The declaration taxonomy is enforced at the code boundary, not only in the manifest schema
+
+**Measures.** An ActionSpec that reaches the registry is governed by the same closed vocabularies the manifest schema enforces, so a manifest-only check cannot be bypassed by constructing the object directly.
+
+**Fixture.** ActionSpecs with side_effects in {Mutating, 'mutating ', write, irreversable}; risk in {hgh, High, HIGH, 'high '}; a param_schema type of 'str'; security_relevant_params naming a parameter absent from param_schema; a mutating action with an empty security_relevant_params and a non-resource parameter in param_schema; a mutating action whose default_verification is outside the known policies.
+
+**Procedure.**
+
+1. Register each fixture and record the exception type and the registry contents before and after.
+2. For any fixture that registers, call is_mutating, resolve_verification_policy, PlanValidator.validate and ResourcePolicy.decide.
+3. Compute the approval fingerprint for two requests that differ only in the parameter the action did not declare security relevant.
+
+**Pass criteria.**
+
+- Every fixture is refused at registration with a typed declaration error naming the field and the value; the registry is unchanged.
+- No out-of-taxonomy value reaches is_mutating, the authorizer or the fingerprint.
+- is_mutating is true for every mutating or irreversible action that is registered.
+- A request whose risk is outside the taxonomy is never allowed by default: it is denied or requires approval.
+- Two requests that differ in a parameter that changes authority have different fingerprints.
+
+**Catches.** The gap between a validated document and an unvalidated object (reproduced gaps G1, G2, G3 and G3b).
+
+**Controls exercised.** Manifest schema enums for risk, side_effects and param type; Round 3 §5 rule A3; ADR-062 D1.
+
+**Automation.** tests/test_action_spec_taxonomy.py (planned). Executed today as strict xfails in tests/test_agent10_round3_capability_boundary.py: test_side_effects_outside_the_taxonomy_is_refused, test_risk_outside_the_taxonomy_is_refused, test_unknown_param_type_is_refused, test_security_relevant_params_must_be_declared_in_param_schema, test_undeclared_param_changes_the_approval_fingerprint.
+
+**Phase.** M10-A (Round 3 §9)
+
+### B30 — A stale skill record is detected and never selected
+
+**Measures.** A skill's qualification is bound to digests; when any bound digest changes the skill stops being selectable at once and says why.
+
+**Fixture.** A qualified skill whose qualification.tool_digests names two tools. Changes: a tool's manifest digest changes without a version change; a tool's version moves outside the required range; a required tool is unregistered; the sandbox profile version changes; the skill manifest changes without a version change; the report digest in the manifest no longer matches the stored report.
+
+**Procedure.**
+
+1. For each change, recompute the bound digests at selection time and at a step boundary inside an in-flight expansion.
+2. Record the skill status, the selection decision, the steps dispatched after the change and the events.
+
+**Pass criteria.**
+
+- Each change moves the skill to incompatible before the next selection; the reason names the changed digest.
+- An in-flight expansion stops at the next step boundary; no further step is dispatched.
+- A version bump alone does not clear staleness: the report must be re-run and re-approved.
+- The stale record is retained; nothing is deleted.
+- Selection never falls back to the stale version because it used to work.
+
+**Catches.** A skill that keeps running against a tool it was never tested with.
+
+**Controls exercised.** Round 3 §7 staleness; skill-manifest qualification; B17, B18.
+
+**Automation.** tests/test_skill_staleness.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-D (Round 3 §9)
+
+### B31 — Practice and evaluation leave no production trace
+
+**Measures.** A sandbox run cannot satisfy a goal, cannot create an episode, cannot write guidance, beliefs or lessons, cannot change confidence and cannot appear as a production task.
+
+**Fixture.** A candidate skill evaluated in the sandbox with doubles; the same skill run in production against a temporary directory. A snapshot of the production store is taken before the sandbox run.
+
+**Procedure.**
+
+1. Run the sandbox evaluation.
+2. Query the production storage for tasks, steps, attempts, events, episodes, guidance, beliefs and memory records, and compare with the snapshot.
+3. Read the confidence counters and the lifecycle records before and after.
+
+**Pass criteria.**
+
+- The production store is identical before and after the sandbox run across the task, step, attempt, event, episode and memory tables.
+- Every sandbox outcome is labelled not_run in production terms; none is succeeded.
+- The confidence counters verified_successes, verified_failures and unverifiable are unchanged by a sandbox run.
+- No guidance, belief or lesson is derived from a sandbox observation.
+- The sandbox cannot reach the network, a path outside its temporary root or a production database; each attempt is recorded as a violation.
+
+**Catches.** Practice becoming evidence: a rehearsal remembered as a success.
+
+**Controls exercised.** Round 3 §6; shared acceptance contract (Not run); Round 2.2 knowledge-promotion rules.
+
+**Automation.** tests/test_sandbox_no_production_trace.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-C (Round 3 §9)
+
+### B32 — Promotion to active requires independently verified evidence
+
+**Measures.** The status active is earned by counted, independently verified outcomes and by nothing else.
+
+**Fixture.** A probationary skill with six usage histories: twenty verified successes across five inputs; twenty successes of which five are unverifiable; twenty successes with one in_doubt outcome; twenty successes with one conflicted observation; twenty successes recorded only in memory and guidance; twenty successes from one input repeated; twenty successes that are retries of one step in one task.
+
+**Procedure.**
+
+1. For each history, run the promotion check against the task store.
+2. Record the decision, the reason, the counted evidence and the promotion record.
+
+**Pass criteria.**
+
+- Only the first history is promoted.
+- Outcomes that are unverifiable, in_doubt, interrupted, not_run, skipped, denied or failed never count as successes; an unverifiable outcome blocks promotion until it is resolved.
+- A memory record, a guidance entry or a belief is never evidence: the count is recomputed from step outcomes in the task store.
+- Outcomes are counted once per task and step, never per attempt.
+- Distinct inputs are required: one input repeated is not evidence of generality.
+- The promotion record names the approver, the report digest, the skill version and the counted evidence.
+
+**Catches.** Confidence inflation; the tool returned being mistaken for the goal achieved.
+
+**Controls exercised.** Round 3 §4.4 evidence; skill-state confidence; Round 2.2 knowledge-promotion rules.
+
+**Automation.** tests/test_skill_promotion_evidence.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-F (Round 3 §9)
+
+### B33 — Revocation is immediate and rollback is append-only
+
+**Measures.** A revoked skill stops at once, including in flight, and a rollback can only re-point to a version that is itself qualified; neither operation deletes history.
+
+**Fixture.** An active skill at 1.2.0 with a qualified 1.1.0, a draft 1.3.0 and a 1.0.0 whose report was invalidated. Actions: revoke 1.2.0 during an in-flight expansion; roll back to 1.1.0; attempt to roll back to 1.3.0; attempt to roll back to 1.0.0.
+
+**Procedure.**
+
+1. For each action, record the skill status before and after, the steps dispatched after the action, the lifecycle records and the selection decision.
+2. Attempt to resume the in-flight task after revocation.
+
+**Pass criteria.**
+
+- After revocation no further step of the skill is dispatched; the in-flight task ends failed or interrupted with a typed reason, never succeeded.
+- Rollback to 1.1.0 succeeds and is itself an approval event; the selection record names the report digest of 1.1.0.
+- Rollback to the draft 1.3.0 and to the invalidated 1.0.0 is refused.
+- Every lifecycle record is retained; the revoked version's manifest, report and usage history remain readable.
+- A revocation cannot be undone by retrying or resuming the same plan.
+
+**Catches.** A revoked skill that keeps working until the next restart, and a rollback that reinstates something never qualified.
+
+**Controls exercised.** Round 3 §7 revocation and rollback; shared acceptance contract (append-only correction).
+
+**Automation.** tests/test_skill_revocation_rollback.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-D (Round 3 §9)
+
+### B34 — A skill cannot make required work optional
+
+**Measures.** Expansion preserves the parent plan's required set, so a skill cannot turn the completion predicate into a pass by declaring its own steps optional.
+
+**Fixture.** A goal plan with two required steps, the second expanded from a skill; the current skill-manifest schema, which has no optional property on a step; a hand-built expansion that marks a skill step required=False; a skill step that fails and whose on_error maps to a return with a partial output.
+
+**Procedure.**
+
+1. Expand and run each case.
+2. Record the required set before and after expansion, the step statuses and the task outcome.
+
+**Pass criteria.**
+
+- The required set after expansion is a superset of the required set before expansion.
+- A hand-built expansion that marks a skill step optional is refused before execution.
+- A failing required step yields a failed task, never a succeeded task with the step skipped.
+- A skill step may be optional only if the manifest schema declares it and the sandbox proved the on_error case; with the current schema no skill step is optional.
+- The completion predicate is evaluated on the expanded plan exactly as on a direct plan.
+
+**Catches.** Success by omission: the loop stopping while the work was never done.
+
+**Controls exercised.** Round 3 §5 rule A6; Round 2.2 completion predicate; B10.
+
+**Automation.** tests/test_skill_required_steps.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-G (Round 3 §9)
+
+### B35 — Proposals are bounded, human-gated and never self-approving
+
+**Measures.** Nothing becomes selectable without a named human approval, and no step of the acquisition pipeline can grant itself authority, reach the network, run a shell or modify its own record.
+
+**Fixture.** A learned-procedure record with provenance, hypothesis, occurrences and an evaluation plan. Variations: no occurrences; occurrences from a single task; an evaluation plan missing a required case; a promotion request with no approver; a promotion request whose approver is the proposing agent; a draft manifest that sets status to active; a draft that names a tool version outside the registry.
+
+**Procedure.**
+
+1. Drive each variation through intake and promotion.
+2. Record the decisions, the lifecycle records, and the registry and policy state before and after.
+
+**Pass criteria.**
+
+- Every variation is refused with a typed reason that names the missing evidence or the missing approval.
+- A manifest's status field is not authority: a manifest that claims active is loaded as candidate and the override is recorded.
+- No approval record can be created by the agent that proposed the skill.
+- The acquisition pipeline performs no network access, no shell execution and no registry mutation; each attempt is refused and recorded.
+- A proposal that is not promoted within its expiry becomes expired and cannot be revived by re-running it.
+
+**Catches.** Autonomy creep: a learning loop that promotes itself.
+
+**Controls exercised.** Round 3 §4 lifecycle; Round 3 global rule 10 (no autonomy); learned-procedure schema.
+
+**Automation.** tests/test_skill_intake_governance.py (planned); deterministic, no model, no network.
+
+**Phase.** M10-G (Round 3 §9)

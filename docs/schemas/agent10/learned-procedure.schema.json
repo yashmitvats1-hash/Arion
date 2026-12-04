@@ -95,7 +95,7 @@
           "items": { "type": "string", "pattern": "^B[0-9]{2}$" },
           "minItems": 1,
           "uniqueItems": true,
-          "maxItems": 25
+          "maxItems": 35
         },
         "required_cases": {
           "type": "array",

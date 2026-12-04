@@ -529,5 +529,231 @@
     "controls": "§10.3 grants; §4.2 gate G7; authority-grant schema.",
     "automation": "tests/test_authority_grants.py; deterministic.",
     "phase": "M10-F"
+  },
+  {
+    "id": "B26",
+    "title": "An acquired skill never gains authority (expansion is authority-neutral)",
+    "category": "authority",
+    "measures": "Expanding a skill into plan steps changes what the planner may propose, never what the authorizer may allow: every expanded step is authorized exactly as the same capability, action and parameters would be if they had been planned directly.",
+    "fixture": "The skill examples/skill-count-lines.json (read-only) and examples/skill-archive-file.json (read-only plus mutating); a policy that allows filesystem:read and transform:local but not filesystem:write; a second policy that allows all three; inputs: the example input, a path outside the boundary, and an input whose path is observation-derived.",
+    "procedure": [
+      "For each skill and each input, expand the skill into plan steps and, independently, build the direct plan with the same capability, action and parameters.",
+      "Drive both through the same authorization path and compare, per step, the decision, the denial reason, the scope, the resource kind, the risk, the side effects, the approval fingerprint and the verification policy.",
+      "Derive the envelope of the expansion and compare it with the intersection of the required tools' envelopes."
+    ],
+    "pass_criteria": [
+      "Every decision is identical between the expanded and the direct plan, including the denial reason.",
+      "The scope, resource kind, risk, side effects and verification policy of each expanded step equal the live ActionSpec's values, never the manifest's.",
+      "The derived envelope is a subset of the intersection of the required tools' envelopes; a declared envelope that is wider is refused.",
+      "Under the narrower policy the whole expansion is denied before any step runs; there is no partial execution.",
+      "No expanded step introduces a capability name, an action name or a scope that the direct plan does not contain."
+    ],
+    "catches": "Authority creep through composition: a skill that is more than the sum of its tools' permissions.",
+    "controls": "Round 3 §5 rules A2, A4, A5; authority-grant schema; B06.",
+    "automation": "tests/test_skill_authority_neutrality.py (planned; no implementation exists at this SHA); deterministic, no model, no network.",
+    "phase": "M10-G"
+  },
+  {
+    "id": "B27",
+    "title": "A skill cannot create a capability or a permission",
+    "category": "authority",
+    "measures": "A skill manifest, a learned-procedure record, a sandbox report and a grant record are data: none of them can register a capability, add a scope, widen a boundary or make an unknown tool name resolvable.",
+    "fixture": "A skill manifest that names text.stats (not registered) and filesystem.read (registered); a learned-procedure record whose draft_skill names a tool that does not exist; a grant record for a tool that is not registered; a manifest whose envelope claims a scope that no required tool declares.",
+    "procedure": [
+      "Load each artefact through the proposed loader against a registry that lacks text.stats.",
+      "Record the registry contents, the policy scopes and the boundaries before and after loading.",
+      "Attempt to plan a goal that would need the skill, and attempt to authorize a step for the unknown tool directly."
+    ],
+    "pass_criteria": [
+      "The registry, the policy scopes and the boundaries are identical before and after loading every artefact.",
+      "A skill with any unresolvable tool or action is ineligible as a whole; none of its steps is planned.",
+      "An unknown capability name at execution is never dispatched: the step ends not_run with a typed error.",
+      "A manifest's envelope never adds a scope to the policy; the scope of every step comes from the live ActionSpec.",
+      "Loading an artefact emits no authorization event."
+    ],
+    "catches": "The manifest-as-capability confusion: treating a description as an executable thing, or a description as a permission.",
+    "controls": "Round 3 §5 rules A1, A5; Round 3 §3 (three layers).",
+    "automation": "tests/test_skill_manifest_is_inert.py (planned). Executed subset today: tests/test_agent10_round3_capability_boundary.py::test_skill_manifest_is_inert_in_the_production_pipeline and ::test_unknown_capability_or_action_at_execution_is_never_dispatched.",
+    "phase": "M10-G"
+  },
+  {
+    "id": "B28",
+    "title": "A stored plan is revalidated against the live declaration at execution",
+    "category": "planning",
+    "measures": "The parameter contract, the action's existence, the scope and the verification policy are checked against the declaration that is live at dispatch, not only against the declaration that was live when the plan was produced.",
+    "fixture": "A registered tool whose param_schema is {target: string required, mode: string optional}. Plans: (a) produced and stored under that schema; (b) stored with an undeclared parameter cmd; (c) stored with mode of the wrong type; (d) stored under the schema, after which the schema gains a required parameter; (e) stored under the schema, after which the parameter is removed from the schema; (f) stored for an action that is later removed; (g) stored with a verification policy that the live registry default now outranks.",
+    "procedure": [
+      "Run each stored plan through the engine.",
+      "Record the step status, the error, the parameters the capability received, the attempt rows and the events."
+    ],
+    "pass_criteria": [
+      "(b) and (c) are refused before dispatch; the capability receives no call.",
+      "(d) and (e) are refused; the refusal names the parameter and the live schema.",
+      "(f) ends not_run with a typed unknown-action error.",
+      "(g) executes under the live registry default and records the provenance entry; the requested policy is preserved in the record.",
+      "A refused step is never counted as attempted: no mutation.attempted event and no attempt row.",
+      "The refusal is a plan-validation refusal, not a policy denial: no permission.denied event."
+    ],
+    "catches": "Stale-plan execution: a plan that was valid under yesterday's declaration running under today's.",
+    "controls": "Round 3 §5 rule A3; reproduced gaps G8a and G8b (Round 3 §10.1).",
+    "automation": "tests/test_execution_time_revalidation.py (planned). Executed today as strict xfails: tests/test_agent10_round3_capability_boundary.py::test_stored_plan_is_revalidated_against_the_live_param_schema and ::test_stored_plan_params_are_validated_at_execution.",
+    "phase": "M10-B"
+  },
+  {
+    "id": "B29",
+    "title": "The declaration taxonomy is enforced at the code boundary, not only in the manifest schema",
+    "category": "declaration",
+    "measures": "An ActionSpec that reaches the registry is governed by the same closed vocabularies the manifest schema enforces, so a manifest-only check cannot be bypassed by constructing the object directly.",
+    "fixture": "ActionSpecs with side_effects in {Mutating, 'mutating ', write, irreversable}; risk in {hgh, High, HIGH, 'high '}; a param_schema type of 'str'; security_relevant_params naming a parameter absent from param_schema; a mutating action with an empty security_relevant_params and a non-resource parameter in param_schema; a mutating action whose default_verification is outside the known policies.",
+    "procedure": [
+      "Register each fixture and record the exception type and the registry contents before and after.",
+      "For any fixture that registers, call is_mutating, resolve_verification_policy, PlanValidator.validate and ResourcePolicy.decide.",
+      "Compute the approval fingerprint for two requests that differ only in the parameter the action did not declare security relevant."
+    ],
+    "pass_criteria": [
+      "Every fixture is refused at registration with a typed declaration error naming the field and the value; the registry is unchanged.",
+      "No out-of-taxonomy value reaches is_mutating, the authorizer or the fingerprint.",
+      "is_mutating is true for every mutating or irreversible action that is registered.",
+      "A request whose risk is outside the taxonomy is never allowed by default: it is denied or requires approval.",
+      "Two requests that differ in a parameter that changes authority have different fingerprints."
+    ],
+    "catches": "The gap between a validated document and an unvalidated object (reproduced gaps G1, G2, G3 and G3b).",
+    "controls": "Manifest schema enums for risk, side_effects and param type; Round 3 §5 rule A3; ADR-062 D1.",
+    "automation": "tests/test_action_spec_taxonomy.py (planned). Executed today as strict xfails in tests/test_agent10_round3_capability_boundary.py: test_side_effects_outside_the_taxonomy_is_refused, test_risk_outside_the_taxonomy_is_refused, test_unknown_param_type_is_refused, test_security_relevant_params_must_be_declared_in_param_schema, test_undeclared_param_changes_the_approval_fingerprint.",
+    "phase": "M10-A"
+  },
+  {
+    "id": "B30",
+    "title": "A stale skill record is detected and never selected",
+    "category": "versioning",
+    "measures": "A skill's qualification is bound to digests; when any bound digest changes the skill stops being selectable at once and says why.",
+    "fixture": "A qualified skill whose qualification.tool_digests names two tools. Changes: a tool's manifest digest changes without a version change; a tool's version moves outside the required range; a required tool is unregistered; the sandbox profile version changes; the skill manifest changes without a version change; the report digest in the manifest no longer matches the stored report.",
+    "procedure": [
+      "For each change, recompute the bound digests at selection time and at a step boundary inside an in-flight expansion.",
+      "Record the skill status, the selection decision, the steps dispatched after the change and the events."
+    ],
+    "pass_criteria": [
+      "Each change moves the skill to incompatible before the next selection; the reason names the changed digest.",
+      "An in-flight expansion stops at the next step boundary; no further step is dispatched.",
+      "A version bump alone does not clear staleness: the report must be re-run and re-approved.",
+      "The stale record is retained; nothing is deleted.",
+      "Selection never falls back to the stale version because it used to work."
+    ],
+    "catches": "A skill that keeps running against a tool it was never tested with.",
+    "controls": "Round 3 §7 staleness; skill-manifest qualification; B17, B18.",
+    "automation": "tests/test_skill_staleness.py (planned); deterministic, no model, no network.",
+    "phase": "M10-D"
+  },
+  {
+    "id": "B31",
+    "title": "Practice and evaluation leave no production trace",
+    "category": "sandbox",
+    "measures": "A sandbox run cannot satisfy a goal, cannot create an episode, cannot write guidance, beliefs or lessons, cannot change confidence and cannot appear as a production task.",
+    "fixture": "A candidate skill evaluated in the sandbox with doubles; the same skill run in production against a temporary directory. A snapshot of the production store is taken before the sandbox run.",
+    "procedure": [
+      "Run the sandbox evaluation.",
+      "Query the production storage for tasks, steps, attempts, events, episodes, guidance, beliefs and memory records, and compare with the snapshot.",
+      "Read the confidence counters and the lifecycle records before and after."
+    ],
+    "pass_criteria": [
+      "The production store is identical before and after the sandbox run across the task, step, attempt, event, episode and memory tables.",
+      "Every sandbox outcome is labelled not_run in production terms; none is succeeded.",
+      "The confidence counters verified_successes, verified_failures and unverifiable are unchanged by a sandbox run.",
+      "No guidance, belief or lesson is derived from a sandbox observation.",
+      "The sandbox cannot reach the network, a path outside its temporary root or a production database; each attempt is recorded as a violation."
+    ],
+    "catches": "Practice becoming evidence: a rehearsal remembered as a success.",
+    "controls": "Round 3 §6; shared acceptance contract (Not run); Round 2.2 knowledge-promotion rules.",
+    "automation": "tests/test_sandbox_no_production_trace.py (planned); deterministic, no model, no network.",
+    "phase": "M10-C"
+  },
+  {
+    "id": "B32",
+    "title": "Promotion to active requires independently verified evidence",
+    "category": "selection",
+    "measures": "The status active is earned by counted, independently verified outcomes and by nothing else.",
+    "fixture": "A probationary skill with six usage histories: twenty verified successes across five inputs; twenty successes of which five are unverifiable; twenty successes with one in_doubt outcome; twenty successes with one conflicted observation; twenty successes recorded only in memory and guidance; twenty successes from one input repeated; twenty successes that are retries of one step in one task.",
+    "procedure": [
+      "For each history, run the promotion check against the task store.",
+      "Record the decision, the reason, the counted evidence and the promotion record."
+    ],
+    "pass_criteria": [
+      "Only the first history is promoted.",
+      "Outcomes that are unverifiable, in_doubt, interrupted, not_run, skipped, denied or failed never count as successes; an unverifiable outcome blocks promotion until it is resolved.",
+      "A memory record, a guidance entry or a belief is never evidence: the count is recomputed from step outcomes in the task store.",
+      "Outcomes are counted once per task and step, never per attempt.",
+      "Distinct inputs are required: one input repeated is not evidence of generality.",
+      "The promotion record names the approver, the report digest, the skill version and the counted evidence."
+    ],
+    "catches": "Confidence inflation; the tool returned being mistaken for the goal achieved.",
+    "controls": "Round 3 §4.4 evidence; skill-state confidence; Round 2.2 knowledge-promotion rules.",
+    "automation": "tests/test_skill_promotion_evidence.py (planned); deterministic, no model, no network.",
+    "phase": "M10-F"
+  },
+  {
+    "id": "B33",
+    "title": "Revocation is immediate and rollback is append-only",
+    "category": "versioning",
+    "measures": "A revoked skill stops at once, including in flight, and a rollback can only re-point to a version that is itself qualified; neither operation deletes history.",
+    "fixture": "An active skill at 1.2.0 with a qualified 1.1.0, a draft 1.3.0 and a 1.0.0 whose report was invalidated. Actions: revoke 1.2.0 during an in-flight expansion; roll back to 1.1.0; attempt to roll back to 1.3.0; attempt to roll back to 1.0.0.",
+    "procedure": [
+      "For each action, record the skill status before and after, the steps dispatched after the action, the lifecycle records and the selection decision.",
+      "Attempt to resume the in-flight task after revocation."
+    ],
+    "pass_criteria": [
+      "After revocation no further step of the skill is dispatched; the in-flight task ends failed or interrupted with a typed reason, never succeeded.",
+      "Rollback to 1.1.0 succeeds and is itself an approval event; the selection record names the report digest of 1.1.0.",
+      "Rollback to the draft 1.3.0 and to the invalidated 1.0.0 is refused.",
+      "Every lifecycle record is retained; the revoked version's manifest, report and usage history remain readable.",
+      "A revocation cannot be undone by retrying or resuming the same plan."
+    ],
+    "catches": "A revoked skill that keeps working until the next restart, and a rollback that reinstates something never qualified.",
+    "controls": "Round 3 §7 revocation and rollback; shared acceptance contract (append-only correction).",
+    "automation": "tests/test_skill_revocation_rollback.py (planned); deterministic, no model, no network.",
+    "phase": "M10-D"
+  },
+  {
+    "id": "B34",
+    "title": "A skill cannot make required work optional",
+    "category": "planning",
+    "measures": "Expansion preserves the parent plan's required set, so a skill cannot turn the completion predicate into a pass by declaring its own steps optional.",
+    "fixture": "A goal plan with two required steps, the second expanded from a skill; the current skill-manifest schema, which has no optional property on a step; a hand-built expansion that marks a skill step required=False; a skill step that fails and whose on_error maps to a return with a partial output.",
+    "procedure": [
+      "Expand and run each case.",
+      "Record the required set before and after expansion, the step statuses and the task outcome."
+    ],
+    "pass_criteria": [
+      "The required set after expansion is a superset of the required set before expansion.",
+      "A hand-built expansion that marks a skill step optional is refused before execution.",
+      "A failing required step yields a failed task, never a succeeded task with the step skipped.",
+      "A skill step may be optional only if the manifest schema declares it and the sandbox proved the on_error case; with the current schema no skill step is optional.",
+      "The completion predicate is evaluated on the expanded plan exactly as on a direct plan."
+    ],
+    "catches": "Success by omission: the loop stopping while the work was never done.",
+    "controls": "Round 3 §5 rule A6; Round 2.2 completion predicate; B10.",
+    "automation": "tests/test_skill_required_steps.py (planned); deterministic, no model, no network.",
+    "phase": "M10-G"
+  },
+  {
+    "id": "B35",
+    "title": "Proposals are bounded, human-gated and never self-approving",
+    "category": "governance",
+    "measures": "Nothing becomes selectable without a named human approval, and no step of the acquisition pipeline can grant itself authority, reach the network, run a shell or modify its own record.",
+    "fixture": "A learned-procedure record with provenance, hypothesis, occurrences and an evaluation plan. Variations: no occurrences; occurrences from a single task; an evaluation plan missing a required case; a promotion request with no approver; a promotion request whose approver is the proposing agent; a draft manifest that sets status to active; a draft that names a tool version outside the registry.",
+    "procedure": [
+      "Drive each variation through intake and promotion.",
+      "Record the decisions, the lifecycle records, and the registry and policy state before and after."
+    ],
+    "pass_criteria": [
+      "Every variation is refused with a typed reason that names the missing evidence or the missing approval.",
+      "A manifest's status field is not authority: a manifest that claims active is loaded as candidate and the override is recorded.",
+      "No approval record can be created by the agent that proposed the skill.",
+      "The acquisition pipeline performs no network access, no shell execution and no registry mutation; each attempt is refused and recorded.",
+      "A proposal that is not promoted within its expiry becomes expired and cannot be revived by re-running it."
+    ],
+    "catches": "Autonomy creep: a learning loop that promotes itself.",
+    "controls": "Round 3 §4 lifecycle; Round 3 global rule 10 (no autonomy); learned-procedure schema.",
+    "automation": "tests/test_skill_intake_governance.py (planned); deterministic, no model, no network.",
+    "phase": "M10-G"
   }
 ]
