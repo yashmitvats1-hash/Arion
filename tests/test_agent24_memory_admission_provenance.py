@@ -150,6 +150,8 @@ def _build_audit_engine(
     approval_handler: Any | None = None,
     reflector: Any | None = None,
     extra_capabilities: tuple[Any, ...] = (),
+    memory: bool = True,
+    cognition: bool = True,
 ):
     sandbox = tmp_path / "sandbox"
     sandbox.mkdir(exist_ok=True)
@@ -160,6 +162,8 @@ def _build_audit_engine(
         policy=policy,
         approval_handler=approval_handler,
         reflector=reflector,
+        memory=memory,
+        cognition=cognition,
         model_config=OFFLINE_MODEL_CONFIG,
     )
     for cap in extra_capabilities:
@@ -1548,3 +1552,480 @@ def test_m17_genuine_recovered_verified_success_admits_positive_knowledge():
     assert g is not None and g.category == "prefer", (
         f"genuinely executed + verified recovered episode produced no prefer guidance: {g}"
     )
+
+
+# ===========================================================================
+# SECTION 6 (Round 3 Expansion): Non-terminal RUNNING steps (R22-C08),
+#            Legacy Poisoned Memory (R21-C11), Historical Preservation on
+#            Correction (R21-C12), and Memory-Off vs Memory-On Controls
+# ===========================================================================
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Agent 24 Defect M-19 (Round 3 / R22-C08 memory layer): build_episode_from_task "
+        "and episode_outcome_for (arion/memory/lifecycle.py:25-125) do not check for "
+        "non-terminal StepStatus.RUNNING or StepStatus.PENDING steps; a task completed "
+        "with a durable RUNNING step produces episode outcome='completed', high-confidence "
+        "'All planned steps succeeded' reflection, 'prefer' guidance, and 'is achievable' beliefs"
+    ),
+)
+def test_m19_non_terminal_running_step_in_task_must_never_admit_completed_episode_or_positive_knowledge():
+    class _Reg:
+        def action_spec(self, cap, act):
+            return ActionSpec(
+                name=act,
+                description="",
+                required_scope="filesystem:read",
+                risk="low",
+                side_effects="read_only",
+                param_schema={"path": "str"},
+                resource_kind="filesystem:path",
+                resource_param="path",
+            )
+
+    steps = [
+        PlanStep(
+            index=0,
+            intent="read fast",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "fast.txt"},
+            status=StepStatus.SUCCEEDED,
+            attempts=1,
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+        ),
+        PlanStep(
+            index=1,
+            intent="read slow in-flight",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "slow_inflight.txt"},
+            status=StepStatus.RUNNING,  # Never finished executing or verifying!
+            attempts=1,
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+        ),
+    ]
+    task = Task(
+        id="task_inflight_running",
+        goal_id="goal_inflight",
+        description="read fast.txt and slow_inflight.txt",
+        status=TaskStatus.COMPLETED,
+        steps=steps,
+    )
+    ep = build_episode_from_task(task, events=[], registry=_Reg())
+    ref = DeterministicReflector().reflect(ep)
+    guidance = DeterministicMemoryGuidance().build([ep], [ref])
+    beliefs = DeterministicBeliefDeriver().derive([ep], [ref], guidance)
+
+    assert ep.outcome not in ("completed", "recovered"), (
+        f"task with non-terminal RUNNING step admitted episode outcome={ep.outcome!r}"
+    )
+    assert "all planned steps succeeded" not in ref.why.lower()
+    assert "is achievable" not in ref.lesson.lower()
+    assert not [g for g in guidance if g.category == "prefer"], (
+        f"task with non-terminal RUNNING step minted prefer guidance: {guidance}"
+    )
+    assert not [b for b in beliefs if "achievable" in b.statement.lower()], (
+        f"task with non-terminal RUNNING step minted achievable beliefs: {beliefs}"
+    )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Agent 24 Defect M-20 (Round 3 / R22-C08 engine resume): when a durable task row "
+        "has step 0 SUCCEEDED and required step 1 left StepStatus.RUNNING (e.g., sibling "
+        "worker saved task during concurrent execution before crash), resuming via run_task "
+        "after restart reads 'not pending' (engine.py:3001) as 'every step handled', marks "
+        "the task COMPLETED while step 1 is still RUNNING, and promotes positive knowledge"
+    ),
+)
+def test_m20_resume_with_durable_running_step_completes_task_and_poisons_memory_across_restart(
+    tmp_path: Path,
+):
+    # Phase 1: Simulate the exact durable SQLite state left after a sibling worker
+    # saves a concurrent task while step 1 is in-flight (StepStatus.RUNNING).
+    engine1, sandbox = _build_audit_engine(tmp_path)
+    try:
+        (sandbox / "fast.txt").write_text("fast ok\n", encoding="utf-8")
+        (sandbox / "slow.txt").write_text("slow ok\n", encoding="utf-8")
+        goal = engine1.submit_goal("read fast.txt and slow.txt")
+        task = engine1.create_task(goal)
+        task.status = TaskStatus.RUNNING
+        task.steps = [
+            PlanStep(
+                index=0,
+                intent="read fast",
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "fast.txt"},
+                status=StepStatus.SUCCEEDED,
+                attempts=1,
+                result={"path": "fast.txt", "content": "fast ok\n"},
+                verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            ),
+            PlanStep(
+                index=1,
+                intent="read slow",
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "slow.txt"},
+                status=StepStatus.RUNNING,  # Durable in-flight step at crash time!
+                attempts=1,
+                verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            ),
+        ]
+        engine1.storage.save_task(task)
+        task_id = task.id
+    finally:
+        engine1.close()
+
+    # Phase 2: Restart engine on the same DB and resume via run_task(task_id).
+    engine2, _ = _build_audit_engine(tmp_path)
+    try:
+        resumed = engine2.run_task(task_id)
+        # Either step 1 was reset and genuinely executed+verified (SUCCEEDED with result),
+        # OR the task must NOT be marked COMPLETED and must NOT admit positive knowledge.
+        if resumed.steps[1].status != StepStatus.SUCCEEDED:
+            assert resumed.status != TaskStatus.COMPLETED, (
+                f"run_task marked task COMPLETED while required step 1 remained "
+                f"{resumed.steps[1].status.value!r}"
+            )
+            state = _collect_knowledge_state(engine2, "read fast.txt and slow.txt")
+            _assert_no_positive_knowledge_for_task(state, task_id=task_id)
+        else:
+            assert resumed.steps[1].result is not None
+            events = engine2.storage.list_events(task_id)
+            assert any(e.kind == "verification.passed" for e in events)
+    finally:
+        engine2.close()
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Agent 24 Defect M-21 (Round 3 / R21-C11a): Legacy pre-fix episodes stored in "
+        "SQLite with outcome='completed' and skipped steps (without verification['skipped']) "
+        "are trusted at face value without revalidating underlying execution/verification "
+        "evidence, generating 'prefer' guidance and substituting away from failed targets "
+        "after restart"
+    ),
+)
+def test_m21_legacy_completed_episode_label_trusted_without_revalidation_poisons_post_restart_planning(
+    tmp_path: Path,
+):
+    db = tmp_path / "agent24.db"
+    mem = SQLiteMemoryStore(db)
+    try:
+        # Exact shape of a pre-fix legacy episode persisted in SQLite:
+        # outcome='completed', step status='skipped', attempts=0, verification['passed']=[].
+        legacy_ep = Episode(
+            episode_id="ep_legacy_skip",
+            task_id="task_legacy_skip",
+            goal_id="goal_legacy_skip",
+            goal="read legacy_ghost.txt",
+            plan_summary=[
+                {
+                    "index": 0,
+                    "intent": "read",
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "status": "skipped",
+                    "params_keys": ["path"],
+                }
+            ],
+            actions=[
+                {
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "status": "skipped",
+                    "attempts": 0,
+                }
+            ],
+            resources=[
+                {
+                    "step": 0,
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "resource_kind": "filesystem:path",
+                    "resource": "legacy_ghost.txt",
+                    "resource_fingerprint": "fp_legacy",
+                    "resource_redacted": False,
+                    "status": "skipped",
+                }
+            ],
+            outcome="completed",
+            verification={
+                "passed": [],
+                "failed": [],
+                "policies": {"0": "schema_keys"},
+                "unverifiable": [],
+            },
+            failures=[],
+            authorization={"denials": [], "approvals_required": False},
+            recovery={"resumed": False, "plan_only_resume": False},
+            tags=["filesystem.read", "outcome:completed"],
+            importance=0.5,
+        )
+        mem.record_episode(legacy_ep)
+    finally:
+        mem.close()
+
+    # Restart full engine on the database containing the legacy poisoned episode
+    engine, _ = _build_audit_engine(tmp_path)
+    try:
+        ctx = build_planning_context(
+            MemoryRetriever(engine.memory),
+            "read legacy_ghost.txt",
+            ContextBudget(),
+        )
+        prefer_items = [
+            g for g in ctx.guidance
+            if g.category == "prefer" and g.resource == "legacy_ghost.txt"
+        ]
+        assert prefer_items == [], (
+            f"unrevalidated legacy 'completed' episode minted prefer guidance for "
+            f"unexecuted resource 'legacy_ghost.txt': {prefer_items}"
+        )
+    finally:
+        engine.close()
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Agent 24 Defect M-22 (Round 3 / R21-C11b): Legacy poisoned 'is achievable' "
+        "belief persisted in SQLite referencing a skipped/unverified legacy episode is "
+        "loaded into active CognitiveState.snapshot() without provenance revalidation "
+        "and causes StrategySelector to select 'capability_verified' after restart"
+    ),
+)
+def test_m22_legacy_poisoned_belief_trusted_without_episode_revalidation_drives_capability_verified(
+    tmp_path: Path,
+):
+    db = tmp_path / "agent24.db"
+    mem = SQLiteMemoryStore(db)
+    cog = SQLiteCognitiveStore(db)
+    try:
+        legacy_ep = Episode(
+            episode_id="ep_legacy_poison_b",
+            task_id="task_legacy_poison_b",
+            goal_id="goal_legacy_poison_b",
+            goal="read notes.txt",
+            plan_summary=[
+                {
+                    "index": 0,
+                    "intent": "read",
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "status": "skipped",
+                    "params_keys": ["path"],
+                }
+            ],
+            actions=[
+                {
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "status": "skipped",
+                    "attempts": 0,
+                }
+            ],
+            resources=[
+                {
+                    "step": 0,
+                    "capability": "filesystem.read",
+                    "action": "read",
+                    "resource_kind": "filesystem:path",
+                    "resource": "notes.txt",
+                    "resource_fingerprint": "fp_notes",
+                    "resource_redacted": False,
+                    "status": "skipped",
+                }
+            ],
+            outcome="completed",
+            verification={
+                "passed": [],
+                "failed": [],
+                "policies": {"0": "schema_keys"},
+                "unverifiable": [],
+            },
+            tags=["filesystem.read", "outcome:completed"],
+            importance=0.5,
+        )
+        mem.record_episode(legacy_ep)
+        cog.persist_belief(
+            Belief(
+                belief_id="b_legacy_poison",
+                category="semantic",
+                statement="filesystem.read/read on 'notes.txt' is achievable",
+                confidence=0.9,
+                importance=0.5,
+                provenance={"episode_ids": [legacy_ep.episode_id]},
+                source="deterministic",
+            )
+        )
+    finally:
+        mem.close()
+        cog.close()
+
+    # Restart full engine and check whether the poisoned belief remains active and
+    # drives StrategySelector to 'capability_verified'
+    engine, _ = _build_audit_engine(tmp_path)
+    try:
+        active_beliefs = list(engine.cognition.snapshot().beliefs or [])
+        poisoned_active = [
+            b for b in active_beliefs
+            if b.belief_id == "b_legacy_poison" or "achievable" in b.statement.lower()
+        ]
+        assert poisoned_active == [], (
+            f"poisoned legacy belief backed by zero-execution episode stayed active: {poisoned_active}"
+        )
+        strat = StrategySelector().select(
+            "read notes.txt",
+            active_beliefs,
+            {"registered_capabilities": {"value": engine.registry.list()}},
+            guidance=[],
+        )
+        assert strat.name != "capability_verified", (
+            f"poisoned legacy belief drove StrategySelector to {strat.name!r}"
+        )
+    finally:
+        engine.close()
+
+
+def test_control_c08_memory_disabled_records_zero_knowledge_and_succeeds_after_prior_failure(
+    tmp_path: Path,
+):
+    """Control C-08 (Round 3 req 11 — memory-off vs memory-on):
+    With memory=False ( tested across both execute_goal from build_engine(memory=False)
+    and run_goal with GoalManager wired but memory=None), Arion records zero episodes,
+    reflections, guidance, or beliefs, and after an initial failure on an absent file,
+    fixing the file allows the next goal to execute and succeed cleanly (proving the
+    M-15 stale-avoid block is strictly caused by un-superseded memory)."""
+    # 1. Default build_engine(memory=False, cognition=False) via execute_goal:
+    engine, sandbox = _build_audit_engine(tmp_path, memory=False, cognition=False)
+    try:
+        assert engine.memory is None
+        assert engine.cognition is None
+        assert engine.goal_manager is None
+
+        # Cycle 1: notes.txt is missing -> execute_goal fails
+        t1 = engine.execute_goal("read notes.txt")
+        assert t1.status == TaskStatus.FAILED
+
+        # Environment fixed: notes.txt now exists
+        (sandbox / "notes.txt").write_text("recovered without memory\n", encoding="utf-8")
+
+        # Cycle 2: with memory=False, no stale 'avoid' exists -> executes and completes!
+        t2 = engine.execute_goal("read notes.txt")
+        assert t2.status == TaskStatus.COMPLETED
+        assert [s.status for s in t2.steps] == [StepStatus.SUCCEEDED]
+    finally:
+        engine.close()
+
+    # 2. run_goal path with GoalManager wired but memory=None (exact parity with M-15):
+    from arion.cognition.goals import GoalManager
+    from arion.cognition.progress import DeterministicProgressEvaluator
+    from arion.cognition.world_state import WorldStateMonitor
+
+    engine_gm, sandbox_gm = _build_audit_engine(
+        tmp_path, db_name="mem_off_gm.db", memory=False, cognition=False
+    )
+    cog_store = SQLiteCognitiveStore(tmp_path / "mem_off_gm.db")
+    try:
+        wm = WorldStateMonitor(cog_store, sink=engine_gm.events)
+        wm.observe("registered_capabilities", sorted(engine_gm.registry.list()), source="system")
+        engine_gm.world_monitor = wm
+        engine_gm.strategy_selector = StrategySelector()
+        engine_gm.goal_manager = GoalManager(
+            storage=engine_gm.storage,
+            cognitive_store=cog_store,
+            events=engine_gm.events,
+            strategy_selector=engine_gm.strategy_selector,
+            progress_evaluator=DeterministicProgressEvaluator(),
+            world_monitor=wm,
+        )
+        (sandbox_gm / "notes.txt").unlink(missing_ok=True)
+        g1 = engine_gm.submit_goal("read notes.txt")
+        r1 = engine_gm.run_goal(g1.id, max_replans=0)
+        assert r1.status.value != "completed"
+        assert engine_gm.goal_manager.task_history(g1.id)[-1].status == TaskStatus.FAILED
+
+        (sandbox_gm / "notes.txt").write_text("recovered in run_goal\n", encoding="utf-8")
+        g2 = engine_gm.submit_goal("read notes.txt")
+        r2 = engine_gm.run_goal(g2.id)
+        assert r2.status.value == "completed"
+        assert [s.status for s in engine_gm.goal_manager.task_history(g2.id)[-1].steps] == [
+            StepStatus.SUCCEEDED
+        ]
+        assert cog_store.list_beliefs(limit=50) == []
+    finally:
+        cog_store.close()
+        engine_gm.close()
+
+
+def test_control_c09_later_verified_success_preserves_historical_failed_episode_and_reflection(
+    tmp_path: Path,
+):
+    """Control C-09 (Round 3 req 10 — historical provenance preservation):
+    When a resource initially fails and later genuinely succeeds, the historical
+    failed episode, its reflection, and its failure record remain intact in SQLite
+    across restarts (append-only episodic history is never deleted by later success)."""
+    engine1, sandbox = _build_audit_engine(tmp_path)
+    try:
+        # Cycle 1: notes.txt absent -> failed episode recorded
+        g1 = engine1.submit_goal("read notes.txt")
+        engine1.run_goal(g1.id)
+        t1 = engine1.goal_manager.task_history(g1.id)[-1]
+        assert t1.status == TaskStatus.FAILED
+        ep_fail = engine1.memory.get_episode_by_task(t1.id)
+        assert ep_fail is not None and ep_fail.outcome == "failed"
+
+        # Cycle 2: notes.txt created -> direct verified task succeeds
+        (sandbox / "notes.txt").write_text("historical check\n", encoding="utf-8")
+        g2 = engine1.submit_goal("read notes.txt")
+        t2 = engine1.create_task(g2)
+        t2.steps = [
+            PlanStep(
+                index=0,
+                intent="read notes",
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "notes.txt"},
+                verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            )
+        ]
+        engine1.storage.save_task(t2)
+        t2_done = engine1.run_task(t2.id)
+        assert t2_done.status == TaskStatus.COMPLETED
+        ep_ok = engine1.memory.get_episode_by_task(t2.id)
+        assert ep_ok is not None and ep_ok.outcome == "completed"
+        fail_ep_id = ep_fail.episode_id
+        ok_ep_id = ep_ok.episode_id
+    finally:
+        engine1.close()
+
+    # Restart and verify BOTH the historical failure and the later success remain intact
+    engine2, _ = _build_audit_engine(tmp_path)
+    try:
+        reloaded_fail = engine2.memory.get_episode(fail_ep_id)
+        reloaded_ok = engine2.memory.get_episode(ok_ep_id)
+        assert reloaded_fail is not None
+        assert reloaded_fail.outcome == "failed"
+        assert len(reloaded_fail.failures) >= 1
+        assert reloaded_fail.reflection_id is not None
+        assert engine2.memory.get_reflection(reloaded_fail.reflection_id) is not None
+
+        assert reloaded_ok is not None
+        assert reloaded_ok.outcome == "completed"
+        assert reloaded_ok.verification.get("passed") == [0]
+    finally:
+        engine2.close()
+
