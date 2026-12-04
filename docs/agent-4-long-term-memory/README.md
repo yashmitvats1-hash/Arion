@@ -66,6 +66,7 @@ harness.
 | [`08-benchmarks.md`](08-benchmarks.md) | T12 memory benchmarks | benchmark suite B1–B10, metrics, gates, anti-assumption protocol |
 | [`09-test-cases.md`](09-test-cases.md) | supports all | **30 memory test cases** (T01–T30) — the acceptance suite for LTM v2 |
 | [`10-threat-model.md`](10-threat-model.md) | supports all | **Threat model for memory corruption** (15 threats, mitigations, detection) |
+| [`11-outcome-truth-contract.md`](11-outcome-truth-contract.md) | round 2.1 | **Canonical outcome-truth contract** (PROPOSED): step/task/episode outcome vocabulary, goal-completion predicate, knowledge-promotion predicate, shared validated-knowledge contract for the Agents 2/3/4/5 learning group |
 
 ## Reading order
 
@@ -75,6 +76,7 @@ harness.
 4. `07` — where to run it and what it costs.
 5. `08` → `09` — how we prove it works and don't regress.
 6. `10` — how it stays uncorrupted.
+7. `11` — the round-2.1 canonical definition of success (read first once a fix lands; it is the contract every learning workstream amends).
 
 ## Non-goals (unchanged from v1 scope decisions)
 
@@ -103,3 +105,27 @@ Per the central integration-and-validation round, this package now also has:
   against v1 by design; PR #21 convention). No production code changed.
 - **ADR numbering retracted** pending the central registry (see status note
   above).
+
+## Round 2.1 addendum (2026-12-04): canonical outcome truth
+
+- **Contract proposed:** [`11-outcome-truth-contract.md`](11-outcome-truth-contract.md)
+  — one canonical outcome vocabulary (7 step states incl. UNVERIFIABLE/
+  IN_DOUBT; required-vs-optional skips), the authoritative goal-completion
+  predicate (P1–P5), the knowledge-promotion predicate (E1–E5 + permission-
+  belief firewall + contradiction/correction rules), and the shared
+  validated-knowledge contract reconciling the Agents 2/3/4/5 learning
+  workstreams. PROPOSED only — no ADR number, no production code.
+- **12-case reproduction:** every central failure case reproduced through
+  the real engine + memory pipeline (memory ON/OFF, restart arms); permanent
+  tree-agnostic harness `scripts/agent4_round21_outcome_truth_repro.py`;
+  gates `tests/test_agent4_outcome_truth_regression.py` (6 controls + 8
+  strict-xfail); report `docs/agent_reports/AGENT4_ROUND_2_1_OUTCOME_TRUTH.md`;
+  verbatim transcripts under `docs/agent_reports/evidence/agent4-r21-*`.
+- **Independent verification of PR #30** (the in-flight remediation
+  candidate): 5 gates XPASS on its head (skipped/unverified work no longer
+  becomes knowledge; HTTP status fixed), its clean-tree suite matches its
+  claimed counts (2602 passed / 3 skipped), and `authz.py`/`approvals.py`
+  are byte-identical to baseline. Six invariants remain open there and are
+  pinned red-by-design by my gates (task-level completion truth, deriver
+  conflation, contradiction coexistence, stale avoid, baseless provenance,
+  required/optional schema gap).
