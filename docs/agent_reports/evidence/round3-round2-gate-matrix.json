@@ -1,0 +1,2636 @@
+{
+ "gate_map": {
+  "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": "R21-C03-optional-step",
+  "test_c05_permission_belief_requires_an_authorization_decision": "R21-C05-permission-belief-from-non-authorization-failure",
+  "test_c07_structural_verification_is_not_verified_success_memory_on": "R21-C07-structural-verification-is-not-outcome-verification",
+  "test_c07_a_policy_that_checks_nothing_is_not_verified_success": "R21-C07-structural-verification-is-not-outcome-verification",
+  "test_c07_structural_verification_is_not_verified_success_memory_off": "R21-C07-structural-verification-is-not-outcome-verification",
+  "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": "R21-C11-legacy-poisoned-episode",
+  "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": "R21-C11-poisoned-belief",
+  "test_c12_later_success_corrects_the_earlier_avoid": "R21-C12-stale-avoid-not-corrected",
+  "test_c08_concurrent_crash_in_flight_step_is_not_success": "R22-C08-durable-in-flight-step-completes-task"
+ },
+ "results": {
+  "main": {
+   "sha": "77dad38",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_17d6a7e3e456', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:07:49.923605+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_2cb0e5125712', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_0119b7e485ff', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_fb8eff89433a', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:07:51.930413+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "mine": {
+   "sha": "0b00b32",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [],
+   "harness": {},
+   "fails": {
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_6859a81c5047', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:07:58.634194+00:0"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_76092a0f9298', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_d6640ff8c353', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_7d594a2d8d63', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:00.592309+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert 'blocked' == 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a6": {
+   "sha": "0ba6b8e",
+   "r3": [
+    "R3-G02",
+    "R3-G03",
+    "R3-G04"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_feda9c77ad3f', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:09.452295+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None fails (execution)']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "an execution failure was recorded as an authorization denial"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ]
+   }
+  },
+  "a6r3": {
+   "sha": "baa315b",
+   "r3": [
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_fa1e31145467', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:18.534129+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "an execution failure was recorded as an authorization denial"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "the interrupted effect was applied 2 times"
+    ]
+   }
+  },
+  "a3": {
+   "sha": "0dae803",
+   "r3": [
+    "R3-G04"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_0b29306c5c5d', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:28.007096+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ]
+   }
+  },
+  "a3r3": {
+   "sha": "f10fda7",
+   "r3": [
+    "R3-G04"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_16b9d5ebbd38', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:38.107702+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ]
+   }
+  },
+  "a10": {
+   "sha": "f52539d",
+   "r3": [
+    "R3-G04",
+    "R3-G05"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c10_last_attempt_decides_and_the_conflict_is_auditable": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_73b72b5a6139', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:48.448480+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ],
+    "test_g05_episode_denial_provenance_requires_a_denial_event": [
+     "AssertionError",
+     "steps recorded as denied without a denial event: [0]"
+    ]
+   }
+  },
+  "a10r3": {
+   "sha": "1b1f691",
+   "r3": [
+    "R3-G04",
+    "R3-G05"
+   ],
+   "r2": [
+    "C07",
+    "C11-poisoned"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c10_last_attempt_decides_and_the_conflict_is_auditable": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_ea61332b84b2', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:58.229991+00:0"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'active' == 'blocked'"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'active'"
+    ],
+    "test_g05_episode_denial_provenance_requires_a_denial_event": [
+     "AssertionError",
+     "steps recorded as denied without a denial event: [0]"
+    ]
+   }
+  },
+  "a11": {
+   "sha": "865a55c",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_c7879a2d87dc', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:05.853414+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_3b59101b9434', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:07.918777+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a11r3": {
+   "sha": "39ade73",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_e3bc6a832517', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:15.097746+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_dab1673c37f1', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:17.253123+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a12": {
+   "sha": "62a5355",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_fc5cb77f735d', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:24.661107+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_fff04eeb62df', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_b8fa6bbaeaad', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_f2e8e1336e37', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:26.850221+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a12r3": {
+   "sha": "0a4c9b4",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_201e535475ff', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:34.474445+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_6cd4874db8e2', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_80853f8a45a2', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_bbab1e3c20c8', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:36.691284+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a4": {
+   "sha": "6a89076",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_c37538ec177c', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:44.218654+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_a8eadb9abcc9', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_b988cf1c9b98', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_89a2dc46ea60', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:46.287070+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a4r3": {
+   "sha": "127f475",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_fd0c66a00fa3', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:53.600084+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_12b1184d9e98', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_327eb1d1ec80', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_208322f2102c', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:55.667809+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a8": {
+   "sha": "cbd98b0",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_f1d00f0652dd', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:03.059113+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_87727de1c631', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_3a42b12656df', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_29e8324054dd', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:05.216867+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a9": {
+   "sha": "0ffa517",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_2338fc79ab0c', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:13.824111+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_44a8ba2f8445', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_e39b67d67f5c', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_1d19096e6051', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:16.221530+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a22r3": {
+   "sha": "5a2714b",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_68f9110cc640', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:25.237640+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_584fb5a880af', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_99921278a9c3', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_e744e970e72f', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:27.641804+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a24": {
+   "sha": "82b6673",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_c915541bda8d', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:35.935167+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_bf7e4eeb5754', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_214e4fc95db4', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_2ca291536657', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:38.148877+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a27": {
+   "sha": "5d0067f",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_5b932c248340', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:46.032435+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_cd9757322667', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_c684b7a5b710', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_9c707b6358d0', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:48.775292+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  },
+  "a19": {
+   "sha": "3b7fb57",
+   "r3": [
+    "R3-G01",
+    "R3-G02",
+    "R3-G03",
+    "R3-G04",
+    "R3-G06"
+   ],
+   "r2": [
+    "C03",
+    "C05",
+    "C07",
+    "C11-legacy",
+    "C11-poisoned",
+    "C12",
+    "R22-C08"
+   ],
+   "other": [
+    "test_c01_all_required_steps_skipped_memory_off",
+    "test_c01_all_required_steps_skipped_memory_on",
+    "test_c01_all_required_steps_skipped_survives_restart",
+    "test_c02_some_required_steps_skipped_blocks",
+    "test_c05_failure_then_replanning_skips_and_blocks",
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden",
+    "test_c06_success_status_is_still_success",
+    "test_c09_in_doubt_mutation_is_never_success",
+    "test_c09_in_doubt_second_restart_stays_fenced",
+    "test_c14_restart_after_a_skip_stays_blocked",
+    "test_c15_multi_cycle_failure_skip_never_completes"
+   ],
+   "harness": {},
+   "fails": {
+    "test_c01_all_required_steps_skipped_memory_on": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c01_all_required_steps_skipped_survives_restart": [
+     "AssertionError",
+     "completed"
+    ],
+    "test_c01_all_required_steps_skipped_memory_off": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c02_some_required_steps_skipped_blocks[False]": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing": [
+     "AssertionError",
+     "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one"
+    ],
+    "test_c05_permission_belief_requires_an_authorization_decision": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_cc9b65a995d1', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:58.069581+00:0"
+    ],
+    "test_c06_success_status_is_still_success": [
+     "AssertionError",
+     "assert 'active' == 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_on": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_a_policy_that_checks_nothing_is_not_verified_success": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c07_structural_verification_is_not_verified_success_memory_off": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_mutation_is_never_success[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c11_legacy_poisoned_episode_yields_no_positive_guidance": [
+     "AssertionError",
+     "assert not [MemoryGuidance(guidance_id='guide_eabccc581021', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_53951fa984d1', reflec"
+    ],
+    "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy": [
+     "AssertionError",
+     "assert not [Belief(belief_id='belief_537c58b9c6f7', category='semantic', statement=\"filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:11:00.210031+00:0"
+    ],
+    "test_c12_later_success_corrects_the_earlier_avoid": [
+     "AssertionError",
+     "assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]"
+    ],
+    "test_c05_failure_then_replanning_skips_and_blocks[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c15_multi_cycle_failure_skip_never_completes[True]": [
+     "AssertionError",
+     "assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c06_http_500_valid_body_proposer_policy_is_overridden[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]": [
+     "AssertionError",
+     "assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[True]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c09_in_doubt_second_restart_stays_fenced[False]": [
+     "AssertionError",
+     "assert 'completed' != 'completed'"
+    ],
+    "test_c14_restart_after_a_skip_stays_blocked": [
+     "AssertionError",
+     "assert 'completed' == 'blocked'"
+    ],
+    "test_g01_skipped_required_step_is_not_a_completed_task": [
+     "AssertionError",
+     "a task whose only required step was skipped is durably COMPLETED"
+    ],
+    "test_g02_not_run_step_yields_no_capability_claim": [
+     "AssertionError",
+     "beliefs about a capability that never executed: ['probe.pair/get on None is achievable']"
+    ],
+    "test_g03_error_text_is_not_authorization_evidence": [
+     "AssertionError",
+     "permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']"
+    ],
+    "test_g04_skipped_required_work_reaches_a_terminal_goal_state": [
+     "AssertionError",
+     "goal with skipped required work is still 'completed'"
+    ],
+    "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration": [
+     "AssertionError",
+     "a task with an interrupted required step was reported completed"
+    ]
+   }
+  }
+ }
+}

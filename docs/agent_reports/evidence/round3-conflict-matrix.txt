@@ -1,0 +1,148 @@
+ARION ROUND 3 - MERGE-CONFLICT MATRIX BETWEEN CANDIDATE HEADS
+==============================================================================
+Date (UTC): 2026-12-04   Author: Agent 1
+Method: `git merge-tree --write-tree --name-only <A> <B>` (git 2.39.5), in-memory, no
+working tree and no branch was touched. rc=1 means the merge has conflicts; the listed
+files are the conflicted paths.
+
+main (77dad38) x PR#30 (0b00b32): rc=1 conflicts=3 (prod 0, tests 1, other 2)
+    scripts/audit_issue18_controls.py
+    scripts/audit_issue18_repro.py
+    tests/test_issue18_audit_regressions.py
+
+main (77dad38) x PR#31 a6r3 (baa315b): rc=1 conflicts=2 (prod 0, tests 1, other 1)
+    scripts/audit_issue18_repro.py
+    tests/test_issue18_audit_regressions.py
+
+main (77dad38) x PR#25 (7c3bce9): rc=1 conflicts=1 (prod 0, tests 1, other 0)
+    tests/test_issue18_audit_regressions.py
+
+main (77dad38) x PR#27 (563f7f4): rc=1 conflicts=1 (prod 0, tests 1, other 0)
+    tests/test_issue18_audit_regressions.py
+
+main (77dad38) x PR#29 a11r3 (39ade73): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x a3r3 (f10fda7): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x a10 (f52539d): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x a8 (cbd98b0): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x PR#28 a9 (0ffa517): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x a27 (5d0067f): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x a4 (127f475): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+main (77dad38) x PR#16 (9909988): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+PR#30 (0b00b32) x PR#31 a6r3 (baa315b): rc=1 conflicts=11 (prod 6, tests 3, other 2)
+    arion/cognition/deriver.py
+    arion/cognition/progress.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    scripts/audit_issue18_controls.py
+    scripts/audit_issue18_repro.py
+    tests/test_issue18_audit_regressions.py
+    tests/test_replanning.py
+    tests/test_step_skipped.py
+
+PR#30 (0b00b32) x a3r3 (f10fda7): rc=1 conflicts=12 (prod 8, tests 4, other 0)
+    arion/capabilities/registry.py
+    arion/cognition/deriver.py
+    arion/cognition/progress.py
+    arion/intelligence/planner.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    tests/test_checkpoint_retention.py
+    tests/test_replanning.py
+    tests/test_scheduler_restart.py
+    tests/test_step_skipped.py
+
+PR#30 (0b00b32) x a10 (f52539d): rc=1 conflicts=12 (prod 9, tests 3, other 0)
+    arion/capabilities/http.py
+    arion/cognition/progress.py
+    arion/intelligence/model_planner.py
+    arion/intelligence/planner.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/models.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    tests/test_checkpoint_retention.py
+    tests/test_replanning.py
+    tests/test_scheduler_restart.py
+
+PR#30 (0b00b32) x PR#29 a11r3 (39ade73): rc=1 conflicts=1 (prod 1, tests 0, other 0)
+    arion/memory/guidance.py
+
+PR#30 (0b00b32) x a8 (cbd98b0): rc=0 conflicts=0 (prod 0, tests 0, other 0)
+    (clean)
+
+PR#31 a6r3 (baa315b) x a3r3 (f10fda7): rc=1 conflicts=9 (prod 7, tests 2, other 0)
+    arion/cognition/deriver.py
+    arion/cognition/models.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    arion/state/models.py
+    tests/test_replanning.py
+    tests/test_step_skipped.py
+
+PR#31 a6r3 (baa315b) x a10 (f52539d): rc=1 conflicts=10 (prod 8, tests 2, other 0)
+    arion/cognition/deriver.py
+    arion/cognition/models.py
+    arion/cognition/progress.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    arion/state/models.py
+    tests/test_replanning.py
+    tests/test_step_skipped.py
+
+PR#31 a6r3 (baa315b) x PR#29 a11r3 (39ade73): rc=1 conflicts=3 (prod 2, tests 1, other 0)
+    arion/memory/guidance.py
+    arion/memory/reflector.py
+    tests/test_false_success_regression.py
+
+PR#31 a6r3 (baa315b) x a8 (cbd98b0): rc=1 conflicts=2 (prod 2, tests 0, other 0)
+    arion/interfaces/cli.py
+    arion/observability/events.py
+
+a3r3 (f10fda7) x a10 (f52539d): rc=1 conflicts=14 (prod 10, tests 4, other 0)
+    arion/capabilities/registry.py
+    arion/cognition/deriver.py
+    arion/cognition/models.py
+    arion/cognition/progress.py
+    arion/intelligence/planner.py
+    arion/memory/guidance.py
+    arion/memory/lifecycle.py
+    arion/memory/reflector.py
+    arion/orchestration/engine.py
+    arion/state/models.py
+    tests/test_checkpoint_retention.py
+    tests/test_replanning.py
+    tests/test_scheduler_restart.py
+    tests/test_step_skipped.py
+
+a3r3 (f10fda7) x PR#29 a11r3 (39ade73): rc=1 conflicts=2 (prod 2, tests 0, other 0)
+    arion/memory/guidance.py
+    arion/memory/reflector.py
+
+a10 (f52539d) x PR#29 a11r3 (39ade73): rc=1 conflicts=2 (prod 2, tests 0, other 0)
+    arion/memory/guidance.py
+    arion/memory/reflector.py
