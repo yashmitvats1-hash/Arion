@@ -2,9 +2,13 @@
 
 **Status: DESIGN ONLY.** No source, test, or schema change accompanies this
 package (same convention as `docs/m9b.3-l1-a1-design-note.md`). Nothing here
-is implemented. If adopted, the normative artifact would be a new ADR
-(likely ADR-064+) plus an implementation milestone; this package is the design
-input.
+is implemented. If adopted, the normative artifact would be a new ADR plus an
+implementation milestone — **ADR numbering is deferred to the central ADR
+registry** per integration-round instruction 3 (2026-12-03). Note for that
+registry: ADR-064 is currently claimed by three open PRs (#25 ships
+`docs/adr/ADR-064-in-doubt-mutation-fencing.md`; #28 and #29 both reserve the
+number in their titles) — a collision the registry must resolve. This package
+retracts its earlier speculative "ADR-064+" reference.
 
 **Branch:** `arena/774aeba4-arion` @ `8e490ef` (from `main`).
 **Date:** 2026-12-03.
@@ -83,3 +87,19 @@ harness.
 - Autonomous self-deletion: memory is never deleted except by the existing
   operator-invoked, dry-runnable, importance-floored `prune` seam, or by
   status transitions (expired/retracted/quarantined) that preserve rows.
+
+## Integration round addendum (2026-12-03)
+
+Per the central integration-and-validation round, this package now also has:
+
+- **Consolidated review report:** `docs/agent_reports/AGENT4_INTEGRATION_REVIEW.md`
+  (baseline/branch/push/PR status, overlap map, independent reproductions,
+  retain/redesign/discard recommendations, integration sequence, safety
+  blockers).
+- **R-01 permanent regression gate:** `tests/test_agent4_false_success_memory_regression.py`
+  — the end-to-end proof obligation for the round's special priority (false
+  success must not become validated success or reliable knowledge). 5 positive
+  controls (green against v1) + 3 strict-xfail desired-invariant gates (red
+  against v1 by design; PR #21 convention). No production code changed.
+- **ADR numbering retracted** pending the central registry (see status note
+  above).
