@@ -1,0 +1,7 @@
+rename source.txt to target.txt          task=failed    steps=[] target_exists=False source_exists=True episode=failed
+move source.txt to target.txt            task=failed    steps=[] target_exists=False source_exists=True episode=failed
+relocate source.txt to target.txt        task=completed steps=[('filesystem.read', 'read', 'source.txt', 'succeeded')] target_exists=False source_exists=True episode=completed
+turn source.txt into target.txt          task=completed steps=[('filesystem.read', 'read', 'source.txt', 'succeeded')] target_exists=False source_exists=True episode=completed
+wipe source.txt                          task=completed steps=[('filesystem.read', 'read', 'source.txt', 'succeeded')] target_exists=False source_exists=True episode=completed
+trash source.txt                         task=completed steps=[('filesystem.read', 'read', 'source.txt', 'succeeded')] target_exists=False source_exists=True episode=completed
+delete source.txt                        task=failed    steps=[] target_exists=False source_exists=True episode=failed

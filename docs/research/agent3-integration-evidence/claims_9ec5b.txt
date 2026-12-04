@@ -1,0 +1,60 @@
+
+==============================================================================
+D4 - do ConsolidationRecords ever reach planning?
+==============================================================================
+consolidations in store: [('consol_f3f21', 'completed', 4, "Goal 'summarize the quarterly revenue spreadsheet' is achiev")]
+PlanningContext fields: ['budget', 'environment', 'episodes', 'goal', 'guidance', 'plan_history', 'provenance', 'recovery', 'reflections', 'strategy']
+provenance keys       : ['episode_ids', 'guidance_ids', 'reflection_ids', 'strategy_ids']
+digest mentions a consolidation id / 'consolidation': False
+beliefs: before=0 after refresh(default)=2 after refresh(include_consolidations=True)=2
+belief categories: {'procedural': 1, 'semantic': 1}
+
+==============================================================================
+D9 - do planning-stage failures produce an episode?
+==============================================================================
+(a) missing capability -> goal: active | strategy: None | blockers: []
+    tasks: [('task_247e313', 'failed')] | episodes: [False]
+(b) planner raises -> task: failed | error: planning failed: planner exploded | episode: ('failed', {'passed': [], 'failed': [], 'policies': {}, 'unverifiable': []})
+
+==============================================================================
+D10 - does verification strength change reflection / guidance / beliefs?
+==============================================================================
+
+clean success:
+  episode.verification : {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}
+  reflection confidence: high | lesson: Goal 'read project file number 1 for the quarterly report' is achievable with the current capability set.
+  guidance             : [('prefer', 'notes.txt')]
+  beliefs              : [('semantic', "filesystem.read/read on 'notes.txt' is achievable", 0.675), ('procedural', "Goal 'read project file number 1 for the quarterly report' is achievable with the current capability set.", 0.9)]
+
+success with verification.unverifiable=[0]:
+  episode.verification : {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': [0]}
+  reflection confidence: high | lesson: Goal 'read project file number 2 for the quarterly report' is achievable with the current capability set.
+  guidance             : [('prefer', 'notes.txt')]
+  beliefs              : [('semantic', "filesystem.read/read on 'notes.txt' is achievable", 0.675), ('procedural', "Goal 'read project file number 2 for the quarterly report' is achievable with the current capability set.", 0.9)]
+
+==============================================================================
+GREPS
+==============================================================================
+
+'ARION_SANDBOX': 0 hit(s)
+
+'\\.observe(': 25 hit(s)
+    arion/bootstrap.py:173:            world_monitor.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/_lock_demo_worker.py:111:    wm.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/demo_goal_replan.py:82:    world_monitor.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/demo_goal_replan.py:248:    wm2.observe("system_uptime", 3600.0, source="system")
+    scripts/demo_goal_replan.py:266:    wm2.observe("registered_capabilities", sorted(engine2.registry.list()), source="system")
+    scripts/demo_goal_replan.py:341:    wm2.observe("registered_capabilities", sorted(engine2.registry.list()), source="system")
+    scripts/_scheduler_restart_worker.py:84:    wm.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/demo_adr016_goal_replan.py:81:    wm.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/demo_adr016_goal_replan.py:186:    wm.observe("system_uptime", {"seconds": 42.0}, source="demo")
+    scripts/demo_adr016_goal_replan.py:193:    wm.observe("registered_capabilities", sorted(registry.list()), source="demo")
+    scripts/demo_adr016_plan_management.py:112:    wm.observe("registered_capabilities", sorted(registry.list()), source="system")
+    scripts/demo_adr019_write_approval.py:116:    wm.observe("registered_capabilities", sorted(registry.list()), source="system")
+
+'def learn': 1 hit(s)
+    arion/orchestration/engine.py:5453:    def learn_from_terminal_tasks(self, limit: int = 200) -> int:
+
+'learn_from_terminal_tasks': 2 hit(s)
+    arion/orchestration/engine.py:5453:    def learn_from_terminal_tasks(self, limit: int = 200) -> int:
+    scripts/demo_adr013_learning_loop.py:334:    engine.learn_from_terminal_tasks()

@@ -1,0 +1,13 @@
+arion package: /home/user/Arion/arion/__init__.py
+F05  git_dotgit_symlink               reproduced=True  skipped=None  {'task_status': 'completed', 'outside_content_observed': True, 'actions': [['git.log', 'log'], ['git.log', 'branches']]}
+F06  write_temp_symlink               reproduced=True  skipped=None  {'goal_status': 'completed', 'verification_policy': 'write_verified', 'outside_before': 'ORIGINAL', 'outside_after': 'AGENT_PAYLOAD', 'inside_is_symli
+F10  crash_append_duplicate           reproduced=False skipped=None  {'child_returncode': 1, 'child_stdout': '', 'child_stderr': 'Traceback (most recent call last):\n  File "/tmp/arion_851b/scripts/audit_issue18_repro.py", line 29, in <module>\n    from arion.bootstrap import build_engine\nModuleNotFoundError: No module named \'arion\'\n'}
+F01  deterministic_rename             reproduced=True  skipped=None  {'goal_status': 'completed', 'task_status': 'completed', 'executed': [['filesystem.read', 'read', {'path': 'source.txt'}]], 'source_unchanged': True, 
+F02  model_rename                     reproduced=True  skipped=None  {'goal_status': 'completed', 'plan_source': 'model', 'executed': [['filesystem.read', 'read']], 'target_exists': False}
+F03  memory_skip                      reproduced=True  skipped=None  {'goal_status': 'completed', 'task_statuses': ['failed', 'completed'], 'last_step_statuses': ['skipped'], 'skipped_reason': "prior failure (execution)
+F04  http_500                         reproduced=True  skipped=None  {'goal_status': 'completed', 'http_status': 500, 'verification_policy': 'schema_keys', 'requests': ['https://allowed.example.invalid/data']}
+F07  approval_payload_swap            reproduced=True  skipped=None  {'goal_status': 'completed', 'file_content': 'SUBSTITUTED_PAYLOAD', 'fingerprint_unchanged': True, 'approval_params_keys': ['content', 'overwrite', 'p
+F08  redirect_allowlist_mismatch      reproduced=True  skipped=None  {'goal_status': 'completed', 'requests': ['https://a.example.invalid/start', 'https://b.example.invalid/data'], 'direct_b_allowed_by_policy': False, '
+F09  provider_unbounded_read          reproduced=True  skipped=None  {'read_arguments': [None], 'oversize_rejected_after_read': True, 'configured_max_bytes': 64}
+F11  declaration_taxonomy_fail_open   reproduced=True  skipped=None  {'unknown_risk_completed_without_approval': True, 'unknown_side_effect_completed_without_mutation_lock': True, 'unknown_risk': {'registered': True, 'c
+F12  observation_non_finite           reproduced=True  skipped=None  {'finding': 'F12', 'goal_status': 'completed', 'task_status': 'completed', 'persisted_nan': True, 'persisted_inf': True, 'step_error': '', 'contract':
