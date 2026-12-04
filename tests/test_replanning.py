@@ -82,9 +82,12 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # (one long-horizon cycle per call; the failure is persisted, not hidden).
     after_c1 = engine.run_goal(gid)
     assert after_c1.status_value == "active"
-    # Cycle 2: reevaluation replans (avoid known failure) and completes.
+    # Cycle 2: reevaluation replans (avoid known failure). The re-planned
+    # required read is SKIPPED, so the goal does NOT complete: the previous
+    # assertion of "completed" here was the false-success chain (skip required
+    # work -> claim the goal done).
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value != "completed"
 
     history = gm.plan_history(gid)
     versions = [h["plan_version"] for h in history]
@@ -103,10 +106,11 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # plan v1 remains immutable (unchanged from what was recorded)
     assert history[0]["plan_summary"] == gm.plan_history(gid)[0]["plan_summary"]
 
-    # failure persisted; a later task succeeded
+    # failure persisted; later required work was skipped, never accomplished
     tasks = gm.task_history(gid)
     assert any(t.status == TaskStatus.FAILED for t in tasks)
-    assert any(t.status == TaskStatus.COMPLETED for t in tasks)
+    assert not any(t.status == TaskStatus.COMPLETED for t in tasks)
+    assert all(t.status == TaskStatus.FAILED for t in tasks)
 
     # audit: goal.replanned emitted with the new version
     replans = [e for e in storage.list_events() if e.kind == "goal.replanned"]
@@ -290,8 +294,16 @@ def test_max_replans_fails_goal(tmp_path, sandbox):
 
 
 def test_step_skipped_within_goal_plan(tmp_path, sandbox):
-    """A plan whose steps are all skipped (no safe alternative) completes the
-    goal task; goal evaluation treats skipped as handled."""
+    """ROUND 2.2 — a plan whose REQUIRED steps are all skipped does NOT
+    complete the goal.
+
+    The skip mechanism is still legal coordination (the task reaches a terminal
+    state, the plan is immutable, nothing is silently deleted), but skipped
+    work is unexecuted required work, so the goal must replan/block rather than
+    claim a success it never achieved. This test previously asserted
+    next_action == "complete" and goal status "completed" — the exact
+    false-success chain closed by the canonical outcome contract.
+    """
     _binary_sandbox(sandbox)
     db = tmp_path / "skip.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -309,11 +321,14 @@ def test_step_skipped_within_goal_plan(tmp_path, sandbox):
     engine.storage.save_task(task)
     gm.record_plan_version(gid, "direct", [s0.to_dict(), s1.to_dict()], reason="initial_plan")
     engine.run_task(task.id)
-    # goal evaluation: handled steps (2 skipped) >= plan steps (2) -> complete
     result, _ = gm.evaluate(gid)
-    assert result.next_action == "complete"
+    # Skipped required work is NOT handled work: no completion, ever.
+    assert result.next_action != "complete"
+    assert result.progress < 1.0
+    assert result.evidence["required_skipped_steps"] == [0, 1]
+    assert result.evidence["latest_skipped_steps"] == 2
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value != "completed"
     engine.storage.close()
 
 
@@ -384,7 +399,10 @@ def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     engine.registry.register(ClockCap())
     world_monitor.observe("registered_capabilities", sorted(engine.registry.list()), source="system")
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    # ROUND 2.2: defer_retry reaches the escalated strategy, but the known-bad
+    # read is SKIPPED — required work never ran, so the goal is NOT completed
+    # (this assertion previously read "completed": the false-success chain).
+    assert final.status_value != "completed"
 
     history = gm.plan_history(gid)
     assert [h["plan_version"] for h in history] == [1, 2, 3]

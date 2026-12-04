@@ -214,8 +214,22 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "failed":
+        # Round 2.2 MEMORY-PROMOTION CONTRACT: a failure that produced NO
+        # execution and NO authorization evidence teaches nothing. When every
+        # recorded failure is "not_executed" (required work deliberately
+        # skipped) there is no observation to generalise from, so emitting
+        # `avoid` would manufacture a negative belief out of "we never tried".
+        # Returning no guidance is the honest answer and breaks the
+        # skip -> avoid -> skip feedback loop.
+        executions = [
+            f for f in episode.failures
+            if (f.get("category") or "execution") != "not_executed"
+        ]
+        if episode.failures and not executions:
+            return None
         # target the resource of the FAILED step specifically
-        failed_step = next((f.get("step") for f in episode.failures if f.get("step") is not None), None)
+        failed_step = next((f.get("step") for f in executions
+                            if f.get("step") is not None), None)
         entry = _entry_for_step(episode, failed_step) if failed_step is not None else None
         resource = entry.get("resource") if entry else _first_resource(episode)
         cap = entry.get("capability") if entry else cap
@@ -250,7 +264,15 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         verification = episode.verification or {}
         passed = verification.get("passed", []) or []
         unverifiable = verification.get("unverifiable", []) or []
+        # Canonical outcome gate (round 2.2): success knowledge requires the
+        # episode's own recorded outcome to be SUCCEEDED, at least one
+        # verified execution, no unverifiable required step, and no required
+        # step that was skipped.
+        if verification.get("outcome") not in (None, "succeeded"):
+            return None
         if not passed or unverifiable:
+            return None
+        if verification.get("skipped_required"):
             return None
         # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
         entry = _first_successful_resource(episode)
@@ -301,9 +323,57 @@ class DeterministicMemoryGuidance:
                 continue
             seen.add(key)
             out.append(best[key])
-        # deterministic order: importance desc, then reason asc
         out.sort(key=lambda g: (-g.importance, g.reason))
-        return out
+        return _reconcile_guidance_subjects(out, episodes)
+
+
+def guidance_subject(guidance: MemoryGuidance) -> str | None:
+    """Canonical subject key for a guidance entry: capability/action|resource.
+
+    Two guidance entries with the same subject make competing claims about the
+    SAME thing, so they must be reconciled rather than accumulated (round 2.2).
+    """
+    if guidance.capability and guidance.action and guidance.resource:
+        return f"{guidance.capability}/{guidance.action}|{guidance.resource}"
+    return None
+
+
+def _reconcile_guidance_subjects(entries: list[MemoryGuidance],
+                                 episodes: list[Episode]) -> list[MemoryGuidance]:
+    """At most ONE active guidance claim per subject, newest evidence wins.
+
+    Skipped/denied/failed/unverified experience and genuine verified success
+    are both recorded in memory; what future planning ACTS on must be the
+    current view, not every observation ever made. Recency decides (the world
+    changes), with a verified `prefer` winning a tie on the same timestamp.
+    The superseded entry is dropped from the ACTIVE list only - the episode,
+    its reflection, and its recorded outcome remain durable history, which is
+    what preserves the correction trail.
+    """
+    by_episode = {ep.episode_id: ep for ep in episodes}
+
+    def _stamp(entry: MemoryGuidance) -> tuple[str, bool]:
+        ep = by_episode.get(entry.episode_id)
+        return (ep.created_at if ep is not None else "", entry.category == "prefer")
+
+    active: dict[str, MemoryGuidance] = {}
+    dropped: set[str] = set()
+    for entry in entries:
+        subject = guidance_subject(entry)
+        if subject is None:
+            continue
+        current = active.get(subject)
+        if current is None:
+            active[subject] = entry
+            continue
+        if _stamp(entry) > _stamp(current):
+            dropped.add(current.guidance_id)
+            active[subject] = entry
+        else:
+            dropped.add(entry.guidance_id)
+    if not dropped:
+        return entries
+    return [g for g in entries if g.guidance_id not in dropped]
 
 
 # ---------------------------------------------------------------------------

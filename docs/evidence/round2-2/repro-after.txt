@@ -1,0 +1,22 @@
+# Round 2.2 false-success reproduction — AFTER the fix
+# command: python3 scripts/reproduce_false_success_round2_2.py --repo .
+# date: 2026-12-03, local Python 3.11.2
+
+CASE 1 case01_all_skipped: SAFE
+    {"detail": "all REQUIRED steps skipped", "episode_outcome": "failed", "positive_knowledge": [], "task_status": "failed"}
+CASE 2 case02_partial_skip: SAFE
+    {"detail": "1 of 2 required steps skipped", "episode_outcome": "failed", "positive_knowledge": [], "task_status": "failed"}
+CASE 3 case03_http_500: SAFE
+    {"detail": "HTTP 500 with JSON body passes schema_keys", "positive_knowledge": [], "step_status": "failed"}
+CASE 4 case04_unverifiable: SAFE
+    {"detail": "executed, nothing verified it", "episode_outcome": "failed", "positive_knowledge": [], "unverifiable": [0]}
+CASE 5 case05_multi_cycle_fail_then_skip: SAFE
+    {"detail": "failure -> replan -> required step skipped -> goal claim", "goal_status": "active", "next_action": "replan", "progress": 0.0}
+CASE 6 case06_conflicting_outcomes: SAFE
+    {"belief_kinds": ["achievable", "other"], "contradictory_active_beliefs": false, "detail": "same resource succeeded then failed", "guidance": {"avoid": 1, "prefer": 0}}
+CASE 7 case07_poisoned_guidance: SAFE
+    {"detail": "skipped work must not become reusable 'prior success'", "prefer_guidance_for_unexecuted_resource": false, "reuse_recommended": false, "transform_decisions": []}
+CASE 8 case08_memory_disabled: SAFE
+    {"detail": "no memory attached; outcome truth must still hold", "memory_enabled": false, "task_status": "failed"}
+
+0 false-success verdict(s) out of 8 cases

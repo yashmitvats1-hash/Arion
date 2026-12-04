@@ -251,6 +251,14 @@ class HttpGetCapability:
         if len((resp.body or "").encode("utf-8")) > self.max_bytes:
             raise CapabilityError("response exceeded max_bytes")
         url_presentation = present_resource("url", current)
+        # Round 2.2: the capability declares its own TRANSPORT outcome. A
+        # syntactically valid error body (404/500) is a well-shaped payload
+        # but NOT a successful fetch, so it must never be indistinguishable
+        # from a 2xx observation. `ok` is the capability's authoritative
+        # statement about whether the action achieved what it was asked to do;
+        # orchestrator verification fails closed on `ok is False` regardless
+        # of how well the payload matches the declared shape.
+        successful_status = isinstance(resp.status, int) and 200 <= resp.status < 300
         return {
             "action": "get",
             "capability": self.name,
@@ -258,6 +266,7 @@ class HttpGetCapability:
             "url_fingerprint": url_presentation.fingerprint,
             "url_redacted": url_presentation.redacted,
             "status": resp.status,
+            "ok": successful_status,
             "headers": _retained_response_headers(resp.headers),
             "body": resp.body,
         }

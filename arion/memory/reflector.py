@@ -76,7 +76,10 @@ class DeterministicReflector:
             unverifiable = verification.get("unverifiable", []) or []
             skipped_count = sum(
                 1 for s in episode.plan_summary if s.get("status") == "skipped")
-            if skipped_count > 0 or unverifiable or not passed:
+            required_skipped = list(verification.get("skipped_required") or [])
+            if (skipped_count > 0 or unverifiable or not passed
+                    or required_skipped
+                    or verification.get("outcome") not in (None, "succeeded")):
                 why = (f"Task completed with {skipped_count} skipped and "
                        f"{len(unverifiable)} unverifiable step(s); "
                        "outcome uncertain.")
@@ -103,10 +106,27 @@ class DeterministicReflector:
             confidence = "medium"
         else:  # failed
             categories = {f.get("category") for f in failed if f.get("category")}
-            why = "Step(s) failed during execution." + (f" Categories: {sorted(categories)}." if categories else "")
-            lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
-            recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."
-            confidence = "medium"
+            # Round 2.2: distinguish "we tried and it did not work" from "we
+            # never ran the required work". A skipped/unexecuted outcome is
+            # NOT a permission statement and NOT evidence that the goal is
+            # unachievable - it is an uncompleted attempt.
+            not_executed_only = bool(failed) and all(
+                (f.get("category") or "execution") == "not_executed" for f in failed)
+            if not_executed_only:
+                why = ("Required work was deliberately not executed; no "
+                       "capability ran, so this attempt produced no evidence "
+                       "about achievability or permission.")
+                lesson = (f"Goal {goal!r} was not attempted: required steps "
+                          "were skipped, not satisfied.")
+                recommendation = ("Do not treat skipped work as success or as "
+                                  "a capability limit; resolve the reason the "
+                                  "work was skipped before re-planning.")
+                confidence = "low"
+            else:
+                why = "Step(s) failed during execution." + (f" Categories: {sorted(categories)}." if categories else "")
+                lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
+                recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."
+                confidence = "medium"
 
         # ADR-057 M4 (additive provenance): reaffirmed on every reflection.
         self.last_source = "deterministic"

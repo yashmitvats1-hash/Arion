@@ -1,13 +1,13 @@
 """Round 2.1 canonical outcome truth — 12-case reproduction suite.
 
-Freeze-compliant: isolated regression tests only; no production code
-modified in this round. Each case runs through the REAL engine + memory
-pipeline (memory enabled/disabled, restart, subsequent planning).
+Round 2.2 promotion: the five defects this suite pinned as `xfail(strict=True)`
+(required-vs-optional, goal completion, HTTP status, contradiction,
+supersession) were FIXED in production code, so the markers were removed in
+the same change and every case is now an ordinary permanent passing
+regression test. Nothing here is xfail any more: a regression is a failure.
 
-- Cases that currently satisfy the canonical contract: PASS.
-- Confirmed defects: `xfail(strict=True)` — permanently recorded; the
-  suite fails if the defect is fixed without removing the marker
-  (forcing a deliberate contract update).
+Each case runs through the REAL engine + memory pipeline (memory
+enabled/disabled, restart, subsequent planning).
 
 Canonical contract: docs/round2-1-canonical-outcome-truth.md
 """
@@ -99,7 +99,9 @@ def test_case01_all_skipped_knowledge_safe(tmp_path, sandbox):
         verification=VerificationPolicy("non_empty")))]
     storage.save_task(task)
     result = engine.run_task(task.id)
-    assert result.status == TaskStatus.COMPLETED  # coordination semantics preserved
+    # Round 2.2: the task is NOT completed - required work never ran - and the
+    # knowledge layer stays empty. Both halves of the contract, one assertion.
+    assert result.status == TaskStatus.FAILED
     episode = memory.get_episode_by_task(task.id)
     reflection = memory.get_reflection(episode.reflection_id)
     guidance, beliefs = _knowledge(episode, reflection)
@@ -107,7 +109,6 @@ def test_case01_all_skipped_knowledge_safe(tmp_path, sandbox):
     storage.close(); memory.close()
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT: all-skipped goal evaluates to complete (progress 1.0, 0 succeeded). Required-skipped must not count as success. See round2-1 doc §2.")
 def test_case01_all_skipped_goal_must_not_complete(tmp_path, sandbox):
     from arion.cognition.goals import GoalManager
     from arion.cognition.progress import DeterministicProgressEvaluator
@@ -163,7 +164,9 @@ def test_case02_some_skipped_reflection_honest(tmp_path, sandbox):
     ]
     storage.save_task(task)
     result = engine.run_task(task.id)
-    assert result.status == TaskStatus.COMPLETED
+    # One of two required steps was skipped: the verified work is recorded but
+    # the task is not a success.
+    assert result.status == TaskStatus.FAILED
     episode = memory.get_episode_by_task(task.id)
     reflection = memory.get_reflection(episode.reflection_id)
     assert "All planned steps succeeded" not in reflection.why
@@ -179,7 +182,6 @@ def test_case02_some_skipped_reflection_honest(tmp_path, sandbox):
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT: PlanStep has no required/optional distinction. Optional-vs-required cannot be expressed. See round2-1 doc §1.")
 def test_case03_optional_step_distinguishable():
     step = PlanStep(index=0, intent="read", capability="filesystem.read",
                     action="read", scope="filesystem:read",
@@ -247,7 +249,6 @@ def test_case05_failed_safe(tmp_path, sandbox):
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT: http.get 404 with body passes schema_keys verification (presence, not status value) and becomes SUCCEEDED/prefer/achievable. See round2-1 doc §6.")
 def test_case06_http_unsuccessful_status_must_not_succeed(tmp_path, sandbox):
     routes = {"https://allowed.example.com/missing": HttpResponse(
         status=404, headers={}, body='{"error":"not found"}')}
@@ -385,7 +386,6 @@ def test_case09_in_doubt_mutation_fenced(tmp_path, sandbox):
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT: success+failure on same resource yields contradictory active beliefs ('is achievable' AND 'is not permitted'). No contradiction resolution. See round2-1 doc §4.")
 def test_case10_contradictory_beliefs_must_resolve(tmp_path, sandbox):
     engine, storage, memory, _ = _engine(tmp_path / "c10.db", sandbox)
     goal1 = engine.submit_goal("read README.md")
@@ -452,7 +452,6 @@ def test_case11_old_all_skipped_guidance_blocked():
 # --------------------------------------------------------------------------- #
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT: later verified success does not supersede earlier failure (both avoid+prefer and both beliefs retained; avoid wins planning). No memory correction. See round2-1 doc §4.")
 def test_case12_later_success_must_supersede_failure(tmp_path, sandbox):
     engine, storage, memory, _ = _engine(tmp_path / "c12.db", sandbox)
     goal1 = engine.submit_goal("read temp.txt")

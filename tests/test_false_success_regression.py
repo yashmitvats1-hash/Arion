@@ -108,8 +108,10 @@ def test_skipped_work_cannot_become_success_knowledge(tmp_path, sandbox):
     task.steps = [step]
     storage.save_task(task)
     result = engine.run_task(task.id)
-    # Existing audited semantics: all-skipped task reaches terminal state.
-    assert result.status == TaskStatus.COMPLETED
+    # Round 2.2: the task reaches a terminal state, but it is FAILED - required
+    # work never executed. (Before the fix this asserted COMPLETED, which was
+    # the first link of the false-success chain.)
+    assert result.status == TaskStatus.FAILED
     assert all(s.status == StepStatus.SKIPPED for s in result.steps)
     # But the knowledge layer must NOT learn success from it.
     episode = memory.get_episode_by_task(task.id)
@@ -140,13 +142,14 @@ def test_partially_skipped_does_not_claim_full_success(tmp_path, sandbox):
     task.steps = [skipped, succeeded]
     storage.save_task(task)
     result = engine.run_task(task.id)
-    assert result.status == TaskStatus.COMPLETED
+    assert result.status == TaskStatus.FAILED  # required step 0 never executed
     episode = memory.get_episode_by_task(task.id)
     assert episode is not None
     reflection = memory.get_reflection(episode.reflection_id) if episode.reflection_id else None
     assert reflection is not None
     # The reflection must acknowledge the skip, not claim all succeeded.
     assert "All planned steps succeeded" not in reflection.why
+    assert episode.verification["skipped_required"] == [0]
     storage.close()
     memory.close()
 
@@ -227,7 +230,11 @@ def test_unverified_success_cannot_become_success_knowledge(sandbox):
     step.status = StepStatus.SUCCEEDED
     task.steps = [step]
     episode = build_episode_from_task(task, [], registry=registry)
-    assert episode.outcome == "completed"
+    # Round 2.2: "executed but unverified" is recorded as a FAILED episode,
+    # not a completed one - the outcome itself must be honest, not just the
+    # downstream knowledge layer.
+    assert episode.outcome == "failed"
+    assert episode.verification["outcome"] == "unverifiable"
     assert episode.verification["unverifiable"] == [0]  # flagged, not hidden
     reflection = DeterministicReflector().reflect(episode)
     guidance, beliefs = _knowledge_chain(episode, reflection)

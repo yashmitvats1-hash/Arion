@@ -1,6 +1,13 @@
 # Round 2.1 — Canonical Outcome Truth
 
-**Status:** contract definition + reproduction record. No production code changed in this round.
+**Status:** contract definition + reproduction record.
+**Update (round 2.2):** all five defects pinned here (`§1` required/optional,
+`§2` goal completion, `§4` contradiction/supersession, `§6` HTTP status) are now
+**FIXED** and the `xfail` markers were removed. The executable contract lives in
+`arion/state/outcome.py` and `tests/test_outcome_truth_round2_2.py`; see
+`docs/round2-2-canonical-outcome-fix.md` for the fix, the before/after
+reproduction, and the one remaining counterexample (§R-1: resource substitution
+can satisfy a replanned goal). The prose below is kept as the round-2.1 record.
 **Baseline:** `main` @ `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`
 **Branch:** `arena/37d122c8-arion`
 **Evidence:** `tests/test_canonical_outcome_round2_1.py` (16 tests: 11 pass, 5 `xfail(strict=True)` pinning confirmed defects)

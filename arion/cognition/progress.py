@@ -263,16 +263,52 @@ class DeterministicProgressEvaluator:
 
         latest_succeeded: set[int] = set()
         latest_skipped: set[int] = set()
+        required_skipped: set[int] = set()
         for task in authoritative_tasks:
             for step in getattr(task, "steps", []):
                 if step.status == StepStatus.SUCCEEDED:
                     latest_succeeded.add(step.index)
                 elif step.status == StepStatus.SKIPPED:
                     latest_skipped.add(step.index)
+                    # Round 2.2: a skipped REQUIRED step is unexecuted work,
+                    # not handled work. It may never satisfy the goal's
+                    # completion predicate (see rule 8 below).
+                    if getattr(step, "required", True):
+                        required_skipped.add(step.index)
         handled_indices = latest_succeeded | latest_skipped
+        satisfiable_indices = latest_succeeded | (latest_skipped - required_skipped)
         evidence["latest_succeeded_steps"] = len(latest_succeeded)
         evidence["latest_skipped_steps"] = len(latest_skipped)
         evidence["latest_handled_steps"] = len(handled_indices)
+        evidence["required_skipped_steps"] = sorted(required_skipped)
+        evidence["latest_required_skipped_steps"] = len(required_skipped)
+
+        # Round 2.2 (red-team finding R-1): a replan may SUBSTITUTE the target
+        # resource/action of a required step via memory guidance. That is real
+        # verified work, so it is not a false success at the step level - but
+        # it means the goal is satisfied against a DIFFERENT target than the
+        # original plan named. Arion does not model goal postconditions, so the
+        # divergence is surfaced here (and audited via step.guidance) instead
+        # of being silently absorbed into "completed".
+        substituted: list[dict[str, Any]] = []
+        for task in authoritative_tasks:
+            for step in getattr(task, "steps", []):
+                for record in (getattr(step, "guidance", []) or []):
+                    if not isinstance(record, dict):
+                        continue
+                    if record.get("category") not in (
+                            "resource_substitution", "action_substitution"):
+                        continue
+                    substituted.append({
+                        "step_index": step.index,
+                        "category": record.get("category"),
+                        "original_resource": record.get("original_resource"),
+                        "new_resource": record.get("new_resource"),
+                        "required": bool(getattr(step, "required", True)),
+                    })
+        if substituted:
+            evidence["substituted_required_steps"] = substituted[:10]
+        evidence["latest_verified_required_steps"] = len(latest_succeeded)
 
         progress = 0.0
         if latest_plan is not None:
@@ -383,12 +419,18 @@ class DeterministicProgressEvaluator:
         ]
         evidence["latest_plan_failed"] = len(latest_failed)
 
-        # Rule 8: every distinct expected step of the LATEST version is handled
-        # by its authoritative task set, with no unresolved latest failure.
+        # Rule 8: every distinct expected step of the LATEST version is
+        # SATISFIED by its authoritative task set, with no unresolved latest
+        # failure. Round 2.2: "satisfied" means verified success, or an
+        # explicitly OPTIONAL step that was skipped. A skipped REQUIRED step
+        # is unexecuted required work and can never complete a goal; it falls
+        # through to rule 10 (outstanding work) so the goal replans or blocks
+        # instead of claiming success it did not achieve.
         complete_indices = (
             plan_steps > 0
             and len(expected_indices) == plan_steps
-            and expected_indices.issubset(handled_indices)
+            and expected_indices.issubset(satisfiable_indices)
+            and not required_skipped
         )
         if complete_indices and not latest_failed:
             return ProgressResult(
@@ -405,7 +447,17 @@ class DeterministicProgressEvaluator:
                 evidence={**evidence, "reason": "task_failed"},
             )
 
-        # Rule 10: outstanding work remains -> continue
+        # Rule 10: outstanding work remains -> continue.
+        # A required step that was skipped without any comparable failure is
+        # still UNMET required work: the honest next step is a fresh plan
+        # (replan), not an endless resume of a plan with nothing pending.
+        if required_skipped:
+            return ProgressResult(
+                goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
+                blockers=[], next_action="replan",
+                evidence={**evidence, "reason": "required_work_skipped",
+                          "required_skipped_steps": sorted(required_skipped)[:10]},
+            )
         return ProgressResult(
             goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
             blockers=[], next_action="continue",

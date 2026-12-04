@@ -5,8 +5,18 @@ status SKIPPED, carry provenance, are audited (step.skipped), satisfy
 dependencies, survive restart without re-execution, and the task always
 reaches a terminal state (never a dangling 'planned' / RuntimeError).
 
-Scenarios: all-skipped, partially-skipped, dependency interactions,
-restart/resume, audit ordering, memory provenance.
+ROUND 2.2 CONTRACT CHANGE (canonical outcome truth). Skipping remains a
+perfectly legal COORDINATION action - the loop must always keep moving - but
+it is no longer an ACCOMPLISHMENT claim. `PlanStep.required` defaults to True,
+so a task whose required step was skipped is terminally FAILED (never
+COMPLETED) and the goal that owns it cannot complete. The audit properties in
+this file (step.skipped events, preserved status, no execution, dependency
+satisfaction, restart without re-execution) are unchanged and still asserted.
+
+Historical note: these tests previously asserted TaskStatus.COMPLETED for
+skipped work, which is exactly the false-success chain the round 2.2 fix
+closes. Optional steps (`required=False`) preserve the old "skip and still
+succeed" behaviour for work the plan explicitly marks as non-essential.
 """
 
 import pytest
@@ -77,14 +87,18 @@ def test_all_steps_skipped_completes_with_audit(tmp_path, sandbox):
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    # terminal state reached - never a dangling 'planned' or RuntimeError
-    assert result.status == TaskStatus.COMPLETED
+    # terminal state reached - never a dangling 'planned' or RuntimeError.
+    # Round 2.2: required work never ran, so the verdict is FAILED, not
+    # COMPLETED. The skip itself is still fully audited.
+    assert result.status == TaskStatus.FAILED
     assert all(s.status == StepStatus.SKIPPED for s in result.steps)
-    # audit: step.skipped per skipped step + task.completed with skipped count
     kinds = [e.kind for e in storage.list_events(task.id)]
     assert kinds.count("step.skipped") == 2
-    completed = [e for e in storage.list_events(task.id) if e.kind == "task.completed"][0]
-    assert completed.detail["skipped_steps"] == 2
+    assert "task.completed" not in kinds
+    failed = [e for e in storage.list_events(task.id) if e.kind == "task.failed"][0]
+    assert failed.detail["skipped_steps"] == 2
+    assert failed.detail["outcome"] == "skipped"
+    assert failed.detail["unsatisfied_required"]
     # nothing was executed
     assert not [e for e in storage.list_events(task.id) if e.kind == "capability.executed"]
     storage.close()
@@ -100,7 +114,9 @@ def test_partially_skipped_executes_rest(tmp_path, sandbox):
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    assert result.status == TaskStatus.COMPLETED
+    # Round 2.2: one REQUIRED step was never executed, so the task is not a
+    # success even though the other two succeeded.
+    assert result.status == TaskStatus.FAILED
     assert result.steps[0].status == StepStatus.SKIPPED
     assert result.steps[1].status == StepStatus.SUCCEEDED
     assert result.steps[2].status == StepStatus.SUCCEEDED
@@ -124,9 +140,11 @@ def test_skipped_step_satisfies_dependencies(tmp_path, sandbox):
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    assert result.status == TaskStatus.COMPLETED
+    # The dependency invariant is unchanged (the dependent still runs); the
+    # OUTCOME is not a success because required step 0 never executed.
     assert result.steps[0].status == StepStatus.SKIPPED
     assert result.steps[1].status == StepStatus.SUCCEEDED  # ran despite skipped dep
+    assert result.status == TaskStatus.FAILED
     storage.close()
 
 
@@ -150,7 +168,7 @@ def test_restart_resume_skipped_not_reexecuted(db_path, sandbox, fresh_engine):
 
     engine_b = fresh_engine(db_path, sandbox)
     resumed = engine_b.run_task(task_id)
-    assert resumed.status == TaskStatus.COMPLETED
+    assert resumed.status == TaskStatus.FAILED  # required skip is not success
     assert resumed.steps[0].status == StepStatus.SKIPPED  # preserved, not re-executed
     # THE INVARIANT: the skipped step is NEVER executed (in either process)
     kinds_b = [e.kind for e in engine_b.storage.list_events(task_id)]
@@ -171,9 +189,14 @@ def test_skipped_steps_persist_in_memory_provenance(tmp_path, sandbox):
     episodes = engine.memory.list_recent(limit=5)
     assert episodes
     ep = episodes[0]
-    assert ep.outcome == "completed"
+    # Round 2.2: the episode records the OUTCOME honestly ("failed" - required
+    # work never ran), while still preserving the skipped step + provenance.
+    assert ep.outcome == "failed"
+    assert ep.verification["skipped_required"] == [0]
     step0 = next(s for s in ep.plan_summary if s["index"] == 0)
     assert step0["status"] == "skipped"
+    assert step0["outcome"] == "skipped"
+    assert step0["required"] is True
     # the episode's guidance provenance is recorded in the task's steps
     saved = engine.storage.load_task(task.id)
     assert saved.steps[0].guidance and saved.steps[0].guidance[0]["episode_id"] == "ep_1"

@@ -95,6 +95,14 @@ from arion.state.models import (
     new_id,
     utcnow,
 )
+from arion.state.outcome import (
+    TaskOutcome,
+    describe_unsatisfied,
+    step_outcome,
+    task_outcome,
+    task_succeeded,
+    unsatisfied_required,
+)
 from arion.state.store import DEFAULT_CHECKPOINT_RETENTION, Storage
 
 
@@ -2998,16 +3006,11 @@ class ArionEngine:
                 if not self._goal_run_allows_task(
                         task, goal_run_claim, "task completion"):
                     return self.storage.load_task(task.id) or task
-                # every step handled -> terminal COMPLETED (existing semantics)
-                skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-                task.status = TaskStatus.COMPLETED
-                task.completed_at = utcnow()
-                self.storage.save_task(task)
-                self._checkpoint(task, reason="task completed")
-                self._emit("task.completed", task_id=task.id,
-                           detail={"steps": len(task.steps), "skipped_steps": skipped})
-                self._record_memory(task)
-                self._cancel_waiters_for_task(task)
+                # Every step reached a terminal state. That is a COORDINATION
+                # fact, not a success claim: the canonical completion contract
+                # decides whether the required work actually executed and
+                # verified (round 2.2).
+                self._finalize_task_outcome(task)
                 return task
 
             cursor = min(pending)
@@ -3635,6 +3638,61 @@ class ArionEngine:
         except Exception:
             pass
 
+    def _finalize_task_outcome(self, task: Task) -> None:
+        """THE canonical completion contract (round 2.2).
+
+        A task is reported COMPLETED only when its REQUIRED work actually
+        executed and authoritative verification established the outcome.
+        Reaching a terminal step state, a nonempty response, a handled step,
+        or the absence of an exception is NOT proof and never reaches this
+        branch as a success.
+
+        Every other verdict is durably terminal as FAILED (never COMPLETED)
+        with a deterministic, bounded explanation and a `task.failed` event
+        carrying the canonical outcome code, so the audit trail cannot be
+        mistaken for a success. Learning runs in both branches; the episode's
+        own outcome plus the memory-promotion contract decide what (if
+        anything) may be learned.
+        """
+        outcome = task_outcome(task)
+        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
+        base_detail = {
+            "steps": len(task.steps),
+            "skipped_steps": skipped,
+            "outcome": outcome.value,
+            "required_steps": sum(
+                1 for st in task.steps if getattr(st, "required", True)),
+            "unsatisfied_required": [
+                {"index": index, "outcome": step.value}
+                for index, step in unsatisfied_required(task)[:10]
+            ],
+        }
+        if outcome is TaskOutcome.SUCCEEDED:
+            task.status = TaskStatus.COMPLETED
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            self._checkpoint(task, reason="task completed")
+            self._emit("task.completed", task_id=task.id, detail=base_detail)
+            self._record_memory(task)
+            self._cancel_waiters_for_task(task)
+            return
+
+        # Non-success terminal. The task MUST NOT be COMPLETED, and the
+        # explanation must never read like a summary of completed work.
+        task.status = TaskStatus.FAILED
+        task.completed_at = utcnow()
+        task.error = task.error or describe_unsatisfied(task, outcome)
+        self.storage.save_task(task)
+        self._checkpoint(task, reason=f"task outcome {outcome.value}")
+        self._emit(
+            "task.failed",
+            task_id=task.id,
+            success=False,
+            detail={**base_detail, "error": task.error},
+        )
+        self._record_memory(task)
+        self._cancel_waiters_for_task(task)
+
     def _complete_task_shared(
         self, task: Task, goal_run_claim=None
     ) -> None:
@@ -3649,15 +3707,7 @@ class ArionEngine:
             return
         if self._fence_task_on_open_recovery(task):
             return
-        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-        task.status = TaskStatus.COMPLETED
-        task.completed_at = utcnow()
-        self.storage.save_task(task)
-        self._checkpoint(task, reason="task completed")
-        self._emit("task.completed", task_id=task.id,
-                   detail={"steps": len(task.steps), "skipped_steps": skipped})
-        self._record_memory(task)
-        self._cancel_waiters_for_task(task)
+        self._finalize_task_outcome(task)
 
     def run_goals(self, goal_ids: list[str], max_replans: int = 5) -> dict[str, Goal]:
         """Drive only goals whose durable run lease this engine owns."""
@@ -5070,6 +5120,23 @@ class ArionEngine:
     def _verify(self, task: Task, step: PlanStep) -> bool:
         policy = step.verification.policy
         result = step.result or {}
+        # Round 2.2 canonical verification gate: the capability may DECLARE its
+        # own transport/domain outcome (`ok`). A well-shaped payload from a
+        # failed operation (HTTP 404/500 with a JSON error body) is not proof
+        # that the action achieved anything, so verification fails closed
+        # before any shape check runs. Absent `ok` means the capability makes
+        # no claim and the declared policy decides (backward compatible).
+        declared = result.get("ok")
+        if declared is False:
+            self._emit(
+                "verification.failed",
+                task_id=task.id,
+                step_id=_step_id(step),
+                success=False,
+                detail={"policy": policy, "reason": "capability reported failure",
+                        "status": result.get("status")},
+            )
+            return False
         if policy == "non_empty":
             ok = bool(result)
             detail = {"policy": policy, "result": result is not None}
