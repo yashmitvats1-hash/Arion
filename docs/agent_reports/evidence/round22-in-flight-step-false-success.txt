@@ -1,0 +1,44 @@
+Round 2.2 (Agent 1) - remaining false-success counterexample R22-C08: verbatim output
+Branch arena/851b650e-arion @ 113b788; Python 3.11.2; pytest 9.2.0
+
+=== 1. Reproduction outside pytest (probe: concurrent dispatch, hard crash in flight, restart) ===
+child rc: 86 
+durable after crash: ('running', [(0, 'succeeded'), (1, 'running')], 3)
+after restart run_task: completed [(0, 'get', {'which': 'fast'}, 'succeeded'), (1, 'get', {'which': 'slow'}, 'running')]
+episodes: [('completed', {'passed': [0], 'failed': [], 'skipped': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}, [])]
+planning guidance: [('prefer', 'probe.pair', 'get', None, 'prior success')]
+beliefs: [('procedural', "Goal 'probe both' is achievable with the current capability set.", 0.9), ('semantic', 'probe.pair/get on None is achievable', 0.675)]
+goal status: active
+
+=== 2. The same chain through run_goal (goal level) ===
+child rc: 86 
+durable after crash: ('running', [(0, 'succeeded'), (1, 'running')], 3)
+GOAL after run_goal: blocked
+after restart run_goal: completed [(0, 'get', {'which': 'fast'}, 'succeeded'), (1, 'get', {'which': 'slow'}, 'running')]
+episodes: [('completed', {'passed': [0], 'failed': [], 'skipped': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}, [])]
+planning guidance: [('prefer', 'probe.pair', 'get', None, 'prior success')]
+beliefs: [('procedural', "Goal 'probe both' is achievable with the current capability set.", 0.9), ('semantic', 'probe.pair/get on None is achievable', 0.675)]
+goal status: blocked
+
+=== 3. Sequential dispatch (default max_concurrency=1) is NOT affected ===
+child rc: 86
+durable after crash: ('created', [(0, 'pending')])
+after restart: completed [(0, 'succeeded', {'content': 'present'})] | calls: 1
+episodes: [('completed', {'passed': [0], 'failed': [], 'skipped': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []})]
+
+=== 4. Permanent regression tests (tests/test_round22_false_success_loop.py) ===
+.............xx.........                                                 [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] - R22-C08-durable-in-flight-step-completes-task
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks] - R22-C08-durable-in-flight-step-completes-task
+22 passed, 2 xfailed in 3.50s
+
+=== 5. Why the gate fails today (--runxfail) ===
+E               AssertionError: assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_5ba925e9097d', goal_id='goal_94804339244b', description='probe both', status=<TaskStatus.COMPLETED: 'com...05:54:42.253635+00:00', updated_at=
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+E               AssertionError: assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_36eecb860d2f', goal_id='goal_58c1a29316e7', description='probe both', status=<TaskStatus.COMPLETED: 'com...05:54:42.564702+00:00', updated_at=
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
