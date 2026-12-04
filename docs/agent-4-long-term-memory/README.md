@@ -153,3 +153,22 @@ Per the central integration-and-validation round, this package now also has:
   coordinator. Production baseline unchanged (`8e490ef`): #21 was
   docs/scripts/tests only.
 - Report: `docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md`.
+
+### Round 3 addendum (2026-12-04)
+
+- **Round-3 architecture deliverable:** `docs/agent-4-round3-memory-architecture.md`
+  — memory object inventory + lifecycle diagram, full promotion-pipeline
+  trace with baseline line numbers, legacy migration plan (read-time
+  re-derivation gate + offline annotation job), claim-correction/supersession
+  spec (status taxonomy, subject identity, `claim_corrections`), SQLite
+  persistence audit + migration recommendations, retrieval-contamination
+  analysis, 10K/100K retrieval-benchmark spec, and 30 memory corruption /
+  recovery test cases (MC-01…MC-34).
+- **New executable pins:** `tests/test_agent4_round3_memory_corruption.py`
+  (4 controls + 6 strict-xfail gates R3-M01…M06). Baseline `8e490ef`:
+  `4 passed, 6 xfailed`; PR #30 head `0b00b32`: `4 passed, 6 xfailed` —
+  all six defects confirmed on BOTH trees, including the memory-side twin
+  of R22-C08 (in-flight RUNNING step promotes to success) and prune-provenance
+  orphaning.
+- Report continues in the architecture document §0.1/§12 (personal
+  inspection log + claim classification per round-3 rule 7).
