@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from arion.memory.models import Episode, Reflection
+from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
 from arion.state.models import new_id, utcnow
 
 CONFIDENCES = ("low", "medium", "high")
@@ -53,9 +53,16 @@ class DeterministicReflector:
         what_worked = "Completed steps: " + (", ".join(succeeded[:5]) if succeeded else "none") + "."
 
         failed = episode.failures
-        if failed:
-            detail = "; ".join(f.get("error", "")[:120] for f in failed[:3])
-            what_failed = f"{len(failed)} failure(s): {detail}"
+        not_executed = [f for f in failed
+                        if f.get("category") in NON_EXECUTION_FAILURE_CATEGORIES]
+        executed_failures = [f for f in failed
+                             if f.get("category") not in NON_EXECUTION_FAILURE_CATEGORIES]
+        if executed_failures:
+            detail = "; ".join(f.get("error", "")[:120] for f in executed_failures[:3])
+            what_failed = f"{len(executed_failures)} failure(s): {detail}"
+        elif not_executed:
+            detail = "; ".join(f.get("error", "")[:120] for f in not_executed[:3])
+            what_failed = f"{len(not_executed)} step(s) not executed or not verified: {detail}"
         elif episode.authorization.get("denials"):
             denials = episode.authorization["denials"]
             what_failed = "Authorization denied: " + "; ".join(
@@ -81,11 +88,22 @@ class DeterministicReflector:
             recommendation = "Prefer resumable plans for long-running goals."
             confidence = "medium"
         else:  # failed
-            categories = {f.get("category") for f in failed if f.get("category")}
-            why = "Step(s) failed during execution." + (f" Categories: {sorted(categories)}." if categories else "")
-            lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
-            recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."
-            confidence = "medium"
+            if failed and not executed_failures:
+                # Skipped / unverified work: the plan was not achieved, and
+                # nothing at all was learned about the resources involved.
+                kinds = sorted({str(f.get("category")) for f in not_executed})
+                why = f"Planned work did not happen or was not established: {', '.join(kinds)}."
+                lesson = (f"Goal {goal!r} was not achieved: the task ended with "
+                          f"{', '.join(kinds)} work.")
+                recommendation = ("Re-plan the skipped or unverified steps before relying "
+                                  "on this goal's outcome.")
+                confidence = "medium"
+            else:
+                categories = {f.get("category") for f in failed if f.get("category")}
+                why = "Step(s) failed during execution." + (f" Categories: {sorted(categories)}." if categories else "")
+                lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
+                recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."
+                confidence = "medium"
 
         # ADR-057 M4 (additive provenance): reaffirmed on every reflection.
         self.last_source = "deterministic"

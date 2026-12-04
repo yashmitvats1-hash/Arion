@@ -63,6 +63,17 @@ class DeterministicRouter:
             raise ModelPlanError("capability 'filesystem.read' is not present in the catalog")
 
         text = goal.lower().strip()
+        # F01/F02 parity with DeterministicPlanner: an effect this router has
+        # no template for must be refused, never answered with a read of a
+        # token that happens to appear in the text.
+        from arion.intelligence.planner import unsupported_intent
+
+        unsupported = unsupported_intent(goal)
+        if unsupported is not None:
+            raise ModelPlanError(
+                f"goal not decomposable by DeterministicRouter: {goal!r} asks for the "
+                f"{unsupported!r} effect, which this router has no template for"
+            )
         if "summarize" in text or "explore" in text or "inspect" in text:
             steps = [
                 StructuredStep(

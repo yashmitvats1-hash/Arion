@@ -20,7 +20,9 @@ library (urllib), so there is no hard SDK dependency.
   depth are enforced on the envelope before parsing, and again on the plan
   content; PlanSchema enforces step/params/string caps at parse time.
   Violations are deterministic typed failures — never retried, never
-  fallback (M3 owns fallback).
+  fallback (M3 owns fallback). The default transport READS BOUNDED
+  (`max_response_bytes + 1`), so an oversize or endless provider body is
+  never materialised in full (issue #22 F09).
 - Observability: emits `model.response.received` with provider/model/latency/
   token metadata only. Raw prompts and raw responses are never persisted.
 """
@@ -94,11 +96,30 @@ def _parse_retry_after(value: str | None) -> float | None:
     return seconds if seconds > 0 else None
 
 
-def _default_transport(url: str, headers: dict[str, str], body: str, timeout: float = 60.0) -> tuple[int, str]:
+def _default_transport(
+    url: str,
+    headers: dict[str, str],
+    body: str,
+    timeout: float = 60.0,
+    max_bytes: int = MAX_MODEL_RESPONSE_BYTES,
+) -> tuple[int, str]:
+    """POST one request and return (status, body text), reading BOUNDED.
+
+    F09: the size bound used to be applied only after `resp.read()` had
+    already materialised the whole body, so a provider could exhaust memory
+    with one oversize (or endless) response.  At most `max_bytes + 1` bytes
+    are read here; the extra byte is what lets `_chat` still detect an
+    oversize body and reject it as malformed.
+    """
     req = urllib.request.Request(url, data=body.encode("utf-8"), headers=headers, method="POST")
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.status, resp.read().decode("utf-8")
+            raw = resp.read(max_bytes + 1)
+            if len(raw) > max_bytes:
+                # Oversize: keep the signal even if the cut falls inside a
+                # multibyte character (a strict decode must not mask it).
+                return resp.status, raw.decode("utf-8", errors="replace")
+            return resp.status, raw.decode("utf-8")
     except urllib.error.HTTPError as exc:
         if exc.code == 429:
             # Surface the Retry-After hint so the retry policy can honor it.
@@ -111,15 +132,16 @@ def _default_transport(url: str, headers: dict[str, str], body: str, timeout: fl
         return exc.code, ""
 
 
-def _make_timeout_transport(timeout: float) -> Transport:
-    """Bind the configured timeout into the default transport.
+def _make_timeout_transport(timeout: float, max_bytes: int) -> Transport:
+    """Bind the configured timeout and read bound into the default transport.
 
     The Transport protocol stays (url, headers, body) -> (status, text); the
-    timeout is a constructor concern of the adapter, not of fake transports.
+    timeout and the response-size bound are constructor concerns of the
+    adapter, not of fake transports.
     """
 
     def _wrapped(url: str, headers: dict[str, str], body: str) -> tuple[int, str]:
-        return _default_transport(url, headers, body, timeout=timeout)
+        return _default_transport(url, headers, body, timeout=timeout, max_bytes=max_bytes)
 
     return _wrapped
 
@@ -211,7 +233,10 @@ class OpenAICompatModelRouter:
         self.max_step_string = max_step_string
         self.sleep = sleep  # test seam: injectable clock/recorder; default time.sleep
         self.sink = sink  # duck-typed EventLogger: emits model.response.received / model.retry metadata only
-        self.transport = _make_timeout_transport(timeout) if transport is None else transport
+        self.transport = (
+            _make_timeout_transport(timeout, self.max_response_bytes)
+            if transport is None else transport
+        )
 
     # ---------- ModelRouter protocol ----------
 
@@ -373,11 +398,8 @@ class OpenAICompatModelRouter:
         # in `_request_with_retry` — they are deterministic validation
         # failures, never retried, never fallback. Only the bounded size
         # figures enter the error text; the body itself never does.
-        body_bytes = len(text.encode("utf-8"))
-        if body_bytes > self.max_response_bytes:
-            raise MalformedProviderResponseError(
-                f"provider response exceeds maximum size ({body_bytes} bytes > {self.max_response_bytes})"
-            )
+        if self._is_oversize(text):
+            raise self._oversize_error(text)
         depth = json_text_depth(text)
         if depth > self.max_json_depth:
             raise PlanSchemaValidationError(
@@ -415,6 +437,10 @@ class OpenAICompatModelRouter:
                 self.sleep(delay)
                 attempt += 1
                 continue
+            except MalformedProviderResponseError:
+                # F09: an oversize body is a deterministic validation failure
+                # (ADR-057 M2) - never retried, never wrapped as "unavailable".
+                raise
             except Exception as exc:  # request/header/body text is never retained
                 # Only network-level failures (OSError family: connection,
                 # timeout, DNS) are transient enough to retry. Anything else
@@ -432,6 +458,12 @@ class OpenAICompatModelRouter:
                 self.sleep(delay)
                 attempt += 1
                 continue
+            if self._is_oversize(text):
+                # F09: bounded at the read (max_response_bytes + 1 bytes) for
+                # the default transport; this catches an INJECTED transport
+                # that hands back an oversize body, on every attempt, so a
+                # retry can never be spent on it and each attempt is bounded.
+                raise self._oversize_error(text)
             if status == 429:
                 if attempt >= self.max_retries:
                     return status, text  # caller raises ProviderRateLimitError
@@ -449,6 +481,22 @@ class OpenAICompatModelRouter:
                 attempt += 1
                 continue
             return status, text
+
+    def _is_oversize(self, text: str) -> bool:
+        """True when a transport body exceeds the configured byte bound."""
+        if not isinstance(text, str):
+            return True  # fail closed on a non-text body
+        return len(text.encode("utf-8", errors="replace")) > self.max_response_bytes
+
+    def _oversize_error(self, text: str) -> MalformedProviderResponseError:
+        """The typed oversize rejection, with the bounded size figure only."""
+        if isinstance(text, str):
+            observed = len(text.encode("utf-8", errors="replace"))
+        else:
+            observed = self.max_response_bytes + 1
+        return MalformedProviderResponseError(
+            f"provider response exceeds maximum size ({observed} bytes > {self.max_response_bytes})"
+        )
 
     def _retry_delay(self, attempt: int, retry_after: float | None = None) -> float:
         """Deterministic backoff: base * 2**attempt, capped at max; a

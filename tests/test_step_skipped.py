@@ -171,7 +171,16 @@ def test_skipped_steps_persist_in_memory_provenance(tmp_path, sandbox):
     episodes = engine.memory.list_recent(limit=5)
     assert episodes
     ep = episodes[0]
-    assert ep.outcome == "completed"
+    # The TASK reaches a terminal COMPLETED state (never a dangling 'planned'
+    # state), but the EPISODE is not a success: a task that skipped planned
+    # work did not achieve its plan. Corrected semantics - see
+    # tests/test_false_success_memory_invariant.py (before this fix the
+    # episode was 'completed' and produced `prefer` guidance + an
+    # "achievable" belief for a resource that was never read).
+    assert ep.outcome == "failed"
+    assert ep.verification["skipped"] == [0]
+    assert ep.verification["passed"] == [1]
+    assert [f["category"] for f in ep.failures if f["step"] == 0] == ["skipped_work"]
     step0 = next(s for s in ep.plan_summary if s["index"] == 0)
     assert step0["status"] == "skipped"
     # the episode's guidance provenance is recorded in the task's steps

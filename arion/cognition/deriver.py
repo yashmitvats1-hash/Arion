@@ -76,6 +76,14 @@ class DeterministicBeliefDeriver:
                     confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
                 ))
             elif g.category == "prefer":
+                # An "achievable" belief may only come from an episode that is
+                # itself a verified success. Guidance built by
+                # build_guidance_for_episode already enforces this; the guard
+                # keeps a hand-built or future guidance object from minting a
+                # success belief out of skipped / denied / failed / unverified
+                # experience.
+                if ep.outcome not in ("completed", "recovered"):
+                    continue
                 statement = f"{g.capability}/{g.action} on {g.resource!r} is achievable"
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
