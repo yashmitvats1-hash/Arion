@@ -14,13 +14,33 @@ from __future__ import annotations
 
 from typing import Any
 
-from arion.memory.models import Episode, EPISODE_OUTCOMES
+from arion.memory.models import Episode, EPISODE_OUTCOMES, NON_EXECUTION_FAILURE_CATEGORIES
 from arion.observability.events import AuditEvent
 from arion.resource_identifiers import present_resource
 from arion.state.models import PlanStep, StepStatus, Task, TaskStatus, new_id, utcnow
 
 _DENY_MARKERS = ("not permitted", "outside boundary", "no resource boundary", "approval denied",
                  "explicitly denied", "fail closed")
+
+
+def skipped_steps_of(task: Task) -> list[int]:
+    """Indices of steps that were deliberately NOT executed (memory guidance)."""
+    return [s.index for s in task.steps if s.status == StepStatus.SKIPPED]
+
+
+def unverifiable_steps_of(task: Task) -> list[int]:
+    """Indices of steps that reported success with NO verification policy.
+
+    The engine never produces these (it normalizes a policy for every step
+    before execution and fails closed on an unknown one), but rows loaded from
+    older storage or built by a caller can - and "executed" must never be
+    silently equated with "achieved" (ADR-060 D9).
+    """
+    return [
+        s.index for s in task.steps
+        if s.status == StepStatus.SUCCEEDED
+        and (s.verification is None or not s.verification.policy)
+    ]
 
 
 def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> str:
@@ -31,15 +51,24 @@ def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> s
     plan-only checkpoint (the normal start-of-run boundary) is NOT an
     interruption - resuming from it is a plain completed run, so successful
     tasks still yield 'completed' episodes (and prefer guidance).
+
+    A COMPLETED task is a memory success only when the planned work actually
+    happened and was verified. A task that finished with a SKIPPED step (the
+    engine keeps the task terminal so the orchestrator always has a state)
+    or with an unverifiable success did not achieve its plan, so it is
+    recorded as 'failed' with a typed non-execution failure category. The
+    precise reason is preserved in `failures` / `verification`.
     """
     denials = [e for e in (events or []) if e.kind in ("permission.denied", "approval.denied")]
     if denials and task.status == TaskStatus.FAILED:
         return "denied"
     resumed = [e for e in (events or []) if e.kind == "task.resumed"]
     mid_execution = any(bool(e.detail.get("mid_execution")) for e in resumed)
-    if mid_execution and task.status == TaskStatus.COMPLETED:
-        return "recovered"
     if task.status == TaskStatus.COMPLETED:
+        if skipped_steps_of(task) or unverifiable_steps_of(task):
+            return "failed"
+        if mid_execution:
+            return "recovered"
         return "completed"
     return "failed"
 
@@ -104,22 +133,20 @@ def build_episode_from_task(
     # that it did. `unverifiable` names the case the audit found most
     # dangerous - a capability returned successfully and nothing established
     # that the intended outcome occurred - so that "executed" can never again
-    # be silently equated with "achieved".
+    # be silently equated with "achieved". `skipped` names the steps that
+    # never ran at all.
     verification = {
         "passed": [s.index for s in task.steps if s.status == StepStatus.SUCCEEDED],
         "failed": [s.index for s in task.steps if s.status == StepStatus.FAILED],
+        "skipped": skipped_steps_of(task),
         "policies": {
             str(s.index): (s.verification.policy if s.verification else None)
             for s in task.steps
         },
-        "unverifiable": [
-            s.index
-            for s in task.steps
-            if s.status == StepStatus.SUCCEEDED
-            and (s.verification is None or not s.verification.policy)
-        ],
+        "unverifiable": unverifiable_steps_of(task),
     }
 
+    unverifiable = set(unverifiable_steps_of(task))
     failures: list[dict[str, Any]] = []
     for s in task.steps:
         if s.status == StepStatus.FAILED and s.error:
@@ -129,6 +156,25 @@ def build_episode_from_task(
                 "action": s.action,
                 "error": s.error[:500],
                 "category": _category_for(s, task, events),
+            })
+        elif s.status == StepStatus.SKIPPED:
+            # The step was avoided, not tried: nothing was learned about the
+            # resource. Typed so guidance/beliefs never mistake it for a
+            # failure of the capability.
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": (s.skipped_reason or "step was skipped")[:500],
+                "category": "skipped_work",
+            })
+        elif s.index in unverifiable:
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": "step reported success without a verification policy; outcome unconfirmed",
+                "category": "unverified",
             })
     if task.error and not failures:
         failures.append({"step": None, "error": task.error[:500], "category": _category_for(None, task, events)})
