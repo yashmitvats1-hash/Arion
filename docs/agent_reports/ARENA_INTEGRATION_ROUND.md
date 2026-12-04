@@ -28,17 +28,23 @@ Six PRs are outstanding (#16, #21, #25, #27, #28, #29). Independent local verifi
 3. **PR #27 is not an independent implementation** — it is exactly PR #25 plus one CI
    commit (`.gitignore`, `requirements-dev.lock`; `git log pr/25..pr/27` = 1 commit). Its
    suite is identical to #25's (2204 passed). It must not be merged alongside #25.
-4. **PR #29 (resource governor) is green (full suite 2183 passed) but is NOT purely
-   additive:** it also modifies `arion/memory/guidance.py` and `arion/memory/reflector.py`
-   with a **false-success retention guard** (labeled "central integration review,
-   2026-12-03") and adds `tests/test_false_success_regression.py` (9 tests) answering the
-   same special-priority question independently. I ran their regression file against the
-   **baseline**: 4 failed / 5 passed — proving their guard is both necessary (baseline
-   mints `prefer` guidance and a `high`-confidence "achievable" reflection for a
-   zero-execution all-skipped task) and effective (all 9 green on their head). It does not
-   change completion semantics (all-skipped still completes), overlaps the existing
-   mutation-lock/limit machinery, bundles issue-#22 F03 territory inside a governor PR,
-   and claims the contested ADR-064 number (§4-C6, §8-B7, §9.6).
+4. **PR #29's head MOVED mid-round** (`7c68303` → `8bdff5f` "Central integration review:
+   close the false-success chain + consolidated report"). The new commit adds the
+   false-success **learning-layer guards** (`arion/memory/{guidance,reflector}.py`), a
+   9-test regression file answering the same special-priority question independently, and
+   a **525-line competing consolidated report** (`docs/central-integration-review-2026-12-03.md`).
+   My verification across both heads: suite green at `7c68303` (2183 passed) and at
+   `8bdff5f` (2192 passed / 2 skipped excluding my file); their regression file run against
+   the **baseline** is 4 failed / 5 passed — the guard is necessary (baseline mints
+   `prefer` guidance + a `high`-confidence "achievable" reflection for zero-execution
+   work) and effective; coexistence of both regression gates on `8bdff5f` verified
+   (12 passed / 4 xfailed — **no XPASS collision**, my engine-level Part B records stay
+   red). Their report labels the false-success chain "resolved this round"; my evidence
+   shows only the **learning layer** is closed — engine completion semantics, episode
+   outcomes, and strategy-outcome rows still record false success (their own §1.6 defers
+   that question to a future ADR). Two consolidated reports now exist (§4-C7, §9.7).
+   The guards still overlap the existing mutation-lock/limit machinery, bundle
+   issue-#22 F03 territory into a governor PR, and claim the contested ADR-064 number.
 5. **No CI has ever run on any PR.** `gh pr checks` reports "no checks reported" for
    #21/#25/#27/#29; `main` has no `.github/workflows`. Every number in this report is a
    **local run**; there is no GitHub Actions evidence for or against any branch.
@@ -55,12 +61,15 @@ Six PRs are outstanding (#16, #21, #25, #27, #28, #29). Independent local verifi
    to the worktree, the gate passes. This must be designed into #27's CI lane or it will
    produce false failures (§6.3, §8-B3).
 
-**Bottom line:** retain #21's evidence artifacts, #16's charter docs, #25's fix lineage
-(folding in #27's CI with the pinning fix), and #29 *split* — its resource package after
+**Bottom line:** retain #21's evidence artifacts, #16's charter docs, the #21⊂#25⊂#27
+stack via **#27 as the single merge vehicle** (its workflow file must be landed by a human
+with `workflows` scope first — §8-B3), and #29 *split* — its resource package after
 interface standardization and ADR renumbering, its false-success memory guards as early
-F03 learning-layer work under issue #22 (independently verified: §6.2 #10, §9.6); do not
-merge #27 as a second implementation; block all merges on the coordinator rulings in §8
-(ADR registry, completion-semantics conflict, regression-file canon, #29 split).
+F03 learning-layer work under issue #22 (independently verified: §6.2 #10–#12, §9.6).
+Two consolidated reports now exist (mine and #29's mid-round commit); their conclusions
+converge strongly and are complementary (§4-C7, §9.7) — the coordinator should adopt one
+as canonical. Block all merges on the rulings in §8 (ADR registry, completion-semantics
+conflict, regression-file canon, #29 split).
 
 ---
 
@@ -71,9 +80,9 @@ merge #27 as a second implementation; block all merges on the coordinator ruling
 | Issue #18 audit report + evidence JSON | #21 `docs/agent_reports/ARENA_ISSUE_18_AUDIT.md`, `evidence/` | **Retain** (canonical defect record) | All 12 findings reproduced locally (§6.2) |
 | Audit repro + controls harness | #21 `scripts/audit_issue18_{repro,controls}.py` | **Retain** (executable counterexamples; reused by #25) | 12/12 `reproduced: true` on baseline |
 | Strict-xfail regression gates (audit version) | #21 `tests/test_issue18_audit_regressions.py` | **Retain as historical**; #25's reworked version is the forward-looking one (§4, conflict C1) | #21 suite: 2063 passed / 12 xfailed, matching its claims |
-| F05/F06/F10 fixes + 17 new test modules (2 existing modified) | #25 (harness import `d812726` + 21 fix commits to `7c3bce9`) | **Retain** — the fix lineage | Full suite green with package pinning: 2204 passed / 2 skipped / 9 xfailed; F10 forensics (§9.3) |
-| CI lane + dependency lock | #27 (single commit `563f7f4`: `.gitignore`, `requirements-dev.lock`) | **Retain the two files; do not merge #27 as a branch** — fold into #25's lineage after the subprocess-pinning fix (§8-B3) | #27 suite identical to #25 (2204 passed) |
-| Resource governor package + false-success retention guard | #29 `arion/resource/*` + `arion/memory/{guidance,reflector}.py` guards + 9 test modules | **Retain with conditions** (§2-R2, §4-C6): package is green and additive; the memory guards are issue-#22 F03 territory bundled into a governor PR and must be reconciled with the completion-semantics ruling before merge | Full suite 2183 passed / 2 skipped; their `test_false_success_regression.py` run against baseline: **4 failed / 5 passed** (§6.2 #10) |
+| F05/F06/F10 fixes + 17 new test modules (2 existing modified) | #25 (harness import `d812726` + 22 fix commits to `7c3bce9`; 23 commits total) | **Retain via #27** (stack vehicle; close as subsumed — §7) | Full suite green with package pinning: 2204 passed / 2 skipped / 9 xfailed; F10 forensics (§9.3) |
+| CI lane + dependency lock | #27 (commit `563f7f4`: `.gitignore`, `requirements-dev.lock`; workflow content only in a PR comment — no workflow file in the tree, verified) | **Retain #27 as the single merge vehicle for the #21⊂#25⊃ stack**; a human with `workflows` scope must land `ci.yml` from the PR comment before merging (§8-B3) | Suite identical to #25 (2204 passed); workflow uses same-checkout editable install → not affected by the §6.3 hazard |
+| Resource governor package + false-success retention guard | #29 `arion/resource/*` + `arion/memory/{guidance,reflector}.py` guards + 9+8 test modules (head moved mid-round: `7c68303` → `8bdff5f`) | **Retain with conditions, split** (§2-R2, §4-C6): package green and additive; guards are issue-#22 F03 learning-layer territory — land as a standalone cherry-pick (converges with #29-report step 3), reconcile with the B2 doctrine ruling | Suites green at both heads (2183 @ `7c68303`; 2192 @ `8bdff5f`); their regression file vs baseline: **4 failed / 5 passed**; coexistence with my gate: 12 passed / 4 xfailed (§6.2 #8/#11/#12) |
 | Charter / roadmap docs | #16 `docs/PROJECT_CHARTER.md`, `AGENT_WORKSTREAMS.md`, `ROADMAP.md`, README | **Retain**, reconcile with issue #23 operating model before merge (Arena = sole implementation agent; reviewers = recommendations/specs only) | Docs-only; no code to verify |
 | Self-improvement design package | #28 `docs/self-improvement/` Docs 01–07 + README | **Retain as design only** (no code); ADR number pending central registry | Docs-only, zero code/test/dep changes (verified in PR file list) |
 | This round's permanent regression gate | branch `arena/39a8d010-arion` `tests/test_false_success_memory_e2e.py` | **Retain** (special-priority deliverable, §9.4) | 3 passed hard invariants + 4 strict xfails, stable across repeated runs |
@@ -169,6 +178,19 @@ merge #27 as a second implementation; block all merges on the coordinator ruling
   note #29's guards bundle issue-#22 F03 learning-layer territory into a resource-governor
   PR — a scope conflict with the bounded-work-order model (issue #23), independent of the
   doctrine question.
+- **C7 — Two consolidated integration reports, one round.** PR #29's mid-round commit
+  `8bdff5f` added `docs/central-integration-review-2026-12-03.md` (525 lines, Agent 11)
+  answering the same eight-judgment task as my
+  `docs/agent_reports/ARENA_INTEGRATION_ROUND.md`. Conclusions **converge strongly**
+  (stack structure #21⊂#25⊂#27 with #27 as merge vehicle; ADR-064 ×3 blocking; no CI
+  anywhere — all evidence local; #16 early; #28 design-only retain; #29 retain+renumber;
+  false-success YES with learning-layer guards; residual completion-semantics question
+  deferred to a future ADR) and the reports are **complementary**: each contains findings
+  the other lacks (§9.7 has the full comparison). The coordinator must designate one
+  canonical report (or merge them); different file paths mean no git conflict. One
+  labeling divergence: their B-3 calls the false-success chain "resolved this round";
+  my Part B records remain red on their head — only the learning layer is closed
+  (§9.6/§9.7).
 
 **Intra-baseline overlaps (existing architecture, for the coordinator's overlap map):**
 
@@ -244,9 +266,25 @@ with `PYTHONPATH=/tmp/prNN-wt` (see §6.3 for why this is load-bearing).
 | 5 | baseline worktree, audit harness | `.venv/bin/python /tmp/pr21-repro.py` (fetched from PR #21 via `gh api`) | 12 JSON lines, **`reproduced: true` for all 12 cases** (F01–F12) |
 | 6 | `pr/25` @ `7c3bce9` | `PYTHONPATH=/tmp/pr25-wt .venv/bin/python -m pytest` | **2204 passed, 2 skipped, 9 xfailed** (189.39 s) — green |
 | 7 | `pr/27` @ `563f7f4` | `PYTHONPATH=/tmp/pr27-wt .venv/bin/python -m pytest` | 2204 passed, 2 skipped, 9 xfailed (189.05 s) — identical to #6 |
-| 8 | `pr/29` @ `7c68303` | `PYTHONPATH=/tmp/pr29-wt .venv/bin/python -m pytest` | **2183 passed, 2 skipped** (177.09 s) — green |
+| 8 | `pr/29` @ `7c68303` (head **moved mid-round**; superseded by #11) | `PYTHONPATH=/tmp/pr29-wt .venv/bin/python -m pytest` | **2183 passed, 2 skipped** (177.09 s) — green |
 | 9 | F10 forensics | `PYTHONPATH=/tmp/pr25-wt ... audit_issue18_repro.py --case crash_append_duplicate --workdir <persistent dir>` + SQLite inspection | `reproduced: false`; `BASEA`→`BASEA` (no duplicate); `append_attempts_total: 1`; goal `blocked`; task `failed`; `mutation_recoveries` = 1 row; `mutation_intents` = 1 row settled `recovery` → `recovery_d68ece952689` |
 | 10 | `pr/29` regression file vs **baseline** | `git show pr/29:tests/test_false_success_regression.py` → run in baseline tree | **4 failed / 5 passed**: all four all-skipped retention tests fail at baseline (prefer guidance minted; high-confidence "achievable" reflection; achievable belief persisted; future planning influenced); the 5 denied/refused/failed invariants pass at baseline |
+| 11 | `pr/29` @ `8bdff5f` (mid-round head) — full suite + gate coexistence | worktree at `8bdff5f`, my e2e file copied in, `PYTHONPATH` pinned, full `pytest` | **2195 passed, 2 skipped, 4 xfailed** (186.98 s) = their tree green (2192 passed / 2 skipped without my file) **+ my 3 Part A passing and my 4 Part B strict-xfails still failing → no XPASS collision; both gates coexist** |
+| 12 | #27 CI-lane claim inspection | `git ls-tree -r pr/27 \| grep -ci workflows` → `0`; `gh pr view 27 --json comments` → 3 workflow-mentioning comments; workflow content read from the comment | **No workflow file exists in #27's tree**; the lane lives only in a PR comment (push blocked: token lacks `workflows` scope); the proposed `ci.yml` installs editable **into the same checkout** → subprocess probes resolve the tree under test → **not affected by the §6.3 hazard** |
+
+### 6.2a Count reconciliation with the parallel report (#29's `docs/central-integration-review-2026-12-03.md`)
+
+The other round's report cites systematically lower counts (main "2,050"; #27 "2,210";
+#29 "2,180" / "2,189"). Its commands use `pytest tests -q --ignore=tests/smoke`;
+`tests/smoke/test_live_provider.py` contains exactly **5 tests**, and every discrepancy
+is precisely 5: main 2055−5=2050 ✓; #27 2215 collected−5=2210 ✓; #29@`7c68303`
+2185−5=2180 ✓; #29@`8bdff5f` 2194−5=2189 ✓. The two independent verification efforts
+therefore agree test-for-test; only the collection scope differs. Skip arithmetic also
+reconciles exactly: the baseline's 2 skips are 1 in `tests/smoke/` (live-provider env
+skip) + 1 non-smoke platform skip (`tests/test_capabilities.py`, symlinks) — so
+post-smoke-exclusion runs show exactly "1 skipped", matching every one of their counts.
+(The other 4 smoke tests ran and passed in my environment; the whole directory is
+excluded by their `--ignore` flag.)
 
 ### 6.3 The subprocess-pinning hazard (independently discovered, affects CI design)
 
@@ -264,6 +302,15 @@ package pinned (§6.2 #6/#9), the journal engages and the gate passes. **Consequ
 will reproduce this false failure for anyone with an editable install of another checkout;
 (iii) any future re-verification of crash/recovery probes must state its package-resolution
 method, or results are not comparable.
+
+**Scope of the hazard after checking #27's proposed lane (§6.2 #12):** the workflow
+content posted in #27's PR comment installs editable *into the same checkout*
+(`pip install --editable . --no-deps` inside the CI workspace), so subprocess probes
+resolve the tree under test — the proposed CI lane is **not** affected. The hazard bites
+only when reusing a venv whose editable install points at a *different* checkout (exactly
+my situation when verifying PR worktrees with my workspace venv). Both the #29 report's
+reproduction method (fresh venv per checkout) and #27's proposed lane avoid it; local
+re-verification workflows must still pin `PYTHONPATH` or build a per-tree venv.
 
 ### 6.4 Which tests give independent evidence for which claim
 
@@ -301,25 +348,34 @@ For the coordinator; I merge nothing. Each step names its gate.
    coordinator prefers, #25 already imports the harness — then #21 merges as the report
    record and #25 keeps the import commit; either order works, but not both regression
    files as live gates (C1).
-3. **Reconciled fix branch from #25** — content of #25 + #27's `.gitignore` and
-   `requirements-dev.lock` + the CI lane with subprocess pinning (R5/I9). Close #27 with
-   a pointer to the reconciled branch (do not merge #27). Gate: full suite green with
-   pinning (#6 shape) + CI lane executes green on GitHub (first real CI evidence).
+3. **Merge the #21⊂#25⊂#27 stack via #27** — after a human with `workflows` scope lands
+   `ci.yml` from #27's PR comment (step 0), merge **#27** as the single vehicle (it
+   contains all of #25 and #21's content plus `.gitignore` + `requirements-dev.lock`;
+   verified: suite 2204 passed with package pinning, F10 forensics green). **Close #21
+   and #25 as subsumed** — do not merge them individually (avoids rebase churn; converges
+   with the #29 report's step 2). My earlier "reconciled branch from #25" proposal is
+   superseded by this simpler path; the only addition required is making the landed
+   workflow's package resolution explicit (§6.3/R5 — the proposed lane already installs
+   editable into the same checkout, so it is safe as posted). Gate: CI lane green on
+   GitHub (first real CI evidence) + full suite green locally with pinning.
 4. **Issue #22 fix work orders (F01–F04, F07–F09, F11, F12)** — each fix PR converts its
    strict-xfail gates in #25's regression file **and** my e2e Part B records to hard
    tests, and must not touch completion semantics without ruling 0-B2. My e2e file is the
    permanent end-to-end gate for the false-success class (§9.4). Gate: suites green +
    xfail→pass conversions reviewed.
-5. **PR #29 (resource governor + memory guards)** — split before merge: (a) the
-   `arion/resource/*` package merges after I2/I3 interface standardization and ADR
-   renumbering (M2), with the governor delegating to or fenced from the existing
-   mutation-lock authority (R2); (b) the `memory/{guidance,reflector}.py` false-success
-   guards + `tests/test_false_success_regression.py` are issue-#22 F03 learning-layer
-   territory — re-issue them as a standalone bounded PR so they can land early (they do
-   not change completion semantics and are independently verified necessary: §6.2 #10)
-   without riding on the governor, **or** hold them until ruling 0-B2 resolves the
-   completion-semantics doctrine conflict (C6). Gate: full suite green (shape of #8) +
-   single-authority review + doctrine ruling applied.
+5. **PR #29 (resource governor + memory guards)** — split before merge **(converges with
+   the #29 report's own step 3, which proposes the guard commit as a cherry-pick candidate
+   that "should not wait behind #29")**: (a) the `arion/resource/*` package merges after
+   I2/I3 interface standardization and ADR renumbering (M2), with the governor delegating
+   to or fenced from the existing mutation-lock authority (R2) — note the governor is not
+   wired into the engine (deliberate, per its report), which defers the dual-authority
+   risk (B7) rather than resolving it; (b) the `8bdff5f` guard commit
+   (`memory/{guidance,reflector}.py` + `tests/test_false_success_regression.py`) is
+   issue-#22 F03 learning-layer territory — cherry-pick it as a standalone early merge
+   (independently verified necessary: §6.2 #10; effective: §6.2 #11) **and** convert my
+   Part B F03 reflection-leg record accordingly, without waiting for ruling 0-B2 on the
+   engine-level completion semantics (C6). Gate: full suite green (shape of #11) +
+   single-authority review for (a) + doctrine ruling before any engine-semantics change.
 6. **PR #28 (design package)** — docs-only; merges whenever the registry assigns its ADR
    number. No code to gate.
 
@@ -338,9 +394,16 @@ subsystem; the subsystem last because it carries the most unresolved interface o
   engine **and** that test **and** `memory/lifecycle.py`'s unverifiable classification —
   a semantic change only the coordinator can authorize (issue #23 currently forbids the
   active fix package from touching F01–F04).
-- **B3 — No CI anywhere; #27's lane never ran; lane design flawed without pinning.**
-  Zero GitHub Actions evidence exists for any PR (§6.1). The false-red hazard (§6.3) means
-  a naive lane will either fail spuriously or, worse, be "fixed" by weakening gates (M3).
+- **B3 — No CI anywhere; #27's lane exists only as a PR comment; human action required.**
+  Zero GitHub Actions evidence exists for any PR (§6.1). Root cause, established
+  independently and confirmed by the #29 report: #27's `.github/workflows/ci.yml` push was
+  **rejected** (the sandbox GitHub App token lacks `workflows` scope; same via the Contents
+  API), and the complete locally-validated workflow content lives only in a PR comment
+  (§6.2 #12). `gh run list` is empty. A human/maintainer with `workflows` scope must land
+  the file before any merge can claim CI verification. The proposed lane installs editable
+  into the same checkout, so it is not affected by the §6.3 hazard — but any *local*
+  re-verification workflow must pin `PYTHONPATH` or build a per-tree venv, or gates will
+  fail spuriously or be "fixed" by weakening them (M3).
 - **B4 — F11 declaration-taxonomy fail-open (open on every branch).** Unknown
   `risk`/`side_effects` classes complete without approval and without mutation locks
   (reproduced locally, §6.2 #5). Until I7 lands, no branch may be trusted with unattended
@@ -363,6 +426,20 @@ subsystem; the subsystem last because it carries the most unresolved interface o
   the ADR-060 D5 fail-closed guard cannot engage for a step whose missing verification
   never crossed a persistence boundary. Unreachable via shipped planners; must close (R4)
   before custom planners or external plan JSON are trusted.
+- **B9–B12 — Blockers reported by the parallel review (#29's consolidated report), not
+  independently re-verified by me, recommended for adoption into the coordinator's union
+  list (§9.7):** (B9) no cost/token accounting anywhere on `main` (`cost_usd` absent;
+  provider usage tokens parsed then discarded) — continuous-operation spend unbounded and
+  unmeasured until #29's ledger lands; (B10) the `events` table has no prune path —
+  measured growth ≈425,984 bytes/goal cycle (~1 GB/day at 2,500 goals/day), no open PR
+  owns retention; (B11) `cognition/deriver.py` words every avoid-belief as "not permitted
+  by current policy", misattributing execution failures to policy denials (safe direction,
+  honesty gap); (B12) `docs/m9-architecture-sequencing-proposal.md:50` claims M3 runtime/
+  reflection wiring "NOT complete", contradicted by `bootstrap.py` and passing wiring
+  tests (stale doc). My B1–B8 and their B-1–B-8 overlap on the ADR registry (their B-1 =
+  my B1), no-CI (their B-2 = my B3), the stack merge-order hazard (their B-6 = my §7
+  step 3), and the false-success question (their B-3 = my B6, with the labeling divergence
+  analyzed in §9.6/§9.7).
 
 ## 9. Special priority: false success → retained belief → future decisions
 
@@ -483,16 +560,65 @@ failed invariants pass (matching my Part A). On #29's own head all 9 pass (#8). 
 independent implementations therefore corroborate: the defect is real, and the guard
 kills the learning layer of the all-skipped path.
 
-**What the guard does NOT fix** (verified by reading their diff + re-running my gate
-logic): engine completion semantics (all-skipped still reaches `COMPLETED` and
-`task.completed`; `episode_outcome_for` still returns `"completed"`; the `unverifiable`
-list still covers only SUCCEEDED steps; strategy-outcome rows still record `succeeded`),
-plus F01/F02 (postcondition-blind completion), F04 (status-blind verification), F12
-(non-finite persistence). My Part B strict-xfail records therefore remain red on #29's
-tree — no XPASS collision (§4-C6). Their doctrine ("completed is by design; fix the
-learning layer") is one side of the coordinator's B2 ruling; my gate records the
-stricter invariant. Both positions are now documented, testable, and reconcilable: the
-guard can merge early as F03 learning-layer work under issue #22 without prejudging B2.
+**What the guard does NOT fix — empirically verified on their actual head** (`8bdff5f`,
+not merely inferred from the diff; §6.2 #11): coexistence run of my e2e file + their
+regression file on their tree = **12 passed, 4 xfailed** — all four of my Part B records
+still fail there. Engine completion semantics are unchanged (all-skipped still reaches
+`COMPLETED` and `task.completed`; `episode_outcome_for` still returns `"completed"`; the
+`unverifiable` list still covers only SUCCEEDED steps; strategy-outcome rows still record
+`succeeded`), plus F01/F02 (postcondition-blind completion), F04 (status-blind
+verification), F12 (non-finite persistence) remain open. Their gate even pins the
+residual behavior as intended (`test_all_skipped_completion_is_audited_not_hidden`:
+"the designed contract still holds: terminal COMPLETED"). So their B-3 "resolved this
+round" is accurate **for the learning layer only** — and their own §1.6 agrees, deferring
+the task-level terminal-state question to a future ADR from the central registry. That
+deferred question is exactly my B2/C6: their doctrine ("completed is by design; fix the
+learning layer") is one side of the coordinator's ruling; my Part B records the stricter
+invariant. Both positions are now documented, testable, and reconcilable: the guard can
+merge early as F03 learning-layer work under issue #22 without prejudging B2 (converges
+with their step-3 cherry-pick proposal, §7 step 5).
+
+### 9.7 Comparison of the two consolidated reports (C7)
+
+Two agents independently produced consolidated integration reports for this round:
+**theirs** — `docs/central-integration-review-2026-12-03.md` (525 lines, in #29's
+`8bdff5f`) — and **mine** — this document. Comparing them is itself integration evidence:
+
+**Convergent conclusions (independent agreement, high confidence):**
+
+| Question | Theirs | Mine |
+|---|---|---|
+| False-success answer on `main` | YES, same learning-layer chain | YES, same chain (§9.2) + 3 more paths |
+| PR landscape | stack #21⊂#25⊂#27; merge #27 only; close #21/#25 as subsumed | same (§7 step 3) |
+| ADR-064 | ×3 collision, registry must renumber, blocking | same (B1) |
+| CI | exists nowhere; `gh run list` empty; workflow push blocked on token scope; all results local | same (B3), root cause + lane-safety verified (§6.2 #12) |
+| #16 / #28 | merge early / retain as design + renumber | same |
+| #29 guards | land early, cherry-pick candidate, don't wait for governor | same split (§7 step 5) |
+| Completion-semantics residual | defer to future ADR (§1.6), non-blocking | B2 ruling required first (stricter invariant recorded) |
+| Authorization model | no open PR violates it | same (§10 boundary verification) |
+
+**Divergence (one, labeling only):** their B-3 marks the false-success chain "resolved
+this round"; mine records it partially mitigated (learning layer closed, engine/episode/
+strategy layers open — demonstrated by my 4 red Part B records on their head, §9.6).
+Their §1.6 concedes the residual question, so the divergence is scope-of-claim, not fact.
+
+**Complementary findings — theirs, not in mine (adopted as B9–B12 + §9.7 notes):** cost
+accounting absent on `main` (`cost_usd` verified absent; provider usage tokens parsed then
+discarded — B9); `events` table retention unowned, ~425,984 bytes/goal-cycle measured —
+B10); deriver avoid-belief wording misattributes execution failures to policy (B11);
+stale `m9-architecture-sequencing-proposal.md` claim (B12); "policy"/"scheduler"/
+"resource" vocabulary collisions; plan-schema vs cache-schema versioning convention.
+**Complementary findings — mine, not in theirs:** F-NEW-1 (`verification_absent`
+serialization gap, §9.5); the subprocess package-pinning false-red hazard with a worked
+demonstration (§6.3); F10 fix verification at the database level (§6.2 #9); the 12/12
+baseline re-run of the audit harness (§6.2 #5 — their table cites their own engine probe,
+not the full 12-case re-run); their regression file proven necessary against baseline
+(4F/5P, §6.2 #10); gate-coexistence proof (no XPASS collision, §6.2 #11); the Part B
+engine-level records for F01/F04/F12 that remain open on their head.
+
+**Recommendation:** the coordinator should adopt the **union** of both reports as the
+canonical record (or designate one and annex the other). No factual contradiction remains
+unresolved beyond the B-3/B2 labeling scope, which the B2 ruling settles.
 
 ## 10. Self-report (required fields)
 
@@ -500,21 +626,26 @@ guard can merge early as F03 learning-layer work under issue #22 without prejudg
   PR #15). All local verification in §6.2 ran against this tree or worktrees of PR heads
   based on it.
 - **Branch + latest commit containing my work:** branch `arena/39a8d010-arion`;
-  design-package commit `89bfecf` (pushed; PR #28); this round adds two commits on top:
-  the permanent regression gate (`tests/test_false_success_memory_e2e.py`) and this
-  report (`docs/agent_reports/ARENA_INTEGRATION_ROUND.md`). Exact SHAs: see
-  `git log origin/arena/39a8d010-arion` (pushed with this report).
+  design-package commit `89bfecf` (pushed; PR #28); this round adds three commits on top:
+  the permanent regression gate (`tests/test_false_success_memory_e2e.py`, `0386604`),
+  this report (`a6a2017`), and the report update absorbing PR #29's mid-round head move
+  (this commit). Exact SHAs: see `git log origin/arena/39a8d010-arion`.
 - **Pushed? PR exists?** Pushed to `origin/arena/39a8d010-arion`; PR **#28** is open
   (`pr_open`). Note for the coordinator: PR #28 was opened as design-only; this round's
   commits are additive (test + report, no production code) and separable if a docs-only
   PR is preferred.
 - **Dependencies on other agents' work:** none of my artifacts require another branch to
   function. My e2e Part B *documents* issue #18 findings (F01/F03/F04/F12) as defect
-  records and references PR #21/#25 artifacts, but imports nothing from them. The §7
-  sequence assumes the coordinator's rulings (B1/B2/C1) before merges — that is a
-  process dependency, not a code dependency.
+  records and references PR #21/#25 artifacts, but imports nothing from them. **Live
+  dependency note:** PR #29's head moved mid-round (`7c68303` → `8bdff5f`, pushed while
+  this report was being written); my evidence covers both heads (§6.2 #8/#11), and
+  #29's author separately produced a consolidated report (§4-C7, §9.7) whose conclusions
+  I compared against mine. The §7 sequence assumes the coordinator's rulings
+  (B1/B2/C1) before merges — process dependencies, not code dependencies.
 - **Overlapping/conflicting interfaces:** C1 (regression-file versions #21 vs #25/#27),
   C3/M2 (ADR-064 ×3), C5 (my e2e gates vs theirs — complementary, both must convert),
+  C6 (two e2e false-success gates with opposite B2 doctrine — coexistence verified, no
+  XPASS collision), C7 (two consolidated reports — union recommended, §9.7),
   I1–I9 (§5), B7 (#29 governor vs engine locks), B2 (completion semantics vs
   `tests/test_step_skipped.py`).
 - **Authorization/approval boundary preservation — verified:** this round changed no
