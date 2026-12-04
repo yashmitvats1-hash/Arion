@@ -249,6 +249,12 @@ not product passes: each one is a confirmed defect registered in
 `ROUND21_UNFIXED_GATES` and fails the suite (XPASS) the moment it is fixed.
 Verbatim output: `docs/agent_reports/evidence/round21-twelve-case-matrix.txt`.
 
+**Round 2.2 follow-up:** the round's fifteen required cases, one new
+counterexample (`R22-C08`, a crash with a concurrently dispatched required
+step in flight) and the mapping of this branch to the canonical completion
+and memory-promotion contracts are in
+`docs/agent_reports/ARENA_ROUND_2_2_CONTRACT_MAPPING.md`.
+
 | # | Case | Memory on | Memory off | Verdict |
 | --- | --- | --- | --- | --- |
 | 1 | All required steps skipped | Goal BLOCKED with `work_skipped`; episode `failed`; no `prefer`, no "achievable", no `capability_verified`; unchanged after restart | BLOCKED; no `capability.executed` event | **pass** |
