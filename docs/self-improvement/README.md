@@ -2,7 +2,7 @@
 
 **Status:** DESIGN PACKAGE — read-only mission output. No source, test,
 dependency, or configuration changes. The normative decision record is
-[`docs/adr/ADR-064-safe-self-improvement-boundary.md`](../adr/ADR-064-safe-self-improvement-boundary.md)
+[`docs/adr/ADR-066-safe-self-improvement-boundary.md`](../adr/ADR-066-safe-self-improvement-boundary.md)
 (status: **Proposed**, pending operator ruling).
 **Baseline:** `8e490ef` (merge PR #15, `main`).
 **Date:** 2026-12-03.
@@ -28,7 +28,7 @@ only through git, gates, and a human merge:
 The twenty catalogued experiments are grounded in measured facts at HEAD
 (suite: 2055 collected / 2053 passed / 2 skipped / exit 0, two independent
 runs; 72 source modules; 181 test modules; 21 demo scripts; no CI, no
-benchmarks, no tags — gaps G1–G10 in Doc 1 §6.1).
+benchmarks, no tags — gaps GAP-01–GAP-10 in Doc 1 §6.1).
 
 ## Deliverable map
 
@@ -44,7 +44,7 @@ benchmarks, no tags — gaps G1–G10 in Doc 1 §6.1).
 | **Rollback and approval policy** (Task 10) | `06-rollback-approval-policy.md` |
 | **Risk assessment** | `07-risk-assessment.md` |
 | Experimental roadmap (Task 12) | `02-self-improvement-pipeline.md` §8 (SI-0..SI-4) |
-| Decision record | `docs/adr/ADR-064-safe-self-improvement-boundary.md` |
+| Decision record | `docs/adr/ADR-066-safe-self-improvement-boundary.md` |
 
 ## Reading order
 
@@ -80,3 +80,29 @@ All claims traced to source at `8e490ef`; baseline measurements taken on the
 audit machine (Python 3.11.2, pytest 9.2.0, Linux 6.1.158+, deps-freeze
 sha256 `9933cbc30d903f95…`) with reproduction commands inline in Doc 1 §1 and
 Doc 2 §7.4.
+
+## Round-3 update (2026-12-04)
+
+This package was designed at `8e490ef`; it remains the design rationale but
+is **superseded in part** by the Round-3 audit and its companions:
+
+- **Main audit:** `docs/agent9-round3-self-improvement-audit.md` — live-tree
+  re-verification (main `77dad38`, pr/30 `0b00b32`, pr/29 `865a55c`, pr/27
+  `563f7f4`), authorization/verification-bypass analysis, dependency mapping
+  to Agent 6's outcome/memory contracts, milestone compliance.
+- **Revised architecture:** `docs/agent9-round3/pipeline-architecture-r3.md`
+  (new production anchors: mutation-intents journal + in-doubt fence,
+  memory-honesty layer `30f0dee`, capability hardening, resource governor,
+  CI-lane lockfile; updated T0/T1 registry; hard limits).
+- **Patch lifecycle v2:** `docs/agent9-round3/patch-lifecycle-r3.md`
+  (crash journalling, `EXHAUSTED`, 14-state acceptance-contract mapping,
+  negative-knowledge rules).
+- **Failure scenarios:** `docs/agent9-round3/failure-scenarios.md` (32).
+- **Backlog:** `docs/agent9-round3/implementation-backlog.md` (B-01..B-24).
+- **This round's in-package corrections (order item 11):** the decision
+  record was renumbered ADR-064 → **ADR-066** (three-way numbering
+  collision resolved; final allocation is the coordinator's), and the gap
+  IDs were renamed **G1–G10 → GAP-01–GAP-10** to end the collision with
+  evaluation gates G0–G6. The `8e490ef`-dated measurements above are
+  retained as historical evidence, clearly dated; Round-3 re-measurements
+  are in the audit.

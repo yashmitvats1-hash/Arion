@@ -444,7 +444,7 @@ for the whole pipeline.
 | Source / tests | 72 modules / 181 test modules | `find \| wc -l` |
 | Demos | 21 demo scripts + 3 helper workers | `ls scripts/` |
 | Environment | Python 3.11.2, pytest 9.2.0, Linux 6.1.158+, deps freeze sha256 `9933cbc30d903f95…` | recorded for fingerprint spec |
-| Benchmark baseline | **not yet measurable** | no harness exists — this is gap G2 and the first deliverable of SI-0 |
+| Benchmark baseline | **not yet measurable** | no harness exists — this is gap GAP-02 and the first deliverable of SI-0 |
 
 ---
 
@@ -457,7 +457,7 @@ next by itself.
 ### SI-0 — Measurement foundation (prerequisite for everything)
 
 - CI workflow (`.github/workflows/suite.yml`): full suite + durations on PR
-  (closes G1/G6 of Doc 1 §6.1); machine-readable summary artifact.
+  (closes GAP-01/GAP-06 of Doc 1 §6.1); machine-readable summary artifact.
 - `benchmarks/` harness v0: stdlib-only, seeded, K reps, median+IQR, JSON
   output; first three corpora: retrieval scoring, consolidation scan,
   checkpoint persistence.

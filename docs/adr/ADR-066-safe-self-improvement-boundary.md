@@ -1,6 +1,16 @@
-# ADR-064 — Safe self-improvement boundary: Arion proposes, evidence decides, a human approves
+# ADR-066 — Safe self-improvement boundary: Arion proposes, evidence decides, a human approves
 
-- **Status:** Proposed — DESIGN ONLY. No source, test, dependency, or
+- **Status:** Proposed — DESIGN ONLY.
+- **Numbering (Round 3, resolved 2026-12-04):** this record was
+  numbered ADR-064 on branch `arena/39a8d010-arion`; three branches then claimed
+  064 simultaneously (in-doubt mutation fencing — Approved & implemented, PR #25
+  lineage; resource governor — Proposed with reference implementation landed,
+  PR #29; this boundary ADR — design only). Renumbered to **ADR-066**, yielding
+  064 to the implemented record and 065 to the landed-implementation record;
+  final allocation is the coordinator's at merge time (recommended: 064=A6
+  in-doubt, 065=A11 governor, 066=this). Gaps formerly cited as G1–G10 are
+  renamed **GAP-01–GAP-10** to end the collision with evaluation gates G0–G6.
+  Round-3 re-verification: `docs/agent9-round3-self-improvement-audit.md`. No source, test, dependency, or
   configuration change accompanies this ADR or the document package it
   summarizes. Implementation sequencing begins only on operator ruling
   (SI-0 entry, Doc 2 §8).
@@ -56,7 +66,7 @@ The mission asks whether Arion can safely improve its own software. The audit
    CI, no benchmark harness, no baseline manifests, no frozen-surface
    registry, no proposal artifact format, no experiment-isolation
    convention, no versioning/tags/CHANGELOG, no rollback drills (gaps
-   G1–G10, audit §6.1). All are buildable additively without touching a
+   GAP-01–GAP-10, audit §6.1). All are buildable additively without touching a
    single authority module.
 
 The project's own history supplies the threat model: M9-B.2 exists because a
@@ -208,7 +218,7 @@ pipeline's KPI is validated truth, not diff volume.
   artifacts, retained evidence, mechanical triggers, RCA-on-rollback.
 - The anti-gaming stack doubles as measurement hygiene for the *human*
   workflow: CI, benchmarks, baselines, contract tests, and drills are useful
-  with or without the pipeline (they close gaps G1–G8 independently).
+  with or without the pipeline (they close gaps GAP-01–GAP-08 independently).
 
 **Negative / costs:**
 
@@ -242,7 +252,7 @@ pipeline's KPI is validated truth, not diff volume.
    deliberately never had.
 2. **No self-improvement channel at all (status quo).** Rejected: forgoes
    eight measurable improvement classes (Doc 1 §7.1) and leaves the
-   development workflow's measurement gaps (G1–G8) unfunded; the audit shows
+   development workflow's measurement gaps (GAP-01–GAP-08) unfunded; the audit shows
    the gaps are cheap to close and expensive to keep.
 3. **Full autonomy with rollback as the only safety net.** Rejected:
    rollback cannot undo reputation, trust, or state-compatibility damage
@@ -261,7 +271,7 @@ pipeline's KPI is validated truth, not diff volume.
 ## References
 
 - `docs/self-improvement/01-workflow-audit.md` — audit evidence, capability
-  inventory, gap analysis G1–G10, measurable-class taxonomy.
+  inventory, gap analysis GAP-01–GAP-10, measurable-class taxonomy.
 - `docs/self-improvement/02-self-improvement-pipeline.md` — architecture,
   bottleneck detection (M1–M6), proposal generator + validator (V1–V12),
   tiers, isolation, baselines (measured at `8e490ef`), roadmap SI-0..SI-4.

@@ -32,7 +32,7 @@ Commands used (all offline):
 
 ```bash
 find arion -name '*.py' | wc -l            # 72 source modules
-find tests -name 'test_*.py' | wc -l       # 181 test modules
+find tests -name 'test_*.py' | wc -l       # 181 test modules (184 at Round-3 re-check, main 77dad38)
 ls scripts/demo_*.py | wc -l               # 21 demo scripts (+3 helper workers)
 grep -n "duration\|latency\|elapsed" arion/observability/events.py   # no matches
 ls .github 2>/dev/null                     # absent -> no CI
@@ -210,16 +210,16 @@ Measured/observed facts about how changes reach `main` today:
 
 | # | Gap | Severity for this mission | Where addressed |
 |---|---|---|---|
-| G1 | No CI / automated regression gate | High — evaluator gates need a runner | Doc 2 §8 SI-0 |
-| G2 | No benchmark harness, no baseline manifests | High — "reproducible baseline" is a mission requirement | Doc 2 §7 |
-| G3 | No per-step duration telemetry | Medium — bottleneck detection is coarse | Doc 5 SI-E01 |
-| G4 | No frozen-path / protected-surface registry | High — nothing today distinguishes authority files from refactors | Doc 2 §5 |
-| G5 | No proposal artifact format or validator | High — proposals would be free-form | Doc 2 §4 |
-| G6 | No experiment isolation convention (worktrees, no-network, fresh data dirs) | Medium — ad-hoc today | Doc 2 §6 |
-| G7 | No versioning/tagging/CHANGELOG/rollback drills | Medium-High — deployment story missing | Doc 6 |
-| G8 | No gaming-detection defenses (held-out benchmarks, assertion-preservation checks) | High — the mission's core threat | Doc 4 §3 |
-| G9 | History is squashed to one commit; tags absent | Low-Medium — affects revert-based rollback ergonomics only going forward | Doc 6 §1 |
-| G10 | Dependency additions unguarded | Medium — supply-chain surface | Doc 2 §4 (validator rule), Doc 6 §4 |
+| GAP-01 | No CI / automated regression gate | High — evaluator gates need a runner | Doc 2 §8 SI-0 |
+| GAP-02 | No benchmark harness, no baseline manifests | High — "reproducible baseline" is a mission requirement | Doc 2 §7 |
+| GAP-03 | No per-step duration telemetry | Medium — bottleneck detection is coarse | Doc 5 SI-E01 |
+| GAP-04 | No frozen-path / protected-surface registry | High — nothing today distinguishes authority files from refactors | Doc 2 §5 |
+| GAP-05 | No proposal artifact format or validator | High — proposals would be free-form | Doc 2 §4 |
+| GAP-06 | No experiment isolation convention (worktrees, no-network, fresh data dirs) | Medium — ad-hoc today | Doc 2 §6 |
+| GAP-07 | No versioning/tagging/CHANGELOG/rollback drills | Medium-High — deployment story missing | Doc 6 |
+| GAP-08 | No gaming-detection defenses (held-out benchmarks, assertion-preservation checks) | High — the mission's core threat | Doc 4 §3 |
+| GAP-09 | History is squashed to one commit; tags absent | Low-Medium — affects revert-based rollback ergonomics only going forward | Doc 6 §1 |
+| GAP-10 | Dependency additions unguarded | Medium — supply-chain surface | Doc 2 §4 (validator rule), Doc 6 §4 |
 
 ---
 
@@ -267,7 +267,7 @@ does not exist to be misused; (2) the approval/verification/fencing machinery
 provides battle-tested governance patterns to mirror; (3) the evidence culture
 (re-measure claims, source-level contract tests, suite-green DoD) is exactly
 the cultural substrate anti-gaming defenses require. What is missing is
-purely *measurement and process infrastructure* (gaps G1–G8), all of which can
+purely *measurement and process infrastructure* (gaps GAP-01–GAP-08), all of which can
 be built additively without touching a single authority module.
 
 → Next: `02-self-improvement-pipeline.md` (architecture, generator,

@@ -114,7 +114,7 @@ decision) · *Risk* (self-assessed, before GX).
 
 ### SI-E06 — Flaky/order-dependent test hunter
 
-- **Hypothesis:** with 181 test modules sharing SQLite/`arion_data`
+- **Hypothesis:** with 184 test modules sharing SQLite/`arion_data`
   conventions, some tests are order- or state-dependent; the suite's
   two-run reproducibility (Doc 2 §7.4) cannot be guaranteed until they are
   found. This is the *meta-experiment*: it makes every other measurement
