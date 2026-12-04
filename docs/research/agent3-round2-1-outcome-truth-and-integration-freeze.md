@@ -29,7 +29,7 @@ shared validated-knowledge / memory-promotion contract.
 | the contract as executable reference predicates | `outcome_contract.py` + 28 unit tests, all passing | `test_outcome_contract.py`, `contract_unit_tests.txt` |
 | before/after at the knowledge boundary and authorization parity | `contract_demo.py` over the captured evidence of the five trees | `contract_demo_all.txt` |
 | benchmark reconciliation | 6 gates × 7 trees, default and `--runxfail` | `gate_matrix.tsv` |
-| suite on this branch | 2071 passed, 2 skipped, 26 xfailed, 201 s, exit 0 (§5.6) | `suite_round2_tree_summary.txt` |
+| suite on this branch | 2071 passed, 2 skipped, 26 xfailed, 203 s, exit 0 (§5.6) | `suite_round2_tree_summary.txt` |
 
 ### 0.3 Trees and heads
 
@@ -905,10 +905,10 @@ S2, or they are not gates.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `G3_39a8_default.txt` | 111 | `a5a8a35d9d2acccc` |
-| `G3_39a8_runxfail.txt` | 37428 | `36c8491179135b33` |
-| `G3_6e25_default.txt` | 111 | `c3c85bdeb08a5ea2` |
-| `G3_6e25_runxfail.txt` | 37428 | `110f76f302584daf` |
+| `G3_39a8_default.txt` | 111 | `0c2a5be4136afcfe` |
+| `G3_39a8_runxfail.txt` | 37428 | `92d20205e262ef48` |
+| `G3_6e25_default.txt` | 111 | `46dc62052cfce8d5` |
+| `G3_6e25_runxfail.txt` | 37428 | `fdbb411ded88e904` |
 | `G3_851b_default.txt` | 5383 | `92bc2b30b2dab1a5` |
 | `G3_851b_runxfail.txt` | 24909 | `44dec8575dabbce6` |
 | `G3_9ec5_default.txt` | 803 | `fb7674e12d3e1dec` |
