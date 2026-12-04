@@ -132,6 +132,28 @@ EVENT_KINDS = (
     "reservation.satisfied",
     "goal_ceiling_changed",
     "ceiling.denied",
+    # Autonomous initiative (ADR-064, Agent 6) - observational only.
+    "initiative.opportunity.detected",
+    "initiative.candidate.proposed",
+    "initiative.candidate.ranked",
+    "initiative.candidate.promoted",
+    "initiative.candidate.dropped",
+    "initiative.candidate.superseded",
+    "initiative.session.started",
+    "initiative.session.completed",
+    "initiative.session.interrupted",
+    "initiative.goal.obsolescence_proposed",
+    # Persistent identity and continuity (ADR-065, Agent 7) - observational.
+    "identity.manifest.created",
+    "identity.manifest.verified",
+    "identity.boot.recorded",
+    "identity.recovery.completed",
+    "identity.integrity.checked",
+    "identity.integrity.failed",
+    "identity.migration.applied",
+    "identity.backup.created",
+    "identity.backup.verified",
+    "identity.backup.restored",
     "error",
 )
 

@@ -241,6 +241,17 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "completed":
+        # False-success guard (central integration review): only a
+        # genuinely verified success may yield `prefer` guidance. A
+        # completed episode with zero verified steps (all skipped) or
+        # with unverifiable steps (executed but not established as
+        # achieved, ADR-060 D9) yields NO guidance — skipped/unverified
+        # work must not become reliable knowledge for future planning.
+        verification = episode.verification or {}
+        passed = verification.get("passed", []) or []
+        unverifiable = verification.get("unverifiable", []) or []
+        if not passed or unverifiable:
+            return None
         # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
         entry = _first_successful_resource(episode)
         resource = entry.get("resource") if entry else _first_resource(episode)

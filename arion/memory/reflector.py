@@ -65,10 +65,31 @@ class DeterministicReflector:
             what_failed = "No step failures."
 
         if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
-            confidence = "high" if not failed else "medium"
+            # False-success guard (central integration review): a completed
+            # task whose steps were skipped or unverifiable did NOT
+            # establish that the intended outcome occurred. Never claim
+            # "All planned steps succeeded" or "is achievable" in that
+            # case — executed ≠ achieved (ADR-060 D9). Skipped/unverified
+            # work must not become reliable knowledge.
+            verification = episode.verification or {}
+            passed = verification.get("passed", []) or []
+            unverifiable = verification.get("unverifiable", []) or []
+            skipped_count = sum(
+                1 for s in episode.plan_summary if s.get("status") == "skipped")
+            if skipped_count > 0 or unverifiable or not passed:
+                why = (f"Task completed with {skipped_count} skipped and "
+                       f"{len(unverifiable)} unverifiable step(s); "
+                       "outcome uncertain.")
+                lesson = (f"Goal {goal!r} completed without verified success "
+                          "on all steps; do not treat as proven achievable.")
+                recommendation = ("Verify skipped/unverifiable steps before "
+                                  "reusing this plan.")
+                confidence = "low" if not passed else "medium"
+            else:
+                why = "All planned steps succeeded and passed verification."
+                lesson = f"Goal {goal!r} is achievable with the current capability set."
+                recommendation = "Reuse a similar plan for comparable goals."
+                confidence = "high" if not failed else "medium"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."
