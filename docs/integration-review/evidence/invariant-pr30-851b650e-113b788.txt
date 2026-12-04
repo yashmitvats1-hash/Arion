@@ -1,0 +1,16 @@
+........xxxFFFFFFF.x                                                     [100%]
+=================================== FAILURES ===================================
+_____________ test_skipped_work_does_not_yield_a_completed_episode _____________
+[XPASS(strict)] GAP-2: a skipped run yields a 'completed' episode
+_______________ test_skipped_work_does_not_yield_prefer_guidance _______________
+[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource
+____________ test_skipped_work_does_not_yield_achievable_knowledge _____________
+[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson
+__________ test_skipped_work_is_not_retained_or_reused_after_restart ___________
+[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context
+_________________ test_skipped_work_does_not_complete_the_goal _________________
+[XPASS(strict)] GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'
+____________ test_partially_skipped_plan_does_not_complete_the_goal ____________
+[XPASS(strict)] GAP-3: a partially skipped plan completes the goal at progress 1.0
+_ test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource _
+[XPASS(strict)] GAP-2 (partial): when no SUCCEEDED step declares a resource, prefer falls back to the first DECLARED resource - the SKIPPED step's

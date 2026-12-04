@@ -1,0 +1,247 @@
+{
+ "runs": [
+  {
+   "cycle": 1,
+   "goal_status": "active",
+   "goal_progress": null,
+   "goal_strategy": "direct",
+   "task_status": "failed",
+   "task_plan_version": 1,
+   "steps": [
+    [
+     "filesystem.read",
+     "read",
+     "failed"
+    ]
+   ]
+  },
+  {
+   "cycle": 2,
+   "goal_status": "blocked",
+   "goal_progress": null,
+   "goal_strategy": "avoid_known_failures",
+   "task_status": "completed",
+   "task_plan_version": 2,
+   "steps": [
+    [
+     "filesystem.read",
+     "read",
+     "skipped"
+    ]
+   ]
+  }
+ ],
+ "strategy_outcomes": [
+  {
+   "goal_id": "goal_0a4490a7c672",
+   "plan_version": 1,
+   "strategy": "direct",
+   "outcome": "superseded",
+   "reason": "replan_task_failed"
+  }
+ ],
+ "episode": {
+  "outcome": "completed",
+  "tags": [
+   "filesystem.read",
+   "outcome:completed"
+  ],
+  "verification": {
+   "passed": [],
+   "failed": [],
+   "policies": {
+    "0": "schema_keys"
+   },
+   "unverifiable": []
+  },
+  "resources": [
+   {
+    "step": 0,
+    "capability": "filesystem.read",
+    "action": "read",
+    "resource_kind": "filesystem:path",
+    "resource": "README.md",
+    "resource_fingerprint": "add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615",
+    "resource_redacted": false,
+    "status": "skipped"
+   }
+  ]
+ },
+ "reflection": {
+  "confidence": "high",
+  "lesson": "Goal 'read README.md' is achievable with the current capability set.",
+  "recommendation": "Reuse a similar plan for comparable goals."
+ },
+ "beliefs": [
+  [
+   "procedural",
+   "Goal 'read README.md' is achievable with the current capability set.",
+   0.9
+  ],
+  [
+   "semantic",
+   "filesystem.read/read on 'README.md' is achievable",
+   0.675
+  ],
+  [
+   "procedural",
+   "This goal requires authorization the current policy does not grant.",
+   0.9
+  ],
+  [
+   "semantic",
+   "filesystem.read/read on 'README.md' is not permitted by current policy",
+   0.742
+  ]
+ ],
+ "next_planning_guidance": [
+  [
+   "avoid",
+   "filesystem.read",
+   "read",
+   "README.md",
+   "resource 'README.md' outside boundary for kind 'filesystem:path' for role 'path'"
+  ],
+  [
+   "prefer",
+   "filesystem.read",
+   "read",
+   "README.md",
+   "prior success"
+  ]
+ ],
+ "events": [
+  [
+   "goal.created",
+   null
+  ],
+  [
+   "goal.submitted",
+   null
+  ],
+  [
+   "goal.run.claimed",
+   null
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_0a4490a7c672",
+    "next_action": "continue",
+    "status": "active",
+    "progress": 0.0,
+    "evidence_reason": "initial_plan"
+   }
+  ],
+  [
+   "task.created",
+   null
+  ],
+  [
+   "task.planning",
+   null
+  ],
+  [
+   "strategy.selected",
+   null
+  ],
+  [
+   "task.resumed",
+   null
+  ],
+  [
+   "step.started",
+   null
+  ],
+  [
+   "task.failed",
+   null
+  ],
+  [
+   "goal.run.released",
+   null
+  ],
+  [
+   "goal.run.claimed",
+   null
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_0a4490a7c672",
+    "next_action": "replan",
+    "status": "active",
+    "progress": 0.0,
+    "evidence_reason": "task_failed"
+   }
+  ],
+  [
+   "task.created",
+   null
+  ],
+  [
+   "task.planning",
+   null
+  ],
+  [
+   "strategy.selected",
+   null
+  ],
+  [
+   "strategy.outcome",
+   null
+  ],
+  [
+   "goal.replanned",
+   null
+  ],
+  [
+   "task.resumed",
+   null
+  ],
+  [
+   "step.skipped",
+   null
+  ],
+  [
+   "task.completed",
+   {
+    "steps": 1,
+    "skipped_steps": 1
+   }
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_0a4490a7c672",
+    "next_action": "skipped_work",
+    "status": "blocked",
+    "progress": 0.0,
+    "evidence_reason": "work_skipped"
+   }
+  ],
+  [
+   "goal.state.changed",
+   {
+    "goal_id": "goal_0a4490a7c672",
+    "from": "active",
+    "to": "blocked",
+    "reason": "work_skipped",
+    "goal_version": 2,
+    "actor": "system"
+   }
+  ],
+  [
+   "goal.blocked",
+   null
+  ],
+  [
+   "goal.work_skipped",
+   null
+  ],
+  [
+   "goal.run.released",
+   null
+  ]
+ ]
+}

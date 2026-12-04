@@ -1,0 +1,175 @@
+Test-suite evidence for the central integration and validation round (Agent 19)
+=================================================================================
+
+Environment
+-----------
+Linux x86-64, 2 vCPU, 3.85 GiB, Python 3.11.2, pytest 9.2.0
+interpreter: /home/user/Arion/.venv/bin/python   (created with `python3 -m venv .venv`)
+CI: none. `gh api repos/yashmitvats1-hash/Arion/actions/workflows` -> {"total_count":0}
+    `gh run list` -> []   (no workflow has ever run on this repository)
+
+Note: in this sandbox pytest does not print its final summary line, so counts are read
+from the <testsuite> element of the JUnit XML written by --junitxml. "skipped" in JUnit
+covers both environmental skips and strict xfail.
+
+Runs
+----
+1. main baseline (this round's test file excluded)
+   tree:    /home/user/Arion @ 8e490ef (+ untracked docs/research/agent-19)
+   command: .venv/bin/python -m pytest -q -p no:cacheprovider \
+              --ignore=tests/test_false_success_invariant.py --junitxml=/tmp/junit_base.xml
+   result:  tests=2055 failures=0 errors=0 skipped=2 time=239.658 exit=0
+
+2. main + this round's file (19-test version, superseded)
+   command: .venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_mine.xml
+   result:  tests=2074 failures=0 errors=0 skipped=12 time=205.529 exit=0
+
+3. main + this round's file (final 20-test version), first attempt
+   command: .venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_final.xml
+   result:  tests=2075 failures=1 errors=0 skipped=13 time=203.719 exit=1
+   failure: tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+            (assert task.lock_wait is not None -> None; timing-dependent, pre-existing)
+
+4. main + this round's file (final 20-test version), re-run
+   command: .venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_final2.xml
+   result:  tests=2075 failures=0 errors=0 skipped=13 time=209.543 exit=0
+   (13 skipped = 2 environmental + 11 strict xfail in tests/test_false_success_invariant.py)
+
+5. PR #27 stack, head 563f7f4  (git archive of review/arena/54b03334-arion -> /tmp/arion_review27)
+   command: /home/user/Arion/.venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_27.xml
+   result:  tests=2215 failures=0 errors=0 skipped=11 time=214.111 exit=0
+   (11 skipped = 9 strict xfail audit gates + 2 environmental)
+
+6. arena/851b650e-arion, head 9589780  (git archive -> /tmp/arion_review)
+   command: /home/user/Arion/.venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_851.xml
+   result:  tests=2577 failures=0 errors=0 skipped=3 time=228.297 exit=0
+   (matches the branch's own clean-environment claim: 2577 collected / 2574 passed / 3 skipped)
+
+7. PR #29, head 8bdff5f  (git archive of review/arena/9ec54f5d-arion -> /tmp/arion_review29)
+   command: /home/user/Arion/.venv/bin/python -m pytest -q -p no:cacheprovider --junitxml=/tmp/junit_29.xml
+   result:  tests=2194 failures=0 errors=0 skipped=2 time=210.099 exit=0
+
+Focused runs
+------------
+A. tests/test_false_success_invariant.py on main
+   9 passed, 11 xfailed (strict), exit 0
+B. the same file, unchanged, on PR #29 head 8bdff5f
+   9 passed, 9 xfailed, 2 XPASS(strict)  -> reported as 2 failures by design
+   XPASS: test_skipped_work_does_not_yield_prefer_guidance
+          test_skipped_work_does_not_yield_achievable_knowledge
+C. the same file, unchanged, on arena/851b650e-arion head 9589780
+   9 passed, 9 xfailed, 2 XPASS(strict)
+   XPASS: test_skipped_work_does_not_complete_the_goal
+          test_partially_skipped_plan_does_not_complete_the_goal
+D. tests/test_agent4_false_success_memory_regression.py (Agent 4, head 6e56856)
+   on PR #29 head 8bdff5f:            5 passed, 3 xfailed
+   on arena/851b650e head 9589780:    5 passed, 3 xfailed
+E. the flaky test of run 3, in isolation: 6/6 passed
+   with two CPU-bound loops running:  3/3 passed
+   preceded by this round's file in the same process: 3/3 passed
+
+Reconciling with the PR #29 review's counts
+------------------------------------------
+PR #29 review: 2,050 (main) / 2,210 (#27) / 2,189 (#29) with `--ignore=tests/smoke`
+This report:   2,055 (main) / 2,215 (#27) / 2,194 (#29) without that flag
+tests/smoke/test_live_provider.py holds 5 tests, 1 of them skipped without provider
+credentials. Both sets of numbers are correct for their commands.
+
+Round 2.1 addendum (2026-12-04)
+-------------------------------
+Tree: /home/user/Arion @ 6b1c9ab (Agent 19 Round 2.1 commit) plus the documentation
+edits that follow it in the same branch (docs only). Environment as above.
+
+8. main + both of this agent's test files (20-test invariant, corrected; 23-test
+   claim-hygiene guard)
+   command: .venv/bin/python -m pytest -p no:cacheprovider --junitxml=/tmp/junit_round21_final.xml
+   result:  tests=2098 failures=0 errors=0 skipped=13 time=204.218 exit=0
+   console: 2085 passed, 2 skipped, 11 xfailed in 204.30s
+   (13 skipped = 2 environmental + 11 strict xfail in tests/test_false_success_invariant.py)
+   per file (from the JUnit XML):
+     tests/test_false_success_invariant.py      9 passed, 11 skipped (strict xfail)
+     tests/test_consciousness_claim_hygiene.py  23 passed
+
+9. An earlier run of the same command, started while three documentation files were
+   being edited (no test or source file was in flux):
+   result:  tests=2098 failures=0 errors=0 skipped=13 time=210.117 exit=0
+   The claim-hygiene guard scans the working tree when it runs; it was re-run after
+   the last edit: 23 passed, 0 violations across 176 prose files.
+
+Focused runs, Round 2.1 (corrected invariant file, -rX; strict XPASS is reported as a
+failure by design)
+F. PR #29 head 2b20fc7          9 passed, 8 xfailed, 3 XPASS(strict)
+G. PR #30 head 113b788          9 passed, 4 xfailed, 7 XPASS(strict)
+H. arena/37d122c8-arion 79d2a67 9 passed, 8 xfailed, 3 XPASS(strict)
+I. PR #29 head 8bdff5f (re-run with the corrected file)   9 passed, 8 xfailed, 3 XPASS(strict)
+J. arena/851b650e-arion 9589780 (re-run with the corrected file)
+                                9 passed, 9 xfailed, 2 XPASS(strict)
+   Raw output for F, G, H: evidence/invariant-*.txt
+   Supersedes items B and C above, which were produced with the defective version of
+   the file (see docs/integration-review/round-2.1-recheck.md section 3).
+
+=================================================================================
+Round 2.2 addendum (Agent 19) — 2026-12-04
+=================================================================================
+Environment unchanged (Python 3.11.2, pytest 9.2.0, 2 vCPU). No CI lane exists.
+Counts below are pytest's own summary line, obtained with `-o addopts=` because
+pyproject.toml sets `addopts = "-q"`.
+
+R2.2-1. This branch (arena/10181e62-arion @ 77dad38 + untracked Round 2.1/2.2 files)
+   command: PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest -q -p no:cacheprovider \
+              -o addopts= --junitxml=/tmp/junit_r22_branch.xml
+   result:  2098 passed, 2 skipped, 35 xfailed, 0 failed, 223.03 s, exit 0
+   composition (JUnit): main@77dad38 without this branch's two files = 2063 passed,
+   2 skipped, 12 xfailed; tests/test_false_success_invariant.py = 12 passed,
+   23 xfailed (all strict, 0 XPASS); tests/test_consciousness_claim_hygiene.py =
+   23 passed.
+   PYTHONPATH is required for the issue-18 F10 gate (see R2.2-3).
+
+R2.2-2. The 35-test oracle alone on main@77dad38
+   command: PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest \
+              tests/test_false_success_invariant.py -q -p no:cacheprovider -o addopts= -rX
+   result:  12 passed, 23 xfailed, 0 XPASS, exit 0
+   with --runxfail: 12 passed, 23 failed (the intended failures; see
+   evidence/round-2.2-baseline-run.txt)
+
+R2.2-3. tests/test_issue18_audit_regressions.py on main@77dad38
+   bare venv:  1 failed (test_issue18_desired_invariant[F10-...] XPASS strict),
+               10 passed, 11 xfailed, exit 1
+   PYTHONPATH=/home/user/Arion: 10 passed, 12 xfailed, exit 0
+   (evidence/round-2.2-f10-gate-harness.txt)
+
+R2.2-4. First production fix candidate, its own tree: 37d122c8 @ 0ba6b8e
+   tree:    git archive 0ba6b8e -> /tmp/r22b/tree-r21fix-0ba6b8e
+   command: PYTHONPATH=<tree> .venv/bin/python -m pytest -q -p no:cacheprovider \
+              -o addopts= --junitxml=/tmp/r22b/junit-full-0ba6b8e.xml
+   result:  2231 passed, 2 skipped, 0 failed, 0 xfailed, 228.64 s, exit 0
+   oracle on the same tree: 12 passed, 7 xfailed, 16 XPASS(strict)
+   (the oracle is written against main, so each closed gate is a strict XPASS)
+
+R2.2-5. The same fix extracted onto main@77dad38 (scratch tree, nothing merged)
+   tree:    git archive 77dad38 -> /tmp/r22b/port-main
+            + `git diff 8e490ef..0ba6b8e -- arion/capabilities arion/cognition \
+               arion/memory arion/orchestration arion/state` (11 files, +798/-82;
+               applies cleanly; arion/initiative, arion/identity, cli.py and
+               observability/events.py deliberately NOT carried over)
+            + 0ba6b8e's tests/test_canonical_outcome_round2_1.py,
+               tests/test_outcome_truth_round2_2.py, tests/test_redteam_outcome_chains.py,
+               tests/test_step_skipped.py, tests/test_replanning.py
+            + this branch's tests/test_false_success_invariant.py
+   command: PYTHONPATH=/tmp/r22b/port-main .venv/bin/python -m pytest -q -p no:cacheprovider \
+              -o addopts= --junitxml=/tmp/r22b/junit-port-main.xml
+   result:  2125 passed, 2 skipped, 17 xfailed, 18 failed, 217.48 s, exit 1
+   all 18 "failed" are strict XPASS, i.e. gates that now pass and whose markers
+   must be removed when the fix is adopted:
+     16 in tests/test_false_success_invariant.py
+      2 in tests/test_issue18_audit_regressions.py
+        (test_issue18_desired_invariant[F03-memory-skip], [F04-http-500])
+   per file (pass / xfail / XPASS):
+     test_false_success_invariant        12 /  7 / 16
+     test_issue18_audit_regressions      10 / 10 /  2
+     test_canonical_outcome_round2_1     16 /  0 /  0
+     test_outcome_truth_round2_2         29 /  0 /  0
+     test_redteam_outcome_chains          5 /  0 /  0
+     test_step_skipped                    6 /  0 /  0
+     test_replanning                      9 /  0 /  0
+     all other files                   2038 /  0 /  0

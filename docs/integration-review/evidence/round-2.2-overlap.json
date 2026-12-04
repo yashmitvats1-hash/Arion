@@ -1,0 +1,512 @@
+{
+ "base": "8e490ef",
+ "heads": {
+  "main": "77dad38",
+  "pr30": "113b788",
+  "pr29": "865a55c",
+  "r21(37d122c8)": "79d2a67",
+  "pr27": "563f7f4",
+  "pr25": "7c3bce9",
+  "agent12": "e4ecaea",
+  "agent3": "0967bcd",
+  "agent4": "b219596",
+  "agent10": "9037612",
+  "pr28": "151d370"
+ },
+ "per_head": {
+  "main": {
+   "total": 7,
+   "prod": 0,
+   "tests": 1,
+   "docs": 4,
+   "scripts": 2,
+   "other": 0,
+   "prod_files": []
+  },
+  "pr30": {
+   "total": 91,
+   "prod": 26,
+   "tests": 41,
+   "docs": 16,
+   "scripts": 4,
+   "other": 4,
+   "prod_files": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/http.py",
+    "arion/capabilities/observations.py",
+    "arion/capabilities/redirects.py",
+    "arion/capabilities/registry.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/cognition/deriver.py",
+    "arion/cognition/progress.py",
+    "arion/intelligence/goal_coverage.py",
+    "arion/intelligence/model_planner.py",
+    "arion/intelligence/planner.py",
+    "arion/intelligence/providers/openai_compat.py",
+    "arion/intelligence/router.py",
+    "arion/memory/guidance.py",
+    "arion/memory/lifecycle.py",
+    "arion/memory/models.py",
+    "arion/memory/reflector.py",
+    "arion/observability/events.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/models.py",
+    "arion/state/store.py"
+   ]
+  },
+  "pr29": {
+   "total": 32,
+   "prod": 13,
+   "tests": 10,
+   "docs": 7,
+   "scripts": 2,
+   "other": 0,
+   "prod_files": [
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py",
+    "arion/resource/__init__.py",
+    "arion/resource/budget.py",
+    "arion/resource/cache.py",
+    "arion/resource/degradation.py",
+    "arion/resource/errors.py",
+    "arion/resource/estimator.py",
+    "arion/resource/governor.py",
+    "arion/resource/limits.py",
+    "arion/resource/model_policy.py",
+    "arion/resource/pricing.py",
+    "arion/resource/scheduling.py"
+   ]
+  },
+  "r21(37d122c8)": {
+   "total": 37,
+   "prod": 19,
+   "tests": 11,
+   "docs": 6,
+   "scripts": 0,
+   "other": 1,
+   "prod_files": [
+    "arion/identity/__init__.py",
+    "arion/identity/backup.py",
+    "arion/identity/continuity.py",
+    "arion/identity/manifest.py",
+    "arion/identity/migration.py",
+    "arion/identity/store.py",
+    "arion/initiative/__init__.py",
+    "arion/initiative/backlog.py",
+    "arion/initiative/dedup.py",
+    "arion/initiative/detector.py",
+    "arion/initiative/models.py",
+    "arion/initiative/policy.py",
+    "arion/initiative/ranking.py",
+    "arion/initiative/scheduler.py",
+    "arion/initiative/store.py",
+    "arion/interfaces/cli.py",
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py",
+    "arion/observability/events.py"
+   ]
+  },
+  "pr27": {
+   "total": 41,
+   "prod": 9,
+   "tests": 19,
+   "docs": 9,
+   "scripts": 2,
+   "other": 2,
+   "prod_files": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/store.py"
+   ]
+  },
+  "pr25": {
+   "total": 39,
+   "prod": 9,
+   "tests": 19,
+   "docs": 9,
+   "scripts": 2,
+   "other": 0,
+   "prod_files": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/store.py"
+   ]
+  },
+  "agent12": {
+   "total": 19,
+   "prod": 8,
+   "tests": 3,
+   "docs": 6,
+   "scripts": 2,
+   "other": 0,
+   "prod_files": [
+    "arion/collaboration/__init__.py",
+    "arion/collaboration/benchmarks.py",
+    "arion/collaboration/conflict.py",
+    "arion/collaboration/delegation.py",
+    "arion/collaboration/evidence.py",
+    "arion/collaboration/misinformation.py",
+    "arion/collaboration/protocol.py",
+    "arion/collaboration/verification.py"
+   ]
+  },
+  "agent3": {
+   "total": 63,
+   "prod": 0,
+   "tests": 1,
+   "docs": 62,
+   "scripts": 0,
+   "other": 0,
+   "prod_files": []
+  },
+  "agent4": {
+   "total": 21,
+   "prod": 0,
+   "tests": 2,
+   "docs": 18,
+   "scripts": 1,
+   "other": 0,
+   "prod_files": []
+  },
+  "agent10": {
+   "total": 25,
+   "prod": 0,
+   "tests": 2,
+   "docs": 23,
+   "scripts": 0,
+   "other": 0,
+   "prod_files": []
+  },
+  "pr28": {
+   "total": 13,
+   "prod": 0,
+   "tests": 2,
+   "docs": 11,
+   "scripts": 0,
+   "other": 0,
+   "prod_files": []
+  }
+ },
+ "pairs": [
+  {
+   "a": "main",
+   "b": "pr30",
+   "total": 7,
+   "prod": [],
+   "tests": [
+    "tests/test_issue18_audit_regressions.py"
+   ],
+   "docs": [
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py",
+    "tests/test_issue18_audit_regressions.py"
+   ]
+  },
+  {
+   "a": "main",
+   "b": "pr27",
+   "total": 7,
+   "prod": [],
+   "tests": [
+    "tests/test_issue18_audit_regressions.py"
+   ],
+   "docs": [
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "tests/test_issue18_audit_regressions.py"
+   ]
+  },
+  {
+   "a": "main",
+   "b": "pr25",
+   "total": 7,
+   "prod": [],
+   "tests": [
+    "tests/test_issue18_audit_regressions.py"
+   ],
+   "docs": [
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "tests/test_issue18_audit_regressions.py"
+   ]
+  },
+  {
+   "a": "pr30",
+   "b": "pr29",
+   "total": 2,
+   "prod": [
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py"
+   ],
+   "tests": [],
+   "docs": [],
+   "scripts": [],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "arion/memory/guidance.py"
+   ]
+  },
+  {
+   "a": "pr30",
+   "b": "r21(37d122c8)",
+   "total": 3,
+   "prod": [
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py",
+    "arion/observability/events.py"
+   ],
+   "tests": [],
+   "docs": [],
+   "scripts": [],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "arion/memory/guidance.py"
+   ]
+  },
+  {
+   "a": "pr30",
+   "b": "pr27",
+   "total": 39,
+   "prod": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/store.py"
+   ],
+   "tests": [
+    "tests/test_checkpoint_retention.py",
+    "tests/test_generic_git_metadata_boundary.py",
+    "tests/test_git_meta_robustness.py",
+    "tests/test_git_metadata_containment.py",
+    "tests/test_git_metadata_read_substitution.py",
+    "tests/test_git_worktree_indirection.py",
+    "tests/test_issue18_audit_regressions.py",
+    "tests/test_journal_interface_adapters.py",
+    "tests/test_mutation_crash_integrity.py",
+    "tests/test_mutation_intent_interface.py",
+    "tests/test_mutation_recovery_invariant.py",
+    "tests/test_path_component_substitution.py",
+    "tests/test_recovery_ack_fresh_authorization.py",
+    "tests/test_root_anchoring.py",
+    "tests/test_scheduler_restart.py",
+    "tests/test_sqlite_durability_contract.py",
+    "tests/test_staging_publish_interposition.py",
+    "tests/test_write_result_semantics.py",
+    "tests/test_write_tempfile_safety.py"
+   ],
+   "docs": [
+    "docs/adr/ADR-010-execution-semantics.md",
+    "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+    "docs/adr/ADR-020-append-and-mutation-recovery.md",
+    "docs/adr/ADR-026-cross-process-scheduler.md",
+    "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 0,
+   "merge_tree_conflicts": []
+  },
+  {
+   "a": "pr30",
+   "b": "pr25",
+   "total": 39,
+   "prod": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/store.py"
+   ],
+   "tests": [
+    "tests/test_checkpoint_retention.py",
+    "tests/test_generic_git_metadata_boundary.py",
+    "tests/test_git_meta_robustness.py",
+    "tests/test_git_metadata_containment.py",
+    "tests/test_git_metadata_read_substitution.py",
+    "tests/test_git_worktree_indirection.py",
+    "tests/test_issue18_audit_regressions.py",
+    "tests/test_journal_interface_adapters.py",
+    "tests/test_mutation_crash_integrity.py",
+    "tests/test_mutation_intent_interface.py",
+    "tests/test_mutation_recovery_invariant.py",
+    "tests/test_path_component_substitution.py",
+    "tests/test_recovery_ack_fresh_authorization.py",
+    "tests/test_root_anchoring.py",
+    "tests/test_scheduler_restart.py",
+    "tests/test_sqlite_durability_contract.py",
+    "tests/test_staging_publish_interposition.py",
+    "tests/test_write_result_semantics.py",
+    "tests/test_write_tempfile_safety.py"
+   ],
+   "docs": [
+    "docs/adr/ADR-010-execution-semantics.md",
+    "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+    "docs/adr/ADR-020-append-and-mutation-recovery.md",
+    "docs/adr/ADR-026-cross-process-scheduler.md",
+    "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 0,
+   "merge_tree_conflicts": []
+  },
+  {
+   "a": "pr29",
+   "b": "r21(37d122c8)",
+   "total": 3,
+   "prod": [
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py"
+   ],
+   "tests": [
+    "tests/test_false_success_regression.py"
+   ],
+   "docs": [],
+   "scripts": [],
+   "other": [],
+   "merge_tree_exit": 1,
+   "merge_tree_conflicts": [
+    "arion/memory/guidance.py",
+    "arion/memory/reflector.py",
+    "tests/test_false_success_regression.py"
+   ]
+  },
+  {
+   "a": "pr27",
+   "b": "pr25",
+   "total": 39,
+   "prod": [
+    "arion/capabilities/append.py",
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/filesystem.py",
+    "arion/capabilities/git.py",
+    "arion/capabilities/search.py",
+    "arion/capabilities/write.py",
+    "arion/orchestration/engine.py",
+    "arion/state/intents.py",
+    "arion/state/store.py"
+   ],
+   "tests": [
+    "tests/test_checkpoint_retention.py",
+    "tests/test_generic_git_metadata_boundary.py",
+    "tests/test_git_meta_robustness.py",
+    "tests/test_git_metadata_containment.py",
+    "tests/test_git_metadata_read_substitution.py",
+    "tests/test_git_worktree_indirection.py",
+    "tests/test_issue18_audit_regressions.py",
+    "tests/test_journal_interface_adapters.py",
+    "tests/test_mutation_crash_integrity.py",
+    "tests/test_mutation_intent_interface.py",
+    "tests/test_mutation_recovery_invariant.py",
+    "tests/test_path_component_substitution.py",
+    "tests/test_recovery_ack_fresh_authorization.py",
+    "tests/test_root_anchoring.py",
+    "tests/test_scheduler_restart.py",
+    "tests/test_sqlite_durability_contract.py",
+    "tests/test_staging_publish_interposition.py",
+    "tests/test_write_result_semantics.py",
+    "tests/test_write_tempfile_safety.py"
+   ],
+   "docs": [
+    "docs/adr/ADR-010-execution-semantics.md",
+    "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+    "docs/adr/ADR-020-append-and-mutation-recovery.md",
+    "docs/adr/ADR-026-cross-process-scheduler.md",
+    "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+    "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+    "docs/agent_reports/evidence/issue18-controls.json",
+    "docs/agent_reports/evidence/issue18-final-summary.txt",
+    "docs/agent_reports/evidence/issue18-probes.json"
+   ],
+   "scripts": [
+    "scripts/audit_issue18_controls.py",
+    "scripts/audit_issue18_repro.py"
+   ],
+   "other": [],
+   "merge_tree_exit": 0,
+   "merge_tree_conflicts": []
+  }
+ ],
+ "meta": {
+  "round": "2.2",
+  "agent": 19,
+  "generated_utc": "2026-12-04",
+  "baseline": "main@77dad38",
+  "production_code_identical_to": "8e490ef",
+  "note": "Pairwise file overlap is measured against 8e490ef; merge_tree is `git merge-tree --write-tree --name-only` (git 2.39.5) on the two heads."
+ }
+}

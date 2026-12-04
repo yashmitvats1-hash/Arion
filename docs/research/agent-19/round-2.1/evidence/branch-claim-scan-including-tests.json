@@ -1,0 +1,105 @@
+{
+  "guard": "tests/test_consciousness_claim_hygiene.py",
+  "rules": [
+    "R1-attribution-is-conscious",
+    "R2-attribution-has-experience",
+    "R3-attribution-something-it-is-like",
+    "R4-metric-infers-consciousness",
+    "R5-metric-correlates-with-consciousness",
+    "R6-evidence-of-arion-consciousness",
+    "R7-consciousness-score"
+  ],
+  "reports": [
+    {
+      "ref": "review/main",
+      "commit": "8e490ef",
+      "files_scanned": 360,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/project/2026-10-31-charter-roadmap",
+      "commit": "9909988",
+      "files_scanned": 363,
+      "files_with_consciousness_terms": 2,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/82c68d7f-arion",
+      "commit": "1bbad35",
+      "files_scanned": 365,
+      "files_with_consciousness_terms": 1,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/8f47cc1a-arion",
+      "commit": "7c3bce9",
+      "files_scanned": 384,
+      "files_with_consciousness_terms": 1,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/54b03334-arion",
+      "commit": "563f7f4",
+      "files_scanned": 384,
+      "files_with_consciousness_terms": 1,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/851b650e-arion",
+      "commit": "113b788",
+      "files_scanned": 410,
+      "files_with_consciousness_terms": 3,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/39a8d010-arion",
+      "commit": "151d370",
+      "files_scanned": 373,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/9ec54f5d-arion",
+      "commit": "2b20fc7",
+      "files_scanned": 388,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/774aeba4-arion",
+      "commit": "6e56856",
+      "files_scanned": 373,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/b359d664-arion",
+      "commit": "e7b78bb",
+      "files_scanned": 396,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/b976ac2b-arion",
+      "commit": "198f356",
+      "files_scanned": 365,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/6e25153b-arion",
+      "commit": "b86f960",
+      "files_scanned": 374,
+      "files_with_consciousness_terms": 0,
+      "violations": []
+    },
+    {
+      "ref": "review/arena/37d122c8-arion",
+      "commit": "79d2a67",
+      "files_scanned": 392,
+      "files_with_consciousness_terms": 3,
+      "violations": []
+    }
+  ]
+}
