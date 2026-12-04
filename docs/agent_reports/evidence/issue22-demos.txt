@@ -1,0 +1,26 @@
+command: for f in scripts/demo_*.py; do .venv/bin/python "$f"; done  (per-script timeout 180 s)
+commit: c4619b174f54cbb979965c6e58db38c32c88f49f
+environment: fresh clone of origin/arena/851b650e-arion, fresh .venv (python 3.11.2)
+result: 21 scripts, 21 exit 0, 0 non-zero
+
+demo_adr013_learning_loop.py                 exit=0
+demo_adr014_cognitive_archival.py            exit=0
+demo_adr015_strategy_learning.py             exit=0
+demo_adr016_goal_replan.py                   exit=0
+demo_adr016_plan_management.py               exit=0
+demo_adr019_write_approval.py                exit=0
+demo_adr020_append_recovery.py               exit=0
+demo_adr021_lock_two_process.py              exit=0
+demo_adr022_lock_wait.py                     exit=0
+demo_adr023_lock_fairness.py                 exit=0
+demo_adr024_concurrency.py                   exit=0
+demo_adr025_cross_goal_concurrency.py        exit=0
+demo_adr026_cross_process_scheduler.py       exit=0
+demo_adr027_weighted_scheduler.py            exit=0
+demo_adr028_scheduler_observability.py       exit=0
+demo_adr029_reserved_capacity.py             exit=0
+demo_adr030_capacity_planning.py             exit=0
+demo_adr031_goal_ceilings.py                 exit=0
+demo_approval_queue.py                       exit=0
+demo_goal_approval.py                        exit=0
+demo_goal_replan.py                          exit=0

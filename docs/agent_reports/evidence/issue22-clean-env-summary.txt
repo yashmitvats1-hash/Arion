@@ -1,0 +1,25 @@
+command: .venv/bin/python -m pytest -ra -p no:cacheprovider
+commit: c4619b174f54cbb979965c6e58db38c32c88f49f
+branch: arena/851b650e-arion (fresh `git clone --branch arena/851b650e-arion https://github.com/yashmitvats1-hash/Arion.git`)
+python: 3.11.2
+pytest: 9.2.0
+install: python3 -m venv .venv
+         .venv/bin/python -m pip install "pytest==9.2.0" "setuptools>=68" wheel
+         .venv/bin/python -m pip install --editable . --no-deps --no-build-isolation
+collected: 2577 (.venv/bin/python -m pytest -p no:cacheprovider --collect-only)
+result: 2574 passed, 3 skipped in 232.28s (0:03:52)
+failed: 0
+errors: 0
+xfailed: 0
+exit_code: 0
+skips (3):
+  tests/smoke/test_live_provider.py - no ARION_LLM_BASE_URL / ARION_LLM_API_KEY configured (environmental)
+  tests/test_capabilities.py - symlinks not supported on this platform (environmental)
+  tests/test_issue18_audit_regressions.py - "got empty parameter set": UNFIXED_GATES is now empty (harness artefact, not a product skip)
+repro: .venv/bin/python scripts/audit_issue18_repro.py
+       12 cases, 0 reproduced; exit 1
+       (script convention, audit report line 277: exit 0 means every selected case reproduced the defect)
+controls: .venv/bin/python scripts/audit_issue18_controls.py
+       10 controls, 10 rejected; exit 0
+demos: 21 scripts, 21 exit 0 (see issue22-demos.txt)
+files: issue22-repro-after.json, issue22-controls-after.json, issue22-demos.txt
