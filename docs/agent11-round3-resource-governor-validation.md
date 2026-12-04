@@ -2,7 +2,10 @@
 
 - **Branch:** `arena/9ec54f5d-arion`
 - **Base commit of branch:** `8e490ef` (main)
-- **HEAD at time of writing:** `865a55c` + this round's commit (see §9)
+- **This document:** introduced in commit `89b006f` (parent `865a55c`);
+  Round-3 commits on this branch: `89b006f` (main body), `c27bcce`
+  (one-line filename-reference fix), plus this §9-precision edit. PR #29
+  head = the branch tip at review time.
 - **Date:** 2026-12-04 (UTC)
 - **Environment (ALL measurements LOCAL — no CI exists):** Linux 6.1.158+,
   Python 3.11.2, pytest 9.2.0, venv at `.venv/`. `gh run list` returned
@@ -564,9 +567,11 @@ until Agent 1 coordinates.
 
 ## 9. Submission block (Round-3 final format)
 
-- **Branch + exact HEAD SHA:** `arena/9ec54f5d-arion`; HEAD = the commit
-  carrying this document (parent `865a55c`); pushed to
-  `origin/arena/9ec54f5d-arion`. PR: #29 (updated, not replaced).
+- **Branch + exact HEAD SHA:** `arena/9ec54f5d-arion`. Round-3 commits:
+  `89b006f` (validation suite + benchmark seeds + ADR-PENDING rename +
+  this report), `c27bcce` (filename-reference fix), plus the §9-precision
+  edit commit; the PR #29 head is the branch tip carrying them all.
+  Pushed to `origin/arena/9ec54f5d-arion`. PR: #29 (updated, not replaced).
 - **Work personally completed:** Round-3 required items 1–12 for the
   resource-governor scope: PR #29 audit + 3-bucket separation (§1); ADR
   de-fabrication (§2); budget/overshoot validation (§3 #5); concurrency
