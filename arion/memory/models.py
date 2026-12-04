@@ -49,6 +49,12 @@ class Episode:
     lifecycle: str = "recorded"                                      # learning lifecycle state
     created_at: str = field(default_factory=utcnow)
     updated_at: str = field(default_factory=utcnow)
+    # Round 2.2 outcome truth: the task-level verdict the engine computed and
+    # the per-step canonical outcomes it was derived from. `None`/empty means
+    # "no outcome evidence" (pre-fix rows, external writers) and is read as
+    # UNVERIFIED by the promotion contract - never as success.
+    achievement: str | None = None
+    step_outcomes: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         if self.outcome not in EPISODE_OUTCOMES:
@@ -82,6 +88,8 @@ class Episode:
             "lifecycle": self.lifecycle,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
+            "achievement": self.achievement,
+            "step_outcomes": list(self.step_outcomes),
         }
 
     @classmethod
@@ -105,6 +113,8 @@ class Episode:
             lifecycle=d.get("lifecycle", "recorded"),
             created_at=d.get("created_at", utcnow()),
             updated_at=d.get("updated_at", utcnow()),
+            achievement=(d.get("achievement") or None),
+            step_outcomes=list(d.get("step_outcomes") or []),
         )
 
 

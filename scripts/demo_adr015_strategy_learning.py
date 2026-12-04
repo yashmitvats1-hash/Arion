@@ -8,6 +8,9 @@ strategy-outcome lifecycle (Phases A-E), proving:
      work, and empty outcome history preserves the baseline selection;
   2  outcome recording: initial plan -> no outcome; replan -> previous
      version `superseded`; completion -> `succeeded`; failure -> `failed`;
+     (Round 2.2: a completed goal's row is `succeeded` only when the
+     authoritative task of that plan version is canonically ACHIEVED, so the
+     demo seeds that achieved work before completing a goal directly);
   3  long-horizon learning: a successful non-direct strategy influences a
      similar future goal; repeated direct failures trigger defer_retry;
      success preference beats failure avoidance; dissimilar goals get no
@@ -72,6 +75,31 @@ def check(cond: bool, msg: str) -> None:
 
 def _tmp(name: str) -> str:
     return str(Path(tempfile.mkdtemp(prefix=f"arion-adr015-{name}-")) / "a.db")
+
+
+def _seed_achieved_task(storage, goal_id: str, plan_version: int) -> None:
+    """Persist the achieved work a completed goal's outcome row claims.
+
+    Round 2.2: the strategy-outcome row is derived from the canonical
+    achievement of the authoritative task, not from the goal status. The
+    engine path supplies this work itself; a direct state-machine demo has
+    to seed it.
+    """
+    from arion.state.models import (
+        PlanStep, StepStatus, Task, TaskStatus, VerificationPolicy, new_id, utcnow,
+    )
+
+    storage.save_task(Task(
+        id=new_id("task"), goal_id=goal_id, description="demo achieved task",
+        status=TaskStatus.COMPLETED, plan_version=plan_version, completed_at=utcnow(),
+        steps=[PlanStep(
+            index=0, intent="read", capability="filesystem.read", action="read",
+            scope="filesystem:read", params={"path": "README.md"},
+            verification=VerificationPolicy("non_empty"),
+            status=StepStatus.SUCCEEDED, attempts=1,
+            result={"content": "x"}, outcome="succeeded",
+        )],
+    ))
 
 
 def _gm(db):
@@ -222,6 +250,7 @@ def section_2_outcome_recording() -> None:
           and rows[0]["outcome"] == "superseded"
           and rows[0]["reason"] == "replan_world_changed",
           "replan marks the previous strategy superseded (with the new reason)")
+    _seed_achieved_task(storage, gid, 2)
     gm.complete_goal(gid, reason="all_work_complete")
     rows = {r["plan_version"]: r for r in gm.strategy_outcomes(gid)}
     check(rows[2]["outcome"] == "succeeded"
@@ -372,6 +401,7 @@ def section_6_restart_repair() -> None:
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
+    _seed_achieved_task(storage, gid, 2)
     gm.complete_goal(gid, reason="all_work_complete")
     created_before = [r["created_at"] for r in gm.strategy_outcomes(gid)]
     storage.close()
@@ -393,6 +423,7 @@ def section_6_restart_repair() -> None:
                     (2, "capability_verified", "replan_world_changed")],
                    status="completed")
     gm3, storage3, _ = _gm(db2)
+    _seed_achieved_task(storage3, "g-crash", 2)
     written = gm3.repair_strategy_outcomes()
     rows = {r["plan_version"]: r for r in gm3.strategy_outcomes("g-crash")}
     check(written == 2
@@ -432,6 +463,7 @@ def section_7_observability() -> None:
           "replayed plan version emits NO strategy.outcome event")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
+    _seed_achieved_task(storage, gid, 2)
     gm.complete_goal(gid, reason="all_work_complete")
     events = _outcome_events(db)
     check(len(events) == 2

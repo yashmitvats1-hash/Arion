@@ -79,6 +79,9 @@ def _spec(side_effects: str, retry_safe: bool = True) -> ActionSpec:
         resource_param="path",
         param_schema={"path": {"type": "string", "required": True}},
         default_verification={"policy": "schema_keys", "args": {"keys": ["touched"]}},
+        # Round 2.2: this double really writes the marker before returning, so
+        # it vouches for its own observation as evidence of the effect.
+        trusted_verification=("schema_keys",),
     )
 
 

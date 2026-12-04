@@ -23,6 +23,7 @@ import sys
 import textwrap
 import time
 from pathlib import Path
+from conftest import complete_goal_achieved
 
 T0 = "2026-01-01T00:00:00+00:00"
 
@@ -30,6 +31,8 @@ _HELPER = textwrap.dedent(
     """
     import json, sqlite3, sys
     sys.path.insert(0, %(repo)r)
+    sys.path.insert(0, %(repo)r + "/tests")
+    from conftest import complete_goal_achieved
     from arion.cognition.goals import GoalManager
     from arion.cognition.progress import DeterministicProgressEvaluator
     from arion.cognition.store import SQLiteCognitiveStore
@@ -86,7 +89,7 @@ _HELPER = textwrap.dedent(
                                    reason="initial_plan")
             gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                                    reason="replan_world_changed")
-            gm.complete_goal(gid, reason="all_work_complete")
+            complete_goal_achieved(gm, gid, reason="all_work_complete")
         storage.close()
         cognitive.close()
         print(json.dumps(_verify(db), default=str), flush=True)

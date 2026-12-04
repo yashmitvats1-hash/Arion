@@ -18,20 +18,20 @@ denied, unexecuted, unverifiable and in-doubt outcomes never generate positive
 achievement knowledge; permission beliefs come only from genuine authorization
 decisions.
 
-HOW TO READ THE RESULT. Every test states the CONTRACT. A test that the current
-tree violates is marked `@defect("R2-xx")`, which is `xfail(strict=True)`:
+HOW TO READ THE RESULT. Every test states the CONTRACT. In Round 2.1 the tests
+that the tree violated carried an expected-failure marker tied to a defect id,
+so the gate was green on a tree that still had the defects and a strict
+unexpected pass - a FAILURE - on a tree that had fixed one without updating the
+registry.
+
+Round 2.2 fixed all 26. Those markers are therefore gone: every test now runs
+for real, and the file is an ordinary regression gate that must stay green on
+this tree and red on any tree that reintroduces one of the defects. The ids are
+kept as `@fixed("R2-xx")` (`pytest.mark.fixed_defect`) so the guards can be
+selected with `pytest -m fixed_defect` and traced back to the registry below.
 
   * `pytest tests/test_round2_outcome_truth.py`
-        green on a tree that still has the defects (they are reported as
-        xfailed), and a strict XPASS - a FAILURE - on a tree that has fixed one
-        without updating this registry. The fixing change must delete the
-        marker in the same commit.
-  * `pytest tests/test_round2_outcome_truth.py --runxfail`
-        the real state: every violation is a failure with its assertion.
-
-Tests without a marker are behaviours the contract requires AND the tree
-already provides; they must stay green everywhere. A tree that violates one of
-them is simply red.
+        the real state: every contract test runs, no expected failures, no skips.
 
 This file adds no production behaviour and changes no authorization rule.
 """
@@ -70,8 +70,9 @@ JOURNAL = "journal.txt"
 URL = "https://allowed.example/data"
 
 # --------------------------------------------------------------------------
-# The defect registry. One id per confirmed violation of the contract; the id
-# is the thing the fixing change must quote when it deletes the marker.
+# The defect registry: one id per violation of the contract that Round 2.1
+# confirmed on the baseline and Round 2.2 fixed on this tree. Each id names a
+# live guard test below (`@fixed("R2-xx")`).
 # --------------------------------------------------------------------------
 DEFECTS = {
     "R2-01a": "C01: a task whose only required step was SKIPPED is reported COMPLETED",
@@ -103,8 +104,10 @@ DEFECTS = {
 }
 
 
-def defect(did: str):
-    return pytest.mark.xfail(strict=True, reason=f"{did}: {DEFECTS[did]}")
+def fixed(did: str):
+    """Mark a Round 2.1 defect that this tree has fixed: a live regression guard."""
+    assert did in DEFECTS, f"unknown defect id {did}"
+    return pytest.mark.fixed_defect(did)
 
 
 # --------------------------------------------------------------------------
@@ -300,7 +303,7 @@ def seed_legacy_false_success(engine, resource=DENIED):
 # --------------------------------------------------------------------------
 # C01 - every required step skipped
 # --------------------------------------------------------------------------
-@defect("R2-01a")
+@fixed("R2-01a")
 def test_c01_all_required_skipped_task_is_not_completed(make):
     e = make()
     e.execute_goal(f"read {DENIED}", source="r2")          # cycle 1: genuine denial
@@ -309,7 +312,7 @@ def test_c01_all_required_skipped_task_is_not_completed(make):
     assert t.status.value != "completed"
 
 
-@defect("R2-01b")
+@fixed("R2-01b")
 def test_c01_all_required_skipped_mints_no_positive_knowledge(make):
     e = make()
     e.execute_goal(f"read {DENIED}", source="r2")
@@ -322,7 +325,7 @@ def test_c01_all_required_skipped_mints_no_positive_knowledge(make):
     assert "achievable" not in (reflection(e, ep).lesson or "").lower()
 
 
-@defect("R2-01c")
+@fixed("R2-01c")
 def test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row(make):
     e = make()
     for _ in range(2):
@@ -340,7 +343,7 @@ def test_c01_memory_off_never_reports_completion(make):
         assert [s.status.value for s in t.steps] == ["failed"]
 
 
-@defect("R2-01e")
+@fixed("R2-01e")
 def test_c01_false_achievement_does_not_survive_a_restart(make):
     e = make()
     e.execute_goal(f"read {DENIED}", source="r2")
@@ -350,7 +353,7 @@ def test_c01_false_achievement_does_not_survive_a_restart(make):
     assert not [s for s, _ in beliefs(e2) if "achievable" in s]
 
 
-@defect("R2-01f")
+@fixed("R2-01f")
 def test_c01_subsequent_planning_retrieves_no_contradictory_guidance(make):
     e = make()
     e.execute_goal(f"read {DENIED}", source="r2")
@@ -368,7 +371,7 @@ def _mixed_engine(make, **kw):
     return make(planner=FixedPlanPlanner([read_step(DENIED, 0), read_step(NOTES, 1)]), **kw)
 
 
-@defect("R2-02a")
+@fixed("R2-02a")
 def test_c02_some_required_skipped_task_is_not_completed(make):
     e = _mixed_engine(make)
     e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
@@ -377,7 +380,7 @@ def test_c02_some_required_skipped_task_is_not_completed(make):
     assert t.status.value != "completed"
 
 
-@defect("R2-02b")
+@fixed("R2-02b")
 def test_c02_some_required_skipped_claims_no_goal_achievement(make):
     e = _mixed_engine(make)
     e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
@@ -400,7 +403,7 @@ def test_c02_memory_off_fails_on_the_denied_step(make):
 # --------------------------------------------------------------------------
 # C03 - an optional step skipped while all required work succeeds
 # --------------------------------------------------------------------------
-@defect("R2-03")
+@fixed("R2-03")
 def test_c03_optional_step_is_representable_and_reported_as_not_done(make):
     fields = PlanStep.__dataclass_fields__
     assert "required" in fields or "optional" in fields, "a plan step cannot declare optionality"
@@ -457,7 +460,7 @@ def test_c04_approval_denial_fails_closed_without_side_effect(make):
     assert episode(e, t.id).outcome == "denied"
 
 
-@defect("R2-04c")
+@fixed("R2-04c")
 def test_c04_attempt_after_a_denial_is_not_completed(make):
     e = _approval_engine(make, "approval")
     _deny_approval(e)
@@ -467,7 +470,7 @@ def test_c04_attempt_after_a_denial_is_not_completed(make):
     assert (e.test_sandbox / JOURNAL).read_text(encoding="utf-8") == "BASE"
 
 
-@defect("R2-04d")
+@fixed("R2-04d")
 def test_c04_denial_mints_no_positive_knowledge(make):
     e = _approval_engine(make, "approval")
     _deny_approval(e)
@@ -504,7 +507,7 @@ def test_c05_execution_failure_is_failed_and_teaches_avoid(make):
     assert g is not None and g.category == "avoid" and g.resource == NOTES
 
 
-@defect("R2-05b")
+@fixed("R2-05b")
 def test_c05_generic_exception_mints_no_permission_belief(make):
     e = make()
     (e.test_sandbox / NOTES).unlink()
@@ -534,7 +537,7 @@ def http_500(sb):
     return HttpGetCapability(transport=transport, allowed_origins={"https://allowed.example"})
 
 
-@defect("R2-06a")
+@fixed("R2-06a")
 def test_c06_http_500_is_not_a_succeeded_step(make):
     e = make(http=True, caps=[http_500])
     t = run_task_with_steps(e, "t_http", [http_step()], "fetch the data")
@@ -543,7 +546,7 @@ def test_c06_http_500_is_not_a_succeeded_step(make):
     assert t.status.value != "completed"
 
 
-@defect("R2-06b")
+@fixed("R2-06b")
 def test_c06_http_500_mints_no_positive_knowledge(make):
     e = make(http=True, caps=[http_500])
     t = run_task_with_steps(e, "t_http", [http_step()], "fetch the data")
@@ -566,7 +569,7 @@ def test_c06_http_500_mints_no_permission_belief(make):
 # --------------------------------------------------------------------------
 # C07 - verification unverifiable
 # --------------------------------------------------------------------------
-@defect("R2-07a")
+@fixed("R2-07a")
 def test_c07_step_without_verification_policy_does_not_crash_the_engine(make):
     e = make(planner=FixedPlanPlanner([read_step(NOTES, 0, verification=None)]))
     try:
@@ -586,7 +589,7 @@ def _unverifiable_episode(e):
     return build_episode_from_task(task, [], registry=e.registry)
 
 
-@defect("R2-07b")
+@fixed("R2-07b")
 def test_c07_unverifiable_success_is_never_promoted(make):
     e = make()
     ep = _unverifiable_episode(e)
@@ -741,13 +744,13 @@ def _in_doubt(make, tmp_path):
     return e, g.id, task_id
 
 
-@defect("R2-09a")
+@fixed("R2-09a")
 def test_c09_in_doubt_mutation_is_not_automatically_repeated(make, tmp_path):
     e, _, _ = _in_doubt(make, tmp_path)
     assert (e.test_sandbox / JOURNAL).read_text(encoding="utf-8") == "BASEA"
 
 
-@defect("R2-09b")
+@fixed("R2-09b")
 def test_c09_in_doubt_mutation_is_not_reported_completed(make, tmp_path):
     e, goal_id, task_id = _in_doubt(make, tmp_path)
     assert e.storage.load_task(task_id).status.value != "completed"
@@ -757,7 +760,7 @@ def test_c09_in_doubt_mutation_is_not_reported_completed(make, tmp_path):
     assert not [x for x in ctx.guidance if x.category == "prefer" and x.resource == JOURNAL]
 
 
-@defect("R2-09c")
+@fixed("R2-09c")
 def test_c09_in_doubt_mutation_is_not_recorded_as_verified_success(make, tmp_path):
     e, _, task_id = _in_doubt(make, tmp_path)
     ep = episode(e, task_id)
@@ -765,7 +768,7 @@ def test_c09_in_doubt_mutation_is_not_recorded_as_verified_success(make, tmp_pat
     assert ep.verification.get("passed") == []
 
 
-@defect("R2-09d")
+@fixed("R2-09d")
 def test_c09_in_doubt_is_distinguishable_from_ordinary_work(make, tmp_path):
     e, _, task_id = _in_doubt(make, tmp_path)
     ep = episode(e, task_id)
@@ -826,7 +829,7 @@ def test_c10_retry_and_its_failed_verification_are_recorded(make):
     assert episode(e, t.id).actions[0]["attempts"] == 2
 
 
-@defect("R2-10a")
+@fixed("R2-10a")
 def test_c10_conflicting_observations_leave_a_trace_in_the_episode(make):
     e = _flaky_engine(make)
     run_task_with_steps(e, "t_flaky_1", [_flaky_step()], "read the value")
@@ -837,7 +840,7 @@ def test_c10_conflicting_observations_leave_a_trace_in_the_episode(make):
     assert "unstable" in trace or "conflict" in trace or "observation" in trace
 
 
-@defect("R2-10b")
+@fixed("R2-10b")
 def test_c10_conflicting_observations_do_not_yield_high_confidence(make):
     e = _flaky_engine(make)
     run_task_with_steps(e, "t_flaky_1", [_flaky_step()], "read the value")
@@ -852,7 +855,7 @@ def test_c10_conflicting_observations_do_not_yield_high_confidence(make):
 # --------------------------------------------------------------------------
 # C11 - false guidance already in memory
 # --------------------------------------------------------------------------
-@defect("R2-11a")
+@fixed("R2-11a")
 def test_c11_genuine_denial_supersedes_a_false_achievable_belief(make):
     e = make()
     seed_legacy_false_success(e, DENIED)
@@ -861,7 +864,7 @@ def test_c11_genuine_denial_supersedes_a_false_achievable_belief(make):
     assert not [s for s, _ in beliefs(e) if "achievable" in s and DENIED in s]
 
 
-@defect("R2-11b")
+@fixed("R2-11b")
 def test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource(make):
     e = make()
     seed_legacy_false_success(e, DENIED)                      # prefer secret.txt (false)
@@ -872,7 +875,7 @@ def test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource(m
     assert (e.test_sandbox / DENIED).read_text(encoding="utf-8") == "top secret\n"
 
 
-@defect("R2-11c")
+@fixed("R2-11c")
 def test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement(make):
     e = make()
     (e.test_sandbox / NOTES).unlink()
@@ -895,7 +898,7 @@ def _fail_then_restore(e):
     return t1
 
 
-@defect("R2-12a")
+@fixed("R2-12a")
 def test_c12_a_later_success_is_actually_attempted(make):
     e = make()
     _fail_then_restore(e)
@@ -925,7 +928,7 @@ def test_c12_corrected_memory_reaches_the_later_success(make):
     assert guidance(e, ep).category == "prefer"
 
 
-@defect("R2-12b")
+@fixed("R2-12b")
 def test_c12_later_success_supersedes_the_stale_failure_belief(make):
     e = make()
     t1 = _fail_then_restore(e)

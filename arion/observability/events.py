@@ -100,6 +100,14 @@ EVENT_KINDS = (
     "mutation.lock.released",
     "verification.passed",
     "verification.failed",
+    # Round 2.2 outcome truth: a verification attempt that established
+    # nothing, an unsettled mutation, the task-level verdict, a refused
+    # memory-driven substitution, and a contradiction correction.
+    "verification.unverifiable",
+    "mutation.in_doubt",
+    "task.outcome",
+    "planning.guidance.refused",
+    "belief.superseded",
     # ADR-060 (M7-A): registry-authoritative verification normalization and
     # the fail-closed refusal of a mutation with no usable policy.
     "verification.normalized",

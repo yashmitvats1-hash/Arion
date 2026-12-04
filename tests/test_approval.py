@@ -30,7 +30,10 @@ class MediumRiskCapability:
     actions = [
         ActionSpec(name="run", description="run", required_scope="medium:run",
                    risk="medium", side_effects="mutating", reversible=True,
-                   idempotent=False, retry_safe=False)
+                   idempotent=False, retry_safe=False,
+                   # Round 2.2: a mutation is verified only by a policy its
+                   # own ActionSpec declares trusted.
+                   trusted_verification=("non_empty",))
     ]
 
     def execute(self, action, params):

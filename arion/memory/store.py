@@ -40,7 +40,13 @@ CREATE TABLE IF NOT EXISTS episodic_memories (
     reflection_id TEXT,
     lifecycle     TEXT NOT NULL DEFAULT 'recorded',
     created_at    TEXT NOT NULL,
-    updated_at    TEXT NOT NULL
+    updated_at    TEXT NOT NULL,
+    -- Round 2.2 outcome truth: what the task actually achieved and the
+    -- per-step canonical outcomes the achievement was derived from. A
+    -- 'completed' episode with these columns empty predates the fix and is
+    -- treated as UNVERIFIED by the promotion contract.
+    achievement   TEXT,
+    step_outcomes TEXT NOT NULL DEFAULT '[]'
 );
 CREATE INDEX IF NOT EXISTS idx_episodes_task    ON episodic_memories(task_id);
 CREATE INDEX IF NOT EXISTS idx_episodes_created ON episodic_memories(created_at);
@@ -115,6 +121,7 @@ _EPISODE_COLS = [
     "episode_id", "task_id", "goal_id", "goal", "plan_summary", "actions", "resources",
     "outcome", "verification", "failures", "authorization", "recovery",
     "tags", "importance", "reflection_id", "lifecycle", "created_at", "updated_at",
+    "achievement", "step_outcomes",
 ]
 _REFLECTION_COLS = [
     "reflection_id", "episode_id", "what_happened", "what_worked", "what_failed",
@@ -258,6 +265,18 @@ class SQLiteMemoryStore:
             self._conn.execute(
                 "CREATE UNIQUE INDEX IF NOT EXISTS idx_consolidations_source_key "
                 "ON consolidations(source_key)")
+            # Round 2.2: additive outcome-truth columns on episodic_memories.
+            # Existing rows keep NULL/[] - the promotion contract reads an
+            # episode that carries no outcome evidence as UNVERIFIED.
+            ecols = {r[1] for r in self._conn.execute(
+                "PRAGMA table_info(episodic_memories)").fetchall()}
+            if "achievement" not in ecols:
+                self._conn.execute(
+                    "ALTER TABLE episodic_memories ADD COLUMN achievement TEXT")
+            if "step_outcomes" not in ecols:
+                self._conn.execute(
+                    "ALTER TABLE episodic_memories ADD COLUMN step_outcomes "
+                    "TEXT NOT NULL DEFAULT '[]'")
             self._conn.commit()
         except sqlite3.Error:
             self._conn.rollback()
@@ -313,6 +332,8 @@ class SQLiteMemoryStore:
                         episode.lifecycle,
                         episode.created_at,
                         episode.updated_at,
+                        episode.achievement,
+                        json.dumps(list(episode.step_outcomes)),
                     ),
                 )
             elif canonical.episode_id == episode.episode_id:
@@ -324,6 +345,7 @@ class SQLiteMemoryStore:
                     " plan_summary=?, actions=?, resources=?, outcome=?,"
                     " verification=?, failures=?, authorization=?, recovery=?,"
                     " tags=?, importance=?, updated_at=?,"
+                    " achievement=?, step_outcomes=?,"
                     " reflection_id=COALESCE(?, reflection_id),"
                     " lifecycle=(CASE WHEN (CASE ? WHEN 'consolidated' THEN 2"
                     " WHEN 'reflected' THEN 1 ELSE 0 END) >"
@@ -346,6 +368,8 @@ class SQLiteMemoryStore:
                         json.dumps(episode.tags),
                         float(episode.importance),
                         episode.updated_at,
+                        episode.achievement,
+                        json.dumps(list(episode.step_outcomes)),
                         episode.reflection_id,
                         episode.lifecycle,
                         episode.lifecycle,
@@ -767,6 +791,9 @@ def _episode_from_row(row: tuple[Any, ...]) -> Episode:
     d["authorization"] = json.loads(d["authorization"])
     d["recovery"] = json.loads(d["recovery"])
     d["tags"] = json.loads(d["tags"])
+    # Round 2.2: additive columns; tolerate NULL/legacy shapes.
+    d["step_outcomes"] = json.loads(d["step_outcomes"] or "[]") if isinstance(d.get("step_outcomes"), str) else []
+    d["achievement"] = d.get("achievement") or None
     return Episode.from_dict(d)
 
 

@@ -49,6 +49,7 @@ from arion.interfaces.cli import main as cli_main
 from arion.observability.events import EventLogger
 from arion.state.models import GoalStateError, GoalStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved, seed_achieved_task
 
 T0 = "2026-01-01T00:00:00+00:00"
 
@@ -110,7 +111,7 @@ def test_prune_removes_coupled_outcomes_protects_latest(tmp_path):
             ("defer_retry", "replan_avoid_repeated"),
             ("capability_verified", "replan_world_changed")]):
         gm.record_plan_version(gid, strat, [{"index": i}], reason=reason)
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -134,7 +135,7 @@ def test_prune_cross_goal_isolation(tmp_path):
         gm.record_plan_version(g, "direct", [{"index": 0}], reason="initial_plan")
         gm.record_plan_version(g, "capability_verified", [{"index": 0}],
                                reason="replan_world_changed")
-        gm.complete_goal(g, reason="all_work_complete")
+        complete_goal_achieved(gm, g, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -157,7 +158,7 @@ def test_prune_multi_batch_drain(tmp_path):
         gm.record_plan_version(gid, "direct", [{"index": i}],
                                reason="initial_plan" if i == 1
                                else f"replan_{i}")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     assert len(gm.strategy_outcomes(gid)) == 7
     storage.close()
     cognitive.close()
@@ -178,7 +179,7 @@ def test_prune_dry_run_byte_identical_everything(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -205,7 +206,7 @@ def test_prune_idempotent_and_reopen_consistent(tmp_path):
     for i, (s, r) in enumerate([("direct", "initial_plan"),
                                 ("defer_retry", "replan_x")]):
         gm.record_plan_version(gid, s, [{"index": i}], reason=r)
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -227,7 +228,7 @@ def test_outcome_counts_deterministic_after_prune(tmp_path):
     for i in range(1, 5):
         gm.record_plan_version(gid, "direct", [{"index": i}],
                                reason="initial_plan" if i == 1 else f"replan_{i}")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     c2 = SQLiteCognitiveStore(db)
@@ -248,7 +249,7 @@ def test_repair_never_resurrects_pruned_history(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -554,7 +555,7 @@ def test_cli_strategies_post_prune_only_remaining(tmp_path, capsys):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     c2 = SQLiteCognitiveStore(db)
@@ -577,7 +578,7 @@ def test_goals_show_counts_match_post_prune_state(tmp_path, capsys):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     c2 = SQLiteCognitiveStore(db)
@@ -604,7 +605,7 @@ def test_prune_emits_no_strategy_events(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     before = len(_outcome_events(db))              # 2 funnel events
@@ -653,7 +654,7 @@ def test_cli_json_bounded_secret_free_post_prune(tmp_path, capsys):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     c2 = SQLiteCognitiveStore(db)
@@ -682,7 +683,7 @@ def test_arbitrary_outcome_deletion_reconstructed_from_surviving_plans(tmp_path)
         gm.record_plan_version(g, "direct", [{"index": 0}], reason="initial_plan")
         gm.record_plan_version(g, "capability_verified", [{"index": 0}],
                                reason="replan_world_changed")
-        gm.complete_goal(g, reason="all_work_complete")
+        complete_goal_achieved(gm, g, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -761,7 +762,7 @@ def test_forged_rows_for_surviving_versions_never_overwritten(tmp_path):
     gm, storage, cognitive = _gm(db)
     gid = gm.create_goal("inspect").id
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     conn = sqlite3.connect(db)                     # forge wrong outcome for v1
@@ -868,7 +869,7 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     run_scenario("complete", [
         lambda gm, g: gm.record_plan_version(g, "direct", [{"i": 0}],
                                              reason="initial_plan"),
-        lambda gm, g: gm.complete_goal(g, reason="all_work_complete")],
+        lambda gm, g: complete_goal_achieved(gm, g, reason="all_work_complete")],
         {1}, expect_events=1)
     # 4 fail
     run_scenario("fail", [
@@ -909,12 +910,12 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     db7, g7 = run_scenario("repeat_complete", [
         lambda gm, g: gm.record_plan_version(g, "direct", [{"i": 0}],
                                              reason="initial_plan"),
-        lambda gm, g: gm.complete_goal(g, reason="all_work_complete"),
+        lambda gm, g: complete_goal_achieved(gm, g, reason="all_work_complete"),
     ], {1}, expect_events=1)
     # run the invalid repeat explicitly
     gm, storage, _ = _gm(db7)
     with pytest.raises(GoalStateError):
-        gm.complete_goal(g7, reason="all_work_complete")
+        complete_goal_achieved(gm, g7, reason="all_work_complete")
     assert len(_outcome_events(db7)) == 1          # no new event
     assert len(gm.strategy_outcomes(g7)) == 1
     storage.close()
@@ -930,6 +931,8 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     conn.commit()
     conn.close()
     gm, storage, _ = _gm(db8)
+    # Round 2.2: a repaired row may say `succeeded` only with achieved work
+    seed_achieved_task(storage, "g-crash", 2)
     assert gm.repair_strategy_outcomes() == 2
     rows = gm.strategy_outcomes("g-crash")
     assert {(r["plan_version"], r["outcome"]) for r in rows} == \
@@ -942,7 +945,7 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     gm, storage, cognitive = _gm(db9)
     g9 = gm.create_goal("inspect").id
     gm.record_plan_version(g9, "direct", [{"i": 0}], reason="initial_plan")
-    gm.complete_goal(g9, reason="all_work_complete")
+    complete_goal_achieved(gm, g9, reason="all_work_complete")
     storage.close()
     cognitive.close()
     gm, storage, _ = _gm(db9)
@@ -957,7 +960,7 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
                                              reason="initial_plan"),
         lambda gm, g: gm.record_plan_version(g, "defer_retry", [{"i": 0}],
                                              reason="replan_x"),
-        lambda gm, g: gm.complete_goal(g, reason="all_work_complete")],
+        lambda gm, g: complete_goal_achieved(gm, g, reason="all_work_complete")],
         {1, 2}, expect_events=2)
     c = SQLiteCognitiveStore(db10)
     assert c.prune_goal_plans(goal_id=g10, keep_latest=1) == 1
@@ -972,7 +975,7 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     gm, storage, cognitive = _gm(db11)
     g11 = gm.create_goal("inspect").id
     gm.record_plan_version(g11, "direct", [{"i": 0}], reason="initial_plan")
-    gm.complete_goal(g11, reason="all_work_complete")
+    complete_goal_achieved(gm, g11, reason="all_work_complete")
     created_before = gm.strategy_outcomes(g11)[0]["created_at"]
     storage.close()
     cognitive.close()
@@ -990,6 +993,7 @@ def test_lifecycle_matrix_exactly_one_outcome_no_dup_events_stable_created_at(
     conn.commit()
     conn.close()
     gm, storage, _ = _gm(db12)
+    seed_achieved_task(storage, "g-r", 1)
     assert gm.repair_strategy_outcomes() == 1
     assert gm.repair_strategy_outcomes() == 0
     assert len(_outcome_events(db12)) == 1

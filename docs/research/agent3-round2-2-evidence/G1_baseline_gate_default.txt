@@ -1,0 +1,5 @@
+# G1 - baseline (0967bcd, unmodified) Round 2.1 gate, default run (defect markers active)
+# command: pytest tests/test_round2_outcome_truth.py
+xxx.xxxx.x..xx..x.xx.xx...xxxx..xxxxxx..x...                             [100%]
+18 passed, 26 xfailed in 7.40s
+exit=0

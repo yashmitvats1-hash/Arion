@@ -1,0 +1,7 @@
+# G0 - baseline 0967bcd, UNMODIFIED, full suite (detached worktree /tmp/arion_baseline)
+# command: pytest
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...........                                                              [100%]
+2071 passed, 2 skipped, 26 xfailed in 222.71s (0:03:42)
+exit=0

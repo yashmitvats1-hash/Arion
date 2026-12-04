@@ -1,0 +1,35 @@
+# G2 - baseline (0967bcd, unmodified) Round 2.1 gate with --runxfail (the real state)
+# command: pytest tests/test_round2_outcome_truth.py --runxfail
+>       assert not [s for s, _ in beliefs(e) if "not permitted by current policy" in s and NOTES in s]
+E       assert not ["filesystem.read/read on 'notes.txt' is not permitted by current policy"]
+
+tests/test_round2_outcome_truth.py:937: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round2_outcome_truth.py::test_c01_all_required_skipped_task_is_not_completed
+FAILED tests/test_round2_outcome_truth.py::test_c01_all_required_skipped_mints_no_positive_knowledge
+FAILED tests/test_round2_outcome_truth.py::test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row
+FAILED tests/test_round2_outcome_truth.py::test_c01_false_achievement_does_not_survive_a_restart
+FAILED tests/test_round2_outcome_truth.py::test_c01_subsequent_planning_retrieves_no_contradictory_guidance
+FAILED tests/test_round2_outcome_truth.py::test_c02_some_required_skipped_task_is_not_completed
+FAILED tests/test_round2_outcome_truth.py::test_c02_some_required_skipped_claims_no_goal_achievement
+FAILED tests/test_round2_outcome_truth.py::test_c03_optional_step_is_representable_and_reported_as_not_done
+FAILED tests/test_round2_outcome_truth.py::test_c04_attempt_after_a_denial_is_not_completed
+FAILED tests/test_round2_outcome_truth.py::test_c04_denial_mints_no_positive_knowledge
+FAILED tests/test_round2_outcome_truth.py::test_c05_generic_exception_mints_no_permission_belief
+FAILED tests/test_round2_outcome_truth.py::test_c06_http_500_is_not_a_succeeded_step
+FAILED tests/test_round2_outcome_truth.py::test_c06_http_500_mints_no_positive_knowledge
+FAILED tests/test_round2_outcome_truth.py::test_c07_step_without_verification_policy_does_not_crash_the_engine
+FAILED tests/test_round2_outcome_truth.py::test_c07_unverifiable_success_is_never_promoted
+FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_mutation_is_not_automatically_repeated
+FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_mutation_is_not_reported_completed
+FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_mutation_is_not_recorded_as_verified_success
+FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_is_distinguishable_from_ordinary_work
+FAILED tests/test_round2_outcome_truth.py::test_c10_conflicting_observations_leave_a_trace_in_the_episode
+FAILED tests/test_round2_outcome_truth.py::test_c10_conflicting_observations_do_not_yield_high_confidence
+FAILED tests/test_round2_outcome_truth.py::test_c11_genuine_denial_supersedes_a_false_achievable_belief
+FAILED tests/test_round2_outcome_truth.py::test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource
+FAILED tests/test_round2_outcome_truth.py::test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement
+FAILED tests/test_round2_outcome_truth.py::test_c12_a_later_success_is_actually_attempted
+FAILED tests/test_round2_outcome_truth.py::test_c12_later_success_supersedes_the_stale_failure_belief
+26 failed, 18 passed in 7.26s
+exit=1

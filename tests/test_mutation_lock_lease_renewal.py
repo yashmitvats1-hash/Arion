@@ -100,6 +100,8 @@ class _SlowCapability:
         resource_kind=FS,
         resource_param="path",
         param_schema={"path": {"type": "string", "required": True}},
+        # Round 2.2: explicit trust in this double's own effect report.
+        trusted_verification=("non_empty",),
     )]
 
     def __init__(self, label: str):

@@ -47,6 +47,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved
 
 FS = "filesystem:path"
 
@@ -412,7 +413,7 @@ def test_engine_feeds_outcome_history_into_selection(tmp_path, sandbox):
     gm.record_plan_version(g1.id, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(g1.id, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(g1.id, reason="all_work_complete")
+    complete_goal_achieved(gm, g1.id, reason="all_work_complete")
 
     # New similar goal through the REAL engine: base rules would say
     # `direct` (no avoids, no blocking beliefs); outcome history prefers
@@ -436,7 +437,7 @@ def test_engine_preference_informational_only(tmp_path, sandbox):
     g1 = gm.create_goal("inspect repository")
     gm.record_plan_version(g1.id, "capability_verified", [{"index": 0}],
                            reason="initial_plan")
-    gm.complete_goal(g1.id, reason="all_work_complete")
+    complete_goal_achieved(gm, g1.id, reason="all_work_complete")
 
     # scheduler_work/instances/checkpoints are legitimately created by
     # execution (random ids); the strategy preference must never touch the

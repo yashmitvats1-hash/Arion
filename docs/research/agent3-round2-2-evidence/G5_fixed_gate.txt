@@ -1,0 +1,9 @@
+# G5 - Round 2.2 tree, gate with the defect markers removed (no xfail, no skips)
+# command: pytest tests/test_round2_outcome_truth.py
+............................................                             [100%]
+44 passed in 5.98s
+exit=0
+
+# the 26 fixed-defect guards, selected by marker:
+..........................                                               [100%]
+26 passed, 18 deselected in 3.90s

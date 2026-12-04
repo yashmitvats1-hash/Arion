@@ -39,6 +39,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved
 
 FS = "filesystem:path"
 T0 = "2026-01-01T00:00:00+00:00"
@@ -68,7 +69,7 @@ def _seed_goal_with_outcomes(db, goal_desc="inspect repository"):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     return gid
@@ -130,7 +131,7 @@ def test_strategy_outcome_event_on_terminal(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     events = {e.detail["plan_version"]: e for e in _outcome_events(storage)}
     assert set(events) == {1, 2}
     assert events[1].detail["outcome"] == "superseded"
@@ -181,7 +182,7 @@ def test_repair_emits_one_event_per_written_row(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -230,7 +231,7 @@ def test_event_emission_never_breaks_funnel(tmp_path, monkeypatch):
     monkeypatch.setattr(gm.cognitive_store, "record_strategy_outcome", _boom)
     # the authoritative lifecycle must still work when outcome writes fail
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     assert gm.get_goal(gid).status_value == GoalStatus.COMPLETED.value
     assert len(gm.plan_history(gid)) == 1
     storage.close()
@@ -336,7 +337,7 @@ def test_strategy_selected_event_carries_outcome_ids(tmp_path, sandbox):
     gm.record_plan_version(g1.id, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(g1.id, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(g1.id, reason="all_work_complete")
+    complete_goal_achieved(gm, g1.id, reason="all_work_complete")
     evidence = gm.strategy_outcomes(g1.id)
     outcome_id = [r["outcome_id"] for r in evidence
                   if r["outcome"] == "succeeded"][0]

@@ -12,12 +12,33 @@ Privacy rules:
 
 from __future__ import annotations
 
+import hashlib
+import json
 from typing import Any
 
 from arion.memory.models import Episode, EPISODE_OUTCOMES
 from arion.observability.events import AuditEvent
+from arion.state.outcomes import evaluate_completion, step_is_required, step_outcomes
 from arion.resource_identifiers import present_resource
 from arion.state.models import PlanStep, StepStatus, Task, TaskStatus, new_id, utcnow
+
+# How many recent runs of one (capability, action, resource) are compared when
+# deciding whether its observations conflict.
+OBSERVATION_HISTORY_WINDOW = 5
+
+
+def observation_digest(observation: Any) -> str:
+    """Content-free fingerprint of one observation (16 hex chars).
+
+    Lets the system detect that two attempts/runs returned DIFFERENT results
+    without storing the content a second time. Same pattern as the existing
+    resource fingerprints.
+    """
+    try:
+        encoded = json.dumps(observation, sort_keys=True, separators=(",", ":"), default=str)
+    except Exception:  # noqa: BLE001 - a digest must never break execution
+        encoded = repr(observation)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()[:16]
 
 _DENY_MARKERS = ("not permitted", "outside boundary", "no resource boundary", "approval denied",
                  "explicitly denied", "fail closed")
@@ -62,6 +83,10 @@ def build_episode_from_task(
     """
     events = events or []
     outcome = episode_outcome_for(task, events)
+    # Round 2.2: store the authoritative verdict and the per-step canonical
+    # outcomes next to the episode, so a reader can never mistake the
+    # lifecycle label "completed" for evidence of achievement.
+    verdict = evaluate_completion(task, events, registry)
 
     plan_summary = [
         {
@@ -71,6 +96,8 @@ def build_episode_from_task(
             "action": s.action,
             "status": s.status.value,
             "params_keys": sorted(s.params.keys()),  # keys only - never values
+            # Round 2.2: optionality is part of what the plan declared.
+            "required": step_is_required(s),
         }
         for s in task.steps
     ]
@@ -118,6 +145,12 @@ def build_episode_from_task(
             if s.status == StepStatus.SUCCEEDED
             and (s.verification is None or not s.verification.policy)
         ],
+        "outcomes": {str(i): o.value for i, o in step_outcomes(task.steps, events, registry).items()},
+        "achievement": verdict.achievement.value,
+        "required_steps": verdict.required,
+        # Per-attempt observation fingerprints (content-free), in attempt
+        # order, so conflicting observations are detectable later.
+        "observation_digests": _observation_digests(events),
     }
 
     failures: list[dict[str, Any]] = []
@@ -168,6 +201,15 @@ def build_episode_from_task(
         tags.add("recovery:resumed")
     if denials:
         tags.add("authorization:denied")
+    tags.add(f"achievement:{verdict.achievement.value}")
+    for outcome_value in sorted({o.value for o in step_outcomes(task.steps, events, registry).values()}):
+        tags.add(f"step_outcome:{outcome_value}")
+
+    # Round 2.2: a task labelled COMPLETED whose required work was NOT
+    # authoritatively established is not a success. The lifecycle label never
+    # outranks the evidence.
+    if outcome in ("completed", "recovered") and not verdict.achieved:
+        outcome = "failed"
 
     return Episode(
         episode_id=new_id("ep"),
@@ -186,7 +228,81 @@ def build_episode_from_task(
         importance=_importance_for(outcome),
         created_at=utcnow(),
         updated_at=utcnow(),
+        achievement=verdict.achievement.value,
+        step_outcomes=[f"{i}:{o.value}" for i, o in
+                       sorted(step_outcomes(task.steps, events, registry).items())],
     )
+
+
+def _observation_digests(events: list[AuditEvent]) -> dict[str, list[str]]:
+    out: dict[str, list[str]] = {}
+    for e in events or []:
+        if e.kind != "capability.executed":
+            continue
+        digest = (e.detail or {}).get("observation_digest")
+        step_id = str(getattr(e, "step_id", "") or "")
+        if not isinstance(digest, str) or not digest or not step_id.startswith("step_"):
+            continue
+        out.setdefault(step_id[len("step_"):], []).append(digest)
+    return out
+
+
+def _resource_key(row: dict) -> tuple:
+    return (row.get("capability"), row.get("action"), str(row.get("resource") or ""))
+
+
+def mark_observation_instability(episode: Episode, prior_episodes: list | None) -> Episode:
+    """Mark the episode when observations for a target CONFLICT (Round 2.2).
+
+    Two ways to conflict:
+      * within the run - one step returned different observations on
+        different attempts;
+      * across runs  - the target already produced several distinct
+        observations in the recent window and this run produced yet another.
+
+    A single change between two otherwise stable runs is NOT a conflict: the
+    world may simply have changed. The marker only lowers confidence in
+    positive knowledge about the target; it never authorizes or blocks.
+    """
+    verification = episode.verification if isinstance(episode.verification, dict) else {}
+    digests = verification.get("observation_digests") or {}
+    unstable: set[int] = set()
+    for key, values in digests.items():
+        try:
+            index = int(key)
+        except (TypeError, ValueError):
+            continue
+        if len(set(values)) > 1:
+            unstable.add(index)
+
+    prior_distinct: dict[tuple, set[str]] = {}
+    for prior in (prior_episodes or [])[-OBSERVATION_HISTORY_WINDOW:]:
+        if getattr(prior, "episode_id", None) == episode.episode_id:
+            continue
+        prior_digests = (getattr(prior, "verification", None) or {}).get("observation_digests") or {}
+        for row in getattr(prior, "resources", None) or []:
+            if not isinstance(row, dict):
+                continue
+            values = prior_digests.get(str(row.get("step"))) or []
+            if values:
+                prior_distinct.setdefault(_resource_key(row), set()).update(values)
+    for row in episode.resources or []:
+        if not isinstance(row, dict):
+            continue
+        values = digests.get(str(row.get("step"))) or []
+        if not values:
+            continue
+        seen = prior_distinct.get(_resource_key(row)) or set()
+        if len(seen) >= 2 and values[-1] not in seen:
+            try:
+                unstable.add(int(row.get("step")))
+            except (TypeError, ValueError):
+                continue
+
+    if unstable:
+        episode.verification["unstable_steps"] = sorted(unstable)
+        episode.tags = sorted(set(episode.tags) | {"observation:unstable"})
+    return episode
 
 
 def _category_for(step: PlanStep | None, task: Task, events: list[AuditEvent]) -> str:

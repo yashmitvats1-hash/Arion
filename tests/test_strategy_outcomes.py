@@ -47,6 +47,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus, TaskStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved, seed_achieved_task
 
 T0 = "2026-01-01T00:00:00+00:00"
 FS = "filesystem:path"
@@ -262,7 +263,7 @@ def test_complete_goal_marks_latest_succeeded(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "avoid_known_failures", [{"index": 0}],
                            reason="replan_task_failed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     rows = {r["plan_version"]: r for r in gm.strategy_outcomes(gid)}
     assert rows[1]["outcome"] == "superseded"
     assert rows[2]["outcome"] == "succeeded"
@@ -333,7 +334,7 @@ def test_outcomes_survive_restart_reopen(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "avoid_known_failures", [{"index": 0}],
                            reason="replan_task_failed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -356,7 +357,7 @@ def test_repair_derives_missing_outcomes_from_authoritative_state(tmp_path):
     gm.record_plan_version(ga, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(ga, "avoid_known_failures", [{"index": 0}],
                            reason="replan_task_failed")
-    gm.complete_goal(ga, reason="all_work_complete")
+    complete_goal_achieved(gm, ga, reason="all_work_complete")
     # B: failed with 2 versions
     gb = gm.create_goal("goal B").id
     gm.record_plan_version(gb, "direct", [{"index": 0}], reason="initial_plan")
@@ -421,7 +422,7 @@ def test_repair_idempotent_and_preserves_existing_rows(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "avoid_known_failures", [{"index": 0}],
                            reason="replan_task_failed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -529,7 +530,7 @@ def test_forged_outcome_rows_not_altered_by_funnels(tmp_path):
 
     gm.record_plan_version(gid, "avoid_known_failures", [{"index": 0}, {"index": 1}],
                            reason="replan_task_failed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     gm.repair_strategy_outcomes()
 
     rows = {r["plan_version"]: r for r in gm.strategy_outcomes(gid)}
@@ -561,22 +562,30 @@ def test_outcome_recording_never_touches_authority_state(tmp_path):
                  "scheduler_goal_reservations", "scheduler_goal_ceilings",
                  "mutation_locks", "mutation_lock_waiters", "tasks",
                  "checkpoints", "approval_requests", "mutation_recoveries")
-    conn = sqlite3.connect(db)
-    before = {t: conn.execute(f"SELECT * FROM {t} ORDER BY rowid").fetchall()
-              for t in authority}
-    conn.close()
 
+    def _snapshot():
+        conn = sqlite3.connect(db)
+        try:
+            return {t: conn.execute(f"SELECT * FROM {t} ORDER BY rowid").fetchall()
+                    for t in authority}
+        finally:
+            conn.close()
+
+    before = _snapshot()
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "avoid_known_failures", [{"index": 0}],
                            reason="replan_task_failed")
+    # Round 2.2: the achieved work the completion claims is test SETUP, seeded
+    # before the snapshot the outcome recording must leave untouched.
+    seed_achieved_task(storage, gid, 2)
+    mid = _snapshot()
     gm.complete_goal(gid, reason="all_work_complete")
     gm.repair_strategy_outcomes()
+    after = _snapshot()
 
-    conn = sqlite3.connect(db)
-    after = {t: conn.execute(f"SELECT * FROM {t} ORDER BY rowid").fetchall()
-             for t in authority}
-    conn.close()
-    assert after == before                       # authority byte-identical
+    assert after == mid                          # recording is informational
+    assert all(after[t] == before[t] for t in authority if t != "tasks")
+    assert len(after["tasks"]) == len(before["tasks"]) + 1   # only the seed
     storage.close()
     cognitive.close()
 

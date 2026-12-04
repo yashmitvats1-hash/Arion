@@ -1,0 +1,6 @@
+# G7 - Round 2.2 tree, full suite (final state of the branch before commit)
+# command: pytest
+........................................................................ [ 98%]
+.............................                                            [100%]
+2115 passed, 2 skipped in 228.91s (0:03:48)
+exit=0

@@ -33,6 +33,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 from arion.state.models import Goal, GoalStatus, StepStatus, TaskStatus
+from arion.state.outcomes import step_is_accomplished, step_is_required
 
 
 @dataclass
@@ -274,6 +275,23 @@ class DeterministicProgressEvaluator:
         evidence["latest_skipped_steps"] = len(latest_skipped)
         evidence["latest_handled_steps"] = len(handled_indices)
 
+        # Round 2.2 outcome truth: "handled" is not "accomplished". A REQUIRED
+        # step that did not SUCCEED can never complete a goal, even on rows
+        # written before the completion fix (a legacy COMPLETED task with a
+        # skipped required step).
+        latest_required_unmet: list[dict[str, Any]] = []
+        for task in authoritative_tasks:
+            for step in getattr(task, "steps", []):
+                if not step_is_required(step) or step_is_accomplished(step):
+                    continue
+                latest_required_unmet.append({
+                    "task_id": task.id,
+                    "step_index": step.index,
+                    "status": step.status.value,
+                    "outcome": step.outcome,
+                })
+        evidence["latest_required_unmet_steps"] = len(latest_required_unmet)
+
         progress = 0.0
         if latest_plan is not None:
             if plan_steps:
@@ -390,7 +408,7 @@ class DeterministicProgressEvaluator:
             and len(expected_indices) == plan_steps
             and expected_indices.issubset(handled_indices)
         )
-        if complete_indices and not latest_failed:
+        if complete_indices and not latest_failed and not latest_required_unmet:
             return ProgressResult(
                 goal_id=goal.id, progress=1.0, status=GoalStatus.COMPLETED.value,
                 blockers=[], next_action="complete",
@@ -398,11 +416,12 @@ class DeterministicProgressEvaluator:
             )
 
         # Rule 9: unresolved failed work on the latest plan -> replan
-        if latest_failed:
+        if latest_failed or latest_required_unmet:
             return ProgressResult(
                 goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
                 blockers=[], next_action="replan",
-                evidence={**evidence, "reason": "task_failed"},
+                evidence={**evidence, "reason": "task_failed",
+                          "required_unmet": latest_required_unmet[:10]},
             )
 
         # Rule 10: outstanding work remains -> continue

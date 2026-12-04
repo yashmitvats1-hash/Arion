@@ -41,6 +41,11 @@ class _AppendOnce:
         resource_param="path",
         param_schema={"path": {"type": "string", "required": True}},
         default_verification={"policy": "non_empty"},
+            # Round 2.2: this double's observation IS the evidence of its
+            # effect, so the capability declares its policy trusted. A mutation
+            # verified by anything its own ActionSpec does not vouch for is
+            # UNVERIFIABLE (a non-empty response is not proof of an effect).
+        trusted_verification=("non_empty",),
     )]
 
     def __init__(self, effects: Path) -> None:

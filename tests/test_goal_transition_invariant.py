@@ -49,6 +49,7 @@ from arion.state.models import Goal, GoalStateError, GoalStatus
 from arion.state.store import SQLiteStorage
 
 from conftest import MemorySink
+from conftest import complete_goal_achieved
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -254,7 +255,7 @@ def test_cas_miss_reloads_and_revalidates(tmp_path):
         goal = orig(goal_id)
         if not first["done"]:
             first["done"] = True
-            gm_b.complete_goal(goal_id)
+            complete_goal_achieved(gm_b, goal_id)
         return goal
 
     st_a.load_goal = _load
@@ -288,7 +289,7 @@ def test_illegal_transition_after_race_fails_closed(tmp_path):
 
     def complete_w():
         try:
-            results["complete"] = gm_a.complete_goal(gid)
+            results["complete"] = complete_goal_achieved(gm_a, gid)
         except BaseException as exc:
             errors["complete"] = exc
 
@@ -372,7 +373,7 @@ def test_progress_patch_cannot_clobber_lifecycle(tmp_path):
 
     def complete_w():
         try:
-            gm_b.complete_goal(gid)
+            complete_goal_achieved(gm_b, gid)
         except BaseException as exc:
             errors.append(exc)
 
@@ -687,7 +688,7 @@ def test_adr056_fenced_complete_vs_concurrent_cancel_fails_closed(tmp_path):
 
     # ── Exercise ──────────────────────────────────────────────────────────────
     with pytest.raises(GoalStateError, match="invalid goal transition") as exc_info:
-        gm_a.complete_goal(gid, reason="all_work_complete",
+        complete_goal_achieved(gm_a, gid, reason="all_work_complete",
                            expect_plan_version=v1)
 
     # ── Verify the ADR-056 path was taken ─────────────────────────────────────
