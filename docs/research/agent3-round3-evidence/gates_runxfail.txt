@@ -1,0 +1,437 @@
+FFFFFFFFFFFF                                                             [100%]
+=================================== FAILURES ===================================
+_______ test_r3_l01_model_planner_never_substitutes_a_goal_named_target ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l01_model_planner_neve0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}01 model planner substitutes a goal-named target "
+                                           "(arion/intelligence/model_planner.py omits goal_description)")
+    def test_r3_l01_model_planner_never_substitutes_a_goal_named_target(tmp_path: Path):
+        """A goal that explicitly names the avoided resource must be attempted, on EVERY planner."""
+        from arion.capabilities.filesystem import FilesystemReadCapability
+        from arion.capabilities.registry import CapabilityRegistry
+        from arion.intelligence.model_planner import RealModelPlanner
+        from arion.intelligence.plan_schema import PlanSchema
+    
+        db = str(tmp_path / "arion.db")
+        memory = SQLiteMemoryStore(db)
+        try:
+            memory.record_episode(_episode("failed", goal="read README.md"))
+            memory.record_episode(_episode("completed", goal="read README.md", resource="notes.txt"))
+            ctx = build_planning_context(MemoryRetriever(memory), "read README.md")
+    
+            class Router:
+                def plan_structured(self, goal, capabilities, context):
+                    return PlanSchema.from_dict({
+                        "version": "1.0", "intent": "read the named file",
+                        "steps": [{"intent": "read file", "capability": "filesystem.read",
+                                   "action": "read", "params": {"path": "README.md"},
+                                   "verification": {"policy": "schema_keys", "args": {"keys": ["content"]}}}],
+                    })
+    
+            reg = CapabilityRegistry()
+            reg.register(FilesystemReadCapability(_sandbox(tmp_path)))
+            steps = RealModelPlanner(Router()).plan("read README.md", "task_1", reg, context=ctx)
+>           assert steps[0].params["path"] == "README.md", (
+                "the model-backed planner re-targeted explicitly requested work to "
+                f"{steps[0].params['path']!r}; the Round 2.2 rule must hold on every planner"
+            )
+E           AssertionError: the model-backed planner re-targeted explicitly requested work to 'notes.txt'; the Round 2.2 rule must hold on every planner
+E           assert 'notes.txt' == 'README.md'
+E             
+E             - README.md
+E             + notes.txt
+
+tests/test_round3_learning_path_gates.py:170: AssertionError
+___ test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l02_model_reflection_c0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}02 a model reflection may assert success on a "
+                                           "non-achieving episode and reach the planner digest")
+    def test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode(tmp_path: Path):
+        from arion.memory.model_reflector import ModelReflector
+    
+        class Router:
+            def generate(self, prompt, temperature=0):
+                return json.dumps({
+                    "what_happened": "the read failed", "what_worked": "nothing",
+                    "what_failed": "the read failed", "why": "unknown",
+                    "lesson": "Goal 'inspect this repository' is achievable with the current capability set.",
+                    "recommendation": "reuse the plan", "confidence": "high", "importance": 0.9,
+                })
+    
+        db = str(tmp_path / "arion.db")
+        memory = SQLiteMemoryStore(db)
+        try:
+            ep = memory.record_episode(_episode("failed"))
+            refl = ModelReflector(Router()).reflect(ep)
+            memory.record_reflection(refl)
+            memory.link_reflection(ep.episode_id, refl.reflection_id)
+            ctx = build_planning_context(MemoryRetriever(memory), "inspect this repository")
+            lessons = [r["lesson"] for r in ctx.digest()["reflections"]]
+>           assert not any("is achievable" in lesson for lesson in lessons), (
+                "a success claim from a non-achieving episode is shown to the planner: "
+                f"{lessons}"
+            )
+E           AssertionError: a success claim from a non-achieving episode is shown to the planner: ["Goal 'inspect this repository' is achievable with the current capability set."]
+E           assert not True
+E            +  where True = any(<generator object test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode.<locals>.<genexpr> at 0x7fee4b4bf370>)
+
+tests/test_round3_learning_path_gates.py:202: AssertionError
+______ test_r3_l03_terminal_task_without_episode_is_learned_after_restart ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l03_terminal_task_with0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}03 catch-up learning is not wired to any startup path")
+    def test_r3_l03_terminal_task_without_episode_is_learned_after_restart(tmp_path: Path):
+        """A crash between the durable terminal save and the episode write must not lose the experience."""
+        from arion.state.models import Task, TaskStatus
+    
+        root = _sandbox(tmp_path)
+        db = str(tmp_path / "arion.db")
+        engine = _engine(db, root)
+        try:
+            step = _read_step("notes.txt")
+            step.status = StepStatus.SUCCEEDED
+            step.result = {"content": "notes"}
+            step.outcome = "succeeded"
+            task = Task(id=new_id("task"), goal_id=new_id("goal"), description="read notes.txt",
+                        status=TaskStatus.COMPLETED, steps=[step], completed_at=utcnow())
+            engine.storage.save_task(task)      # durable terminal row, no episode (crash window)
+            assert engine.memory.get_episode_by_task(task.id) is None
+        finally:
+            engine.shutdown()
+    
+        restarted = _engine(db, root)           # a fresh process on the same database
+        try:
+>           assert restarted.memory.get_episode_by_task(task.id) is not None, (
+                "the terminal task was never learned: learn_from_terminal_tasks has no "
+                "production caller, so the experience is lost after a crash in the "
+                "save_task -> _record_memory window"
+            )
+E           AssertionError: the terminal task was never learned: learn_from_terminal_tasks has no production caller, so the experience is lost after a crash in the save_task -> _record_memory window
+E           assert None is not None
+E            +  where None = get_episode_by_task('task_c4133d26616a')
+E            +    where get_episode_by_task = <arion.memory.store.SQLiteMemoryStore object at 0x7fee4b4d85d0>.get_episode_by_task
+E            +      where <arion.memory.store.SQLiteMemoryStore object at 0x7fee4b4d85d0> = <arion.orchestration.engine.ArionEngine object at 0x7fee4b214390>.memory
+E            +    and   'task_c4133d26616a' = Task(id='task_c4133d26616a', goal_id='goal_94fe8cd2e230', description='read notes.txt', status=<TaskStatus.COMPLETED: ...11:12:37.408054+00:00', updated_at='2026-12-04T11:12:37.408100+00:00', completed_at='2026-12-04T11:12:37.408041+00:00').id
+
+tests/test_round3_learning_path_gates.py:232: AssertionError
+____________ test_r3_l04_validated_episode_survives_history_growth _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l04_validated_episode_0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}04 retrieval candidate pool is the newest 50 episodes")
+    def test_r3_l04_validated_episode_survives_history_growth(tmp_path: Path):
+        db = str(tmp_path / "arion.db")
+        memory = SQLiteMemoryStore(db)
+        try:
+            old = memory.record_episode(_episode("completed", created_at="2026-01-01T00:00:00+00:00"))
+            for i in range(60):
+                memory.record_episode(_episode(
+                    "completed", goal=f"unrelated goal {i} alpha beta",
+                    capability="http.get", action="get", resource=f"https://example.invalid/{i}"))
+            got = [e.episode_id for e in MemoryRetriever(memory).retrieve("inspect this repository", top_k=5)]
+>           assert old.episode_id in got, (
+                "the validated episode for this exact goal fell out of the candidate pool "
+                "(newest-50 window); validated knowledge is lost as history grows"
+            )
+E           AssertionError: the validated episode for this exact goal fell out of the candidate pool (newest-50 window); validated knowledge is lost as history grows
+E           assert 'ep_8118793c62e1' in ['ep_4f95554907b6', 'ep_2c2b886e7b94', 'ep_49cc88b82ba1', 'ep_874e0580be9f', 'ep_8697b4c0eb06']
+E            +  where 'ep_8118793c62e1' = Episode(episode_id='ep_8118793c62e1', goal='inspect this repository', outcome='completed', task_id='task_f69759acfcbb'...6-01-01T00:00:00+00:00', updated_at='2026-01-01T00:00:00+00:00', achievement='achieved', step_outcomes=['0:succeeded']).episode_id
+
+tests/test_round3_learning_path_gates.py:252: AssertionError
+_______________ test_r3_l05_active_belief_survives_belief_growth _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l05_active_belief_surv0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}05 planning reads only the newest 100 active beliefs")
+    def test_r3_l05_active_belief_survives_belief_growth(tmp_path: Path):
+        db = str(tmp_path / "arion.db")
+        cognition = SQLiteCognitiveStore(db)
+        try:
+            first = Belief(belief_id=new_id("belief"), category="semantic",
+                           statement="filesystem.read on 'README.md' is achievable",
+                           confidence=0.9, importance=0.9,
+                           provenance={"episode_ids": [], "reflection_ids": [], "guidance_ids": []},
+                           source="deterministic", created_at="2026-01-01T00:00:00+00:00")
+            cognition.persist_belief(first)
+            for i in range(120):
+                cognition.persist_belief(Belief(
+                    belief_id=new_id("belief"), category="semantic",
+                    statement=f"filler/cap{i} on 'r{i}' is achievable", confidence=0.5, importance=0.5,
+                    provenance={"episode_ids": [], "reflection_ids": [], "guidance_ids": []},
+                    source="deterministic"))
+            visible = [b.statement for b in cognition.list_beliefs(limit=100)]
+>           assert first.statement in visible, (
+                "an ACTIVE validated belief is invisible to planning once 100 newer "
+                "active beliefs exist"
+            )
+E           AssertionError: an ACTIVE validated belief is invisible to planning once 100 newer active beliefs exist
+E           assert "filesystem.read on 'README.md' is achievable" in ["filler/cap119 on 'r119' is achievable", "filler/cap118 on 'r118' is achievable", "filler/cap117 on 'r117' is achieva...cap116 on 'r116' is achievable", "filler/cap115 on 'r115' is achievable", "filler/cap114 on 'r114' is achievable", ...]
+E            +  where "filesystem.read on 'README.md' is achievable" = Belief(belief_id='belief_29142d1ee5b3', category='semantic', statement="filesystem.read on 'README.md' is achievable",..., version=1, superseded_at=None, created_at='2026-01-01T00:00:00+00:00', updated_at='2026-12-04T11:12:37.503989+00:00').statement
+
+tests/test_round3_learning_path_gates.py:278: AssertionError
+__________ test_r3_l06_preference_layer_uses_the_most_recent_outcomes __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l06_preference_layer_u0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}06 strategy-outcome window is ordered by goal_id, not recency")
+    def test_r3_l06_preference_layer_uses_the_most_recent_outcomes(tmp_path: Path):
+        db = str(tmp_path / "arion.db")
+        cognition = SQLiteCognitiveStore(db)
+        try:
+            for i in range(25):
+                cognition.record_strategy_outcome(f"a{i:03d}", "inspect this repository", "direct", 1, "failed")
+            for i in range(5):
+                cognition.record_strategy_outcome(f"z{i:03d}", "inspect this repository",
+                                                  "capability_verified", 1, "succeeded")
+            rows = cognition.list_strategy_outcomes(limit=50)
+            selected = StrategySelector().select("inspect this repository", [], {}, [], outcome_history=rows)
+>           assert selected.name == "capability_verified", (
+                f"selected {selected.name!r}: the 5 newest successes are outside the "
+                "20-row evidence window (rows are ordered by goal_id, not by time)"
+            )
+E           AssertionError: selected 'defer_retry': the 5 newest successes are outside the 20-row evidence window (rows are ordered by goal_id, not by time)
+E           assert 'defer_retry' == 'capability_verified'
+E             
+E             - capability_verified
+E             + defer_retry
+
+tests/test_round3_learning_path_gates.py:298: AssertionError
+__________ test_r3_l07_later_success_reestablishes_a_corrected_belief __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l07_later_success_rees0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}07 a stale correction permanently blocks a later verified success")
+    def test_r3_l07_later_success_reestablishes_a_corrected_belief(tmp_path: Path):
+        from arion.orchestration.engine import ArionEngine
+    
+        db = str(tmp_path / "arion.db")
+        memory = SQLiteMemoryStore(db)
+        cognition = SQLiteCognitiveStore(db)
+        state = CognitiveState(memory, cognition, DeterministicBeliefDeriver())
+        try:
+            good = memory.record_episode(_episode("completed", goal="read README.md",
+                                                  created_at="2026-01-01T00:00:00+00:00"))
+            _derive(memory, state, good)
+            bad = memory.record_episode(_episode("failed", goal="read README.md",
+                                                 created_at="2026-01-02T00:00:00+00:00"))
+            state.apply_corrections([bad])
+            later = memory.record_episode(_episode("completed", goal="read README.md",
+                                                   created_at="2026-01-03T00:00:00+00:00"))
+            _derive(memory, state, later)
+    
+            class Receiver:
+                pass
+            r = Receiver()
+            r.memory = memory
+            kept = ArionEngine._promotable_beliefs(r, cognition.list_beliefs(limit=100))
+>           assert any("is achievable" in b.statement and "not " not in b.statement for b in kept), (
+                "the later ACHIEVED episode re-created the positive belief, but the stale "
+                "'failed in the latest attempt' correction still screens it out of planning; "
+                f"kept={[b.statement for b in kept]}"
+            )
+E           AssertionError: the later ACHIEVED episode re-created the positive belief, but the stale 'failed in the latest attempt' correction still screens it out of planning; kept=["filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established", 'lesson']
+E           assert False
+E            +  where False = any(<generator object test_r3_l07_later_success_reestablishes_a_corrected_belief.<locals>.<genexpr> at 0x7fee4b22ef60>)
+
+tests/test_round3_learning_path_gates.py:330: AssertionError
+_______________ test_r3_l08_newer_success_cancels_an_older_avoid _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l08_newer_success_canc0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}08 an older failure outweighs a newer verified success "
+                                           "(guidance level)")
+    def test_r3_l08_newer_success_cancels_an_older_avoid(tmp_path: Path):
+        db = str(tmp_path / "arion.db")
+        memory = SQLiteMemoryStore(db)
+        try:
+            memory.record_episode(_episode("failed", created_at="2026-01-01T00:00:00+00:00"))
+            memory.record_episode(_episode("completed", created_at="2026-01-02T00:00:00+00:00"))
+            ctx = build_planning_context(MemoryRetriever(memory), "inspect this repository")
+            t = apply_guidance_to_steps([_read_step("README.md")], ctx.guidance,
+                                        resource_param_resolver=_fs_resolver,
+                                        goal_description="inspect this repository")
+>           assert t.transformed[0].status != StepStatus.SKIPPED, (
+                "the step was SKIPPED although a NEWER episode verified the same target; "
+                f"guidance={[(g.category, g.resource) for g in ctx.guidance]}"
+            )
+E           AssertionError: the step was SKIPPED although a NEWER episode verified the same target; guidance=[('avoid', 'README.md'), ('prefer', 'README.md')]
+E           assert <StepStatus.SKIPPED: 'skipped'> != <StepStatus.SKIPPED: 'skipped'>
+E            +  where <StepStatus.SKIPPED: 'skipped'> = PlanStep(index=0, intent='read file', capability='filesystem.read', action='read', scope='filesystem:read', params={'p...ile'}], skipped_reason='prior failure (execution): not a file', verification_absent=False, required=True, outcome=None).status
+E            +  and   <StepStatus.SKIPPED: 'skipped'> = StepStatus.SKIPPED
+
+tests/test_round3_learning_path_gates.py:352: AssertionError
+________ test_r3_l09_end_to_end_target_recovers_after_transient_failure ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l09_end_to_end_target_0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}09 an older failure permanently disables a planner-chosen "
+                                           "target (end to end)")
+    def test_r3_l09_end_to_end_target_recovers_after_transient_failure(tmp_path: Path):
+        root = _sandbox(tmp_path)
+        db = str(tmp_path / "arion.db")
+        engine = _engine(db, root, planner=_SingleReadPlanner())
+        try:
+            first = engine.execute_goal("summarize this repository")
+            assert first.status.value == "completed"
+            target = root / "README.md"
+            backup = target.read_text(encoding="utf-8")
+            target.unlink()                                   # transient failure
+            second = engine.execute_goal("summarize this repository")
+            assert second.status.value == "failed"
+            target.write_text(backup, encoding="utf-8")      # the world recovers
+            third = engine.execute_goal("summarize this repository")
+>           assert third.status.value == "completed", (
+                f"third run failed ({third.error!r}) although the file is back and a "
+                "NEWER episode verified it: the older avoid still skips the step"
+            )
+E           AssertionError: third run failed ("task not achieved: required step 0 (filesystem.read/read) is skipped: prior failure (execution): not a file: 'README.md'") although the file is back and a NEWER episode verified it: the older avoid still skips the step
+E           assert 'failed' == 'completed'
+E             
+E             - completed
+E             + failed
+
+tests/test_round3_learning_path_gates.py:398: AssertionError
+__ test_r3_l10_substituted_action_must_not_report_success_for_an_unmet_intent __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l10_substituted_action0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}10 action substitution can report success without doing "
+                                           "the requested work")
+    def test_r3_l10_substituted_action_must_not_report_success_for_an_unmet_intent(tmp_path: Path):
+        root = _sandbox(tmp_path)
+        db = str(tmp_path / "arion.db")
+        engine = _engine(db, root)
+        try:
+            engine.execute_goal("summarize this repository")
+            target = root / "README.md"
+            backup = target.read_text(encoding="utf-8")
+            target.unlink()
+            engine.execute_goal("summarize this repository")
+            target.write_text(backup, encoding="utf-8")
+            third = engine.execute_goal("summarize this repository")
+            read_done = any(s.action == "read" and s.params.get("path") == "README.md"
+                            and s.status == StepStatus.SUCCEEDED for s in third.steps)
+>           assert not (third.status.value == "completed" and not read_done), (
+                "the task reports COMPLETED although its 'read key files' step was "
+                "replaced by 'list .': "
+                f"{[(s.intent, s.action, s.status.value) for s in third.steps]}"
+            )
+E           AssertionError: the task reports COMPLETED although its 'read key files' step was replaced by 'list .': [('list root', 'list', 'succeeded'), ('read key files', 'list', 'succeeded')]
+E           assert not ('completed' == 'completed'
+E             
+E               completed and not False)
+
+tests/test_round3_learning_path_gates.py:426: AssertionError
+_______________ test_r3_l11_episode_records_guidance_provenance ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l11_episode_records_gu0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}11 episodes do not record the guidance that shaped the plan")
+    def test_r3_l11_episode_records_guidance_provenance(tmp_path: Path):
+        from arion.memory.lifecycle import build_episode_from_task
+        from arion.state.models import Task, TaskStatus
+    
+        step = _read_step("notes.txt")
+        step.status = StepStatus.SUCCEEDED
+        step.result = {"content": "notes"}
+        step.outcome = "succeeded"
+        step.guidance = [{"category": "resource_substitution", "guidance_id": "guide_1",
+                          "episode_id": "ep_old", "original_resource": "README.md",
+                          "new_resource": "notes.txt"}]
+        task = Task(id=new_id("task"), goal_id=new_id("goal"), description="inspect this repository",
+                    status=TaskStatus.COMPLETED, steps=[step], completed_at=utcnow())
+        ep = build_episode_from_task(task, [], registry=None)
+>       assert "guide_1" in json.dumps(ep.to_dict()), (
+            "the episode lost the guidance provenance of its steps, so the system cannot "
+            "tell whether a memory-driven decision helped or hurt"
+        )
+E       AssertionError: the episode lost the guidance provenance of its steps, so the system cannot tell whether a memory-driven decision helped or hurt
+E       assert 'guide_1' in '{"episode_id": "ep_130df2ccf94a", "task_id": "task_73d22152ef30", "goal_id": "goal_6e80766ebeb2", "goal": "inspect th...00:00", "updated_at": "2026-12-04T11:12:38.029817+00:00", "achievement": "achieved", "step_outcomes": ["0:succeeded"]}'
+E        +  where '{"episode_id": "ep_130df2ccf94a", "task_id": "task_73d22152ef30", "goal_id": "goal_6e80766ebeb2", "goal": "inspect th...00:00", "updated_at": "2026-12-04T11:12:38.029817+00:00", "achievement": "achieved", "step_outcomes": ["0:succeeded"]}' = <function dumps at 0x7fee4c385940>({'achievement': 'achieved', 'actions': [{'action': 'read', 'attempts': 0, 'capability': 'filesystem.read', 'status': '..., 'authorization': {'approvals_required': False, 'denials': []}, 'created_at': '2026-12-04T11:12:38.029813+00:00', ...})
+E        +    where <function dumps at 0x7fee4c385940> = json.dumps
+E        +    and   {'achievement': 'achieved', 'actions': [{'action': 'read', 'attempts': 0, 'capability': 'filesystem.read', 'status': '..., 'authorization': {'approvals_required': False, 'denials': []}, 'created_at': '2026-12-04T11:12:38.029813+00:00', ...} = to_dict()
+E        +      where to_dict = Episode(episode_id='ep_130df2ccf94a', goal='inspect this repository', outcome='completed', task_id='task_73d22152ef30'...38.029813+00:00', updated_at='2026-12-04T11:12:38.029817+00:00', achievement='achieved', step_outcomes=['0:succeeded']).to_dict
+
+tests/test_round3_learning_path_gates.py:450: AssertionError
+__________ test_r3_l12_every_strategy_selection_path_screens_beliefs ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_r3_l12_every_strategy_sel0')
+
+    @pytest.mark.xfail(strict=True, reason=f"{GATE}12 the fallback strategy-selection path skips the promotion screen")
+    def test_r3_l12_every_strategy_selection_path_screens_beliefs(tmp_path: Path):
+        from arion.capabilities.filesystem import FilesystemReadCapability
+        from arion.capabilities.registry import CapabilityRegistry
+        from arion.intelligence.planner import DeterministicPlanner
+        from arion.intelligence.router import DeterministicRouter
+        from arion.observability.events import EventLogger
+        from arion.orchestration.authz import RelativePathBoundary, ResourcePolicy
+        from arion.cognition.goals import GoalManager
+        from arion.cognition.progress import DeterministicProgressEvaluator
+        from arion.cognition.world_state import WorldStateMonitor
+        from arion.orchestration.engine import ArionEngine
+        from arion.state.store import SQLiteStorage
+    
+        root = _sandbox(tmp_path)
+        db = str(tmp_path / "arion.db")
+        storage = SQLiteStorage(db)
+        cognition = SQLiteCognitiveStore(db)
+        try:
+            # a forged achievability belief with no achieving source episode
+            cognition.persist_belief(Belief(
+                belief_id=new_id("belief"), category="semantic",
+                statement="filesystem.read/read on 'README.md' is achievable", confidence=0.99,
+                importance=0.9, provenance={"episode_ids": ["ep_missing"], "reflection_ids": [],
+                                            "guidance_ids": []}, source="deterministic"))
+            reg = CapabilityRegistry()
+            reg.register(FilesystemReadCapability(root))
+            planner = DeterministicPlanner()
+            engine = ArionEngine(
+                storage=storage, registry=reg, planner=planner,
+                router=DeterministicRouter(planner), events=EventLogger(sinks=[storage]),
+                policy=ResourcePolicy(allowed_scopes={"filesystem:read"},
+                                      boundaries={"filesystem:path": RelativePathBoundary()}),
+                memory=None,                       # context is None -> fallback selection path
+                cognition=CognitiveState(None, cognition, DeterministicBeliefDeriver()),
+                belief_deriver=DeterministicBeliefDeriver(),
+                strategy_selector=StrategySelector(),
+                goal_manager=GoalManager(
+                    storage=storage, cognitive_store=cognition, events=EventLogger(sinks=[storage]),
+                    strategy_selector=StrategySelector(),
+                    progress_evaluator=DeterministicProgressEvaluator(),
+                    world_monitor=WorldStateMonitor(cognition, sink=EventLogger(sinks=[storage])),
+                ),
+            )
+            # the goal shares a token with the statement, so the selector's cheap
+            # token-overlap rule treats the forged belief as "about this goal"
+            goal = engine.submit_goal("read 'README.md'")
+            task = engine.create_task(goal)
+            engine.run_task(task.id)            # planning happens here
+            plans = engine.goal_manager.plan_history(goal.id)
+            strategy = plans[-1]["strategy"] if plans else None
+>           assert strategy != "capability_verified", (
+                "an unscreened forged achievability belief selected 'capability_verified' "
+                "through the fallback strategy-selection path"
+            )
+E           AssertionError: an unscreened forged achievability belief selected 'capability_verified' through the fallback strategy-selection path
+E           assert 'capability_verified' != 'capability_verified'
+
+tests/test_round3_learning_path_gates.py:507: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l01_model_planner_never_substitutes_a_goal_named_target
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l03_terminal_task_without_episode_is_learned_after_restart
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l04_validated_episode_survives_history_growth
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l05_active_belief_survives_belief_growth
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l06_preference_layer_uses_the_most_recent_outcomes
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l07_later_success_reestablishes_a_corrected_belief
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l08_newer_success_cancels_an_older_avoid
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l09_end_to_end_target_recovers_after_transient_failure
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l10_substituted_action_must_not_report_success_for_an_unmet_intent
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l11_episode_records_guidance_provenance
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l12_every_strategy_selection_path_screens_beliefs
+12 failed in 0.82s
+EXIT=1
