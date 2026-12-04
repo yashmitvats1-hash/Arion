@@ -36,7 +36,7 @@ psychological word were deleted is a safe sentence.
 | Capability | "the capability executed and its result was recorded" | "the system is capable of X" as a standing claim |
 | Confidence | "the Brier score against the answer key was 0.21" | "the system knows what it knows" |
 | Self-description | "the report matched the authoritative rows in 12 of 12 fields" | "the system knows itself" |
-| Curiosity | "the mechanism detected 0.8 of the answer key's gaps" | "the system is curious" |
+| Curiosity <!-- claim-hygiene: allow - "not permitted" column quotes the prohibited sentence --> | "the mechanism detected 0.8 of the answer key's gaps" | "the system is curious" |
 | Autonomy | "the scheduler started three tasks without a prompt" | "the system decided for itself" |
 | Identity | "the continuity chain verified across two restarts" | "the same self continues" |
 | Correction | "the earlier `avoid` row was superseded by a verified success" | "the system corrected its own mistake" (unless the mechanism is named) |

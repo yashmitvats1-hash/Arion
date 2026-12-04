@@ -207,7 +207,7 @@ Arion's state.
   this, and several theories give specific reasons against it.
 - That Arion's self-reference, memory, learning, autonomous behaviour or verbal reports
   indicate experience. They do not.
-- That Arion is provably not conscious. A negative verdict requires a theory, and no
+- <!-- claim-hygiene: allow - item in a "what cannot be said" list --> That Arion is provably not conscious. A negative verdict requires a theory, and no
   theory is established (document 01). This is a statement about the evidence, not a
   proof of absence.
 

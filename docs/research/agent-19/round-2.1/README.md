@@ -58,7 +58,7 @@ either direction.
 4. **False-success evidence.** The three branch heads moved after the consolidated
    review was written. The scenario and the invariant file were re-run on them, and two
    defects in the invariant file were found and fixed. See
-   [`docs/integration-review/round-2.1-recheck.md`](../../integration-review/round-2.1-recheck.md).
+   [`docs/integration-review/round-2.1-recheck.md`](../../../integration-review/round-2.1-recheck.md).
 
 ## How to run
 
@@ -97,5 +97,13 @@ The virtual environment is `.venv` (pytest 9.2.0); recreate it with
 |---|---|
 | [`../README.md`](../README.md) | The 2026-12-03 research package (documents 01–07). Unchanged in substance; five lines in documents 01, 03, 04 and 05 were annotated with the guard's opt-out marker or reworded so that a definition or a quoted example is not read as a claim. |
 | [`../references.md`](../references.md) | Full citations; twelve added and verified, one corrected. |
-| [`../../integration-review/round-2.1-recheck.md`](../../integration-review/round-2.1-recheck.md) | Re-check of the false-success chain on PR #29 `2b20fc7`, PR #30 `113b788` and `arena/37d122c8-arion` `79d2a67`. |
-| [`../../../tests/test_false_success_invariant.py`](../../../tests/test_false_success_invariant.py) | The 20-test invariant file, with the two corrections. |
+| [`../../../integration-review/round-2.1-recheck.md`](../../../integration-review/round-2.1-recheck.md) | Re-check of the false-success chain on PR #29 `2b20fc7`, PR #30 `113b788` and `arena/37d122c8-arion` `79d2a67`. |
+| [`../../../../tests/test_false_success_invariant.py`](../../../../tests/test_false_success_invariant.py) | The 20-test invariant file, with the two corrections. |
+
+## Superseded in part by Round 3
+
+[Round 3](../round-3/README.md) extends the guard from 7 rules and 23 tests to 16 rules
+and 45 tests, and replaces the Round 2.1 wording tables with the stricter register in
+§6 of that report. The boundary audit, the credence ledger and the three documents here
+remain current; the rule list in `01` §1.8 and the claim-type table in `02` §2.2 are the
+superseded parts.

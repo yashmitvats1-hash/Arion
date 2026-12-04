@@ -271,7 +271,7 @@ learning loop.
 
 **What it does not establish:**
 
-- That Arion has a self. The "self" in Arion's records is a set of rows about a process,
+- <!-- claim-hygiene: allow - item in a "what it does not establish" list --> That Arion has a self. The "self" in Arion's records is a set of rows about a process,
   written by that process. There is no perspective and no felt ownership; the only
   distinction between "mine" and "not mine" is a foreign key.
 - That Arion has metacognition in the psychological sense. Second-order computation over
@@ -354,7 +354,7 @@ embeddedness — is satisfied by every running program.
 | **Causal architecture** | An explicit, auditable state machine with transactional writes, an authorization gate on every capability call, and a durable audit log. The model planner is a black-box API. | The orchestration layer is fully transparent. No theory specifies "a state machine with durable storage" as a marker. | That the causal structure at the representational level is of the kind theories describe |
 | **Recurrent processing** | An outer loop from goal through execution, verification and learning to replanning. The model planner is stateless within a cycle. | RPT, GNWT and IIT would not count the outer loop. A broad system-level reading would, but it would also count a thermostat. | That Arion has the recurrence the theories mean |
 | **Global availability** | Durable state readable by all modules; a bounded `PlanningContext`; global audit and telemetry records | A design analogy to a workspace. No parallel autonomous modules, no ignition, no attentional competition | That Arion has a global workspace in GNWT's sense |
-| **Self-modelling** | Beliefs with confidence and provenance; reflections; versioned environment facts with staleness; progress evaluation with evidence; strategy provenance; health reports | A functional self-model built from second-order computations over records | That Arion has a self, self-awareness, or metacognition in the psychological sense |
+| **Self-modelling** <!-- claim-hygiene: allow - "what it does not establish" column --> | Beliefs with confidence and provenance; reflections; versioned environment facts with staleness; progress evaluation with evidence; strategy provenance; health reports | A functional self-model built from second-order computations over records | That Arion has a self, self-awareness, or metacognition in the psychological sense |
 | **Embodiment** | Tool-mediated coupling to a sandboxed environment; postcondition verification of output–input contingencies; no body, no interoception, no homeostasis, no valence | Enactive and homeostatic theories are negative. AE-2 is partially satisfied in a narrow computational sense | That Arion is embodied in any sense theories treat as constitutive |
 
 ---

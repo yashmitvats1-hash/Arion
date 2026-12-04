@@ -29,6 +29,14 @@ consciousness, and identify useful future research directions.
 | **Research roadmap** | [07 — Research roadmap](07-research-roadmap.md) | 11 |
 | References | [references.md](references.md) | — |
 
+## Later rounds
+
+| Round | Package | What it adds |
+|---|---|---|
+| 2.1 | [round-2.1/](round-2.1/README.md) | Boundary audit across 13 refs, wording rules, credence ledger, and the first mechanical guard (7 rules, 23 tests) |
+| 2.2 | [round-2.2/](round-2.2/README.md) | No consciousness research; the engineering round records why its results are not indicators |
+| **3** | [round-3/](round-3/README.md) | **Current.** Theory status to 2026-12, the 31-row engineering/consciousness table, uncertainty register, measurable-indicator assessment, prohibited-claims register, and the guard extended to 16 rules and 45 tests |
+
 ## Headline findings
 
 1. **Phenomenal consciousness is not intelligence, access consciousness, self-awareness

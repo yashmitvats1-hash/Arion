@@ -151,7 +151,7 @@ mind") is the error this package exists to prevent.
 | "the system understands the difference between success and failure" | "the completion predicate and the promotion predicate use different inputs" |
 | "the system has metacognition" | "verification is a second-order computation over an observation and a policy" |
 | "the system learned from its mistake" | "a later verified success superseded the earlier `avoid` row, and the next plan used the `prefer` row" |
-| "the system is curious" | "the information-seeking mechanism detected N of M gaps in the answer key" |
+| <!-- claim-hygiene: allow - left column is the phrase to avoid, quoted --> "the system is curious" | "the information-seeking mechanism detected N of M gaps in the answer key" |
 | "the system is trustworthy" | "on the named cases, no unexecuted or unverified outcome produced positive achievement guidance" |
 
 ## 3.8 A boundary paragraph for the canonical contract document
