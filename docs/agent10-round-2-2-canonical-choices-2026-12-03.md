@@ -185,6 +185,7 @@ The baseline run uses the same two oracle files, so each of the 36 failures is a
 1. **The read-back observer is chosen implicitly** — any registered read-only capability for the same resource kind and parameter that is not the executor. A read capability that lies would defeat it; an external authority (evidence grade E4) does not exist.
 2. **Read-back covers the self-report policies only.** A mutating step that declares another policy is verified at that policy's grade.
    The read-back runs inside the authorization already granted for the mutation (same resource, same boundary); it is not a separately authorized step and is recorded as `verification.readback`.
+   The observer's own limits apply: a file that has grown past the read cap (1 MB) cannot be read back and the mutation fails closed.
 3. **In-doubt detection is conservative.** `mutation.attempted` precedes the capability call, so a crash *before* any effect is also fenced. That is the price of not being able to tell the two cases apart.
 4. **Conflict detection on observations can be strict.** Two reads of one target that legitimately straddle a world change are flagged as conflicting and not established.
 5. **"Named by the goal" is a token match** on the resource or its final path segment. A goal that refers to a resource only indirectly is protected by the plan's `required` flag, not by the name check.
