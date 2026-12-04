@@ -355,6 +355,7 @@ class PlanProposal:
     cited_memory_ids: tuple[str, ...] = ()
     parent_envelope_ids: tuple[str, ...] = ()
     rationale: str = ""  # Stripped before clean-room critique/verification!
+    optional_step_indices: frozenset[int] = frozenset()  # Fail-closed default: all steps required
 
     def __post_init__(self) -> None:
         if not (0.0 <= self.confidence <= 1.0):
@@ -366,6 +367,10 @@ class PlanProposal:
         if len(self.cited_evidence_ids) > MAX_CITATIONS:
             raise ProtocolValidationError("too many cited_evidence_ids")
 
+    def is_step_required(self, step_index: int) -> bool:
+        """Return True unless `step_index` was explicitly marked optional."""
+        return step_index not in self.optional_step_indices
+
     def to_dict(self, include_rationale: bool = True) -> dict[str, Any]:
         data: dict[str, Any] = {
             "proposal_id": self.proposal_id,
@@ -373,6 +378,7 @@ class PlanProposal:
             "proposer_id": self.proposer_id,
             "model_family": self.model_family,
             "steps": [s.to_dict() for s in self.steps],
+            "optional_step_indices": sorted(self.optional_step_indices),
             "answer_summary": self.answer_summary[:MAX_STRING_FIELD],
             "confidence": round(self.confidence, 4),
             "cited_evidence_ids": list(self.cited_evidence_ids),

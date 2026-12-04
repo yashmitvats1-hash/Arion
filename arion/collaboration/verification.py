@@ -25,6 +25,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from arion.capabilities.registry import CapabilityRegistry, is_mutating
+from arion.collaboration.canonical_contracts import is_verification_policy_non_vacuous
 from arion.collaboration.evidence import (
     EvidenceLedger,
     EvidenceRecord,
@@ -312,6 +313,22 @@ class DeterministicAdversarialCritic:
                         message=(
                             f"Mutating step {step.index} cites untrusted instruction-tainted "
                             f"evidence {tainted_ev_ids}."
+                        ),
+                    )
+                )
+
+            # 6b. Canonical Verification Non-Vacuousness Gate (Round 2.2)
+            if proposal.is_step_required(step.index) and not is_verification_policy_non_vacuous(
+                step.verification, verification_absent=step.verification_absent
+            ):
+                issues.append(
+                    CritiqueIssue(
+                        code="VACUOUS_VERIFICATION_POLICY",
+                        severity=CritiqueSeverity.BLOCKING_SEMANTIC,
+                        step_index=step.index,
+                        message=(
+                            f"Required step {step.index} ({step.capability}.{step.action}) "
+                            "lacks a non-vacuous post-execution VerificationPolicy."
                         ),
                     )
                 )

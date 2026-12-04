@@ -25,6 +25,10 @@ from enum import Enum
 from typing import Any
 
 from arion.cognition.models import Belief
+from arion.collaboration.canonical_contracts import (
+    NON_POSITIVE_OUTCOMES,
+    CanonicalStepOutcome,
+)
 from arion.state.models import new_id
 
 
@@ -72,9 +76,21 @@ class EvidenceRecord:
     captured_at_ms: int
     ttl_ms: int = 60_000
     contains_untrusted_instructions: bool = False
+    execution_outcome: CanonicalStepOutcome = CanonicalStepOutcome.SUCCEEDED
+    verification_passed: bool = True
+    verification_non_vacuous: bool = True
+    authz_denied: bool = False
 
     def is_fresh(self, now_ms: int) -> bool:
         return now_ms <= self.captured_at_ms + self.ttl_ms
+
+    def is_verified_success(self) -> bool:
+        return (
+            self.execution_outcome == CanonicalStepOutcome.SUCCEEDED
+            and self.verification_passed
+            and self.verification_non_vacuous
+            and not self.authz_denied
+        )
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -92,6 +108,10 @@ class EvidenceRecord:
             "captured_at_ms": self.captured_at_ms,
             "ttl_ms": self.ttl_ms,
             "contains_untrusted_instructions": self.contains_untrusted_instructions,
+            "execution_outcome": self.execution_outcome.value,
+            "verification_passed": self.verification_passed,
+            "verification_non_vacuous": self.verification_non_vacuous,
+            "authz_denied": self.authz_denied,
         }
 
 
@@ -117,12 +137,41 @@ class EvidenceLedger:
         collector_actor: str = "agent:arion",
         captured_at_ms: int = 0,
         ttl_ms: int = 60_000,
+        execution_outcome: CanonicalStepOutcome | None = None,
+        verification_passed: bool = True,
+        verification_non_vacuous: bool = True,
+        authz_denied: bool = False,
     ) -> EvidenceRecord:
         if token is not self._kernel_token:
             raise EvidenceForgeryError(
                 "Only the Orchestration Kernel may mint Tier-0 EvidenceRecords; "
                 "agents cannot self-certify observations."
             )
+        eff_passed = verification_passed
+        if execution_outcome is not None:
+            eff_outcome = execution_outcome
+        elif authz_denied:
+            eff_outcome = CanonicalStepOutcome.DENIED
+            eff_passed = False
+        elif (
+            capability.startswith("http.")
+            and isinstance(observation, dict)
+            and "status" in observation
+            and (
+                not isinstance(observation.get("status"), int)
+                or not (200 <= observation["status"] < 300)
+            )
+        ):
+            eff_outcome = CanonicalStepOutcome.FAILED
+            eff_passed = False
+        elif not verification_non_vacuous:
+            eff_outcome = CanonicalStepOutcome.UNVERIFIABLE
+            eff_passed = False
+        elif not eff_passed:
+            eff_outcome = CanonicalStepOutcome.FAILED
+        else:
+            eff_outcome = CanonicalStepOutcome.SUCCEEDED
+
         canonical = json.dumps(observation, sort_keys=True, separators=(",", ":")).encode("utf-8")
         digest = hashlib.sha256(canonical).hexdigest()
         id_material = json.dumps(
@@ -163,6 +212,10 @@ class EvidenceLedger:
             captured_at_ms=captured_at_ms,
             ttl_ms=ttl_ms,
             contains_untrusted_instructions=suspicious,
+            execution_outcome=eff_outcome,
+            verification_passed=eff_passed,
+            verification_non_vacuous=verification_non_vacuous,
+            authz_denied=authz_denied,
         )
         self._records[rec.evidence_id] = rec
         return rec
@@ -182,7 +235,7 @@ class EvidenceLedger:
             if eid in seen:
                 continue
             rec = self._records.get(eid)
-            if rec is not None and rec.is_fresh(now_ms):
+            if rec is not None and rec.is_fresh(now_ms) and rec.is_verified_success():
                 valid.append(rec)
                 seen.add(eid)
         return valid
@@ -332,9 +385,21 @@ class MemoryPromotionGate:
         kernel_execution_verified: bool,
         episode_id: str,
         now_ms: int = 0,
+        execution_outcome: CanonicalStepOutcome = CanonicalStepOutcome.SUCCEEDED,
+        verification_non_vacuous: bool = True,
     ) -> PromotionDecision:
         if not claims:
             return PromotionDecision(False, "no claims supplied for promotion")
+        if execution_outcome in NON_POSITIVE_OUTCOMES:
+            return PromotionDecision(
+                False,
+                f"blocked: canonical outcome {execution_outcome.value!r} cannot produce positive success knowledge",
+            )
+        if not verification_non_vacuous:
+            return PromotionDecision(
+                False,
+                "blocked: vacuous or absent verification cannot produce positive success knowledge",
+            )
         if cmid_flagged:
             return PromotionDecision(
                 False,
@@ -342,7 +407,7 @@ class MemoryPromotionGate:
             )
         # Check grounding: pure peer echo or ungrounded claims can NEVER enter Tier-2
         grounded = [c for c in claims if c.grounding_status == GroundingStatus.GROUNDED_LIVE]
-        if not grounded and not kernel_execution_verified:
+        if not grounded:
             return PromotionDecision(
                 False,
                 "blocked: ungrounded or peer-echo claims cannot be promoted to durable memory "
@@ -353,6 +418,11 @@ class MemoryPromotionGate:
                 ev = ledger.get(eid)
                 if ev is None or not ev.is_fresh(now_ms):
                     return PromotionDecision(False, f"blocked: stale or missing evidence {eid}")
+                if not ev.is_verified_success():
+                    return PromotionDecision(
+                        False,
+                        f"blocked: evidence {eid} has non-verified outcome {ev.execution_outcome.value!r}",
+                    )
                 if ev.contains_untrusted_instructions:
                     return PromotionDecision(
                         False,
