@@ -54,6 +54,11 @@ FIXED_GATES = [
 # UNFIXED_GATES: strict expected failures for confirmed defects that are
 # still open (tracked by issue #22).  Not product passes; each must be
 # converted to an ordinary passing regression test by its own fix PR.
+#
+# All twelve findings are fixed on this branch, so the list is EMPTY and pytest
+# reports the parametrized test below as one skipped test ("got empty parameter
+# set").  That skip is a harness artefact, not a product skip: the mechanism is
+# kept so a newly confirmed defect is a one-line addition here.
 UNFIXED_GATES = [
 ]
 
