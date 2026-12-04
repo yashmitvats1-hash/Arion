@@ -15,8 +15,10 @@ capability appears mid-goal):
   Cycle 3  world-state change (new capability registered) -> reevaluate ->
            plan v3 (defer_retry) only because the change is MATERIAL
            (an unrelated system_uptime change is ignored) -> v3 skips the
-           known-bad reads -> task succeeds -> goal COMPLETED. All previous
-           plan versions intact.
+           known-bad reads -> the task finishes, but skipped work is avoided
+           work, never completed work (issue #22 F03): the goal is durably
+           BLOCKED with a work_skipped blocker. All previous plan versions
+           intact.
 
 Then: a simulated process restart proves goal state / plan versions / progress
 / provenance survive, no duplicate plan version is produced, and authorization
@@ -196,7 +198,16 @@ def main() -> int:
     # and replans: v3 reason=replan_world_changed (system_uptime above was
     # filtered out - world-change filtering demonstrated end to end)
     final = engine.run_goal(gid)
-    check(final.status == GoalStatus.COMPLETED, "cycle 3: goal COMPLETED")
+    # F03: v3 SKIPS the known-bad reads, so the goal's required work was
+    # AVOIDED, not done. The goal must be durably BLOCKED on skipped work and
+    # must never be COMPLETED.
+    check(final.status == GoalStatus.BLOCKED,
+          f"cycle 3: goal BLOCKED on skipped work (got {final.status})")
+    check(any((b.get("key") or b.get("type")) == "work_skipped"
+              for b in (final.blockers or [])),
+          "durable work_skipped blocker attached")
+    check("goal.work_skipped" in [e.kind for e in storage.list_events()],
+          "goal.work_skipped event emitted")
     hist = gm.plan_history(gid)
     check([p["plan_version"] for p in hist] == [1, 2, 3], "plan versions [1, 2, 3] - all previous plans intact")
     v3 = hist[2]
@@ -207,8 +218,8 @@ def main() -> int:
     check(read3 and read3[0].status == StepStatus.SKIPPED,
           "v3 skips the known-bad read (both README.md and docs/design.md avoided)")
     check(v2["plan_summary"] == hist[1]["plan_summary"], "v2 plan summary unchanged after v3")
-    check(engine.run_goal(gid).status == GoalStatus.COMPLETED,
-          "re-running a COMPLETED goal stays completed (no new plan version)")
+    check(engine.run_goal(gid).status == GoalStatus.BLOCKED,
+          "re-running a BLOCKED goal without new information stays BLOCKED (no new plan version)")
     check(len(gm.plan_history(gid)) == 3, "no duplicate plan version on re-run")
     check(gm.get_goal(gid).last_replan_reason == "replan_world_changed", "goal records last replan reason")
     check(len(memory.search_episodes(EpisodeFilter())) >= 3, "completed v3 episode persisted")
@@ -221,7 +232,9 @@ def main() -> int:
     print("\n[Restart] simulate a process restart; prove durable goal state + live authz")
     engine2, gm2, storage2, registry2, wm2, memory2 = build_engine(db, sb)
     g2 = gm2.get_goal(gid)
-    check(g2.status == GoalStatus.COMPLETED, "goal state survives restart (COMPLETED)")
+    check(g2.status == GoalStatus.BLOCKED, "goal state survives restart (BLOCKED on skipped work)")
+    check(any((b.get("key") or b.get("type")) == "work_skipped" for b in (g2.blockers or [])),
+          "work_skipped blocker survives restart")
     check(g2.version == gm.get_goal(gid).version and g2.strategy == "defer_retry",
           "goal version + strategy survive restart")
     hist2 = gm2.plan_history(gid)

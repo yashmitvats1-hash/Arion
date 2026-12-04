@@ -14,7 +14,9 @@ notes") against a sandboxed repo with race conditions:
   Cycle 3  - an irrelevant world change (system_uptime) does NOT trigger a
              replan; a material world change (registered_capabilities) DOES:
              plan v3 (strategy `defer_retry` escalation) is produced, all
-             previous plan versions stay immutable, and the goal completes.
+             previous plan versions stay immutable, and the goal is durably
+             BLOCKED on skipped work: v3 skips the known-bad read, and skipped
+             work is avoided work, never completed work (issue #22 F03).
   Restart  - a fresh process is simulated against the SAME database between
              Cycle 2 and Cycle 3: goal state / plan versions / progress /
              provenance survive, no plan version is duplicated, and
@@ -274,8 +276,17 @@ def main() -> int:
                                       (2, "replan_task_failed", "avoid_known_failures"),
                                       (3, "replan_world_changed", "defer_retry")],
             f"history={_plan_table(gm2, gid)}")
-    _checks(failures, "goal COMPLETED only after all work handled",
-            g3.status == GoalStatus.COMPLETED, g3.status_value)
+    # F03: the v3 read step is SKIPPED by memory guidance, so the goal's
+    # required work was AVOIDED, not done. The goal must be durably BLOCKED
+    # with a work_skipped blocker and must never be COMPLETED on skipped work.
+    _checks(failures, "skipped required work BLOCKS the goal (never COMPLETED)",
+            g3.status == GoalStatus.BLOCKED
+            and any((b.get("key") or b.get("type")) == "work_skipped"
+                    for b in (g3.blockers or [])),
+            f"status={g3.status_value} "
+            f"blockers={[b.get('key') or b.get('type') for b in (g3.blockers or [])]}")
+    _checks(failures, "goal.work_skipped event emitted",
+            "goal.work_skipped" in _event_kinds(storage2))
     v3 = history3[2]["plan_summary"]
     read3 = next(s for s in v3 if s.get("action") == "read")
     _checks(failures, "v3 read step explicitly SKIPPED with guidance provenance",
@@ -290,10 +301,12 @@ def main() -> int:
     _checks(failures, "world.state.changed event emitted",
             "world.state.changed" in _event_kinds(storage2))
 
-    # completed goal is terminal: another run_goal creates NO new version
-    engine2.run_goal(gid)
-    _checks(failures, "terminal goal: no further plan versions",
-            [p["plan_version"] for p in gm2.plan_history(gid)] == [1, 2, 3])
+    # a BLOCKED goal without new information is not replanned: another
+    # run_goal creates NO new version and leaves the goal BLOCKED
+    g3b = engine2.run_goal(gid)
+    _checks(failures, "blocked goal: no further plan versions without new information",
+            [p["plan_version"] for p in gm2.plan_history(gid)] == [1, 2, 3]
+            and g3b.status == GoalStatus.BLOCKED, g3b.status_value)
 
     # ------------------------------------------------------------------ #
     # Phase 5: authorization is re-evaluated from CURRENT live metadata
