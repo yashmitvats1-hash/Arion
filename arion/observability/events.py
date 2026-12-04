@@ -132,6 +132,38 @@ EVENT_KINDS = (
     "reservation.satisfied",
     "goal_ceiling_changed",
     "ceiling.denied",
+    # Self-maintenance and diagnostics (ADR-TBD (Agent 8)). Observational and journal
+    # kinds only: they are deliberately NOT webhook-eligible (see
+    # arion.notifications.eligibility), because pushing internal diagnostic
+    # state to an external subscriber would be an information-disclosure
+    # decision that the notification allowlist must make explicitly.
+    "maintenance.run.completed",
+    "maintenance.indicators.collected",
+    "maintenance.signal.detected",
+    "maintenance.incident.opened",
+    "maintenance.incident.resolved",
+    "maintenance.incident.escalated",
+    "maintenance.hypothesis.generated",
+    "maintenance.repair.proposed",
+    "maintenance.repair.isolated",
+    "maintenance.repair.authorized",
+    "maintenance.repair.refused",
+    "maintenance.repair.applying",
+    "maintenance.repair.applied",
+    "maintenance.repair.verified",
+    "maintenance.repair.failed",
+    "maintenance.repair.rolled_back",
+    "maintenance.repair.escalated",
+    "maintenance.rehearsal.completed",
+    "maintenance.authorization.requested",
+    "maintenance.authorization.approved",
+    "maintenance.authorization.denied",
+    "maintenance.authorization.expired",
+    "maintenance.budget.denied",
+    "maintenance.breaker.opened",
+    "maintenance.breaker.half_open",
+    "maintenance.breaker.closed",
+    "maintenance.breaker.reset",
     "error",
 )
 
