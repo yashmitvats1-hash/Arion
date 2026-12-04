@@ -40,9 +40,21 @@ carry outcome truth: Step, Task, Goal, Episode (memory). Knowledge items
 (`PlanStep` fields verified 2026-12-04: `action, attempts, capability,
 depends_on, error, guidance, index, intent, max_attempts, params, result,
 scope, skipped_reason, status, verification, verification_absent`). Contract:
-a proposed `required: bool = True` field (serialized; fail-closed default)
-distinguishes an unacceptable required-skip from an acceptable optional-skip.
-Until it exists, EVERY skip is treated as required-skip (fail closed).
+an explicit optionality field (serialized; fail-closed default) distinguishing
+an unacceptable required-skip from an acceptable optional-skip. Until it
+exists, EVERY skip is treated as required-skip (fail closed).
+
+*Naming decision point (round 2.2 reconciliation):* this contract originally
+proposed `required: bool = True`; PR #30's C03 gate
+(`tests/test_round21_outcome_truth.py`, `R21-C03-optional-step`) encodes
+`optional=True`. The two are logically equivalent (default = required,
+fail-closed). **Recommendation: adopt `optional: bool = False`** — it is
+purely additive for existing serialized rows (old rows deserialize with
+`optional=False` = required), and one of the two candidate gate suites
+already references the name. The coordinator picks ONE; both gate suites
+(`test_gate_optional_step_skipped_with_required_verified` here, `R21-C03`
+there) flip to green only when the chosen field AND the completion semantics
+land together.
 
 **Hard rules.**
 - `UNVERIFIABLE` never becomes `SUCCEEDED` by inference, retry-count, or
@@ -143,14 +155,20 @@ belief "Goal … was not achieved: the task ended with skipped_work work."
   unsatisfied ⇒ `PARTIAL` (terminal, typed) — never plain `COMPLETED`.
   Required-unsatisfied ⇒ `BLOCKED` (typed blockers) or `FAILED`.
 
-**Explicitly NOT completion evidence** (each independently reproduced against
-the baseline): model summary or self-report; a successful API response alone
-(status unchecked ⇒ `UNVERIFIABLE` at best, `SUCCEEDED` never); a non-empty
-result; "step handled"; `task.status == COMPLETED` when required steps were
-skipped (baseline engine.py:2995–3011 counts SKIPPED as handled);
-prerequisite satisfaction by SUCCEEDED-**or-SKIPPED** (baseline
-engine.py:4114); a plan whose steps all succeeded but which never addressed
-the goal.
+**Explicitly NOT completion evidence** (round-2.2 list; each independently
+reproduced against the baseline unless noted): a nonempty response; a
+successful model call; a "handled" step; the lack of an exception; a
+completion summary or model self-report; a successful API response alone
+(status unchecked ⇒ `UNVERIFIABLE` at best, `SUCCEEDED` never);
+`task.status == COMPLETED` when required steps were skipped (baseline
+engine.py:2995–3011 counts SKIPPED as handled); prerequisite satisfaction by
+SUCCEEDED-**or-SKIPPED** (baseline engine.py:4114; PR #30 head: same rule at
+line 4613); a plan whose steps all succeeded but which never addressed the
+goal. PR #30's C07 gates add a structural-verification variant: a policy
+that checks nothing (empty `schema_keys` key list) or a structural-only
+policy accepting an error-shaped observation (`{"error": …, "status": 404}`
+passing `non_empty`) must NOT complete a goal — verification must establish
+the required OUTCOME, not the response shape.
 
 ---
 
@@ -161,7 +179,17 @@ the goal.
 `prefer` guidance, "X is achievable" beliefs, success lessons, and any
 knowledge that would make future planning MORE likely to act, require ALL:
 
-- **E1** source episode `outcome == completed` (§1.3 mapping);
+- **E1** source episode `outcome == completed` — **and the outcome is
+  RE-DERIVED from the evidence at promotion time** (step statuses +
+  verification records + audit events), never trusted from the stored
+  outcome field alone. Round-2.2 amendment: PR #30's C11 gate proves a
+  legacy-format episode (stored pre-fix as `outcome=completed` with a
+  `skipped` required step and no `verification["skipped"]` key) still
+  yields `prefer` guidance on the fixed branch — a stored field must not be
+  able to launder unexecuted work into positive knowledge. The same
+  re-derivation rule applies to beliefs whose provenance cites such an
+  episode (their poisoned-belief gate: provenance-bearing poison is not
+  caught by an empty-provenance check).
 - **E2** `verification.passed` non-empty and covering every step cited as
   evidence;
 - **E3** evidence steps are `SUCCEEDED` — never `SKIPPED`, `UNVERIFIABLE`,
@@ -289,13 +317,37 @@ PR-level facts).
    change: every planner that applies memory guidance MUST pass the goal
    (PR #30 review §5.2). Callers outside PR #30 (e.g. any Agent-9/11 seam)
    inherit this requirement.
-4. Gate-test overlap: PR #30's `tests/test_false_success_memory_invariant.py`
-   (28 tests) and my `tests/test_agent4_false_success_memory_regression.py`
-   + `tests/test_agent4_outcome_truth_regression.py` (11 gates) assert the
-   same invariants from different angles. No file conflict; keep both until
-   merge, then reconcile into one suite (mine additionally pins
-   task-level completion truth and the permission-belief firewall, which
-   PR #30 leaves open).
+4. Gate-test overlap — **four** suites now assert outcome-truth invariants
+   from different angles (no file conflicts; keep all until merge, then
+   reconcile into ONE suite per this contract):
+   - PR #30 `tests/test_false_success_memory_invariant.py` (28 tests, code
+     commit `30f0dee`);
+   - PR #30 `tests/test_round21_outcome_truth.py` (24 controls + 8 strict
+     gates, commit `113b788`, self-labelled "Agent 1"; verified
+     independently by Agent-4: 24 passed / 8 xfailed reproduced);
+   - Agent-4 `tests/test_agent4_false_success_memory_regression.py` (R-01,
+     5 controls + 3 gates) + `tests/test_agent4_outcome_truth_regression.py`
+     (6 controls + 8 gates) + `tests/test_agent4_round22_outcome_semantics.py`
+     (round 2.2: 2 controls + 6 gates, natural multi-cycle flows);
+   - main `tests/test_issue18_audit_regressions.py` (PR #21, MERGED into
+     main `77dad38` on 2026-12-04) — the F01–F12 audit gates.
+   Agent-4's gates additionally pin task-level completion truth, the
+   permission-belief firewall, legacy-poison re-derivation, and natural
+   (unseeded) multi-cycle chains, which PR #30 leaves open or covers only
+   via seeded flows. Reconciliation rule: a gate retires (marker removed,
+   converted to an ordinary test) only when the assigned production fix
+   lands — never while the defect is live.
+5. **PR #21 was merged into `main` (`77dad38`) AFTER PR #30's review
+   recommended against it** ("#21 superseded — do not merge #21 after this
+   branch"; PR #30 review §3). The merge adds exactly the 7 files PR #30
+   replaces with fixed-gate versions (verified overlap set:
+   `ARENA_ISSUE_18_AUDIT.md`, 3 `evidence/issue18-*` files,
+   `scripts/audit_issue18_{controls,repro}.py`,
+   `tests/test_issue18_audit_regressions.py`). Whoever integrates PR #30
+   next must resolve those 7 files deliberately (PR #30's versions are the
+   fixed-gate ones; main's are the original audit gates). This is an
+   integration-sequence hazard, not a code defect — flagged for Agent 20 /
+   the central coordinator.
 
 ---
 
@@ -312,9 +364,12 @@ PR-level facts).
 | §3.4 contradiction handling | none (no detection anywhere) | ✗ | ✗ still open (their item 6) | `test_gate_contradictory_observations_must_not_coexist_as_active`, `test_gate_verified_success_must_clear_stale_avoid` |
 | §3.5 wired correction | `cognition/store.py:221` `supersede_belief` | ✗ zero production callers | ✗ zero production callers | repro case 11 |
 | §3.5 evidence provenance | `cognition/state.py:52` `persist_belief` | ✗ baseless beliefs persist | ✗ baseless beliefs persist | `test_gate_belief_without_evidence_provenance_must_not_persist` |
-| §1.1 required/optional marker | `state/models.py` `PlanStep` | ✗ absent | ✗ absent | repro case 3 (schema fact) |
+| §3.1-E1 legacy re-derivation (round 2.2) | `memory/guidance.py` consuming stored episodes | ✗ legacy `outcome=completed` + skipped step → `prefer` | ✗ still open (their gate `R21-C11-legacy-poisoned-episode`) | `test_gate_legacy_poisoned_episode_must_not_yield_prefer` |
+| §1.1 required/optional marker | `state/models.py` `PlanStep` | ✗ absent | ✗ absent (their gate `R21-C03-optional-step`; `optional=True` → TypeError) | repro case 3; `test_gate_optional_step_skipped_with_required_verified` |
 | §1.1 IN_DOUBT vocabulary | `state/recovery.py:33`, `state/models.py` | ✗ REQUIRED/ACKNOWLEDGED only | ✗ unchanged | repro cases 8/9 |
-| §3.6 authorization firewall | `orchestration/authz.py`, `state/approvals.py` | ✓ | ✓ byte-identical to baseline | repro cases 4/5 controls |
+| §2-P1 natural multi-cycle (round 2.2) | `engine.py:2995–3011` | ✗ fail→skip→COMPLETED across cycles | ✗ task COMPLETED (goal BLOCKED only) | `test_gate_natural_multi_cycle_skip_must_not_complete_task` |
+| §3.1 promotion from natural skip cycle (round 2.2) | guidance/deriver via `_record_memory` | ✗ prefer + achievable 0.675/0.9 | ✓ fixed (gate XPASS on their head) | `test_gate_natural_multi_cycle_skip_must_not_teach_success`, `test_gate_false_knowledge_must_not_survive_restart` |
+| §3.6 authorization firewall | `orchestration/authz.py`, `state/approvals.py` | ✓ | ✓ byte-identical to baseline | repro cases 4/5 controls; round-2.2 controls |
 
 ---
 

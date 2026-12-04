@@ -129,3 +129,27 @@ Per the central integration-and-validation round, this package now also has:
   pinned red-by-design by my gates (task-level completion truth, deriver
   conflation, contradiction coexistence, stale avoid, baseless provenance,
   required/optional schema gap).
+
+### Round 2.2 addendum (2026-12-04)
+
+- **Natural multi-cycle gate suite:** `tests/test_agent4_round22_outcome_semantics.py`
+  (2 controls + 6 strict-xfail gates) — unseeded fail→skip chains, denial→
+  replan, restart-persistence, optional-step schema, and the legacy-poisoned-
+  episode vector; baseline `2 passed, 6 xfailed`, and run against PR #30
+  head `113b788` the two knowledge-path gates **XPASS (fix verified)** while
+  the four task-level ones stay red by design.
+- **PR #30 head `113b788` independently re-verified:** its round-2.1 matrix
+  claim reproduced exactly (`24 passed, 8 xfailed`), full suite
+  `2626 passed, 3 skipped, 8 xfailed`; its new gates (C03 optional-field,
+  C07 structural verification, C11 legacy poison + provenance-bearing
+  poison, C12 stale avoid) corroborate my open invariants and add vectors.
+- **Canonical contract amended** (proposal-only): optionality naming
+  reconciled to `optional: bool = False` (matches #30's C03), E1 promotion
+  re-derivation from evidence (closes the legacy-poison vector), #30's C07
+  structural-verification variant added to insufficient-evidence, §4
+  four-suite gate-overlap map + the #21-merged 7-file conflict hazard.
+- **Integration-state change:** PR #21 **merged into main** (`77dad38`)
+  after PR #30's review recommended against it — flagged for Agent 20 /
+  coordinator. Production baseline unchanged (`8e490ef`): #21 was
+  docs/scripts/tests only.
+- Report: `docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md`.
