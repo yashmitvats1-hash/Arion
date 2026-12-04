@@ -1,0 +1,159 @@
+name: CI
+
+# Independent Linux / Python 3.11 verification lane for Arion (Round 3, Agent 27).
+#
+# SUPPORTED PLATFORM: Linux x86_64 + CPython 3.11 ONLY.
+# Identity-bound mutation publication (PR #25 / PR #30 `dirfs.py`) requires
+# Linux `/proc/self/fd` plus `O_NOFOLLOW`/`O_DIRECTORY`/`dir_fd` primitives.
+# This workflow makes NO macOS or Windows claim and fails closed if any
+# required OS primitive, symlink support, SQLite WAL mode, or pinned tool
+# version is missing.
+#
+# Security & reproducibility invariants:
+#   * Least privilege: top-level `permissions: contents: read` only.
+#   * Fork-safe: `pull_request` (NEVER `pull_request_target`), no secrets.
+#   * Immutable third-party actions pinned by verified 40-char commit SHA.
+#   * `persist-credentials: false` on checkout so test code cannot read tokens.
+#   * Hash-locked wheel-only installs (`--require-hashes --only-binary :all: --no-deps`).
+#   * Zero `|| true` / `continue-on-error` masking on test or gate steps.
+#   * Honest defect visibility: `scripts/ci_check_junit_gates.py` separates
+#     `pytest.skip` from `pytest.xfail` (which JUnit XML otherwise collapses
+#     into `skipped="N"`), rejects unexpected silent skips, writes explicit
+#     unresolved-defect warnings into `$GITHUB_STEP_SUMMARY`, and hard-fails
+#     (exit 2) when `workflow_dispatch` runs with `release_gate=true` while any
+#     strict-xfail defect gate remains.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release_gate:
+        description: "Fail the workflow (exit 2) if any unresolved strict-xfail defect gate remains"
+        required: false
+        default: false
+        type: boolean
+      require_candidate_suites:
+        description: "Fail closed if candidate remediation test suites (PR #25/#30) are absent"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+  ARION_CI_SUPPORTED_PLATFORM: "linux-x86_64-python3.11"
+
+jobs:
+  test:
+    name: pytest (ubuntu-24.04, Python 3.11)
+    # GitHub-hosted runner only — never attach a self-hosted runner to untrusted PRs.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: ""
+
+      - name: Record exact commit, interpreter, and platform
+        run: |
+          set -eu
+          git rev-parse HEAD
+          python --version
+          python -c 'import platform, sqlite3, sys; print(platform.platform()); print(sys.implementation.name, sys.version_info); print("sqlite:", sqlite3.sqlite_version)'
+          uname -a
+          ls -ld /proc/self/fd
+
+      - name: Install hash-locked wheel-only test dependencies
+        run: |
+          set -eu
+          python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-dev.lock
+
+      - name: Install Arion (editable, no build isolation, no network resolution)
+        run: |
+          set -eu
+          python -m pip install --editable . --no-deps --no-build-isolation
+          python -c 'import arion; print("arion:", arion.__file__)'
+
+      - name: Enforce Linux / Python 3.11 platform & dependency contract
+        run: |
+          set -eu
+          python scripts/ci_platform_guard.py --lockfile requirements-dev.lock
+
+      - name: Hostile-input negative boundary controls
+        run: |
+          set -eu
+          python scripts/audit_issue18_controls.py
+
+      - name: Focused security, recovery, and outcome-truth suites
+        env:
+          REQUIRE_CANDIDATE: ${{ inputs.require_candidate_suites == true && '1' || '0' }}
+        run: |
+          set -eu
+          extra=""
+          if [ "$REQUIRE_CANDIDATE" = "1" ]; then
+            extra="--require-candidate-suites"
+          fi
+          python scripts/ci_run_focused_suites.py --junitxml=pytest-focused.xml $extra
+
+      - name: Full test suite (pytest -ra)
+        run: |
+          set -eu
+          python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
+
+      - name: Verify skip allowlist & publish unresolved strict-xfail defect report
+        # Explicitly allows ONLY:
+        #   1. Live-provider smoke test (no external credentials on CI).
+        #   2. Empty UNFIXED_GATES harness artefact on branches where all 12
+        #      Issue #18 defects have been promoted to FIXED_GATES.
+        #   3. Known baseline fixture-collision bug in test_capabilities.py:53
+        #      (remove this allow entry once test_capabilities.py is fixed;
+        #      symlink read containment is actively verified by
+        #      tests/test_ci_reproducibility_contract.py).
+        env:
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+        run: |
+          set -eu
+          gate_flag=""
+          if [ "$RELEASE_GATE" = "1" ]; then
+            gate_flag="--fail-on-xfail"
+          fi
+          python scripts/ci_check_junit_gates.py pytest-full.xml \
+            --label "Full Suite (ubuntu-24.04, Python 3.11)" \
+            --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant*" \
+            --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+            --json-out ci-gate-report-full.json \
+            --github-annotations \
+            $gate_flag
+
+      - name: Upload JUnit XML and defect-gate reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pytest-reports-py3.11-ubuntu-24.04
+          path: |
+            pytest-focused.xml
+            pytest-full.xml
+            ci-gate-report-full.json
+          if-no-files-found: warn
+          retention-days: 14

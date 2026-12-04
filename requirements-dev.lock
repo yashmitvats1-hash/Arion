@@ -1,0 +1,45 @@
+# Hash-locked test and build dependencies for Arion CI (.github/workflows/ci.yml).
+#
+# WHY THIS FILE EXISTS
+#   `pyproject.toml` declares only version floors (`pytest>=8.0`, `setuptools>=68`).
+#   Without a lockfile, fresh installs drift across runs (observed live on
+#   2026-12-04: `packaging` drifted from 26.3 to 26.4). CI therefore installs
+#   exclusively from this file with:
+#
+#       python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-dev.lock
+#
+#   Any unpinned package, sdist fallback, or hash mismatch fails closed.
+#
+# SCOPE & HASH NOTE
+#   * Platform: Linux, CPython 3.11 ONLY (no macOS/Windows guarantee is claimed).
+#   * Pure-Python wheel hashes ONLY (`*-py3-none-any.whl`). Always pair with
+#     `--only-binary :all:` so pip never falls back to unhashed sdists or runs
+#     arbitrary build code from source archives.
+#   * `setuptools` is pinned because the project is installed afterwards with
+#     `pip install --editable . --no-deps --no-build-isolation` (Debian 12 stock
+#     venvs carry `setuptools==66.1.1 < 68` and no `wheel`).
+#   * `pip` is pinned so the installer itself is hash-verified.
+#   * Arion itself has zero runtime dependencies and is installed from the local
+#     checkout.
+#   * Verified via `pip download --require-hashes --no-deps` on 2026-12-04.
+#
+# HOW TO UPDATE
+#   1. Download the exact wheel with `pip download --only-binary :all: --no-deps --dest /tmp/w <pkg>==<ver>`.
+#   2. Compute sha256: `python -c "import hashlib,glob;[print(p,hashlib.sha256(open(p,'rb').read()).hexdigest()) for p in sorted(glob.glob('/tmp/w/*.whl'))]"`.
+#   3. Re-run `scripts/ci_platform_guard.py` and the full pytest suite.
+#   4. Never edit a hash without reviewing the upstream release.
+
+pip==26.3 \
+    --hash=sha256:f3b60b20ffaadd4415ed7957212a38ac63fa4c5fa375bd0f4a797777940fad13
+iniconfig==2.3.1 \
+    --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+packaging==26.3 \
+    --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+pluggy==1.7.0 \
+    --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+pygments==2.21.0 \
+    --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+pytest==9.2.0 \
+    --hash=sha256:07acdcf88ec174f907dc01af70bf52d49b014bbab03faeeade31c96b18c2e588
+setuptools==84.2.1 \
+    --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2

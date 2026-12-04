@@ -11,6 +11,8 @@ venv/
 .pytest_cache/
 .coverage
 htmlcov/
+pytest-*.xml
+ci-gate-report*.json
 
 # Runtime data (SQLite DB + event logs)
 arion_data/
