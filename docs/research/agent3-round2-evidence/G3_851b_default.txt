@@ -1,0 +1,70 @@
+xFF.FFxF.x..xF..x.FFFxF...FFFxF.xxxFFx..x...                             [100%]
+=================================== FAILURES ===================================
+__________ test_c01_all_required_skipped_mints_no_positive_knowledge ___________
+[XPASS(strict)] R2-01b: C01: an all-skipped task yields a completed episode, a 'prefer' and an 'achievable' belief
+______ test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row _______
+[XPASS(strict)] R2-01c: C01: the goal loop completes the goal and records a 'succeeded' strategy outcome
+____________ test_c01_false_achievement_does_not_survive_a_restart _____________
+[XPASS(strict)] R2-01e: C01: the false 'achievable' belief survives a restart
+_______ test_c01_subsequent_planning_retrieves_no_contradictory_guidance _______
+[XPASS(strict)] R2-01f: C01: later planning retrieves 'avoid' AND 'prefer' for the same resource
+__________ test_c02_some_required_skipped_claims_no_goal_achievement ___________
+[XPASS(strict)] R2-02b: C02: a partly skipped task yields a completed episode and a goal-level 'is achievable' lesson
+_________________ test_c04_denial_mints_no_positive_knowledge __________________
+[XPASS(strict)] R2-04d: C04: a denied mutation yields 'prefer' guidance and an 'achievable' belief
+__________________ test_c06_http_500_is_not_a_succeeded_step ___________________
+[XPASS(strict)] R2-06a: C06: an HTTP 500 with a well-shaped body is a SUCCEEDED step
+________________ test_c06_http_500_mints_no_positive_knowledge _________________
+[XPASS(strict)] R2-06b: C06: an HTTP 500 yields 'prefer' guidance and an 'achievable' belief
+_________________ test_c06_http_500_mints_no_permission_belief _________________
+
+make = <function make.<locals>._make at 0x7f5095d61a80>
+
+    def test_c06_http_500_mints_no_permission_belief(make):
+        e = make(http=True, caps=[http_500])
+        run_task_with_steps(e, "t_http", [http_step()], "fetch the data")
+>       assert not [s for s, _ in beliefs(e) if "not permitted by current policy" in s]
+E       assert not ["http.get/get on 'https://allowed.example/data' is not permitted by current policy"]
+
+tests/test_zzgate_G3.py:563: AssertionError
+_______________ test_c07_unverifiable_success_is_never_promoted ________________
+[XPASS(strict)] R2-07b: C07: an unverifiable success is promoted to 'prefer' and 'achievable'
+___________ test_c09_in_doubt_mutation_is_not_automatically_repeated ___________
+[XPASS(strict)] R2-09a: C09: an in-doubt non-idempotent mutation is automatically repeated after a crash
+_____________ test_c09_in_doubt_mutation_is_not_reported_completed _____________
+[XPASS(strict)] R2-09b: C09: the repeated in-doubt mutation is reported as a completed task, goal and 'succeeded' row
+________ test_c09_in_doubt_mutation_is_not_recorded_as_verified_success ________
+[XPASS(strict)] R2-09c: C09: the in-doubt mutation is recorded as a verified success ('recovered')
+_________________ test_c09_in_doubt_mints_no_permission_belief _________________
+
+make = <function make.<locals>._make at 0x7f5095d61b20>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-80/test_c09_in_doubt_mints_no_per0')
+
+    def test_c09_in_doubt_mints_no_permission_belief(make, tmp_path):
+        e, _, _ = _in_doubt(make, tmp_path)
+>       assert not [s for s, _ in beliefs(e) if "not permitted by current policy" in s]
+E       assert not ["filesystem.append/append on 'journal.txt' is not permitted by current policy"]
+
+tests/test_zzgate_G3.py:779: AssertionError
+__ test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource __
+[XPASS(strict)] R2-11b: C11: contaminated 'prefer' guidance re-targets a plan onto a resource authorization denies
+__ test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement __
+[XPASS(strict)] R2-11c: C11: a skip caused by contaminated guidance is recorded as a fresh achievement
+=========================== short test summary info ============================
+FAILED tests/test_zzgate_G3.py::test_c01_all_required_skipped_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row
+FAILED tests/test_zzgate_G3.py::test_c01_false_achievement_does_not_survive_a_restart
+FAILED tests/test_zzgate_G3.py::test_c01_subsequent_planning_retrieves_no_contradictory_guidance
+FAILED tests/test_zzgate_G3.py::test_c02_some_required_skipped_claims_no_goal_achievement
+FAILED tests/test_zzgate_G3.py::test_c04_denial_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c06_http_500_is_not_a_succeeded_step - [...
+FAILED tests/test_zzgate_G3.py::test_c06_http_500_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c06_http_500_mints_no_permission_belief
+FAILED tests/test_zzgate_G3.py::test_c07_unverifiable_success_is_never_promoted
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_automatically_repeated
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_reported_completed
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_recorded_as_verified_success
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mints_no_permission_belief
+FAILED tests/test_zzgate_G3.py::test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource
+FAILED tests/test_zzgate_G3.py::test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement
+16 failed, 16 passed, 12 xfailed in 6.22s

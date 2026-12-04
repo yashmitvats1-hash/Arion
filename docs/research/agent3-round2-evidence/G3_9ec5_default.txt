@@ -1,0 +1,10 @@
+xxx.FFxx.x..xx..x.xx.xx...xxxx..xxxxxx..x...                             [100%]
+=================================== FAILURES ===================================
+____________ test_c01_false_achievement_does_not_survive_a_restart _____________
+[XPASS(strict)] R2-01e: C01: the false 'achievable' belief survives a restart
+_______ test_c01_subsequent_planning_retrieves_no_contradictory_guidance _______
+[XPASS(strict)] R2-01f: C01: later planning retrieves 'avoid' AND 'prefer' for the same resource
+=========================== short test summary info ============================
+FAILED tests/test_zzgate_G3.py::test_c01_false_achievement_does_not_survive_a_restart
+FAILED tests/test_zzgate_G3.py::test_c01_subsequent_planning_retrieves_no_contradictory_guidance
+2 failed, 18 passed, 24 xfailed in 5.99s

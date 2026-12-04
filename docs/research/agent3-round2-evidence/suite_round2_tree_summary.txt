@@ -1,0 +1,8 @@
+# Full suite on arena/b359d664-arion with the Round 2.1 gate (local, no CI exists)
+command: .venv/bin/python -m pytest -p no:cacheprovider
+........................................................................ [ 99%]
+...........                                                              [100%]
+2071 passed, 2 skipped, 26 xfailed in 201.39s (0:03:21)
+FINAL_EXIT=0
+baseline at e7b78bb (Round 1): 2053 passed, 2 skipped in 200.32s, exit 0
+an earlier run of the same tree (before the final gate edit) took 203.10s with the same counts
