@@ -1,5 +1,5 @@
-=== FOCUSED SUITE (normal) ===
-xxxxxxxxxxxxxxxxxx..........                                             [100%]
+=== Focused Suite (normal mode) ===
+xxxxxxxxxxxxxxxxxxxxxxxxxx............                                   [100%]
 =========================== short test summary info ============================
 XFAIL tests/test_agent22_verification_contract.py::test_vf01_http_500_with_valid_json_body_must_not_verify_succeeded - VF-01 (Area A): HTTP 500 with valid JSON body passes schema_keys(['status','body']) and completes Goal/Episode
 XFAIL tests/test_agent22_verification_contract.py::test_vf02_http_503_must_fail_verify_and_retry_and_bare_302_must_not_complete - VF-02 (Area A): HTTP 503 passes _verify on attempt 1 (short-circuiting retry) and bare 302 completes
@@ -19,89 +19,19 @@ XFAIL tests/test_agent22_verification_contract.py::test_vf15_write_and_append_ve
 XFAIL tests/test_agent22_verification_contract.py::test_vf16_write_and_append_verified_must_reject_bool_sizes_truthy_strings_and_negative_prior_size - VF-16 (Area D/B): write_verified and append_verified accept bool as int (True == 1), truthy strings, and negative prior_size
 XFAIL tests/test_agent22_verification_contract.py::test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource - VF-17 (Area D): Read verification ignores mismatched observation path/action/capability, and PlanValidator records spec.name as capability
 XFAIL tests/test_agent22_verification_contract.py::test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified - VF-18 (Area D): Unsupported delete and model-proposed read for rename pass schema_keys(['content']) and complete Goal without effect
-10 passed, 18 xfailed in 3.46s
-FOCUSED_EXIT=0
+XFAIL tests/test_agent22_verification_contract.py::test_vf19_r21_c07_error_shaped_observation_without_ok_flag_must_not_verify_or_promote_knowledge - VF-19 (R21-C07 / Area C): Error-shaped observation {'error': ..., 'status': 404} without 'ok' passes non_empty (memory on/off) and schema_keys
+XFAIL tests/test_agent22_verification_contract.py::test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification - VF-20 (Area C): Error envelopes with ok=0, ok='false', success=False, or status='error' pass structural policies and strict `ok is False` gates
+XFAIL tests/test_agent22_verification_contract.py::test_vf21_unexpected_verification_parameters_must_fail_closed - VF-21 (Area B): validate_verification_spec and engine._verify silently accept and ignore unexpected constraints in verification.args
+XFAIL tests/test_agent22_verification_contract.py::test_vf22_malformed_stored_schema_keys_args_must_fail_closed_and_fence_mutations - VF-22 (Area B): Stored schema_keys with str keys iterates characters, and int keys crashes _verify() after mutation without recovery fence
+XFAIL tests/test_agent22_verification_contract.py::test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots - VF-23 (Area B/D): Unexpected retry exception leaves stale Attempt-1 observation on failed step, and stale cached reads pass schema_keys
+XFAIL tests/test_agent22_verification_contract.py::test_vf24_mutating_executor_must_not_self_verify_without_disk_effect - VF-24 (Area D): write_verified and append_verified trust executor self-report even when target file was never created on disk
+XFAIL tests/test_agent22_verification_contract.py::test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify - VF-25 (Area A): StdlibHttpTransport.get(resp.read(max_bytes + 1)) suppresses IncompleteRead on truncated Content-Length stream
+XFAIL tests/test_agent22_verification_contract.py::test_vf26_corrupted_equal_length_write_and_append_must_not_verify - VF-26 (Area D): write_verified and append_verified verify byte length only, passing when equal-length corrupted bytes are written
+12 passed, 26 xfailed in 5.18s
+FOCUSED_NORMAL_EXIT=0
 
-=== FOCUSED SUITE (--runxfail) ===
-FFFFFFFFFFFFFFFFFF..........                                             [100%]
-=================================== FAILURES ===================================
-______ test_vf01_http_500_with_valid_json_body_must_not_verify_succeeded _______
-tests/test_agent22_verification_contract.py:55: in test_vf01_http_500_with_valid_json_body_must_not_verify_succeeded
-    assert "verification.passed" not in res["verification_events"]
-E   AssertionError: assert 'verification.passed' not in ['verification.passed']
-_ test_vf02_http_503_must_fail_verify_and_retry_and_bare_302_must_not_complete _
-tests/test_agent22_verification_contract.py:67: in test_vf02_http_503_must_fail_verify_and_retry_and_bare_302_must_not_complete
-    assert res["transient_503_calls"] == 2, "retry_safe http.get must retry transient 503 on attempt 1"
-E   AssertionError: retry_safe http.get must retry transient 503 on attempt 1
-E   assert 1 == 2
-____ test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch _____
-tests/test_agent22_verification_contract.py:79: in test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity _
-tests/test_agent22_verification_contract.py:88: in test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity
-    assert res["returned_500_body_len"] <= res["configured_max_bytes"]
-E   assert 17 <= 16
-_______ test_vf05_http_timeouts_must_not_become_verified_goal_completion _______
-tests/test_agent22_verification_contract.py:98: in test_vf05_http_timeouts_must_not_become_verified_goal_completion
-    assert res["timeout_then_504_goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-___ test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error ___
-tests/test_agent22_verification_contract.py:110: in test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error
-    assert "timed out" in (res["case_a_step_error"] or "")
-E   AssertionError: assert 'timed out' in (('verification failed'))
-_______ test_vf07_non_finite_floats_must_be_rejected_before_verification _______
-tests/test_agent22_verification_contract.py:123: in test_vf07_non_finite_floats_must_be_rejected_before_verification
-    assert not res["persisted_nan"]
-E   assert not True
-_ test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification _
-tests/test_agent22_verification_contract.py:134: in test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded _
-tests/test_agent22_verification_contract.py:143: in test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf10_stored_mutating_plan_without_verification_must_fail_closed_before_execution _
-tests/test_agent22_verification_contract.py:152: in test_vf10_stored_mutating_plan_without_verification_must_fail_closed_before_execution
-    assert res["capability_invocations"] == 0
-E   assert 1 == 0
-_ test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound _
-tests/test_agent22_verification_contract.py:163: in test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound
-    assert not res["unknown_default_side_effect_committed"], "mutating step with unknown default_verification must be refused BEFORE executing"
-E   AssertionError: mutating step with unknown default_verification must be refused BEFORE executing
-E   assert not True
-_ test_vf12_error_shaped_observation_and_undeclared_mutation_non_empty_must_not_verify_succeeded _
-tests/test_agent22_verification_contract.py:175: in test_vf12_error_shaped_observation_and_undeclared_mutation_non_empty_must_not_verify_succeeded
-    assert res["step_status"] != "succeeded"
-E   AssertionError: assert 'succeeded' != 'succeeded'
-_ test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history _
-tests/test_agent22_verification_contract.py:185: in test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf14_capability_failure_must_not_verify_succeeded_via_substituted_action _
-tests/test_agent22_verification_contract.py:195: in test_vf14_capability_failure_must_not_verify_succeeded_via_substituted_action
-    assert res["cycle2_goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-____ test_vf15_write_and_append_verified_must_bind_declared_target_resource ____
-tests/test_agent22_verification_contract.py:206: in test_vf15_write_and_append_verified_must_bind_declared_target_resource
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf16_write_and_append_verified_must_reject_bool_sizes_truthy_strings_and_negative_prior_size _
-tests/test_agent22_verification_contract.py:215: in test_vf16_write_and_append_verified_must_reject_bool_sizes_truthy_strings_and_negative_prior_size
-    assert res["goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
-_ test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource _
-tests/test_agent22_verification_contract.py:224: in test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource
-    assert res["validator_recorded_capability"] == "filesystem.write"
-E   AssertionError: assert 'write' == 'filesystem.write'
-E     
-E     - filesystem.write
-E     + write
-____ test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified ____
-tests/test_agent22_verification_contract.py:234: in test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified
-    assert res["det_delete_goal_status"] != "completed"
-E   AssertionError: assert 'completed' != 'completed'
+=== Focused Suite (--runxfail mode, baseline vulnerability proof) ===
+FFFFFFFFFFFFFFFFFFFFFFFFFF............                                   [100%]
 =========================== short test summary info ============================
 FAILED tests/test_agent22_verification_contract.py::test_vf01_http_500_with_valid_json_body_must_not_verify_succeeded
 FAILED tests/test_agent22_verification_contract.py::test_vf02_http_503_must_fail_verify_and_retry_and_bare_302_must_not_complete
@@ -121,39 +51,48 @@ FAILED tests/test_agent22_verification_contract.py::test_vf15_write_and_append_v
 FAILED tests/test_agent22_verification_contract.py::test_vf16_write_and_append_verified_must_reject_bool_sizes_truthy_strings_and_negative_prior_size
 FAILED tests/test_agent22_verification_contract.py::test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource
 FAILED tests/test_agent22_verification_contract.py::test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified
-RUNXFAIL_EXIT=1
+FAILED tests/test_agent22_verification_contract.py::test_vf19_r21_c07_error_shaped_observation_without_ok_flag_must_not_verify_or_promote_knowledge
+FAILED tests/test_agent22_verification_contract.py::test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification
+FAILED tests/test_agent22_verification_contract.py::test_vf21_unexpected_verification_parameters_must_fail_closed
+FAILED tests/test_agent22_verification_contract.py::test_vf22_malformed_stored_schema_keys_args_must_fail_closed_and_fence_mutations
+FAILED tests/test_agent22_verification_contract.py::test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots
+FAILED tests/test_agent22_verification_contract.py::test_vf24_mutating_executor_must_not_self_verify_without_disk_effect
+FAILED tests/test_agent22_verification_contract.py::test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify
+FAILED tests/test_agent22_verification_contract.py::test_vf26_corrupted_equal_length_write_and_append_must_not_verify
+26 failed, 12 passed in 5.16s
+FOCUSED_RUNXFAIL_EXIT=1
 
-=== FULL REPOSITORY SUITE ===
-....sxxxxxxxxxxxxxxxxxx................................................. [  3%]
+=== Full Repository Suite ===
+....sxxxxxxxxxxxxxxxxxxxxxxxxxx......................................... [  3%]
 ........................................................................ [  6%]
 ........................................................................ [ 10%]
-.............................s.......................................... [ 13%]
+.......................................s................................ [ 13%]
 ........................................................................ [ 17%]
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 27%]
 ........................................................................ [ 30%]
 ........................................................................ [ 34%]
-....................xxxxxxxxxxxx........................................ [ 37%]
-........................................................................ [ 41%]
+..............................xxxxxxxxxxxx.............................. [ 37%]
+........................................................................ [ 40%]
 ........................................................................ [ 44%]
 ........................................................................ [ 47%]
 ........................................................................ [ 51%]
 ........................................................................ [ 54%]
-........................................................................ [ 58%]
+........................................................................ [ 57%]
 ........................................................................ [ 61%]
 ........................................................................ [ 64%]
 ........................................................................ [ 68%]
 ........................................................................ [ 71%]
-........................................................................ [ 75%]
+........................................................................ [ 74%]
 ........................................................................ [ 78%]
-........................................................................ [ 82%]
+........................................................................ [ 81%]
 ........................................................................ [ 85%]
 ........................................................................ [ 88%]
-........................................................................ [ 92%]
+........................................................................ [ 91%]
 ........................................................................ [ 95%]
-........................................................................ [ 99%]
-.................                                                        [100%]
+........................................................................ [ 98%]
+...........................                                              [100%]
 =========================== short test summary info ============================
 SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
 SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
@@ -175,6 +114,14 @@ XFAIL tests/test_agent22_verification_contract.py::test_vf15_write_and_append_ve
 XFAIL tests/test_agent22_verification_contract.py::test_vf16_write_and_append_verified_must_reject_bool_sizes_truthy_strings_and_negative_prior_size - VF-16 (Area D/B): write_verified and append_verified accept bool as int (True == 1), truthy strings, and negative prior_size
 XFAIL tests/test_agent22_verification_contract.py::test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource - VF-17 (Area D): Read verification ignores mismatched observation path/action/capability, and PlanValidator records spec.name as capability
 XFAIL tests/test_agent22_verification_contract.py::test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified - VF-18 (Area D): Unsupported delete and model-proposed read for rename pass schema_keys(['content']) and complete Goal without effect
+XFAIL tests/test_agent22_verification_contract.py::test_vf19_r21_c07_error_shaped_observation_without_ok_flag_must_not_verify_or_promote_knowledge - VF-19 (R21-C07 / Area C): Error-shaped observation {'error': ..., 'status': 404} without 'ok' passes non_empty (memory on/off) and schema_keys
+XFAIL tests/test_agent22_verification_contract.py::test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification - VF-20 (Area C): Error envelopes with ok=0, ok='false', success=False, or status='error' pass structural policies and strict `ok is False` gates
+XFAIL tests/test_agent22_verification_contract.py::test_vf21_unexpected_verification_parameters_must_fail_closed - VF-21 (Area B): validate_verification_spec and engine._verify silently accept and ignore unexpected constraints in verification.args
+XFAIL tests/test_agent22_verification_contract.py::test_vf22_malformed_stored_schema_keys_args_must_fail_closed_and_fence_mutations - VF-22 (Area B): Stored schema_keys with str keys iterates characters, and int keys crashes _verify() after mutation without recovery fence
+XFAIL tests/test_agent22_verification_contract.py::test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots - VF-23 (Area B/D): Unexpected retry exception leaves stale Attempt-1 observation on failed step, and stale cached reads pass schema_keys
+XFAIL tests/test_agent22_verification_contract.py::test_vf24_mutating_executor_must_not_self_verify_without_disk_effect - VF-24 (Area D): write_verified and append_verified trust executor self-report even when target file was never created on disk
+XFAIL tests/test_agent22_verification_contract.py::test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify - VF-25 (Area A): StdlibHttpTransport.get(resp.read(max_bytes + 1)) suppresses IncompleteRead on truncated Content-Length stream
+XFAIL tests/test_agent22_verification_contract.py::test_vf26_corrupted_equal_length_write_and_append_must_not_verify - VF-26 (Area D): write_verified and append_verified verify byte length only, passing when equal-length corrupted bytes are written
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F02-model-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F03-memory-skip] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
@@ -187,5 +134,5 @@ XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F0
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
 XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
-2073 passed, 2 skipped, 30 xfailed in 201.29s (0:03:21)
+2075 passed, 2 skipped, 38 xfailed in 208.06s (0:03:28)
 FULL_SUITE_EXIT=0

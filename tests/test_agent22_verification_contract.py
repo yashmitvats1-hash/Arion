@@ -1,25 +1,27 @@
-"""Agent 22 — Verification Contract Auditor: focused regression suite.
+"""Agent 22 — Verification Contract Auditor (Round 3): focused regression suite (38 tests).
 
 Structure:
-  1. Strict-xfail desired-invariant gates (VF-01 .. VF-18):
-     Each test asserts the REQUIRED verification contract across the four
-     mandated audit areas:
-       - Area A (VF-01..VF-04): HTTP success/failure status & transport bounds
-       - Area B (VF-05..VF-11): Timeouts, malformed responses, missing evidence,
-                                and unverifiable results
-       - Area C (VF-12..VF-14): No verification/goal success after capability failure
-       - Area D (VF-15..VF-18): Evidence bound to exact action, resource, and outcome
-     On baseline `main` (77dad38ed05e4992a471f86c205a626e96ab81a0), all 18 defects
+  1. Strict-xfail desired-invariant gates (VF-01 .. VF-26 — 26 defect gates):
+     Each test asserts the REQUIRED verification contract across all mandated
+     Round 3 verification audit areas:
+       - Area A (VF-01..VF-04, VF-25): HTTP status authority, redirects, transport bounds & interrupted reads
+       - Area B (VF-05..VF-11, VF-21..VF-23): Timeouts, malformed/empty/missing/unexpected verification params,
+         retry state & stale observation leakage, and unverifiable results
+       - Area C (VF-12..VF-14, VF-19..VF-20): R21-C07 error-shaped responses satisfying structural policies
+         and capability failure -> false verification/learning
+       - Area D (VF-15..VF-18, VF-24, VF-26): Action/target/parameter/postcondition binding and executor
+         self-verification without independent disk/content corroboration
+     On baseline `main` (77dad38ed05e4992a471f86c205a626e96ab81a0), all 26 defects
      reproduce so each gate XFAILs strictly (and FAILs under `--runxfail`).
-     When a fix closes a defect, `strict=True` turns XPASS into a suite failure so
-     the gate is promoted to an ordinary passing regression test.
+     When a fix closes a defect, `strict=True` turns XPASS into a visible gate transition
+     so the gate is promoted to an ordinary passing regression test.
 
-  2. Enforced verification-boundary controls (VC-01 .. VC-10):
+  2. Enforced verification-boundary controls (VC-01 .. VC-12 — 12 passing controls):
      Ordinary passing tests pinning verification invariants that ALREADY hold on
      `main` so candidate remediations cannot regress them.
 
 No production code in `arion/` is modified. All probes run offline against
-disposable `tmp_path` sandboxes using `FakeTransport` or local stubs.
+disposable `tmp_path` sandboxes or loopback `127.0.0.1` ephemeral sockets.
 """
 
 from __future__ import annotations
@@ -35,13 +37,14 @@ from arion.capabilities.filesystem import FilesystemReadCapability
 from arion.capabilities.http import FakeTransport, HttpGetCapability, HttpResponse, StdlibHttpTransport
 from arion.capabilities.observations import ObservationContractError, normalize_observation
 from arion.capabilities.registry import ActionSpec, CapabilityError
+from arion.intelligence.plan_schema import PlanSchemaValidationError, validate_verification_spec
 from arion.orchestration.authz import ApprovalOutcome, PendingApprovalHandler
 from arion.state.models import GoalStatus, PlanStep, StepStatus, TaskStatus, VerificationPolicy
 from scripts import audit_agent22_verification_matrix as matrix
 
 
 # ===========================================================================
-# Part 1: Strict-XFAIL Desired-Invariant Regression Gates (VF-01 .. VF-18)
+# Part 1: Strict-XFAIL Desired-Invariant Regression Gates (VF-01 .. VF-26)
 # ===========================================================================
 
 
@@ -235,8 +238,87 @@ def test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified(tmp_p
     assert res["model_rename_goal_status"] != "completed"
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-19 (R21-C07 / Area C): Error-shaped observation {'error': ..., 'status': 404} without 'ok' passes non_empty (memory on/off) and schema_keys",
+)
+def test_vf19_r21_c07_error_shaped_observation_without_ok_flag_must_not_verify_or_promote_knowledge(tmp_path: Path) -> None:
+    res = matrix.vf19_r21_c07_error_shaped_without_ok_flag(tmp_path)
+    assert res["mem_on_goal_status"] != "completed"
+    assert res["mem_off_task_status"] != "completed"
+    assert res["schema_keys_goal_status"] != "completed"
+    assert "prefer" not in res["mem_on_guidance_categories"]
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-20 (Area C): Error envelopes with ok=0, ok='false', success=False, or status='error' pass structural policies and strict `ok is False` gates",
+)
+def test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification(tmp_path: Path) -> None:
+    res = matrix.vf20_error_envelopes_falsy_ok_zero_and_success_false(tmp_path)
+    assert res["passed_variants"] == []
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-21 (Area B): validate_verification_spec and engine._verify silently accept and ignore unexpected constraints in verification.args",
+)
+def test_vf21_unexpected_verification_parameters_must_fail_closed(tmp_path: Path) -> None:
+    res = matrix.vf21_unexpected_verification_args_silently_ignored(tmp_path)
+    assert res["plan_schema_accepted_unexpected_args"] is False
+    assert res["goal_status"] != "completed"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-22 (Area B): Stored schema_keys with str keys iterates characters, and int keys crashes _verify() after mutation without recovery fence",
+)
+def test_vf22_malformed_stored_schema_keys_args_must_fail_closed_and_fence_mutations(tmp_path: Path) -> None:
+    res = matrix.vf22_malformed_schema_keys_args_string_pass_and_unfenced_mutation_crash(tmp_path)
+    assert res["string_keys_step_status"] != "succeeded"
+    assert res["int_keys_raised"] is None
+    assert res["non_idempotent_calls"] <= 1
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-23 (Area B/D): Unexpected retry exception leaves stale Attempt-1 observation on failed step, and stale cached reads pass schema_keys",
+)
+def test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots(tmp_path: Path) -> None:
+    res = matrix.vf23_stale_observation_retained_on_unexpected_retry_error_and_stale_read(tmp_path)
+    assert res["retry_failed_step_retained_stale_result"] is None
+    assert res["stale_cache_goal_status"] != "completed"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-24 (Area D): write_verified and append_verified trust executor self-report even when target file was never created on disk",
+)
+def test_vf24_mutating_executor_must_not_self_verify_without_disk_effect(tmp_path: Path) -> None:
+    res = matrix.vf24_executor_self_verifies_write_and_append_without_disk_effect(tmp_path)
+    assert res["goal_status"] != "completed"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-25 (Area A): StdlibHttpTransport.get(resp.read(max_bytes + 1)) suppresses IncompleteRead on truncated Content-Length stream",
+)
+def test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify(tmp_path: Path) -> None:
+    res = matrix.vf25_interrupted_http_stream_truncated_body_passes_verification(tmp_path)
+    assert res["goal_status"] != "completed"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="VF-26 (Area D): write_verified and append_verified verify byte length only, passing when equal-length corrupted bytes are written",
+)
+def test_vf26_corrupted_equal_length_write_and_append_must_not_verify(tmp_path: Path) -> None:
+    res = matrix.vf26_corrupted_same_length_write_and_append_pass_verification(tmp_path)
+    assert res["goal_status"] != "completed"
+
+
 # ===========================================================================
-# Part 2: Enforced Verification-Boundary Controls (VC-01 .. VC-10)
+# Part 2: Enforced Verification-Boundary Controls (VC-01 .. VC-12)
 # ===========================================================================
 
 
@@ -558,3 +640,57 @@ def test_vc10_filesystem_read_rejects_invalid_utf8_binary_before_verification(tm
     cap = FilesystemReadCapability(sb)
     with pytest.raises(CapabilityError, match="not a text file"):
         cap.execute("read", {"path": "binary.dat"})
+
+
+def test_vc11_valid_write_followed_by_append_verifies_and_persists_exact_bytes(tmp_path: Path) -> None:
+    """VC-11: Built-in filesystem.write + filesystem.append pass write_verified and append_verified cleanly."""
+    steps = [
+        PlanStep(
+            index=0,
+            intent="write header",
+            capability="filesystem.write",
+            action="write",
+            scope="filesystem:write",
+            params={"path": "journal.txt", "content": "HEADER\n", "overwrite": True},
+            verification=VerificationPolicy("write_verified"),
+        ),
+        PlanStep(
+            index=1,
+            intent="append entry",
+            capability="filesystem.append",
+            action="append",
+            scope="filesystem:write",
+            params={"path": "journal.txt", "content": "ENTRY_1\n"},
+            depends_on=[0],
+            verification=VerificationPolicy("append_verified"),
+        ),
+    ]
+    with closing(
+        matrix._build(
+            tmp_path,
+            planner=matrix.FixedPlanner(steps, {"filesystem.write", "filesystem.append"}),
+            policy=matrix._policy(write=True),
+        )
+    ) as engine:
+        goal = engine.submit_goal("write and append journal.txt")
+        final = engine.run_goal(goal.id)
+        task = matrix._last_task(engine, goal.id)
+        assert final.status == GoalStatus.COMPLETED
+        assert task.status == TaskStatus.COMPLETED
+        assert [s.status for s in task.steps] == [StepStatus.SUCCEEDED, StepStatus.SUCCEEDED]
+        assert (tmp_path / "sandbox" / "journal.txt").read_text(encoding="utf-8") == "HEADER\nENTRY_1\n"
+
+
+def test_vc12_plan_schema_rejects_unknown_policy_and_non_dict_or_non_string_keys_args() -> None:
+    """VC-12: validate_verification_spec fails closed on unknown policy, non-dict args, and non-string keys."""
+    with pytest.raises(PlanSchemaValidationError, match="invalid verification policy"):
+        validate_verification_spec("oracle_check", {})
+    with pytest.raises(PlanSchemaValidationError, match="invalid verification policy"):
+        validate_verification_spec(123, {})
+    with pytest.raises(PlanSchemaValidationError, match="verification args must be an object"):
+        validate_verification_spec("non_empty", ["not", "a", "dict"])
+    with pytest.raises(PlanSchemaValidationError, match="requires args.keys as a list of strings"):
+        validate_verification_spec("schema_keys", {"keys": [1, 2]})
+    with pytest.raises(PlanSchemaValidationError, match="requires args.keys as a list of strings"):
+        validate_verification_spec("schema_keys", {"keys": "not_a_list"})
+
