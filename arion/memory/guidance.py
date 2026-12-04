@@ -178,6 +178,47 @@ def _capability_action(episode: Episode) -> tuple[str | None, str | None]:
     return None, None
 
 
+_NON_SUCCESS_STEP_STATUSES = frozenset({
+    "skipped", "failed", "denied", "in_doubt", "unverifiable", "pending",
+    "running", "planned", "blocked",
+})
+
+
+def has_positive_success_evidence(episode: Episode) -> bool:
+    """R21-C11: re-derive positive evidence instead of trusting the label.
+
+    Episodes written before the round-2.2 promotion contract carry an outcome
+    label but no canonical ``verification["outcome"]``/``skipped_required``
+    evidence. A legacy "completed" episode can therefore describe a run in
+    which a required step was skipped or failed, and promoting ``prefer`` from
+    it would launder poisoned history into guidance.
+
+    Canonical episodes are trusted (they already passed the promotion gate
+    when they were recorded). Legacy episodes are revalidated against their own
+    recorded plan: every step must be SUCCEEDED and nothing may have failed.
+    Anything ambiguous (no plan, unknown status, non-success step) is treated
+    as NOT positive evidence - memory may under-claim, never over-claim.
+    """
+    verification = episode.verification or {}
+    if "outcome" in verification or "skipped_required" in verification:
+        return True  # canonical episode: the recording gate already decided
+    if verification.get("failed"):
+        return False
+    plan = episode.plan_summary or []
+    if not plan:
+        return False
+    statuses = [
+        str(step.get("status", "")).lower()
+        for step in plan
+        if isinstance(step, dict)
+    ]
+    if len(statuses) != len(plan):
+        return False
+    if not statuses or any(status != "succeeded" for status in statuses):
+        return False
+    return bool(verification.get("passed"))
+
+
 def build_guidance_for_episode(episode: Episode, reflection: Reflection | None = None) -> MemoryGuidance | None:
     """Deterministic mapping: episode (+reflection) -> one guidance entry."""
     cap, act = _capability_action(episode)
@@ -264,6 +305,11 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         verification = episode.verification or {}
         passed = verification.get("passed", []) or []
         unverifiable = verification.get("unverifiable", []) or []
+        # R21-C11: legacy episodes (recorded before the canonical contract)
+        # have to be revalidated against their own plan before they may teach
+        # anything positive.
+        if not has_positive_success_evidence(episode):
+            return None
         # Canonical outcome gate (round 2.2): success knowledge requires the
         # episode's own recorded outcome to be SUCCEEDED, at least one
         # verified execution, no unverifiable required step, and no required
