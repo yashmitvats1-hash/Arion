@@ -6,8 +6,11 @@ This evidence index accompanies `docs/coordination/agent-reports/agent-23-crash-
 
 - Prior Agent 23 test/report commit used for the baseline result: `5202524c95f6ca4775fb0e0da85797897901a69b`.
 - Production implementation under local baseline test: `77dad38ed05e4992a471f86c205a626e96ab81a0`.
-- Issue #45 listed PR #30: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`.
-- Issue #45 listed PR #31: `4346f1fa5223dbbed5c26e135fb01a17b38148c4`.
+- Issue #45 initially listed PR #30: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`.
+- Issue #45 initially listed PR #31: `4346f1fa5223dbbed5c26e135fb01a17b38148c4`.
+- PR #30 exact head tested in this retry: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`).
+- PR #31 exact head tested in this retry: `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` (base `77dad38ed05e4992a471f86c205a626e96ab81a0`).
+- Agent 23 test harness with import fingerprints and two-restart F10 assertion: `4205534804b1ad7e24955a5f6e4e3c17ade42db3`.
 - **Canonical candidate SHA: NOT DESIGNATED.** Neither PR head is treated as canonical.
 
 ## Local baseline execution
@@ -23,7 +26,14 @@ Environment: Linux sandbox, Python 3.11.2, pytest 9.2.0, `.venv`.
 
 Result at Agent 23 report/test commit `5202524c95f6ca4775fb0e0da85797897901a69b`, using implementation from baseline `77dad38ed05e4992a471f86c205a626e96ab81a0`: **2 passed, 3 strict xfailed**, exit 0. The xfails are both C08 entry paths and the replay-unsafe post-effect crash acceptance test. The xfails indicate reproduced baseline defects; they are not passes.
 
-The previously run candidate-archive results are pinned and described in the main report. No current canonical-tree test command was executed because there is no designated candidate SHA. No CI run is claimed.
+## Interim current-PR-head runs (not canonical)
+
+Environment: Linux, Python 3.11.2, pytest 9.2.0. Candidate refs were fetched from `refs/pull/{30,31}/head`, archived to temporary directories, and Agent 23 tests copied from commit `4205534`. `PYTHONPATH` pointed to each archive.
+
+- PR #30 `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`: 59 focused tests **57 passed, 2 xfailed**; forcing C08 yielded **2 failures**; post-effect F10 with import fingerprint and two restarts **1 passed**; recovery API unavailable **1 passed**.
+- PR #31 `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7`: focused suite **46 passed**; independent C08 forced contract **3 passed**; post-effect F10 with import fingerprint and two restarts **1 passed**; recovery API unavailable **1 passed**.
+
+Exact invocations and interpretation are in the main report. These are archived PR-head checks only. No current canonical-tree test command was executed because Agent 1 has not designated a canonical SHA. No CI run is claimed.
 
 ## GitHub publication fallback
 

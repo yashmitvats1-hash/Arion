@@ -13,7 +13,7 @@
 
 Issue #45 requires Agent 1 to publish the canonical integration branch and exact SHA before Agent 6 integrates compatible reliability changes. The assignment explicitly says not to merge PR #31 wholesale. At the time of this report, Issue #45 identifies the latest PR #30 and #31 heads but still names Agent 1's designation as the next immediate action; it does **not** designate a canonical branch/SHA. Therefore no test run is represented as validation of the canonical candidate.
 
-Issue #45 lists PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` and PR #31 at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. The issue says PR #30's production/tests trees are byte-identical to `3309d2cc4eb3da5e045891b411a125542179762c` with documentation-only changes, but Agent 23 has not independently verified those latest tree identities in this round. Neither PR head is the designated canonical candidate. Do not infer canonical validation from the earlier local results below.
+Issue #45 listed PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` and PR #31 at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. During this retry, PR #30 remained at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`); PR #31 advanced twice, and the tested snapshot was `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` (base `77dad38ed05e4992a471f86c205a626e96ab81a0`). These are interim PR heads, not the canonical candidate. Results below are pinned to those exact archived trees and the updated Agent 23 harness commit `4205534804b1ad7e24955a5f6e4e3c17ade42db3`.
 
 No production files were changed. No merge, rebase, or candidate transplant was performed. This report PR is left open and targets `coordination/30-agent-work-orders-2026-12-05`. The platform fixes the active branch name, so it cannot be renamed to the requested `agent-23/...` pattern; this unique Agent 23 report path and PR remain on the assigned active branch.
 
@@ -26,6 +26,47 @@ These results are preserved from the preceding review and are pinned only to the
 - Earlier PR #31 candidate `baa315b885c34e282ea4e8e450498d5459d59db6`: focused crash/recovery suite **46 passed**; revised independent C08 reproducer **3 passed** under `--runxfail`; hard-crash acceptance **1 passed** under `--runxfail`. This does not establish a run on `4346f1f` or on a canonical branch.
 
 The original detailed W0–W9 matrix and 25+ case inventory are in [`docs/agent_reports/AGENT_23_ROUND3_CRASH_RECOVERY.md`](../../agent_reports/AGENT_23_ROUND3_CRASH_RECOVERY.md). The reusable subprocess tests are `tests/test_agent23_concurrent_crash_review.py`, `tests/test_crash_recovery_at_least_once.py`, and `tests/test_agent23_recovery_registry_unavailable.py`.
+
+## Interim rerun on current PR heads — not canonical validation
+
+Environment: Linux sandbox, Python 3.11.2, pytest 9.2.0. Each candidate was read from an exact fetched review ref, extracted with `git archive` to a temporary tree, and run with `PYTHONPATH` set to that tree. The three Agent 23 tests were copied from harness commit `4205534` into the temporary candidate tree; temporary archives were removed afterward. These tests now write and assert the child import fingerprint and exact crash marker/exit. The F10 post-effect test continues through two independent restarts.
+
+### PR #30 head `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`
+
+- Crash/recovery focused suite (59 collected): **57 passed, 2 xfailed**. Files: `test_mutation_crash_integrity.py`, `test_mutation_recovery_invariant.py`, `test_f10_crash_recovery_verification.py`, `test_scheduler_restart.py`, `test_sqlite_durability_contract.py`, Agent 23 C08, and recovery-registry-unavailable.
+- Forced independent C08 (`--runxfail`): **2 failures**, both false task completion when the required step was never invoked. Both children wrote the expected archive-local import fingerprint and hit the intended hard-crash point.
+- Updated post-effect F10 acceptance (`--runxfail`): **1 passed**; fingerprint paths resolved inside the archive, marker persisted exactly once, first restart created one required recovery row, second restart did not dispatch again or report success.
+- Recovery API unavailable acceptance: **1 passed**.
+
+### PR #31 head `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7`
+
+- Focused candidate crash/recovery suite (46 collected): **46 passed**.
+- Independent C08 test (`--runxfail`): **3 passed**, including both dispatch entry points and the setup/crash precondition; child import fingerprints resolve inside the archived candidate.
+- Updated post-effect F10 acceptance (`--runxfail`): **1 passed**, including import fingerprint, persisted effect marker, and two restarts with no duplicate effect or success claim.
+- Recovery API unavailable acceptance: **1 passed**.
+
+Commands (run in each temporary archive; `PY` was `/home/user/Arion/.venv/bin/python`):
+
+```bash
+PYTHONPATH="$tmp" "$PY" -m pytest -o addopts='' -ra \
+  tests/test_mutation_crash_integrity.py \
+  tests/test_mutation_recovery_invariant.py \
+  tests/test_f10_crash_recovery_verification.py \
+  tests/test_scheduler_restart.py tests/test_sqlite_durability_contract.py \
+  tests/test_agent23_concurrent_crash_review.py \
+  tests/test_agent23_recovery_registry_unavailable.py
+PYTHONPATH="$tmp" "$PY" -m pytest -o addopts='' -ra \
+  tests/test_r22_c08_interrupted_steps.py \
+  tests/test_persistence_crash_consistency.py \
+  tests/test_task_lifecycle_fencing.py tests/test_recovery_fencing.py \
+  tests/test_false_success_regression.py
+PYTHONPATH="$tmp" "$PY" -m pytest -o addopts='' -ra --runxfail \
+  tests/test_agent23_concurrent_crash_review.py
+PYTHONPATH="$tmp" "$PY" -m pytest -o addopts='' -ra --runxfail \
+  tests/test_crash_recovery_at_least_once.py
+```
+
+The command lists are the focused checks, not a full suite. PR #30 is still a C08 failure; PR #31 passed these focused checks at the tested SHA. **Neither result satisfies Issue #45's canonical-candidate gate, and no GitHub Actions run was observed.**
 
 ## Required validation after Agent 1 publishes the candidate
 
@@ -41,8 +82,9 @@ Once the canonical branch and immutable SHA are designated, Agent 23 will record
 ## Current disposition
 
 **NOT RUN:** canonical-candidate W0–W9/C08/F10 validation.
-**BLOCKER:** Agent 1's canonical branch and exact SHA are not yet designated in Issue #45.
-**Next action:** upon designation, refresh the repository and run the acceptance matrix against that exact SHA; publish an incremental report and evidence in this Agent 23 PR and update Issue #32 directly.
+**INTERIM:** latest fetched PR #30 and PR #31 heads were tested at the exact SHAs above; PR #30 C08 remains reproduced, and PR #31's tested focused paths pass.
+**BLOCKER:** Agent 1's canonical branch and exact SHA are still not designated in Issue #45.
+**Next action:** upon designation, refresh the repository and run the acceptance matrix against that exact SHA; publish an incremental report and evidence in this Agent 23 PR and retry updating Issue #32 directly.
 **Safety boundary:** no exactly-once claim, no production edit, no merge/release verdict.
 
 ## Publication record
