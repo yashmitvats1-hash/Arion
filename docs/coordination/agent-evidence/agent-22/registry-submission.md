@@ -9,10 +9,15 @@
 - **Branch:** `arena/c1c7c4b5-arion` (open report PR [#57](https://github.com/yashmitvats1-hash/Arion/pull/57) targeting `coordination/30-agent-work-orders-2026-12-05`; kept open and unmerged)
 - **PR Conversation Submission URLs (Rule 6 / Issue #61):**
   - Issue #45 entry: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106`
-  - Issue #61 Round 4 update: posted directly in PR #57 conversation (and recorded below if Issue #61 returns `HTTP 403`)
+  - Issue #61 Round 4 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7436605127`
+- **Report Commit SHAs:**
+  - `8ad8db2e2b7a28933f4240872f0f0468d87d1e89` (Initial 30-agent report)
+  - `beb7fdea944d921a282d40dfe150c6cf5eb75304` / `7fdb1b95e0a15a7bd3532f150da47b234268ddb1` (Issue #45 report & 4-head matrix)
+  - `86024b098bfc56343e56d115140481aea3657aa1` (Issue #61 Round 4 standalone patches, 58-gate ordinary pytest suite & PR #62 candidate validation)
 - **Issue Comment Permission Record:**
   - `POST repos/yashmitvats1-hash/Arion/issues/32/comments` -> `HTTP 403: Resource not accessible by integration`
   - `POST repos/yashmitvats1-hash/Arion/issues/45/comments` -> `HTTP 403: Resource not accessible by integration`
+  - `POST repos/yashmitvats1-hash/Arion/issues/61/comments` -> `HTTP 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`
 - **Tested Source SHAs (Local Linux x86_64 / CPython 3.11.2 / pytest 9.2.0 — `0` GitHub Actions runs exist):**
   - `main`: `77dad38ed05e4992a471f86c205a626e96ab81a0` -> `24 passed, 34 failed` (`exit 1`); 38-case audit `3 PASS / 33 FP / 2 FN`
   - `PR #30`: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` -> `18 passed, 40 failed` (`exit 1`); 38-case audit `21 PASS / 17 FP / 0 FN`
