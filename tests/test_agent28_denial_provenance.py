@@ -1,9 +1,6 @@
 """Execution error text must not impersonate an authorization decision."""
 import copy
-import importlib.util
 from types import SimpleNamespace
-
-import pytest
 
 from arion.bootstrap import build_engine
 from arion.capabilities.registry import ActionSpec, CapabilityError
@@ -38,8 +35,6 @@ class FixedPlanner:
         return {"agent28.fail"}
 
 
-@pytest.mark.xfail(importlib.util.find_spec("arion.state.outcome") is not None,
-                   strict=True, reason="candidate outcome contract misclassifies execution error as denial")
 def test_execution_error_containing_denial_words_is_not_authorization(tmp_path):
     sandbox = tmp_path / "sandbox"
     sandbox.mkdir()
