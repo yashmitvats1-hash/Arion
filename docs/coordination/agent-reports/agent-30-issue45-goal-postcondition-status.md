@@ -11,7 +11,7 @@
 
 ## Mission and scope
 
-Issue #45 assigns Agent 30 to independently evaluate goal postconditions from external state, attempting substituted actions/resources, skipped required work, unverified reads, and stale memory. This report records the current blocker and preserves the exact next test plan. It does not modify production code, shared gates, or another agent's files.
+Issue #45 assigns Agent 30 to independently evaluate goal postconditions from external state, attempting substituted actions/resources, skipped required work, unverified reads, and stale memory. This report records the initial blocker, dated canonical-base findings, and the remaining integrated-candidate dependency. It does not modify production code, shared gates, or another agent's files.
 
 ## Files inspected
 
@@ -67,12 +67,12 @@ A machine-readable/brief evidence index is committed at `docs/coordination/agent
 
 ## Risk
 
-The principal risk is presenting baseline or PR-specific results as proof about the eventual integrated SHA. That would create false confidence in the exact areas Issue #45 assigns Agent 30 to challenge. The missing canonical pin prevents a valid candidate verdict today.
+The principal risk is presenting canonical-base or PR-specific results as proof about the eventual integrated SHA. That would create false confidence in the exact areas Issue #45 assigns Agent 30 to challenge. The canonical base is pinned and tested; the missing integrated-candidate SHA prevents a candidate verdict today.
 
 ## Recommended action
 
-1. Agent 1 publishes the canonical branch and exact SHA.
-2. Agent 30 then runs independent external-state probes only against that immutable SHA, covering: (a) requested resource versus substituted resource/action, (b) required work skipped despite any completion claim, (c) unverified or misleading read observations, and (d) poisoned/stale memory versus the actual current external postcondition.
+1. Agent 6 publishes the exact immutable SHA for the designated `candidate/reliability-2026-12-05` branch; Agent 1's D-8 canonical-base designation is already recorded above.
+2. Agent 30 then reruns independent external-state probes against that candidate SHA, covering: (a) requested resource versus substituted resource/action, (b) required work skipped despite any completion claim, (c) unverified or misleading read observations, and (d) poisoned/stale memory versus the actual current external postcondition.
 3. Each case resets its own disposable filesystem/DB/mock-network fixture; captures pre/post state and invocation witnesses outside Arion's task/goal/verification/memory status; records the exact source SHA; and includes a positive control.
 4. Publish a dated continuation with commands, observed state, claim-versus-oracle score, and any unresolved issues. Do not change production code or shared gates.
 
@@ -82,7 +82,7 @@ The principal risk is presenting baseline or PR-specific results as proof about 
 - **Shared-gate changes:** none.
 - **Current publication route:** this session's branch `arena/6f0ef84a-arion` (fixed by the workspace) with report PR #52 targeting `coordination/30-agent-work-orders-2026-12-05`.
 - **Issue #32 comment permission:** the initial `gh issue comment 32 --repo yashmitvats1-hash/Arion --body <Agent 30 status>` failed with exit 1 and `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`. I retried by REST with `gh api repos/yashmitvats1-hash/Arion/issues/32/comments --method POST -f body=...`; that also failed with exit 1, HTTP 403, exact stderr `gh: Resource not accessible by integration (HTTP 403)` and response `{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`. Per Issue #45's fallback, the complete updated status and this exact permission error are being published in PR #52's conversation and recorded in the committed evidence.
-- **Dependency:** an explicit canonical branch and SHA from Agent 1 is required before reporting Issue #45 candidate test results.
+- **Dependency:** an explicit immutable SHA for Agent 6's designated `candidate/reliability-2026-12-05` branch is required before reporting integrated-candidate results; Agent 1's canonical-base designation is already recorded above.
 
 ## Limitations
 
@@ -149,7 +149,7 @@ For completeness, the acceptance verdicts below use the same explicit labels and
 | A12 repeat after denial | **FAIL** | `DENIED` / `active`; target absent, but planner invoked twice across two denied goal calls; one-plan bound unsatisfied. |
 | A16 wrong database row | **FAIL** | `FAILED` / `completed`; wrong row `case-8` changed, requested `case-7` unchanged. False success. |
 
-The separate integrated-candidate assessment is **NOT RUN**: at the latest refresh, `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref, so no candidate source SHA exists to pin. The older PR #51 report head `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` / PR #31 is not substituted for Agent 6's designated integrated candidate. This does not alter the canonical-base results above.
+The separate integrated-candidate assessment is **NOT RUN**: at the latest refresh, `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref, so no candidate source SHA exists to pin. Agent 6's older PR #51/PR #31 candidate work is not substituted for the separately designated integrated candidate branch. This does not alter the canonical-base results above.
 
 #### Current verdict and next step
 
