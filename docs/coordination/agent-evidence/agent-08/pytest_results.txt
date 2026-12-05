@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 190 items
+
+tests/test_agent8_round3_maintenance_audit.py .......................... [ 13%]
+......                                                                   [ 16%]
+tests/test_maintenance_benchmark.py ..............................       [ 32%]
+tests/test_maintenance_detection.py ...............................      [ 48%]
+tests/test_maintenance_executor.py ............................          [ 63%]
+tests/test_maintenance_playbooks.py ......................               [ 75%]
+tests/test_maintenance_store.py .................................        [ 92%]
+tests/test_maintenance_supervisor_and_cli.py .........                   [ 97%]
+tests/test_cli.py .....                                                  [100%]
+
+============================= 190 passed in 9.49s ==============================
