@@ -1,22 +1,27 @@
-# ADR-066 — Safe self-improvement boundary: Arion proposes, evidence decides, a human approves
+# ADR (number PENDING) — Safe self-improvement boundary: Arion proposes, evidence decides, a human approves
 
-- **Status:** Proposed — DESIGN ONLY.
-- **Numbering (Round 3, resolved 2026-12-04):** this record was
-  numbered ADR-064 on branch `arena/39a8d010-arion`; three branches then claimed
-  064 simultaneously (in-doubt mutation fencing — Approved & implemented, PR #25
-  lineage; resource governor — Proposed with reference implementation landed,
-  PR #29; this boundary ADR — design only). Renumbered to **ADR-066**, yielding
-  064 to the implemented record and 065 to the landed-implementation record;
-  final allocation is the coordinator's at merge time (recommended: 064=A6
-  in-doubt, 065=A11 governor, 066=this). Gaps formerly cited as G1–G10 are
-  renamed **GAP-01–GAP-10** to end the collision with evaluation gates G0–G6.
-  Round-3 re-verification: `docs/agent9-round3-self-improvement-audit.md`. No source, test, dependency, or
-  configuration change accompanies this ADR or the document package it
-  summarizes. Implementation sequencing begins only on operator ruling
-  (SI-0 entry, Doc 2 §8).
+- **Status:** Proposed — DESIGN ONLY. No number assigned.
+- **Number:** **PENDING — requested from Agent 1 (central ADR allocator).** This
+  record does not assign itself a number. History: the author self-chose 064
+  (Round 3 draft, colliding with the in-doubt fencing record on PR #30 and the
+  governor record on PR #29), then 066 (Round 3, 2026-12-04). Both self-chosen
+  numbers are **withdrawn on 2026-12-05** under the 30-agent order ("correct the
+  ADR title/number discrepancy through the central allocator, not by inventing a
+  number"). The file name, title and internal references now carry the
+  `PENDING` placeholder; the convention matches `ADR-PENDING-resource-governor-budgeting.md`
+  on PR #29. Current allocations observed on the candidate heads are recorded in
+  `docs/agent9-round3-self-improvement-audit.md` (dated correction, 2026-12-05).
+  Gaps formerly cited as G1–G10 are renamed **GAP-01–GAP-10** to end the
+  collision with evaluation gates G0–G6. No source, test, dependency, or
+  configuration change accompanies this ADR. Implementation sequencing begins only
+  on operator ruling (SI-0 entry, Doc 2 §8).
+- **Round-30 review:** `docs/self-improvement/08-reliability-round-review.md`
+  (2026-12-05) — records two corrections to the decision basis: the
+  "no code-write path" premise is configuration-dependent, not structural, and
+  Decision D1 is amended accordingly (see that document §2).
 - **Deciders:** Arena AI (engineering agent — Agent 9 mission, author);
   human operator (pending ruling).
-- **Baseline:** `8e490ef` (merge PR #15, `main`). Suite at baseline:
+- **Baseline (Round 1, historical):** `8e490ef` (merge PR #15, `main`). Suite at baseline:
   **2055 collected, 2053 passed, 2 skipped, 0 failed, exit 0** (two
   independent runs; wall ≈ 222 s on the audit machine; env fingerprint
   recorded in `docs/self-improvement/02-self-improvement-pipeline.md` §7.4).
@@ -48,14 +53,19 @@
 The mission asks whether Arion can safely improve its own software. The audit
 (`01-workflow-audit.md`) establishes three facts that shape the entire design:
 
-1. **The runtime already cannot rewrite itself.** There is no code-write
-   path (the only mutating capabilities are sandbox-confined and DENIED by
-   the default policy: `allowed_scopes={"filesystem:read", "git:read"}`),
-   no VCS-write path (`git.log` reads `.git` metadata; no
-   commit/branch/checkout/push/shell), and no execution path (no subprocess,
-   no shell, anywhere in `arion/`). Self-improvement therefore cannot be a
-   runtime capability, and the dangerous authority the mission forbids does
-   not exist to be granted.
+1. **The runtime cannot rewrite itself under the default policy.** The only
+   mutating capabilities are DENIED by the default policy
+   (`allowed_scopes={"filesystem:read", "git:read"}`); there is no VCS-write
+   path (`git.log` reads `.git` metadata; no commit/branch/checkout/push/shell)
+   and no execution path (no subprocess, no shell, anywhere in `arion/`).
+   **Correction (2026-12-05, Round-30 Agent 9 review):** this is
+   *configuration-dependent*, not structural. The mutating capabilities are
+   registered against the checkout root (`arion/interfaces/cli.py` passes
+   `sandbox_root=repo root`) and carry no protected-path list, so an operator
+   policy that grants `filesystem:write` and clears the default `risk_deny={"high"}`
+   lets the runtime write into `arion/**`, `.git/hooks/*` and `.github/**`.
+   See `docs/self-improvement/08-reliability-round-review.md` §3 (reproduced on
+   `main`, `pr/29`, `pr/30`, `pr/31`, Agent 3 and Agent 27 branches).
 2. **A governed proposal channel already exists — for memory.** Reflection,
    guidance, and strategy learning implement exactly the required shape:
    bounded, schema-validated, provenance-carrying proposals that are
@@ -98,8 +108,17 @@ artifacts. The dev-time plane (proposed `tools/`) generates, validates,
 baselines, experiments, and evaluates. The git/human plane is the only plane
 that can change `main`. Four roles — generator, runner, evaluator,
 approver/deployer — never overlap on one proposal (Doc 2 §1). The runtime
-gains **no** new capability, scope, or write path; this is structural, not
-policy: there is no tool in the runtime that could apply a patch.
+gains **no** new capability, scope, or write path, and no tool in the runtime
+applies a patch. **Amended 2026-12-05:** the statement that the runtime could
+never change its own source is *not* structural. Existing `filesystem.write` and
+`filesystem.append` are registered against the checkout root with no
+protected-path deny, so their safety depends on policy configuration. Decision
+D1 therefore carries a precondition: **R-SI-1** (a non-configurable
+protected-path deny for `arion/`, `tests/`, `scripts/`, `.github/`, `.git/`,
+`pyproject.toml`, lock files and the policy/authorization modules, enforced in
+the capability layer independent of `ResourcePolicy`) must land, with
+reproduction tests, before any SI-stage component runs against a tree the
+runtime can write to. Owner: Agent 6 (production); design: Agent 9 (Doc 08).
 
 ### D2 — Three change tiers with a contract-tested frozen registry
 

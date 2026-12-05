@@ -261,9 +261,10 @@ authority, new dependencies, or production telemetry Arion does not have.
 ### 7.3 Audit verdict
 
 The repository is *unusually well-prepared* for a governed self-improvement
-pipeline, for three reasons: (1) the runtime already has no code-write path,
-so proposals must exit the runtime — the dangerous capability surface simply
-does not exist to be misused; (2) the approval/verification/fencing machinery
+pipeline, for three reasons: (1) the runtime's default policy grants no code-write
+path, so proposals should exit the runtime — **[Round-30 correction: "does not
+exist" is withdrawn; the file-write capability exists and its protection is
+configuration-only; see `08-reliability-round-review.md` §3]**; (2) the approval/verification/fencing machinery
 provides battle-tested governance patterns to mirror; (3) the evidence culture
 (re-measure claims, source-level contract tests, suite-green DoD) is exactly
 the cultural substrate anti-gaming defenses require. What is missing is

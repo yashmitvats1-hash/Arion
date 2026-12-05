@@ -203,7 +203,7 @@ approval precedent is per-(task, step, fingerprint), ADR-018).
   (proposal.json, patch, baseline manifest, evaluation report). If the PR
   head no longer matches the bound patch hash at merge time, the approval is
   void and must be re-issued (ADR-044 compatibility-fencing pattern). This
-  is what makes "approve then sneak a change in" structurally impossible.
+  is designed to make "approve then sneak a change in" impossible. **Round-30 note (2026-12-05):** this is a design requirement, not a present control. No head implements the merge-time hash check; it holds only if the future merge path enforces it (`08-reliability-round-review.md` §4, T2).
 - **Provenance:** decision_actor, actor chain, timestamp, reason code, and
   the report id are recorded; the audit trail gets an additive event kind
   (`improvement.approved` / `improvement.denied` / `improvement.expired`).
@@ -274,4 +274,4 @@ Rate limits (frozen defaults, tighten on trust events):
 | Do not push to main | §2.1 (no pipeline push identity; human merge), §3.3 (revert is human), Doc 2 §6.1 (local branches only) |
 | Do not merge into production | §2.1, §4.4 L4 ceiling (docs-only fast-lane still human-merged), Doc 3 §3 (`DEPLOYED` owner = human) |
 | Do not weaken security controls | T0 frozen registry (Doc 2 §5) + V2/V4/V6/V7/V8 intake rules + G4 + contract tests; §4.6 (approval grants no authority); security triggers T-4 roll back immediately without review |
-| No unrestricted self-rewrite authority | runtime has no code/VCS/exec path (Doc 1 §2.2) and gains none; four-role separation (Doc 2 §1); §4.1 agent actors can never approve; §4.3 expiry fails closed; §4.4 rate limits + trust ledger; hash-bound one-shot approvals (§4.2) |
+| No unrestricted self-rewrite authority | runtime has no VCS/exec path (Doc 1 §2.2) and gains none; **file-write boundary is configuration-only until R-SI-1 (`08` §3);** four-role separation (Doc 2 §1); §4.1 agent actors can never approve; §4.3 expiry fails closed; §4.4 rate limits + trust ledger; hash-bound one-shot approvals (§4.2) |

@@ -12,12 +12,16 @@ yet; the roadmap in §8 sequences the implementation.
 
 ## 0. Bottom line
 
-Arion can safely improve its own software because **it already cannot do the
-dangerous part**: the runtime has no code-write path, no VCS-write path, and
-no execution path (Doc 1 §2.2). The design therefore does not need to *revoke*
-any self-rewrite authority — it needs to *build the measurement and approval
-machinery around a proposal channel* that exits the runtime as data and
-re-enters the codebase only through git, gates, and a human merge.
+**Round-30 correction (2026-12-05):** the original sentence here ("Arion can
+safely improve its own software because it already cannot do the dangerous
+part") is withdrawn. The runtime has no VCS-write and no execution path, but
+its mutating file capabilities depend on policy configuration for their
+boundary: they reach the checkout root with no protected-path deny. Reproduced
+on `main`, PR #29, PR #30, PR #31 and the Agent 3 branch (`08-reliability-round-review.md` §3).
+The design still builds the measurement and approval machinery around a proposal
+channel that exits the runtime as data and re-enters the codebase only through
+git, gates, and a human merge — but the runtime-side precondition **R-SI-1**
+(non-configurable protected-path deny) must land first.
 
 The governing shape is inherited from the two invariants the codebase already
 enforces:
@@ -540,4 +544,4 @@ E19, E20**. E01 and E06 unblock precise measurement for everything after them.
 | Do not push to main | Pipeline holds no push rights (§6.1); deploy is human-created PR + human merge (Doc 6 §2); validator rule V12 blocks self-advancement |
 | Do not merge into production | No auto-merge at any trust level for runtime code (L4 ceiling, §8 SI-4); merge authority is human-only by construction |
 | Do not weaken security controls | T0 frozen registry (§5) enforced at intake (V2) *and* by contract test; V4/V6/V7/V8 block test-weakening, forbidden imports, surface expansion, authority-vocabulary changes; gaming suite (Doc 4 §3) polices measurement integrity |
-| No unrestricted self-rewrite authority | The runtime has no code-write/VCS/execution capability (Doc 1 §2.2) and gains none; the dev-time generator writes only `proposals/` data; four-role separation (§1); expiry-fails-closed; one-decision-once fencing (Doc 3 §4) |
+| No unrestricted self-rewrite authority | The runtime has no VCS/execution capability (Doc 1 §2.2) and gains none; **its file-write capabilities are boundary-unprotected under permissive policy (`08` §3; R-SI-1 open);** the dev-time generator writes only `proposals/` data; four-role separation (§1); expiry-fails-closed; one-decision-once fencing (Doc 3 §4) |

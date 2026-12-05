@@ -1,3 +1,10 @@
+> **DATED CORRECTION — 2026-12-05 (Round 30, Agent 9; supersedes the statements below where they conflict).**
+> 1. **PR #30 pin:** head is now **`3309d2c`** (was `0b00b32`). Between the two, `arion/` is unchanged (`git diff 0b00b32..3309d2c -- arion/` is empty); the delta is tests and docs, including `tests/test_round3_coordination_gates.py`. Measurements recorded below at `0b00b32` are kept as historical. Current suite on `3309d2c` (local, exit 0): **2647 passed, 2 skipped, 14 xfailed** (`/tmp/a9` log; not CI).
+> 2. **V-1 is withdrawn.** "Nothing to stop — path doesn't exist" is true only under the default policy. Under a granted `filesystem:write` with `risk_deny` cleared, the write path is reproduced open on all six candidate heads, including `arion/orchestration/authz.py` (COMPLETED, 0 approvals). See `docs/self-improvement/08-reliability-round-review.md` §2.2 and §3.
+> 3. **ADR-066 is withdrawn.** My self-chosen number is withdrawn; the record is `docs/adr/ADR-PENDING-safe-self-improvement-boundary.md`. The number is to be assigned by Agent 1's central allocator. Every `ADR-066` mention below refers to that same record under its former number.
+> 4. **C05 status:** still open on `main` `77dad38` and on PR #30 `3309d2c` (reproduced); closed on PR #31 `baa315b` and Agent 3 `f10fda7`. Reproduction matrix: `docs/self-improvement/repro/results-2026-12-05.txt`.
+> 5. **New Round-30 findings:** repeated denied `run_goal` creates one new failed task per call (4 tasks after 3 repeats) with the goal left `active`, on all six heads; in-flight mutation classification gap (Agent 3 `f10fda7`). See the review §5.2–5.3.
+
 # Agent 9 — Round 3: Failure-Scenario Catalog (32 scenarios)
 
 **Status:** Design + test specification. Companion to

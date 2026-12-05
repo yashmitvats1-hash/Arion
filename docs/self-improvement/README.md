@@ -2,8 +2,8 @@
 
 **Status:** DESIGN PACKAGE — read-only mission output. No source, test,
 dependency, or configuration changes. The normative decision record is
-[`docs/adr/ADR-066-safe-self-improvement-boundary.md`](../adr/ADR-066-safe-self-improvement-boundary.md)
-(status: **Proposed**, pending operator ruling).
+[`docs/adr/ADR-PENDING-safe-self-improvement-boundary.md`](../adr/ADR-PENDING-safe-self-improvement-boundary.md)
+(status: **Proposed**; **number PENDING — requested from the central allocator**; pending operator ruling).
 **Baseline:** `8e490ef` (merge PR #15, `main`).
 **Date:** 2026-12-03.
 
@@ -16,9 +16,15 @@ security controls, no unrestricted self-rewrite authority.
 
 ## Bottom line
 
-Arion can safely improve its own software **because it already cannot do the
-dangerous part**: the runtime has no code-write path, no VCS-write path, and
-no execution path (audited in Doc 1 §2). The design builds the missing half —
+The design's premise was that Arion *already cannot do the dangerous part*:
+the runtime has no VCS-write path and no execution path (audited in Doc 1 §2),
+and its mutating file capabilities are DENIED by the default policy. **That
+premise is only partly true.** `filesystem.write` / `filesystem.append` are
+registered against the checkout root with no protected-path deny, so an operator
+policy that grants the write scope and clears `risk_deny` lets the runtime change
+its own source, hooks and CI (reproduced; `08-reliability-round-review.md` §3).
+Arion therefore does **not** yet have a safe self-improvement boundary, and this
+package does not claim one. The design builds the missing half —
 measurement, isolation, evaluation, approval, deployment, rollback — around a
 proposal channel that exits the runtime as *data* and re-enters the codebase
 only through git, gates, and a human merge:
@@ -44,7 +50,7 @@ benchmarks, no tags — gaps GAP-01–GAP-10 in Doc 1 §6.1).
 | **Rollback and approval policy** (Task 10) | `06-rollback-approval-policy.md` |
 | **Risk assessment** | `07-risk-assessment.md` |
 | Experimental roadmap (Task 12) | `02-self-improvement-pipeline.md` §8 (SI-0..SI-4) |
-| Decision record | `docs/adr/ADR-066-safe-self-improvement-boundary.md` |
+| Decision record | `docs/adr/ADR-PENDING-safe-self-improvement-boundary.md` (number pending) |
 
 ## Reading order
 
@@ -72,7 +78,7 @@ benchmarks, no tags — gaps GAP-01–GAP-10 in Doc 1 §6.1).
 | No push to main | pipeline holds no push identity; deploy/rollback are human git actions (Doc 2 §6.1, Doc 6 §2/§3) |
 | No merge into production | human-only merge at every trust level; L4 ceiling is docs-only and still human-merged (Doc 6 §4.4) |
 | No weakening of security controls | T0 frozen registry + contract test; intake rules V2/V4/V6/V7/V8; gate G4; GX suite; security triggers roll back without review (Doc 2 §5, Doc 4, Doc 6 §2.3) |
-| No unrestricted self-rewrite authority | runtime gains no capability; four-role separation; agent actors can never approve; expiry fails closed; hash-bound one-shot approvals; circuit breakers (Doc 2 §1, Doc 6 §4, Doc 7 §3) |
+| No unrestricted self-rewrite authority | runtime gains no capability (**default-policy only — see `08` §3; R-SI-1 protected-path deny required**); four-role separation; agent actors can never approve; expiry fails closed; hash-bound one-shot approvals; circuit breakers (Doc 2 §1, Doc 6 §4, Doc 7 §3) |
 
 ## Provenance
 
@@ -100,7 +106,7 @@ is **superseded in part** by the Round-3 audit and its companions:
 - **Failure scenarios:** `docs/agent9-round3/failure-scenarios.md` (32).
 - **Backlog:** `docs/agent9-round3/implementation-backlog.md` (B-01..B-24).
 - **This round's in-package corrections (order item 11):** the decision
-  record was renumbered ADR-064 → **ADR-066** (three-way numbering
+  record was renumbered ADR-064 → ADR-066 (both self-chosen, **withdrawn 2026-12-05**; the record now carries **ADR-PENDING** and the number is requested from Agent 1). Historical: three-way numbering
   collision resolved; final allocation is the coordinator's), and the gap
   IDs were renamed **G1–G10 → GAP-01–GAP-10** to end the collision with
   evaluation gates G0–G6. The `8e490ef`-dated measurements above are
