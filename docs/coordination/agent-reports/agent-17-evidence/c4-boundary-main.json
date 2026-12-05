@@ -1,0 +1,39 @@
+{
+  "arion_imported_from": "/home/user/Arion/arion/__init__.py",
+  "cases": {
+    "absolute_dest": {
+      "outcome": "deny",
+      "reason": "resource '/etc/passwd' outside boundary for kind 'filesystem:path' for role 'dest'"
+    },
+    "missing_dest": {
+      "outcome": "deny",
+      "reason": "resource-sensitive action fixture.tworole/transfer missing resource for role 'dest'"
+    },
+    "missing_source": {
+      "outcome": "deny",
+      "reason": "resource-sensitive action fixture.tworole/transfer missing resource for role 'source'"
+    },
+    "nonstring_dest": {
+      "outcome": "deny",
+      "reason": "resource-sensitive action fixture.tworole/transfer missing resource for role 'dest'"
+    },
+    "traversing_dest": {
+      "outcome": "deny",
+      "reason": "resource '../escape.txt' outside boundary for kind 'filesystem:path' for role 'dest'"
+    },
+    "valid_both": {
+      "outcome": "allow",
+      "reason": "allowed"
+    }
+  },
+  "probe": "agent17-c4-boundary",
+  "verdict": {
+    "absolute_dest_denied": true,
+    "missing_dest_denied": true,
+    "missing_dest_names_role": true,
+    "missing_source_denied": true,
+    "nonstring_dest_denied": true,
+    "positive_control_allows": true,
+    "traversing_dest_denied": true
+  }
+}

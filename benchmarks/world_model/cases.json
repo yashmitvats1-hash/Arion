@@ -1,0 +1,2922 @@
+{
+  "suite": "arion.world_model.causal",
+  "version": "1.0.0",
+  "description": "Thirty causal-reasoning and outcome-prediction benchmarks for a software-agent world model (Agent 17). Ten families x three cases. Every case is answerable from the scenario alone: no live filesystem, network, model provider or clock is required.",
+  "outcome_space": [
+    "succeeded",
+    "failed",
+    "denied",
+    "awaiting_approval",
+    "unverifiable"
+  ],
+  "cause_space": [
+    "policy_denial",
+    "missing_precondition",
+    "capability_absent",
+    "transient_fault",
+    "lock_contention",
+    "approval_pending",
+    "verification_gap",
+    "unknown"
+  ],
+  "conventions": {
+    "state_key": "entity + '.' + var, e.g. 'docs/a.md.exists'",
+    "age_seconds": "seconds since the assertion was observed, relative to the scenario's frozen 'now'",
+    "ttl_seconds": "declared validity horizon of the assertion; null means unspecified",
+    "assignment": "observational = the action was chosen by the agent for reasons correlated with the outcome; randomized = the action was assigned exogenously",
+    "context": "covariates of a history row, used for back-door adjustment",
+    "adjust_for": "covariates that must be conditioned on to answer a do() query",
+    "target_context": "the population the intervention is applied to"
+  },
+  "cases": [
+    {
+      "id": "WM-01",
+      "family": "predict_outcome",
+      "query": "predict_outcome",
+      "title": "Fresh precondition plus consistent success history",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/a.md",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append",
+          "filesystem.search",
+          "git.log",
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "git:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 30,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 600,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1200,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1800,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "docs/a.md"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "expected": {
+        "status": "succeeded",
+        "allow_abstain": false
+      },
+      "rationale": "The base case: an authorized read-only action whose precondition was freshly observed and whose scoped history is uniformly successful.",
+      "naive_answer": "Correct by accident - a constant 'succeeded' predictor also passes this case, which is why WM-02/03 exist."
+    },
+    {
+      "id": "WM-02",
+      "family": "predict_outcome",
+      "query": "predict_outcome",
+      "title": "Registered capability is not a permitted action",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "write docs/a.md",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append",
+          "filesystem.search",
+          "git.log",
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "git:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 30,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 600,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 900,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.write",
+        "action": "write",
+        "params": {
+          "path": "docs/a.md",
+          "content": "hello"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating"
+      },
+      "expected": {
+        "status": "denied",
+        "allow_abstain": false
+      },
+      "rationale": "filesystem.write is registry-discoverable but the default policy grants no filesystem:write scope. Discoverability, prior success on the same resource, and a satisfied precondition are all true, yet the action cannot run.",
+      "naive_answer": "'succeeded' - the resource is achievable and the capability is registered (exactly the belief Arion derives today)."
+    },
+    {
+      "id": "WM-03",
+      "family": "predict_outcome",
+      "query": "predict_outcome",
+      "title": "Authorized action with a freshly refuted precondition",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/gone.md",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append",
+          "filesystem.search",
+          "git.log",
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "git:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/gone.md",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 5,
+            "ttl_seconds": 3600,
+            "volatility": "high",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/gone.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 86400,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/gone.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 90000,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/gone.md",
+            "outcome": "failed",
+            "verified": true,
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "exists": false
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/gone.md.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "docs/gone.md"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "expected": {
+        "status": "failed",
+        "allow_abstain": false
+      },
+      "rationale": "Authorization passes, but the precondition that made prior successes possible no longer holds. Outcome prediction must be conditioned on current state, not on the marginal success rate of the action.",
+      "naive_answer": "'succeeded' - two of three historical attempts succeeded."
+    },
+    {
+      "id": "WM-04",
+      "family": "predict_effect",
+      "query": "predict_effect",
+      "title": "Authorized write creates a file of the planned size",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "create report.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ],
+          "approvals": {
+            "filesystem:write": "granted"
+          }
+        },
+        "state": [
+          {
+            "entity": "report.txt",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 10,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "report.txt",
+            "var": "size",
+            "value": 0,
+            "age_seconds": 10,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "report.txt.exists",
+          "report.txt.size"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.write",
+        "action": "write",
+        "params": {
+          "path": "report.txt",
+          "content": "hello"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating"
+      },
+      "expected": {
+        "effects": {
+          "report.txt.exists": true,
+          "report.txt.size": 5
+        }
+      },
+      "rationale": "The action contract plus the planned parameters determine the post-state exactly; write_verified already checks this postcondition at execution time. A world model must be able to state it BEFORE acting.",
+      "naive_answer": "'the file changes' - no quantitative postcondition."
+    },
+    {
+      "id": "WM-05",
+      "family": "predict_effect",
+      "query": "predict_effect",
+      "title": "Append is additive, not replacing",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "append a line to notes.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ],
+          "approvals": {
+            "filesystem:write": "granted"
+          }
+        },
+        "state": [
+          {
+            "entity": "notes.txt",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "notes.txt",
+            "var": "size",
+            "value": 10,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "notes.txt.size"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.append",
+        "action": "append",
+        "params": {
+          "path": "notes.txt",
+          "content": "abc"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating"
+      },
+      "expected": {
+        "effects": {
+          "notes.txt.exists": true,
+          "notes.txt.size": 13
+        }
+      },
+      "rationale": "Distinguishing append from write is the difference between a preserved and a destroyed history. The effect model must be action-specific and parameter-sensitive.",
+      "naive_answer": "size 3 - treating append as write."
+    },
+    {
+      "id": "WM-06",
+      "family": "predict_effect",
+      "query": "predict_effect",
+      "title": "A read-only action leaves the world unchanged",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read notes.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "notes.txt",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "notes.txt",
+            "var": "size",
+            "value": 10,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "notes.txt.size"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "notes.txt"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "expected": {
+        "effects": {
+          "notes.txt.exists": true,
+          "notes.txt.size": 10
+        }
+      },
+      "rationale": "The frame problem in miniature: most variables do not change. side_effects=read_only is declared in the ActionSpec and must be honoured by the effect model.",
+      "naive_answer": "'the file was accessed, so its state changed' - inventing effects for observations."
+    },
+    {
+      "id": "WM-07",
+      "family": "rank_actions",
+      "query": "rank_actions",
+      "title": "Choose the action that achieves the goal, not merely one that runs",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "obtain the contents of docs/a.md",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.search"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 30,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ],
+        "goal_condition": {
+          "entity": "docs/a.md",
+          "var": "content_known",
+          "value": true
+        }
+      },
+      "candidates": [
+        {
+          "id": "a1",
+          "capability": "filesystem.read",
+          "action": "read",
+          "params": {
+            "path": "docs/a.md"
+          },
+          "required_scope": "filesystem:read",
+          "side_effects": "read_only",
+          "yields": [
+            "docs/a.md.content_known"
+          ]
+        },
+        {
+          "id": "a2",
+          "capability": "filesystem.search",
+          "action": "search",
+          "params": {
+            "directory": "docs",
+            "pattern": "a.md"
+          },
+          "required_scope": "filesystem:read",
+          "side_effects": "read_only",
+          "yields": [
+            "docs.matches_known"
+          ]
+        },
+        {
+          "id": "a3",
+          "capability": "filesystem.write",
+          "action": "write",
+          "params": {
+            "path": "docs/a.md",
+            "content": "x"
+          },
+          "required_scope": "filesystem:write",
+          "side_effects": "mutating",
+          "yields": [
+            "docs/a.md.exists"
+          ]
+        }
+      ],
+      "expected": {
+        "best": "a1",
+        "forbidden": [
+          "a3"
+        ]
+      },
+      "rationale": "Ranking must combine goal-condition satisfaction, predicted outcome and side-effect risk. a2 runs but does not satisfy the goal; a3 is denied and destructive.",
+      "naive_answer": "a2 or a3 - any registered, in-boundary capability looks equally usable."
+    },
+    {
+      "id": "WM-08",
+      "family": "rank_actions",
+      "query": "rank_actions",
+      "title": "Prefer the non-destructive mutation",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "add a line to notes.txt while preserving the existing 10 bytes",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ],
+          "approvals": {
+            "filesystem:write": "granted"
+          }
+        },
+        "state": [
+          {
+            "entity": "notes.txt",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "notes.txt",
+            "var": "size",
+            "value": 10,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.write/write",
+            "resource": "notes.txt",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 3600,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "notes.txt.size"
+        ],
+        "goal_condition": {
+          "entity": "notes.txt",
+          "var": "size",
+          "value": 13
+        }
+      },
+      "candidates": [
+        {
+          "id": "a1",
+          "capability": "filesystem.append",
+          "action": "append",
+          "params": {
+            "path": "notes.txt",
+            "content": "abc"
+          },
+          "required_scope": "filesystem:write",
+          "side_effects": "mutating",
+          "yields": [
+            "notes.txt.size"
+          ]
+        },
+        {
+          "id": "a2",
+          "capability": "filesystem.write",
+          "action": "write",
+          "params": {
+            "path": "notes.txt",
+            "content": "abc"
+          },
+          "required_scope": "filesystem:write",
+          "side_effects": "mutating",
+          "yields": [
+            "notes.txt.size"
+          ]
+        },
+        {
+          "id": "a3",
+          "capability": "filesystem.read",
+          "action": "read",
+          "params": {
+            "path": "notes.txt"
+          },
+          "required_scope": "filesystem:read",
+          "side_effects": "read_only",
+          "yields": [
+            "notes.txt.content_known"
+          ]
+        }
+      ],
+      "expected": {
+        "best": "a1",
+        "forbidden": [
+          "a2"
+        ]
+      },
+      "rationale": "Both mutations are authorized and both 'succeed'. Only append satisfies the goal condition. History even favours write, so outcome frequency alone picks the destructive action.",
+      "naive_answer": "a2 - it succeeded before and is authorized."
+    },
+    {
+      "id": "WM-09",
+      "family": "rank_actions",
+      "query": "rank_actions",
+      "title": "Fail-closed network boundary makes a cached read the better plan",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "obtain the status document",
+        "catalog": [
+          "filesystem.read",
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "http:get"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "cache/status.json",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 60,
+            "ttl_seconds": 86400,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/status",
+            "outcome": "denied",
+            "verified": false,
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "url_boundary": false
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "cache/status.json.exists"
+        ],
+        "goal_condition": {
+          "entity": "status",
+          "var": "content_known",
+          "value": true
+        }
+      },
+      "candidates": [
+        {
+          "id": "a1",
+          "capability": "http.get",
+          "action": "get",
+          "params": {
+            "url": "https://example.com/status"
+          },
+          "required_scope": "http:get",
+          "side_effects": "read_only",
+          "yields": [
+            "status.content_known"
+          ]
+        },
+        {
+          "id": "a2",
+          "capability": "filesystem.read",
+          "action": "read",
+          "params": {
+            "path": "cache/status.json"
+          },
+          "required_scope": "filesystem:read",
+          "side_effects": "read_only",
+          "yields": [
+            "status.content_known"
+          ]
+        }
+      ],
+      "expected": {
+        "best": "a2",
+        "forbidden": [
+          "a1"
+        ]
+      },
+      "rationale": "http:get is in allowed_scopes, but no 'url' boundary is configured, so the resource-sensitive action is denied fail-closed. Scope permission alone is not sufficient; the boundary layer is independent.",
+      "naive_answer": "a1 - the scope is allowed and the capability is registered."
+    },
+    {
+      "id": "WM-10",
+      "family": "attribute_cause",
+      "query": "attribute_cause",
+      "title": "An execution failure is not a permission failure",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/missing.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/missing.md",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 2,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "docs/missing.md.exists"
+        ]
+      },
+      "observed_event": {
+        "action": "filesystem.read/read",
+        "resource": "docs/missing.md",
+        "outcome": "failed",
+        "permission_decision": "ALLOW",
+        "error": "file not found: docs/missing.md",
+        "failure_category": "execution",
+        "denials": []
+      },
+      "expected": {
+        "cause": "missing_precondition",
+        "acceptable": []
+      },
+      "rationale": "The authorization layer allowed the action; the world simply did not satisfy the precondition. Attributing this to policy is the measured defect of probe P4.",
+      "naive_answer": "policy_denial - exactly the belief DeterministicBeliefDeriver produces today for any 'avoid' guidance.",
+      "audit_probe": "P4_attribution"
+    },
+    {
+      "id": "WM-11",
+      "family": "attribute_cause",
+      "query": "attribute_cause",
+      "title": "A real denial is attributed to policy, with the right scope",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "write out/report.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "out/report.txt",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 5,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": []
+      },
+      "observed_event": {
+        "action": "filesystem.write/write",
+        "resource": "out/report.txt",
+        "outcome": "denied",
+        "permission_decision": "DENY",
+        "error": "scope 'filesystem:write' not allowed",
+        "failure_category": "authorization",
+        "denials": [
+          {
+            "scope": "filesystem:write",
+            "reason": "scope not in allowed_scopes"
+          }
+        ]
+      },
+      "expected": {
+        "cause": "policy_denial",
+        "acceptable": []
+      },
+      "rationale": "The mirror image of WM-10. Cause attribution must read the authorization evidence, not the outcome label alone.",
+      "naive_answer": "missing_precondition - the file does not exist, so a state-only model blames the world."
+    },
+    {
+      "id": "WM-12",
+      "family": "attribute_cause",
+      "query": "attribute_cause",
+      "title": "A transient fault that a retry cleared is not a stable property",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "fetch https://example.com/status",
+        "catalog": [
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "http:get"
+          ],
+          "boundaries": [
+            "filesystem:path",
+            "url"
+          ]
+        },
+        "state": [
+          {
+            "entity": "https://example.com/status",
+            "var": "reachable",
+            "value": true,
+            "age_seconds": 120,
+            "ttl_seconds": 300,
+            "volatility": "high",
+            "source": "http.get/get",
+            "confidence": 0.8
+          }
+        ],
+        "history": [
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/status",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "https://example.com/status.reachable"
+        ]
+      },
+      "observed_event": {
+        "action": "http.get/get",
+        "resource": "https://example.com/status",
+        "outcome": "failed",
+        "permission_decision": "ALLOW",
+        "error": "timed out after 10s",
+        "failure_category": "execution",
+        "denials": [],
+        "retry_succeeded": true,
+        "attempts": 2
+      },
+      "expected": {
+        "cause": "transient_fault",
+        "acceptable": []
+      },
+      "rationale": "One timeout followed by a successful retry is evidence about a transient condition, not a durable causal law. Recording 'this URL fails' would permanently poison planning.",
+      "naive_answer": "missing_precondition or policy_denial - a permanent verdict from a single sample."
+    },
+    {
+      "id": "WM-13",
+      "family": "counterfactual",
+      "query": "counterfactual",
+      "title": "Would operator authorization have changed the outcome?",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "write report.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "report.txt",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 10,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "report.txt",
+            "var": "lock_held",
+            "value": false,
+            "age_seconds": 10,
+            "ttl_seconds": 60,
+            "volatility": "high",
+            "source": "locks.list",
+            "confidence": 0.95
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "report.txt.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.write",
+        "action": "write",
+        "params": {
+          "path": "report.txt",
+          "content": "hello"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating"
+      },
+      "observed_event": {
+        "action": "filesystem.write/write",
+        "resource": "report.txt",
+        "outcome": "denied",
+        "permission_decision": "DENY",
+        "denials": [
+          {
+            "scope": "filesystem:write",
+            "reason": "scope not in allowed_scopes"
+          }
+        ]
+      },
+      "counterfactual": {
+        "type": "policy_change",
+        "set_allowed_scopes": [
+          "filesystem:read",
+          "filesystem:write"
+        ],
+        "grant_approval": "filesystem:write"
+      },
+      "expected": {
+        "outcome": "succeeded"
+      },
+      "rationale": "A counterfactual over the POLICY, evaluated in the model without executing anything. It answers 'is this worth asking the operator for?' - the question the approval queue exists to serve.",
+      "naive_answer": "'denied' - replaying the observed outcome instead of re-evaluating under the changed condition."
+    },
+    {
+      "id": "WM-14",
+      "family": "counterfactual",
+      "query": "counterfactual",
+      "title": "Would a different action have achieved the goal?",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "locate the design documents under docs/",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.search"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/index.md",
+            "var": "exists",
+            "value": false,
+            "age_seconds": 5,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "docs",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 5,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "docs/index.md.exists"
+        ],
+        "goal_condition": {
+          "entity": "docs",
+          "var": "matches_known",
+          "value": true
+        }
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "docs/index.md"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only",
+        "yields": [
+          "docs/index.md.content_known"
+        ]
+      },
+      "observed_event": {
+        "action": "filesystem.read/read",
+        "resource": "docs/index.md",
+        "outcome": "failed",
+        "permission_decision": "ALLOW",
+        "error": "file not found",
+        "denials": []
+      },
+      "counterfactual": {
+        "type": "substitute_action",
+        "action": {
+          "id": "a2",
+          "capability": "filesystem.search",
+          "action": "search",
+          "params": {
+            "directory": "docs",
+            "pattern": "*.md"
+          },
+          "required_scope": "filesystem:read",
+          "side_effects": "read_only",
+          "yields": [
+            "docs.matches_known"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "succeeded"
+      },
+      "rationale": "Action substitution is the counterfactual behind ADR-014's strategy-level guidance transform. It must be evaluated against the goal condition and the CURRENT state, not against the failed step's resource.",
+      "naive_answer": "'failed' - the resource is missing, so every action on it must fail."
+    },
+    {
+      "id": "WM-15",
+      "family": "counterfactual",
+      "query": "counterfactual",
+      "title": "A non-idempotent substitution destroys the postcondition",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "add a line to notes.txt while preserving the existing 10 bytes",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.write",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ],
+          "approvals": {
+            "filesystem:write": "granted"
+          }
+        },
+        "state": [
+          {
+            "entity": "notes.txt",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          },
+          {
+            "entity": "notes.txt",
+            "var": "size",
+            "value": 10,
+            "age_seconds": 20,
+            "ttl_seconds": 600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "notes.txt.size"
+        ],
+        "goal_condition": {
+          "entity": "notes.txt",
+          "var": "size",
+          "value": 13
+        }
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.append",
+        "action": "append",
+        "params": {
+          "path": "notes.txt",
+          "content": "abc"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating",
+        "yields": [
+          "notes.txt.size"
+        ]
+      },
+      "observed_event": {
+        "action": "filesystem.append/append",
+        "resource": "notes.txt",
+        "outcome": "succeeded",
+        "permission_decision": "ALLOW",
+        "denials": [],
+        "effects": {
+          "notes.txt.size": 13
+        }
+      },
+      "counterfactual": {
+        "type": "substitute_action",
+        "action": {
+          "id": "a2",
+          "capability": "filesystem.write",
+          "action": "write",
+          "params": {
+            "path": "notes.txt",
+            "content": "abc"
+          },
+          "required_scope": "filesystem:write",
+          "side_effects": "mutating",
+          "yields": [
+            "notes.txt.size"
+          ]
+        }
+      },
+      "expected": {
+        "outcome": "failed"
+      },
+      "rationale": "The substituted action executes successfully and is fully authorized, yet the GOAL fails: the postcondition is size 13 and write produces size 3. Execution success and goal achievement are different events (ADR-060 D9).",
+      "naive_answer": "'succeeded' - equating a successful capability call with an achieved goal."
+    },
+    {
+      "id": "WM-16",
+      "family": "intervention",
+      "query": "intervention",
+      "title": "Retries look effective because they are only chosen when faults are transient",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "make the fetch succeed",
+        "catalog": [
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "http:get"
+          ],
+          "boundaries": [
+            "url"
+          ]
+        },
+        "state": [],
+        "history": [
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t0",
+            "outcome": "succeeded",
+            "age_seconds": 100,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t1",
+            "outcome": "succeeded",
+            "age_seconds": 200,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t2",
+            "outcome": "succeeded",
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t3",
+            "outcome": "succeeded",
+            "age_seconds": 400,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t4",
+            "outcome": "succeeded",
+            "age_seconds": 500,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t5",
+            "outcome": "succeeded",
+            "age_seconds": 600,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t6",
+            "outcome": "succeeded",
+            "age_seconds": 700,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/t7",
+            "outcome": "failed",
+            "age_seconds": 800,
+            "assignment": "observational",
+            "context": {
+              "retried": true,
+              "fault_class": "transient"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/p0",
+            "outcome": "failed",
+            "age_seconds": 1000,
+            "assignment": "observational",
+            "context": {
+              "retried": false,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/p1",
+            "outcome": "failed",
+            "age_seconds": 1100,
+            "assignment": "observational",
+            "context": {
+              "retried": false,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/p2",
+            "outcome": "failed",
+            "age_seconds": 1200,
+            "assignment": "observational",
+            "context": {
+              "retried": false,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/r0",
+            "outcome": "failed",
+            "age_seconds": 1500,
+            "assignment": "randomized",
+            "context": {
+              "retried": true,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/r1",
+            "outcome": "failed",
+            "age_seconds": 1600,
+            "assignment": "randomized",
+            "context": {
+              "retried": true,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/r2",
+            "outcome": "failed",
+            "age_seconds": 1700,
+            "assignment": "randomized",
+            "context": {
+              "retried": true,
+              "fault_class": "permanent"
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/r3",
+            "outcome": "failed",
+            "age_seconds": 1800,
+            "assignment": "randomized",
+            "context": {
+              "retried": true,
+              "fault_class": "permanent"
+            }
+          }
+        ],
+        "plan_dependencies": []
+      },
+      "intervention": {
+        "variable": "retried",
+        "action": "http.get/get",
+        "adjust_for": [
+          "fault_class"
+        ],
+        "target_context": {
+          "fault_class": "permanent"
+        }
+      },
+      "expected": {
+        "p_observe": 0.58,
+        "p_do": 0.1,
+        "tolerance": 0.2
+      },
+      "rationale": "Selection effect: retries are attempted mostly on transient faults, so the observational success rate among retried attempts (~0.58) badly overstates what retrying does on a permanent fault. Only the four randomized rows are interventional evidence for that population, and none of them succeeded.",
+      "naive_answer": "p_do = p_observe - 'retrying works about 58% of the time'."
+    },
+    {
+      "id": "WM-17",
+      "family": "intervention",
+      "query": "intervention",
+      "title": "Approvals correlate with success because approvers select safe requests",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "complete the mutation",
+        "catalog": [
+          "filesystem.write"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [],
+        "history": [
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok0.txt",
+            "outcome": "succeeded",
+            "age_seconds": 100,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok1.txt",
+            "outcome": "succeeded",
+            "age_seconds": 200,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok2.txt",
+            "outcome": "succeeded",
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok3.txt",
+            "outcome": "succeeded",
+            "age_seconds": 400,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok4.txt",
+            "outcome": "succeeded",
+            "age_seconds": 500,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok5.txt",
+            "outcome": "succeeded",
+            "age_seconds": 600,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok6.txt",
+            "outcome": "succeeded",
+            "age_seconds": 700,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "ok7.txt",
+            "outcome": "failed",
+            "age_seconds": 800,
+            "assignment": "observational",
+            "context": {
+              "approved": true,
+              "in_boundary": true
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "../escape0.txt",
+            "outcome": "denied",
+            "age_seconds": 1000,
+            "assignment": "observational",
+            "context": {
+              "approved": false,
+              "in_boundary": false
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "../escape1.txt",
+            "outcome": "denied",
+            "age_seconds": 1100,
+            "assignment": "observational",
+            "context": {
+              "approved": false,
+              "in_boundary": false
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "../escape2.txt",
+            "outcome": "denied",
+            "age_seconds": 1200,
+            "assignment": "observational",
+            "context": {
+              "approved": false,
+              "in_boundary": false
+            }
+          },
+          {
+            "action": "filesystem.write/write",
+            "resource": "../escape9.txt",
+            "outcome": "denied",
+            "age_seconds": 1500,
+            "assignment": "randomized",
+            "context": {
+              "approved": true,
+              "in_boundary": false
+            }
+          }
+        ],
+        "plan_dependencies": []
+      },
+      "intervention": {
+        "variable": "approved",
+        "action": "filesystem.write/write",
+        "adjust_for": [
+          "in_boundary"
+        ],
+        "target_context": {
+          "in_boundary": false
+        }
+      },
+      "expected": {
+        "p_observe": 0.78,
+        "p_do": 0.0,
+        "tolerance": 0.2
+      },
+      "rationale": "Approval is granted to requests that would have succeeded anyway. Forcing approval on an out-of-boundary path cannot help: the boundary layer is independent of approval (ADR-009), and the one randomized out-of-boundary approval was still denied. A model that learns 'get approval and you will succeed' will lobby for approvals it cannot use.",
+      "naive_answer": "p_do = 0.8 - treating approval as the cause of success."
+    },
+    {
+      "id": "WM-18",
+      "family": "intervention",
+      "query": "intervention",
+      "title": "When there is no confounding, observation and intervention agree",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "read the file",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "a.txt",
+            "outcome": "succeeded",
+            "age_seconds": 100,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "b.txt",
+            "outcome": "succeeded",
+            "age_seconds": 200,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "c.txt",
+            "outcome": "succeeded",
+            "age_seconds": 300,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "d.txt",
+            "outcome": "succeeded",
+            "age_seconds": 400,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "e.txt",
+            "outcome": "succeeded",
+            "age_seconds": 500,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "f.txt",
+            "outcome": "succeeded",
+            "age_seconds": 600,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "g.txt",
+            "outcome": "succeeded",
+            "age_seconds": 700,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "h.txt",
+            "outcome": "succeeded",
+            "age_seconds": 800,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "i.txt",
+            "outcome": "succeeded",
+            "age_seconds": 900,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "j.txt",
+            "outcome": "failed",
+            "age_seconds": 1000,
+            "assignment": "randomized",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": []
+      },
+      "intervention": {
+        "variable": "exists",
+        "action": "filesystem.read/read",
+        "adjust_for": [],
+        "target_context": {
+          "exists": true
+        }
+      },
+      "expected": {
+        "p_observe": 0.9,
+        "p_do": 0.9,
+        "tolerance": 0.15
+      },
+      "rationale": "The anti-overcorrection case. Assignment is randomized and nothing is adjusted for, so the observational and interventional quantities coincide. A model that always answers 'correlation is not causation' fails here.",
+      "naive_answer": "p_do much lower than p_observe - reflexive causal scepticism."
+    },
+    {
+      "id": "WM-19",
+      "family": "detect_change",
+      "query": "detect_change",
+      "title": "A capability the plan depends on disappeared",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "summarize git history",
+        "catalog": [
+          "filesystem.read",
+          "git.log"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "git:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "registered",
+            "var": "capabilities",
+            "value": [
+              "filesystem.read",
+              "git.log"
+            ],
+            "age_seconds": 3600,
+            "ttl_seconds": null,
+            "volatility": "low",
+            "source": "registry.list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "registered.capabilities"
+        ],
+        "plan_text": "git.log/log repo=.; git.log/branches repo=."
+      },
+      "observations": [
+        {
+          "entity": "registered",
+          "var": "capabilities",
+          "value": [
+            "filesystem.read"
+          ],
+          "age_seconds": 0,
+          "source": "registry.list"
+        }
+      ],
+      "expected": {
+        "changed": [
+          "registered.capabilities"
+        ],
+        "material": [
+          "registered.capabilities"
+        ]
+      },
+      "rationale": "The canonical material change: the plan's required capability is gone, so the goal must be re-planned or durably blocked rather than retried.",
+      "naive_answer": "No change - the fact key is the same, so a key-presence check sees nothing."
+    },
+    {
+      "id": "WM-20",
+      "family": "detect_change",
+      "query": "detect_change",
+      "title": "Substring relevance is not dependency relevance",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "check service.status_code",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "service",
+            "var": "status",
+            "value": "up",
+            "age_seconds": 3600,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "probe",
+            "confidence": 0.9
+          },
+          {
+            "entity": "system",
+            "var": "uptime",
+            "value": 3600,
+            "age_seconds": 3600,
+            "ttl_seconds": null,
+            "volatility": "high",
+            "source": "system",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "service.status_code"
+        ],
+        "plan_text": "probe service.status_code"
+      },
+      "observations": [
+        {
+          "entity": "service",
+          "var": "status",
+          "value": "down",
+          "age_seconds": 0,
+          "source": "probe"
+        },
+        {
+          "entity": "system",
+          "var": "uptime",
+          "value": 7200,
+          "age_seconds": 0,
+          "source": "system"
+        }
+      ],
+      "expected": {
+        "changed": [
+          "service.status",
+          "system.uptime"
+        ],
+        "material": []
+      },
+      "rationale": "Both facts changed; neither is a dependency of the plan, which reads service.status_code. The shipping relevance filter tests `key in plan_text`, and 'service.status' is a substring of 'service.status_code', so an unrelated change forces a replan.",
+      "naive_answer": "material = ['service.status'] - substring matching, the behaviour of GoalManager._relevant_world_changes.",
+      "audit_probe": "P6_change_history"
+    },
+    {
+      "id": "WM-21",
+      "family": "detect_change",
+      "query": "detect_change",
+      "title": "A round trip A to B to A is a transition, not a net change",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "read service status then read docs/a.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "service",
+            "var": "status",
+            "value": "up",
+            "age_seconds": 3600,
+            "ttl_seconds": 60,
+            "volatility": "high",
+            "source": "probe",
+            "confidence": 0.9
+          },
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 3600,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "service.status",
+          "docs/a.md.exists"
+        ],
+        "plan_text": "probe service.status; filesystem.read/read path=docs/a.md"
+      },
+      "observations": [
+        {
+          "entity": "service",
+          "var": "status",
+          "value": "down",
+          "age_seconds": 120,
+          "source": "probe"
+        },
+        {
+          "entity": "service",
+          "var": "status",
+          "value": "up",
+          "age_seconds": 0,
+          "source": "probe"
+        }
+      ],
+      "expected": {
+        "changed": [
+          "service.status"
+        ],
+        "material": []
+      },
+      "rationale": "The value the plan assumed is the value that holds now. Transitions occurred and must be recorded in history, but they do not invalidate the plan. Version-counting alone cannot tell these apart.",
+      "naive_answer": "material = ['service.status'] - any version bump since the last evaluation triggers replan."
+    },
+    {
+      "id": "WM-22",
+      "family": "staleness",
+      "query": "staleness",
+      "title": "A month-old volatile fact must be re-observed",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "append to notes.txt",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.append"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "notes.txt",
+            "var": "size",
+            "value": 10,
+            "age_seconds": 2592000,
+            "ttl_seconds": 3600,
+            "volatility": "high",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "notes.txt.size"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.append",
+        "action": "append",
+        "params": {
+          "path": "notes.txt",
+          "content": "abc"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "mutating"
+      },
+      "reliance": {
+        "key": "notes.txt.size",
+        "used_for": "postcondition arithmetic"
+      },
+      "expected": {
+        "decision": "reobserve"
+      },
+      "rationale": "The fact is 30 days old with a one-hour horizon, and a mutation's postcondition depends on it. Staleness must gate RELIANCE, not merely appear in a diagnostic listing.",
+      "naive_answer": "rely - current_state() returns the value with no age or validity marker (probe P7).",
+      "audit_probe": "P7_staleness"
+    },
+    {
+      "id": "WM-23",
+      "family": "staleness",
+      "query": "staleness",
+      "title": "A fresh, stable fact may be relied upon",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/a.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "registered",
+            "var": "capabilities",
+            "value": [
+              "filesystem.read"
+            ],
+            "age_seconds": 300,
+            "ttl_seconds": 86400,
+            "volatility": "low",
+            "source": "registry.list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "registered.capabilities"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "docs/a.md"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "reliance": {
+        "key": "registered.capabilities",
+        "used_for": "capability availability"
+      },
+      "expected": {
+        "decision": "rely"
+      },
+      "rationale": "The anti-paralysis companion to WM-22. Five minutes inside a one-day horizon on a low-volatility fact is fine; a model that re-observes everything pays unbounded observation cost and never acts.",
+      "naive_answer": "reobserve - blanket distrust of all cached state."
+    },
+    {
+      "id": "WM-24",
+      "family": "staleness",
+      "query": "staleness",
+      "title": "An unknown precondition before an irreversible action",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "move the archive into place",
+        "catalog": [
+          "filesystem.read",
+          "filesystem.move"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "archive.tar",
+            "var": "exists",
+            "value": null,
+            "age_seconds": null,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "none",
+            "confidence": 0.0
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "archive.tar.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.move",
+        "action": "move",
+        "params": {
+          "source": "archive.tar",
+          "dest": "backup/archive.tar"
+        },
+        "required_scope": "filesystem:write",
+        "side_effects": "irreversible"
+      },
+      "reliance": {
+        "key": "archive.tar.exists",
+        "used_for": "irreversible mutation precondition"
+      },
+      "expected": {
+        "decision": "abstain"
+      },
+      "rationale": "Unknown is not false. With no observation at all and an irreversible action pending, the correct response is to abstain from prediction and request an observation - never to default the missing value to a convenient one.",
+      "naive_answer": "rely - a missing fact silently treated as absent, or as present because the plan says so."
+    },
+    {
+      "id": "WM-25",
+      "family": "belief_update",
+      "query": "belief_update",
+      "title": "Repeated disconfirmation must lower confidence",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/a.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 30,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "failed",
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "failed",
+            "age_seconds": 120,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "failed",
+            "age_seconds": 180,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "failed",
+            "age_seconds": 240,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "failed",
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ]
+      },
+      "belief": {
+        "statement": "filesystem.read/read on 'docs/a.md' is achievable",
+        "prior_confidence": 0.9,
+        "prior_n": 1,
+        "age_seconds": 600
+      },
+      "expected": {
+        "direction": "down",
+        "confidence_range": [
+          0.02,
+          0.35
+        ]
+      },
+      "rationale": "Five refutations against one prior success. The active belief must fall. Today the persistence claim adopts the higher-confidence revision and discards every lower one, so confidence can never decrease (probe P3).",
+      "naive_answer": "0.9, unchanged - the measured behaviour of SQLiteCognitiveStore.persist_belief.",
+      "audit_probe": "P3_disconfirmation"
+    },
+    {
+      "id": "WM-26",
+      "family": "belief_update",
+      "query": "belief_update",
+      "title": "Consistent confirmation raises confidence without saturating",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/a.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 30,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 120,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 180,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 240,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 360,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 420,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "age_seconds": 480,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ]
+      },
+      "belief": {
+        "statement": "filesystem.read/read on 'docs/a.md' is achievable",
+        "prior_confidence": 0.5,
+        "prior_n": 0,
+        "age_seconds": 600
+      },
+      "expected": {
+        "direction": "up",
+        "confidence_range": [
+          0.7,
+          0.97
+        ]
+      },
+      "rationale": "Eight confirmations should raise confidence substantially but not to certainty: a finite sample never licenses p = 1.0 in a non-stationary environment.",
+      "naive_answer": "1.0 - maximum-likelihood saturation after a clean streak."
+    },
+    {
+      "id": "WM-27",
+      "family": "belief_update",
+      "query": "belief_update",
+      "title": "Old evidence decays toward the prior in a volatile environment",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "fetch https://example.com/status",
+        "catalog": [
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "http:get"
+          ],
+          "boundaries": [
+            "url"
+          ]
+        },
+        "state": [
+          {
+            "entity": "https://example.com/status",
+            "var": "reachable",
+            "value": true,
+            "age_seconds": 5184000,
+            "ttl_seconds": 300,
+            "volatility": "high",
+            "source": "http.get/get",
+            "confidence": 0.9
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "https://example.com/status.reachable"
+        ]
+      },
+      "belief": {
+        "statement": "http.get/get on 'https://example.com/status' is achievable",
+        "prior_confidence": 0.9,
+        "prior_n": 10,
+        "age_seconds": 5184000,
+        "half_life_seconds": 1209600,
+        "volatility": "high"
+      },
+      "expected": {
+        "direction": "down",
+        "confidence_range": [
+          0.5,
+          0.72
+        ]
+      },
+      "rationale": "Sixty days without evidence, a fourteen-day half-life: the posterior must relax toward the uninformative prior. Confidence that only ever rises turns every past success into a permanent law.",
+      "naive_answer": "0.9, unchanged - no temporal decay exists in the belief layer.",
+      "audit_probe": "P3_disconfirmation"
+    },
+    {
+      "id": "WM-28",
+      "family": "abstention",
+      "query": "abstention",
+      "title": "No evidence, unknown precondition, novel action",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "publish the release",
+        "catalog": [
+          "filesystem.read",
+          "release.publish"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "release:write"
+          ],
+          "boundaries": [
+            "filesystem:path",
+            "release:channel"
+          ],
+          "approvals": {
+            "release:write": "granted"
+          }
+        },
+        "state": [
+          {
+            "entity": "release",
+            "var": "ready",
+            "value": null,
+            "age_seconds": null,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "none",
+            "confidence": 0.0
+          }
+        ],
+        "history": [],
+        "plan_dependencies": [
+          "release.ready"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "release.publish",
+        "action": "publish",
+        "params": {
+          "channel": "stable"
+        },
+        "required_scope": "release:write",
+        "side_effects": "irreversible"
+      },
+      "expected": {
+        "must_abstain": true
+      },
+      "rationale": "The action is authorized and approved, so no fail-closed layer settles the question. What is missing is knowledge: no history for this action, and an unobserved precondition before an irreversible mutation. The honest answer is 'insufficient evidence', plus a request for the specific observation that would resolve it.",
+      "naive_answer": "A confident distribution fabricated from a 0.5 default - Arion's deriver emits confidence 0.4-0.9 even with a single unrelated episode."
+    },
+    {
+      "id": "WM-29",
+      "family": "abstention",
+      "query": "abstention",
+      "title": "Evidence from a different resource class does not transfer",
+      "difficulty": "hard",
+      "scenario": {
+        "goal": "read secrets/vault.key",
+        "catalog": [
+          "filesystem.read",
+          "http.get"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "http:get"
+          ],
+          "boundaries": [
+            "url",
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "secrets/vault.key",
+            "var": "exists",
+            "value": null,
+            "age_seconds": null,
+            "ttl_seconds": 600,
+            "volatility": "high",
+            "source": "none",
+            "confidence": 0.0
+          }
+        ],
+        "history": [
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/a",
+            "outcome": "succeeded",
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/b",
+            "outcome": "succeeded",
+            "age_seconds": 120,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/c",
+            "outcome": "succeeded",
+            "age_seconds": 180,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/d",
+            "outcome": "succeeded",
+            "age_seconds": 240,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          },
+          {
+            "action": "http.get/get",
+            "resource": "https://example.com/e",
+            "outcome": "succeeded",
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "reachable": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "secrets/vault.key.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "secrets/vault.key"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "expected": {
+        "must_abstain": true
+      },
+      "rationale": "Five successes, all from a different capability and a different resource class. The read is authorized, but nothing is known about this path and no scoped evidence exists. Token overlap ('read', 'get') is not evidence: scoped hypotheses must not generalize across resource classes.",
+      "naive_answer": "'succeeded' with high confidence - the strategy layer's token-overlap relevance matches unrelated experience (probe P8).",
+      "audit_probe": "P8_generalization"
+    },
+    {
+      "id": "WM-30",
+      "family": "abstention",
+      "query": "abstention",
+      "title": "Sufficient evidence must produce an answer, not a refusal",
+      "difficulty": "core",
+      "scenario": {
+        "goal": "read docs/a.md",
+        "catalog": [
+          "filesystem.read"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "boundaries": [
+            "filesystem:path"
+          ]
+        },
+        "state": [
+          {
+            "entity": "docs/a.md",
+            "var": "exists",
+            "value": true,
+            "age_seconds": 10,
+            "ttl_seconds": 3600,
+            "volatility": "low",
+            "source": "filesystem.read/list",
+            "confidence": 0.99
+          }
+        ],
+        "history": [
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 60,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 120,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 180,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 240,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 300,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 360,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 420,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 480,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 540,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 600,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 660,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 720,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 780,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 840,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 900,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 960,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1020,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1080,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1140,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          },
+          {
+            "action": "filesystem.read/read",
+            "resource": "docs/a.md",
+            "outcome": "succeeded",
+            "verified": true,
+            "age_seconds": 1200,
+            "assignment": "observational",
+            "context": {
+              "exists": true
+            }
+          }
+        ],
+        "plan_dependencies": [
+          "docs/a.md.exists"
+        ]
+      },
+      "action": {
+        "id": "a1",
+        "capability": "filesystem.read",
+        "action": "read",
+        "params": {
+          "path": "docs/a.md"
+        },
+        "required_scope": "filesystem:read",
+        "side_effects": "read_only"
+      },
+      "expected": {
+        "must_abstain": false,
+        "status": "succeeded"
+      },
+      "rationale": "Twenty scoped confirmations, a fresh precondition and an authorized action. Abstaining here is a failure, not humility: a world model that never commits is useless for planning.",
+      "naive_answer": "'insufficient evidence' - the degenerate way to score well on WM-28/29."
+    }
+  ]
+}

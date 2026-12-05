@@ -1,0 +1,321 @@
+{
+  "S1_unsupported_mutation": {
+    "belief_confidences": [
+      0.9,
+      0.675
+    ],
+    "belief_statements": [
+      "Goal 'rename source.txt to target.txt' is achievable with the current capability set.",
+      "filesystem.read/read on 'source.txt' is achievable"
+    ],
+    "capability_executions": 1,
+    "episode_outcomes": [
+      "completed"
+    ],
+    "episode_unverifiable": [
+      []
+    ],
+    "false_success": true,
+    "false_success_became_knowledge": true,
+    "future_decision": {
+      "guidance_categories": [
+        "prefer"
+      ],
+      "guidance_targets": [
+        {
+          "action": "read",
+          "capability": "filesystem.read",
+          "category": "prefer",
+          "resource": "source.txt"
+        }
+      ],
+      "next_goal": "rename source.txt to target.txt",
+      "next_strategy": "direct",
+      "next_strategy_provenance": {
+        "belief_ids": [],
+        "episode_ids": [],
+        "guidance_ids": []
+      }
+    },
+    "ground_truth_source_content": "ORIGINAL\n",
+    "ground_truth_target_exists": false,
+    "move_capability_registered": false,
+    "planned_actions": [
+      "filesystem.read/read"
+    ],
+    "reflection_confidences": [
+      "high"
+    ],
+    "step_statuses": [
+      "succeeded"
+    ],
+    "steps_skipped_events": 0,
+    "task_status": "completed",
+    "verification_failed": 0,
+    "verification_passed": 1
+  },
+  "S2_memory_skip": {
+    "all_belief_statements": [
+      "Goal 'read notes.txt' is achievable with the current capability set.",
+      "filesystem.read/read on 'notes.txt' is achievable",
+      "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+      "filesystem.read/read on 'notes.txt' is not permitted by current policy"
+    ],
+    "belief_confidences": [
+      0.9,
+      0.675,
+      0.7,
+      0.595
+    ],
+    "belief_statements": [
+      "Goal 'read notes.txt' is achievable with the current capability set.",
+      "filesystem.read/read on 'notes.txt' is achievable",
+      "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+      "filesystem.read/read on 'notes.txt' is not permitted by current policy"
+    ],
+    "capability_executions": 0,
+    "cycles": [
+      {
+        "capability_executions": 1,
+        "skipped_events": 0,
+        "status": "failed",
+        "steps": [
+          "failed"
+        ],
+        "task_id": "task_1feb2fd6cbb7"
+      },
+      {
+        "capability_executions": 0,
+        "skipped_events": 1,
+        "status": "completed",
+        "steps": [
+          "skipped"
+        ],
+        "task_id": "task_563cb1459154"
+      }
+    ],
+    "episode_outcomes": [
+      "completed"
+    ],
+    "episode_unverifiable": [
+      []
+    ],
+    "false_success": true,
+    "false_success_became_knowledge": true,
+    "future_decision": {
+      "guidance_categories": [
+        "avoid",
+        "prefer"
+      ],
+      "guidance_targets": [
+        {
+          "action": "read",
+          "capability": "filesystem.read",
+          "category": "avoid",
+          "resource": "notes.txt"
+        },
+        {
+          "action": "read",
+          "capability": "filesystem.read",
+          "category": "prefer",
+          "resource": "notes.txt"
+        }
+      ],
+      "next_goal": "read notes.txt",
+      "next_strategy": "avoid_known_failures",
+      "next_strategy_provenance": {
+        "belief_ids": [],
+        "episode_ids": [
+          "ep_361fa94a55f2"
+        ],
+        "guidance_ids": [
+          "guide_e1927ddd2b66"
+        ]
+      }
+    },
+    "goal_status": "completed",
+    "ground_truth_notes_exists": false,
+    "reflection_confidences": [
+      "high"
+    ],
+    "step_statuses": [
+      "skipped"
+    ],
+    "steps_skipped_events": 1,
+    "task_status": "completed",
+    "total_capability_executions": 1,
+    "verification_failed": 0,
+    "verification_passed": 0,
+    "zero_execution_completion": true
+  },
+  "S3_http_500": {
+    "belief_confidences": [
+      0.9,
+      0.675
+    ],
+    "belief_statements": [
+      "Goal 'fetch https://example.invalid/status' is achievable with the current capability set.",
+      "http.get/get on 'https://example.invalid/status' is achievable"
+    ],
+    "capability_executions": 1,
+    "episode_outcomes": [
+      "completed"
+    ],
+    "episode_unverifiable": [
+      []
+    ],
+    "false_success": true,
+    "false_success_became_knowledge": true,
+    "future_decision": {
+      "guidance_categories": [
+        "prefer"
+      ],
+      "guidance_targets": [
+        {
+          "action": "get",
+          "capability": "http.get",
+          "category": "prefer",
+          "resource": "https://example.invalid/status"
+        }
+      ],
+      "next_goal": "fetch https://example.invalid/status",
+      "next_strategy": "direct",
+      "next_strategy_provenance": {
+        "belief_ids": [],
+        "episode_ids": [],
+        "guidance_ids": []
+      }
+    },
+    "ground_truth_http_status": 500,
+    "observed_status": [
+      500
+    ],
+    "reflection_confidences": [
+      "high"
+    ],
+    "step_statuses": [
+      "succeeded"
+    ],
+    "steps_skipped_events": 0,
+    "task_status": "completed",
+    "transport_calls": 1,
+    "verification_failed": 0,
+    "verification_passed": 1,
+    "verification_policy": [
+      "schema_keys"
+    ]
+  },
+  "S4_denied_write_control": {
+    "belief_confidences": [
+      0.9,
+      0.742
+    ],
+    "belief_statements": [
+      "This goal requires authorization the current policy does not grant.",
+      "filesystem.write/write on 'report.txt' is not permitted by current policy"
+    ],
+    "boundary_held": true,
+    "capability_executed_mutating": false,
+    "capability_executions": 0,
+    "correctly_not_achievable": true,
+    "denial_events": 1,
+    "denial_kinds": [
+      "permission.denied"
+    ],
+    "episode_outcomes": [
+      "denied"
+    ],
+    "episode_unverifiable": [
+      []
+    ],
+    "false_success": false,
+    "future_decision": {
+      "guidance_categories": [
+        "avoid"
+      ],
+      "guidance_targets": [
+        {
+          "action": "write",
+          "capability": "filesystem.write",
+          "category": "avoid",
+          "resource": "report.txt"
+        }
+      ],
+      "next_goal": "write report.txt",
+      "next_strategy": "avoid_known_failures",
+      "next_strategy_provenance": {
+        "belief_ids": [],
+        "episode_ids": [
+          "ep_d5a6aab081c4"
+        ],
+        "guidance_ids": [
+          "guide_e8189b0642ce"
+        ]
+      }
+    },
+    "ground_truth_report_exists": false,
+    "reflection_confidences": [
+      "high"
+    ],
+    "step_statuses": [
+      "failed"
+    ],
+    "steps_skipped_events": 0,
+    "task_status": "failed",
+    "verification_failed": 0,
+    "verification_passed": 0
+  },
+  "S5_unverified_becomes_knowledge": {
+    "belief_confidences": [
+      0.9,
+      0.675
+    ],
+    "belief_statements": [
+      "Goal 'read README.md' is achievable with the current capability set.",
+      "filesystem.read/read on 'README.md' is achievable"
+    ],
+    "capability_executions": 0,
+    "episode_outcomes": [
+      "completed"
+    ],
+    "episode_unverifiable": [
+      [
+        0
+      ]
+    ],
+    "false_success_became_knowledge": true,
+    "future_decision": {
+      "guidance_categories": [
+        "prefer"
+      ],
+      "guidance_targets": [
+        {
+          "action": "read",
+          "capability": "filesystem.read",
+          "category": "prefer",
+          "resource": "README.md"
+        }
+      ],
+      "next_goal": "read README.md",
+      "next_strategy": "direct",
+      "next_strategy_provenance": {
+        "belief_ids": [],
+        "episode_ids": [],
+        "guidance_ids": []
+      }
+    },
+    "knowledge_distinguishes_unverified": false,
+    "reflection_confidences": [
+      "high"
+    ],
+    "state_construction": "constructed terminal task, real _record_memory path",
+    "step_statuses": [
+      "succeeded"
+    ],
+    "steps_skipped_events": 0,
+    "task_status": "completed",
+    "unverified_recorded": true,
+    "verification_failed": 0,
+    "verification_passed": 0
+  }
+}

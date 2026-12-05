@@ -1,0 +1,25 @@
+BEFORE/AFTER — tests/test_outcome_truth_contract.py (49 assertions total)
+
+baseline 8e490ef (this branch):
+  .venv/bin/python -m pytest tests/test_outcome_truth_contract.py -o addopts="" -q
+  -> 27 passed, 22 xfailed   (exit 0)
+
+PR #29 head 8bdff5fdccad52fca8f9b74910599bca5e07a52b (partial false-success guard):
+  cd /tmp/v2/pr29 && /home/user/Arion/.venv/bin/python -m pytest tests/test_outcome_truth_contract.py -o addopts="" -q
+  -> 2 failed, 27 passed, 20 xfailed   (exit 1)
+
+  The 2 failures are XPASS(strict): gates whose defects PR #29 genuinely fixed.
+    - test_unestablished_work_mints_no_positive_knowledge[case01-all-required-skipped]
+    - test_restarted_false_episode_yields_no_positive_knowledge
+
+  Gates PR #29 does NOT fix (20 remaining):
+    case02 some-required-skipped (partial completion)
+    case06 HTTP 500 shape-only verification
+    case07 unverifiable promoted to success
+    case09 in-doubt mutation reported COMPLETED
+    case11 pre-existing false guidance survives contradiction
+    missing-file -> permission belief
+    network-timeout -> permission belief
+    success does not retract contradicting permission belief
+    stale false belief blocks genuinely achievable work
+    all five completion gates (terminal state unchanged)
