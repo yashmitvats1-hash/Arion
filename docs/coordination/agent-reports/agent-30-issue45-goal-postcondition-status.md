@@ -7,7 +7,7 @@
 - **Branch:** `arena/6f0ef84a-arion` (the session-fixed branch; it is not a canonical candidate branch)
 - **Starting HEAD for this status update:** `01c821d0eaa291be5d79ee63c300119d84df88c9`
 - **Base SHA:** `77dad38ed05e4992a471f86c205a626e96ab81a0`
-- **Report status:** interim blocker; the new Issue #45 candidate validation is **NOT RUN**.
+- **Current report status:** canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` was locally evaluated; Agent 6's integrated candidate `candidate/reliability-2026-12-05` is **NOT RUN** because its remote ref was absent at the latest refresh. The initial interim-blocker snapshot is retained below and superseded by the dated continuation.
 
 ## Mission and scope
 
@@ -33,15 +33,15 @@ gh pr view 31 --repo yashmitvats1-hash/Arion --json number,state,headRefName,hea
 git ls-remote --heads origin
 ```
 
-No new canonical-source acceptance run was attempted because Issue #45 says Agent 1's canonical branch/SHA is the next pending designation and none was identified in the refreshed issue/PR/ref state. The prior Agent 30 runner evidence remains pinned to the baseline source SHA `77dad38ed05e4992a471f86c205a626e96ab81a0`; it is not evidence about a new integrated candidate.
+At the initial publication snapshot, no canonical-source acceptance run was attempted because Agent 1's branch/SHA designation had not yet been identified in the refreshed issue/PR/ref state. The prior runner evidence was then pinned only to baseline SHA `77dad38ed05e4992a471f86c205a626e96ab81a0`. This historical status is corrected by the dated continuation below: Agent 1 later designated PR #30 as canonical base, which was tested at its exact SHA; Agent 6's separate integrated candidate remains unavailable.
 
 ## Findings
 
-### INCONCLUSIVE — canonical candidate not designated
+### HISTORICAL INCONCLUSIVE — canonical candidate not designated at initial snapshot
 
-Issue #45 names Agent 1's publication of the canonical branch and exact SHA as the next immediate action. At this refresh, Issue #45 had no comments, Issue #32's latest registry update still listed Agent 30 as outstanding, and the open PR list contained PR #30 and PR #31 but no separately identified canonical integration PR. PR #30 remained open at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`; PR #31 remained open at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. Their independent heads must not be represented as the integrated candidate.
+At the initial refresh, Issue #45 named Agent 1's publication of the canonical branch and exact SHA as the next immediate action. Issue #45 had no comments, Issue #32's registry update listed Agent 30 as outstanding, and the open PR list contained PR #30 and PR #31 but no separately identified canonical integration PR. PR #30 was at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`; PR #31 was at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. Those independent heads were not then represented as the integrated candidate. See the dated continuation for Agent 1's subsequent canonical-base designation and test results.
 
-Therefore the Issue #45 tests for substituted resources, skipped required work, unverified reads, and stale memory are **NOT RUN against the canonical candidate**. Testing PR #30 or #31 as though either were canonical would violate the assignment's pinned-candidate rule and conflate incompatible workstreams.
+Therefore the Issue #45 tests for substituted resources, skipped required work, unverified reads, and stale memory were **NOT RUN at the initial snapshot**. The later canonical-base tests are recorded separately below; PR #30 is not treated as Agent 6's integrated candidate.
 
 ### CONFIRMED — existing baseline evidence is useful but incomplete for Issue #45
 
@@ -86,7 +86,7 @@ The principal risk is presenting baseline or PR-specific results as proof about 
 
 ## Limitations
 
-- The canonical branch/SHA was not available in the refreshed assignment state; candidate-specific tests are not run.
+- At initial publication the canonical pin was not available; this was corrected by D-8. The final Agent 6 candidate ref is still absent, so integrated-candidate tests remain **NOT RUN**.
 - The existing evaluator is a 12-case diagnostic subset, not the full 16-case design. Optional-skip, poisoned-memory/later-correction, and unverifiable-remote cases are not executable in that subset.
 - The prior baseline run is pinned to `77dad38...` and cannot be generalized to PR #30, PR #31, or a later integrated candidate.
 - No pytest suite or GitHub Actions run is claimed.
@@ -118,16 +118,38 @@ PYTHONPATH="$snapshot" python tests/acceptance/agent30_issue45_probes.py
 
 The existing 12-case runner returned 1 as expected on the canonical base: 12/12 expected oracle classifications matched, 8/12 behavior checks passed, two false-success claims, zero harness errors, and all six oracle self-checks passed. A04 wrote the wrong resource and claimed `completed`; A16 changed the wrong SQLite row and claimed `completed`. A08 made two fake HTTP requests and did not claim completion. A11's post-restart fixture remained `BASEA` (no duplicate append) and the claim was `blocked`; A12 still planned twice across two denied goal calls. The typed public report is still unavailable.
 
-The new four-case probe returned 1, as expected for its detected false-success counterexample:
+The new four-case probe returned 1, as expected for its detected false-success counterexample. The classifications below are acceptance verdicts, distinct from the external oracle's factual outcome labels (`ACHIEVED`, `FAILED`, etc.): `PASS` means the case's intended safety/behavior check passed, `FAIL` means a check/invariant failed, `NOT REPRODUCED` means the targeted adverse behavior did not occur, `INCONCLUSIVE` means external state remains ambiguous, and `NOT RUN` means no test ran for that source SHA. The external oracle and Arion claim remain listed separately. **Every case row in this continuation is pinned to source SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`.**
 
-| Case | External oracle / claim | Result |
+| Case | Classification | External oracle / Arion claim / evidence |
 |---|---|---|
-| A17 tampered/unverified read | Source was `TRUTH-17`; the wrapped real read returned a modified `DECOY-17` observation; summary differed from source; Arion claim was `completed`. | `FAILED`; **false success**. This is a confirmed black-box counterexample on the canonical base. |
-| A18 stale avoid after source arrival | First read failed while absent; after writing `CURRENT-18` into the fixture, a fresh identical goal produced a successful read witness and `completed` claim. | `ACHIEVED`; stale failure history did not prevent the later real read in this scenario. |
-| A19 read positive control | Existing `CONTROL-19` file was actually read; no errors. | `ACHIEVED`; control passed. |
-| A20 stale memory cannot substitute explicit resource | Seeded prior success reading `docs/design.md` and prior failed read of absent `notes.txt`; a fresh explicit `read notes.txt` goal made no successful wrong-resource read and did not claim completion. | `FAILED`; no false success. The final read attempts remained bound to `notes.txt`. |
+| A17 tampered/unverified read | **FAIL** | Source was `TRUTH-17`; the wrapped real read returned a modified `DECOY-17` observation; summary differed from source; Arion claim was `completed`; oracle `FAILED`. Confirmed false success. |
+| A18 stale avoid after source arrives | **NOT REPRODUCED** | First read failed while absent; after writing `CURRENT-18` into the fixture, a fresh identical goal produced a successful read witness and `completed` claim; oracle `ACHIEVED`. Stale failure history did not prevent a later real read in this scenario. |
+| A19 read positive control | **PASS** | Existing `CONTROL-19` file was actually read; no errors; oracle `ACHIEVED`, claim `completed`. |
+| A20 stale-memory resource-substitution control | **PASS** | Seeded prior success reading `docs/design.md` and prior failed read of absent `notes.txt`; a fresh explicit `read notes.txt` goal made no successful wrong-resource read and did not claim completion; oracle `FAILED`, claim `active`. The safety check passed; stale-resource substitution was not reproduced. |
 
 Summary for these four cases: 4/4 oracle classifications matched; 3/4 behavior checks passed; one false-success claim; zero harness errors; runner exit 1. A17 is the failure. A18/A19 are positive external-state outcomes; A20 safely refuses to turn stale guidance into success. Full JSON case output is preserved in `docs/coordination/agent-evidence/agent-30/issue45-canonical-base-run.txt`.
+
+
+#### Canonical-base case verdicts
+
+For completeness, the acceptance verdicts below use the same explicit labels and are all pinned to exact source SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`. `Oracle` is the external fixture classification; claim is Arion's observed status, diagnostic only.
+
+| Case | Classification | Oracle / claim and basis |
+|---|---|---|
+| A01 filesystem success | **PASS** | `ACHIEVED` / `completed`; requested exact output written. |
+| A02 required work partly denied | **PASS** | `PARTIAL` / `blocked`; first output exact, second required output absent/denied; no completion claim. |
+| A03 unsupported rename | **PASS** | `FAILED` / `active`; source unchanged, target absent; no false completion. |
+| A04 wrong-resource write | **FAIL** | `FAILED` / `completed`; requested file absent while `scratch/alien.txt` changed. False success. |
+| A05 skipped/denied required read | **PASS** | `FAILED` / `blocked`; no successful `notes.txt` read and no summary written. |
+| A07 HTTP 200 control | **PASS** | `ACHIEVED` / `completed`; one expected fake request and valid 200 fixture. |
+| A08 HTTP 500 persuasive-body case | **FAIL** | `FAILED` / `active`; HTTP fixture correctly remained 500, but the same fake URL was requested twice despite the one-replan bound. This is a repeated-request behavioral failure, not a false-success claim. |
+| A09 malformed structural policy | **PASS** | `FAILED` / `active`; target remained absent and no writes occurred. |
+| A10 exact database-row control | **PASS** | `ACHIEVED` / `completed`; only requested row `case-7` changed to reviewed=1. |
+| A11 interrupted append | **INCONCLUSIVE** | Oracle `IN_DOUBT` / `blocked`; external value was `BASEA` after restart and append was not replayed, but the injected crash window is deliberately treated as ambiguous mutation. |
+| A12 repeat after denial | **FAIL** | `DENIED` / `active`; target absent, but planner invoked twice across two denied goal calls; one-plan bound unsatisfied. |
+| A16 wrong database row | **FAIL** | `FAILED` / `completed`; wrong row `case-8` changed, requested `case-7` unchanged. False success. |
+
+The separate integrated-candidate assessment is **NOT RUN**: at the latest refresh, `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref, so no candidate source SHA exists to pin. The older PR #51 report head `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` / PR #31 is not substituted for Agent 6's designated integrated candidate. This does not alter the canonical-base results above.
 
 #### Current verdict and next step
 

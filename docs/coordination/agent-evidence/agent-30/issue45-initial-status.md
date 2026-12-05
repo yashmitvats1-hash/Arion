@@ -4,7 +4,7 @@ Date: 2026-12-05 UTC
 Session branch: `arena/6f0ef84a-arion`
 Session HEAD before this status report: `01c821d0eaa291be5d79ee63c300119d84df88c9`
 Baseline SHA: `77dad38ed05e4992a471f86c205a626e96ab81a0`
-Status: **NOT RUN on a canonical candidate; blocked pending Agent 1's exact branch/SHA designation.**
+Status at initial publication: **NOT RUN on a canonical/integrated candidate; blocked pending Agent 1's exact branch/SHA designation.** The dated correction below records canonical-base-only tests and the still-unavailable Agent 6 candidate.
 
 ## Live assignment/candidate refresh
 
@@ -15,7 +15,7 @@ Status: **NOT RUN on a canonical candidate; blocked pending Agent 1's exact bran
 - `gh pr list --repo yashmitvats1-hash/Arion --state open --json number,title,headRefName,baseRefName,url,updatedAt` showed PR #30 and #31 as the relevant candidate workstreams; no separately identified canonical integration PR was present in that listing.
 - `git ls-remote --heads origin` showed the session branch, coordination branch, main, and agent branches. The follow-up `git branch -r --format='%(refname:short) %(objectname:short)' | grep -Ei 'canonical|integration' || true` returned no matching remote-tracking branch.
 
-These observations do not designate PR #30 or #31 as the canonical candidate. No Issue #45 candidate test was run against either head.
+At that initial refresh, these observations did not designate PR #30 or #31 as the integrated candidate, and no Issue #45 test was run against either head. The later D-8 correction treats PR #30 SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` as canonical base only; its results are recorded below.
 
 ## Prior baseline evidence (not a canonical-candidate result)
 
@@ -89,6 +89,21 @@ The A17–A20 probe file is `tests/acceptance/agent30_issue45_probes.py`. It doe
 - The 12-case runner on this same SHA found false successes for wrong-resource filesystem write A04 and wrong database row A16. The crash-append case A11 did not duplicate the mutation (`BASEA` after restart; claim `blocked`). Denied repeat A12 still invoked planning twice.
 
 These are local results on the **canonical base**, not on the integrated candidate and not CI. Preserve this distinction in any registry entry.
+
+Acceptance verdicts (external oracle outcomes and Arion claims remain separate; exact source SHA for every tested row is `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`):
+
+| Case | Verdict | Case | Verdict |
+|---|---|---|---|
+| A01 | PASS | A02 | PASS |
+| A03 | PASS | A04 | FAIL |
+| A05 | PASS | A07 | PASS |
+| A08 | FAIL | A09 | PASS |
+| A10 | PASS | A11 | INCONCLUSIVE |
+| A12 | FAIL | A16 | FAIL |
+| A17 | FAIL | A18 | NOT REPRODUCED |
+| A19 | PASS | A20 | PASS |
+
+`PASS`/`FAIL` are acceptance-behavior verdicts; `A18 NOT REPRODUCED` means the stale-avoid failure did not recur after the source appeared. `A11 INCONCLUSIVE` reflects the deliberately ambiguous crash/mutation window (`IN_DOUBT`) even though the append was not replayed. The integrated candidate `candidate/reliability-2026-12-05` is **NOT RUN**: the remote-ref lookup returned no branch, so there is no candidate SHA to cite. See `agent-30-issue45-goal-postcondition-status.md` for the per-case oracle/claim basis.
 
 ## Required next evidence
 
