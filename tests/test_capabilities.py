@@ -47,10 +47,12 @@ def test_escape_via_symlink_blocked(sandbox, tmp_path):
     outside = tmp_path / "outside.txt"
     outside.write_text("secret", encoding="utf-8")
     link = sandbox / "escape.txt"
-    try:
-        link.symlink_to(outside)
-    except OSError:
-        pytest.skip("symlinks not supported on this platform")
+    if not link.is_symlink():
+        try:
+            link.symlink_to(outside)
+        except OSError as exc:
+            pytest.fail(f"cannot construct symlink escape fixture: {exc}")
+    assert link.is_symlink()
     cap = FilesystemReadCapability(sandbox)
     with pytest.raises(CapabilityError):
         cap.execute("read", {"path": "escape.txt"})

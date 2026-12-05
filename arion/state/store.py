@@ -127,6 +127,7 @@ CREATE TABLE IF NOT EXISTS approval_requests (
     actor_chain    TEXT NOT NULL,
     params_keys    TEXT NOT NULL,
     fingerprint    TEXT NOT NULL,
+    resources      TEXT NOT NULL DEFAULT '[]',
     decision_actor TEXT,
     decided_at     TEXT,
     expired_at     TEXT,
@@ -478,6 +479,8 @@ class SQLiteStorage:
         cols = {r[1] for r in self._conn.execute("PRAGMA table_info(approval_requests)").fetchall()}
         if "expired_at" not in cols:
             self._conn.execute("ALTER TABLE approval_requests ADD COLUMN expired_at TEXT")
+        if "resources" not in cols:
+            self._conn.execute("ALTER TABLE approval_requests ADD COLUMN resources TEXT NOT NULL DEFAULT '[]'")
 
     # ---- goals ----
 
@@ -1108,7 +1111,7 @@ class SQLiteStorage:
         "approval_id", "task_id", "step_index", "goal_id", "capability", "action",
         "scope", "risk", "side_effects", "resource_kind", "resource", "summary",
         "status", "requester_actor", "actor_chain", "params_keys", "fingerprint",
-        "decision_actor", "decided_at", "expired_at", "created_at", "updated_at",
+        "resources", "decision_actor", "decided_at", "expired_at", "created_at", "updated_at",
     )
 
     @_threadsafe
@@ -5302,6 +5305,7 @@ def _approval_row(request: "ApprovalRequest") -> tuple[Any, ...]:
         request.side_effects, request.resource_kind, request.resource, request.summary,
         request.status.value, request.requester_actor, json.dumps(request.actor_chain),
         json.dumps(request.params_keys), json.dumps(request.fingerprint),
+        json.dumps(getattr(request, "resources", []) or []),
         request.decision_actor, request.decided_at, request.expired_at,
         request.created_at, request.updated_at,
     )
@@ -5311,7 +5315,7 @@ def _approval_from_row(row: tuple[Any, ...]) -> "ApprovalRequest":
     from arion.state.approvals import ApprovalRequest
 
     d = {c: v for c, v in zip(SQLiteStorage._APPROVAL_COLS, row)}
-    for key in ("actor_chain", "params_keys"):
+    for key in ("actor_chain", "params_keys", "resources"):
         try:
             d[key] = json.loads(d[key])
         except (TypeError, json.JSONDecodeError):

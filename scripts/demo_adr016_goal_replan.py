@@ -263,7 +263,12 @@ def main() -> int:
     registry2.register(TightenedRead(sb))
     g_new = engine2.submit_goal("read notes.txt")
     final2 = engine2.run_goal(g_new.id)
-    check(final2.status == GoalStatus.ACTIVE, "new read goal does NOT complete (authz re-evaluated)")
+    check(
+        final2.status == GoalStatus.BLOCKED
+        and any((b.get("key") or b.get("type")) == "authorization_denied"
+                for b in (final2.blockers or [])),
+        "new read goal does NOT complete and blocks on authorization_denied (authz re-evaluated)",
+    )
     tnew = gm2.task_history(g_new.id)[-1]
     check(tnew.status == TaskStatus.FAILED and "not permitted" in (tnew.error or ""),
           f"live ActionSpec scope change is denied: {tnew.error!r}")

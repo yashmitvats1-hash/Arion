@@ -175,7 +175,8 @@ def test_authorization_decisions_never_reused_after_metadata_change(tmp_path, sa
     engine.policy = ResourcePolicy(allowed_scopes={"filesystem:read"},  # git:read denied
                                    boundaries={FS: RelativePathBoundary()})
     g2 = engine.run_goal(gid)
-    assert g2.status == GoalStatus.ACTIVE  # replanned; task failed on authz
+    assert g2.status == GoalStatus.BLOCKED  # GOAL-4: denied required step blocks durably
+    assert any((b.get("key") or b.get("type")) == "authorization_denied" for b in (g2.blockers or []))
     tasks = gm.task_history(gid)
     assert tasks[-1].status == TaskStatus.FAILED
     assert "git:read" in (tasks[-1].error or "")

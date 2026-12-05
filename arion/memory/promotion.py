@@ -77,18 +77,14 @@ def episode_has_execution_failure(episode: Any) -> bool:
 
 
 def episode_achievement(episode: Any) -> Achievement:
-    """The task-level achievement an episode is evidence for.
+    """The task-level achievement an episode is evidence for (MEM-1 / MEM-2).
 
-    Fails closed on legacy/poisoned rows: any skipped required step, failure,
-    unverifiable step, non-succeeded step, missing plan, or missing positive
-    verification evidence prevents Achievement.ACHIEVED.
+    Re-derives achievement from the episode's own durable record; a stored
+    `achievement` label may only take away (preserving `in_doubt` or demoting
+    an otherwise-`achieved` derivation to `unverified`), never grant positive
+    achievement on its own.
     """
     stored = getattr(episode, "achievement", None)
-    if isinstance(stored, str):
-        try:
-            return Achievement(stored)
-        except ValueError:
-            pass
     outcome = str(getattr(episode, "outcome", "") or "").strip().lower()
     if "denied" in outcome:
         return Achievement.NOT_ACHIEVED
@@ -100,7 +96,7 @@ def episode_achievement(episode: Any) -> Achievement:
     optional_indices = {
         row.get("index")
         for row in plan_rows
-        if isinstance(row, dict) and not bool(row.get("required", True))
+        if isinstance(row, dict) and row.get("required") is False
     }
     required_failures = [
         f for f in _as_list(getattr(episode, "failures", None))
@@ -144,7 +140,7 @@ def episode_achievement(episode: Any) -> Achievement:
         if not isinstance(row, dict):
             return Achievement.UNVERIFIED
         st = str(row.get("status", "")).strip().lower()
-        req = bool(row.get("required", True))
+        req = False if row.get("required") is False else True
         if st == StepOutcome.SUCCEEDED.value:
             if req:
                 has_required_succeeded = True
@@ -169,6 +165,15 @@ def episode_achievement(episode: Any) -> Achievement:
         return Achievement.UNVERIFIED
     if not required_statuses and not action_statuses and not recorded:
         return Achievement.UNVERIFIED
+    if isinstance(stored, str):
+        if stored == Achievement.IN_DOUBT.value:
+            return Achievement.IN_DOUBT
+        if stored != Achievement.ACHIEVED.value:
+            try:
+                Achievement(stored)
+                return Achievement.UNVERIFIED
+            except ValueError:
+                pass
     return Achievement.ACHIEVED
 
 

@@ -216,11 +216,12 @@ def test_c04_denial_then_replanning_never_completes(tmp_path, memory):
         goal = engine.submit_goal("write out.txt")
         for _ in range(3):
             final = engine.run_goal(goal.id)
-            assert final.status.value != "completed"
+            assert final.status.value == "blocked"
+            assert any((b.get("key") or b.get("type")) == "authorization_denied" for b in (final.blockers or []))
         assert DeniedWrite.calls == 0
         assert not (sandbox / "out.txt").exists()
         tasks = engine.goal_manager.task_history(goal.id)
-        assert len(tasks) == 3
+        assert len(tasks) == 1
         for task in tasks:
             assert task.status == TaskStatus.FAILED
             assert [s.status for s in task.steps] == [StepStatus.FAILED]

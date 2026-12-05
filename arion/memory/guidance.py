@@ -326,7 +326,7 @@ class DeterministicMemoryGuidance:
 
         filtered: list[MemoryGuidance] = []
         for g in guidance:
-            if g.category == "avoid" and g.strategy != "defer" and g.capability and g.resource:
+            if g.category == "avoid" and g.capability and g.resource:
                 ep = ep_by_id.get(g.episode_id)
                 ts = ep.created_at if ep is not None else ""
                 rkey = (g.capability, g.action, g.resource)

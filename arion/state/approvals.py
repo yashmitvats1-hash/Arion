@@ -56,6 +56,7 @@ class ApprovalRequest:
     actor_chain: list[str] = field(default_factory=list)
     params_keys: list[str] = field(default_factory=list)  # param NAMES only
     fingerprint: dict[str, Any] = field(default_factory=dict)  # canonical authz fingerprint
+    resources: list[dict[str, Any]] = field(default_factory=list)  # F07b ordered resource roles
     decision_actor: str | None = None
     decided_at: str | None = None
     expired_at: str | None = None  # when the request was marked EXPIRED (ADR-019)
@@ -87,6 +88,7 @@ class ApprovalRequest:
             actor_chain=list(d.get("actor_chain", []) or []),
             params_keys=list(d.get("params_keys", []) or []),
             fingerprint=dict(d.get("fingerprint", {}) or {}),
+            resources=[dict(r) for r in (d.get("resources") or []) if isinstance(r, dict)],
             decision_actor=d.get("decision_actor"),
             decided_at=d.get("decided_at"),
             expired_at=d.get("expired_at"),

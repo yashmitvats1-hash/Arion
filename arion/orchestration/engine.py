@@ -113,17 +113,18 @@ from arion.state.store import DEFAULT_CHECKPOINT_RETENTION, Storage
 
 
 def _observation_is_error_shaped(result: Any) -> bool:
-    """Detect structured error-shaped capability observations (R21-C07)."""
+    """Detect structured error-shaped capability observations (R21-C07 / Agent 22)."""
     if not isinstance(result, dict):
         return False
-    err = result.get("error")
-    if err is not None and err not in (False, "", 0, [], {}):
+    if "error" in result and result["error"] not in (None, False, ""):
         return True
-    if result.get("ok") is False or result.get("success") is False:
+    if "ok" in result and result["ok"] is not True:
+        return True
+    if "success" in result and result["success"] is not True:
         return True
     status = result.get("status")
     if isinstance(status, int) and not isinstance(status, bool):
-        if status < 200 or status >= 400:
+        if not (200 <= status <= 299):
             return True
     elif isinstance(status, str) and status.strip().lower() in (
         "error", "failed", "failure", "denied", "rejected", "timeout", "timed_out"
@@ -356,6 +357,7 @@ class ArionEngine:
             try:
                 self.goal_manager.lock_contention_resolver = self._lock_contention_resolver
                 self.goal_manager.recovery_required_resolver = self._recovery_blocker_resolver
+                self.goal_manager.authorization_denied_resolver = self._authorization_denied_resolver
             except Exception:
                 pass
 
@@ -2223,6 +2225,13 @@ class ArionEngine:
                 # loop would only skip it again.
                 self._block_on_skipped_work(goal_id, gm, result)
                 return gm.get_goal(goal_id)
+            if action == "blocked_denied":
+                # GOAL-4: required work was refused by authorization -> block durably
+                self._block_on_denied_work(goal_id, gm, result)
+                return gm.get_goal(goal_id)
+            if action == "verify_postcondition":
+                # GOAL-9: external postcondition unknown -> stay active, do not complete
+                return gm.get_goal(goal_id)
             if action == "await_approval":
                 # approval-pending: stop cleanly; never spin on the awaiting
                 # task. The goal is durably BLOCKED (approval_pending blocker).
@@ -2307,6 +2316,13 @@ class ArionEngine:
                     if not self._goal_run_lease_current(
                             goal_id, goal_run_claim, "goal failure"):
                         return gm.get_goal(goal_id)
+                    if result.evidence.get("reason") == "postcondition_unsatisfied":
+                        pc = result.evidence.get("postcondition") or {}
+                        gm.set_blocked(goal_id, {
+                            "type": "postcondition_unsatisfied",
+                            "detail": pc.get("reason") or "external goal postcondition unsatisfied",
+                        }, reason="postcondition_unsatisfied")
+                        return gm.get_goal(goal_id)
                     try:
                         gm.fail_goal(
                             goal_id,
@@ -2347,11 +2363,7 @@ class ArionEngine:
                     task = self._run_task_owned(
                         task.id, goal_run_claim=goal_run_claim
                     )
-                    if (task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING)  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
-                           and not (task.status == TaskStatus.FAILED
-                                    and task.error == "required step(s) skipped (not executed)")):
+                    if not self._should_continue_after_task(goal_id, gm, task):
                         return gm.get_goal(goal_id)  # caller decides next step
                 continue
 
@@ -2362,12 +2374,7 @@ class ArionEngine:
                 pending = self._run_task_owned(
                     pending.id, goal_run_claim=goal_run_claim
                 )
-                if (pending.status in (
-                        TaskStatus.FAILED,
-                        TaskStatus.AWAITING_APPROVAL,
-                        TaskStatus.RUNNING,
-                ) and not (pending.status == TaskStatus.FAILED
-                           and pending.error == "required step(s) skipped (not executed)")):
+                if not self._should_continue_after_task(goal_id, gm, pending):
                     return gm.get_goal(goal_id)
                 continue
             if self._block_on_missing_capability(goal_id, gm):
@@ -2383,11 +2390,7 @@ class ArionEngine:
                 task = self._run_task_owned(
                     task.id, goal_run_claim=goal_run_claim
                 )
-                if (task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING)  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
-                           and not (task.status == TaskStatus.FAILED
-                                    and task.error == "required step(s) skipped (not executed)")):
+                if not self._should_continue_after_task(goal_id, gm, task):
                     return gm.get_goal(goal_id)
 
     def _clear_stale_blockers(self, goal_id: str, gm, result) -> bool:
@@ -2409,6 +2412,188 @@ class ArionEngine:
             except Exception:
                 return False
         return True
+
+    def _authorization_denied_resolver(self, blocker: dict) -> bool:
+        """True when live ActionSpec scope metadata changed since the denial."""
+        for entry in (blocker.get("steps") or []):
+            if not isinstance(entry, dict):
+                continue
+            cap = entry.get("capability")
+            act = entry.get("action")
+            denied_scope = entry.get("required_scope")
+            if not cap or not act or not denied_scope:
+                continue
+            try:
+                spec = self.registry.action_spec(cap, act)
+            except Exception:
+                spec = None
+            if spec is not None and getattr(spec, "required_scope", None) != denied_scope:
+                return True
+        return False
+
+    def _block_on_denied_work(self, goal_id: str, gm, result) -> bool:
+        """Durably BLOCK a goal whose required steps were refused by authorization (GOAL-4)."""
+        blocker = None
+        for candidate in (result.blockers or []):
+            if (candidate.get("key") or candidate.get("type")) == "authorization_denied":
+                blocker = dict(candidate)
+                break
+        if blocker is None:
+            blocker = {
+                "type": "authorization_denied",
+                "detail": "required plan steps were refused by authorization",
+            }
+        enriched_steps = []
+        for entry in (blocker.get("steps") or []):
+            e = dict(entry) if isinstance(entry, dict) else {}
+            if e.get("capability") and e.get("action") and "required_scope" not in e:
+                try:
+                    spec = self.registry.action_spec(e["capability"], e["action"])
+                except Exception:
+                    spec = None
+                if spec is not None:
+                    e["required_scope"] = getattr(spec, "required_scope", None)
+            enriched_steps.append(e)
+        if enriched_steps:
+            blocker["steps"] = enriched_steps
+        gm.set_blocked(goal_id, blocker, reason="authorization_denied")
+        return True
+
+    def _should_continue_after_task(self, goal_id: str, gm, task: Task) -> bool:
+        """Decide whether `_run_goal_owned` should continue looping after `task`."""
+        if task.status in (TaskStatus.AWAITING_APPROVAL, TaskStatus.RUNNING):
+            return False
+        if task.status != TaskStatus.FAILED:
+            return True
+        if task.error == "required step(s) skipped (not executed)":
+            return True
+        from arion.state.outcomes import step_is_required, step_outcome, step_was_denied
+
+        try:
+            t_events = self.storage.list_events(task.id)
+        except Exception:
+            t_events = []
+        if any(
+            step_is_required(st)
+            and (
+                getattr(st, "outcome", None) == StepOutcome.DENIED.value
+                or step_was_denied(t_events, st.index)
+            )
+            for st in task.steps
+        ):
+            return True
+        # Required unverifiable work (with memory enabled and an identical
+        # candidate plan) blocks durably after the first failed task instead of
+        # minting redundant duplicate tasks/episodes (test_c07 + Agent 21).
+        def _is_unverifiable(st) -> bool:
+            if getattr(st, "outcome", None) == StepOutcome.UNVERIFIABLE.value:
+                return True
+            spec = None
+            if self.registry is not None:
+                try:
+                    spec = self.registry.action_spec(st.capability, st.action)
+                except Exception:
+                    spec = None
+            return step_outcome(st, t_events, spec) == StepOutcome.UNVERIFIABLE
+
+        if (
+            self.memory is not None
+            and task.steps
+            and task.plan_version is not None
+            and self._replan_would_repeat_identical_plan(goal_id, gm, task)
+        ):
+            if any(step_is_required(st) and _is_unverifiable(st) for st in task.steps):
+                gm.set_blocked(goal_id, {
+                    "type": "work_unverifiable",
+                    "task_id": task.id,
+                    "detail": task.error or "required step verification could not be satisfied",
+                }, reason="work_unverifiable")
+                return False
+            # If memory already recorded `avoid` guidance for a required step's
+            # resource and the planner still emitted the identical non-skipped
+            # plan, block durably rather than minting duplicate failing tasks.
+            try:
+                from arion.memory.models import ContextBudget
+                from arion.memory.retrieval import MemoryRetriever, build_planning_context
+
+                goal_obj = gm.get_goal(goal_id)
+                desc = goal_obj.description if goal_obj is not None else task.description
+                ctx = build_planning_context(
+                    MemoryRetriever(self.memory),
+                    desc,
+                    ContextBudget(),
+                    capabilities=set(self._planner_requirements(desc) or []),
+                )
+                avoid_keys = {
+                    (g.capability, g.action, g.resource)
+                    for g in (ctx.guidance or [])
+                    if getattr(g, "category", None) == "avoid" and getattr(g, "resource", None)
+                }
+            except Exception:
+                avoid_keys = set()
+            if avoid_keys and self.registry is not None:
+                for st in task.steps:
+                    if not step_is_required(st):
+                        continue
+                    try:
+                        spec = self.registry.action_spec(st.capability, st.action)
+                    except Exception:
+                        spec = None
+                    rparam = getattr(spec, "resource_param", None) if spec is not None else None
+                    rval = (st.params or {}).get(rparam) if rparam else None
+                    if isinstance(rval, str) and rval and (st.capability, st.action, rval) in avoid_keys:
+                        gm.set_blocked(goal_id, {
+                            "type": "work_failed",
+                            "task_id": task.id,
+                            "detail": task.error or "required step repeatedly failed with identical plan",
+                        }, reason="work_failed")
+                        return False
+        return False
+
+    def _replan_would_repeat_identical_plan(self, goal_id: str, gm, task: Task) -> bool:
+        """True when replanning would immediately reproduce identical non-skipped steps."""
+        if self.memory is None or not task.steps or task.plan_version is None:
+            return False
+        plan_fn = getattr(self.planner, "plan", None)
+        if not callable(plan_fn):
+            return False
+        goal = gm.get_goal(goal_id)
+        if goal is None:
+            return False
+        try:
+            ctx = None
+            if self.memory is not None:
+                from arion.memory.models import ContextBudget
+                from arion.memory.retrieval import MemoryRetriever, build_planning_context
+
+                ctx = build_planning_context(
+                    MemoryRetriever(self.memory),
+                    goal.description,
+                    ContextBudget(),
+                    capabilities=set(self._planner_requirements(goal.description) or []),
+                )
+            candidate_steps = plan_fn(
+                goal.description, f"probe-{task.id}", self.registry, context=ctx
+            )
+            if not candidate_steps:
+                return False
+            if any(getattr(s, "status", StepStatus.PENDING) == StepStatus.SKIPPED for s in candidate_steps):
+                return False
+            def _sig(steps):
+                return [
+                    (
+                        s.capability,
+                        s.action,
+                        json.dumps(s.params or {}, sort_keys=True, default=str),
+                        getattr(getattr(s, "verification", None), "policy", None),
+                        json.dumps(getattr(getattr(s, "verification", None), "args", {}) or {}, sort_keys=True, default=str),
+                        False if getattr(s, "required", True) is False else True,
+                    )
+                    for s in steps
+                ]
+            return _sig(candidate_steps) == _sig(task.steps)
+        except Exception:
+            return False
 
     def _block_on_skipped_work(self, goal_id: str, gm, result) -> bool:
         """Durably BLOCK a goal whose required plan steps were skipped (F03)."""
@@ -3176,11 +3361,20 @@ class ArionEngine:
                                  decision: PolicyDecision) -> "ApprovalRequest":
         fp = self._authz_fingerprint(request)
         presentation = present_resource(request.resource_kind, request.resource)
-        summary = (
-            f"{request.capability}/{request.action} "
-            f"{('on ' + str(presentation.display)) if presentation.display else ''} "
-            f"(scope={request.scope}, risk={request.risk})"
-        ).strip()
+        role_entries = self._resource_role_entries(request)
+        if len(role_entries) > 1:
+            roles_str = ", ".join(f"{e['role']}={e['value']}" for e in role_entries)
+            summary = (
+                f"{request.capability}/{request.action} "
+                f"({roles_str}) "
+                f"(scope={request.scope}, risk={request.risk})"
+            ).strip()
+        else:
+            summary = (
+                f"{request.capability}/{request.action} "
+                f"{('on ' + str(presentation.display)) if presentation.display else ''} "
+                f"(scope={request.scope}, risk={request.risk})"
+            ).strip()
         return ApprovalRequest(
             approval_id=new_id("approval"),
             task_id=task.id,
@@ -3198,6 +3392,7 @@ class ArionEngine:
             actor_chain=list(request.actor.chain),
             params_keys=sorted(request.params.keys()),
             fingerprint=fp,
+            resources=role_entries,
         )
 
     def _mirror_from_request(self, task: Task, step: PlanStep, req: "ApprovalRequest") -> dict:
@@ -4348,8 +4543,27 @@ class ArionEngine:
                 open_rec = 1  # fail closed if recovery store cannot be checked
 
         ok, reason = is_task_completed(task, open_recoveries=open_rec)
+        from arion.state.outcomes import evaluate_completion, step_conflicting_observations
+
+        task_events = []
+        try:
+            task_events = self.storage.list_events(task.id)
+        except Exception:
+            task_events = []
+        conflicts = step_conflicting_observations(task.steps, registry=self.registry)
+        verdict = evaluate_completion(task, task_events, self.registry)
         for st in task.steps:
-            st.outcome = classify_step_outcome(st, terminal_task=True).value
+            if st.index in conflicts:
+                st.outcome = StepOutcome.UNVERIFIABLE.value
+                self._emit("verification.unverifiable", task_id=task.id, step_id=_step_id(st),
+                           success=False, detail={"reason": "conflicting_observations", "step_index": st.index})
+            else:
+                st.outcome = verdict.outcomes.get(st.index, classify_step_outcome(st, terminal_task=True).value)
+        if ok and not verdict.achieved:
+            ok = False
+            reason = verdict.reason
+
+        self._emit("task.outcome", task_id=task.id, success=ok, detail=verdict.to_detail())
 
         if ok:
             skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
@@ -4358,7 +4572,7 @@ class ArionEngine:
             self.storage.save_task(task)
             self._checkpoint(task, reason="task completed")
             self._emit("task.completed", task_id=task.id,
-                       detail={"steps": len(task.steps), "skipped_steps": skipped})
+                       detail={"steps": len(task.steps), "skipped_steps": skipped, **verdict.to_detail()})
             self._record_memory(task)
             self._cancel_waiters_for_task(task)
             return task
@@ -4382,6 +4596,7 @@ class ArionEngine:
         self._emit("task.failed", task_id=task.id, detail={
             "error": task.error,
             "reason": reason,
+            **verdict.to_detail(),
         })
         self._record_memory(task)
         return task
@@ -4526,6 +4741,17 @@ class ArionEngine:
                     if gm.recheck_blockers(gid):
                         continue
                     continue  # still blocked: consumes no worker
+                if action == "skipped_work":
+                    self._block_on_skipped_work(gid, gm, result)
+                    results[gid] = gm.get_goal(gid)
+                    continue
+                if action == "blocked_denied":
+                    self._block_on_denied_work(gid, gm, result)
+                    results[gid] = gm.get_goal(gid)
+                    continue
+                if action == "verify_postcondition":
+                    results[gid] = gm.get_goal(gid)
+                    continue
                 if action in ("none", "paused"):
                     continue  # blocked: consumes no worker, does not stall
                 if action == "replan":
@@ -5454,23 +5680,54 @@ class ArionEngine:
         fp["params_digest"] = self._params_digest(request.params)
         return fp
 
+    def _resource_role_entries(self, request: AuthorizationRequest) -> list[dict[str, Any]]:
+        """Ordered resource-role records for approval display and F07b binding."""
+        entries: list[dict[str, Any]] = []
+        for r in (getattr(request, "resources", None) or []):
+            pres = present_resource(r.kind, r.value)
+            entries.append({
+                "role": r.role,
+                "kind": r.kind,
+                "value": pres.display,
+                "fingerprint": pres.fingerprint,
+                "redacted": pres.redacted,
+            })
+        return entries
+
     def _authz_fingerprint(self, request: AuthorizationRequest) -> dict[str, Any]:
         """Canonical approval fingerprint without persisting exact resource.
 
         Exact-change detection uses the stable resource hash plus a digest of
-        the complete parameter set (F07). No parameter value is persisted;
-        declared security-relevant params are also carried by value because
-        they are non-secret flags by contract. See ADR-037.
+        the complete parameter set (F07) AND the ordered resource-role set (F07b).
+        No parameter value is persisted; declared security-relevant params are
+        carried by value because they are non-secret flags by contract. See ADR-037.
         """
         fp = self._authz_fingerprint_base(request)
         presentation = present_resource(request.resource_kind, request.resource)
         fp.update(presentation.metadata())
+        role_entries = self._resource_role_entries(request)
+        if role_entries:
+            fp["resources"] = [
+                {
+                    "role": e["role"],
+                    "kind": e["kind"],
+                    "fingerprint": e["fingerprint"],
+                }
+                for e in role_entries
+            ]
         return fp
 
     def _legacy_authz_fingerprint(self, request: AuthorizationRequest) -> dict[str, Any]:
-        """Pre-ADR-037 exact-resource shape, accepted for durable compatibility."""
+        """Pre-ADR-037 exact-resource shape, accepted for single-resource compatibility."""
         fp = self._authz_fingerprint_base(request)
         fp["resource"] = request.resource
+        return fp
+
+    def _legacy_primary_only_fingerprint(self, request: AuthorizationRequest) -> dict[str, Any]:
+        """Pre-F07b primary-only presented-resource shape for single-resource records."""
+        fp = self._authz_fingerprint_base(request)
+        presentation = present_resource(request.resource_kind, request.resource)
+        fp.update(presentation.metadata())
         return fp
 
     def _fingerprint_matches(
@@ -5478,10 +5735,24 @@ class ArionEngine:
         stored: dict[str, Any] | None,
         request: AuthorizationRequest,
     ) -> bool:
-        return stored in (
-            self._authz_fingerprint(request),
-            self._legacy_authz_fingerprint(request),
-        )
+        expected = self._authz_fingerprint(request)
+        if stored == expected:
+            return True
+        if isinstance(stored, dict) and len(getattr(request, "resources", None) or []) <= 1:
+            # Legacy primary-only fallback is ONLY safe when the action has at
+            # most one declared resource role; multi-role actions require F07b
+            # resource-set binding (never accept an un-scoped legacy approval).
+            if "resources" not in stored:
+                return stored in (
+                    self._legacy_authz_fingerprint(request),
+                    self._legacy_primary_only_fingerprint(request),
+                )
+            if "resource_fingerprint" not in stored:
+                leg_with_roles = dict(self._legacy_authz_fingerprint(request))
+                leg_with_roles["resources"] = expected.get("resources", [])
+                if stored == leg_with_roles:
+                    return True
+        return False
 
     @staticmethod
     def _extract_resource(spec, params: dict[str, Any]) -> str | None:
@@ -5994,12 +6265,12 @@ class ArionEngine:
             args = step.verification.args if step.verification else {}
             keys = args.get("keys") if isinstance(args, dict) else None
             if (
-                not isinstance(keys, (list, tuple))
+                not isinstance(keys, list)
                 or len(keys) == 0
-                or not all(isinstance(k, str) and bool(k.strip()) for k in keys)
+                or not all(isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys)
             ):
                 ok = False
-                detail = {"policy": policy, "error": "schema_keys requires non-empty string keys"}
+                detail = {"policy": policy, "error": "schema_keys requires non-empty list of normalized string keys"}
             elif _observation_is_error_shaped(result):
                 ok = False
                 detail = {"policy": policy, "error_shaped": True}
@@ -6008,18 +6279,32 @@ class ArionEngine:
                 ok = not missing
                 detail = {"policy": policy, "missing": missing}
         elif policy == "http_status_ok":
-            # F04: the fetch succeeded only if the response status is inside
-            # the accepted range (registry default: 2xx).  A 4xx/5xx answer
-            # is a parsed response, not a successful fetch.
+            # F04 / Agent 22: the fetch succeeded only if not error-shaped, body
+            # is not None (when present), and status is inside bounded 2xx.
             status = res_dict.get("status")
-            low = step.verification.args.get("min", 200)
-            high = step.verification.args.get("max", 299)
+            low = step.verification.args.get("min", 200) if isinstance(step.verification.args, dict) else 200
+            high = step.verification.args.get("max", 299) if isinstance(step.verification.args, dict) else 299
+            bounds_ok = (
+                isinstance(low, int) and not isinstance(low, bool)
+                and isinstance(high, int) and not isinstance(high, bool)
+                and 200 <= low <= high <= 299
+            )
+            body_null = "body" in res_dict and res_dict["body"] is None
             ok = (
-                isinstance(status, int) and not isinstance(status, bool)
-                and isinstance(low, int) and isinstance(high, int)
+                bounds_ok
+                and not _observation_is_error_shaped(res_dict)
+                and not body_null
+                and isinstance(status, int) and not isinstance(status, bool)
                 and low <= status <= high
             )
-            detail = {"policy": policy, "status": status, "min": low, "max": high}
+            detail = {
+                "policy": policy,
+                "status": status,
+                "min": low,
+                "max": high,
+                "bounds_ok": bounds_ok,
+                "error_shaped": _observation_is_error_shaped(res_dict),
+            }
         elif policy == "write_verified":
             # ADR-019: confirm the intended postcondition WITHOUT another
             # mutation - the capability reported the exact byte size of the
@@ -6029,8 +6314,12 @@ class ArionEngine:
             content = step.params.get("content")
             if isinstance(content, str):
                 expected = len(content.encode("utf-8"))
-            ok = bool(res_dict.get("written")) and isinstance(res_dict.get("size"), int) and \
-                res_dict["size"] == expected
+            ok = (
+                not _observation_is_error_shaped(res_dict)
+                and bool(res_dict.get("written"))
+                and isinstance(res_dict.get("size"), int)
+                and res_dict["size"] == expected
+            )
             detail = {"policy": policy, "expected_size": expected,
                       "reported_size": res_dict.get("size")}
         elif policy == "append_verified":
@@ -6049,7 +6338,8 @@ class ArionEngine:
             prior = res_dict.get("prior_size")
             appended = res_dict.get("appended_bytes")
             ok = (
-                bool(res_dict.get("appended"))
+                not _observation_is_error_shaped(res_dict)
+                and bool(res_dict.get("appended"))
                 and isinstance(prior, int)
                 and isinstance(appended, int)
                 and isinstance(res_dict.get("size"), int)

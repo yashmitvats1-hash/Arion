@@ -89,8 +89,25 @@ def validate_verification_spec(policy: Any, args: Any, where: str = "verificatio
         raise PlanSchemaValidationError(f"{where}: verification args must be an object")
     if policy == "schema_keys":
         keys = args.get("keys")
-        if not isinstance(keys, list) or not all(isinstance(k, str) for k in keys):
-            raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' requires args.keys as a list of strings")
+        if (
+            not isinstance(keys, list)
+            or len(keys) == 0
+            or not all(isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys)
+        ):
+            raise PlanSchemaValidationError(
+                f"{where}: policy 'schema_keys' requires args.keys as a non-empty list of non-blank strings"
+            )
+    if policy == "http_status_ok":
+        low = args.get("min", 200)
+        high = args.get("max", 299)
+        if (
+            isinstance(low, bool) or not isinstance(low, int)
+            or isinstance(high, bool) or not isinstance(high, int)
+            or not (200 <= low <= high <= 299)
+        ):
+            raise PlanSchemaValidationError(
+                f"{where}: policy 'http_status_ok' requires integer 200 <= min <= max <= 299"
+            )
     return VerificationPolicy(policy=policy, args=dict(args))
 
 

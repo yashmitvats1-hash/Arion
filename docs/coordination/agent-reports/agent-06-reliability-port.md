@@ -95,5 +95,40 @@
 ## 4. Residual Risks & Remaining Boundaries
 
 1. **Waiting on Agent 1's Designated Canonical Branch:** Agent 1 has not yet published a rebased canonical branch SHA after Issue #45; this work is committed on `arena/493ae8e6-arion` (the single branch bound to this session) so it can be cherry-picked/ported cleanly once Agent 1 publishes the canonical branch.
-2. **Goal Convergence Before `max_replans` on `failure`/`denial`/`unverifiable`:** `run_goal` continues to honor `max_replans` (default `5`) for repeated `failure`/`denial`/`unverifiable` cycles (preserving `tests/test_replanning.py`'s `max_replans=2` contract and `demo_goal_replan.py`'s Cycle 1 `ACTIVE` denial state) while converging deterministically to `FAILED` once `max_replans` is exhausted and immediately to `BLOCKED` on `work_skipped`, `approval_pending`, `missing_capability`, and `open_recovery`.
+2. **Goal Convergence Before `max_replans` on `failure`/`denial`/`unverifiable`:** Closed in Round 4 below (`GOAL-4` `authorization_denied` blocker + identical-plan terminality on `work_unverifiable` / `work_failed` with memory `avoid` guidance).
 3. **Test Runner / CI / Power-Loss:** Local verification used an isolated Python `pytest`-shim runner (`pytest` CLI absent in sandbox). Real GitHub Actions CI execution on the pinned candidate SHA and Agent 28's independent review remain required. Physical power-loss durability depends on underlying filesystem/hardware `fsync` guarantees beyond SQLite `FULL` synchronous/WAL.
+
+---
+
+## 5. Round 4 Release-Blocker Remediation (Issue #61)
+
+Implemented on `arena/493ae8e6-arion` on top of `95bc87f5`:
+
+- **Agent 22 (Verification Schema & HTTP Hardening):**
+  - Added `"verification.unverifiable"`, `"mutation.in_doubt"`, `"planning.guidance.refused"`, `"belief.superseded"`, and `"task.outcome"` to `EVENT_KINDS` (`arion/observability/events.py`).
+  - Validated `schema_keys.keys` as a non-empty list of normalized non-blank strings and `http_status_ok` as integer bounds `200 <= min <= max <= 299` rejecting `bool` (`arion/intelligence/plan_schema.py`, `arion/capabilities/registry.py`, `arion/state/outcomes.py`).
+  - Hardened `StdlibHttpTransport.get` (`Content-Length` truncation check) and `HttpGetCapability.execute` (HTML response rejection on `.json` URLs) in `arion/capabilities/http.py`, plus error-shaped observation checks in `arion/orchestration/engine.py` and `arion/state/outcomes.py`.
+- **Agent 19 (`F07b` Ordered Multi-Role Approval Binding + `F19-10` Symlink Test Fix):**
+  - Persisted `ApprovalRequest.resources` in `approval_requests.resources` (`arion/state/approvals.py`, `arion/state/store.py`).
+  - Bound ordered resource roles into `_authz_fingerprint`, full-role approval summary, and `_fingerprint_matches` (multi-role approvals reject legacy primary-only fallbacks; single-role legacy fallback preserved) in `arion/orchestration/engine.py`.
+  - Fixed `tests/test_capabilities.py:45` (`test_escape_via_symlink_blocked`) to handle pre-existing `sandbox/escape.txt` fixture without false skip (`0` skips).
+- **Agent 3 (`OBS-1..4`, `V-AUTH-5`, `R-REQ-1`, `RECOVER-2`, `MEM-1`):**
+  - Implemented `step_conflicting_observations` (per-subject read-only observation conflict demotion to `UNVERIFIABLE` + `verification.unverifiable`, resetting epochs on intervening mutations) in `arion/state/outcomes.py` and `arion/orchestration/engine.py`.
+  - Enforced `V-AUTH-5` persisted `step.outcome` demotion-only rule, `R-REQ-1` strict required-by-default semantics, `RECOVER-2` `step.recovered` in-doubt check, and `MEM-1` `episode_achievement` re-derivation (`arion/state/outcomes.py`, `arion/memory/promotion.py`, `arion/memory/lifecycle.py`).
+- **Agent 29 (`GOAL-9` External Postcondition Oracle & `SG-01/SG-05` Child-Import Attestation + `F11` Zero-Skip):**
+  - Implemented `PostconditionVerdict`, `PostconditionEvaluator`, and `DeterministicPostconditionEvaluator(sandbox_root)` in `arion/cognition/progress.py`, wired into `GoalManager` (`arion/cognition/goals.py`) and `arion/bootstrap.py`, and handled `verify_postcondition` / `postcondition_unsatisfied` in `arion/orchestration/engine.py`.
+  - Added `child-import.txt` `arion.__file__` attestation in `scripts/audit_issue18_repro.py` (`crash_append_duplicate`).
+  - Replaced empty-parametrize skip in `tests/test_issue18_audit_regressions.py` with `test_issue18_no_unfixed_gates_remain` (`0` skips).
+- **Agent 21 (`GOAL-4` `authorization_denied` Blocker & First-Call Terminality):**
+  - Added `authorization_denied` durable blocker on denied required steps (`arion/cognition/progress.py`, `arion/cognition/goals.py`, `arion/orchestration/engine.py`) with `recheck_blockers` clearing on relevant world changes or `ActionSpec` scope changes (`_authorization_denied_resolver`).
+  - Added identical-plan convergence (`work_unverifiable` / `work_failed` when memory `avoid` guidance exists and planner ignores it) in `arion/orchestration/engine.py`.
+  - Updated pre-`GOAL-4` assertions in `scripts/demo_adr016_goal_replan.py`, `scripts/demo_goal_replan.py`, `tests/test_goal_approval.py`, `tests/test_goal_blocked_capability.py`, `tests/test_write_authorization.py`, `tests/test_round22_false_success_loop.py`, and `tests/test_false_success_and_memory_reliability.py`.
+- **Agent 24 (`P24-16`, `P24-17`, `P24-19` / `M-16`):**
+  - Enforced `P24-16` provenance write-boundary check in `SQLiteCognitiveStore.persist_belief` (`arion/cognition/store.py`) and Rule 4 filtering in `StrategySelector` (`arion/cognition/strategy.py`).
+  - Implemented `P24-17` goal-level belief supersession (`arion/cognition/state.py`) and `P24-19`/`M-16` newer verified `prefer` superseding `avoid` across `outcome="completed", limit=200` (`arion/memory/guidance.py`, `arion/memory/retrieval.py`).
+- **Round 4 Verification (After Final Edits):**
+  - Full 218-file sweep (including new `tests/test_round4_reliability_regressions.py`): **`2699 passed, 0 failed, 0 skipped, 0 xfailed, 0 xpassed`**.
+  - Agent 21 probe matrix (`d88e2d5f`, `AGENT21_EXPECT_ARION`): **`64 passed, 0 failed`**.
+  - `scripts/audit_issue18_controls.py`: **`10/10`** rejected; `scripts/audit_issue18_repro.py`: **`12/12`** `reproduced: false` (with `arion.__file__` attestation).
+  - All 20 offline `scripts/demo_adr*.py`, `scripts/demo_goal_approval.py`, and `scripts/demo_goal_replan.py`: **`20/20` exit 0**.
+

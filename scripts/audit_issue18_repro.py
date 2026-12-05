@@ -333,6 +333,9 @@ class CrashAfterAppend(FilesystemAppendCapability):
 
 
 def _crash_child(root):
+    import arion  # attest the exact arion tree this child process imported
+
+    (root / "child-import.txt").write_text(arion.__file__, encoding="utf-8")
     signal = root / "crash-signal.txt"
     planner = FixedPlanner([_append_step()], {"filesystem.append"})
     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
@@ -363,6 +366,19 @@ def crash_append_duplicate(root):
         capture_output=True, text=True, timeout=30, env=child_env,
     )
     after_crash = (sandbox / "journal.txt").read_text()
+    import arion as _arion
+
+    import_file = root / "child-import.txt"
+    if not import_file.exists():
+        return {"reproduced": False, "child_import_attestation_missing": True,
+                "parent_tree": _arion.__file__,
+                "child_returncode": child.returncode,
+                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
+    child_tree = import_file.read_text(encoding="utf-8")
+    if child_tree != _arion.__file__:
+        return {"reproduced": False, "child_imported_other_tree": child_tree,
+                "parent_tree": _arion.__file__,
+                "child_stderr": child.stderr[-1000:]}
     if child.returncode != 86 or not (root / "crash-signal.txt").exists():
         return {"reproduced": False, "child_returncode": child.returncode,
                 "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}

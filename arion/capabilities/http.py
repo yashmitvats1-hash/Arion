@@ -104,6 +104,13 @@ class StdlibHttpTransport:
                 data = resp.read(max_bytes + 1)
                 if len(data) > max_bytes:
                     raise CapabilityError("response exceeded max_bytes")
+                raw_cl = resp.headers.get("Content-Length") if resp.headers else None
+                if isinstance(raw_cl, str) and raw_cl.strip().isdigit():
+                    expected_len = int(raw_cl.strip())
+                    if expected_len <= max_bytes and len(data) != expected_len:
+                        raise CapabilityError(
+                            f"response truncated before Content-Length ({len(data)} != {expected_len})"
+                        )
                 return HttpResponse(
                     status=resp.status,
                     headers={k: v for k, v in resp.headers.items()},
@@ -267,6 +274,10 @@ class HttpGetCapability:
 
         if len((resp.body or "").encode("utf-8")) > self.max_bytes:
             raise CapabilityError("response exceeded max_bytes")
+        headers = _retained_response_headers(resp.headers)
+        ctype = headers.get("content-type", "").split(";", 1)[0].strip().lower()
+        if urlsplit(url).path.lower().endswith(".json") and ctype == "text/html":
+            raise CapabilityError("expected JSON response for .json URL, got text/html")
         url_presentation = present_resource("url", current)
         return {
             "action": "get",
@@ -275,7 +286,7 @@ class HttpGetCapability:
             "url_fingerprint": url_presentation.fingerprint,
             "url_redacted": url_presentation.redacted,
             "status": resp.status,
-            "headers": _retained_response_headers(resp.headers),
+            "headers": headers,
             "body": resp.body,
         }
 

@@ -511,9 +511,9 @@ class VerificationResolutionError(CapabilityError):
 def _valid_schema_keys_args(args: dict[str, Any]) -> bool:
     keys = args.get("keys")
     return (
-        isinstance(keys, (list, tuple))
+        isinstance(keys, list)
         and len(keys) > 0
-        and all(isinstance(k, str) and bool(k.strip()) for k in keys)
+        and all(isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys)
     )
 
 

@@ -102,13 +102,18 @@ EVENT_KINDS = (
     "mutation.lock.released",
     "verification.passed",
     "verification.failed",
+    "verification.unverifiable",
     # ADR-060 (M7-A): registry-authoritative verification normalization and
     # the fail-closed refusal of a mutation with no usable policy.
     "verification.normalized",
     "verification.refused",
+    "mutation.in_doubt",
+    "planning.guidance.refused",
+    "belief.superseded",
     "step.retrying",
     "task.recovered",
     "checkpoint.persisted",
+    "task.outcome",
     "task.completed",
     "task.failed",
     # Scheduler telemetry (ADR-028) - observational only, never authority.

@@ -75,6 +75,7 @@ class GoalManager:
                                                       # may clear (lock no longer active)
         recovery_required_resolver: Any | None = None,  # ADR-041: callable(blocker)->bool;
                                                         # True when no REQUIRED row remains
+        postcondition_evaluator: Any | None = None,     # GOAL-9: external postcondition oracle
     ):
         self.storage = storage
         self.cognitive_store = cognitive_store
@@ -84,6 +85,8 @@ class GoalManager:
         self.world_monitor = world_monitor
         self.lock_contention_resolver = lock_contention_resolver
         self.recovery_required_resolver = recovery_required_resolver
+        self.authorization_denied_resolver = None
+        self.postcondition_evaluator = postcondition_evaluator
 
     # ------------------------------------------------------------------ #
     # Goal lifecycle
@@ -537,6 +540,7 @@ class GoalManager:
             caps = list(reg.get("value", [])) if isinstance(reg, dict) else []
             dropped_keys: set[str] = set()
             newly_available: set[str] = set()
+            cleared_denied_versions: list[int] = []
             for b in list(goal.blockers):
                 key = b.get("key") or b.get("type")
                 if key == "missing_capability":
@@ -562,6 +566,17 @@ class GoalManager:
                     if (self.recovery_required_resolver is not None
                             and self.recovery_required_resolver(b)):
                         dropped_keys.add(key)
+                elif key == "authorization_denied":
+                    # GOAL-4: remains durably blocked until a material world/capability
+                    # change or ActionSpec scope change happens after the denial.
+                    if self._relevant_world_changes(goal) or (
+                        self.authorization_denied_resolver is not None
+                        and self.authorization_denied_resolver(b)
+                    ):
+                        dropped_keys.add(key)
+                        pv = b.get("plan_version")
+                        if isinstance(pv, int):
+                            cleared_denied_versions.append(pv)
             if not dropped_keys:
                 return False
             expected = goal.version
@@ -570,6 +585,10 @@ class GoalManager:
                 b for b in (goal.blockers or [])
                 if (b.get("key") or b.get("type")) not in dropped_keys
             ]
+            if cleared_denied_versions:
+                meta = dict(goal.progress_metadata or {})
+                meta["cleared_denied_plan_version"] = max(cleared_denied_versions)
+                goal.progress_metadata = meta
             transitioned = False
             if not goal.blockers:
                 allowed = GOAL_TRANSITIONS[goal.status.value]
@@ -582,7 +601,8 @@ class GoalManager:
                 transitioned = True
             goal.version = expected + 1
             goal.updated_at = utcnow()
-            if not self._commit_goal(goal, expected):
+            extra = {"progress_metadata": goal.progress_metadata} if cleared_denied_versions else None
+            if not self._commit_goal(goal, expected, extra=extra):
                 continue
             for cap in sorted(newly_available):
                 self._emit("capability.available", goal_id=goal_id, detail={
@@ -842,8 +862,22 @@ class GoalManager:
             latest_plan = self.latest_plan(goal_id)
             world_changes = self._relevant_world_changes(goal)
             world_state = self.world_monitor.current_state() if self.world_monitor else None
-            last_result = self.progress_evaluator.evaluate(
-                goal, tasks, latest_plan, world_changes, world_state)
+            events_by_task: dict[str, list] = {}
+            for t in tasks:
+                try:
+                    events_by_task[t.id] = self.storage.list_events(t.id)
+                except Exception:
+                    events_by_task[t.id] = []
+            try:
+                last_result = self.progress_evaluator.evaluate(
+                    goal, tasks, latest_plan, world_changes, world_state,
+                    events_by_task=events_by_task,
+                    postcondition_evaluator=self.postcondition_evaluator,
+                )
+            except TypeError:
+                last_result = self.progress_evaluator.evaluate(
+                    goal, tasks, latest_plan, world_changes, world_state
+                )
             expected = goal.version
             goal.progress_metadata = last_result.to_dict()
             goal.last_evaluated_at = utcnow()

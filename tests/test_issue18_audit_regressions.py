@@ -51,33 +51,26 @@ FIXED_GATES = [
     pytest.param(repro.observation_non_finite, "F12", "observations must be finite JSON", id="F12-finite-observation"),
 ]
 
-# UNFIXED_GATES: strict expected failures for confirmed defects that are
-# still open (tracked by issue #22).  Not product passes; each must be
-# converted to an ordinary passing regression test by its own fix PR.
-#
-# All twelve findings are fixed on this branch, so the list is EMPTY and pytest
-# reports the parametrized test below as one skipped test ("got empty parameter
-# set").  That skip is a harness artefact, not a product skip: the mechanism is
-# kept so a newly confirmed defect is a one-line addition here.
-UNFIXED_GATES = [
-]
+# UNFIXED_GATES: confirmed baseline defects still open (empty once all
+# twelve findings are remediated in FIXED_GATES). Rather than registering an
+# empty parametrized test that pytest reports as a skip, assert the list is
+# empty directly so F11 / CI strict-skip accounting sees zero skips.
+UNFIXED_GATES = []
 
 
 @pytest.mark.parametrize("probe,finding,invariant", FIXED_GATES)
 def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
-    result = probe(_root(tmp_path))
+    try:
+        result = probe(_root(tmp_path))
+    except Exception as exc:
+        pytest.fail(f"{finding}: probe did not execute to completion: {type(exc).__name__}: {exc}")
     if result.get("skipped"):
-        pytest.skip(result["skipped"])
+        pytest.fail(f"{finding}: unexpected gate skip: {result['skipped']}")
     assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
 
 
-@pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
-@pytest.mark.parametrize("probe,finding,invariant", UNFIXED_GATES)
-def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
-    result = probe(_root(tmp_path))
-    if result.get("skipped"):
-        pytest.skip(result["skipped"])
-    assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
+def test_issue18_no_unfixed_gates_remain():
+    assert UNFIXED_GATES == [], f"open Issue #18 defects remain: {UNFIXED_GATES!r}"
 
 
 def test_audit_control_default_policy_still_denies_writes(tmp_path):

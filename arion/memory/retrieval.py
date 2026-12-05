@@ -161,6 +161,45 @@ def build_planning_context(
             seen_ep_ids.add(ep.episode_id)
     guidance = DeterministicMemoryGuidance().build(guidance_episodes, reflections)
 
+    # P24-19 / M-16: per-subject latest-recovery lookup beyond the top_k retrieval
+    # window so unrelated-resource successes or denials cannot crowd out a newer
+    # verified success on an avoided (capability, action, resource) subject.
+    avoid_entries = [g for g in guidance if g.category == "avoid" and g.capability and g.resource]
+    if avoid_entries:
+        from arion.memory.lifecycle import is_episode_verified_success
+        from arion.memory.models import EpisodeFilter
+
+        ep_by_id = {e.episode_id: e for e in guidance_episodes}
+        added_recovery = False
+        for g in avoid_entries:
+            avoid_ep = ep_by_id.get(g.episode_id)
+            avoid_ts = avoid_ep.created_at if avoid_ep is not None else ""
+            try:
+                candidates = retriever.store.search_episodes(
+                    EpisodeFilter(capability=g.capability, outcome="completed", limit=200)
+                )
+            except Exception:
+                candidates = []
+            for cand in candidates:
+                if cand.episode_id in seen_ep_ids or cand.created_at <= avoid_ts:
+                    continue
+                if not is_episode_verified_success(cand):
+                    continue
+                matches_subject = any(
+                    isinstance(r, dict)
+                    and ((r.get("capability") or (cand.actions[0].get("capability") if cand.actions else None)) == g.capability)
+                    and (not g.action or not r.get("action") or r.get("action") == g.action)
+                    and r.get("resource") == g.resource
+                    and (r.get("status") in (None, "succeeded"))
+                    for r in (cand.resources or [])
+                )
+                if matches_subject:
+                    guidance_episodes.append(cand)
+                    seen_ep_ids.add(cand.episode_id)
+                    added_recovery = True
+        if added_recovery:
+            guidance = DeterministicMemoryGuidance().build(guidance_episodes, reflections)
+
     # Provenance: which memories influenced this context (IDs only).
     provenance = {
         "episode_ids": [e.episode_id for e in episodes],

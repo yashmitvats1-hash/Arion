@@ -91,21 +91,37 @@ class CognitiveState:
         return False
 
     def _supersede_contradicted_subject_beliefs(self, incoming: Belief) -> None:
-        """Cross-batch subject-keyed correction (R21-C12 / R3-M07): keep at
-        most one active polarity for `(capability, action, resource)` while
-        preserving immutable history via `supersede_belief`.
+        """Cross-batch subject-keyed correction (R21-C12 / R3-M07 / P24-17): keep
+        at most one active polarity for `(capability, action, resource)` or
+        goal-level subjects (`Goal '<G>' ...`) while preserving immutable history.
         """
-        cap, act, res = parse_subject(incoming.statement or "")
-        if cap is None:
+        import re as _re
+
+        def _goal_subject(stmt: str) -> str | None:
+            m = _re.match(r"^\s*Goal\s+(?:'([^']*)'|\"([^\"]*)\")\s+", stmt or "")
+            if not m:
+                return None
+            return (m.group(1) if m.group(1) is not None else m.group(2) or "").strip()
+
+        stmt = incoming.statement or ""
+        cap, act, res = parse_subject(stmt)
+        goal_subj = None if cap is not None else _goal_subject(stmt)
+        if cap is None and not goal_subj:
             return
-        incoming_pos = is_positive_achievability(incoming.statement or "")
+        incoming_pos = is_positive_achievability(stmt)
         for existing in self.cognition.list_beliefs(limit=200):
             if existing.belief_id == incoming.belief_id:
                 continue
-            e_cap, e_act, e_res = parse_subject(existing.statement or "")
-            if (e_cap, e_act, e_res) != (cap, act, res):
-                continue
-            existing_pos = is_positive_achievability(existing.statement or "")
+            estmt = existing.statement or ""
+            if cap is not None:
+                e_cap, e_act, e_res = parse_subject(estmt)
+                if (e_cap, e_act, e_res) != (cap, act, res):
+                    continue
+            else:
+                e_goal = _goal_subject(estmt)
+                if e_goal != goal_subj:
+                    continue
+            existing_pos = is_positive_achievability(estmt)
             if existing_pos != incoming_pos:
                 try:
                     self.cognition.supersede_belief(existing.belief_id)

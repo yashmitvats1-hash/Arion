@@ -142,9 +142,10 @@ def build_episode_from_task(
     metadata that lets later planning guidance be resource-aware. Arbitrary
     param values are still never stored.
     """
+    raw_events = events
     events = events or []
-    outcome = episode_outcome_for(task, events)
-    verdict = evaluate_completion(task, events, registry)
+    outcome = episode_outcome_for(task, raw_events)
+    verdict = evaluate_completion(task, raw_events, registry)
 
     plan_summary = [
         {
@@ -153,9 +154,12 @@ def build_episode_from_task(
             "capability": s.capability,
             "action": s.action,
             "status": s.status.value,
-            "outcome": canonical_step_outcome(
-                s, events, registry.action_spec(s.capability, s.action) if registry is not None else None
-            ).value,
+            "outcome": verdict.outcomes.get(
+                s.index,
+                canonical_step_outcome(
+                    s, raw_events, registry.action_spec(s.capability, s.action) if registry is not None else None
+                ).value,
+            ),
             "required": bool(getattr(s, "required", True)),
             "params_keys": sorted(s.params.keys()),  # keys only - never values
         }
@@ -193,7 +197,7 @@ def build_episode_from_task(
     # that the intended outcome occurred - so that "executed" can never again
     # be silently equated with "achieved".
     step_outcomes = {
-        str(s.index): classify_step_outcome(s, terminal_task=True).value
+        str(s.index): verdict.outcomes.get(s.index, classify_step_outcome(s, terminal_task=True).value)
         for s in task.steps
     }
     unverifiable = unverifiable_steps_of(task)

@@ -105,7 +105,8 @@ def test_write_missing_boundary_denied_no_mutation(tmp_path):
     engine, gm, storage, _ = _engine(tmp_path / "nb.db", sb, policy=policy)
     goal = engine.submit_goal("write notes")
     final = engine.run_goal(goal.id)
-    assert final.status == GoalStatus.ACTIVE
+    assert final.status == GoalStatus.BLOCKED
+    assert any((b.get("key") or b.get("type")) == "authorization_denied" for b in (final.blockers or []))
     task = gm.task_history(goal.id)[-1]
     assert task.status == TaskStatus.FAILED
     assert "boundary" in (task.error or "").lower()

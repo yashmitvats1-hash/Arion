@@ -295,10 +295,23 @@ class StrategySelector:
             )
 
         # Rule 4: a semantic belief says the approach is achievable
+        # P24-16: refuse ungrounded or unverified positive beliefs in strategy selection.
         for b in beliefs:
             if getattr(b, "superseded_at", None) is not None:
                 continue
-            if b.category == "semantic" and "achievable" in b.statement.lower() and \
+            stmt_l = (b.statement or "").lower()
+            prov = getattr(b, "provenance", None) or {}
+            ep_ids = [e for e in (prov.get("episode_ids") or []) if isinstance(e, str) and e]
+            ach_vals = [str(a).lower() for a in (prov.get("achievements") or [])]
+            v_status = str(prov.get("verification_status") or "").lower()
+            if (
+                not ep_ids
+                or "unverified" in ach_vals
+                or "not_achieved" in ach_vals
+                or v_status == "unverified"
+            ):
+                continue
+            if b.category == "semantic" and "achievable" in stmt_l and \
                _goal_related(goal_description, b.statement):
                 provenance["belief_ids"].append(b.belief_id)
                 return Strategy(

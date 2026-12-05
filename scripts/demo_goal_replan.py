@@ -342,8 +342,10 @@ def main() -> int:
     denied = denied_tasks and denied_tasks[-1].status == TaskStatus.FAILED and \
         any(k in (denied_tasks[-1].error or "").lower() for k in ("denied", "not permitted"))
     _checks(failures, "previously-successful read is DENIED under NEW metadata",
-            g2b_after.status == GoalStatus.ACTIVE and denied,
-            f"status={g2b_after.status_value} error={denied_tasks[-1].error if denied_tasks else None}")
+            g2b_after.status == GoalStatus.BLOCKED and denied
+            and any((b.get("key") or b.get("type")) == "authorization_denied"
+                    for b in (g2b_after.blockers or [])),
+            f"status={g2b_after.status_value} blockers={g2b_after.blockers} error={denied_tasks[-1].error if denied_tasks else None}")
     _checks(failures, "permission.denied event recorded",
             "permission.denied" in _event_kinds(storage2))
     print("  old successful authorization decisions are NEVER reused after "

@@ -175,6 +175,8 @@ def build_engine(
             # GoalManager is the authoritative goal state machine (ADR-016):
             # lifecycle transitions, plan versioning, progress evaluation,
             # strategy selection, world-state awareness.
+            from arion.cognition.progress import DeterministicPostconditionEvaluator
+
             goal_manager = GoalManager(
                 storage=storage,
                 cognitive_store=cognitive_store,
@@ -182,6 +184,7 @@ def build_engine(
                 strategy_selector=strategy_selector,
                 progress_evaluator=DeterministicProgressEvaluator(),
                 world_monitor=world_monitor,
+                postcondition_evaluator=DeterministicPostconditionEvaluator(sandbox_root),
             )
 
         # Durable webhook notifications (ADR-059, M6-B). Disabled by default:

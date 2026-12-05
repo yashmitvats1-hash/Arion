@@ -342,8 +342,10 @@ def test_stale_approval_rejected_when_required_scope_changes(tmp_path, sandbox):
     registry.register(LockedReview())
 
     g2 = engine.run_goal(gid)
-    # policy denies the NEW scope -> the approved action is NOT executed
-    assert g2.status == GoalStatus.ACTIVE
+    # policy denies the NEW scope -> the approved action is NOT executed and
+    # the goal blocks durably on authorization_denied (GOAL-4).
+    assert g2.status == GoalStatus.BLOCKED
+    assert any((b.get("key") or b.get("type")) == "authorization_denied" for b in (g2.blockers or []))
     task2 = gm.task_history(gid)[-1]
     assert task2.status == TaskStatus.FAILED
     assert "review:admin" in (task2.error or "")

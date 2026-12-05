@@ -294,6 +294,18 @@ class SQLiteCognitiveStore:
         """
         # Inputs are already validated by the Belief dataclass; keep the
         # transaction short - no derivation, no I/O beyond SQLite.
+        # P24-16: reject ungrounded positive achievability/success claims at
+        # the store write boundary too (never persist poisoned provenance={}).
+        from arion.memory.promotion import is_positive_achievability, lesson_claims_success
+
+        stmt = belief.statement or ""
+        if (belief.category == "semantic" and is_positive_achievability(stmt)) or lesson_claims_success(stmt):
+            ep_ids = [
+                ep_id for ep_id in ((belief.provenance or {}).get("episode_ids") or [])
+                if isinstance(ep_id, str) and ep_id
+            ]
+            if not ep_ids:
+                raise ValueError("positive achievability belief requires non-empty provenance['episode_ids']")
         max_attempts = 8
         try:
             if not self._conn.in_transaction:

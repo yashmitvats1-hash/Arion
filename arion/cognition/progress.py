@@ -34,9 +34,105 @@ next_action values:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Protocol
 
 from arion.state.models import Goal, GoalStatus, StepOutcome, StepStatus, TaskStatus, classify_step_outcome
+from arion.state.outcomes import step_is_required, step_was_denied
+
+
+@dataclass
+class PostconditionVerdict:
+    """GOAL-9: independent external-world postcondition verdict."""
+
+    status: str  # "satisfied" | "unknown" | "unsatisfied"
+    reason: str = ""
+    evidence: dict[str, Any] = field(default_factory=dict)
+
+
+class PostconditionEvaluator(Protocol):
+    """Evaluates whether a goal's external-world postcondition actually holds."""
+
+    def evaluate(
+        self,
+        goal: Goal,
+        tasks: list,
+        world_state: dict | None = None,
+    ) -> PostconditionVerdict: ...
+
+
+class DeterministicPostconditionEvaluator:
+    """GOAL-9 external-world postcondition producer for filesystem mutations.
+
+    Verifies observed external filesystem state inside `sandbox_root` rather
+    than trusting step/task/episode labels alone. When a completed required
+    write/append target is missing or tampered on disk, reports `unsatisfied`.
+    """
+
+    def __init__(self, sandbox_root: str | Path | None = None):
+        self.sandbox_root = Path(sandbox_root).resolve() if sandbox_root is not None else None
+
+    def evaluate(
+        self,
+        goal: Goal,
+        tasks: list,
+        world_state: dict | None = None,
+    ) -> PostconditionVerdict:
+        if self.sandbox_root is None:
+            return PostconditionVerdict(status="satisfied", reason="no external sandbox bound")
+        checked = 0
+        for task in tasks:
+            for step in getattr(task, "steps", []) or []:
+                if not step_is_required(step) or step.status != StepStatus.SUCCEEDED:
+                    continue
+                if step.capability not in ("filesystem.write", "filesystem.append"):
+                    continue
+                rel = (step.params or {}).get("path")
+                if not isinstance(rel, str) or not rel:
+                    continue
+                target = (self.sandbox_root / rel).resolve()
+                try:
+                    target.relative_to(self.sandbox_root)
+                except ValueError:
+                    return PostconditionVerdict(
+                        status="unsatisfied",
+                        reason=f"external path {rel!r} escaped sandbox",
+                        evidence={"path": rel},
+                    )
+                if not target.is_file():
+                    return PostconditionVerdict(
+                        status="unsatisfied",
+                        reason=f"expected postcondition file {rel!r} missing on disk",
+                        evidence={"path": rel},
+                    )
+                content = (step.params or {}).get("content")
+                if isinstance(content, str):
+                    try:
+                        actual = target.read_text(encoding="utf-8", errors="replace")
+                    except OSError as exc:
+                        return PostconditionVerdict(
+                            status="unsatisfied",
+                            reason=f"cannot read postcondition file {rel!r}: {exc}",
+                            evidence={"path": rel},
+                        )
+                    if step.action == "write" and actual != content:
+                        return PostconditionVerdict(
+                            status="unsatisfied",
+                            reason=f"external file {rel!r} content does not match written postcondition",
+                            evidence={"path": rel},
+                        )
+                    if step.action == "append" and content and not actual.endswith(content):
+                        return PostconditionVerdict(
+                            status="unsatisfied",
+                            reason=f"external file {rel!r} does not reflect appended postcondition",
+                            evidence={"path": rel},
+                        )
+                checked += 1
+        return PostconditionVerdict(
+            status="satisfied",
+            reason="observed external state satisfies goal postconditions",
+            evidence={"checked_mutations": checked},
+        )
 
 
 @dataclass
@@ -131,6 +227,9 @@ class DeterministicProgressEvaluator:
         latest_plan: dict | None,
         world_changes: list | None = None,
         world_state: dict | None = None,
+        *,
+        events_by_task: dict[str, list] | None = None,
+        postcondition_evaluator: PostconditionEvaluator | None = None,
     ) -> ProgressResult:
         world_changes = world_changes or []
         status = goal.status_value
@@ -271,18 +370,21 @@ class DeterministicProgressEvaluator:
         latest_skipped_optional: set[int] = set()
         latest_failed_optional: set[int] = set()
         latest_skipped_required: set[int] = set()
+        latest_denied_required: set[int] = set()
+        denied_details: list[dict[str, Any]] = []
         latest_unverifiable: set[int] = set()
         required_by_index: dict[int, bool] = {}
         for pos, item in enumerate(plan_summary):
             if isinstance(item, dict):
                 idx = item.get("index", pos)
                 if isinstance(idx, int) and not isinstance(idx, bool):
-                    required_by_index[idx] = bool(item.get("required", True))
+                    required_by_index[idx] = False if item.get("required") is False else True
         for task in authoritative_tasks:
+            t_events = (events_by_task or {}).get(task.id)
             for step in getattr(task, "steps", []):
                 step_required = (
-                    bool(getattr(step, "required", required_by_index.get(step.index, True)))
-                    and not bool(getattr(step, "optional", False))
+                    (False if getattr(step, "required", required_by_index.get(step.index, True)) is False else True)
+                    and getattr(step, "optional", False) is not True
                 )
                 if step.status == StepStatus.SUCCEEDED:
                     outcome = classify_step_outcome(step, terminal_task=True)
@@ -298,10 +400,25 @@ class DeterministicProgressEvaluator:
                         latest_skipped_required.add(step.index)
                     else:
                         latest_skipped_optional.add(step.index)
-                elif step.status == StepStatus.FAILED and not step_required:
-                    outcome = classify_step_outcome(step, terminal_task=True)
-                    if outcome != StepOutcome.IN_DOUBT:
-                        latest_failed_optional.add(step.index)
+                elif step.status == StepStatus.FAILED:
+                    persisted_out = getattr(step, "outcome", None)
+                    is_denied = (
+                        persisted_out == StepOutcome.DENIED.value
+                        or step_was_denied(t_events, step.index)
+                    )
+                    if step_required:
+                        if is_denied:
+                            latest_denied_required.add(step.index)
+                            denied_details.append({
+                                "step_index": step.index,
+                                "capability": step.capability,
+                                "action": step.action,
+                                "reason": "authorization denied",
+                            })
+                    else:
+                        outcome = classify_step_outcome(step, terminal_task=True)
+                        if outcome != StepOutcome.IN_DOUBT:
+                            latest_failed_optional.add(step.index)
         handled_indices = latest_succeeded | latest_skipped_optional | latest_failed_optional
         skipped_only = {
             index for index in expected_indices
@@ -463,12 +580,59 @@ class DeterministicProgressEvaluator:
             and len(latest_succeeded_required) > 0
             and not skipped_only
             and not latest_unverifiable
+            and not latest_denied_required
         )
         if complete_indices and not latest_failed:
+            if postcondition_evaluator is not None:
+                verdict = postcondition_evaluator.evaluate(goal, authoritative_tasks, world_state)
+                pc_status = getattr(verdict, "status", "unknown")
+                pc_ev = {
+                    "status": pc_status,
+                    "reason": getattr(verdict, "reason", ""),
+                    "evidence": getattr(verdict, "evidence", {}),
+                }
+                if pc_status == "unknown":
+                    return ProgressResult(
+                        goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
+                        blockers=[], next_action="verify_postcondition",
+                        evidence={**evidence, "reason": "postcondition_unknown", "postcondition": pc_ev},
+                    )
+                if pc_status != "satisfied":
+                    return ProgressResult(
+                        goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
+                        blockers=[], next_action="replan",
+                        evidence={**evidence, "reason": "postcondition_unsatisfied", "postcondition": pc_ev},
+                    )
             return ProgressResult(
                 goal_id=goal.id, progress=1.0, status=GoalStatus.COMPLETED.value,
                 blockers=[], next_action="complete",
                 evidence={**evidence, "reason": "all_work_complete"},
+            )
+
+        # Rule 9a (GOAL-4): required step(s) refused by authorization -> block durably
+        if latest_denied_required:
+            cleared_pv = (goal.progress_metadata or {}).get("cleared_denied_plan_version")
+            if cleared_pv is not None and latest_version == cleared_pv:
+                return ProgressResult(
+                    goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
+                    blockers=[], next_action="replan",
+                    evidence={**evidence, "reason": "authorization_context_changed"},
+                )
+            blocker = {
+                "type": "authorization_denied",
+                "plan_version": latest_version,
+                "steps": denied_details[:10],
+                "detail": (
+                    f"{len(latest_denied_required)} required step(s) of plan v{latest_version} "
+                    "were denied by authorization"
+                ),
+            }
+            return ProgressResult(
+                goal_id=goal.id, progress=progress,
+                status=GoalStatus.BLOCKED.value, blockers=[blocker],
+                next_action="blocked_denied",
+                evidence={**evidence, "reason": "authorization_denied",
+                          "denied_steps": denied_details[:10]},
             )
 
         # Rule 9: unresolved non-skip failure or unverifiable work -> replan

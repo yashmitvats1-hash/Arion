@@ -271,12 +271,16 @@ class TestFalseSuccessAndMemoryReliability(unittest.TestCase):
             self.assertFalse(any("achievable" in b.statement for b in beliefs))
             self.assertFalse(any(o["outcome"] == "succeeded" for o in outcomes))
 
-            # Replanning the denied goal skips denied work -> still fails, never completes!
+            # Re-running the denied goal remains durably BLOCKED on authorization_denied
+            # without manufacturing a duplicate denied task (GOAL-4).
             goal_replan = engine.run_goal(goal.id)
-            t2 = _latest_task(engine, goal.id)
             self.assertNotEqual(goal_replan.status, GoalStatus.COMPLETED)
-            self.assertEqual(t2.status, TaskStatus.FAILED)
-            self.assertEqual(t2.steps[0].status, StepStatus.SKIPPED)
+            self.assertEqual(goal_replan.status, GoalStatus.BLOCKED)
+            self.assertTrue(
+                any((b.get("key") or b.get("type")) == "authorization_denied"
+                    for b in (goal_replan.blockers or []))
+            )
+            self.assertEqual(len(engine.goal_manager.task_history(goal.id)), 1)
         finally:
             engine.shutdown()
 
