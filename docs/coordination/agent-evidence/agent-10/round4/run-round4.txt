@@ -1,0 +1,12 @@
+# Agent 10 round 4 - own run (table + tests)
+
+$ AGENT3_MODEL_DIR=/tmp/a3r4/docs/coordination/agent-evidence/agent-03 python3 docs/coordination/agent-evidence/agent-10/round4/build_round4_table.py docs/coordination/agent-evidence/agent-10/round4
+rows=48 resolved=39 fail=0 unresolved=9
+model sha256=55acc7295a4949cc7047df42876843d90ac9d862217217eb04a892ad7b2b853a
+probes=6 indistinguishable=6
+table_exit=0
+
+$ AGENT3_MODEL_DIR=... /tmp/arion-venv/bin/python -m pytest docs/coordination/agent-evidence/agent-10/round4/test_agent10_round4_contract.py -q -p no:cacheprovider -o addopts=""
+.............................xxxxx.x..x.xx..........                     [100%]
+43 passed, 9 xfailed in 0.05s
+pytest_exit=0
