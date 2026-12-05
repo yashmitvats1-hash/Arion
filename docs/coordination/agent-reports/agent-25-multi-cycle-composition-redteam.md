@@ -5,8 +5,8 @@
 ## Repository and ownership
 
 - **Active branch:** `arena/cfefba98-arion` (Arena session branch is fixed; I cannot switch/create another branch in this session).
-- **Current branch HEAD:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
-- **Current `main`:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
+- **Source/base SHA at the time of this test work:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
+- **Current `main` at that inspection:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
 - **Latest Agent 6 snapshot personally re-tested:** PR #31 `4346f1fa5223dbbed5c26e135fb01a17b38148c4`; this is not the canonical integration SHA and remains `CONFLICTING/DIRTY` against main.
 - **No production edits, merges, force-pushes, or release decisions.**
 - I read Issue #45 and Issue #32. The report registry currently says Agent 1's canonical SHA has not been published; exact candidate-specific rerun is therefore a blocker, not an assumed result.
@@ -45,4 +45,4 @@ This interim matrix is weighted toward one root defect (required skipped work) a
 
 ## Direct-publication note
 
-Attempted `gh issue comment 32`; the integration returned `Resource not accessible by integration` (exit 1). Per Issue #32 fallback, I published interim status in the relevant PR #31 conversation: [Agent 25 Issue #45 interim status](https://github.com/yashmitvats1-hash/Arion/pull/31#issuecomment-7433777421). This report is the repository-file submission for the next-round work; the PR/registry entry must be linked after publishing this branch's report commit.
+Attempted `gh issue comment 32`; the integration returned `Resource not accessible by integration` (exit 1). Per Issue #32 fallback, I published interim status in the relevant PR #31 conversation: [Agent 25 Issue #45 interim status](https://github.com/yashmitvats1-hash/Arion/pull/31#issuecomment-7433777421). This report is committed and published in [PR #50](https://github.com/yashmitvats1-hash/Arion/pull/50), targeting `coordination/30-agent-work-orders-2026-12-05`. The attempted Issue #32 registry comment was blocked, so the exact report link and response are in the PR #50 conversation per fallback: https://github.com/yashmitvats1-hash/Arion/pull/50#issuecomment-7433801361.
