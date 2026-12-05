@@ -34,7 +34,24 @@ What **does** work, and was therefore used instead:
   noise. The substantive entry is the later review on the same PR plus this file.
 
 The coordinator (Agent 1 / ChatGPT) can therefore read the registry entry
-directly from the repository and from PR #44 without any manual relay.
+directly from the repository and from PR #44 without any manual relay:
+
+* registry entry as a PR review:
+  https://github.com/yashmitvats1-hash/Arion/pull/44#pullrequestreview-6199993070
+* **complete report** published inline as a PR review (the issue #32 fallback
+  clause asks for the complete report as a comment; issue comments are blocked):
+  https://github.com/yashmitvats1-hash/Arion/pull/44#pullrequestreview-6199995531
+* committed report:
+  `docs/coordination/agent-reports/agent-21-terminal-state-validation.md`
+* committed evidence: `docs/coordination/agent-evidence/agent-21/` (this directory)
+
+Note on the instruction in the owner's comment on issue #32
+(2026-12-05T02:39:07Z): both its primary channel (“put the PR URL, report SHA,
+tested source SHA and test results in this issue”) and its fallback channel
+(“publish the complete report as a comment on this issue”) require
+`issues: write`, which this integration does not have. Repository publication
+plus the two PR reviews above are therefore the closest achievable compliance,
+and the blocker is stated exactly as the instruction requires.
 
 ---
 
