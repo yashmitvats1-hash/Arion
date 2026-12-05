@@ -1,0 +1,33 @@
+| Case | Task | Goal | Prog | Objective met | Episodes | required flags |
+|---|---|---|---|---|---|---|
+| required success + optional FAILED | failed | active | 0.50 | True | failed | [True, True] |
+| required success + optional SKIP | completed | blocked | 0.50 | True | failed | [True, True] |
+| required SKIP | completed | blocked | 0.00 | False | failed | [True] |
+| legacy row, no required flag | completed | blocked | 0.00 | False | failed | [True] |
+| CONTROL all required verified | completed | completed | 1.00 | True | completed | [True, True] |
+
+[required success + optional FAILED] task=failed goal=active progress=0.50 objective_met=True
+  steps=[('read', 'succeeded'), ('read', 'failed')]
+  episodes=['failed']
+  extra={'refused': None, 'required_flags': [True, True], 'blockers': []}
+
+[required success + optional SKIP] task=completed goal=blocked progress=0.50 objective_met=True
+  steps=[('read', 'succeeded'), ('read', 'skipped')]
+  episodes=['failed']
+  extra={'refused': None, 'required_flags': [True, True], 'blockers': ['work_skipped']}
+
+[required SKIP] task=completed goal=blocked progress=0.00 objective_met=False
+  steps=[('read', 'skipped')]
+  episodes=['failed']
+  extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}
+
+[legacy row, no required flag] task=completed goal=blocked progress=0.00 objective_met=False
+  steps=[('read', 'skipped')]
+  episodes=['failed']
+  extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}
+
+[CONTROL all required verified] task=completed goal=completed progress=1.00 objective_met=True
+  steps=[('read', 'succeeded'), ('read', 'succeeded')]
+  episodes=['completed']
+  extra={'refused': None, 'required_flags': [True, True], 'blockers': []}
+
