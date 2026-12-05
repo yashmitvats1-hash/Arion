@@ -1,0 +1,34 @@
+=== THEIR round21 matrix (expect 24 passed, 8 xfailed) ===
+.....x.....x....xxx.......xx.x..                                         [100%]
+24 passed, 8 xfailed in 4.15s
+=== THEIR round22 loop (expect 22 passed, 2 xfailed) ===
+.............xx.........                                                 [100%]
+22 passed, 2 xfailed in 4.37s
+=== MY round3 corruption file on their tree (expect 4 passed, 6 xfailed) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/pr30r3
+configfile: pyproject.toml
+collected 10 items
+
+tests/test_agent4_round3_memory_corruption.py ....xxxxxx                 [100%]
+
+========================= 4 passed, 6 xfailed in 0.24s =========================
+=== MY round22 natural-flow file on their tree (expect 2 XPASS strict) ===
+=========================== short test summary info ============================
+XFAIL tests/test_agent4_round22_outcome_semantics.py::test_gate_natural_multi_cycle_skip_must_not_complete_task - round 2.2 contract: unexecuted/unverified/denied work must never become successful completion or positive knowledge (see docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md and docs/agent-4-long-term-memory/11-outcome-truth-contract.md)
+XFAIL tests/test_agent4_round22_outcome_semantics.py::test_gate_denial_followed_by_replanning_must_not_complete - round 2.2 contract: unexecuted/unverified/denied work must never become successful completion or positive knowledge (see docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md and docs/agent-4-long-term-memory/11-outcome-truth-contract.md)
+XFAIL tests/test_agent4_round22_outcome_semantics.py::test_gate_optional_step_skipped_with_required_verified - round 2.2 contract: unexecuted/unverified/denied work must never become successful completion or positive knowledge (see docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md and docs/agent-4-long-term-memory/11-outcome-truth-contract.md)
+XFAIL tests/test_agent4_round22_outcome_semantics.py::test_gate_legacy_poisoned_episode_must_not_yield_prefer - round 2.2 contract: unexecuted/unverified/denied work must never become successful completion or positive knowledge (see docs/agent_reports/AGENT4_ROUND_2_2_STATUS.md and docs/agent-4-long-term-memory/11-outcome-truth-contract.md)
+2 failed, 2 passed, 4 xfailed in 1.08s
+
+=== context (Agent 4, round 3, 2026-12-04) ===
+Tree: fresh clone of arena/851b650e-arion detached at 0b00b323a61fd9b60dd497566b11b2f56b3c4ca6
+(production delta vs baseline 8e490ef unchanged since 30f0dee; commits 113b788 and
+0b00b32 are tests/docs only). Own venv; arion.__file__ = /tmp/pr30r3/arion/__init__.py.
+Python 3.11.2, pytest 9.2.0. "2 failed" in the last section = XPASS(strict) on the two
+knowledge-path gates (round-2.2 convention: they fail-strict because the candidate FIXES
+them; markers retire at merge, not before).
+Agent-4 round-3 gates R3-M01..M06 are red on BOTH trees by design (see
+tests/test_agent4_round3_memory_corruption.py and
+docs/agent-4-round3-memory-architecture.md §4).

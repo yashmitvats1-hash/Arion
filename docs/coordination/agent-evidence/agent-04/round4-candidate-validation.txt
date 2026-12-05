@@ -1,0 +1,21 @@
+=== Agent 4 — Issue #61 candidate validation evidence ===
+Candidate SHA: 8959ba233e3599e70ecf3f85a27967a2dc8a36ce (arena/59278080-arion, PR #62)
+arion subtree: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 (identical to Agent 6 tested source c850715)
+Agent 3 contract present: arion/state/outcomes.py + arion/memory/promotion.py; PR31 competing state/outcome.py absent
+Date: 2026-12-05; per-tree venv; arion.__file__ asserted
+
+--- round3 + round4 gates ---
+3 failed, 6 passed, 6 xfailed in 0.29s
+XPASS(fixed by Agent 6 port): M01, M02, M03
+still xfail(OPEN): M04 prune-orphan, M05 corrupt-json, M06 unknown-outcome, M07 cross-batch, P01 subject-keyed, P02 restart
+--- --runxfail (open gates must fail) ---
+6 failed, 9 passed in 0.28s
+
+--- round22 outcome semantics ---
+5 failed, 2 passed, 1 xfailed in 0.84s
+--- outcome truth regression ---
+6 failed, 6 passed, 2 xfailed in 1.00s
+--- false success memory regression ---
+4 failed, 4 passed in 0.04s
+
+NOTE: all 'failures' in round22/outcome_truth/false_success suites are XPASS(strict) = gates FIXED by Agent 6 port; round3/round4 3 'failures' are the M01-M03 XPASS(strict) = FIXED.
