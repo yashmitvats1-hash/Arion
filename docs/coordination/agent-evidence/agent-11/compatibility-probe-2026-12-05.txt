@@ -1,0 +1,81 @@
+{
+  "resource_source_sha": "fd3af58206869c1648d871aaacb11a41eef462af",
+  "resource_subtree_sha": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+  "pure_resource_path_overlaps": {
+    "main": [],
+    "pr30_agent1_base": [],
+    "agent3_contract": [],
+    "pr31_agent6_r3": []
+  },
+  "cross_tree_overlay_matrix": [
+    {
+      "label": "main",
+      "target_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+      "target_arion_tree": "86d8375181a48b37d31b2167cd1058ca0ef905b8",
+      "resource_subtree": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+      "import_fingerprint_verified": true,
+      "has_step_outcome_in_models": false,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.61s ==============================",
+      "plan_step_probe": null
+    },
+    {
+      "label": "pr30_agent1_base",
+      "target_sha": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+      "target_arion_tree": "906776843295cac07afa3b498dbe8af851086911",
+      "resource_subtree": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+      "import_fingerprint_verified": true,
+      "has_step_outcome_in_models": false,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.63s ==============================",
+      "plan_step_probe": null
+    },
+    {
+      "label": "agent3_contract",
+      "target_sha": "4cda5d009cc8cdde3cf76f5987d344522e67847b",
+      "target_arion_tree": "09127767ec5407e719bdc963aebd451be1a003ea",
+      "resource_subtree": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+      "import_fingerprint_verified": true,
+      "has_step_outcome_in_models": true,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.70s ==============================",
+      "plan_step_probe": {
+        "allowed": true,
+        "tier": "local",
+        "tokens_out": 630,
+        "cpu_seconds": 0.2728
+      }
+    },
+    {
+      "label": "pr31_agent6_r3",
+      "target_sha": "4346f1fa5223dbbed5c26e135fb01a17b38148c4",
+      "target_arion_tree": "3806060e4905583d486795f3baddd07c6051a28f",
+      "resource_subtree": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+      "import_fingerprint_verified": true,
+      "has_step_outcome_in_models": false,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.65s ==============================",
+      "plan_step_probe": null
+    }
+  ],
+  "d11_post_gate_compatibility_probes": {
+    "C_RG_1_retry_safe_default": {
+      "omitted_retry_safe_allowed": true,
+      "explicit_false_control_allowed": false,
+      "none_unknown_behavior": "raises ValueError(retry_safe must be a bool)"
+    },
+    "C_RG_2_history_status_vocabulary": {
+      "static_http_cpu_s": 0.1,
+      "status_completed_blended_cpu_s": 0.102609,
+      "status_succeeded_blended_cpu_s": 0.189565,
+      "status_missing_blended_cpu_s": 0.102609,
+      "succeeded_miscounted_as_failure": true,
+      "missing_status_treated_as_completed": true
+    },
+    "C_RG_3_catalog_fingerprint_declarations": {
+      "fp_non_empty_retry_true": "a6657f5326138a9353de750d7ad968ec",
+      "fp_http_status_ok_retry_false": "a6657f5326138a9353de750d7ad968ec",
+      "equal_despite_policy_and_retry_change": true
+    }
+  }
+}
