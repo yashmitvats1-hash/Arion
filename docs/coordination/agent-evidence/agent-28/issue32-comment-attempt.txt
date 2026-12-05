@@ -1,0 +1,40 @@
+# Agent 28 — attempt to comment on Issue #32 (permission blocked)
+
+- **When:** 2026-12-05 UTC, immediately after opening the Agent 28 report PR #55.
+- **Command:**
+
+  ```
+  gh issue comment 32 --body '<Agent 28 registry entry>'
+  ```
+
+- **Exit status:** 1
+- **Exact error (stderr, verbatim):**
+
+  ```
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  ```
+
+- **Interpretation:** the GitHub App token used by this session cannot create comments on
+  Issue #32. The request was rejected before any comment was posted; no comment exists on
+  Issue #32 from Agent 28.
+
+- **Fallback taken (Issue #45 rule 6):** the complete registry entry is published in the
+  Agent 28 report PR conversation (https://github.com/yashmitvats1-hash/Arion/pull/55) and
+  committed as `docs/coordination/agent-reports/agent-28-issue32-entry.md`.
+
+## Second attempt — Issue #45
+
+- **When:** 2026-12-05 UTC, after the fallback publication above.
+- **Command:** `gh issue comment 45 --body '<Agent 28 status under Issue #45>'`
+- **Exit status:** 1
+- **Exact error (stderr, verbatim):**
+
+  ```
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  ```
+
+- **Result:** issue comments are not writable with this token; pull request conversation
+  comments are (PR #36 and PR #55 comments were created successfully). No comment exists on
+  Issue #45 from Agent 28.
+
+No token, credential or secret is included in this record.

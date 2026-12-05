@@ -1,0 +1,136 @@
+# Agent 28 independent gates on PR #31 heads — raw output (NOT a verdict on any of these SHAs)
+# captured: 2026-12-05T07:03:13Z
+# gates: tests/test_agent28_denial_provenance.py (ordinary test), tests/test_agent28_legacy_verification_provenance.py (strict xfail),
+#        tests/test_agent28_repro_harness_integrity.py (strict xfail), tests/test_agent28_shared_resume.py (strict xfail)
+# method: each candidate tree extracted read-only with 'git archive <sha> | tar -x -C <tmp>'; the four Agent 28 test files copied in;
+#         'PYTHONPATH=. <repo>/.venv/bin/python -m pytest --runxfail -q <files> --tb=line' then the same selection without --runxfail.
+# environment: Python 3.11.2, pytest 8.3.5, Linux 6.1.158+ x86_64
+
+## A. main 77dad38ed05e4992a471f86c205a626e96ab81a0 (this branch working tree, Agent 28 files present)
+$ PYTHONPATH=. .venv/bin/python -m pytest --runxfail -q tests/test_agent28_denial_provenance.py tests/test_agent28_legacy_verification_provenance.py tests/test_agent28_repro_harness_integrity.py tests/test_agent28_shared_resume.py --tb=line
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+/home/user/Arion/tests/test_agent28_legacy_verification_provenance.py:27: AssertionError: MemoryGuidance(guidance_id='guide_18715802acdc', category='prefer', capability='filesystem.read', action='read', resou...r success', recommendation='', episode_id='legacy-wrong-step', reflection_id=None, confidence='medium', importance=0.5)
+/home/user/Arion/tests/test_agent28_repro_harness_integrity.py:20: AssertionError: {'child_returncode': 1, 'child_stderr': 'child setup failed', 'child_stdout': '', 'reproduced': False}
+/home/user/Arion/tests/test_agent28_shared_resume.py:48: AssertionError: (0, <TaskStatus.COMPLETED: 'completed'>, <StepStatus.RUNNING: 'running'>)
+=========================== short test summary info ============================
+FAILED tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step
+FAILED tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced
+FAILED tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step
+EXIT=1
+$ PYTHONPATH=. .venv/bin/python -m pytest -ra <same four files>
+.xxx                                                                     [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step - legacy positive guidance accepts verification evidence for an unrelated step
+XFAIL tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced - F10 repro reports false for an invalid crash setup; not a product pass
+XFAIL tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step - shared scheduler does not recover durable RUNNING retry-safe steps
+1 passed, 3 xfailed in 0.28s
+EXIT=0
+
+## baa315b885c34e282ea4e8e450498d5459d59db6 (git archive; PR #31 branch arena/37d122c8-arion; NOT the canonical candidate)
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest --runxfail -q <same four files> --tb=line
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+/home/user/Arion/.cache/agent28-baa315b885c34e282ea4e8e450498d5459d59db6/tests/test_agent28_denial_provenance.py:55: AssertionError: assert ([Episode(episode_id='ep_14ce719f03a0', goal='probe failing service', outcome='denied', task_id='task_9753824663e7', go...ifecycle='consolidated', created_at='2026-12-05T07:03:15.475422+00:00', updated_at='2026-12-05T07:03:15.481975+00:00')] and False)
+/home/user/Arion/.cache/agent28-baa315b885c34e282ea4e8e450498d5459d59db6/tests/test_agent28_legacy_verification_provenance.py:27: AssertionError: MemoryGuidance(guidance_id='guide_8c9064196096', category='prefer', capability='filesystem.read', action='read', resou...r success', recommendation='', episode_id='legacy-wrong-step', reflection_id=None, confidence='medium', importance=0.5)
+/home/user/Arion/.cache/agent28-baa315b885c34e282ea4e8e450498d5459d59db6/tests/test_agent28_repro_harness_integrity.py:20: AssertionError: {'child_returncode': 1, 'child_stderr': 'child setup failed', 'child_stdout': '', 'reproduced': False}
+/home/user/Arion/.cache/agent28-baa315b885c34e282ea4e8e450498d5459d59db6/tests/test_agent28_shared_resume.py:48: AssertionError: (0, <TaskStatus.FAILED: 'failed'>, <StepStatus.RUNNING: 'running'>)
+=========================== short test summary info ============================
+FAILED tests/test_agent28_denial_provenance.py::test_execution_error_containing_denial_words_is_not_authorization
+FAILED tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step
+FAILED tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced
+FAILED tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step
+EXIT=1
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest -ra <same four files>
+Fxxx                                                                     [100%]
+=================================== FAILURES ===================================
+______ test_execution_error_containing_denial_words_is_not_authorization _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_execution_error_containin0')
+
+    def test_execution_error_containing_denial_words_is_not_authorization(tmp_path):
+        sandbox = tmp_path / "sandbox"
+        sandbox.mkdir()
+        step = PlanStep(index=0, intent="probe", capability="agent28.fail", action="get",
+                        scope="filesystem:read", params={"path": "notes.txt"}, max_attempts=1,
+                        verification=VerificationPolicy("non_empty"))
+        engine = build_engine(tmp_path / "state.db", sandbox, planner=FixedPlanner(step),
+                              model_config=SimpleNamespace(enabled=False, fallback_enabled=False,
+                                                           reflection_enabled=False))
+        try:
+            engine.registry.register(FailingCapability())
+            goal = engine.submit_goal("probe failing service")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            events = engine.storage.list_events(task.id)
+            assert not [e for e in events if e.kind in ("permission.denied", "approval.denied")]
+            episodes = list(engine.memory.search_episodes(EpisodeFilter()))
+>           assert episodes and all(ep.outcome != "denied" for ep in episodes)
+E           AssertionError: assert ([Episode(episode_id='ep_c8a38ae05bf0', goal='probe failing service', outcome='denied', task_id='task_b99d2f109e39', go...ifecycle='consolidated', created_at='2026-12-05T07:03:15.987028+00:00', updated_at='2026-12-05T07:03:15.993784+00:00')] and False)
+E            +  where False = all(<generator object test_execution_error_containing_denial_words_is_not_authorization.<locals>.<genexpr> at 0x7fe6c8546cf0>)
+
+tests/test_agent28_denial_provenance.py:55: AssertionError
+=========================== short test summary info ============================
+XFAIL tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step - legacy positive guidance accepts verification evidence for an unrelated step
+XFAIL tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced - F10 repro reports false for an invalid crash setup; not a product pass
+XFAIL tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step - shared scheduler does not recover durable RUNNING retry-safe steps
+FAILED tests/test_agent28_denial_provenance.py::test_execution_error_containing_denial_words_is_not_authorization
+1 failed, 3 xfailed in 0.29s
+EXIT=1
+
+## 4346f1fa5223dbbed5c26e135fb01a17b38148c4 (git archive; PR #31 branch arena/37d122c8-arion; NOT the canonical candidate)
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest --runxfail -q <same four files> --tb=line
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+/home/user/Arion/.cache/agent28-4346f1fa5223dbbed5c26e135fb01a17b38148c4/tests/test_agent28_legacy_verification_provenance.py:27: AssertionError: MemoryGuidance(guidance_id='guide_17cb8ab17f92', category='prefer', capability='filesystem.read', action='read', resou...r success', recommendation='', episode_id='legacy-wrong-step', reflection_id=None, confidence='medium', importance=0.5)
+/home/user/Arion/.cache/agent28-4346f1fa5223dbbed5c26e135fb01a17b38148c4/tests/test_agent28_repro_harness_integrity.py:20: AssertionError: {'child_returncode': 1, 'child_stderr': 'child setup failed', 'child_stdout': '', 'reproduced': False}
+/home/user/Arion/.cache/agent28-4346f1fa5223dbbed5c26e135fb01a17b38148c4/tests/test_agent28_shared_resume.py:48: AssertionError: (0, <TaskStatus.FAILED: 'failed'>, <StepStatus.RUNNING: 'running'>)
+=========================== short test summary info ============================
+FAILED tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step
+FAILED tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced
+FAILED tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step
+EXIT=1
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest -ra <same four files>
+.xxx                                                                     [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step - legacy positive guidance accepts verification evidence for an unrelated step
+XFAIL tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced - F10 repro reports false for an invalid crash setup; not a product pass
+XFAIL tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step - shared scheduler does not recover durable RUNNING retry-safe steps
+1 passed, 3 xfailed in 0.28s
+EXIT=0
+
+## 9ad860fa1b02ddf68c517257c70806ffd1d8d8e7 (git archive; PR #31 branch arena/37d122c8-arion; NOT the canonical candidate)
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest --runxfail -q <same four files> --tb=line
+.FFF                                                                     [100%]
+=================================== FAILURES ===================================
+/home/user/Arion/.cache/agent28-9ad860fa1b02ddf68c517257c70806ffd1d8d8e7/tests/test_agent28_legacy_verification_provenance.py:27: AssertionError: MemoryGuidance(guidance_id='guide_1a132f3f1889', category='prefer', capability='filesystem.read', action='read', resou...r success', recommendation='', episode_id='legacy-wrong-step', reflection_id=None, confidence='medium', importance=0.5)
+/home/user/Arion/.cache/agent28-9ad860fa1b02ddf68c517257c70806ffd1d8d8e7/tests/test_agent28_repro_harness_integrity.py:20: AssertionError: {'child_returncode': 1, 'child_stderr': 'child setup failed', 'child_stdout': '', 'reproduced': False}
+/home/user/Arion/.cache/agent28-9ad860fa1b02ddf68c517257c70806ffd1d8d8e7/tests/test_agent28_shared_resume.py:48: AssertionError: (0, <TaskStatus.FAILED: 'failed'>, <StepStatus.RUNNING: 'running'>)
+=========================== short test summary info ============================
+FAILED tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step
+FAILED tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced
+FAILED tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step
+EXIT=1
+$ PYTHONPATH=. ../../.venv/bin/python -m pytest -ra <same four files>
+.xxx                                                                     [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_agent28_legacy_verification_provenance.py::test_legacy_success_requires_verification_of_the_recorded_step - legacy positive guidance accepts verification evidence for an unrelated step
+XFAIL tests/test_agent28_repro_harness_integrity.py::test_crash_probe_child_failure_is_inconclusive_not_unreproduced - F10 repro reports false for an invalid crash setup; not a product pass
+XFAIL tests/test_agent28_shared_resume.py::test_shared_scheduler_redispatches_interrupted_retry_safe_step - shared scheduler does not recover durable RUNNING retry-safe steps
+1 passed, 3 xfailed in 0.29s
+EXIT=0
+
+## File-level change between the two PR #31 heads (no production file changed)
+$ git diff --name-status 4346f1f 9ad860f
+A	docs/coordination/agent-evidence/agent-06/issue32-comment-attempt.txt
+A	docs/coordination/agent-evidence/agent-06/pytest-full-suite.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-after.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-before.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-after.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-before.txt
+A	docs/coordination/agent-evidence/agent-06/task-episode-agreement.txt
+A	docs/coordination/agent-reports/agent-06-interim-status-2026-12-05.md
+A	docs/coordination/agent-reports/agent-06-issue32-entry.md
+A	docs/coordination/agent-reports/agent-06-port-queue.md
+A	scripts/probe_r3_g04_goal_terminality.py
+A	scripts/probe_task_episode_agreement.py
