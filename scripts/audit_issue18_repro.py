@@ -47,6 +47,72 @@ from arion.state.models import PlanStep, StepStatus, TaskStatus, VerificationPol
 OFFLINE_MODEL_CONFIG = SimpleNamespace(enabled=False, fallback_enabled=False, reflection_enabled=False)
 FS = "filesystem:path"
 
+_REPO = Path(__file__).resolve().parent.parent
+
+
+def _child_env():
+    """Deterministic import environment for a crash child.
+
+    The child runs this file as a script, so ``sys.path[0]`` is ``scripts/``
+    and ``arion`` is importable only through the environment.  Pin the
+    repository root explicitly instead of inheriting whatever ``PYTHONPATH``
+    and working directory the caller happens to have (Appendix E step 2;
+    Agent 29 SG-01).  Without this the child cannot import the candidate at
+    all under a plain ``pytest`` run and the probe reports
+    ``reproduced: false`` for the wrong reason.
+    """
+    env = dict(os.environ)
+    existing = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(_REPO) if not existing else str(_REPO) + os.pathsep + existing
+    return env
+
+
+def _attest_child_tree(root, child):
+    """Fail closed unless the child proves it imported the tree under test.
+
+    A missing attestation file means the child died before it could import
+    ``arion`` (import/setup failure); a different path means it imported
+    another checkout.  Neither is a product result, so neither may be
+    reported as ``reproduced: false`` (Agent 29 SG-01/SG-05).
+    """
+    import arion as _arion
+
+    parent_tree = Path(_arion.__file__).resolve()
+    harness_tree = (_REPO / "arion" / "__init__.py").resolve()
+    marker = root / "child-import.txt"
+    diagnostic = {
+        "child_returncode": child.returncode,
+        "child_stdout": child.stdout[-1000:],
+        "child_stderr": child.stderr[-1000:],
+        "parent_tree": str(parent_tree),
+    }
+    if not marker.exists():
+        raise RuntimeError(
+            "crash child did not attest its import (import/setup failure): "
+            + json.dumps(diagnostic)
+        )
+    child_tree = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+    if child_tree != parent_tree or child_tree != harness_tree:
+        diagnostic["child_tree"] = str(child_tree)
+        diagnostic["harness_tree"] = str(harness_tree)
+        raise RuntimeError(
+            "crash child imported another tree: " + json.dumps(diagnostic)
+        )
+
+
+def _require_intended_crash(root, child):
+    """The child must die at the injected crash point, not somewhere else."""
+    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
+        raise RuntimeError(
+            "crash child did not reach the intended crash point: "
+            + json.dumps({
+                "child_returncode": child.returncode,
+                "crash_signal": (root / "crash-signal.txt").exists(),
+                "child_stdout": child.stdout[-1000:],
+                "child_stderr": child.stderr[-1000:],
+            })
+        )
+
 
 def _policy(*, write=False, origins=None):
     scopes = {"filesystem:read", "git:read"}
@@ -333,6 +399,11 @@ class CrashAfterAppend(FilesystemAppendCapability):
 
 
 def _crash_child(root):
+    import arion  # attest the tree this child actually imported
+
+    (root / "child-import.txt").write_text(
+        str(Path(arion.__file__).resolve()), encoding="utf-8"
+    )
     signal = root / "crash-signal.txt"
     planner = FixedPlanner([_append_step()], {"filesystem.append"})
     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
@@ -355,12 +426,11 @@ def crash_append_duplicate(root):
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30,
+        capture_output=True, text=True, timeout=30, cwd=str(_REPO), env=_child_env(),
     )
+    _attest_child_tree(root, child)
+    _require_intended_crash(root, child)
     after_crash = (sandbox / "journal.txt").read_text()
-    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
-        return {"reproduced": False, "child_returncode": child.returncode,
-                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
     future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         engine.storage.reclaim_expired(now=future)
