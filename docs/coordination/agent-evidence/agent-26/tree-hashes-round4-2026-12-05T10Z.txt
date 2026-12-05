@@ -1,0 +1,116 @@
+ARION — AGENT 26 ROUND 4 (ISSUE #61) FULL 40-CHAR TREE, SUBTREE & CONFLICT VERIFICATION
+========================================================================================
+Snapshot UTC:            2026-12-05T10:10:57Z
+Total remote branches:   49
+Open pull requests:      35
+GitHub Actions runs:     0
+candidate/reliability-*: NONE (Arena pins session branches; Agent 6 published PR #62 on arena/59278080-arion)
+PR #62 canonical base:   d03f4b02d8dc68efe589f5f86d23d4f84091a235 (tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5 == PR#30@97d94d2c)
+PR #62 head (port):      8959ba233e3599e70ecf3f85a27967a2dc8a36ce (arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709)
+Dirty open PRs (6):      #25, #27, #30, #31, #51, #54
+Duplicate head PRs (5):  37d122c8(#31,#51) 39a8d010(#28,#47) 774aeba4(#34,#53) 8f8b0796(#36,#55) 9ec54f5d(#29,#56)
+docs/coordination/ diff: 0 divergent collisions (10 byte-identical Agent 1 files carried by PR #62 from PR #30@97d94d2c)
+
+LABEL            COMMIT                                    ROOT_TREE                                 ARION_TREE                                TESTS_TREE                                SCRIPTS_TREE                              DOCS_ADR_TREE                           
+main             77dad38ed05e4992a471f86c205a626e96ab81a0  386db08da5b612c44089e5772030783464f86ba9  86d8375181a48b37d31b2167cd1058ca0ef905b8  7b1603ffe91514204f8b2a3c15d95dc562fc8416  41387751657e8ee485b07465b6e3890d9f038d06  c30338aff51c58da08d6f5881c54124341ab6859
+PR#30_prev       3309d2cc4eb3da5e045891b411a125542179762c  8ceab15f01fc39c1e3184af5830d14c446735d48  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#30_curr       97d94d2cc78ebcb517dabb91442d4a4e9627dd5b  22121b00ed3ad173716c789ac7ab2dfbba47abb5  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_0069d6f    0069d6f37eee9737096180ed53ed8e41e674a401  8ceab15f01fc39c1e3184af5830d14c446735d48  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_base_d03   d03f4b02d8dc68efe589f5f86d23d4f84091a235  22121b00ed3ad173716c789ac7ab2dfbba47abb5  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_e11dd19    e11dd19c8378a68ff4293fb74c4b3106f8cc586b  33277439fe12f6d03cc2f6e889ee107dc24e8d9c  ad5e617d0d3b5fc1e2b21d57a96d52a850f80709  0beec2e541e033db6f017fdeac4df0209ce34954  348c596012b6c2d030bfb0297e10cdb601fa3b2e  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_c850715    c850715082d3618c7617669718ac785f4dec2401  4551aad4e73cf8b0d2bde22666c7010e74f8989c  ad5e617d0d3b5fc1e2b21d57a96d52a850f80709  0beec2e541e033db6f017fdeac4df0209ce34954  348c596012b6c2d030bfb0297e10cdb601fa3b2e  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_3f8957a    3f8957a2c66e5d0d438542149410292b950860ef  40ad776bf33ae2c983d946fb9d9783f9cdde4c75  ad5e617d0d3b5fc1e2b21d57a96d52a850f80709  0beec2e541e033db6f017fdeac4df0209ce34954  348c596012b6c2d030bfb0297e10cdb601fa3b2e  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#62_head       8959ba233e3599e70ecf3f85a27967a2dc8a36ce  78baf86b3c9dce8babc505cf2551326fcdeb3bdf  ad5e617d0d3b5fc1e2b21d57a96d52a850f80709  0beec2e541e033db6f017fdeac4df0209ce34954  348c596012b6c2d030bfb0297e10cdb601fa3b2e  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#54_head       95bc87f5306503b8d23c8308b84f242378b72202  970a635623c5aa943150426c020c496b525d27db  cd22b409fbf6f86037fbaa408024a6db219380c5  203c3feb26a105d7ea3c16b7cc085352817843b4  b350c3693b82557338c478f1fb3594e307eb9873  c30338aff51c58da08d6f5881c54124341ab6859
+PR#31_434        4346f1fa5223dbbed5c26e135fb01a17b38148c4  3bf5dfc12e7a04073aa6fa649e6fec58c49bed03  3806060e4905583d486795f3baddd07c6051a28f  fdb3153c1f56ec579612fef90371e59b0d931216  1985c4d33c7d860fefcffa80b1769c13f343f8c3  61bb62b38066b9b42795eddbe2d5c7dea8b8ee2c
+PR#31_51_curr    9ad860fa1b02ddf68c517257c70806ffd1d8d8e7  1387f85494cb10a200cc5c739030f66246f4ce4c  3806060e4905583d486795f3baddd07c6051a28f  fdb3153c1f56ec579612fef90371e59b0d931216  80c4493838fe5f254e8ed29e78d5ec2ea20b0196  61bb62b38066b9b42795eddbe2d5c7dea8b8ee2c
+PR#60_A3_curr    85ac43aa51b0c7ebdb06c231f6455580b858a141  94e8491212366973d770506cf3917d63a489dafa  09127767ec5407e719bdc963aebd451be1a003ea  a424b17bb701dc75c880fa2cecca9b5b8c7d011d  57e7495d025412433cd7efc6e0036630ceae8ac3  c30338aff51c58da08d6f5881c54124341ab6859
+PR#48_A10_curr   bdf47f150f96762bd515564255e28c064eaaadd1  9839789dfc1b6a4d8d5c27de4535d99cf64d2369  ce7bc351c73ce97b234403b774f0a0ab3163b042  5706b02cb06f1765d9d002b0c6ec86948d72dfbd  3024c1386383c1ef0c68929f41be8e8c160d03a9  c30338aff51c58da08d6f5881c54124341ab6859
+PR#29_56_A11     80894f33184516fda9ac7d4d7215cb406cf3ae14  a725786ea84f212b4f8d0c070c6e780061bf297d  43485add9d988d2d153137968da322d0d6fa7478  24ac4b09c2df9fbfa8c520fec893508cb84a3962  d9f84ffb29235161ec6844827b55fe95304d6e5b  7185e5ddcabc254631067ce26de4e48a50cda2c0
+PR#28_47_A9      13f61a2e34dc931a987b8485bbdd25fe6fa2af0a  6cbca8cdfd079cc840a5c53739c3d6c74a7848ac  86d8375181a48b37d31b2167cd1058ca0ef905b8  ab3fc66d22db071fa97b36f267946191b9b8a6d4  41387751657e8ee485b07465b6e3890d9f038d06  02dc7447636cd2ea23c0d6654c14aff01aff4571
+PR#43_A8         77e3a63b1bbfc09ae35fb34cb5831a7b84850cb4  d5afdeaa85c88990e5973b709d943e6962dc97e9  fa955825141020b7f0bc006ba2be95ba3eb8cc84  941461f327344c21e3ee83d87bd5019e39858a26  3024c1386383c1ef0c68929f41be8e8c160d03a9  c30338aff51c58da08d6f5881c54124341ab6859
+PR#42_A12        f6ead9e7e712f276b6630a5da9b7c8ff2fdcf0c0  fae7ec13bacc0a0308099f863d3fa0b6f1441b34  fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0  b31e679b6708991371441de86ae522fc1eadde29  36384e954c8006705acfc47c63ec0ad984a20f0f  effdde07dcc5a8927dbcb81d0cac3b1f31f477be
+PR#38_A27        1b7a2697eda055dc24865f903f55919f1e662afc  a69796b697f7f9a3e28fd90d53cc4bd609a8ae78  86d8375181a48b37d31b2167cd1058ca0ef905b8  9b99d817ba63fcef9357f9ba6c511e2b2ea93361  d8ef97063a6fb7b2f19a6d613a681e660e4a30f7  c30338aff51c58da08d6f5881c54124341ab6859
+PR#39_A26        d89ac4b601242fb809ea4858e7ed8b37d936d27d  890dffe65082ca19f43f3e45502f7513849c05a3  86d8375181a48b37d31b2167cd1058ca0ef905b8  7b1603ffe91514204f8b2a3c15d95dc562fc8416  41387751657e8ee485b07465b6e3890d9f038d06  c30338aff51c58da08d6f5881c54124341ab6859
+PR#31_51_0464    0464924eb1425f5621c9afae4c63a1375aec3abe  58c628de748160994bd5ada038be98b473c0d3b1  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#28_47_32bd    32bdfbea3ecf651559d71ead23f9afdbfd2768f0  0ff04280fea232c328e127c6c5667e4916b1d641  86d8375181a48b37d31b2167cd1058ca0ef905b8  ab3fc66d22db071fa97b36f267946191b9b8a6d4  41387751657e8ee485b07465b6e3890d9f038d06  02dc7447636cd2ea23c0d6654c14aff01aff4571
+
+--- VERIFIED 3-WAY MERGE-FILE CONFLICT MATRIX (git merge-file -p) ---
+PAIR                                        BASE      SHARED  IDENTICAL  CLEAN_AUTO  CONFLICTS  HUNKS
+PR#62_base(d03f4b0) x PR#31(9ad860f/4346f)  8e490ef   20      4          5           11         30
+PR#62(8959ba2)      x PR#31(9ad860f/4346f)  8e490ef   25      4          8           13         49
+PR#62_base(d03f4b0) x PR#31(0464924 tip)    subtree   --      IDENTICAL arion/tests/scripts/docs/adr subtrees (NOTE: 0464924 parent is still 9ad860f -> mb=8e490ef, dirty!)
+PR#62(8959ba2)      x PR#54(95bc87f)        8e490ef   80      40         12          28         120
+PR#62(8959ba2)      x Agent3/PR#60(85ac43a) 8e490ef   26      0          8           18         79
+PR#62(8959ba2)      x Agent10/PR#48(bdf47f) 8e490ef   23      0          0           23         76
+PR#62(8959ba2)      x Agent11/PR#29(80894f) 8e490ef   2       0          0           2          2
+PR#62(8959ba2)      x Agent8/PR#43(77e3a63) 8e490ef   3       0          3           0          0
+PR#62(8959ba2)      x Agent12/PR#42(f6ead9) 8e490ef   0       0          0           0          0
+PR#62(8959ba2)      x Agent27/PR#38(1b7a26) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent22/PR#57(7fdb1b) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent19/PR#58(cdfd49) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent29/PR#59(85f2ed) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent24/PR#40(2d8278) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent21/PR#44(3cdc82) main      0       0          0           0          0
+PR#62(8959ba2)      x Agent30/PR#52(caf85a) main      0       0          0           0          0
+
+--- KEY BLOB SHAS ON PR #62 (8959ba233e35) vs PR #30 (97d94d2cc78e) vs MAIN (77dad38ed05e) ---
+arion/capabilities/append.py          main=98b8cfe80840590171904c138d422a19acb92e4b p30=37b42490e9f1bd57e3771abca417bf000dc642a8 p62=019cfa37312a333643874f5ab50ef00748845b06 p54=37b42490e9f1bd57e3771abca417bf000dc642a8 p31=98b8cfe80840590171904c138d422a19acb92e4b a3=de6fa7bb7a5ca5fccc410bcb9d461001f430c45f
+arion/capabilities/filesystem.py      main=146c7c2a6136fad12c86c45f35d58b58170a2a23 p30=37b61e899da66c5efb5afa4fd363c0aa2400ff19 p62=37b61e899da66c5efb5afa4fd363c0aa2400ff19 p54=37b61e899da66c5efb5afa4fd363c0aa2400ff19 p31=146c7c2a6136fad12c86c45f35d58b58170a2a23 a3=146c7c2a6136fad12c86c45f35d58b58170a2a23
+arion/capabilities/git.py             main=3a9c7aefd84269de642e200a16cc47e2599f41a7 p30=5bf1a71fd7a8ef677ec653b261ce0126a6424a0f p62=e76fa951ba837450d7c4561fb961953198821fbd p54=5bf1a71fd7a8ef677ec653b261ce0126a6424a0f p31=3a9c7aefd84269de642e200a16cc47e2599f41a7 a3=3a9c7aefd84269de642e200a16cc47e2599f41a7
+arion/capabilities/http.py            main=6702f7c194a30252d0dc60a3189b2a4c31acce9e p30=3ce251872a10cb62393c7883c4147fd7754c4df2 p62=0845090736a89cd862e452c6a7eec1bf39f22529 p54=3ce251872a10cb62393c7883c4147fd7754c4df2 p31=18f15e41b85c6bc954c66a673c081f239e21c2ec a3=6702f7c194a30252d0dc60a3189b2a4c31acce9e
+arion/capabilities/registry.py        main=8c32920f8650e18a2f8e0d3756b581f644a99f79 p30=51fc8b362585dfafba4c27263c4b2ac2c43e5c3e p62=fcd022940e8697a2b1a6074c3729dd0e5b889f09 p54=009d36f6af14bb4a1445a38eac51bed83946abb8 p31=8c32920f8650e18a2f8e0d3756b581f644a99f79 a3=dfa88371d70cf66c4147201c6d47982c3ca5b7f0
+arion/capabilities/search.py          main=903c88fc511853ab88a01739a081775f8c1b14a8 p30=ee2ee4687994ca8368e4c91da24ff28a2468f2f3 p62=5be60949d305b2de90503b8b57b49111cdce3e69 p54=ee2ee4687994ca8368e4c91da24ff28a2468f2f3 p31=903c88fc511853ab88a01739a081775f8c1b14a8 a3=903c88fc511853ab88a01739a081775f8c1b14a8
+arion/capabilities/write.py           main=25b9f72e57c7d9713dd488bb4acd5a078daeef8e p30=02af27f4c7283fb5b02820a4992669e0341293a8 p62=272913c9e4806cef2ae4f2130cfef4423d87c3a3 p54=02af27f4c7283fb5b02820a4992669e0341293a8 p31=25b9f72e57c7d9713dd488bb4acd5a078daeef8e a3=53fa53e7ec9cb2ccd8c26755504ce4ef75769c47
+arion/cognition/deriver.py            main=697f27e0a7a32b121549e54d4bfc251563ff703c p30=6d512b3696f0d9c20aaaec03db394ed778cdf021 p62=ffec03f4c130b09fdd710f8b5d296f05e4c42012 p54=5ef836012e8a1aeb36968514b0aaf457a56d2fc2 p31=f9375268ca259f887d4f18b68651895126a86fb8 a3=c1e3183096be7958249a8479d231bbb4a875f36d
+arion/cognition/progress.py           main=538cdd88fca25a2150668b4f0e29a2228800ddf4 p30=77b1526c31e6ba88d521591ba57008243aa77272 p62=49c85111735e2d9fc1033fca5c9ff45796090fc1 p54=b18e639f29547cb6f4f488faee498558bb2e3d89 p31=7df93a5dc577f80eb37ec27f6e26338d49048fed a3=f0a89c6467491314004bb27c45455c2f077b5b7d
+arion/cognition/state.py              main=baef0f58ce4bd99ea9965eb5c89c6eccd708558d p30=baef0f58ce4bd99ea9965eb5c89c6eccd708558d p62=b4191360aedc55e43129d7ab4ada4904e20fbed8 p54=ff1200ff59cf822beb01f00549561b617373ffe1 p31=c1e7c968ec66c7cf75ab97a20c2f82696cb8c4f5 a3=9770eccbe0c7ca0e6db11bdfc7b70c0906518865
+arion/intelligence/goal_coverage.py   main=-          p30=0740acc77df06787f76828ae2b91132ed5d07e68 p62=5ca6bf5983d8b665725e5c571ae7a7b1237037d3 p54=0740acc77df06787f76828ae2b91132ed5d07e68 p31=-          a3=-         
+arion/intelligence/plan_schema.py     main=da49dab0f2633a162695856d2e883ecffbb0f07d p30=da49dab0f2633a162695856d2e883ecffbb0f07d p62=7a91a33a8235838d1215cd032c9029c2befd8137 p54=3c40ee7439c96c92c6b8ca7e4b7e1f0fbd0b170d p31=da49dab0f2633a162695856d2e883ecffbb0f07d a3=da49dab0f2633a162695856d2e883ecffbb0f07d
+arion/interfaces/cli.py               main=506bee963ae984c2fd83367ecfa9f9a8b888dc7c p30=506bee963ae984c2fd83367ecfa9f9a8b888dc7c p62=2c492630d38efad77d2755d9df42b567d3f8daa4 p54=506bee963ae984c2fd83367ecfa9f9a8b888dc7c p31=5a19e84e6e92ebbe7733575057d13c3ec355149b a3=506bee963ae984c2fd83367ecfa9f9a8b888dc7c
+arion/memory/guidance.py              main=bc50ac0ea4d875cbfec865753db77c361ea214e2 p30=e365abf9306c7a142c857b0fda806bfa98d1b6e0 p62=eea067b605c3a7348cec13aeec49216d48ce5a72 p54=15aea0cdd188a301d67ee1c6a5bbae862bb80a2f p31=ec43daba48c343dec9fbb77508cd4ad07e63f661 a3=1407f74279bfeb25f4963da18aeb2b72a65ad6f8
+arion/memory/lifecycle.py             main=f144ed8797ff606bd03d99895440c17e7ac667ba p30=1133c1b214a57ff7ae652e61f35319911290d755 p62=c17c9fdadb9949f0f52df1ce758c48cc419f5f49 p54=63217c65a79740bea50cd8fdf1783cd63edf2b77 p31=e4a436fa32ed23da761d56162bad5bb4119e008a a3=8d2431badeb2d8d7707f492a40debb01f3f10578
+arion/memory/promotion.py             main=-          p30=-          p62=d39afbfdc8df088b80c92a680063f0c9025f242d p54=0b51a9ef48b672baed04b337eab9db8c6f5181c4 p31=-          a3=9909b9ffee7ade9c4ad13583d8f2891d62259099
+arion/memory/reflector.py             main=880c14d5620c287b3b18423c673169dc49161e0f p30=8f7664ff52bebf2d394aa9010cad93375ba0847c p62=e519ea4d7dd01d8f33a68b279365fe06f75bd015 p54=4d8de6b6805260b2c4310a9cb9b980129164ab4e p31=6ff32a6c2c90928da2931de6f4bd9c308d54c50d a3=f12cf41594b548388ac7c8b8c2dd9fb62d62a241
+arion/observability/events.py         main=749dc7509d2f514c1fb9d6369b8b968caa7b6355 p30=b7040118946b29036da46e2413ffd2f538061d1f p62=b62321073d25c240873a7f4e30314357644fd2c7 p54=f2587c161abd6b2bed158c4bd9e953261426ffd3 p31=d560bceaf03e392113462ed2469f29af9e09dc62 a3=c832c0df6739b48f703e40eade3f4109c2474baa
+arion/orchestration/engine.py         main=a888a3fd74e43fec24b30d20cbcad1d7d4debe4f p30=45121dbeda3efcca1ecb79db5f9a7b22494499c4 p62=cf14d09775b2ce7f26672a5e7f3f35495e54a9bc p54=8b7571b87bb159745082789fd81b2d9bae4c6c90 p31=a820eb5a072832bc7f56d76b13c3fc926bd2360b a3=96075e3efbd29082670e3590866e358506d08b25
+arion/state/approvals.py              main=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 p30=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 p62=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 p54=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 p31=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 a3=c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853
+arion/state/models.py                 main=a7866a9c25774fc36edb036ad66c10954f1318c8 p30=3527cb8d6daefd6771195dcd78e40d07d5a89b3d p62=5110bc5d95757af752ce027821e19a72cd72c243 p54=522467fab9246d06e26b63802193f272fc5e5f7a p31=73e853e2dfc97841f09fb2f9aa12f188e208540d a3=6553700b97d77ea587368892f66990226fc0ab0a
+arion/state/outcomes.py               main=-          p30=-          p62=a2bf98a25a4c8791cd4bbe646ea9028df166b6ec p54=78e8767a5b43988f8357e1c47fbef634b00682c1 p31=-          a3=16ff6457a38ff291fa07372e6e9eb77d90c4db0c
+
+--- ALL 35 OPEN PULL REQUESTS AT SNAPSHOT ---
+#16  state=clean    draft=True  files=4   project/2026-10-31-charter-roadmap@9909988c45 -> main
+#25  state=dirty    draft=False files=39  arena/8f47cc1a-arion@7c3bce901a -> main
+#27  state=dirty    draft=False files=41  arena/54b03334-arion@563f7f4daf -> main
+#28  state=unknown  draft=False files=32  arena/39a8d010-arion@32bdfbea3e -> main
+#29  state=clean    draft=False files=40  arena/9ec54f5d-arion@80894f3318 -> main
+#30  state=dirty    draft=False files=133 arena/851b650e-arion@97d94d2cc7 -> main
+#31  state=dirty    draft=True  files=88  arena/37d122c8-arion@9ad860fa1b -> main
+#33  state=clean    draft=True  files=1   coordination/30-agent-work-orders-2026-12-05@a4e3fa4b8a -> main
+#34  state=clean    draft=False files=31  arena/774aeba4-arion@2dd515cc80 -> main
+#35  state=clean    draft=False files=7   arena/ef6bf8d5-arion@6d9020013b -> coordination/30-agent-work-orders-2026-12-05
+#36  state=clean    draft=False files=12  arena/8f8b0796-arion@517c1388ab -> main
+#37  state=clean    draft=True  files=27  arena/4954427b-arion@a0e4c84f3d -> main
+#38  state=clean    draft=False files=21  arena/d5a28be7-arion@1b7a2697ed -> main
+#39  state=clean    draft=False files=6   arena/f7f9c14c-arion@d89ac4b601 -> coordination/30-agent-work-orders-2026-12-05
+#40  state=clean    draft=False files=16  arena/ab1896cc-arion@2d8278bcff -> coordination/30-agent-work-orders-2026-12-05
+#41  state=clean    draft=False files=90  arena/dcdd596d-arion@11440a455c -> coordination/30-agent-work-orders-2026-12-05
+#42  state=clean    draft=False files=33  arena/6e25153b-arion@f6ead9e7e7 -> coordination/30-agent-work-orders-2026-12-05
+#43  state=clean    draft=False files=35  arena/0078b87a-arion@77e3a63b1b -> coordination/30-agent-work-orders-2026-12-05
+#44  state=clean    draft=False files=76  arena/b8381118-arion@3cdc8289c6 -> coordination/30-agent-work-orders-2026-12-05
+#46  state=clean    draft=False files=4   arena/c30ecd6a-arion@6295643122 -> coordination/30-agent-work-orders-2026-12-05
+#47  state=unknown  draft=False files=32  arena/39a8d010-arion@32bdfbea3e -> coordination/30-agent-work-orders-2026-12-05
+#48  state=clean    draft=False files=67  arena/b976ac2b-arion@bdf47f150f -> coordination/30-agent-work-orders-2026-12-05
+#49  state=clean    draft=False files=81  arena/640c8b53-arion@da18e49d2f -> coordination/30-agent-work-orders-2026-12-05
+#50  state=clean    draft=False files=16  arena/cfefba98-arion@9b4224c22c -> coordination/30-agent-work-orders-2026-12-05
+#51  state=dirty    draft=False files=88  arena/37d122c8-arion@9ad860fa1b -> coordination/30-agent-work-orders-2026-12-05
+#52  state=clean    draft=False files=8   arena/6f0ef84a-arion@b9d75ad1e5 -> coordination/30-agent-work-orders-2026-12-05
+#53  state=clean    draft=False files=31  arena/774aeba4-arion@2dd515cc80 -> coordination/30-agent-work-orders-2026-12-05
+#54  state=dirty    draft=True  files=89  arena/493ae8e6-arion@95bc87f530 -> main
+#55  state=clean    draft=False files=11  arena/8f8b0796-arion@517c1388ab -> coordination/30-agent-work-orders-2026-12-05
+#56  state=clean    draft=False files=40  arena/9ec54f5d-arion@80894f3318 -> coordination/30-agent-work-orders-2026-12-05
+#57  state=clean    draft=False files=20  arena/c1c7c4b5-arion@7fdb1b95e0 -> coordination/30-agent-work-orders-2026-12-05
+#58  state=clean    draft=False files=64  arena/10181e62-arion@cdfd4985cb -> coordination/30-agent-work-orders-2026-12-05
+#59  state=clean    draft=False files=9   arena/b5b8fb28-arion@85f2eda42a -> coordination/30-agent-work-orders-2026-12-05
+#60  state=clean    draft=False files=142 arena/b359d664-arion@85ac43aa51 -> coordination/30-agent-work-orders-2026-12-05
+#62  state=clean    draft=True  files=279 arena/59278080-arion@8959ba233e -> coordination/30-agent-work-orders-2026-12-05

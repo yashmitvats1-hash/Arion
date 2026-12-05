@@ -1,0 +1,61 @@
+ARION — AGENT 26 FULL 40-CHAR TREE & SUBTREE OID VERIFICATION
+=============================================================
+Snapshot UTC:          2026-12-05T07:03:14Z
+Total remote branches: 47
+Open pull requests:    27
+GitHub Actions runs:   0
+Canonical candidate:   NONE PUBLISHED (no branch matching *canon*|*integ*|*reliab*|candidate/*)
+
+LABEL         COMMIT                                    ROOT_TREE                                 ARION_TREE                                TESTS_TREE                                SCRIPTS_TREE                              DOCS_ADR_TREE
+main          77dad38ed05e4992a471f86c205a626e96ab81a0  386db08da5b612c44089e5772030783464f86ba9  86d8375181a48b37d31b2167cd1058ca0ef905b8  7b1603ffe91514204f8b2a3c15d95dc562fc8416  41387751657e8ee485b07465b6e3890d9f038d06  c30338aff51c58da08d6f5881c54124341ab6859
+PR#30_prev    3309d2cc4eb3da5e045891b411a125542179762c  8ceab15f01fc39c1e3184af5830d14c446735d48  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#30_curr    97d94d2cc78ebcb517dabb91442d4a4e9627dd5b  22121b00ed3ad173716c789ac7ab2dfbba47abb5  906776843295cac07afa3b498dbe8af851086911  6108f81647cbaa8aee0e4e7901d03a2510893056  9190c15e729e2262c05316f5348eedec0daa6129  cf80a27ba998561c2c41fc2c096180981c7f5d89
+PR#31_baa     baa315b885c34e282ea4e8e450498d5459d59db6  1daf986295880e77651ab3d0bfa42be770f1f4fc  3ac71990399dcc0cb8db3bad9cee05e17752fac9  a9f2940e3bbbd376a336c3367777af0ec799f387  80ccff6e3aeebc05f4b1e4fd8375a14f7702babd  61bb62b38066b9b42795eddbe2d5c7dea8b8ee2c
+PR#31_434     4346f1fa5223dbbed5c26e135fb01a17b38148c4  3bf5dfc12e7a04073aa6fa649e6fec58c49bed03  3806060e4905583d486795f3baddd07c6051a28f  fdb3153c1f56ec579612fef90371e59b0d931216  1985c4d33c7d860fefcffa80b1769c13f343f8c3  61bb62b38066b9b42795eddbe2d5c7dea8b8ee2c
+PR#31_curr    9ad860fa1b02ddf68c517257c70806ffd1d8d8e7  1387f85494cb10a200cc5c739030f66246f4ce4c  3806060e4905583d486795f3baddd07c6051a28f  fdb3153c1f56ec579612fef90371e59b0d931216  80c4493838fe5f254e8ed29e78d5ec2ea20b0196  61bb62b38066b9b42795eddbe2d5c7dea8b8ee2c
+Agent3        4cda5d009cc8cdde3cf76f5987d344522e67847b  647e9f3146f47148fb5762cf946ad477c813f7cb  09127767ec5407e719bdc963aebd451be1a003ea  a424b17bb701dc75c880fa2cecca9b5b8c7d011d  57e7495d025412433cd7efc6e0036630ceae8ac3  c30338aff51c58da08d6f5881c54124341ab6859
+Agent10       bdf47f150f96762bd515564255e28c064eaaadd1  9839789dfc1b6a4d8d5c27de4535d99cf64d2369  ce7bc351c73ce97b234403b774f0a0ab3163b042  5706b02cb06f1765d9d002b0c6ec86948d72dfbd  3024c1386383c1ef0c68929f41be8e8c160d03a9  c30338aff51c58da08d6f5881c54124341ab6859
+PR#29         fd3af58206869c1648d871aaacb11a41eef462af  f76eb576078c53a7da1fe80066b74f0062aa7476  43485add9d988d2d153137968da322d0d6fa7478  24ac4b09c2df9fbfa8c520fec893508cb84a3962  d9f84ffb29235161ec6844827b55fe95304d6e5b  7185e5ddcabc254631067ce26de4e48a50cda2c0
+PR#28_47      13f61a2e34dc931a987b8485bbdd25fe6fa2af0a  6cbca8cdfd079cc840a5c53739c3d6c74a7848ac  86d8375181a48b37d31b2167cd1058ca0ef905b8  ab3fc66d22db071fa97b36f267946191b9b8a6d4  41387751657e8ee485b07465b6e3890d9f038d06  02dc7447636cd2ea23c0d6654c14aff01aff4571
+Agent8_PR43   77e3a63b1bbfc09ae35fb34cb5831a7b84850cb4  d5afdeaa85c88990e5973b709d943e6962dc97e9  fa955825141020b7f0bc006ba2be95ba3eb8cc84  941461f327344c21e3ee83d87bd5019e39858a26  3024c1386383c1ef0c68929f41be8e8c160d03a9  c30338aff51c58da08d6f5881c54124341ab6859
+Agent12_PR42  f6ead9e7e712f276b6630a5da9b7c8ff2fdcf0c0  fae7ec13bacc0a0308099f863d3fa0b6f1441b34  fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0  b31e679b6708991371441de86ae522fc1eadde29  36384e954c8006705acfc47c63ec0ad984a20f0f  effdde07dcc5a8927dbcb81d0cac3b1f31f477be
+Agent27_PR38  7fb619f26d1682bd66f52f76160390e5638d44c9  a8973fc349a3249978adc111f3e231f389813afd  86d8375181a48b37d31b2167cd1058ca0ef905b8  1b2b8dc1466c61c689fe4b8f446ea062893f411c  a3a3ea44be0282905685e8db83bce825567bc8a9  c30338aff51c58da08d6f5881c54124341ab6859
+PR#39_prev    49b86a93734a98fdc3216a439dbbdace9806b056  3c343f98c1108154aac107aba893c1eda6a5707f  86d8375181a48b37d31b2167cd1058ca0ef905b8  7b1603ffe91514204f8b2a3c15d95dc562fc8416  41387751657e8ee485b07465b6e3890d9f038d06  c30338aff51c58da08d6f5881c54124341ab6859
+
+--- PR #21 (1bbad351f6fd) vs PR #30 IMPORT COMMIT (d812726064c0) BLOB PARITY ---
+EQUAL  1bbad35=7b73448c18bc208ef8b01fbd669fcad5309af843  d812726=7b73448c18bc208ef8b01fbd669fcad5309af843  docs/agent_reports/ARENA_ISSUE_18_AUDIT.md
+EQUAL  1bbad35=1dd07b54b9634e3e50c4c3e99d98fe0f2764ee99  d812726=1dd07b54b9634e3e50c4c3e99d98fe0f2764ee99  docs/agent_reports/evidence/issue18-controls.json
+EQUAL  1bbad35=4f0cf5017a4317685ba0fa723799b4c9695462eb  d812726=4f0cf5017a4317685ba0fa723799b4c9695462eb  docs/agent_reports/evidence/issue18-final-summary.txt
+EQUAL  1bbad35=7a3be900f44af1b347c135909f53eceed6c1bad9  d812726=7a3be900f44af1b347c135909f53eceed6c1bad9  docs/agent_reports/evidence/issue18-probes.json
+EQUAL  1bbad35=edd8b576a1cb1a25369ac99208b949889760e185  d812726=edd8b576a1cb1a25369ac99208b949889760e185  scripts/audit_issue18_controls.py
+EQUAL  1bbad35=c30d31de7aec7b1313956b5ce205678537516734  d812726=c30d31de7aec7b1313956b5ce205678537516734  scripts/audit_issue18_repro.py
+EQUAL  1bbad35=561469cc287584cca463dd0c7de8dc33638cb780  d812726=561469cc287584cca463dd0c7de8dc33638cb780  tests/test_issue18_audit_regressions.py
+
+--- ALL OPEN PULL REQUESTS ---
+PR #53  draft=False  arena/774aeba4-arion                         -> coordination/30-agent-work-orders-2026-12-05  8625b6dfa53c  2026-12-05T07:03:05Z
+PR #52  draft=False  arena/6f0ef84a-arion                         -> coordination/30-agent-work-orders-2026-12-05  4c310675ef0f  2026-12-05T07:02:26Z
+PR #51  draft=False  arena/37d122c8-arion                         -> coordination/30-agent-work-orders-2026-12-05  9ad860fa1b02  2026-12-05T07:02:09Z
+PR #50  draft=False  arena/cfefba98-arion                         -> coordination/30-agent-work-orders-2026-12-05  7a57c54478b1  2026-12-05T07:01:07Z
+PR #49  draft=False  arena/640c8b53-arion                         -> coordination/30-agent-work-orders-2026-12-05  da18e49d2f40  2026-12-05T07:00:54Z
+PR #48  draft=False  arena/b976ac2b-arion                         -> coordination/30-agent-work-orders-2026-12-05  bdf47f150f96  2026-12-05T06:59:33Z
+PR #47  draft=False  arena/39a8d010-arion                         -> coordination/30-agent-work-orders-2026-12-05  13f61a2e34dc  2026-12-05T06:58:36Z
+PR #46  draft=False  arena/c30ecd6a-arion                         -> coordination/30-agent-work-orders-2026-12-05  6295643122d6  2026-12-05T06:53:16Z
+PR #44  draft=False  arena/b8381118-arion                         -> coordination/30-agent-work-orders-2026-12-05  3bfdb2094e12  2026-12-05T06:48:04Z
+PR #43  draft=False  arena/0078b87a-arion                         -> coordination/30-agent-work-orders-2026-12-05  77e3a63b1bbf  2026-12-05T07:01:11Z
+PR #42  draft=False  arena/6e25153b-arion                         -> coordination/30-agent-work-orders-2026-12-05  f6ead9e7e712  2026-12-05T07:01:21Z
+PR #41  draft=False  arena/dcdd596d-arion                         -> coordination/30-agent-work-orders-2026-12-05  11440a455cdf  2026-12-05T06:59:11Z
+PR #40  draft=False  arena/ab1896cc-arion                         -> coordination/30-agent-work-orders-2026-12-05  3d3f4b3d3621  2026-12-05T06:47:56Z
+PR #39  draft=False  arena/f7f9c14c-arion                         -> coordination/30-agent-work-orders-2026-12-05  49b86a93734a  2026-12-05T06:47:54Z
+PR #38  draft=False  arena/d5a28be7-arion                         -> main                                          7fb619f26d16  2026-12-05T06:47:51Z
+PR #37  draft=True   arena/4954427b-arion                         -> main                                          a0e4c84f3d99  2026-12-05T06:54:54Z
+PR #36  draft=False  arena/8f8b0796-arion                         -> main                                          8eef0ff823b1  2026-12-05T06:47:47Z
+PR #35  draft=False  arena/ef6bf8d5-arion                         -> coordination/30-agent-work-orders-2026-12-05  05349682362c  2026-12-05T07:00:12Z
+PR #34  draft=False  arena/774aeba4-arion                         -> main                                          8625b6dfa53c  2026-12-05T07:02:04Z
+PR #33  draft=True   coordination/30-agent-work-orders-2026-12-05 -> main                                          a4e3fa4b8a6d  2026-12-05T07:00:38Z
+PR #31  draft=True   arena/37d122c8-arion                         -> main                                          9ad860fa1b02  2026-12-05T07:02:07Z
+PR #30  draft=False  arena/851b650e-arion                         -> main                                          97d94d2cc78e  2026-12-05T06:47:38Z
+PR #29  draft=False  arena/9ec54f5d-arion                         -> main                                          fd3af5820686  2026-12-05T03:01:04Z
+PR #28  draft=False  arena/39a8d010-arion                         -> main                                          13f61a2e34dc  2026-12-05T06:58:33Z
+PR #27  draft=False  arena/54b03334-arion                         -> main                                          563f7f4dafaf  2026-11-16T04:50:32Z
+PR #25  draft=False  arena/8f47cc1a-arion                         -> main                                          7c3bce901ac8  2026-11-16T04:50:30Z
+PR #16  draft=True   project/2026-10-31-charter-roadmap           -> main                                          9909988c45c4  2026-11-02T04:56:10Z
