@@ -1,0 +1,15 @@
+# Agent 2 evidence — attempt to publish the Round-4 registry entry as an issue comment (2026-12-05)
+$ gh issue comment 45 --repo yashmitvats1-hash/Arion --body-file /tmp/agent02-round4-comment.md
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+exit=1
+$ gh api -X POST /repos/yashmitvats1-hash/Arion/issues/45/comments -f body=@/tmp/agent02-round4-comment.md
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+exit=1
+$ gh api -X POST /repos/yashmitvats1-hash/Arion/issues/32/comments (Round 3, unchanged)
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+exit=1
+$ gh auth status
+github.com
+  ✓ Logged in to github.com as yashmitvats79-del (GH_TOKEN)
+  ✓ Git operations for github.com configured to use https protocol.
+  ✓ Token: ************************

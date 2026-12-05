@@ -8,7 +8,7 @@
 | Round | 4 — Issue #45 "ARION: Next-round canonical reliability assignments and acceptance gates" (opened 2026-12-05T06:47:06Z) |
 | Session branch | `arena/01f52669-arion` (base `8e490ef`; cannot be renamed; no other branch may be pushed) |
 | Report path | `docs/coordination/agent-reports/agent-02-round4-release-gate-traceability.md` |
-| Report commit | the commit that adds this file; its SHA is recorded in the publication commit that follows and in the PR #30 comment (see *Publication status*) |
+| Report commit | `1db2cfe0fa018412a5620fd52e4eeabdba85b623` (adds this report and the evidence directory); the commit that records this SHA and the publication outcome follows it (see *Publication status*) |
 | Tested source SHA (all local results) | `ddf9bba2165d4e6e9bef269dbfb1acdebca20776` — a **locally computed** rebase of PR #30 `3309d2c` onto `origin/main` `77dad38` in a disposable detached worktree. It is **not** a published branch and **not** Agent 1's canonical SHA. |
 | Comparator SHAs | PR #31 `4346f1f` (branch head is now `9ad860f`; `arion/` and `tests/` unchanged — 0 files); Agent 3 `f10fda7` (branch head is now `4cda5d0`; `arion/` and `tests/` unchanged — 0 files); `origin/main` `77dad38`; coordination `a4e3fa4` |
 | Canonical candidate SHA | **none designated** — every canonical row in this report is **NOT RUN** (§2) |
@@ -421,6 +421,7 @@ Out of scope per Issue #45 and not run: Agent 7 identity/initiative, Agent 8 mai
 | `agent02-agent21-agent30-rebase.txt` | Agent 21 pinned probe; Agent 30 black-box runners |
 | `agent02-comparator-gates.txt` | PR #30 gate modules on PR #31 and Agent 3 |
 | `agent02-r3l-gates-rebase.txt` | Agent 3's R3-L gates under `--runxfail` |
+| `agent02-issue45-comment-attempt.txt` | the blocked Issue #45 / #32 comment attempts and the exact errors |
 | `agent02_gate_matrix.py` | gate-matrix runner and native-suite count parser |
 | `agent02_mutation_sensitivity.py`, `agent02_gate_under_mutation.py` | mutation runners (disposable worktrees only) |
 | `agent02_independent_reproducers.py` | independent-reproducer runner |
@@ -428,7 +429,12 @@ Out of scope per Issue #45 and not run: Agent 7 identity/initiative, Agent 8 mai
 
 ## 18. Publication status
 
-To be completed by the publication commit: push of `arena/01f52669-arion`, the PR #30 comment that carries this report's pointer, and the exact Issue #32 permission error.
+- This report and the evidence directory were committed as `1db2cfe0fa018412a5620fd52e4eeabdba85b623` and pushed to `origin/arena/01f52669-arion` (`cefbb47..1db2cfe`, exit 0). The commit that adds this section records that SHA and the outcome below.
+- **Issue #45 comment — attempted, blocked.** `gh issue comment 45 --repo yashmitvats1-hash/Arion --body-file …` → `Message: Resource not accessible by integration` (exit 1). `POST /repos/yashmitvats1-hash/Arion/issues/45/comments` → `{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`.
+- **Issue #32 registry comment — still blocked.** `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` → the same HTTP 403 `Resource not accessible by integration` (unchanged since Round 3). The token is `yashmitvats79-del` (GH_TOKEN) with `pull`/`push`/`triage` but without `admin`/`maintain`.
+- **Fallback used (Issue #45 rule 6): the complete Round-4 response was published in a PR conversation** — <https://github.com/yashmitvats1-hash/Arion/pull/30#issuecomment-7434214314> (registry entry, tested SHAs, results, the F11 closure, findings, exact unrun gates, the 403 errors). The Round-3 pointer remains at <https://github.com/yashmitvats1-hash/Arion/pull/30#issuecomment-7432682083>.
+- Raw attempt log: `docs/coordination/agent-evidence/agent-02/agent02-issue45-comment-attempt.txt`.
+- No pull request was opened from the session branch (it would carry the unrelated Round 1–3 deliverables); no force-push; no branch protection or permission change; no production, shared-gate or other-agent file was modified.
 
 ## 19. Verdict
 
