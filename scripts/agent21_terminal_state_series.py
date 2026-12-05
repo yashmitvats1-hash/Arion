@@ -9,8 +9,9 @@ The scenario builders are imported from the Agent 21 probe module (loaded by fil
 path, so no `tests/conftest.py` can re-point `sys.path` at another tree).
 
 Read-only. Usage:
-  .venv/bin/python scripts/agent21_terminal_state_series.py <candidate-tree> [calls]
-  # e.g. .venv/bin/python scripts/agent21_terminal_state_series.py /tmp/agent21-pr31 9
+  .venv/bin/python scripts/agent21_terminal_state_series.py <candidate-tree> [calls] [outcomes]
+  # e.g. ... /tmp/agent21-pr31b 9
+  #      ... /tmp/agent21-pr31b 6 optional_failure,optional_skip
 """
 import importlib.util, json, os, sys, tempfile
 from pathlib import Path
@@ -23,18 +24,21 @@ def pin(p):
     for m in [m for m in sys.modules if m == "arion" or m.startswith("arion.")]: del sys.modules[m]
 
 tree = sys.argv[1]
+calls = int(sys.argv[2]) if len(sys.argv) > 2 else 4
 pin(tree)
 import arion
 spec = importlib.util.spec_from_file_location("probe", os.environ.get("AGENT21_PROBE", "/home/user/Arion/tests/test_agent21_30_terminal_state_proposal.py"))
 probe = importlib.util.module_from_spec(spec); spec.loader.exec_module(probe)
-out = {"tree": tree, "arion": arion.__file__, "scenarios": {}}
-for outcome in ("skip", "failure", "denial", "unverifiable"):
+DEFAULT_OUTCOMES = ("skip", "failure", "denial", "unverifiable")
+outcomes = tuple(sys.argv[3].split(",")) if len(sys.argv) > 3 else DEFAULT_OUTCOMES
+out = {"tree": tree, "arion": arion.__file__, "calls": calls, "scenarios": {}}
+for outcome in outcomes:
     with tempfile.TemporaryDirectory(prefix="agent21-series-") as tmp:
         root = Path(tmp)
         db, sandbox, goal_id, task_id, steps = probe._scenario(root, outcome)
         probe._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
         series = []
-        for i in range(int(sys.argv[2]) if len(sys.argv) > 2 else 4):
+        for i in range(calls):
             with probe._reopen(db, sandbox, steps) as eng:
                 returned = eng.run_goal(goal_id).status.value
                 res, goal = eng.goal_manager.evaluate(goal_id)

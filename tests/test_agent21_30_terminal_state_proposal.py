@@ -35,6 +35,8 @@ import pytest
 
 import arion
 from arion.bootstrap import build_engine
+from arion.memory.models import ContextBudget, EpisodeFilter
+from arion.memory.retrieval import MemoryRetriever, build_planning_context
 from arion.state.models import PlanStep, StepStatus, TaskStatus, VerificationPolicy
 
 # This file is a CROSS-TREE probe: its verdicts are only meaningful against an
@@ -100,7 +102,8 @@ class FixedPlanner:
 
 
 def _step(index=0, path=PRESENT, *, capability="filesystem.read", action="read",
-          scope="filesystem:read", skipped=False, keys=("content",)) -> PlanStep:
+          scope="filesystem:read", skipped=False, keys=("content",),
+          required=True) -> PlanStep:
     step = PlanStep(
         index=index, intent=f"{action} {path}", capability=capability, action=action,
         scope=scope, params={"path": path},
@@ -115,7 +118,12 @@ def _step(index=0, path=PRESENT, *, capability="filesystem.read", action="read",
             "reason": step.skipped_reason,
         })
     if "required" in {f.name for f in dataclasses.fields(PlanStep)}:
-        step.required = True
+        step.required = required
+    elif not required:
+        raise AssertionError(
+            "OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/"
+            "`optional` field, so a planner cannot declare an optional step and "
+            "the optional-failure/optional-skip contract cannot be expressed")
     return step
 
 
@@ -136,9 +144,24 @@ SCENARIOS = {
 }
 
 
+# Round-2 additions (issue #45): optional-failure and optional-skip cases, kept
+# in a SEPARATE table so the original 37-test matrix and its test ids are
+# unchanged and remain comparable with the first publication.
+OPTIONAL_SCENARIOS = {
+    # required work verified, an OPTIONAL step fails at execution
+    "optional_failure": lambda: [_step(0, PRESENT),
+                                 _step(1, ABSENT, required=False)],
+    # required work verified, an OPTIONAL step arrives already skipped
+    "optional_skip": lambda: [_step(0, PRESENT),
+                              _step(1, ABSENT, skipped=True, required=False)],
+}
+AGREEMENT_SCENARIOS = {**SCENARIOS, **OPTIONAL_SCENARIOS}
+MIXED_GOAL = f"read {PRESENT} and {ABSENT}"
+
+
 def _scenario(root: Path, outcome: str, *, db_name="state.db"):
     """Build a durable goal + task for one outcome class; nothing is executed."""
-    steps = SCENARIOS[outcome]()
+    steps = AGREEMENT_SCENARIOS[outcome]()
     sandbox = root / "sandbox"
     sandbox.mkdir(exist_ok=True)
     (sandbox / PRESENT).write_text("agent21 payload", encoding="utf-8")
@@ -148,7 +171,9 @@ def _scenario(root: Path, outcome: str, *, db_name="state.db"):
     # the goal with `missing_capability` and masks the behaviour under test.
     planner = FixedPlanner(steps, {s.capability for s in steps})
     engine = build_engine(db, sandbox, planner=planner, model_config=OFFLINE)
-    goal = engine.submit_goal(f"{steps[0].action} {steps[0].params['path']}")
+    description = MIXED_GOAL if outcome in OPTIONAL_SCENARIOS else \
+        f"{steps[0].action} {steps[0].params['path']}"
+    goal = engine.submit_goal(description)
     task = engine._plan_for_goal(goal.id)
     assert task is not None, "the engine could not produce a task for the scenario"
     engine.close()
@@ -176,11 +201,19 @@ def _durable(db: Path, sandbox: Path, goal_id: str, task_id: str, steps) -> dict
         task = engine.storage.load_task(task_id)
         goal = engine.goal_manager.get_goal(goal_id)
         events = engine.storage.list_events(task_id)
-        episodes = []
-        if getattr(engine, "memory", None) is not None:
-            from arion.memory.models import EpisodeFilter
-            episodes = [e.outcome for e in engine.memory.search_episodes(EpisodeFilter())]
+        description = goal.description if goal is not None else ""
+        episodes, guidance, beliefs = _memory(engine, description)
         return {
+            "goal_description": description,
+            "step_required": [bool(getattr(s, "required", True)) for s in task.steps],
+            "step_resources": [(s.params or {}).get("path") for s in task.steps],
+            "step_errors": [bool(s.error) for s in task.steps],
+            "episode_verification": [dict(e.verification or {}) for e in episodes],
+            "episode_full": episodes,
+            "prefer_guidance": [(g.capability, g.action, getattr(g, "resource", None))
+                                for g in guidance if getattr(g, "category", None) == "prefer"],
+            "achievability_beliefs": [b.statement for b in beliefs
+                                      if "achievable" in (b.statement or "").lower()],
             "task_status": task.status.value,
             "step_statuses": [s.status.value for s in task.steps],
             "step_attempts": [s.attempts for s in task.steps],
@@ -189,8 +222,24 @@ def _durable(db: Path, sandbox: Path, goal_id: str, task_id: str, steps) -> dict
             "goal_status": goal.status_value if goal is not None else None,
             "goal_blockers": [b.get("key") or b.get("type")
                               for b in (goal.blockers or [])] if goal else [],
-            "episode_outcomes": episodes,
+            "episode_outcomes": [e.outcome for e in episodes],
         }
+
+
+def _memory(engine, description: str):
+    """Episodes, `prefer` guidance and beliefs, read from the real stores."""
+    episodes = []
+    if getattr(engine, "memory", None) is not None:
+        episodes = list(engine.memory.search_episodes(EpisodeFilter()))
+    guidance = []
+    if getattr(engine, "memory", None) is not None:
+        guidance = list(build_planning_context(
+            MemoryRetriever(engine.memory), description, ContextBudget()).guidance)
+    beliefs = []
+    cognition = getattr(engine, "cognition", None)
+    if cognition is not None:
+        beliefs = list(getattr(cognition.snapshot(), "beliefs", None) or [])
+    return episodes, guidance, beliefs
 
 
 # --------------------------------------------------------------------------
@@ -359,3 +408,188 @@ def test_repeated_run_goal_eventually_converges_and_then_stops_growing(outcome, 
         f"{outcome}: task history kept growing after convergence: {counts}")
     assert not [o for o in row["episode_outcomes"] if o in ("completed", "recovered")] \
         or work_performed, row
+
+
+# --------------------------------------------------------------------------
+# issue #45 additions: optional-failure / optional-skip, and cross-store
+# agreement between the task row, the completion event, the goal row, the
+# episode outcome and memory promotion
+# --------------------------------------------------------------------------
+
+
+# A belief that merely QUOTES the goal description contains every resource name
+# in the plan, and a negated statement ("... do not treat as proven achievable")
+# is not a positive claim. Both produced a false positive in the first revision
+# of these probes; the filter below is Agent 21's own implementation of the same
+# idea the shared gates use, so a probe never fails a tree for its own wording.
+NEGATION_CUES = ("do not", "don't", "never", "cannot", "can't", "not treat",
+                 "not as ", "not a ", "unconfirmed", "unverified", "without",
+                 "no evidence", "instead of")
+
+
+def _positive_achievability(beliefs, resource: str) -> list:
+    """Capability/resource-level achievability beliefs that really claim it."""
+    hits = []
+    for statement in beliefs:
+        text = (statement or "")
+        if not resource or resource not in text:
+            continue
+        if text.lower().startswith("goal "):        # goal-level, quotes the plan
+            continue
+        position = text.lower().find("achievable")
+        if position == -1:
+            continue
+        window = text[max(0, position - 60):position].lower()
+        if any(cue in window for cue in NEGATION_CUES):
+            continue
+        hits.append(text)
+    return hits
+
+
+def _required_verified(row: dict) -> bool:
+    """Every REQUIRED step executed, produced a result and was verified."""
+    indices = [i for i, req in enumerate(row["step_required"]) if req]
+    if not indices:
+        return False
+    return (all(row["step_statuses"][i] == "succeeded" for i in indices)
+            and all(row["step_attempts"][i] >= 1 for i in indices)
+            and all(row["step_results"][i] for i in indices)
+            and "verification.passed" in row["event_kinds"])
+
+
+def _unperformed_resources(row: dict) -> set:
+    return {row["step_resources"][i] for i in range(len(row["step_statuses"]))
+            if row["step_statuses"][i] != "succeeded" or row["step_attempts"][i] < 1}
+
+
+@pytest.mark.parametrize("entry", ENTRIES)
+@pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+def test_optional_unsuccess_does_not_erase_verified_required_success(
+        outcome, entry, tmp_path):
+    """Optional work that fails or is skipped must be represented and scoped to
+    the optional step, and must not erase verified required success."""
+    db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+    _drive(db, sandbox, goal_id, task_id, entry, steps)
+    row = _durable(db, sandbox, goal_id, task_id, steps)
+
+    assert row["step_required"] == [True, False], (outcome, row)
+    assert row["step_statuses"][0] == "succeeded", (outcome, row)
+    assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+    assert "verification.passed" in row["event_kinds"], row
+
+    if outcome == "optional_failure":
+        assert row["step_statuses"][1] == "failed", (outcome, row)
+        assert row["step_attempts"][1] >= 1, (outcome, row)
+        assert row["step_errors"][1], "an optional failure left no step-level error"
+    else:
+        assert row["step_statuses"][1] == "skipped", (outcome, row)
+        assert row["step_attempts"][1] == 0, (outcome, row)
+
+    # verified required success survives ...
+    assert row["task_status"] == "completed", (outcome, entry, row)
+    assert "task.completed" in row["event_kinds"], (outcome, entry, row)
+    assert row["episode_outcomes"], (outcome, entry, row)
+    # ... and the optional step is never claimed as passed or promoted
+    for verification in row["episode_verification"]:
+        assert 1 not in (verification.get("passed") or []), (outcome, verification)
+    assert not [g for g in row["prefer_guidance"] if g[2] == ABSENT], row
+    assert not _positive_achievability(row["achievability_beliefs"], ABSENT), row
+
+    if entry == "run_goal":
+        assert row["goal_status"] == "completed", (outcome, row)
+
+
+@pytest.mark.parametrize("outcome", sorted(AGREEMENT_SCENARIOS))
+def test_persisted_state_agrees_across_task_event_goal_and_memory(outcome, tmp_path):
+    """Task row, `task.completed` event, goal row, episode outcome and memory
+    promotion must not contradict one another (issue #45, "Task truth")."""
+    db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+    _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+    row = _durable(db, sandbox, goal_id, task_id, steps)
+
+    row_completed = row["task_status"] == "completed"
+    event_completed = "task.completed" in row["event_kinds"]
+    goal_completed = row["goal_status"] == "completed"
+    verified = _required_verified(row)
+    positive = [o for o in row["episode_outcomes"] if o in ("completed", "recovered")]
+
+    assert row_completed == event_completed, (
+        f"{outcome}: task row {row['task_status']} vs events {row['event_kinds']}")
+    if row_completed:
+        assert verified, (outcome, row)
+        assert row["episode_outcomes"], (outcome, row)
+    if goal_completed:
+        assert row_completed and verified, (outcome, row)
+    if positive:
+        assert verified, (outcome, row)
+        assert row_completed, (
+            f"{outcome}: memory records a positive episode {positive} while the "
+            f"durable task row is {row['task_status']} (steps="
+            f"{row['step_statuses']} attempts={row['step_attempts']})")
+        assert event_completed, (
+            f"{outcome}: positive episode {positive} but no task.completed event "
+            f"(task row {row['task_status']})")
+    if not row_completed:
+        assert not positive, (
+            f"{outcome}: task row is {row['task_status']} yet memory recorded "
+            f"{positive} - persisted status and episode outcome contradict")
+    if not verified:
+        assert not (row_completed or event_completed or goal_completed or positive), (
+            f"{outcome}: required work unverified (steps={row['step_statuses']} "
+            f"attempts={row['step_attempts']}) yet row={row['task_status']} "
+            f"event={event_completed} goal={row['goal_status']} episodes={positive}")
+
+
+@pytest.mark.parametrize("outcome", sorted(AGREEMENT_SCENARIOS))
+def test_no_positive_memory_promotion_for_unperformed_work(outcome, tmp_path):
+    """Nothing that did not execute and verify may become positive knowledge."""
+    db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+    _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+    row = _durable(db, sandbox, goal_id, task_id, steps)
+
+    unperformed = {r for r in _unperformed_resources(row) if r}
+    assert not [g for g in row["prefer_guidance"] if g[2] in unperformed], (
+        f"{outcome}: `prefer` guidance promoted unperformed resources "
+        f"{sorted(unperformed)}: {row['prefer_guidance']}")
+    promoted = {r: _positive_achievability(row["achievability_beliefs"], r)
+                for r in unperformed}
+    assert not any(promoted.values()), (
+        f"{outcome}: positive achievability belief for unperformed resources: "
+        f"{{k: v for k, v in promoted.items() if v}}")
+    if not _required_verified(row):
+        assert not [o for o in row["episode_outcomes"]
+                    if o in ("completed", "recovered")], (outcome, row)
+
+
+@pytest.mark.parametrize("outcome", sorted(AGREEMENT_SCENARIOS))
+def test_positive_episodes_never_outnumber_completed_task_rows(outcome, tmp_path):
+    """Repeated `run_goal` must not accumulate positive memory for a goal whose
+    durable task rows never reached COMPLETED.
+
+    A positive episode per replan, with every task row `failed`, is manufactured
+    progress: the memory store ends up claiming more verified success than the
+    authoritative task rows contain.
+    """
+    db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+    _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+
+    for _ in range(3):                        # bounded, restart-separated
+        with _reopen(db, sandbox, steps) as engine:
+            engine.run_goal(goal_id)
+
+    with _reopen(db, sandbox, steps) as engine:
+        tasks = engine.goal_manager.task_history(goal_id)
+        goal = engine.goal_manager.get_goal(goal_id)
+        episodes, guidance, beliefs = _memory(engine, goal.description)
+
+    completed_rows = [t for t in tasks if t.status == TaskStatus.COMPLETED]
+    positive = [e for e in episodes if e.outcome in ("completed", "recovered")]
+    assert len(positive) <= len(completed_rows), (
+        f"{outcome}: {len(positive)} positive episode(s) {['%s' % e.outcome for e in positive]} "
+        f"against {len(completed_rows)} COMPLETED task row(s) "
+        f"{[t.status.value for t in tasks]} - memory claims verified success the "
+        f"authoritative rows do not contain")
+    if positive:
+        assert all(any(s.status == StepStatus.SUCCEEDED and s.attempts >= 1
+                       for s in t.steps) for t in completed_rows), (
+            f"{outcome}: positive episodes without an executed, succeeded step")

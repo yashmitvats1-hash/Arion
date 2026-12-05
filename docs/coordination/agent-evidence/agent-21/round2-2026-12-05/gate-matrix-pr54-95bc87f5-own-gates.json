@@ -1,0 +1,79 @@
+{
+  "pinned_tree": "/tmp/agent21-pr54",
+  "gate_source_tree": "/tmp/agent21-pr54",
+  "arion_file": "/tmp/agent21-pr54/arion/__init__.py",
+  "engine_file": "/tmp/agent21-pr54/arion/orchestration/engine.py",
+  "models_file": "/tmp/agent21-pr54/arion/state/models.py",
+  "arion_matches_pin": true,
+  "planstep_optionality_fields": [
+    "required"
+  ],
+  "sys_path_head": [
+    "/tmp/agent21-pr54",
+    "/home/user/Arion/scripts",
+    "/usr/lib/python311.zip",
+    "/usr/lib/python3.11"
+  ],
+  "gates": [
+    {
+      "gate": "test_g01_skipped_required_step_is_not_a_completed_task",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g02_not_run_step_yields_no_capability_claim",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g03_error_text_is_not_authorization_evidence",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c05_permission_belief_requires_an_authorization_decision",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c07_structural_verification_is_not_verified_success_memory_on",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_task]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_tasks]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c09_in_doubt_second_restart_stays_fenced[memory=True]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    }
+  ]
+}

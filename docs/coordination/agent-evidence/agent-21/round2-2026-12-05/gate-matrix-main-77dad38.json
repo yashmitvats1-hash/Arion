@@ -1,0 +1,78 @@
+{
+  "pinned_tree": "/tmp/agent21-main-gates",
+  "gate_source_tree": "/tmp/agent21-main-gates",
+  "arion_file": "/tmp/agent21-main-gates/arion/__init__.py",
+  "engine_file": "/tmp/agent21-main-gates/arion/orchestration/engine.py",
+  "models_file": "/tmp/agent21-main-gates/arion/state/models.py",
+  "arion_matches_pin": true,
+  "planstep_optionality_fields": [],
+  "sys_path_head": [
+    "/tmp/agent21-main-gates",
+    "/home/user/Arion/scripts",
+    "/usr/lib/python311.zip",
+    "/usr/lib/python3.11"
+  ],
+  "gates": [
+    {
+      "gate": "test_g01_skipped_required_step_is_not_a_completed_task",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "a task whose only required step was skipped is durably COMPLETED",
+      "detail": "a task whose only required step was skipped is durably COMPLETED",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round3_coordination_gates.py\", line 143, in test_g01_skipped_required_step_is_not_a_completed_task\n    assert task.status != TaskStatus.COMPLETED, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: a task whose only required step was skipped is durably COMPLETED\n"
+    },
+    {
+      "gate": "test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "goal with skipped required work is still 'completed'",
+      "detail": "goal with skipped required work is still 'completed'",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round3_coordination_gates.py\", line 275, in test_g04_skipped_required_work_reaches_a_terminal_goal_state\n    assert final.status.value in _DURABLE_NON_SUCCESS, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: goal with skipped required work is still 'completed'\n"
+    },
+    {
+      "gate": "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one",
+      "detail": "PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one",
+      "traceback": "  File \"/tmp/agent21-main-gates/tests/test_round21_outcome_truth.py\", line 374, in test_c03_optional_step_skipped_does_not_block_and_teaches_nothing\n    optional = _declare_optional(PlanStep(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/agent21-main-gates/tests/test_round21_outcome_truth.py\", line 358, in _declare_optional\n    raise AssertionError(\nAssertionError: PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one\n"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_task]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "assertion failed",
+      "detail": "",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round22_false_success_loop.py\", line 659, in test_c08_concurrent_crash_in_flight_step_is_not_success\n    assert task.status != TaskStatus.COMPLETED\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_tasks]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "assertion failed",
+      "detail": "",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round22_false_success_loop.py\", line 659, in test_c08_concurrent_crash_in_flight_step_is_not_success\n    assert task.status != TaskStatus.COMPLETED\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "gate": "test_c09_in_doubt_second_restart_stays_fenced[memory=True]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "assertion failed",
+      "detail": "",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round22_false_success_loop.py\", line 719, in test_c09_in_doubt_second_restart_stays_fenced\n    assert final.status.value != \"completed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    },
+    {
+      "gate": "test_c09_in_doubt_second_restart_stays_fenced[memory=False]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "assertion failed",
+      "detail": "",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-main-gates/tests/test_round22_false_success_loop.py\", line 719, in test_c09_in_doubt_second_restart_stays_fenced\n    assert final.status.value != \"completed\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+    }
+  ]
+}

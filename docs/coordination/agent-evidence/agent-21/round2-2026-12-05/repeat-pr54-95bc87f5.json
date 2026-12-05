@@ -1,0 +1,154 @@
+{
+  "pinned_tree": "/tmp/agent21-pr54",
+  "arion_file": "/tmp/agent21-pr54/arion/__init__.py",
+  "first_call_returned_status": "blocked",
+  "first_call_task_count": 1,
+  "fresh_engine_calls": [
+    {
+      "call": 1,
+      "returned_goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ],
+      "next_action": "resolve_blocker",
+      "evidence_reason": "blocked",
+      "required_skipped_steps": null,
+      "latest_verified_required_steps": null,
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 2,
+      "returned_goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ],
+      "next_action": "resolve_blocker",
+      "evidence_reason": "blocked",
+      "required_skipped_steps": null,
+      "latest_verified_required_steps": null,
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 3,
+      "returned_goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ],
+      "next_action": "resolve_blocker",
+      "evidence_reason": "blocked",
+      "required_skipped_steps": null,
+      "latest_verified_required_steps": null,
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 4,
+      "returned_goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ],
+      "next_action": "resolve_blocker",
+      "evidence_reason": "blocked",
+      "required_skipped_steps": null,
+      "latest_verified_required_steps": null,
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed"
+      ],
+      "task_completed_events": 0
+    }
+  ],
+  "task_count_series": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "returned_status_series": [
+    "blocked",
+    "blocked",
+    "blocked",
+    "blocked"
+  ],
+  "episode_outcome_series": [
+    [
+      "failed"
+    ],
+    [
+      "failed"
+    ],
+    [
+      "failed"
+    ],
+    [
+      "failed"
+    ]
+  ]
+}
