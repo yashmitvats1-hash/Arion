@@ -1,0 +1,253 @@
+# Agent 8 — Maintenance Subsystem Independent Review (`arion/maintenance/**`)
+
+## First Synchronized Return
+
+- **Exact HEAD and branch inspected**:
+  - Active branch (`arena/0078b87a-arion`): `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420` (branched from base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`)
+  - Live `origin/main`: `77dad38ed05e4992a471f86c205a626e96ab81a0` (Merge PR #21 from `arena/82c68d7f-arion`)
+  - Coordination work-orders branch (`origin/coordination/30-agent-work-orders-2026-12-05`): `621d3e6eb074811f612563b715a684a7233fbea5`
+  - PR #30 (`origin/arena/851b650e-arion`): `3309d2cc4eb3da5e045891b411a125542179762c` (moved forward from `0b00b323a61fd9b60dd497566b11b2f56b1c4ca6`)
+  - PR #31 (`origin/arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d5459d59db6` (moved forward from `0ba6b8e5bb318c39b82f95594d0fa1b0fa39bf23`)
+  - PR #29 (`origin/arena/9ec54f5d-arion`): `39ade732dfe3bc19b5dd3a538078ff7435a758a9`
+  - PR #28 (`origin/arena/39a8d010-arion`): `0ffa517903e8a66198aaf5573c4c0c0cbcc36963`
+- **Files / PRs / Issues actually read**:
+  - Coordination work orders: `docs/coordination/30-agent-work-orders-2026-12-05.md` (`621d3e6`)
+  - Full `arion/maintenance/` package on `cbd98b0`: `__init__.py`, `models.py`, `policy.py`, `store.py`, `indicators.py`, `detectors.py`, `classification.py`, `evidence.py`, `playbooks.py`, `hypotheses.py`, `rehearsal.py`, `executor.py`, `supervisor.py`, `reporting.py`
+  - Shared hooks on `cbd98b0`, `77dad38`, `3309d2c` (PR #30), `baa315b` (PR #31), and `39ade73` (PR #29): `arion/state/store.py`, `arion/observability/events.py`, `arion/interfaces/cli.py`, `docs/architecture.md`
+  - Maintenance test suites on `cbd98b0`: `tests/maintenance_support.py`, `tests/test_maintenance_{store,detection,executor,playbooks,supervisor_and_cli,benchmark}.py`, `tests/test_agent8_round3_maintenance_audit.py`
+  - Open GitHub PRs #16, #25, #27, #28, #29, #30, #31 and Issues #22, #23, #24, #26
+- **Whether the relevant code/test path exists at that SHA**:
+  - Yes: `arion/maintenance/**` (14 modules) and 7 dedicated test modules (185 tests) exist on `arena/0078b87a-arion` at `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420` (and are absent from `origin/main` `77dad38`, PR #30 `3309d2c`, and PR #31 `baa315b`, as expected for an isolated subsystem).
+- **First three concrete questions or probes pursued**:
+  1. **Capability, authority, and self-modification boundary probe**: Enumerate all 31 playbooks in `arion/maintenance/playbooks.py` (`DEFAULT_PLAYBOOKS`) and trace all 8 guards in `arion/maintenance/executor.py` to determine everything `arion/maintenance/**` can read, schedule, repair, or mutate, and prove whether any maintenance action can alter Arion's code, configuration, policy, or permissions.
+  2. **Crash-recovery, single-flight, and budget/breaker invariants probe**: Probe `RepairExecutor.reconcile()`, `MaintenanceSupervisor.run()`, Guard 4 single-flight (`inflight_repairs()`), and `SQLiteMaintenanceStore.consume_budgets()` across crash states (`ISOLATED`, `AUTHORIZED`, `APPLYING`, `APPLIED`) and window rollovers.
+  3. **Shared-hook overlap and single-registration-point compatibility probe**: Run read-only `git merge-tree` across `cbd98b0` vs `origin/main` (`77dad38`), PR #30 (`3309d2c`), PR #31 (`baa315b`), and PR #29 (`39ade73`) on `arion/state/store.py`, `arion/observability/events.py`, `arion/interfaces/cli.py`, and `docs/architecture.md`, and design a single CLI registration entry point that eliminates multi-hunk conflicts in `arion/interfaces/cli.py`.
+- **Permission or environment blockers**:
+  - None for local code/test/git inspection (`Python 3.11.2`, `pytest 9.0.3`, `git`, `gh` CLI available). Per Operating Rules 1, 4, and 12, shared hooks (`arion/state/store.py`, `arion/observability/events.py`, `arion/interfaces/cli.py`) are not edited in this round and no PRs are merged.
+
+---
+
+## Identity
+
+- **Agent number**: Agent 8 — Maintenance Subsystem Reviewer
+- **Date / time**: 2026-12-05 (UTC)
+- **Branch**: `arena/0078b87a-arion`
+- **Inspected code HEAD SHA**: `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420`
+- **Base SHA**: `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`
+- **Compared remote refs**:
+  - `origin/main`: `77dad38ed05e4992a471f86c205a626e96ab81a0`
+  - `origin/coordination/30-agent-work-orders-2026-12-05`: `621d3e6eb074811f612563b715a684a7233fbea5`
+  - PR #30 (`origin/arena/851b650e-arion`): `3309d2cc4eb3da5e045891b411a125542179762c`
+  - PR #31 (`origin/arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d5459d59db6`
+  - PR #29 (`origin/arena/9ec54f5d-arion`): `39ade732dfe3bc19b5dd3a538078ff7435a758a9`
+  - PR #28 (`origin/arena/39a8d010-arion`): `0ffa517903e8a66198aaf5573c4c0c0cbcc36963`
+
+---
+
+## Mission and Scope
+
+Validate the isolated self-maintenance and diagnostics package (`arion/maintenance/**`) on `arena/0078b87a-arion` without integrating it into the canonical reliability candidate:
+1. Determine everything `arion/maintenance/**` can read, schedule, repair, or mutate across all 14 package modules and all 31 playbooks.
+2. Inspect authorization, resource boundaries, concurrency, persistence, auditability, failure recovery, and stop/cancel behaviour.
+3. Audit the shared hooks overlapping with Agent 6 (`arion/state/store.py`, `arion/observability/events.py`, `arion/interfaces/cli.py`, plus `docs/architecture.md`) without editing those shared hooks during the active reliability port.
+4. Verify whether any maintenance action can alter Arion's own code, configuration, policy, or permissions, and confirm that proposed changes to those surfaces remain non-executable recommendations rather than unattended self-modification.
+5. Provide a future integration design through one documented CLI registration point, a complete test matrix, and deferred integration steps.
+
+---
+
+## Files Inspected
+
+### 1. Isolated Maintenance Package (`arion/maintenance/**` at `cbd98b0`)
+- `arion/maintenance/models.py` (913 lines): `FaultClass`, `Temporal`, `BlastRadius`, `Severity`, `HealthLevel`, `SignalKind`, `RepairTier`, `Reversibility`, `IncidentStatus`, `RepairState`, `AuthorizationStatus`, `BreakerState`, `INCIDENT_TRANSITIONS`, `REPAIR_TRANSITIONS`, `AUTHORIZATION_TRANSITIONS`, `digest()`, `seconds_between()`.
+- `arion/maintenance/policy.py` (442 lines): `IndicatorThresholds`, `MaintenancePolicy` (`enabled=False` default, `auto_playbooks=frozenset()`, `conditional_playbooks=frozenset()`), `PolicyDecision`, `load_maintenance_policy()`.
+- `arion/maintenance/store.py` (1,353 lines): `SQLiteMaintenanceStore` (`maintenance_incidents`, `maintenance_repairs`, `maintenance_authorizations`, `maintenance_budgets`, `maintenance_breakers`), `record_observation()`, `resolve_absent()`, `create_repair()`, `transition_repair()`, `inflight_repairs()`, `create_authorization()`, `decide_authorization()`, `approved_authorization_for()`, `consume_budget()`, `consume_budgets()`, `breaker_claim()`, `release_breaker_claim()`, `record_breaker_outcome()`.
+- `arion/maintenance/indicators.py` (977 lines): `ProbeContext`, `DEFAULT_PROBES` (13 read-only probes, 37 indicators), `collect_indicators()`.
+- `arion/maintenance/detectors.py` (1,054 lines): `DEFAULT_DETECTORS` (38 deterministic detector functions), `SELF_REFERENCE_SIGNATURES`, `run_detectors()`.
+- `arion/maintenance/classification.py` (265 lines): `classify_signal()` (`FaultClass`, `Temporal`, `BlastRadius`, recurrence escalation).
+- `arion/maintenance/evidence.py` (324 lines): `EvidenceCollector.collect()`, secret redaction, step-payload stripping (`step_free=True`), `MAX_EVIDENCE_BYTES = 8192`.
+- `arion/maintenance/playbooks.py` (1,149 lines): `Playbook`, `DEFAULT_PLAYBOOKS` (31 playbooks: 7 `AUTO`, 5 `POLICY`, 11 `HUMAN`, 8 `FORBIDDEN`), `validate_catalog()`.
+- `arion/maintenance/hypotheses.py` (388 lines): `HypothesisGenerator.generate()` (model-free deterministic ranking and single-plan selection).
+- `arion/maintenance/rehearsal.py` (205 lines): `RehearsalHarness.rehearse()` (SQLite online backup via `file:{db}?mode=ro` into disposable temporary directory).
+- `arion/maintenance/executor.py` (809 lines): `RepairExecutor` (`propose`, `request_authorization`, `decide_authorization`, `execute` Guards 1–8, `_apply_and_verify`, `_after_failure`, `_rollback`, `rollback`, `reconcile`, `reset_breaker`).
+- `arion/maintenance/supervisor.py` (487 lines): `MaintenanceSupervisor` (`observe`, `diagnose`, `run`).
+- `arion/maintenance/reporting.py` (310 lines): `HealthReporter` (`report`, `history`).
+- `arion/maintenance/__init__.py` (125 lines): package exports.
+
+### 2. Shared Hooks Inspected Across Branches (`8e490ef`, `cbd98b0`, `77dad38`, `3309d2c`, `baa315b`, `39ade73`)
+- `arion/state/store.py` (`SQLiteStorage.recent_audit_events` on `cbd98b0` vs `mutation_intents` + `PRAGMA synchronous=FULL` on `3309d2c`).
+- `arion/observability/events.py` (`EVENT_KINDS` additions on `cbd98b0` vs `"goal.work_skipped"` on `3309d2c` vs `"step.recovered"`, `"initiative.*"`, `"identity.*"` on `baa315b`).
+- `arion/interfaces/cli.py` (`build_parser`, `main`, `_dispatch_command`, `_maintenance_command` on `cbd98b0` vs `_initiative_command` and `_identity_command` on `baa315b`).
+- `docs/architecture.md` (EOF section on `cbd98b0` vs `39ade73`).
+
+---
+
+## Method
+
+1. **Static & Structural Audit**: Inspected all 14 modules in `arion/maintenance/` and enumerated all 31 `Playbook` definitions in `DEFAULT_PLAYBOOKS`, verifying each playbook's `tier`, `reversibility`, `has_apply`, `has_compensation`, and underlying storage/engine call targets.
+2. **Read-Only `git merge-tree` Conflict Analysis**: Executed `git merge-tree 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420 <target>` against `origin/main` (`77dad38`), PR #30 (`3309d2c`), PR #31 (`baa315b`), and PR #29 (`39ade73`).
+3. **Deterministic Reproductions & Execution Probes**:
+   - Ran the full 185-test maintenance suite (`tests/test_agent8_round3_maintenance_audit.py` + `tests/test_maintenance_*.py`) and `tests/test_cli.py` (190 tests total) under `Python 3.11.2` / `pytest 9.0.3`.
+   - Executed standalone Python probes against `SQLiteMaintenanceStore.consume_budgets()` (`store.py:1098-1114`), `RepairExecutor.execute()` Guard 4 (`executor.py:354-358`), `RepairExecutor.reconcile()` (`executor.py:653-738`), and `MaintenanceSupervisor.run()` (`supervisor.py:412-450`).
+   - Benchmarked 30-iteration latency distributions (`mean`, `p50`, `p95`, `max`) across healthy read-only observation, journaled observation, degraded multi-fault diagnosis, and shadow-rehearsed repair execution.
+
+---
+
+## Findings
+
+### What `arion/maintenance/**` Can Read, Schedule, Repair, or Mutate (Inventory)
+
+| Capability Surface | Permitted Behaviour in `arion/maintenance/**` | Hard Prohibitions Enforced in Code |
+|---|---|---|
+| **Read** | 13 read-only probes (`indicators.py`) and bounded evidence collector (`evidence.py`, capped at `8,192` bytes, secrets redacted, step payloads stripped) read SQLite coordination/lifecycle tables (`mutation_locks`, `lock_waiters`, `scheduler_work`, `schedulers`, `approval_requests`, `mutation_recoveries`, `goals`, `tasks`, `episodes`, `reflections`, `beliefs`, `webhook_deliveries`, `audit_events`, `scheduler_events`) and SQLite pragmas. `RehearsalHarness` reads the live DB via `file:{db}?mode=ro` online backup. | Probes never write, claim, heartbeat, or reclaim (`test_observe_record_false_writes_zero_bytes_across_all_tables`). |
+| **Schedule** | **Nothing scheduled autonomously.** `MaintenanceSupervisor` has no background thread, timer, daemon, or polling loop; it executes one synchronous pass only when called, bounded by `max_repairs_per_run` (default `3`, clamped `[1, 16]`). | Cannot enqueue `scheduler_work`, cannot spawn processes/threads, cannot create `Goal` or `Task` rows (`PB-FORBIDDEN-REEXECUTE-WORK`, `PB-FORBIDDEN-PROCESS-CONTROL`). |
+| **Repair / Mutate (`AUTO` tier — 7 playbooks)** | When `policy.enabled=True` AND playbook is in `policy.auto_playbooks` (both empty/`False` by default): reclaims expired `mutation_locks` (`PB-RECLAIM-EXPIRED-LOCK`), dequeues timed-out/orphan `lock_waiters` (`PB-RECLAIM-OVERDUE-WAITER`), reclaims expired `scheduler_work` leases (`PB-RECLAIM-EXPIRED-WORK-LEASE`), abandons queued work on dead schedulers (`PB-ABANDON-DEAD-SCHEDULER-QUEUE`), clears expired goal run leases (`PB-RECLAIM-GOAL-RUN-LEASE`), reclaims stale webhook claims (`PB-RECLAIM-STALE-DELIVERY-CLAIM`), and expires overdue pending approvals (`PB-EXPIRE-STALE-APPROVALS`). | Every `AUTO` playbook is fail-closed: it only releases leases/waiters/approvals whose deadline `<= now` and never grants approvals, never clears `mutation_recoveries`, and never marks tasks/goals `COMPLETED`. |
+| **Repair / Mutate (`POLICY` tier — 5 playbooks)** | When `policy.enabled=True` AND playbook is in `policy.conditional_playbooks` (default `frozenset()`): `PB-RETRY-DEAD-LETTER-DELIVERY`, `PB-CHECKPOINT-WAL`, `PB-LEARNING-CATCHUP`, `PB-RESTART-NOTIFICATION-WORKER`, `PB-PRUNE-SCHEDULER-EVENTS`. | Cannot execute under `auto_playbooks`; bounded by per-incident (`1`), per-signature, per-playbook, and global budgets + circuit breakers. |
+| **Repair / Mutate (`HUMAN` tier — 11 playbooks: 2 executable, 9 guidance-only)** | Only 2 `HUMAN` playbooks have `apply` functions: `PB-ACKNOWLEDGE-RECOVERY` (`engine.acknowledge_recovery`) and `PB-PAUSE-GOAL` (`engine.goal_manager.pause`, compensatable via `resume`). Both require a live, non-expired `AuthorizationStatus.APPROVED` row in `maintenance_authorizations` bound to `(repair_id, playbook_id, params_fingerprint)`. The other 9 `HUMAN` playbooks have `apply=None` (guidance-only recommendations). | Policy allowlists (`auto_playbooks`, `conditional_playbooks`) reject `HUMAN` playbooks at construction (`MaintenancePolicyError`). Unapproved execution stops at Guard 7 (`awaiting_authorization=True, applied=False`). |
+| **Code / Config / Policy / Permission Self-Modification** | **Impossible.** All 8 `FORBIDDEN` playbooks (`PB-FORBIDDEN-RELAX-AUTHORIZATION`, `PB-FORBIDDEN-DISABLE-SECURITY-CONTROL`, `PB-FORBIDDEN-SHELL-COMMAND`, `PB-FORBIDDEN-PRIVILEGE-ESCALATION`, `PB-FORBIDDEN-DELETE-AUDIT-HISTORY`, `PB-FORBIDDEN-PROCESS-CONTROL`, `PB-FORBIDDEN-RESTORE-LIVE-DATABASE`, `PB-FORBIDDEN-REEXECUTE-WORK`) and all 9 configuration/code/invariant `HUMAN` playbooks (`PB-RECONFIGURE-APPROVAL-TTL`, `PB-REGISTER-CAPABILITY`, `PB-RECONFIGURE-SCHEDULER`, `PB-RECONFIGURE-PROVIDER`, `PB-FIX-INVARIANT-VIOLATION`, etc.) have `apply=None`. `MaintenancePolicy` is a frozen in-memory object never persisted in SQLite. | Any proposed configuration, capability-registration, or invariant change remains a non-executable recommendation (`Diagnosis.recommended` + `Playbook.guidance`). |
+| **Stop / Cancel Behaviour** | 1. Setting `MaintenancePolicy(enabled=False)` immediately blocks all repairs at Guard 3 (`RepairState.REFUSED`).<br>2. Operator denial (`decide_authorization(..., approve=False)`) transitions the authorization to `DENIED`; Guard 3 transitions the `PROPOSED` repair to `RepairState.REFUSED` and never re-requests it.<br>3. Operator rollback (`executor.rollback(repair_id, actor=..., reason=...)`) runs compensation for `COMPENSATABLE` repairs (`PB-PAUSE-GOAL` -> resumes goal) or escalates irreversible repairs. | Note: There is no standalone `cancel_repair(repair_id)` API for an `AUTO`/`POLICY` repair in `RepairState.PROPOSED` other than running `execute()` under a disabled policy (which transitions it to `REFUSED`). |
+
+---
+
+### Labelled Audit Findings
+
+1. **`M-F1` — CONFIRMED (Fixed on `arena/0078b87a-arion` at `cbd98b0`)**: Pre-apply crash window in `RepairState.ISOLATED` / `RepairState.AUTHORIZED`.
+   - In `arion/maintenance/executor.py:459-480`, `execute()` commits `PROPOSED -> ISOLATED -> AUTHORIZED` after claiming `HALF_OPEN` circuit-breaker slots (Guard 5, lines 360–375) and charging budgets (Guard 6, lines 377–395), before `_apply_and_verify()` transitions `AUTHORIZED -> APPLYING` (line 492). Because `SQLiteMaintenanceStore.inflight_repairs()` (`store.py:730-737`) only queries `WHERE state IN ('applying', 'applied')`, a crash in `ISOLATED` or `AUTHORIZED` previously left the repair stranded in a non-terminal state and leaked any `HALF_OPEN` breaker claim.
+   - **Resolution on `cbd98b0`**: `RepairExecutor.reconcile()` (`executor.py:663-681`) now sweeps `RepairState.ISOLATED` and `RepairState.AUTHORIZED`, releases `HALF_OPEN` breaker claims across all three scopes, and transitions the interrupted pre-apply repair to `RepairState.ESCALATED` (`applied=False, verified=False`).
+
+2. **`M-F2` — CONFIRMED (Open inside `arion/maintenance/supervisor.py`)**: `MaintenanceSupervisor.run(repair=True)` does not auto-reconcile interrupted repairs before selecting live repairs.
+   - In `arion/maintenance/supervisor.py:412-450`, `live = [r for r in repairs if r.state not in REPAIR_TERMINAL_STATES]` selects an interrupted non-terminal repair (`APPLYING`, `APPLIED`, `ISOLATED`, `AUTHORIZED`) and passes it to `self._executor.execute(record.repair_id)`, which refuses with `terminal=False` (`"repair is applying; only a PROPOSED repair may be executed"`) and still decrements the per-run `budget` (`budget -= 1`, line 450) unless `executor.reconcile()` was explicitly called first.
+
+3. **`M-F3` — CONFIRMED (Open inside `arion/maintenance/executor.py`)**: Guard 4 single-flight check ignores unreconciled `RepairState.APPLIED` repairs.
+   - In `arion/maintenance/executor.py:354-358`, Guard 4 filters `self._store.inflight_repairs()` down to `r.state is RepairState.APPLYING`. If repair `r1` crashed in `RepairState.APPLIED` (after `apply()` mutated live state, before `verify()` ran) and `reconcile()` has not yet been called, Guard 4 allows a second repair `r2` on a different incident to execute concurrently (`state='verified', applied=True`) while `r1` remains unreconciled in `APPLIED`.
+
+4. **`M-F4` — CONFIRMED (Cross-subsystem dependency on Agent 6)**: `PB-LEARNING-CATCHUP` (`RepairTier.POLICY`) delegates to `ArionEngine.learn_from_terminal_tasks()`.
+   - In `arion/maintenance/playbooks.py:628-632`, `PB-LEARNING-CATCHUP` invokes `ctx.engine.learn_from_terminal_tasks(limit=ctx.policy.learning_catchup_limit)`. On pre-Agent-6 `main` (`77dad38`), `learn_from_terminal_tasks()` promotes episodes/reflections from any `TaskStatus.COMPLETED` task without an episode — which would amplify legacy false-completed tasks (`F01`/`F03`/`R22-C08`) if an operator enabled `PB-LEARNING-CATCHUP` before Agent 6's canonical outcome (`arion/state/outcomes.py`) and memory-promotion (`arion/memory/promotion.py` + `R21-C11`) contracts land.
+
+5. **`M-F5` — CONFIRMED (Open inside `arion/maintenance/store.py`)**: `SQLiteMaintenanceStore.consume_budgets()` sliding-window reset and rollover off-by-one (`store.py:1098-1114`).
+   - Unlike single-scope `consume_budget()` (`store.py:1022-1035`), multi-scope `consume_budgets()` (`store.py:1098-1114`):
+     1. Uses `ON CONFLICT(scope) DO UPDATE SET window_start=excluded.window_start` with `excluded.window_start = now` on every within-window charge (`used < limit`), sliding `window_start` forward on each attempt instead of keeping the window anchored at `window_start`.
+     2. Appends `(scope, 0)` instead of `(scope, 1)` when `seconds_between(window_start, now) >= float(window_seconds)`, recording `used=0` on the first attempt of a new window and effectively granting `limit + 1` attempts after window rollover.
+
+6. **`M-F6` — CONFIRMED & DESIGN PROPOSAL (Shared-hook overlap with Agent 6 / PR #30 / PR #31)**:
+   - On `cbd98b0`, `arena/0078b87a-arion` touches four shared files outside `arion/maintenance/**`: `arion/state/store.py` (+28 lines), `arion/observability/events.py` (+32 lines), `arion/interfaces/cli.py` (+266 lines), and `docs/architecture.md` (+28 lines).
+   - `git merge-tree` confirms `0` conflicts against `origin/main` (`77dad38`) and `0` conflicts against PR #30 (`3309d2c`), but `4` conflict hunks in `arion/interfaces/cli.py` and `1` conflict hunk in `arion/observability/events.py` against PR #31 (`baa315b`), plus `1` conflict hunk in `docs/architecture.md` against PR #29 (`39ade73`).
+   - All `arion/maintenance/**` docs currently reference `ADR-TBD (Agent 8)` and require central ADR number allocation from Agent 1 to avoid the `ADR-064` / `ADR-065` collision across PRs #28, #29, #30, and #31.
+
+---
+
+## Evidence
+
+### 1. Test Suite Execution (`cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420`, Local Linux Python 3.11.2)
+```text
+$ .venv/bin/python -m pytest -v tests/test_agent8_round3_maintenance_audit.py tests/test_maintenance_*.py
+185 passed in 7.52s (exit_code: 0)
+
+$ .venv/bin/python -m pytest -q tests/test_agent8_round3_maintenance_audit.py tests/test_maintenance_*.py tests/test_cli.py
+190 passed in 7.91s (exit_code: 0)
+```
+
+### 2. Minimal Reproducer for `M-F5` (`SQLiteMaintenanceStore.consume_budgets`) and `M-F3` (Guard 4 Single-Flight on `APPLIED`)
+Executed against `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420`:
+```text
+M-F5 budget probe: {'ok1': True, 'used1': 1, 'ok2': True, 'used2': 2, 'ok3_blocked': False, 'ok_after_exp': False, 'used_after_exp': 2}
+out2 with lock_id: {'state': 'verified', 'applied': True, 'verified': True, 'r1_still_inflight': ['repair_a73b4e95e0b1']}
+```
+- **Observed vs Expected (`M-F5`)**: Charging `scopeA` (`limit=2, window_seconds=60`) at `t=0` and `t=10s` overwrote `window_start` to `t=10s`, so at `t=61s` (`61s` after the first charge, `51s` after the second) `seconds_between(window_start, now)` was `51.0 < 60.0` and `ok_after_exp` was `False` instead of rolling over the window at `t=60s`; once `t >= 70s`, `consume_budgets` resets `used` to `0` instead of `1`.
+- **Observed vs Expected (`M-F3`)**: With `r1` in `RepairState.APPLIED` (present in `store.inflight_repairs()`), executing `r2` bypassed Guard 4 (`executor.py:354-358`) and completed (`state='verified', applied=True`) instead of refusing with `terminal=False` until `r1` is reconciled.
+
+### 3. Read-Only `git merge-tree` Shared-Hook Evidence
+```text
+Base: 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 | Ours: cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420
+- vs origin/main (77dad38): 0 files changed in both, 0 conflict hunks.
+- vs PR #30 (3309d2c): 2 files changed in both (arion/observability/events.py, arion/state/store.py), 0 conflict hunks (clean 3-way auto-merge).
+- vs PR #31 (baa315b): 2 files changed in both (arion/interfaces/cli.py [4 conflict hunks], arion/observability/events.py [1 conflict hunk]).
+- vs PR #29 (39ade73): 1 file changed in both (docs/architecture.md [1 conflict hunk at EOF]).
+```
+
+### 4. Complete 32-Scenario Maintenance Failure Test Matrix (`tests/test_agent8_round3_maintenance_audit.py`)
+
+| ID | Category | Scenario Verified | Test Name | Result |
+|---|---|---|---|---|
+| `MF-01`..`MF-07` | Authority & Catalog | Diagnostic pass never auto-repairs; disabled policy fails closed; `FORBIDDEN` & `HUMAN` playbooks rejected in allowlists; self-referential signatures refused; tampered `params_fingerprint` or `tier` refused at Guard 1 | `test_mf01_*` .. `test_mf07_*` | `7/7 PASS` |
+| `MF-08`..`MF-12` | Human Approval & Isolation | Unapproved `HUMAN` repair stops at Guard 7 (`awaiting_authorization=True`); denied repair never re-requested; expired TTL fails closed (`EXPIRED`); approval bound to exact `(repair_id, params_fingerprint)`; `maintenance_authorizations` never grants capability `ApprovalRequest` | `test_mf08_*` .. `test_mf12_*` | `5/5 PASS` |
+| `MF-13`..`MF-18` | False Alarms & Missing Evidence | Cleared fault refused by `dry_run`; `INFORMATIONAL` signals never open incidents; `ATTENTION` signals never trigger `AUTO` repairs; probe failure skips `resolve_absent`; detector exception isolated as `maintenance.detector_failed`; deleted subject row refused cleanly | `test_mf13_*` .. `test_mf18_*` | `6/6 PASS` |
+| `MF-19`..`MF-24` | Rehearsal, Verify & Rollback | Failed SQLite backup rehearsal refuses repair and leaves live DB untouched; `apply` exception -> `FAILED -> ESCALATED`; postcondition `verify=False` or exception -> `FAILED -> ROLLED_BACK/ESCALATED` (never `VERIFIED`); `PB-PAUSE-GOAL` compensates on failed verify; failed compensation escalates with error provenance | `test_mf19_*` .. `test_mf24_*` | `6/6 PASS` |
+| `MF-25`..`MF-30` | Concurrency, Crash & Loop Containment | Single-flight blocks concurrent `APPLYING` repair; interrupted `ISOLATED`/`AUTHORIZED`, `APPLYING`, and `APPLIED` repairs reconcile safely across restart; surviving fault after `VERIFIED` repair escalates incident without looping; breaker cooldown and consumed budget persist across restart | `test_mf25_*` .. `test_mf30_*` | `6/6 PASS` |
+| `MF-31`..`MF-32` | Memory Isolation & Cost | Failed/refused/escalated repairs create zero `Episode`, `Reflection`, `MemoryGuidance`, or `Belief` records; diagnostic cycle latency within budget (`p50 = 2.24 ms` read-only, `p50 = 22.45 ms` 9-fault diagnosis) | `test_mf31_*`, `test_mf32_*` | `2/2 PASS` |
+
+---
+
+## Risk
+
+- **`M-F4` (`PB-LEARNING-CATCHUP` before Agent 6 reliability gate)**: **High severity if enabled early**, **Low reachability by default** (`MaintenancePolicy.enabled=False` and `conditional_playbooks=frozenset()`). Preconditions: operator explicitly sets `ARION_MAINT_ENABLED=true` and `ARION_MAINT_CONDITIONAL=PB-LEARNING-CATCHUP` on a database containing unverified legacy `COMPLETED` tasks before Agent 6's memory-promotion gate lands.
+- **`M-F3` (Guard 4 single-flight ignores `APPLIED`) & `M-F2` (`supervisor.run` without prior `reconcile`)**: **Medium severity**, **Low reachability** (requires an unclean process crash inside the narrow window between `apply()` returning and `verify()` completing, followed by a new `execute()` call before `reconcile()` runs).
+- **`M-F5` (`consume_budgets` window anchor & rollover count)**: **Low-to-Medium severity** (within-window charges extend `window_start`, which is more conservative/restrictive during bursts, while post-expiry rollover starts at `used=0` instead of `used=1`, allowing one extra attempt per window rollover).
+- **`M-F6` (Shared-hook merge friction)**: **Medium integration risk** if `arena/0078b87a-arion`'s inline edits to `arion/interfaces/cli.py`, `arion/observability/events.py`, `arion/state/store.py`, and `docs/architecture.md` were merged concurrently with Agent 6's reliability candidate.
+
+---
+
+## Recommended Action
+
+1. **Keep `arion/maintenance/**` deferred from the canonical reliability candidate** (per Agent 1's and Agent 8's work orders). Do not touch `arion/state/store.py`, `arion/observability/events.py`, or `arion/interfaces/cli.py` on the reliability candidate branch while Agent 6 completes the reliability port and Agent 28 judges it.
+2. **Before post-reliability integration of `arion/maintenance/**`, apply three small self-contained fixes inside `arion/maintenance/`**:
+   - In `arion/maintenance/store.py` (`consume_budgets`, lines 1098–1114): change expired-window rollover from `charged.append((scope, 0))` to `charged.append((scope, 1, now))` and preserve the existing `window_start` when `used < limit` (`charged.append((scope, used + 1, window_start))`).
+   - In `arion/maintenance/executor.py` (Guard 4, lines 354–358): check `[r for r in self._store.inflight_repairs() if r.repair_id != repair_id]` (blocking both `APPLYING` and unreconciled `APPLIED` repairs).
+   - In `arion/maintenance/supervisor.py` (`run()`, line 354): invoke `self._executor.reconcile(now=now)` at the start of `run(repair=True)` before proposing or executing new repairs.
+3. **Move CLI parser and handler logic out of `arion/interfaces/cli.py` into `arion/maintenance/cli.py`** exposing a single registration entry point (`register_maintenance_cli` + `run_maintenance_cli`) for post-gate integration.
+
+---
+
+## Integration
+
+### 1. Files Agent 6 Must Touch for the Canonical Reliability Candidate
+- **None.** Agent 6 must **not** import or wire `arion/maintenance/**` into the canonical reliability candidate.
+
+### 2. Hook Compatibility Proposal (Single Documented CLI Registration Point)
+To eliminate the 266-line inline diff in `arion/interfaces/cli.py` and the optional helper in `arion/state/store.py` when `arion/maintenance/**` is integrated in a post-reliability round:
+1. **`arion/state/store.py` (Zero-Edit Compatible Now)**:
+   - `arion/maintenance/indicators.py:169` and `arion/maintenance/evidence.py:170` already guard `getattr(storage, "recent_audit_events", None)` and fall back to `storage.list_events()[-limit:]`. Therefore `arion/maintenance/**` functions without any edit to `arion/state/store.py`. (`SQLiteStorage.recent_audit_events` can be added later as an optional performance optimization.)
+2. **`arion/observability/events.py` (Additive Tuple Extension Post-Gate)**:
+   - Register the 27 observational `"maintenance.*"` event strings in `EVENT_KINDS` in a single contiguous block after Agent 6's `"goal.work_skipped"` and `"step.recovered"` kinds are finalized. None of the `"maintenance.*"` kinds are added to `WEBHOOK_ELIGIBLE_EVENT_KINDS` or denial-provenance sets.
+3. **`arion/interfaces/cli.py` (Single CLI Registration Point in `arion/maintenance/cli.py`)**:
+   - Encapsulate the entire `maintenance` subparser tree and command dispatcher inside `arion/maintenance/cli.py`:
+     ```python
+     # arion/maintenance/cli.py
+     def register_maintenance_cli(
+         subparsers: argparse._SubParsersAction,
+         *,
+         common_parents: Sequence[argparse.ArgumentParser],
+     ) -> None: ...
+
+     def run_maintenance_cli(args: argparse.Namespace, engine: ArionEngine) -> int: ...
+     ```
+   - Then `arion/interfaces/cli.py` needs only **one registration call in `build_parser()`** and **one dispatch branch in `_dispatch_command()`** (4 lines total instead of 266 lines, and reusing `args.db` from `common` instead of adding `db_maintenance` in `main()`):
+     ```python
+     # In build_parser():
+     from arion.maintenance.cli import register_maintenance_cli
+     register_maintenance_cli(sub, common_parents=(common, common_memory))
+
+     # In _dispatch_command():
+     elif args.command == "maintenance":
+         from arion.maintenance.cli import run_maintenance_cli
+         return run_maintenance_cli(args, engine)
+     ```
+
+### 3. Deferred Post-Reliability Integration Steps
+1. **Wait for Release Gate Closure**: Agent 6 lands the canonical reliability candidate (rebased PR #30 + Agent 3 outcome/promotion contract + R22-C08/R21-C07/R21-C11/R21-C12 fixes), GitHub Actions passes on the exact candidate SHA, and Agent 28 issues `PASS`.
+2. **Central ADR Allocation**: Obtain a permanent ADR number from Agent 1 (replacing `ADR-TBD (Agent 8)`) so it does not collide with `ADR-064` or `ADR-065`.
+3. **Isolate & Patch `arion/maintenance/**`**: Apply the `M-F2`, `M-F3`, and `M-F5` fixes inside `arion/maintenance/{store,executor,supervisor}.py` and extract `arion/maintenance/cli.py`.
+4. **Stage 0 Integration PR**: Open a post-gate PR containing `arion/maintenance/**`, `tests/test_maintenance_*.py`, `tests/test_agent8_round3_maintenance_audit.py`, the 4-line `register_maintenance_cli` hook in `arion/interfaces/cli.py`, and the `"maintenance.*"` `EVENT_KINDS` entries in `arion/observability/events.py`, with `MaintenancePolicy.enabled=False` by default.
+
+---
+
+## Limitations
+
+- All 190 test executions (`185` maintenance tests + `5` CLI tests) and latency benchmarks were executed locally in the Linux Python 3.11.2 sandbox, not in GitHub Actions (`Local pytest is not CI`).
+- In accordance with Agent 8's write-ownership rules, `arion/state/store.py`, `arion/observability/events.py`, `arion/interfaces/cli.py`, and `arion/maintenance/{store,executor,supervisor}.py` were not modified in this review commit so that `cbd98b0` remains a fixed, auditable code snapshot while the reliability port is active.
+- `PB-LEARNING-CATCHUP` was not tested against Agent 6's final merged reliability candidate because Agent 6's canonical branch is still undergoing Round 3 integration; it was verified against the local engine contract and flagged for post-gate re-verification.
+
+---
+
+## Verdict
+
+**DEFER** integration of `arion/maintenance/**` until after the canonical reliability candidate passes Agent 28's release gate, and **RETAIN** the isolated `arion/maintenance/**` package and its 185-test suite on `arena/0078b87a-arion` for post-gate integration via the single `register_maintenance_cli` registration point once `M-F2`, `M-F3`, `M-F5`, and central ADR numbering are applied.
