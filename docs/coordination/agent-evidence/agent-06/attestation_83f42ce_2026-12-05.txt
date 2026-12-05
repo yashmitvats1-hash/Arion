@@ -1,0 +1,45 @@
+Agent 6 — F10 child-import attestation (Agent 29 SG-01/SG-05; Issue #61 exit criterion 4; Appendix E step 2)
+Date: 2026-12-05 (UTC). Evidence level: reproduced pre-fix, regression pass post-fix, local suite pass. NOT GitHub Actions, NOT independently reviewed.
+Commit under test: 83f42cec3f76dac966d966529ddc598dd2990fe1  (parent e0905fdc2b150a281cc38bd8b23dd1671e330061, the port tip before this increment)
+Files changed: pyproject.toml, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py, tests/test_f10_crash_recovery_verification.py, tests/test_f10_child_import_attestation.py (new). No production code.
+
+== 1. Defect, reproduced on the canonical base d03f4b0 (pre-fix)
+
+  command: /tmp/arion_pytest_venv/bin/python -m pytest -q -p no:cacheprovider -rs tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant     (PYTHONPATH unset)
+  result : 12 passed, exit 0  -> prefix_f10_base_d03f4b0_gate.log
+  what the probe actually returned in that configuration (prefix_f10_base_d03f4b0_probe.log):
+    {"reproduced": false, "child_returncode": 1, "child_stderr": "... ModuleNotFoundError: No module named 'arion'"}
+  The crash child never imported the candidate: it runs the harness as a script, so sys.path[0] is scripts/ and arion was importable only through the caller's environment. The ordinary gate asserts only "not reproduced", so the F10 gate was green without executing the crash path.
+  The same result was measured on the port tip c850715 before this commit.
+
+== 2. Pre-fix reproduction of the new controls on d03f4b0
+
+  command: pytest -q -p no:cacheprovider -rf tests/test_f10_child_import_attestation.py   (file copied onto the unfixed base)
+  result : 5 of 7 failed, exit 1  -> prefix_f10_controls_on_d03f4b0.log
+    FAILED test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+    FAILED test_f10_foreign_tree_child_fails_the_probe
+    FAILED test_f10_foreign_tree_child_fails_the_issue18_gate
+    FAILED test_f10_import_failure_fails_the_probe
+    FAILED test_f10_child_that_misses_the_crash_point_fails_the_probe
+  (the two standalone-script controls pass on the base because the documented standalone usage sets PYTHONPATH)
+
+== 3. Post-fix on 83f42cec3f76dac966d966529ddc598dd2990fe1
+
+  focused: pytest -q -p no:cacheprovider -rfxX tests/test_f10_child_import_attestation.py tests/test_issue18_audit_regressions.py tests/test_f10_crash_recovery_verification.py
+           60 passed, 1 skipped (empty UNFIXED_GATES), exit 0  -> attestation_83f42ce_focused.log
+  negative controls run explicitly (foreign tree at probe and gate level, import failure, missed crash point, intended tree): 5 passed
+  audit scripts (PYTHONPATH=.):
+    scripts/audit_issue18_controls.py  10 of 10 controls rejected, exit 0   -> attestation_83f42ce_controls.log
+    scripts/audit_issue18_repro.py     0 of 12 reproduced, exit 1            -> attestation_83f42ce_repro_all.log
+      (the script's own convention: main() returns 1 when a case no longer reproduces the baseline defect)
+  full suite: pytest -q -p no:cacheprovider -rxX tests
+           2794 passed, 3 skipped, 0 failed, 0 xfailed, 0 xpassed, exit 0  -> attestation_83f42ce_full.log
+  skips: live-provider env; symlink platform; empty UNFIXED_GATES (unchanged)
+
+== 4. Dated correction to step1_canonical_base_2026-12-05.txt
+
+  That file records "scripts/audit_issue18_repro.py -> 0 of 12 reproduced, exit 0". The exit code is 1, not 0 (see section 3); the "exit 0" belongs to scripts/audit_issue18_controls.py. The counts are unchanged.
+
+== 5. Not covered by this increment
+
+  The other subprocess gates (tests/test_mutation_crash_integrity.py, tests/test_scheduler_restart.py + scripts/_scheduler_restart_worker.py, tests/test_multi_process_scheduler.py, tests/test_reservation_*.py, tests/test_telemetry_restart.py, tests/test_ceiling_cross_process.py, tests/test_cli_scheduler_watch.py) still pin their child tree by sys.path only and do not attest it. Agent 29's remaining test-only fixes (SG-03 diagnostic messages, SG-04 stderr capture, vacuous "or True" assertions, specific exception types) are not ported.

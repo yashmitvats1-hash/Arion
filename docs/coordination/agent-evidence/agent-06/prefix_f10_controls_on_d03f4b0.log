@@ -1,0 +1,122 @@
+F..FFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_child_attests_the_int0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efd896ddf50>
+
+    def test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point(tmp_path, monkeypatch):
+        """Positive control, with PYTHONPATH unset (Appendix E step 2 acceptance)."""
+        monkeypatch.delenv("PYTHONPATH", raising=False)
+        root = _work(tmp_path)
+    
+        result = repro.crash_append_duplicate(root)
+    
+>       attested = Path((root / "child-import.txt").read_text(encoding="utf-8").strip()).resolve()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_child_import_attestation.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.11/pathlib.py:1059: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_child_attests_the_int0/work/child-import.txt')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-user/pytest-15/test_f10_child_attests_the_int0/work/child-import.txt'
+
+/usr/lib/python3.11/pathlib.py:1045: FileNotFoundError
+_________________ test_f10_foreign_tree_child_fails_the_probe __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_foreign_tree_child_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efd896e6e90>
+
+    def test_f10_foreign_tree_child_fails_the_probe(tmp_path, monkeypatch):
+        """Negative control: a child that imported another checkout fails the gate."""
+        foreign = _foreign_checkout(tmp_path)
+        monkeypatch.setenv("PYTHONPATH", str(foreign))
+        root = _work(tmp_path)
+    
+>       with pytest.raises(RuntimeError) as exc:
+E       Failed: DID NOT RAISE RuntimeError
+
+tests/test_f10_child_import_attestation.py:115: Failed
+______________ test_f10_foreign_tree_child_fails_the_issue18_gate ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_foreign_tree_child_fa1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efd89703650>
+
+    def test_f10_foreign_tree_child_fails_the_issue18_gate(tmp_path, monkeypatch):
+        """The ordinary Issue #18 gate test fails (not passes, not xfails) on it."""
+        foreign = _foreign_checkout(tmp_path)
+        monkeypatch.setenv("PYTHONPATH", str(foreign))
+        root = _work(tmp_path)
+    
+        with pytest.raises(BaseException) as exc:  # pytest.fail raises Failed (BaseException)
+            issue18._run_probe(repro.crash_append_duplicate, "F10", root)
+>       assert type(exc.value).__name__ == "Failed"
+E       AssertionError: assert 'AttributeError' == 'Failed'
+E         
+E         - Failed
+E         + AttributeError
+
+tests/test_f10_child_import_attestation.py:134: AssertionError
+___________________ test_f10_import_failure_fails_the_probe ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_import_failure_fails_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efd88540110>
+
+    def test_f10_import_failure_fails_the_probe(tmp_path, monkeypatch):
+        """A child that never imported ``arion`` (setup failure) fails the gate."""
+        root = _work(tmp_path)
+    
+        def fake_run(*args, **kwargs):
+            return subprocess.CompletedProcess(
+                args=args, returncode=1, stdout="",
+                stderr="ModuleNotFoundError: No module named 'arion'\n",
+            )
+    
+        monkeypatch.setattr(repro.subprocess, "run", fake_run)
+>       with pytest.raises(RuntimeError) as exc:
+E       Failed: DID NOT RAISE RuntimeError
+
+tests/test_f10_child_import_attestation.py:149: Failed
+__________ test_f10_child_that_misses_the_crash_point_fails_the_probe __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-15/test_f10_child_that_misses_the0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efd896e7010>
+
+    def test_f10_child_that_misses_the_crash_point_fails_the_probe(tmp_path, monkeypatch):
+        """A child that imported the right tree but did not die at the crash point fails."""
+        root = _work(tmp_path)
+    
+        def fake_run(*args, **kwargs):
+            (root / "child-import.txt").write_text(
+                str(Path(arion.__file__).resolve()), encoding="utf-8"
+            )
+            return subprocess.CompletedProcess(args=args, returncode=1, stdout="", stderr="boom\n")
+    
+        monkeypatch.setattr(repro.subprocess, "run", fake_run)
+>       with pytest.raises(RuntimeError) as exc:
+E       Failed: DID NOT RAISE RuntimeError
+
+tests/test_f10_child_import_attestation.py:165: Failed
+=========================== short test summary info ============================
+FAILED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+FAILED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+FAILED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_issue18_gate
+FAILED tests/test_f10_child_import_attestation.py::test_f10_import_failure_fails_the_probe
+FAILED tests/test_f10_child_import_attestation.py::test_f10_child_that_misses_the_crash_point_fails_the_probe
+EXIT=1
