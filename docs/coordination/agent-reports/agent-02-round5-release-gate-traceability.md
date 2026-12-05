@@ -8,7 +8,7 @@
 | Round / work order | Round 5, Issue #61 "ARION — Round 4: canonical reliability candidate and same-SHA validation" (2026-12-05T09:50:34Z) |
 | Predecessor | `docs/coordination/agent-reports/agent-02-round4-release-gate-traceability.md` (Issue #45, commits `1db2cfe`, `451534d`) |
 | Branch | `arena/01f52669-arion` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`; branch HEAD before this report `451534d`) |
-| Report commit | the commit that adds this file on `arena/01f52669-arion` (see §20) |
+| Report commit | `50ec55751b7d7be55e5afda9e9be3adc6c0e6d37` (38 files: this report, 29 evidence files, 8 tools); publication-outcome commit recorded in §20 |
 | Tested source SHA (primary) | `e0905fdc2b150a281cc38bd8b23dd1671e330061` — the candidate tip Agent 6 published on PR #30 at 10:00:41Z |
 | Tested source SHA (latest tip) | `5c505a413de867d485a53ad8d66da5bd097cb9c2` — tip of `origin/arena/59278080-arion` at 10:10:50Z (adds the F10 child-import attestation `83f42ce`) |
 | Trees at `e0905fd` | `arion` `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`; `tests` `0beec2e541e033db6f017fdeac4df0209ce34954`; `scripts` `348c596012b6c2d030bfb0297e10cdb601fa3b2e` |
@@ -370,4 +370,12 @@ Real failures by cause (Agent 2's classification; node ids in `agent02-candidate
 
 ## 20. Publication status
 
-@@PUB@@
+| Item | Outcome |
+|---|---|
+| Report and evidence | committed as `50ec55751b7d7be55e5afda9e9be3adc6c0e6d37` and pushed to `origin/arena/01f52669-arion` (`451534d..50ec557`, exit 0) |
+| Issue #61 comment | not attempted — this token is denied issue comments (Issues #32 and #45 returned HTTP 403 "Resource not accessible by integration"; Issue #61 has 0 comments) |
+| Complete response in the PR conversation | PR #30: https://github.com/yashmitvats1-hash/Arion/pull/30#issuecomment-7436688395 (`gh pr comment 30 --body-file`, exit 0) |
+| Pointer on the candidate PR | PR #62: https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7436690376 (`gh pr comment 62 --body-file`, exit 0) |
+| Report PR | none — this session may push only `arena/01f52669-arion`; the registry entry is this file |
+| Publication record | `docs/coordination/agent-evidence/agent-02/agent02-issue61-publication.txt`, added by the publication-outcome commit |
+| Merge / release | none. No PR was merged; no release or deployment was made |
