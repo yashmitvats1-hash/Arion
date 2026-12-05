@@ -1,0 +1,45 @@
+main@77dad38   | import=/home/user/Arion/arion/__init__.py | summary={'FAIL_FALSE_NEGATIVE': 2, 'FAIL_FALSE_POSITIVE': 33, 'PASS': 3}
+PR30@97d94d2   | import=/tmp/a22_i45/pr30-97d94d2/arion/__init__.py | summary={'FAIL_FALSE_POSITIVE': 17, 'PASS': 21}
+PR31@4346f1f   | import=/tmp/a22_i45/pr31-4346f1f/arion/__init__.py | summary={'FAIL_FALSE_NEGATIVE': 2, 'FAIL_FALSE_POSITIVE': 22, 'PASS': 14}
+A3@4cda5d0     | import=/tmp/a22_i45/agent3-4cda5d0/arion/__init__.py | summary={'FAIL_FALSE_NEGATIVE': 1, 'FAIL_FALSE_POSITIVE': 17, 'PASS': 20}
+==========================================================================================================================================
+CASE_ID                                            | EXP         | main@77dad38       | PR30@97d94d2       | PR31@4346f1f       | A3@4cda5d0        
+----------------------------------------------------------------------------------------------------------------------------------------------------
+D1_01_http200_declared_http_status_ok              | SUCCEED     | FAIL_FALSE_NEGATIVE | PASS               | FAIL_FALSE_NEGATIVE | PASS              
+D1_02_http200_http_get_default                     | SUCCEED     | FAIL_FALSE_NEGATIVE | PASS               | FAIL_FALSE_NEGATIVE | FAIL_FALSE_NEGATIVE
+D1_03_http204_empty_body_2xx                       | SUCCEED     | PASS               | PASS               | PASS               | PASS              
+D1_04_http204_rejected_when_bounds_200_only        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D2_http_100_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_302_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_400_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_403_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_404_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_429_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_500_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D2_http_503_valid_json_body                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D3_missing_status                                  | FAIL_CLOSED | PASS               | PASS               | PASS               | PASS              
+D3_null_status                                     | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | PASS              
+D3_str_status_200                                  | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | PASS              
+D3_bool_status_true                                | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | PASS              
+D3_float_status_200                                | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | PASS              
+D3_null_body_with_200                              | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D3_truncated_tcp_content_length_200                | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D3_redirect_json_to_html_login_wall                | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_r21_c07_error_and_404                           | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_error_only_no_status_no_ok                      | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_error_with_string_status                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_ok_false_with_status_200                        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE
+D4_ok_int_zero                                     | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_ok_str_false                                    | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D4_success_false_envelope                          | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D5_missing_keys_arg_r21_c07b                       | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D5_empty_keys_list                                 | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D5_blank_key_string                                | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D5_string_keys_iterated_chars                      | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D5_missing_required_key_control                    | FAIL_CLOSED | PASS               | PASS               | PASS               | PASS              
+D5_int_keys_no_uncaught_typeerror                  | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D6_01_plan_validator_cannot_weaken_http_get        | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE
+D6_02_direct_step_non_empty_override_http500       | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D6_03_rehydrated_sqlite_non_empty_override_http500 | FAIL_CLOSED | FAIL_FALSE_POSITIVE | PASS               | PASS               | PASS              
+D6_04_proposer_widens_http_status_bounds_599       | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | PASS              
+D6_05_proposer_bool_min_false_on_status_0          | FAIL_CLOSED | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | FAIL_FALSE_POSITIVE | PASS              

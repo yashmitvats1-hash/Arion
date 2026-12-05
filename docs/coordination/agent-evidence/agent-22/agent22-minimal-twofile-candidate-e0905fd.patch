@@ -1,0 +1,268 @@
+diff --git a/arion/capabilities/http.py b/arion/capabilities/http.py
+index 0845090..972c04b 100644
+--- a/arion/capabilities/http.py
++++ b/arion/capabilities/http.py
+@@ -19,6 +19,8 @@ injected (tests use a fake; the stdlib transport is the production default).
+ 
+ from __future__ import annotations
+ 
++import http.client
++import json
+ import urllib.error
+ import urllib.request
+ from dataclasses import dataclass, field
+@@ -92,6 +94,52 @@ class StdlibHttpTransport:
+         self.timeout = timeout
+         self.max_bytes = max_bytes
+ 
++    @staticmethod
++    def _decode_body(data: bytes, headers: dict[str, str], *, strict_text: bool) -> str:
++        ctype = ""
++        for k, v in headers.items():
++            if isinstance(k, str) and k.strip().lower() == "content-type" and isinstance(v, str):
++                ctype = v
++                break
++        charset = "utf-8"
++        for part in ctype.split(";")[1:]:
++            if "=" in part:
++                pname, pval = part.split("=", 1)
++                if pname.strip().lower() == "charset" and pval.strip():
++                    charset = pval.strip().strip('"').strip("'")
++                    break
++        if not strict_text:
++            try:
++                return data.decode(charset, errors="replace")
++            except LookupError:
++                return data.decode("utf-8", errors="replace")
++        try:
++            return data.decode(charset, errors="strict")
++        except (UnicodeDecodeError, LookupError) as exc:
++            raise CapabilityError(f"response body failed text decoding ({charset}): {exc}") from exc
++
++    @staticmethod
++    def _declared_unencoded_length(headers: dict[str, str]) -> int | None:
++        has_encoding = False
++        raw_len: str | None = None
++        for k, v in headers.items():
++            if not isinstance(k, str) or not isinstance(v, str):
++                continue
++            lk = k.strip().lower()
++            if lk == "content-encoding" and v.strip().lower() not in ("", "identity"):
++                has_encoding = True
++            elif lk == "content-length":
++                raw_len = v.strip()
++        if has_encoding or raw_len is None:
++            return None
++        try:
++            parsed = int(raw_len)
++        except ValueError as exc:
++            raise CapabilityError(f"malformed Content-Length header: {raw_len!r}") from exc
++        if parsed < 0:
++            raise CapabilityError(f"negative Content-Length header: {parsed}")
++        return parsed
++
+     def get(self, url: str, timeout: float, max_bytes: int) -> HttpResponse:
+         class NoRedirect(urllib.request.HTTPRedirectHandler):
+             def redirect_request(self, req, fp, code, msg, headers, newurl):
+@@ -101,18 +149,38 @@ class StdlibHttpTransport:
+         request = urllib.request.Request(url, method="GET", headers={"User-Agent": "Arion/0.1"})
+         try:
+             with opener.open(request, timeout=timeout) as resp:
+-                data = resp.read(max_bytes + 1)
++                headers = {k: v for k, v in resp.headers.items()}
++                declared_len = self._declared_unencoded_length(headers)
++                if declared_len is not None and declared_len > max_bytes:
++                    raise CapabilityError("response exceeded max_bytes")
++                try:
++                    data = resp.read(max_bytes + 1)
++                except http.client.IncompleteRead as exc:
++                    raise CapabilityError(
++                        f"truncated HTTP response: read {len(exc.partial)} bytes before premature EOF"
++                    ) from exc
+                 if len(data) > max_bytes:
+                     raise CapabilityError("response exceeded max_bytes")
++                if declared_len is not None and len(data) < declared_len:
++                    raise CapabilityError(
++                        f"truncated HTTP response: Content-Length {declared_len}, got {len(data)} bytes"
++                    )
++                strict_text = 200 <= int(resp.status) < 300
+                 return HttpResponse(
+                     status=resp.status,
+-                    headers={k: v for k, v in resp.headers.items()},
+-                    body=data.decode("utf-8", errors="replace"),
++                    headers=headers,
++                    body=self._decode_body(data, headers, strict_text=strict_text),
+                 )
+         except urllib.error.HTTPError as exc:
++            headers = {k: v for k, v in exc.headers.items()}
+             data = exc.read(max_bytes + 1)
+-            return HttpResponse(status=exc.code, headers={k: v for k, v in exc.headers.items()},
+-                                body=data.decode("utf-8", errors="replace"))
++            if len(data) > max_bytes:
++                raise CapabilityError("response exceeded max_bytes")
++            return HttpResponse(
++                status=exc.code,
++                headers=headers,
++                body=self._decode_body(data, headers, strict_text=False),
++            )
+         except CapabilityError:
+             raise
+         except Exception as exc:
+@@ -265,8 +333,12 @@ class HttpGetCapability:
+         else:
+             raise CapabilityError(f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}")
+ 
+-        if len((resp.body or "").encode("utf-8")) > self.max_bytes:
++        if not isinstance(resp.body, str):
++            raise CapabilityError("HTTP response body must be a string")
++        if len(resp.body.encode("utf-8")) > self.max_bytes:
+             raise CapabilityError("response exceeded max_bytes")
++        if 200 <= int(resp.status) < 300:
++            self._validate_success_payload(initial_url=url, final_url=current, resp=resp)
+         url_presentation = present_resource("url", current)
+         return {
+             "action": "get",
+@@ -288,6 +360,41 @@ class HttpGetCapability:
+     # containment (capability layer)
+     # ------------------------------------------------------------------ #
+ 
++    @staticmethod
++    def _media_type(headers: dict[str, str] | None) -> str:
++        for k, v in (headers or {}).items():
++            if isinstance(k, str) and k.strip().lower() == "content-type" and isinstance(v, str):
++                return v.split(";", 1)[0].strip().lower()
++        return ""
++
++    @classmethod
++    def _validate_success_payload(
++        cls, *, initial_url: str, final_url: str, resp: HttpResponse
++    ) -> None:
++        media_type = cls._media_type(resp.headers)
++        is_json_media = media_type == "application/json" or media_type.endswith("+json")
++        initial_path = (urlsplit(initial_url).path or "").lower()
++        final_path = (urlsplit(final_url).path or "").lower()
++        if final_url != initial_url:
++            login_markers = ("/login", "/signin", "/sign-in", "/sso", "/auth", "/oauth")
++            redirected_to_login_html = media_type in ("text/html", "application/xhtml+xml") and (
++                initial_path.endswith(".json")
++                or any(seg in final_path for seg in login_markers)
++            )
++            if redirected_to_login_html and not any(
++                seg in initial_path for seg in login_markers
++            ):
++                raise CapabilityError(
++                    f"HTTP redirect landed on unexpected HTML login/interstitial page: {final_path!r}"
++                )
++        if is_json_media:
++            try:
++                json.loads(resp.body)
++            except ValueError as exc:
++                raise CapabilityError(
++                    f"HTTP 2xx response declared {media_type!r} but body is malformed JSON: {exc}"
++                ) from exc
++
+     def _validate_url(self, url: str) -> None:
+         parts = urlsplit(url)
+         if parts.username or parts.password:
+diff --git a/arion/orchestration/engine.py b/arion/orchestration/engine.py
+index cf14d09..3f78998 100644
+--- a/arion/orchestration/engine.py
++++ b/arion/orchestration/engine.py
+@@ -6121,6 +6121,8 @@ class ArionEngine:
+         # own outcome through `ok`.
+         if result.get("error"):
+             return "observation reports an error"
++        if "success" in result and result["success"] is not True:
++            return "observation reports non-True 'success'"
+         status = result.get("status")
+         if not isinstance(status, int) or isinstance(status, bool):
+             return None
+@@ -6449,47 +6451,70 @@ class ArionEngine:
+         if isinstance(content, str):
+             expected = content.encode("utf-8")
+ 
+-        # Rule 0 - the capability's own declaration of failure.
+-        if result.get("ok") is False:
++        raw_args = step.verification.args if step.verification is not None else None
++        # Rule 0 - capability-declared failure or malformed boolean envelope (V-AUTH-2).
++        if not isinstance(step.result, dict):
+             ok = False
+-            detail["reason"] = "capability reported failure"
++            detail["reason"] = "step result is not a dict"
++        elif "ok" in result and result["ok"] is not True:
++            ok = False
++            unverifiable = result["ok"] is not False
++            detail["reason"] = "capability reported failure" if result["ok"] is False else "capability reported non-True ok"
++            detail["status"] = result.get("status")
++        elif "success" in result and result["success"] is not True:
++            ok = False
++            unverifiable = result["success"] is not False
++            detail["reason"] = "capability reported failure" if result["success"] is False else "capability reported non-True success"
+             detail["status"] = result.get("status")
++        elif not isinstance(raw_args, dict):
++            unverifiable = True
++            ok = False
++            detail["reason"] = "verification args must be a dict"
+         # Stage A - the declared policy (shape / executor self-consistency).
+         elif policy == NO_EVIDENCE_POLICY:
+             unverifiable = True
+             ok = False
+             detail["reason"] = "no verification evidence is declared for this step"
+         elif policy == "non_empty":
+-            ok = bool(result)
++            ok = bool(result) and len(raw_args) == 0
+             detail["result"] = result is not None
+         elif policy == "schema_keys":
+-            keys = step.verification.args.get("keys", [])
+-            if (not isinstance(keys, list) or not keys
+-                    or not all(isinstance(k, str) and k for k in keys)):
++            keys = raw_args.get("keys")
++            if (set(raw_args.keys()) != {"keys"}
++                    or not isinstance(keys, list) or not keys
++                    or not all(isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys)):
+                 # A structural requirement that checks NOTHING is not a
+-                # requirement: an empty or malformed `keys` list would compute
+-                # `missing == []` and pass every observation, including an
+-                # error-shaped one. It is rejected, never honoured.
++                # requirement: an empty, blank/whitespace, unnormalized, or
++                # malformed `keys` list is rejected, never honoured.
+                 unverifiable = True
+                 ok = False
+                 detail["reason"] = ("schema_keys declares no usable key: a "
+                                     "requirement that checks nothing is not evidence")
+             else:
+                 missing = [k for k in keys if k not in result]
+-                ok = not missing
++                null_body = "body" in keys and result.get("body") is None
++                ok = not missing and not null_body
+                 detail["missing"] = missing
++                if null_body:
++                    detail["reason"] = "body is None"
+         elif policy == "http_status_ok":
+-            # F04 / R21-C07: the fetch succeeded only if the response status is
+-            # inside the accepted range. A 4xx/5xx answer is a parsed response,
+-            # not a successful fetch, whatever the body looks like.
++            # F04 / R21-C07: strict bounded 2xx policy; bool-as-int, widened
++            # ranges, and null bodies fail closed.
+             status = result.get("status")
+-            low = step.verification.args.get("min", 200)
+-            high = step.verification.args.get("max", 299)
+-            ok = (
+-                isinstance(status, int) and not isinstance(status, bool)
++            low = raw_args.get("min", 200)
++            high = raw_args.get("max", 299)
++            valid_bounds = (
++                set(raw_args.keys()) <= {"min", "max"}
+                 and isinstance(low, int) and not isinstance(low, bool)
+                 and isinstance(high, int) and not isinstance(high, bool)
++                and 200 <= low <= high <= 299
++            )
++            body_ok = ("body" not in result) or isinstance(result.get("body"), str)
++            ok = (
++                valid_bounds
++                and isinstance(status, int) and not isinstance(status, bool)
+                 and low <= status <= high
++                and body_ok
+             )
+             detail.update({"status": status, "min": low, "max": high})
+         elif policy in ("write_verified", "append_verified"):
