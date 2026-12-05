@@ -212,6 +212,17 @@ force-pushed, dismissed or closed, and no permission or branch-protection settin
 
 * Evidence/probe/script commit: `c847b021bc7771627695f83d350c93a87963cce3`
 * Report commit: `8aa0092a49c7f9d33a8cef8e7146a833b75bb7db`
-* Review on PR #62 (candidate lineage): `<PR62_REVIEW_URL>`
-* Cross-reference updates: PR #54 `<PR54_REVIEW_URL>` · PR #30 `<PR30_REVIEW_URL>` · PR #31 `<PR31_REVIEW_URL>`
-* PR #44 description patched with the round-4 summary above the round-2 and round-1 records.
+* **Review on PR #62 (candidate lineage, full verdict):**
+  https://github.com/yashmitvats1-hash/Arion/pull/62#pullrequestreview-6202326743
+  (submitted 2026-12-05T10:23:06Z against head `8959ba233e3599e70ecf3f85a27967a2dc8a36ce`, which
+  shares `arion ad5e617d` / `tests 0beec2e5` with the measured tip `e0905fdc`)
+* **Cross-reference updates:**
+  * PR #54 `95bc87f5` — https://github.com/yashmitvats1-hash/Arion/pull/54#pullrequestreview-6202330340
+  * PR #30 `97d94d2c` — https://github.com/yashmitvats1-hash/Arion/pull/30#pullrequestreview-6202330436
+  * PR #31 `9ad860fa1b` (code ≡ measured `4346f1fa`) — https://github.com/yashmitvats1-hash/Arion/pull/31#pullrequestreview-6202330530
+* **PR #44 description** patched with the round-4 summary above the round-2 and round-1 records
+  (`gh api -X PATCH repos/yashmitvats1-hash/Arion/pulls/44`, 2026-12-05T10:24:20Z, body 26088 bytes).
+  PR #44 remains **open and unmerged**, head `90f29a471ba06a2253e3c18093abb742c3a522a6`.
+
+All four are `COMMENT` reviews: nothing was approved, merged, dismissed, rebased or force-pushed, and
+no permission or branch-protection setting was changed.
