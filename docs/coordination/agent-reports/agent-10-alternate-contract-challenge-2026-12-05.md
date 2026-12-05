@@ -361,3 +361,16 @@ the canonical semantic reference until C1–C7 are fixed.**
   (C4), missing conflict state (C5), RUNNING in-doubt (C6), unknown-capability
   recovery fencing (C7).
 - No production edits were made; this is report and evidence only.
+
+---
+
+## Publication record
+
+| Item | Value |
+| --- | --- |
+| Pull request | https://github.com/yashmitvats1-hash/Arion/pull/48 (report only — do not merge) |
+| PR comment (registry fallback) | https://github.com/yashmitvats1-hash/Arion/pull/48#issuecomment-7433782496 |
+| Registry entry (committed) | `docs/coordination/agent-evidence/agent-10/registry-entry-2026-12-05.md` |
+| Report commit | `90177c08b349f8a58e0ad283ef66cdb08dd76e4a` |
+| Issue #32 comment | **blocked**: `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (no issue-comment permission). Fallback used. |
+| Branch note | The session branch `arena/b976ac2b-arion` is fixed by the platform, so the PR head is not `agent-10/*`. The PR diff also carries earlier-round commits that are **not** part of this submission. |
