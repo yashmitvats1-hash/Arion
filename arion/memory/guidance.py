@@ -241,8 +241,19 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "completed":
-        # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
+        # FALSE-SUCCESS GUARD (central integration review, 2026-12-03):
+        # 'prefer' is evidence of EXECUTED, VERIFIED success. A completed
+        # task whose steps were ALL SKIPPED ran nothing - deriving 'prefer'
+        # from the first DECLARED resource would mint "prior success" for
+        # work that never executed, and that guidance becomes durable
+        # 'prefer' beliefs that future planning acts on. No succeeded step
+        # -> no useful signal (mirrors the 'recovered' handling).
+        succeeded = [s for s in episode.plan_summary
+                     if s.get("status") == "succeeded"]
         entry = _first_successful_resource(episode)
+        if entry is None and not succeeded:
+            return None
+        # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
         resource = entry.get("resource") if entry else _first_resource(episode)
         cap = entry.get("capability") if entry else cap
         act = entry.get("action") if entry else act

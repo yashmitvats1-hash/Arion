@@ -65,10 +65,43 @@ class DeterministicReflector:
             what_failed = "No step failures."
 
         if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
-            confidence = "high" if not failed else "medium"
+            succeeded_steps = [s for s in episode.plan_summary
+                               if s.get("status") == "succeeded"]
+            skipped_steps = [s for s in episode.plan_summary
+                             if s.get("status") == "skipped"]
+            if not succeeded_steps and skipped_steps:
+                # FALSE-SUCCESS GUARD (central integration review,
+                # 2026-12-03): the task reached terminal COMPLETED because
+                # skipped steps are terminal - but NOTHING executed and
+                # NOTHING was verified. The reflection is durable belief
+                # text that future planning acts on, so it must never claim
+                # success or recommend reuse for zero-execution work.
+                why = (
+                    f"Task {task_ref} for goal {goal!r} completed without "
+                    f"executing any step: {len(skipped_steps)} of "
+                    f"{len(episode.plan_summary)} step(s) were explicitly "
+                    "skipped per memory guidance."
+                )
+                lesson = f"Goal {goal!r} produced no executed, verified work."
+                recommendation = (
+                    "Do not treat this as evidence of success; confirm the "
+                    "goal's postconditions before reusing any plan for "
+                    "comparable goals."
+                )
+                confidence = "low"
+            else:
+                why = (
+                    "All planned steps succeeded and passed verification."
+                    if not skipped_steps
+                    else (
+                        f"{len(succeeded_steps)} step(s) succeeded and passed "
+                        f"verification; {len(skipped_steps)} step(s) were "
+                        "explicitly skipped (not executed)."
+                    )
+                )
+                lesson = f"Goal {goal!r} is achievable with the current capability set."
+                recommendation = "Reuse a similar plan for comparable goals."
+                confidence = "high" if not failed else "medium"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."
