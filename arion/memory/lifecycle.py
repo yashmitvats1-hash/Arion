@@ -14,58 +14,63 @@ from __future__ import annotations
 
 from typing import Any
 
-from arion.memory.models import Episode, EPISODE_OUTCOMES
+from arion.memory.models import Episode, EPISODE_OUTCOMES, NON_EXECUTION_FAILURE_CATEGORIES
 from arion.observability.events import AuditEvent
 from arion.resource_identifiers import present_resource
 from arion.state.models import PlanStep, StepStatus, Task, TaskStatus, new_id, utcnow
-from arion.state.outcome import (
-    denial_evidence,
-    StepOutcome,
-    TaskOutcome,
-    describe_unsatisfied,
-    step_outcome,
-    task_outcome,
-    verification_status,
-)
 
-# Denial evidence comes exclusively from step-correlated audit events
-# (arion.state.outcome.denial_evidence); error wording is never consulted.
+_DENY_MARKERS = ("not permitted", "outside boundary", "no resource boundary", "approval denied",
+                 "explicitly denied", "fail closed")
+
+
+def skipped_steps_of(task: Task) -> list[int]:
+    """Indices of steps that were deliberately NOT executed (memory guidance)."""
+    return [s.index for s in task.steps if s.status == StepStatus.SKIPPED]
+
+
+def unverifiable_steps_of(task: Task) -> list[int]:
+    """Indices of steps that reported success with NO verification policy.
+
+    The engine never produces these (it normalizes a policy for every step
+    before execution and fails closed on an unknown one), but rows loaded from
+    older storage or built by a caller can - and "executed" must never be
+    silently equated with "achieved" (ADR-060 D9).
+    """
+    return [
+        s.index for s in task.steps
+        if s.status == StepStatus.SUCCEEDED
+        and (s.verification is None or not s.verification.policy)
+    ]
 
 
 def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> str:
     """completed | failed | denied | recovered
-
-    Round 2.2: the episode outcome is derived from the CANONICAL task outcome
-    (arion.state.outcome), never from the coordination status alone. A task
-    that reached a terminal state without verified required work is "failed"
-    - it can never be recorded as "completed" - so the learning layer cannot
-    be fed a success that did not happen.
 
     'recovered' requires a genuine mid-execution resume: a task.resumed event
     whose checkpoint had begun executing steps (mid_execution=True). A
     plan-only checkpoint (the normal start-of-run boundary) is NOT an
     interruption - resuming from it is a plain completed run, so successful
     tasks still yield 'completed' episodes (and prefer guidance).
+
+    A COMPLETED task is a memory success only when the planned work actually
+    happened and was verified. A task that finished with a SKIPPED step (the
+    engine keeps the task terminal so the orchestrator always has a state)
+    or with an unverifiable success did not achieve its plan, so it is
+    recorded as 'failed' with a typed non-execution failure category. The
+    precise reason is preserved in `failures` / `verification`.
     """
-    # R3-G03: denial must be correlated to the step it refused, so the task
-    # verdict and the episode label are computed from the same evidence.
-    denial_steps = frozenset(
-        step.index for step in task.steps
-        if denial_evidence(events, step_index=step.index)
-    )
-    outcome = task_outcome(task, denial_steps=denial_steps)
-    if outcome is TaskOutcome.DENIED:
+    denials = [e for e in (events or []) if e.kind in ("permission.denied", "approval.denied")]
+    if denials and task.status == TaskStatus.FAILED:
         return "denied"
-    if outcome is not TaskOutcome.SUCCEEDED:
-        # Skipped/failed/unverifiable/in-doubt/not-run are all non-success.
-        # A denial recorded for a step that is not the reason for failure must
-        # not relabel the whole episode: the canonical task outcome decides.
-        return "failed"
     resumed = [e for e in (events or []) if e.kind == "task.resumed"]
     mid_execution = any(bool(e.detail.get("mid_execution")) for e in resumed)
-    if mid_execution:
-        return "recovered"
-    return "completed"
+    if task.status == TaskStatus.COMPLETED:
+        if skipped_steps_of(task) or unverifiable_steps_of(task):
+            return "failed"
+        if mid_execution:
+            return "recovered"
+        return "completed"
+    return "failed"
 
 
 def _importance_for(outcome: str) -> float:
@@ -86,13 +91,6 @@ def build_episode_from_task(
     """
     events = events or []
     outcome = episode_outcome_for(task, events)
-    # R3-G03: DENIED comes from step-correlated authoritative audit evidence,
-    # never from error wording. With no audit trail at all the canonical
-    # helpers fall back to their deprecated text path (legacy records only).
-    denial_steps = frozenset(
-        step.index for step in task.steps
-        if denial_evidence(events, step_index=step.index)
-    )
 
     plan_summary = [
         {
@@ -101,12 +99,6 @@ def build_episode_from_task(
             "capability": s.capability,
             "action": s.action,
             "status": s.status.value,
-            # Round 2.2: the canonical step outcome + required flag travel with
-            # the episode so downstream consumers (retrieval, guidance,
-            # reflection, red-team audits) can distinguish "attempted" from
-            # "executed" from "accomplished" without re-deriving policy.
-            "outcome": step_outcome(s, denied=_denied(s, denial_steps)).value,
-            "required": bool(getattr(s, "required", True)),
             "params_keys": sorted(s.params.keys()),  # keys only - never values
         }
         for s in task.steps
@@ -141,37 +133,20 @@ def build_episode_from_task(
     # that it did. `unverifiable` names the case the audit found most
     # dangerous - a capability returned successfully and nothing established
     # that the intended outcome occurred - so that "executed" can never again
-    # be silently equated with "achieved".
+    # be silently equated with "achieved". `skipped` names the steps that
+    # never ran at all.
     verification = {
-        # `passed` = executed AND verified. A skipped or denied step is never
-        # in here, which is why it can never mint success knowledge.
-        "passed": [s.index for s in task.steps
-                   if step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.SUCCEEDED],
-        "failed": [s.index for s in task.steps
-                   if step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.FAILED],
+        "passed": [s.index for s in task.steps if s.status == StepStatus.SUCCEEDED],
+        "failed": [s.index for s in task.steps if s.status == StepStatus.FAILED],
+        "skipped": skipped_steps_of(task),
         "policies": {
             str(s.index): (s.verification.policy if s.verification else None)
             for s in task.steps
         },
-        "unverifiable": [
-            s.index
-            for s in task.steps
-            if step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.UNVERIFIABLE
-        ],
-        # Round 2.2 canonical outcome truth, recorded durably for provenance.
-        "outcome": task_outcome(task, denial_steps=denial_steps).value,
-        "verification_status": verification_status(task, denial_steps=denial_steps),
-        "required": [s.index for s in task.steps if getattr(s, "required", True)],
-        "skipped_required": [
-            s.index for s in task.steps
-            if getattr(s, "required", True) and step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.SKIPPED
-        ],
-        "denied": [s.index for s in task.steps
-                   if step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.DENIED],
-        "in_doubt": [s.index for s in task.steps
-                     if step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.IN_DOUBT],
+        "unverifiable": unverifiable_steps_of(task),
     }
 
+    unverifiable = set(unverifiable_steps_of(task))
     failures: list[dict[str, Any]] = []
     for s in task.steps:
         if s.status == StepStatus.FAILED and s.error:
@@ -180,30 +155,29 @@ def build_episode_from_task(
                 "capability": s.capability,
                 "action": s.action,
                 "error": s.error[:500],
-                "category": _category_for(s, task, events, denial_steps=denial_steps),
-                "outcome": step_outcome(s, denied=_denied(s, denial_steps)).value,
+                "category": _category_for(s, task, events),
             })
-    # Round 2.2: required work that was deliberately never executed is a
-    # FAILURE OF THE OUTCOME (nothing was accomplished) even though no step
-    # "failed". Recording it keeps the refusal visible to provenance without
-    # pretending anything ran; `category=not_executed` tells the guidance
-    # layer that no execution evidence exists, so no permission belief may be
-    # derived from it.
-    for s in task.steps:
-        if (getattr(s, "required", True)
-                and step_outcome(s, denied=_denied(s, denial_steps)) is StepOutcome.SKIPPED
-                and not any(f.get("step") == s.index for f in failures)):
+        elif s.status == StepStatus.SKIPPED:
+            # The step was avoided, not tried: nothing was learned about the
+            # resource. Typed so guidance/beliefs never mistake it for a
+            # failure of the capability.
             failures.append({
                 "step": s.index,
                 "capability": s.capability,
                 "action": s.action,
-                "error": (s.skipped_reason or "required step not executed")[:500],
-                "category": "not_executed",
-                "outcome": StepOutcome.SKIPPED.value,
+                "error": (s.skipped_reason or "step was skipped")[:500],
+                "category": "skipped_work",
+            })
+        elif s.index in unverifiable:
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": "step reported success without a verification policy; outcome unconfirmed",
+                "category": "unverified",
             })
     if task.error and not failures:
-        failures.append({"step": None, "error": task.error[:500],
-                         "category": _category_for(None, task, events, denial_steps=denial_steps)})
+        failures.append({"step": None, "error": task.error[:500], "category": _category_for(None, task, events)})
 
     denials = [
         {
@@ -261,30 +235,8 @@ def build_episode_from_task(
     )
 
 
-def _denied(step: PlanStep, denial_steps) -> bool:
-    """Authoritative denial flag for one step (no evidence => not denied)."""
-    if denial_steps is None:
-        return False
-    return step.index in denial_steps
-
-
-def _category_for(step: PlanStep | None, task: Task, events: list[AuditEvent],
-                  denial_steps=None) -> str:
-    """Best-effort typed category from audit events (provider/schema/capability/execution).
-
-    Round 2.2: a denial is its own category. Recording it as ordinary
-    "execution" made an authorization refusal look like a capability defect,
-    which is the provenance error that let execution errors masquerade as
-    permission evidence.
-    """
-    # R3-G03: an authorization category requires step-correlated authoritative
-    # evidence. Error wording is never sufficient, even when no audit trail was
-    # supplied: an unproven denial is recorded as an ordinary execution failure.
-    if denial_steps:
-        if step is not None and step.index in denial_steps:
-            return "authorization"
-        if step is None and denial_evidence(events):
-            return "authorization"
+def _category_for(step: PlanStep | None, task: Task, events: list[AuditEvent]) -> str:
+    """Best-effort typed category from audit events (provider/schema/capability/execution)."""
     error_events = [e for e in events if e.kind == "error" and e.detail.get("category")]
     if error_events:
         return str(error_events[-1].detail["category"])

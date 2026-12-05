@@ -36,6 +36,18 @@ class CapabilityDeclarationError(ValueError):
     """
 
 
+# --- closed policy vocabularies (ADR-062 D2) -------------------------------
+#
+# These are the ONLY values the authorization and containment readers can
+# decide on. They are spelled out here rather than read back out of
+# ResourcePolicy because the taxonomy is a property of the DECLARATION
+# contract, not of one policy instance: a policy can deny a risk level or
+# require approval for it, but it can never invent a new level or make an
+# unknown one mean something.
+RISK_LEVELS: frozenset[str] = frozenset({"none", "low", "medium", "high"})
+SIDE_EFFECTS: frozenset[str] = frozenset({"none", "read_only", "mutating", "irreversible"})
+
+
 @dataclass(frozen=True)
 class ResourceRole:
     """One named resource slot of an action (ADR-061 D1).
@@ -226,6 +238,71 @@ class Capability(Protocol):
         ...
 
 
+class ActionDeclarationError(CapabilityDeclarationError):
+    """Raised when an ActionSpec carries a value outside a CLOSED taxonomy.
+
+    ADR-062 D2: the policy vocabulary is closed. A risk or side-effect value
+    outside it is not a default and not a new level - it is a declaration the
+    authorization and containment readers cannot decide, so it is refused.
+    """
+
+
+def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+    """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+
+    The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+    by exact membership, and containment (mutation lock, durable mutation
+    intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+    ``is_mutating``. An unknown value therefore falls through every gate:
+    ``risk="critical"`` matches neither set and executes with no approval, and
+    ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+    no mutation lock. Both were reproduced (issue #22 F11).
+
+    Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+    with an unknown value never becomes visible to authorization, planning,
+    containment or the CLI. Use ``validate_action_declaration`` directly for
+    an ActionSpec that is constructed outside a registry.
+    """
+    if not isinstance(spec, ActionSpec):
+        return  # the caller's own isinstance check reports this
+
+    where = f"action {spec.name!r}"
+    if capability is not None:
+        where = f"capability {capability!r} {where}"
+
+    if spec.risk not in RISK_LEVELS:
+        raise ActionDeclarationError(
+            f"{where} declares risk={spec.risk!r}, which is outside the closed "
+            f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+            f"membership in risk_deny/risk_approve, so an unknown level would "
+            f"match neither and run with no decision (ADR-062 D2)."
+        )
+    if spec.side_effects not in SIDE_EFFECTS:
+        raise ActionDeclarationError(
+            f"{where} declares side_effects={spec.side_effects!r}, which is "
+            f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+            f"Containment reads this value through is_mutating(), so an unknown "
+            f"value would skip the mutation lock and the durable mutation "
+            f"intent (ADR-062 D2)."
+        )
+    if not isinstance(spec.reversible, bool):
+        raise ActionDeclarationError(
+            f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+            f"read as truthy by every gate that tests it (ADR-062 D2)."
+        )
+    if not isinstance(spec.idempotent, bool):
+        raise ActionDeclarationError(
+            f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+            f"read as truthy by every gate that tests it (ADR-062 D2)."
+        )
+    if not isinstance(spec.retry_safe, bool):
+        raise ActionDeclarationError(
+            f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+            f"read as truthy by every gate that tests it, so a partial effect "
+            f"could be retried (ADR-062 D2)."
+        )
+
+
 def validate_capability_declaration(capability: Any) -> None:
     """Fail closed on a capability the boundary could not govern (ADR-062 D1).
 
@@ -325,6 +402,9 @@ def validate_capability_declaration(capability: Any) -> None:
                 f"source of truth and an action without one cannot be decided "
                 f"(fail closed)"
             )
+        # ADR-062 D2: the policy vocabulary is closed - an unknown risk or
+        # side-effect value is refused before the capability becomes visible.
+        validate_action_declaration(action, capability=name)
 
 
 class CapabilityRegistry:
@@ -385,6 +465,18 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
     "schema_keys",
     "write_verified",
     "append_verified",
+    "http_status_ok",
+})
+
+# Policies that encode a SUCCESS CONDITION of the action's effect, not just
+# the shape of its result.  A registry default in this set outranks whatever a
+# plan proposed - for READ-ONLY actions too (issue #22 F04): shape-only
+# verification ("status" and "body" keys are present) would accept an HTTP 500
+# as a successful fetch.
+SEMANTIC_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "write_verified",
+    "append_verified",
+    "http_status_ok",
 })
 
 # The historical rehydration default (`PlanStep.from_dict`). Retained for
@@ -394,7 +486,16 @@ HISTORICAL_DEFAULT_POLICY = "non_empty"
 
 
 def is_mutating(spec: ActionSpec) -> bool:
-    """Whether an action changes the world (ADR-006 side-effect taxonomy)."""
+    """Whether an action changes the world (ADR-006 side-effect taxonomy).
+
+    Fail closed: the registry only admits ``side_effects`` values from
+    ``SIDE_EFFECTS`` (ADR-062 D2), so the membership test below is exhaustive
+    for any registered action. An ActionSpec built OUTSIDE a registry is not
+    covered by that guarantee, so an unknown value is treated as mutating
+    rather than silently as read-only.
+    """
+    if spec.side_effects not in SIDE_EFFECTS:
+        return True
     return spec.side_effects in ("mutating", "irreversible")
 
 
@@ -443,6 +544,13 @@ def resolve_verification_policy(
     req_policy = getattr(requested, "policy", None) if requested is not None else None
     req_args = dict(getattr(requested, "args", {}) or {}) if requested is not None else {}
     req_missing = not isinstance(req_policy, str) or not req_policy
+
+    if default_policy in SEMANTIC_VERIFICATION_POLICIES:
+        # F04: a semantic success condition declared by the registry cannot be
+        # weakened - or replaced - by a plan, for read-only actions as well.
+        # `schema_keys` on an HTTP result only proves the response was
+        # parsed, not that the fetch succeeded.
+        return default_policy, default_args, "registry"
 
     if not is_mutating(spec):
         # Read-only: the historical model is untouched. An unknown policy is

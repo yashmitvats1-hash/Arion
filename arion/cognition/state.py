@@ -72,42 +72,7 @@ class CognitiveState:
         b.source = canonical.source
         b.created_at = canonical.created_at
         b.updated_at = canonical.updated_at
-        # Round 2.2 reconciliation: the store guarantees one active revision
-        # per (category, statement); this guarantees one active CLAIM per
-        # SUBJECT. An older contradictory belief about the same
-        # capability/action/resource is superseded (history retained), so the
-        # active belief set can never assert both "achievable" and "not
-        # permitted" for the same thing, and later verified evidence replaces
-        # a stale claim instead of accumulating beside it.
-        self._reconcile_subject(b)
         return result.created
-
-    def _reconcile_subject(self, belief: Belief) -> list[str]:
-        """Supersede older ACTIVE beliefs making a different claim about the
-        same subject. Returns the superseded belief ids."""
-        from arion.cognition.deriver import subject_of
-
-        subject = subject_of(belief)
-        if not subject:
-            return []
-        superseded: list[str] = []
-        try:
-            active = self.cognition.list_beliefs(limit=1000)
-        except Exception:
-            return []
-        for other in active:
-            if other.belief_id == belief.belief_id:
-                continue
-            if subject_of(other) != subject:
-                continue
-            if other.statement == belief.statement:
-                continue
-            try:
-                self.cognition.supersede_belief(other.belief_id)
-                superseded.append(other.belief_id)
-            except Exception:
-                continue
-        return superseded
 
     # Backwards-compatible alias for the previous private seam.
     _persist_belief = persist_belief

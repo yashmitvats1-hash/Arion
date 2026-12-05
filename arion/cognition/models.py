@@ -25,11 +25,7 @@ from arion.state.models import new_id, utcnow
 BELIEF_CATEGORIES = ("semantic", "procedural", "preference", "environment")
 BELIEF_SOURCES = ("deterministic", "model")
 PROVENANCE_KEYS = frozenset({"episode_ids", "reflection_ids", "guidance_ids",
-                             "consolidation_ids",
-                             # round 2.2: canonical identity of WHAT the
-                             # belief is about, so contradiction/supersession
-                             # is decided on subjects, not on English text.
-                             "subject_keys"})
+                             "consolidation_ids"})
 STATEMENT_MAX = 600
 
 

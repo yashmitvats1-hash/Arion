@@ -223,13 +223,17 @@ def test_two_goals_execute_concurrently(tmp_path):
                max_concurrency=2, read_cap=read_cap)
     g1 = _submit(env, "goal one")
     g2 = _submit(env, "goal two")
-    t0 = time.monotonic()
     results = env.engine.run_goals([g1, g2])
-    elapsed = time.monotonic() - t0
     assert results[g1].status == GoalStatus.COMPLETED
     assert results[g2].status == GoalStatus.COMPLETED
+    # Concurrency is proven by EVIDENCE, not by a stopwatch (issue #22, item 6).
+    # The 2-party barrier releases only when both reads are inside execute()
+    # at the same moment; a serialized run breaks it (5 s timeout) and the step
+    # fails, so the COMPLETED assertions above already require real overlap.
+    # max_active records the observed overlap directly.  The previous
+    # `elapsed < 0.45` wall-clock threshold was redundant and flaked under
+    # load (observed 0.528 s with overlap still proven).
     assert read_cap.max_active >= 2  # both read steps overlapped
-    assert elapsed < 0.45, f"elapsed {elapsed} not materially below serial"
     env.engine.storage.close()
 
 

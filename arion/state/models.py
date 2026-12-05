@@ -88,7 +88,7 @@ class StepStatus(str, Enum):
 class VerificationPolicy:
     """How the orchestrator decides a step's observation is acceptable."""
 
-    policy: str  # one of: non_empty | exists | schema_keys
+    policy: str  # non_empty | schema_keys | write_verified | append_verified | http_status_ok
     args: dict[str, Any] = field(default_factory=dict)
 
 
@@ -107,12 +107,6 @@ class PlanStep:
     result: dict[str, Any] | None = None
     error: str | None = None
     depends_on: list[int] = field(default_factory=list)  # indices of prerequisite steps
-    # Round 2.2 canonical outcome contract: a step is REQUIRED unless the plan
-    # explicitly marks it optional. Required work is what the task's
-    # postcondition depends on, so it must execute AND verify before the task
-    # (or the goal) may be reported successful. Default-required is the
-    # fail-closed choice: an unknown step counts AGAINST completion.
-    required: bool = True
     guidance: list[dict[str, Any]] = field(default_factory=list)  # memory-driven transformation provenance (informational)
     skipped_reason: str | None = None  # why this step was deliberately skipped (guidance)
     # ADR-060 D5: True when this step was rehydrated from a stored plan that
@@ -145,10 +139,6 @@ class PlanStep:
             d["guidance"] = self.guidance
         if self.skipped_reason:
             d["skipped_reason"] = self.skipped_reason
-        # Serialized only when OPTIONAL so every existing required-step
-        # snapshot stays byte-identical; absent means required (fail closed).
-        if not self.required:
-            d["required"] = False
         return d
 
     @classmethod
@@ -176,7 +166,6 @@ class PlanStep:
             depends_on=list(d.get("depends_on", []) or []),
             guidance=list(d.get("guidance", []) or []),
             skipped_reason=d.get("skipped_reason"),
-            required=bool(d.get("required", True)),
         )
 
 

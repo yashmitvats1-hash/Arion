@@ -1,0 +1,149 @@
+Central integration round — false-success evidence (2026-12-04)
+Branch: arena/851b650e-arion
+Pre-fix tree: 9589780 (extracted with `git archive 9589780` into a scratch
+directory; `import arion` resolved to the scratch copy, printed below)
+Fixed tree: this branch, working tree at the time of the run
+
+Question: can Arion incorrectly believe it completed a task, retain that
+belief, and base future decisions on it?
+
+Answer: yes, on the pre-fix tree, through two independent paths. Both are
+closed on this branch and pinned by tests/test_false_success_memory_invariant.py
+(28 tests).
+
+=====================================================================
+1. PATH A — memory: a task with a SKIPPED step was recorded as success
+=====================================================================
+Scenario (real engine, `arion.bootstrap.build_engine`, offline):
+  goal "read notes.txt" with notes.txt absent.
+  cycle 1: the read fails.
+  cycle 2: memory guidance skips the read; F03 blocks the GOAL.
+
+PRE-FIX (9589780) — verbatim probe output
+  goal: blocked blockers: ['work_skipped']
+  tasks: [('failed', ['failed']), ('completed', ['skipped'])]
+  EPISODE task_3725eaf63cb0 outcome= completed resources= [('notes.txt', 'skipped')]
+  EPISODE task_f5e718f27ea2 outcome= failed resources= [('notes.txt', 'failed')]
+  REFLECTION ep_58b1b1458b48 | why: All planned steps succeeded and passed verification. | lesson: Goal 'read notes.txt' is achievable with the current capability set. | rec: Reuse a similar plan for comparable goals. | conf: high
+  REFLECTION ep_8ca90594b2ca | why: Step(s) failed during execution. Categories: ['execution']. | lesson: Goal 'read notes.txt' failed and may need a different plan, capability, or authorization. | rec: Retry with adjusted parameters or a different approach; verify prerequisites first. | conf: medium
+  GUIDANCE avoid filesystem.read read notes.txt | prior failure (execution): not a file: 'notes.txt' | strategy: alternative_action
+  GUIDANCE prefer filesystem.read read notes.txt | prior success | strategy: None
+  BELIEF procedural | Goal 'read notes.txt' is achievable with the current capability set. | conf 0.9
+  BELIEF semantic | filesystem.read/read on 'notes.txt' is achievable | conf 0.675
+  BELIEF procedural | Goal 'read notes.txt' failed and may need a different plan, capability, or authorization. | conf 0.7
+  BELIEF semantic | filesystem.read/read on 'notes.txt' is not permitted by current policy | conf 0.595
+
+  => The skipped read is stored as a COMPLETED episode, a reflection that
+     says "All planned steps succeeded and passed verification", `prefer`
+     guidance ("prior success") and an "achievable" belief — for a resource
+     that was never read.
+
+Decision-level reach of the false belief on the pre-fix tree
+  (`StrategySelector().select(goal, beliefs, env, guidance=[])` with the two
+  beliefs above)
+  'read notes.txt'              -> direct
+  'read the notes file'         -> direct
+  'what is on notes.txt'        -> capability_verified | a prior belief confirms the approach is achievable
+  'summarize what is achievable' -> capability_verified | a prior belief confirms the approach is achievable
+  => the strategy flips only when the crude whitespace-token matcher
+     (`_goal_related`) fires; the belief is retained regardless.
+
+FIXED — verbatim probe output
+  goal: blocked blockers: ['work_skipped']
+  tasks: [('failed', ['failed']), ('completed', ['skipped'])]
+  EPISODE task_a25fe7554570 outcome= failed resources= [('notes.txt', 'skipped')]
+  EPISODE task_11c15b19e44b outcome= failed resources= [('notes.txt', 'failed')]
+  REFLECTION ep_d130c85f81c7 | why: Planned work did not happen or was not established: skipped_work. | lesson: Goal 'read notes.txt' was not achieved: the task ended with skipped_work work. | rec: Re-plan the skipped or unverified steps before relying on this goal's outcome. | conf: medium
+  GUIDANCE avoid filesystem.read read notes.txt | prior failure (execution): not a file: 'notes.txt' | strategy: alternative_action
+  BELIEF procedural | Goal 'read notes.txt' was not achieved: the task ended with skipped_work work. | conf 0.7
+  BELIEF procedural | Goal 'read notes.txt' failed and may need a different plan, capability, or authorization. | conf 0.7
+  BELIEF semantic | filesystem.read/read on 'notes.txt' is not permitted by current policy | conf 0.595
+  => no `prefer`, no "achievable" belief for the skipped resource.
+
+=====================================================================
+2. PATH B — plan transformation: a goal completed by doing OTHER work
+=====================================================================
+Mechanism: `apply_guidance_to_steps` substituted a step whose resource the
+goal explicitly named with other work (another resource, or another action);
+the progress evaluator is plan-relative, so the goal then COMPLETED.
+
+PRE-FIX, with only LEGITIMATE memory (a real prior success of `list .`):
+  A: completed                                  (task: list ".")
+  B cycle1: active
+  B cycle2: completed | tasks: [('failed', [('read', 'notes.txt', 'failed')]), ('completed', [('list', '.', 'succeeded')])]
+  executed: [('step_0', ['action', 'capability', 'entries', 'path'])]
+  EP read notes.txt completed [('list', '.', 'succeeded')]
+  EP read notes.txt failed [('read', 'notes.txt', 'failed')]
+  EP list the repository completed [('list', '.', 'succeeded')]
+  => goal "read notes.txt" COMPLETED; notes.txt was never read; memory now
+     holds an episode "read notes.txt" -> completed.
+
+The same path made a demo check pass for the wrong reason: on the pre-fix
+tree, scripts/demo_goal_replan.py Phase 5 reported
+  DEBUG after: status completed | last task completed [('list', '.', 'succeeded')]
+  DEBUG executed events: [('step_0', ['action', 'capability', 'entries', 'path'])]
+for the goal "read notes.txt".
+
+FIXED:
+  B cycle2: blocked | tasks: [('failed', [('read', 'notes.txt', 'failed')]), ('completed', [('read', 'notes.txt', 'skipped')])]
+  executed: []
+  EP read notes.txt failed [('read', 'notes.txt', 'skipped')]
+
+=====================================================================
+3. Red / green check of the invariant file
+=====================================================================
+Command (both trees):
+  .venv/bin/python -m pytest tests/test_false_success_memory_invariant.py -p no:cacheprovider
+
+Pre-fix tree 9589780 (scratch copy of the pre-fix `arion` package):
+  16 failed, 12 passed in 1.63s
+  FAILED test_completed_task_with_a_skipped_step_is_not_a_completed_episode
+  FAILED test_completed_task_with_an_unverified_success_is_not_a_completed_episode
+  FAILED test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode
+  FAILED test_skipped_step_is_recorded_as_a_typed_failure_not_as_success
+  FAILED test_unverified_success_is_recorded_as_a_typed_failure
+  FAILED test_skipped_work_yields_no_guidance
+  FAILED test_unverified_work_yields_no_guidance
+  FAILED test_skipped_work_reflection_does_not_claim_success
+  FAILED test_skipped_work_never_becomes_success_or_knowledge
+  FAILED test_skipped_work_knowledge_does_not_survive_a_restart
+  FAILED test_catch_up_learning_does_not_mint_a_success_episode
+  FAILED test_real_verified_success_still_becomes_prefer_and_achievable
+  FAILED test_explicitly_named_resource_is_never_resource_substituted
+  FAILED test_explicitly_named_resource_is_never_action_substituted
+  FAILED test_substitution_still_applies_when_the_goal_does_not_name_the_resource
+  FAILED test_goal_naming_a_resource_never_completes_by_doing_other_work
+
+  Notes: `test_real_verified_success_still_becomes_prefer_and_achievable` is
+  the positive control and fails pre-fix only on the new
+  `verification["skipped"]` key. `test_substitution_still_applies_...` is a
+  no-regression guard and fails pre-fix only because the pre-fix
+  `apply_guidance_to_steps` has no `goal_description` parameter. The other
+  14 failures are defect evidence.
+
+Fixed tree:
+  28 passed in 1.39s
+
+=====================================================================
+4. Whole-branch results on the fixed tree
+=====================================================================
+  .venv/bin/python -m pytest -ra -p no:cacheprovider
+    2602 passed, 3 skipped in 226.12s (0:03:46)   EXIT=0
+    (0 failed, 0 errors, 0 xfailed)
+
+  .venv/bin/python scripts/audit_issue18_repro.py      exit 1 (by convention)
+    12 cases, 0 reproduced
+  .venv/bin/python scripts/audit_issue18_controls.py   exit 0
+    10 controls, 10 rejected
+  21 demo scripts (timeout 180 s each)                21 exit 0
+
+  Boundary-focused selection (verification / approval / redirect / authz /
+  guidance / cognition / learning authority + the new invariant file):
+    218 passed
+
+One existing assertion was changed on purpose:
+  tests/test_step_skipped.py::test_skipped_steps_persist_in_memory_provenance
+  asserted `ep.outcome == "completed"` for a task with a skipped step; it now
+  asserts the corrected semantics (`failed` + `verification["skipped"] == [0]`
+  + a `skipped_work` failure entry). The property the test exists for (skipped
+  steps persist with provenance) is unchanged.

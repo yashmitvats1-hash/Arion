@@ -327,46 +327,6 @@ def build_parser() -> argparse.ArgumentParser:
     sched_watch.add_argument("--limit", type=int, default=50, help="max events to show (bounded; default 50)")
     sched_watch.add_argument("--follow", action="store_true", help="bounded polling mode (Ctrl-C to stop); read-only, no registration/heartbeat")
 
-    # Autonomous initiative (ADR-064, Agent 6): propose/rank/promote/run
-    # bounded work from user-approved goals. Coordination, never auth.
-    init = sub.add_parser("initiative", help="autonomous initiative backlog (ADR-064)")
-    init.add_argument("--db", default=None, dest="db_initiative", help=argparse.SUPPRESS)
-    init_sub = init.add_subparsers(dest="initiative_command", required=True)
-    init_list = init_sub.add_parser("list", help="list initiative candidates", parents=[common, common_memory])
-    init_list.add_argument("--status", default=None)
-    init_list.add_argument("--goal", default=None)
-    init_propose = init_sub.add_parser("propose", help="propose a candidate for an approved goal", parents=[common, common_memory])
-    init_propose.add_argument("goal_id")
-    init_propose.add_argument("description")
-    init_propose.add_argument("--usefulness", type=float, default=0.5)
-    init_propose.add_argument("--urgency", type=float, default=0.5)
-    init_propose.add_argument("--risk", type=float, default=0.5)
-    init_propose.add_argument("--cost", type=float, default=0.5)
-    init_propose.add_argument("--confidence", type=float, default=0.5)
-    init_rank = init_sub.add_parser("rank", help="rank one candidate", parents=[common, common_memory])
-    init_rank.add_argument("candidate_id")
-    init_promote = init_sub.add_parser("promote", help="human-promote a candidate to queued", parents=[common, common_memory])
-    init_promote.add_argument("candidate_id")
-    init_promote.add_argument("--actor", default="cli-operator")
-    init_drop = init_sub.add_parser("drop", help="drop a candidate", parents=[common, common_memory])
-    init_drop.add_argument("candidate_id")
-    init_sessions = init_sub.add_parser("sessions", help="list initiative sessions", parents=[common, common_memory])
-    init_run = init_sub.add_parser("run-session", help="run one bounded autonomous session (L1 read-only by default)", parents=[common, common_memory])
-    init_run.add_argument("--level", default="L1", choices=["L0", "L1", "L2", "L3"])
-    init_detect = init_sub.add_parser("detect", help="scan for opportunities (read-only)", parents=[common, common_memory])
-
-    # Persistent identity and continuity (ADR-065, Agent 7).
-    ident = sub.add_parser("identity", help="persistent identity and continuity (ADR-065)")
-    ident.add_argument("--db", default=None, dest="db_identity", help=argparse.SUPPRESS)
-    ident_sub = ident.add_subparsers(dest="identity_command", required=True)
-    ident_show = ident_sub.add_parser("show", help="show the identity manifest", parents=[common, common_memory])
-    ident_verify = ident_sub.add_parser("verify", help="verify integrity + continuity chain", parents=[common, common_memory])
-    ident_boot = ident_sub.add_parser("boot", help="record a boot + run restart recovery", parents=[common, common_memory])
-    ident_backup = ident_sub.add_parser("backup", help="create a consistent backup", parents=[common, common_memory])
-    ident_backup.add_argument("--dest", default="arion_data/backups")
-    ident_backups = ident_sub.add_parser("backups", help="list backup records", parents=[common, common_memory])
-    ident_continuity = ident_sub.add_parser("continuity", help="list continuity records", parents=[common, common_memory])
-
     return parser
 
 
@@ -377,7 +337,6 @@ def main(argv: list[str] | None = None) -> int:
                or getattr(args, "db_cog", None) or getattr(args, "db_goals", None)
                or getattr(args, "db_approvals", None) or getattr(args, "db_recovery", None)
                or getattr(args, "db_locks", None) or getattr(args, "db_scheduler", None)
-               or getattr(args, "db_initiative", None) or getattr(args, "db_identity", None)
                or str(root / "arion_data" / "arion.db"))
 
     engine = build_engine(
@@ -456,147 +415,8 @@ def _dispatch_command(args, engine: ArionEngine) -> int:
         return _locks_command(args, engine)
     elif args.command == "scheduler":
         return _scheduler_command(args, engine)
-    elif args.command == "initiative":
-        return _initiative_command(args, engine)
-    elif args.command == "identity":
-        return _identity_command(args, engine)
 
     return 0
-
-
-def _initiative_command(args, engine) -> int:
-    """arion initiative list|propose|rank|promote|drop|sessions|run-session|detect (ADR-064)."""
-    from arion.initiative.backlog import InitiativeBacklog
-    from arion.initiative.detector import OpportunityDetector
-    from arion.initiative.models import AutonomyLevel
-    from arion.initiative.policy import AutonomyPolicy
-    from arion.initiative.scheduler import AutonomousSessionScheduler
-    from arion.initiative.store import InitiativeStore
-
-    db_path = engine.storage.db_path if hasattr(engine.storage, "db_path") else None
-    store = InitiativeStore(db_path) if db_path else None
-    if store is None:
-        print("initiative store unavailable (no db path)")
-        return 1
-    try:
-        level_map = {"L0": AutonomyLevel.L0_SUPERVISED, "L1": AutonomyLevel.L1_READ_ONLY,
-                     "L2": AutonomyLevel.L2_ASSISTED, "L3": AutonomyLevel.L3_BOUNDED}
-        policy = AutonomyPolicy(level=level_map.get(getattr(args, "level", "L1"),
-                                                   AutonomyLevel.L1_READ_ONLY))
-        backlog = InitiativeBacklog(store, policy=policy, events=engine.events)
-        if args.initiative_command == "list":
-            for cand in store.list_candidates(status=args.status, goal_id=args.goal):
-                print(f"{cand.candidate_id}  {cand.status.value:<12} "
-                      f"score={cand.score if cand.score is not None else '-'} "
-                      f"goal={cand.goal_id} {cand.description[:60]}")
-        elif args.initiative_command == "propose":
-            try:
-                cand = backlog.propose(
-                    description=args.description, goal_id=args.goal_id,
-                    usefulness=args.usefulness, urgency=args.urgency, risk=args.risk,
-                    cost=args.cost, confidence=args.confidence)
-                print(f"proposed {cand.candidate_id} fingerprint={cand.fingerprint}")
-            except Exception as exc:
-                print(f"propose refused: {exc}")
-                return 1
-        elif args.initiative_command == "rank":
-            try:
-                result = backlog.rank_candidate(args.candidate_id)
-                print(f"score={result['score']} promotable={result['promotable']}")
-            except Exception as exc:
-                print(f"rank failed: {exc}")
-                return 1
-        elif args.initiative_command == "promote":
-            try:
-                cand = backlog.promote_human(args.candidate_id, actor=args.actor)
-                print(f"promoted {cand.candidate_id} -> {cand.status.value}")
-            except Exception as exc:
-                print(f"promote failed: {exc}")
-                return 1
-        elif args.initiative_command == "drop":
-            try:
-                cand = backlog.drop(args.candidate_id)
-                print(f"dropped {cand.candidate_id}")
-            except Exception as exc:
-                print(f"drop failed: {exc}")
-                return 1
-        elif args.initiative_command == "sessions":
-            for sess in store.list_sessions():
-                print(f"{sess['session_id']}  {sess['status']:<12} "
-                      f"tasks={sess['tasks_run']} started={sess['started_at']}")
-        elif args.initiative_command == "run-session":
-            scheduler = AutonomousSessionScheduler(store, policy, events=engine.events)
-            result = scheduler.run_session(executor=lambda gid: engine.run_goal(gid))
-            print(f"session: {result}")
-            if not result.get("ran"):
-                return 1
-        elif args.initiative_command == "detect":
-            detector = OpportunityDetector()
-            goals = engine.goal_manager.list_goals() if engine.goal_manager else []
-            tasks = engine.storage.list_tasks()
-            opps = detector.scan_all(goals, tasks, backlog_count=store.count_live())
-            for opp in opps:
-                print(f"{opp.opportunity_id}  {opp.kind:<20} goal={opp.goal_id} {opp.summary[:80]}")
-            if not opps:
-                print("no opportunities detected")
-        return 0
-    finally:
-        store.close()
-
-
-def _identity_command(args, engine) -> int:
-    """arion identity show|verify|boot|backup|backups|continuity (ADR-065)."""
-    from arion.identity.backup import BackupManager
-    from arion.identity.continuity import ContinuityManager
-    from arion.identity.store import IdentityStore
-
-    db_path = engine.storage.db_path if hasattr(engine.storage, "db_path") else None
-    if db_path is None:
-        print("identity store unavailable (no db path)")
-        return 1
-    store = IdentityStore(db_path)
-    try:
-        caps = sorted(engine.registry.list()) if hasattr(engine.registry, "list") else []
-        manager = ContinuityManager(store, storage=engine.storage, events=engine.events,
-                                    capability_names=caps)
-        if args.identity_command == "show":
-            manifest, created = store.load_or_create_manifest(capability_names=caps)
-            print(f"instance_id: {manifest.instance_id}")
-            print(f"manifest_hash: {manifest.manifest_hash()}")
-            print(f"schema_version: {manifest.schema_version} created={created}")
-            print(f"continuity_head: {manifest.continuity_head[:16]}...")
-        elif args.identity_command == "verify":
-            report = manager.verify_integrity()
-            print(f"integrity: {report.status}")
-            for key, value in report.checks.items():
-                print(f"  {key}: {value}")
-            for gap in report.gaps:
-                print(f"  GAP: {gap}")
-            if report.status == "fail":
-                return 1
-        elif args.identity_command == "boot":
-            try:
-                report = manager.startup_recovery()
-                print(f"boot {report.boot_id} instance={report.instance_id} "
-                      f"integrity={report.integrity.status} reconciled={report.reconciled}")
-            except Exception as exc:
-                print(f"recovery refused: {exc}")
-                return 1
-        elif args.identity_command == "backup":
-            backups = BackupManager(store, db_path)
-            record = backups.create_backup(args.dest)
-            print(f"backup {record['backup_id']} hash={record['db_hash'][:16]}... path={record['path']}")
-        elif args.identity_command == "backups":
-            for rec in store.list_backups():
-                print(f"{rec['backup_id']}  schema={rec['schema_version']} "
-                      f"hash={rec['db_hash'][:16]}... {rec['created_at']}")
-        elif args.identity_command == "continuity":
-            for rec in store.list_continuity():
-                print(f"{rec['created_at']}  {rec['kind']:<16} {rec['record_id']} "
-                      f"hash={rec['record_hash'][:16]}...")
-        return 0
-    finally:
-        store.close()
 
 
 def _scheduler_command(args, engine) -> int:

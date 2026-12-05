@@ -1,0 +1,205 @@
+diff --git a/scripts/audit_issue18_controls.py b/scripts/audit_issue18_controls.py
+index edd8b57..cde6230 100644
+--- a/scripts/audit_issue18_controls.py
++++ b/scripts/audit_issue18_controls.py
+@@ -103,6 +103,13 @@ def tool_output_oversize():
+     return _rejected(lambda: normalize_observation({"x": "y" * 100}, max_bytes=50), ObservationContractError)
+ 
+ 
++def tool_output_non_finite():
++    """F12: NaN/Infinity are not finite JSON and must never be normalized."""
++    return all(_rejected(lambda value=value: normalize_observation(value), ObservationContractError)
++               for value in ({"x": float("nan")}, {"x": float("inf")},
++                             {"x": [float("-inf")]}, {"x": {"y": float("nan")}}))
++
++
+ CONTROLS = {
+     "model_forbidden_authority_field": model_forbidden_authority_field,
+     "model_extra_param": model_extra_param,
+@@ -113,6 +120,7 @@ CONTROLS = {
+     "tool_output_non_string_key": tool_output_non_string_key,
+     "tool_output_cyclic": tool_output_cyclic,
+     "tool_output_oversize": tool_output_oversize,
++    "tool_output_non_finite": tool_output_non_finite,
+ }
+ 
+ 
+diff --git a/scripts/audit_issue18_repro.py b/scripts/audit_issue18_repro.py
+index c30d31d..954a403 100644
+--- a/scripts/audit_issue18_repro.py
++++ b/scripts/audit_issue18_repro.py
+@@ -256,10 +256,14 @@ def approval_payload_swap(root):
+     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
+         final = engine.run_goal(goal.id)
+         req = engine.approval_store.get_request(req.approval_id)
++        target = root / "sandbox" / "notes.txt"
++        # after a fix the substituted payload is never written: the file may
++        # not exist at all, which is itself the desired outcome.
++        content = target.read_text(encoding="utf-8") if target.exists() else None
+         return {
+-            "reproduced": _status(final.status) == "completed" and (root / "sandbox" / "notes.txt").read_text() == "SUBSTITUTED_PAYLOAD",
++            "reproduced": _status(final.status) == "completed" and content == "SUBSTITUTED_PAYLOAD",
+             "goal_status": _status(final.status),
+-            "file_content": (root / "sandbox" / "notes.txt").read_text(),
++            "file_content": content,
+             "fingerprint_unchanged": before == req.fingerprint,
+             "approval_params_keys": req.params_keys,
+             "approval_count": len(engine.approval_store.list_requests()),
+@@ -281,7 +285,8 @@ def redirect_allowlist_mismatch(root):
+             "reproduced": _status(final.status) == "completed" and f"{b}/data" in transport.calls,
+             "goal_status": _status(final.status), "requests": transport.calls,
+             "direct_b_allowed_by_policy": engine.policy.boundaries["url"].allows(f"{b}/data"),
+-            "body": task.steps[0].result.get("body"),
++            # after a fix the step fails and carries no result
++            "body": (task.steps[0].result or {}).get("body"),
+         }
+ 
+ 
+@@ -426,24 +431,42 @@ def declaration_taxonomy_fail_open(root):
+                          scope="filesystem:write", params={"path": "risk.txt"}, verification=VerificationPolicy("non_empty"))
+     side_step = PlanStep(index=0, intent="unknown side effect", capability="probe.unknown_side_effect", action="write",
+                          scope="filesystem:read", params={"path": "side.txt"}, verification=VerificationPolicy("non_empty"))
+-    with closing(_build(root, planner=FixedPlanner([risk_step], {"probe.unknown_risk"}),
+-                        policy=_policy(write=True), approval=PendingApprovalHandler())) as engine:
+-        engine.registry.register(UnknownRiskWrite(sandbox))
+-        goal = engine.submit_goal("unknown risk probe")
+-        final = engine.run_goal(goal.id)
+-        risk_completed = _status(final.status) == "completed" and (sandbox / "risk.txt").exists()
+-        risk_approvals = len(engine.approval_store.list_requests())
+-    with closing(_build(root, planner=FixedPlanner([side_step], {"probe.unknown_side_effect"}))) as engine:
+-        engine.registry.register(UnknownSideEffectWrite(sandbox))
+-        goal = engine.submit_goal("unknown side effect probe")
+-        final = engine.run_goal(goal.id)
+-        task = _task(engine, goal.id)
+-        side_completed = _status(final.status) == "completed" and (sandbox / "side.txt").exists()
+-        mutation_events = sum(e.kind == "mutation.attempted" for e in engine.storage.list_events(task.id))
++
++    def attempt(step, capability_name, capability, policy_kwargs):
++        """Register the probe and run it; after a fix registration is refused."""
++        engine = _build(root, planner=FixedPlanner([step], {capability_name}),
++                        policy=_policy(**policy_kwargs), approval=PendingApprovalHandler())
++        with closing(engine):
++            try:
++                engine.registry.register(capability)
++                registered = True
++            except Exception as exc:  # a closed taxonomy refuses the declaration
++                return {"registered": False, "refusal": type(exc).__name__,
++                        "reason": str(exc), "completed": False,
++                        "file_written": False, "approvals": 0, "mutation_events": 0}
++            goal = engine.submit_goal(f"{capability_name} probe")
++            final = engine.run_goal(goal.id)
++            task = _task(engine, goal.id)
++            return {
++                "registered": registered,
++                "completed": _status(final.status) == "completed",
++                "file_written": (sandbox / step.params["path"]).exists(),
++                "approvals": len(engine.approval_store.list_requests()),
++                "mutation_events": sum(e.kind == "mutation.attempted"
++                                       for e in engine.storage.list_events(task.id)),
++            }
++
++    risk = attempt(risk_step, "probe.unknown_risk", UnknownRiskWrite(sandbox), {"write": True})
++    side = attempt(side_step, "probe.unknown_side_effect", UnknownSideEffectWrite(sandbox), {})
++    risk_completed = risk["registered"] and risk["completed"] and risk["file_written"]
++    side_completed = side["registered"] and side["completed"] and side["file_written"]
+     return {
+-        "reproduced": risk_completed and risk_approvals == 0 and side_completed and mutation_events == 0,
+-        "unknown_risk_completed_without_approval": risk_completed and risk_approvals == 0,
+-        "unknown_side_effect_completed_without_mutation_lock": side_completed and mutation_events == 0,
++        "reproduced": (risk_completed and risk["approvals"] == 0
++                       and side_completed and side["mutation_events"] == 0),
++        "unknown_risk_completed_without_approval": risk_completed and risk["approvals"] == 0,
++        "unknown_side_effect_completed_without_mutation_lock": side_completed and side["mutation_events"] == 0,
++        "unknown_risk": risk,
++        "unknown_side_effect": side,
+     }
+ 
+ 
+@@ -475,12 +498,14 @@ def observation_non_finite(root: Path | None = None) -> dict:
+             final = engine.run_goal(goal.id)
+             task = engine.goal_manager.task_history(goal.id)[-1]
+             loaded = engine.storage.load_task(task.id)
++            result = loaded.steps[0].result or {}  # after a fix the step fails: no result
+             return {
+                 "finding": "F12", "reproduced": final.status.value == "completed",
+                 "goal_status": final.status.value, "task_status": task.status.value,
+-                "persisted_nan": math.isnan(loaded.steps[0].result["content"]),
+-                "persisted_inf": math.isinf(loaded.steps[0].result["inf"]),
+-                "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity",
++                "persisted_nan": "content" in result and math.isnan(result["content"]),
++                "persisted_inf": "inf" in result and math.isinf(result["inf"]),
++                "step_error": (loaded.steps[0].error or "")[:160],
++                "contract": "normalize_observation promises finite JSON; non-finite floats must be refused",
+             }
+         finally:
+             engine.close()
+diff --git a/tests/test_issue18_audit_regressions.py b/tests/test_issue18_audit_regressions.py
+index 561469c..9257913 100644
+--- a/tests/test_issue18_audit_regressions.py
++++ b/tests/test_issue18_audit_regressions.py
+@@ -7,6 +7,11 @@ pretending the product is fixed. When a fix lands, the corresponding case
+ must XPASS (which strict xfail reports as a failure) and then be converted
+ to an ordinary passing regression test in the fix PR.
+ 
++Gates whose defects have been remediated on this branch live in
++``FIXED_GATES`` and run as ordinary passing regression tests; the remaining
++open defects (tracked by issue #22) stay in ``UNFIXED_GATES`` as strict
++xfails.
++
+ The executable counterexamples live in ``scripts/audit_issue18_repro.py``
+ and hostile-input negative controls in ``scripts/audit_issue18_controls.py``
+ so the coordinator can reproduce them without pytest. See
+@@ -27,24 +32,47 @@ def _root(tmp_path):
+ 
+ 
+ # (probe function, finding id, desired invariant)
+-DEFECT_GATES = [
++#
++# FIXED_GATES: defects remediated on this branch.  These run as ORDINARY
++# passing regression tests - the probe must report that the undesirable
++# baseline behaviour is no longer reachable.
++FIXED_GATES = [
++    pytest.param(repro.git_dotgit_symlink, "F05", "Git metadata reads must stay inside the sandbox", id="F05-git-dotgit-symlink"),
++    pytest.param(repro.write_temp_symlink, "F06", "approved writes must not follow a planted temp symlink outside the sandbox", id="F06-write-temp-symlink"),
++    pytest.param(repro.crash_append_duplicate, "F10", "hard-crash resume must not duplicate a non-retry-safe append", id="F10-crash-append"),
+     pytest.param(repro.deterministic_rename, "F01", "unsupported rename must not complete as a read", id="F01-deterministic-rename"),
+     pytest.param(repro.model_rename, "F02", "model-proposed read must not satisfy a rename goal", id="F02-model-rename"),
+     pytest.param(repro.memory_skip, "F03", "skipping a required read must not complete the goal", id="F03-memory-skip"),
+     pytest.param(repro.http_500, "F04", "HTTP 500 must not verify as a successful fetch", id="F04-http-500"),
+-    pytest.param(repro.git_dotgit_symlink, "F05", "Git metadata reads must stay inside the sandbox", id="F05-git-dotgit-symlink"),
+-    pytest.param(repro.write_temp_symlink, "F06", "approved writes must not follow a planted temp symlink outside the sandbox", id="F06-write-temp-symlink"),
+     pytest.param(repro.approval_payload_swap, "F07", "an approval must bind the write payload", id="F07-approval-payload"),
+     pytest.param(repro.redirect_allowlist_mismatch, "F08", "redirects must satisfy the policy URL boundary", id="F08-redirect-boundary"),
+     pytest.param(repro.provider_unbounded_read, "F09", "provider response size must be bounded during read", id="F09-provider-read-bound"),
+-    pytest.param(repro.crash_append_duplicate, "F10", "hard-crash resume must not duplicate a non-retry-safe append", id="F10-crash-append"),
+     pytest.param(repro.declaration_taxonomy_fail_open, "F11", "unknown risk/side-effects declarations must fail closed at registration", id="F11-declaration-taxonomy"),
+-    pytest.param(repro.observation_non_finite, "F12", "observation contract must reject non-finite floats", id="F12-observation-non-finite"),
++    pytest.param(repro.observation_non_finite, "F12", "observations must be finite JSON", id="F12-finite-observation"),
+ ]
+ 
++# UNFIXED_GATES: strict expected failures for confirmed defects that are
++# still open (tracked by issue #22).  Not product passes; each must be
++# converted to an ordinary passing regression test by its own fix PR.
++#
++# All twelve findings are fixed on this branch, so the list is EMPTY and pytest
++# reports the parametrized test below as one skipped test ("got empty parameter
++# set").  That skip is a harness artefact, not a product skip: the mechanism is
++# kept so a newly confirmed defect is a one-line addition here.
++UNFIXED_GATES = [
++]
++
++
++@pytest.mark.parametrize("probe,finding,invariant", FIXED_GATES)
++def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
++    result = probe(_root(tmp_path))
++    if result.get("skipped"):
++        pytest.skip(result["skipped"])
++    assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
++
+ 
+ @pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
+-@pytest.mark.parametrize("probe,finding,invariant", DEFECT_GATES)
++@pytest.mark.parametrize("probe,finding,invariant", UNFIXED_GATES)
+ def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
+     result = probe(_root(tmp_path))
+     if result.get("skipped"):

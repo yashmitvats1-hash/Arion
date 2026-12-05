@@ -1,0 +1,331 @@
+### a3r3 f10fda7 + PR#30 gate modules, 2026-12-05T02:39:29Z, pytest 9.2.0, --runxfail
+F.FFF...........FFF........F......F.F.FF.............F.....F...          [100%]
+=================================== FAILURES ===================================
+________________ test_c01_all_required_steps_skipped_memory_on _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c01_all_required_steps_sk0')
+
+    def test_c01_all_required_steps_skipped_memory_on(tmp_path):
+        engine, _ = _engine(tmp_path)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)          # cycle 1: the read really fails
+            final = engine.run_goal(goal.id)  # cycle 2: memory guidance skips it
+>           assert final.status.value == "blocked"
+E           AssertionError: assert 'active' == 'blocked'
+E             
+E             - blocked
+E             + active
+
+tests/test_round21_outcome_truth.py:254: AssertionError
+________________ test_c01_all_required_steps_skipped_memory_off ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c01_all_required_steps_sk2')
+
+    def test_c01_all_required_steps_skipped_memory_off(tmp_path):
+        planner = FixedPlanner([_skipped(_read_step())], {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=False, planner=planner)
+        try:
+            assert engine.memory is None
+            goal = engine.submit_goal("read notes.txt")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value == "blocked"
+E           AssertionError: assert 'active' == 'blocked'
+E             
+E             - blocked
+E             + active
+
+tests/test_round21_outcome_truth.py:293: AssertionError
+______________ test_c02_some_required_steps_skipped_blocks[True] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c02_some_required_steps_s0')
+memory = True
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c02_some_required_steps_skipped_blocks(tmp_path, memory):
+        steps = [
+            _read_step(0, path=".", action="list"),
+            _skipped(_read_step(1, path="notes.txt")),
+        ]
+        steps[0].verification = VerificationPolicy("non_empty")
+        planner = FixedPlanner(steps, {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=memory, planner=planner)
+        try:
+            goal = engine.submit_goal("inspect this repository")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value == "blocked"
+E           AssertionError: assert 'active' == 'blocked'
+E             
+E             - blocked
+E             + active
+
+tests/test_round21_outcome_truth.py:320: AssertionError
+______________ test_c02_some_required_steps_skipped_blocks[False] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c02_some_required_steps_s1')
+memory = False
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c02_some_required_steps_skipped_blocks(tmp_path, memory):
+        steps = [
+            _read_step(0, path=".", action="list"),
+            _skipped(_read_step(1, path="notes.txt")),
+        ]
+        steps[0].verification = VerificationPolicy("non_empty")
+        planner = FixedPlanner(steps, {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=memory, planner=planner)
+        try:
+            goal = engine.submit_goal("inspect this repository")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value == "blocked"
+E           AssertionError: assert 'active' == 'blocked'
+E             
+E             - blocked
+E             + active
+
+tests/test_round21_outcome_truth.py:320: AssertionError
+______ test_c07_structural_verification_is_not_verified_success_memory_on ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c07_structural_verificati0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_structural_verification_is_not_verified_success_memory_on(tmp_path):
+        """Round rule: "Do not rely solely on ... a non-empty result." With a
+        structural-only policy (`non_empty` / `schema_keys`) an error-shaped
+        observation passes, the goal COMPLETES, and memory gains `prefer`
+        guidance plus an "achievable" belief."""
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([_errshape_step()], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_b5f0fac5ef49', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:31.679165+00:00', updated_at='2026-12-05T02:39:31.731096+00:00').status
+
+tests/test_round21_outcome_truth.py:684: AssertionError
+________ test_c07_a_policy_that_checks_nothing_is_not_verified_success _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c07_a_policy_that_checks_0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_a_policy_that_checks_nothing_is_not_verified_success(tmp_path):
+        """`schema_keys` with an empty `keys` list verifies NOTHING (the engine
+        computes `missing = []` and passes), yet the step SUCCEEDS, the goal
+        COMPLETES and memory records a success."""
+        step = PlanStep(
+            index=0, intent="probe", capability="probe.errshape", action="get",
+            scope="filesystem:read", params={},
+            verification=VerificationPolicy("schema_keys", {}), max_attempts=1,
+        )
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([step], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_602511eb9e26', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:31.788539+00:00', updated_at='2026-12-05T02:39:31.840500+00:00').status
+
+tests/test_round21_outcome_truth.py:709: AssertionError
+_____ test_c07_structural_verification_is_not_verified_success_memory_off ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c07_structural_verificati1')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_structural_verification_is_not_verified_success_memory_off(tmp_path):
+        engine, _ = _engine(tmp_path, memory=False,
+                            planner=FixedPlanner([_errshape_step()], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_45595e85c1db', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:31.894563+00:00', updated_at='2026-12-05T02:39:31.932129+00:00').status
+
+tests/test_round21_outcome_truth.py:727: AssertionError
+_____ test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c11_poisoned_belief_is_no0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C11-poisoned-belief")
+    def test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy(tmp_path):
+        engine, _ = _engine(tmp_path)
+        try:
+            episode = _legacy_poisoned_episode()
+            engine.memory.record_episode(episode)
+            engine.cognition.persist_belief(Belief(
+                belief_id=new_id("belief"), category="semantic",
+                statement="filesystem.read/read on 'notes.txt' is achievable",
+                confidence=0.9, importance=0.5,
+                provenance={"episode_ids": [episode.episode_id], "reflection_ids": [],
+                            "guidance_ids": []},
+                source="deterministic", created_at=utcnow(), updated_at=utcnow(),
+            ))
+            beliefs = list(engine.cognition.snapshot().beliefs or [])
+>           assert not [b for b in beliefs if "achievable" in b.statement.lower()]
+E           assert not [Belief(belief_id='belief_382888e34838', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-05T02:39:32.951661+00:00', updated_at='2026-12-05T02:39:32.951731+00:00')]
+
+tests/test_round21_outcome_truth.py:1048: AssertionError
+___________ test_c05_failure_then_replanning_skips_and_blocks[True] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c05_failure_then_replanni0')
+memory = True
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c05_failure_then_replanning_skips_and_blocks(tmp_path, memory):
+        """Cycle 1 really fails; the replanned cycle may skip the step (memory
+        guidance) but the goal must end BLOCKED, never COMPLETED."""
+        engine, _ = _engine(tmp_path, memory=memory)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            first = engine.run_goal(goal.id)
+            assert first.status.value == "active"
+            second = engine.run_goal(goal.id)
+            assert second.status.value != "completed"
+            tasks = engine.goal_manager.task_history(goal.id)
+            assert tasks[0].status == TaskStatus.FAILED
+            assert [s.status for s in tasks[0].steps] == [StepStatus.FAILED]
+            if memory:
+>               assert second.status.value == "blocked"
+E               AssertionError: assert 'active' == 'blocked'
+E                 
+E                 - blocked
+E                 + active
+
+tests/test_round22_false_success_loop.py:265: AssertionError
+___________ test_c15_multi_cycle_failure_skip_never_completes[True] ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c15_multi_cycle_failure_s0')
+memory = True
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c15_multi_cycle_failure_skip_never_completes(tmp_path, memory):
+        """Five cycles: an earlier failure leads to a later skip, and the skip is
+        durable - it never turns into a completion and never teaches success."""
+        engine, _ = _engine(tmp_path, memory=memory)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            statuses = [engine.run_goal(goal.id).status.value for _ in range(5)]
+            assert "completed" not in statuses
+            assert "goal.completed" not in _kinds(engine)
+            if memory:
+>               assert statuses[1:] == ["blocked"] * 4
+E               AssertionError: assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+E                 
+E                 At index 0 diff: 'active' != 'blocked'
+E                 Use -v to get more diff
+
+tests/test_round22_false_success_loop.py:291: AssertionError
+_______ test_c06_http_500_valid_body_proposer_policy_is_overridden[True] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c06_http_500_valid_body_p0')
+memory = True
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c06_http_500_valid_body_proposer_policy_is_overridden(tmp_path, memory):
+        """The plan proposes `non_empty` (which a 500 response with a parsed body
+        would pass). The registry's `http_status_ok` is authoritative and wins."""
+        step = _http_step()
+        step.verification = VerificationPolicy("non_empty")
+        engine, _ = _engine(tmp_path, memory=memory,
+                            planner=FixedPlanner([step], {"probe.http"}),
+                            capabilities=[FakeHttp(500)])
+        try:
+            goal = engine.submit_goal("fetch https://example.invalid/x")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_453140693371', description='fetch https://example.invalid/x', source='cli', status=<GoalStatus.COMPLETED... last_replan_reason=None, created_at='2026-12-05T02:39:34.398671+00:00', updated_at='2026-12-05T02:39:34.447904+00:00').status
+
+tests/test_round22_false_success_loop.py:324: AssertionError
+______ test_c06_http_500_valid_body_proposer_policy_is_overridden[False] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c06_http_500_valid_body_p1')
+memory = False
+
+    @pytest.mark.parametrize("memory", [True, False])
+    def test_c06_http_500_valid_body_proposer_policy_is_overridden(tmp_path, memory):
+        """The plan proposes `non_empty` (which a 500 response with a parsed body
+        would pass). The registry's `http_status_ok` is authoritative and wins."""
+        step = _http_step()
+        step.verification = VerificationPolicy("non_empty")
+        engine, _ = _engine(tmp_path, memory=memory,
+                            planner=FixedPlanner([step], {"probe.http"}),
+                            capabilities=[FakeHttp(500)])
+        try:
+            goal = engine.submit_goal("fetch https://example.invalid/x")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_0b5ff6765267', description='fetch https://example.invalid/x', source='cli', status=<GoalStatus.COMPLETED... last_replan_reason=None, created_at='2026-12-05T02:39:34.494720+00:00', updated_at='2026-12-05T02:39:34.527089+00:00').status
+
+tests/test_round22_false_success_loop.py:324: AssertionError
+_________________ test_c14_restart_after_a_skip_stays_blocked __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_c14_restart_after_a_skip_0')
+
+    def test_c14_restart_after_a_skip_stays_blocked(tmp_path):
+        engine, _ = _engine(tmp_path)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)
+            blocked = engine.run_goal(goal.id)
+>           assert blocked.status.value == "blocked"
+E           AssertionError: assert 'active' == 'blocked'
+E             
+E             - blocked
+E             + active
+
+tests/test_round22_false_success_loop.py:840: AssertionError
+_________ test_g04_skipped_required_work_reaches_a_terminal_goal_state _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_g04_skipped_required_work0')
+
+    def test_g04_skipped_required_work_reaches_a_terminal_goal_state(tmp_path):
+        """A plan whose required step is skipped must put the goal into a durable
+        non-success state. Leaving it ACTIVE makes every later `run_goal` call
+        re-plan, re-skip and record another failed task and episode without bound
+        (observed on Agent 6's candidate: 6 calls -> 6 tasks, 6 episodes, goal
+        still ACTIVE). `main` fails this gate for the opposite reason: it reports
+        the goal COMPLETED. This branch already satisfies the gate (F03 blocks the
+        goal with `work_skipped`), so it is an ordinary test here.
+        """
+        planner = FixedPlanner([_skipped(_read_step())], {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=False, planner=planner)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            final = engine.run_goal(goal.id)
+            for _ in range(2):                       # bounded number of re-invocations
+                if final.status.value in _DURABLE_NON_SUCCESS:
+                    break
+                final = engine.run_goal(goal.id)
+>           assert final.status.value in _DURABLE_NON_SUCCESS, (
+                f"goal with skipped required work is still {final.status.value!r}")
+E               AssertionError: goal with skipped required work is still 'active'
+E               assert 'active' in frozenset({'blocked', 'cancelled', 'failed'})
+E                +  where 'active' = <GoalStatus.ACTIVE: 'active'>.value
+E                +    where <GoalStatus.ACTIVE: 'active'> = Goal(id='goal_331d2eb96545', description='read notes.txt', source='cli', status=<GoalStatus.ACTIVE: 'active'>, version...son='replan_task_failed', created_at='2026-12-05T02:39:37.316515+00:00', updated_at='2026-12-05T02:39:37.371202+00:00').status
+
+tests/test_round3_coordination_gates.py:275: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state

@@ -256,10 +256,14 @@ def approval_payload_swap(root):
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         final = engine.run_goal(goal.id)
         req = engine.approval_store.get_request(req.approval_id)
+        target = root / "sandbox" / "notes.txt"
+        # after a fix the substituted payload is never written: the file may
+        # not exist at all, which is itself the desired outcome.
+        content = target.read_text(encoding="utf-8") if target.exists() else None
         return {
-            "reproduced": _status(final.status) == "completed" and (root / "sandbox" / "notes.txt").read_text() == "SUBSTITUTED_PAYLOAD",
+            "reproduced": _status(final.status) == "completed" and content == "SUBSTITUTED_PAYLOAD",
             "goal_status": _status(final.status),
-            "file_content": (root / "sandbox" / "notes.txt").read_text(),
+            "file_content": content,
             "fingerprint_unchanged": before == req.fingerprint,
             "approval_params_keys": req.params_keys,
             "approval_count": len(engine.approval_store.list_requests()),
@@ -281,7 +285,8 @@ def redirect_allowlist_mismatch(root):
             "reproduced": _status(final.status) == "completed" and f"{b}/data" in transport.calls,
             "goal_status": _status(final.status), "requests": transport.calls,
             "direct_b_allowed_by_policy": engine.policy.boundaries["url"].allows(f"{b}/data"),
-            "body": task.steps[0].result.get("body"),
+            # after a fix the step fails and carries no result
+            "body": (task.steps[0].result or {}).get("body"),
         }
 
 
@@ -348,19 +353,9 @@ def crash_append_duplicate(root):
         engine.run_goal(goal.id)
         req = engine.approval_store.list_requests()[0]
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
-    # The crash child runs OUTSIDE pytest, so it inherits neither rootdir nor
-    # conftest's sys.path insertion. Without an explicit PYTHONPATH the child
-    # dies with ModuleNotFoundError and `returncode != 86` would be read as
-    # "the defect did not reproduce" - a silent false green. The repo root is
-    # therefore handed to the child explicitly.
-    repo_root = str(Path(__file__).resolve().parents[1])
-    child_env = dict(os.environ)
-    child_env["PYTHONPATH"] = os.pathsep.join(
-        p for p in (repo_root, child_env.get("PYTHONPATH", "")) if p
-    )
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30, env=child_env,
+        capture_output=True, text=True, timeout=30,
     )
     after_crash = (sandbox / "journal.txt").read_text()
     if child.returncode != 86 or not (root / "crash-signal.txt").exists():
@@ -436,24 +431,42 @@ def declaration_taxonomy_fail_open(root):
                          scope="filesystem:write", params={"path": "risk.txt"}, verification=VerificationPolicy("non_empty"))
     side_step = PlanStep(index=0, intent="unknown side effect", capability="probe.unknown_side_effect", action="write",
                          scope="filesystem:read", params={"path": "side.txt"}, verification=VerificationPolicy("non_empty"))
-    with closing(_build(root, planner=FixedPlanner([risk_step], {"probe.unknown_risk"}),
-                        policy=_policy(write=True), approval=PendingApprovalHandler())) as engine:
-        engine.registry.register(UnknownRiskWrite(sandbox))
-        goal = engine.submit_goal("unknown risk probe")
-        final = engine.run_goal(goal.id)
-        risk_completed = _status(final.status) == "completed" and (sandbox / "risk.txt").exists()
-        risk_approvals = len(engine.approval_store.list_requests())
-    with closing(_build(root, planner=FixedPlanner([side_step], {"probe.unknown_side_effect"}))) as engine:
-        engine.registry.register(UnknownSideEffectWrite(sandbox))
-        goal = engine.submit_goal("unknown side effect probe")
-        final = engine.run_goal(goal.id)
-        task = _task(engine, goal.id)
-        side_completed = _status(final.status) == "completed" and (sandbox / "side.txt").exists()
-        mutation_events = sum(e.kind == "mutation.attempted" for e in engine.storage.list_events(task.id))
+
+    def attempt(step, capability_name, capability, policy_kwargs):
+        """Register the probe and run it; after a fix registration is refused."""
+        engine = _build(root, planner=FixedPlanner([step], {capability_name}),
+                        policy=_policy(**policy_kwargs), approval=PendingApprovalHandler())
+        with closing(engine):
+            try:
+                engine.registry.register(capability)
+                registered = True
+            except Exception as exc:  # a closed taxonomy refuses the declaration
+                return {"registered": False, "refusal": type(exc).__name__,
+                        "reason": str(exc), "completed": False,
+                        "file_written": False, "approvals": 0, "mutation_events": 0}
+            goal = engine.submit_goal(f"{capability_name} probe")
+            final = engine.run_goal(goal.id)
+            task = _task(engine, goal.id)
+            return {
+                "registered": registered,
+                "completed": _status(final.status) == "completed",
+                "file_written": (sandbox / step.params["path"]).exists(),
+                "approvals": len(engine.approval_store.list_requests()),
+                "mutation_events": sum(e.kind == "mutation.attempted"
+                                       for e in engine.storage.list_events(task.id)),
+            }
+
+    risk = attempt(risk_step, "probe.unknown_risk", UnknownRiskWrite(sandbox), {"write": True})
+    side = attempt(side_step, "probe.unknown_side_effect", UnknownSideEffectWrite(sandbox), {})
+    risk_completed = risk["registered"] and risk["completed"] and risk["file_written"]
+    side_completed = side["registered"] and side["completed"] and side["file_written"]
     return {
-        "reproduced": risk_completed and risk_approvals == 0 and side_completed and mutation_events == 0,
-        "unknown_risk_completed_without_approval": risk_completed and risk_approvals == 0,
-        "unknown_side_effect_completed_without_mutation_lock": side_completed and mutation_events == 0,
+        "reproduced": (risk_completed and risk["approvals"] == 0
+                       and side_completed and side["mutation_events"] == 0),
+        "unknown_risk_completed_without_approval": risk_completed and risk["approvals"] == 0,
+        "unknown_side_effect_completed_without_mutation_lock": side_completed and side["mutation_events"] == 0,
+        "unknown_risk": risk,
+        "unknown_side_effect": side,
     }
 
 
@@ -485,12 +498,14 @@ def observation_non_finite(root: Path | None = None) -> dict:
             final = engine.run_goal(goal.id)
             task = engine.goal_manager.task_history(goal.id)[-1]
             loaded = engine.storage.load_task(task.id)
+            result = loaded.steps[0].result or {}  # after a fix the step fails: no result
             return {
                 "finding": "F12", "reproduced": final.status.value == "completed",
                 "goal_status": final.status.value, "task_status": task.status.value,
-                "persisted_nan": math.isnan(loaded.steps[0].result["content"]),
-                "persisted_inf": math.isinf(loaded.steps[0].result["inf"]),
-                "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity",
+                "persisted_nan": "content" in result and math.isnan(result["content"]),
+                "persisted_inf": "inf" in result and math.isinf(result["inf"]),
+                "step_error": (loaded.steps[0].error or "")[:160],
+                "contract": "normalize_observation promises finite JSON; non-finite floats must be refused",
             }
         finally:
             engine.close()

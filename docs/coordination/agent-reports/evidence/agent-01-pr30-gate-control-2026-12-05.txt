@@ -1,0 +1,443 @@
+### PR#30 3309d2c, 2026-12-05T02:39:37Z, --runxfail
+.....F.....F....FFF.......FF.F...............FF.........FFF..F.          [100%]
+=================================== FAILURES ===================================
+______ test_c03_optional_step_skipped_does_not_block_and_teaches_nothing _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c03_optional_step_skipped0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C03-optional-step")
+    def test_c03_optional_step_skipped_does_not_block_and_teaches_nothing(tmp_path):
+        """Contract: a step the planner EXPLICITLY declares optional may be
+        skipped without blocking the goal, and the skipped optional resource
+        never becomes positive knowledge.
+    
+        The assertions are semantic: no episode schema, no wording and no guidance
+        field name is required, so the gate is evaluable on every candidate tree.
+        """
+        required = _read_step(0, path="present.txt")
+>       optional = _declare_optional(PlanStep(
+            index=1, intent="read optional", capability="filesystem.read", action="read",
+            scope="filesystem:read", params={"path": "absent.txt"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+        ))
+
+tests/test_round21_outcome_truth.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+step = PlanStep(index=1, intent='read optional', capability='filesystem.read', action='read', scope='filesystem:read', params...0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False)
+
+    def _declare_optional(step: PlanStep) -> PlanStep:
+        """Declare `step` optional through whichever optionality field this tree's
+        `PlanStep` provides.
+    
+        A model that provides neither `optional` nor `required` cannot express the
+        contract at all. That is reported as an assertion, so the gate fails on the
+        CONTRACT and never on the harness: an earlier revision of this gate passed
+        `optional=` to the constructor, which raised `TypeError` on every tree and
+        made the strict xfail pass for the wrong reason (a false green).
+        """
+        names = {f.name for f in dataclasses.fields(PlanStep)}
+        if "optional" in names:
+            step.optional = True
+        elif "required" in names:
+            step.required = False
+        else:
+>           raise AssertionError(
+                "PlanStep cannot express an optional step (no `optional` and no "
+                "`required` field), so a planner cannot declare one")
+E           AssertionError: PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+
+tests/test_round21_outcome_truth.py:358: AssertionError
+________ test_c05_permission_belief_requires_an_authorization_decision _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c05_permission_belief_req0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C05-permission-belief-from-non-authorization-failure")
+    def test_c05_permission_belief_requires_an_authorization_decision(tmp_path):
+        """Round rule: "A permission belief may only arise from a genuine
+        authorization decision, not from a generic exception, network failure,
+        timeout, or malformed result." Today the deriver labels EVERY `avoid`
+        guidance - including an execution failure - "is not permitted by current
+        policy"."""
+        step = PlanStep(
+            index=0, intent="probe", capability="probe.raising", action="get",
+            scope="filesystem:read", params={"path": "notes.txt"},
+            verification=VerificationPolicy("non_empty"), max_attempts=1,
+        )
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([step], {"probe.raising"}),
+                            capabilities=[Raising()])
+        try:
+            goal = engine.submit_goal("probe the raising tool")
+            engine.run_goal(goal.id)
+            _, _, _, beliefs = _knowledge(engine, "probe the raising tool")
+>           assert not [b for b in beliefs if "not permitted by current policy" in b.statement]
+E           AssertionError: assert not [Belief(belief_id='belief_794c4699898a', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-05T02:39:39.383683+00:00', updated_at='2026-12-05T02:39:39.385204+00:00')]
+
+tests/test_round21_outcome_truth.py:557: AssertionError
+______ test_c07_structural_verification_is_not_verified_success_memory_on ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c07_structural_verificati0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_structural_verification_is_not_verified_success_memory_on(tmp_path):
+        """Round rule: "Do not rely solely on ... a non-empty result." With a
+        structural-only policy (`non_empty` / `schema_keys`) an error-shaped
+        observation passes, the goal COMPLETES, and memory gains `prefer`
+        guidance plus an "achievable" belief."""
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([_errshape_step()], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_b1a30f45ca43', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:39.841351+00:00', updated_at='2026-12-05T02:39:39.900100+00:00').status
+
+tests/test_round21_outcome_truth.py:684: AssertionError
+________ test_c07_a_policy_that_checks_nothing_is_not_verified_success _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c07_a_policy_that_checks_0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_a_policy_that_checks_nothing_is_not_verified_success(tmp_path):
+        """`schema_keys` with an empty `keys` list verifies NOTHING (the engine
+        computes `missing = []` and passes), yet the step SUCCEEDS, the goal
+        COMPLETES and memory records a success."""
+        step = PlanStep(
+            index=0, intent="probe", capability="probe.errshape", action="get",
+            scope="filesystem:read", params={},
+            verification=VerificationPolicy("schema_keys", {}), max_attempts=1,
+        )
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([step], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_a5492d82fff4', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:39.961766+00:00', updated_at='2026-12-05T02:39:40.022288+00:00').status
+
+tests/test_round21_outcome_truth.py:709: AssertionError
+_____ test_c07_structural_verification_is_not_verified_success_memory_off ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c07_structural_verificati1')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
+    def test_c07_structural_verification_is_not_verified_success_memory_off(tmp_path):
+        engine, _ = _engine(tmp_path, memory=False,
+                            planner=FixedPlanner([_errshape_step()], {"probe.errshape"}),
+                            capabilities=[ErrorShaped()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            final = engine.run_goal(goal.id)
+>           assert final.status.value != "completed"
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_2087128a8438', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-05T02:39:40.082053+00:00', updated_at='2026-12-05T02:39:40.126205+00:00').status
+
+tests/test_round21_outcome_truth.py:727: AssertionError
+_________ test_c11_legacy_poisoned_episode_yields_no_positive_guidance _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c11_legacy_poisoned_episo0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C11-legacy-poisoned-episode")
+    def test_c11_legacy_poisoned_episode_yields_no_positive_guidance(tmp_path):
+        engine, _ = _engine(tmp_path)
+        try:
+            _poison_prefer(engine, capability="filesystem.read", action="read", resource="notes.txt")
+            _, _, guidance, _ = _knowledge(engine, "read notes.txt")
+>           assert not [g for g in guidance if g.category == "prefer"]
+E           AssertionError: assert not [MemoryGuidance(guidance_id='guide_ff83467853f1', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_64b1f590e052', reflection_id=None, confidence='medium', importance=0.5)]
+
+tests/test_round21_outcome_truth.py:1022: AssertionError
+_____ test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c11_poisoned_belief_is_no0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C11-poisoned-belief")
+    def test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy(tmp_path):
+        engine, _ = _engine(tmp_path)
+        try:
+            episode = _legacy_poisoned_episode()
+            engine.memory.record_episode(episode)
+            engine.cognition.persist_belief(Belief(
+                belief_id=new_id("belief"), category="semantic",
+                statement="filesystem.read/read on 'notes.txt' is achievable",
+                confidence=0.9, importance=0.5,
+                provenance={"episode_ids": [episode.episode_id], "reflection_ids": [],
+                            "guidance_ids": []},
+                source="deterministic", created_at=utcnow(), updated_at=utcnow(),
+            ))
+            beliefs = list(engine.cognition.snapshot().beliefs or [])
+>           assert not [b for b in beliefs if "achievable" in b.statement.lower()]
+E           assert not [Belief(belief_id='belief_af4a01d8352a', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-05T02:39:41.218107+00:00', updated_at='2026-12-05T02:39:41.218238+00:00')]
+
+tests/test_round21_outcome_truth.py:1048: AssertionError
+______________ test_c12_later_success_corrects_the_earlier_avoid _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c12_later_success_correct0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C12-stale-avoid-not-corrected")
+    def test_c12_later_success_corrects_the_earlier_avoid(tmp_path):
+        """Acceptance criterion 2: corrected knowledge improves future decisions.
+        After a genuine, verified success on the same resource, the earlier
+        failure-derived `avoid` must no longer block a goal that asks for it."""
+        engine, sandbox = _engine(tmp_path)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)                       # fails: the file is absent
+            (sandbox / "notes.txt").write_text("now present", encoding="utf-8")
+            second = engine.submit_goal("read notes.txt")
+            task = engine.create_task(second)
+            task.steps = [_read_step()]
+            engine.storage.save_task(task)
+            assert engine.run_task(task.id).status == TaskStatus.COMPLETED
+    
+            third = engine.submit_goal("read notes.txt")
+            final = engine.run_goal(third.id)
+>           assert final.status.value == "completed"
+E           AssertionError: assert 'blocked' == 'completed'
+E             
+E             - completed
+E             + blocked
+
+tests/test_round21_outcome_truth.py:1102: AssertionError
+______ test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c08_concurrent_crash_in_f0')
+entry = 'run_task'
+
+    @pytest.mark.parametrize("entry", ["run_task", "run_tasks"])
+    @pytest.mark.xfail(strict=True, reason="R22-C08-durable-in-flight-step-completes-task")
+    def test_c08_concurrent_crash_in_flight_step_is_not_success(tmp_path, entry):
+        """Contract: a required step that never reached a terminal state must not
+        be reported as completed work and must not produce positive knowledge.
+    
+        Today the resume path completes the task ("no PENDING step" is read as
+        "every step handled"), and memory records a `completed` episode, `prefer`
+        guidance and "achievable" beliefs for the unexecuted step.
+        """
+        engine, storage, capability, task_id, goal_id = _resume_after_concurrent_crash(tmp_path)
+        try:
+            _expire_leases(engine, goal_id)
+            if entry == "run_task":
+                task = engine.run_task(task_id)
+            else:
+                task = engine.run_tasks([task_id])[task_id]
+            executed = "slow" in capability.calls
+            if not executed:
+                # the required step never ran in this process: completing the
+                # task, or learning from it, would be a false success
+>               assert task.status != TaskStatus.COMPLETED
+E               AssertionError: assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_7ac734173e7a', goal_id='goal_3ccf39480225', description='probe both', status=<TaskStatus.COMPLETED: 'com...02:39:43.512047+00:00', updated_at='2026-12-05T02:39:43.560265+00:00', completed_at='2026-12-05T02:39:43.560230+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_round22_false_success_loop.py:659: AssertionError
+______ test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_c08_concurrent_crash_in_f1')
+entry = 'run_tasks'
+
+    @pytest.mark.parametrize("entry", ["run_task", "run_tasks"])
+    @pytest.mark.xfail(strict=True, reason="R22-C08-durable-in-flight-step-completes-task")
+    def test_c08_concurrent_crash_in_flight_step_is_not_success(tmp_path, entry):
+        """Contract: a required step that never reached a terminal state must not
+        be reported as completed work and must not produce positive knowledge.
+    
+        Today the resume path completes the task ("no PENDING step" is read as
+        "every step handled"), and memory records a `completed` episode, `prefer`
+        guidance and "achievable" beliefs for the unexecuted step.
+        """
+        engine, storage, capability, task_id, goal_id = _resume_after_concurrent_crash(tmp_path)
+        try:
+            _expire_leases(engine, goal_id)
+            if entry == "run_task":
+                task = engine.run_task(task_id)
+            else:
+                task = engine.run_tasks([task_id])[task_id]
+            executed = "slow" in capability.calls
+            if not executed:
+                # the required step never ran in this process: completing the
+                # task, or learning from it, would be a false success
+>               assert task.status != TaskStatus.COMPLETED
+E               AssertionError: assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_1d22bd1f04dc', goal_id='goal_6904382ccf2f', description='probe both', status=<TaskStatus.COMPLETED: 'com...02:39:43.792651+00:00', updated_at='2026-12-05T02:39:43.840324+00:00', completed_at='2026-12-05T02:39:43.840278+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_round22_false_success_loop.py:659: AssertionError
+____________ test_g01_skipped_required_step_is_not_a_completed_task ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_g01_skipped_required_step0')
+
+    @pytest.mark.xfail(strict=True, reason="R3-G01-skipped-required-step-is-not-a-completed-task")
+    def test_g01_skipped_required_step_is_not_a_completed_task(tmp_path):
+        """The milestone rule is "a skipped required operation cannot become a
+        successful task or goal". The knowledge layer is already protected on
+        PR #30 (episode `failed`, no positive guidance or belief) and the goal is
+        blocked, but the durable TASK row is still `completed` and a
+        `task.completed` event is still emitted, because the engine reads "no
+        PENDING step" as "every step handled".
+    
+        Memory is disabled and the plan carries the skip itself, so the result
+        does not depend on any guidance behaviour.
+        """
+        planner = FixedPlanner([_skipped(_read_step())], {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=False, planner=planner)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            assert [s.status for s in task.steps] == [StepStatus.SKIPPED]
+>           assert task.status != TaskStatus.COMPLETED, (
+                "a task whose only required step was skipped is durably COMPLETED")
+E               AssertionError: a task whose only required step was skipped is durably COMPLETED
+E               assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_a73e42b8c29f', goal_id='goal_84feec72dc15', description='read notes.txt', status=<TaskStatus.COMPLETED: ...02:39:45.112008+00:00', updated_at='2026-12-05T02:39:45.124934+00:00', completed_at='2026-12-05T02:39:45.124916+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_round3_coordination_gates.py:143: AssertionError
+_______________ test_g02_not_run_step_yields_no_capability_claim _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_g02_not_run_step_yields_n0')
+
+    @pytest.mark.xfail(strict=True, reason="R3-G02-not-run-step-yields-no-capability-claim")
+    def test_g02_not_run_step_yields_no_capability_claim(tmp_path):
+        """After the R22-C08 concurrent crash the required step never reached a
+        terminal state. Closing the false POSITIVE (no "achievable") is not
+        enough: a capability-level claim of any polarity ("achievable", "fails",
+        "not permitted") about work that never executed is unsupported knowledge.
+        Agent 6's round-2.2 tree closes the positive leak and opens a negative one
+        ("probe.pair/get on None fails (execution)").
+    
+        A fix may instead re-execute the interrupted idempotent read (Agent 6's
+        round-3 recovery does). That is legitimate only with a real result and a
+        real verification verdict, and the capability must then not be recorded as
+        failing or as denied.
+        """
+        engine, storage, capability, task_id, goal_id = _resume_after_concurrent_crash(tmp_path)
+        try:
+            _expire_leases(engine, goal_id)
+            task = engine.run_task(task_id)
+            _, guidance, beliefs = _knowledge22(engine, "probe both")
+            if "slow" not in capability.calls:
+                claims = [b.statement for b in beliefs if "probe.pair" in b.statement]
+>               assert not claims, f"beliefs about a capability that never executed: {claims}"
+E               AssertionError: beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+E               assert not ['probe.pair/get on None is achievable']
+
+tests/test_round3_coordination_gates.py:176: AssertionError
+______________ test_g03_error_text_is_not_authorization_evidence _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_g03_error_text_is_not_aut0')
+
+    @pytest.mark.xfail(strict=True, reason="R3-G03-error-text-is-not-authorization-evidence")
+    def test_g03_error_text_is_not_authorization_evidence(tmp_path):
+        """R21-C05 in its textual form: a classification that infers DENIED from
+        substrings of an error message ("not permitted", "outside boundary", ...)
+        turns any upstream error with that wording into a permission denial.
+        Agent 6's candidate passes R21-C05 and still mints
+        "is not permitted by current policy" plus "This goal requires
+        authorization the current policy does not grant." (0.9) here.
+        """
+        step = PlanStep(
+            index=0, intent="probe", capability="probe.upstream", action="get",
+            scope="filesystem:read", params={},
+            verification=VerificationPolicy("non_empty"), max_attempts=1,
+        )
+        engine, _ = _engine(tmp_path, planner=FixedPlanner([step], {"probe.upstream"}),
+                            capabilities=[_UpstreamWording()])
+        try:
+            goal = engine.submit_goal("probe the upstream tool")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            assert task.status == TaskStatus.FAILED
+            assert not [e for e in engine.storage.list_events(task.id)
+                        if e.kind in ("permission.denied", "approval.denied")], (
+                "precondition: no authorization decision was made")
+            assert getattr(task.steps[0], "outcome", None) != "denied"
+            assert not [e for e in engine.storage.list_events(task.id)
+                        if e.kind in ("task.failed", "task.completed", "task.outcome")
+                        and (e.detail or {}).get("outcome") == "denied"]
+            episodes, _, guidance, beliefs = _knowledge(engine, "probe the upstream tool")
+            assert [e.outcome for e in episodes] != ["denied"], (
+                "an execution failure was recorded as an authorization denial")
+            assert not [g for g in guidance if getattr(g, "strategy", None) == "defer"]
+            wrong = [b.statement for b in beliefs
+                     if "not permitted" in b.statement.lower()
+                     or "requires authorization" in b.statement.lower()]
+>           assert not wrong, f"permission beliefs without an authorization decision: {wrong}"
+E           AssertionError: permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+E           assert not ['probe.upstream/get on None is not permitted by current policy']
+
+tests/test_round3_coordination_gates.py:247: AssertionError
+_ test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-5/test_g06_interrupted_step_is_n0')
+
+    @pytest.mark.xfail(strict=True, reason="R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration")
+    def test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration(tmp_path):
+        """Agent 6's round-3 recovery re-dispatches an interrupted step when the
+        action "declares" `retry_safe AND idempotent AND side_effects in
+        {none, read_only}`. `ActionSpec` defaults all three to the permissive
+        value, so an author who never declared anything is treated as if they had
+        declared the action replay-safe, and a non-idempotent effect is applied a
+        second time after a crash.
+    
+        Contract: an interrupted attempt may be re-dispatched only when the
+        action's spec EXPLICITLY declares retry-safe, idempotent and effect-free
+        semantics. Undeclared is unknown, and unknown is fenced (in doubt), never
+        replayed. An implementation that never replays (leaves the step
+        non-terminal and refuses to complete the task) also satisfies this gate.
+    
+        Two distinct failure modes are observed (see probe_g06.py in
+        docs/agent_reports/evidence/round3-probes/): ``a6r3`` re-dispatches the
+        step and applies the effect a second time; ``main`` / PR #30 / a11 / a12 /
+        a4 / a8 / a27 apply it once but still report the task COMPLETED while the
+        step is durably ``running``. ``a3``, ``a3r3`` and ``a10`` fence: the task
+        fails and the capability is never called again.
+        """
+        repo = Path(__file__).resolve().parent.parent
+        child = subprocess.run(
+            [sys.executable, "-c", _UNDECLARED_CHILD.format(repo=str(repo), root=str(tmp_path))],
+            capture_output=True, text=True, timeout=120, cwd=str(repo),
+        )
+        assert child.returncode == CRASH_EXIT, child.stdout[-2000:] + child.stderr[-2000:]
+        assert _effect_lines(tmp_path).count("SLOW") == 1, (
+            "precondition: the interrupted effect was applied exactly once")
+    
+        capability = _UndeclaredEffect(tmp_path, die=False)
+        engine, storage = _concurrent_engine(
+            tmp_path, capability, FixedPlanner(_undeclared_steps(), {"probe.undeclared"}))
+        try:
+            goal_id = (tmp_path / "goal-id.txt").read_text(encoding="utf-8")
+            task_id = (tmp_path / "task-id.txt").read_text(encoding="utf-8")
+            _expire_leases(engine, goal_id)
+            task = engine.run_task(task_id)
+            applied = _effect_lines(tmp_path).count("SLOW")
+            assert applied == 1, f"the interrupted effect was applied {applied} times"
+>           assert task.status != TaskStatus.COMPLETED, (
+                "a task with an interrupted required step was reported completed")
+E               AssertionError: a task with an interrupted required step was reported completed
+E               assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_b7b4d1ae648a', goal_id='goal_35cd5c5d850e', description='apply both', status=<TaskStatus.COMPLETED: 'com...02:39:45.876769+00:00', updated_at='2026-12-05T02:39:45.940360+00:00', completed_at='2026-12-05T02:39:45.940320+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_round3_coordination_gates.py:469: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration

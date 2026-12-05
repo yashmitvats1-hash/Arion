@@ -24,7 +24,11 @@ next_action values:
   replan            - a task failed, the world materially changed, or a
                       missing-capability blocker became satisfiable; produce a
                       NEW plan version
-  complete          - all plan steps succeeded and no blockers
+  skipped_work      - required steps of the LATEST plan were SKIPPED (memory
+                      guidance) and never succeeded: the goal's work was not
+                      performed.  Block durably with a work_skipped blocker;
+                      never report completion (issue #22 F03)
+  complete          - all plan steps SUCCEEDED and no blockers
 """
 
 from __future__ import annotations
@@ -263,52 +267,25 @@ class DeterministicProgressEvaluator:
 
         latest_succeeded: set[int] = set()
         latest_skipped: set[int] = set()
-        required_skipped: set[int] = set()
         for task in authoritative_tasks:
             for step in getattr(task, "steps", []):
                 if step.status == StepStatus.SUCCEEDED:
                     latest_succeeded.add(step.index)
                 elif step.status == StepStatus.SKIPPED:
                     latest_skipped.add(step.index)
-                    # Round 2.2: a skipped REQUIRED step is unexecuted work,
-                    # not handled work. It may never satisfy the goal's
-                    # completion predicate (see rule 8 below).
-                    if getattr(step, "required", True):
-                        required_skipped.add(step.index)
         handled_indices = latest_succeeded | latest_skipped
-        satisfiable_indices = latest_succeeded | (latest_skipped - required_skipped)
         evidence["latest_succeeded_steps"] = len(latest_succeeded)
         evidence["latest_skipped_steps"] = len(latest_skipped)
         evidence["latest_handled_steps"] = len(handled_indices)
-        evidence["required_skipped_steps"] = sorted(required_skipped)
-        evidence["latest_required_skipped_steps"] = len(required_skipped)
 
-        # Round 2.2 (red-team finding R-1): a replan may SUBSTITUTE the target
-        # resource/action of a required step via memory guidance. That is real
-        # verified work, so it is not a false success at the step level - but
-        # it means the goal is satisfied against a DIFFERENT target than the
-        # original plan named. Arion does not model goal postconditions, so the
-        # divergence is surfaced here (and audited via step.guidance) instead
-        # of being silently absorbed into "completed".
-        substituted: list[dict[str, Any]] = []
-        for task in authoritative_tasks:
-            for step in getattr(task, "steps", []):
-                for record in (getattr(step, "guidance", []) or []):
-                    if not isinstance(record, dict):
-                        continue
-                    if record.get("category") not in (
-                            "resource_substitution", "action_substitution"):
-                        continue
-                    substituted.append({
-                        "step_index": step.index,
-                        "category": record.get("category"),
-                        "original_resource": record.get("original_resource"),
-                        "new_resource": record.get("new_resource"),
-                        "required": bool(getattr(step, "required", True)),
-                    })
-        if substituted:
-            evidence["substituted_required_steps"] = substituted[:10]
-        evidence["latest_verified_required_steps"] = len(latest_succeeded)
+        # F03: a SKIPPED step is terminal for the step, but it is NOT work
+        # done.  An expected index that is skipped in the authoritative task
+        # set and never succeeded anywhere in it cannot satisfy the goal.
+        skipped_only = {
+            index for index in expected_indices
+            if index in latest_skipped and index not in latest_succeeded
+        }
+        evidence["latest_skipped_only_steps"] = len(skipped_only)
 
         progress = 0.0
         if latest_plan is not None:
@@ -342,6 +319,31 @@ class DeterministicProgressEvaluator:
                 evidence={**evidence, "reason": "awaiting_lock",
                           "lock_waiting_steps": lock_waiters[:10]},
             )
+
+        # A work_skipped blocker is a MIRROR of "the latest plan has required
+        # steps that were skipped and never succeeded".  It is stale once the
+        # latest plan version moved on or no such step remains; the engine
+        # clears the stale mirror before acting on this evaluation.
+        stale_blockers: list[str] = []
+        if blockers:
+            kept_blockers: list[dict[str, Any]] = []
+            for b in blockers:
+                key = b.get("key") or b.get("type")
+                if key == "work_skipped":
+                    recorded_version = b.get("plan_version")
+                    stale = (
+                        not skipped_only
+                        or (recorded_version is not None
+                            and latest_version is not None
+                            and recorded_version != latest_version)
+                    )
+                    if stale:
+                        stale_blockers.append(key)
+                        continue
+                kept_blockers.append(b)
+            blockers = kept_blockers
+            if stale_blockers:
+                evidence["stale_blockers"] = stale_blockers
 
         # Rule 4: blockers.
         # A missing_capability blocker whose required capabilities are ALL
@@ -419,18 +421,14 @@ class DeterministicProgressEvaluator:
         ]
         evidence["latest_plan_failed"] = len(latest_failed)
 
-        # Rule 8: every distinct expected step of the LATEST version is
-        # SATISFIED by its authoritative task set, with no unresolved latest
-        # failure. Round 2.2: "satisfied" means verified success, or an
-        # explicitly OPTIONAL step that was skipped. A skipped REQUIRED step
-        # is unexecuted required work and can never complete a goal; it falls
-        # through to rule 10 (outstanding work) so the goal replans or blocks
-        # instead of claiming success it did not achieve.
+        # Rule 8: every distinct expected step of the LATEST version has
+        # SUCCEEDED in its authoritative task set, with no unresolved latest
+        # failure.  A skipped step is deliberately NOT enough (F03): skipping
+        # avoids work, it does not perform it.
         complete_indices = (
             plan_steps > 0
             and len(expected_indices) == plan_steps
-            and expected_indices.issubset(satisfiable_indices)
-            and not required_skipped
+            and expected_indices.issubset(latest_succeeded)
         )
         if complete_indices and not latest_failed:
             return ProgressResult(
@@ -447,17 +445,42 @@ class DeterministicProgressEvaluator:
                 evidence={**evidence, "reason": "task_failed"},
             )
 
-        # Rule 10: outstanding work remains -> continue.
-        # A required step that was skipped without any comparable failure is
-        # still UNMET required work: the honest next step is a fresh plan
-        # (replan), not an endless resume of a plan with nothing pending.
-        if required_skipped:
+        # Rule 9b (F03): required steps of the latest plan were SKIPPED and
+        # never succeeded.  Skipping is a memory-driven avoidance, not
+        # completion: the goal is durably BLOCKED with an explainable
+        # work_skipped blocker instead of being reported complete.  The
+        # blocker clears when a newer plan version exists, when no such step
+        # remains, or when an operator clears it explicitly.
+        if skipped_only and not latest_failed:
+            details: list[dict[str, Any]] = []
+            for task in authoritative_tasks:
+                for step in getattr(task, "steps", []):
+                    if step.index in skipped_only and step.status == StepStatus.SKIPPED:
+                        details.append({
+                            "step_index": step.index,
+                            "capability": step.capability,
+                            "action": step.action,
+                            "reason": (step.skipped_reason or "")[:200],
+                        })
+            blocker = {
+                "type": "work_skipped",
+                "plan_version": latest_version,
+                "steps": details[:10],
+                "detail": (
+                    f"{len(skipped_only)} required step(s) of plan v{latest_version} were "
+                    "skipped (memory guidance) and never succeeded; the goal's work "
+                    "was not performed"
+                ),
+            }
             return ProgressResult(
-                goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
-                blockers=[], next_action="replan",
-                evidence={**evidence, "reason": "required_work_skipped",
-                          "required_skipped_steps": sorted(required_skipped)[:10]},
+                goal_id=goal.id, progress=progress,
+                status=GoalStatus.BLOCKED.value, blockers=[blocker],
+                next_action="skipped_work",
+                evidence={**evidence, "reason": "work_skipped",
+                          "skipped_steps": details[:10]},
             )
+
+        # Rule 10: outstanding work remains -> continue
         return ProgressResult(
             goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
             blockers=[], next_action="continue",

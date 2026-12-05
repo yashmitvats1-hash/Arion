@@ -105,11 +105,7 @@ def test_write_missing_boundary_denied_no_mutation(tmp_path):
     engine, gm, storage, _ = _engine(tmp_path / "nb.db", sb, policy=policy)
     goal = engine.submit_goal("write notes")
     final = engine.run_goal(goal.id)
-    # R3-G04: refused required work is a dead end, so the goal is durably
-    # BLOCKED (previously it stayed ACTIVE and every call made another failed
-    # task). The authorization invariants below are unchanged.
-    assert final.status == GoalStatus.BLOCKED
-    assert "authorization_denied" in [b.get("type") for b in final.blockers]
+    assert final.status == GoalStatus.ACTIVE
     task = gm.task_history(goal.id)[-1]
     assert task.status == TaskStatus.FAILED
     assert "boundary" in (task.error or "").lower()
@@ -339,9 +335,10 @@ def test_changed_overwrite_after_approval_denied(tmp_path):
     engine.storage.close()
 
 
-def test_changed_content_after_approval_does_not_invalidate(tmp_path):
-    """Content is the payload (operational), NOT a security-relevant param:
-    changing it does not require a fresh approval."""
+def test_changed_content_after_approval_requires_a_fresh_approval(tmp_path):
+    """F07: the approval authorizes ONE exact payload.  `content` used to be
+    treated as an operational param, so a write approved for one payload could
+    be swapped for another and still resume as approved."""
     sb = _sandbox(tmp_path)
     engine, gm, storage, _ = _engine(tmp_path / "s3.db", sb)
 
@@ -351,8 +348,11 @@ def test_changed_content_after_approval_does_not_invalidate(tmp_path):
     gid = engine.submit_goal("write notes").id
     _approve_then_mutate(engine, gid, edit)
     final = engine.run_goal(gid)
-    assert final.status == GoalStatus.COMPLETED
-    assert (sb / "notes.txt").read_text(encoding="utf-8") == "different payload"
+    assert final.status == GoalStatus.BLOCKED  # fresh approval needed
+    assert not (sb / "notes.txt").exists()     # the swap never executed
+    pending = [r for r in engine.approval_store.list_requests()
+               if r.status.value == "pending"]
+    assert len(pending) == 1
     engine.storage.close()
 
 
