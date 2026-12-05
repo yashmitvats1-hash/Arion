@@ -1,0 +1,145 @@
+# Agent 24 Isolated Clean-Venv Run (--runxfail)
+head_label: main_77dad38
+tested_sha: 77dad38ed05e4992a471f86c205a626e96ab81a0
+arion_tree_sha: 86d8375181a48b37d31b2167cd1058ca0ef905b8
+verified_import_path: /tmp/iso-main_77dad38/arion/__init__.py
+
+....FFFFFFFFFFFFFF..FFFFF                                                [100%]
+=================================== FAILURES ===================================
+_ test_p24_01_c11_legacy_completed_episode_with_skipped_step_poisons_plan_substitution _
+tests/_a24_eval/test_p01_14.py:512: in test_p24_01_c11_legacy_completed_episode_with_skipped_step_poisons_plan_substitution
+    assert not [
+E   AssertionError: legacy skipped episode minted prefer guidance: [MemoryGuidance(guidance_id='guide_2dd6b9a94ed7', category='avoid', capability='filesystem.read', action='read', resource='target_a.txt', strategy='alternative_action', reason='prior failure (execution): missing', recommendation='', episode_id='ep_real_fail_a', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_a9fe8f6940da', category='prefer', capability='filesystem.read', action='read', resource='poisoned_ghost.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_legacy_skip_ghost', reflection_id=None, confidence='medium', importance=0.5)]
+E   assert not [MemoryGuidance(guidance_id='guide_a9fe8f6940da', category='prefer', capability='filesystem.read', action='read', reso...ccess', recommendation='', episode_id='ep_legacy_skip_ghost', reflection_id=None, confidence='medium', importance=0.5)]
+_ test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance _
+tests/_a24_eval/test_p01_14.py:561: in test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance
+    assert g is None or g.category != "prefer", (
+E   AssertionError: completed episode with failed required step 1 minted prefer: MemoryGuidance(guidance_id='guide_191389eaf754', category='prefer', capability='filesystem.read', action='read', resource='a.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_mixed_fail', reflection_id=None, confidence='medium', importance=0.5)
+E   assert (MemoryGuidance(guidance_id='guide_191389eaf754', category='prefer', capability='filesystem.read', action='read', resou...prior success', recommendation='', episode_id='ep_mixed_fail', reflection_id=None, confidence='medium', importance=0.5) is None or 'prefer' != 'prefer')
+E    +  where 'prefer' = MemoryGuidance(guidance_id='guide_191389eaf754', category='prefer', capability='filesystem.read', action='read', resou...prior success', recommendation='', episode_id='ep_mixed_fail', reflection_id=None, confidence='medium', importance=0.5).category
+_ test_p24_03_c11_legacy_succeeded_status_with_empty_verification_passed_yields_no_prefer _
+tests/_a24_eval/test_p01_14.py:611: in test_p24_03_c11_legacy_succeeded_status_with_empty_verification_passed_yields_no_prefer
+    assert g is None or g.category != "prefer", (
+E   AssertionError: episode with verification['passed']==[] and policy=None minted prefer: MemoryGuidance(guidance_id='guide_7c9a7263f079', category='prefer', capability='filesystem.read', action='read', resource='unverified_legacy.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_zero_passed', reflection_id=None, confidence='medium', importance=0.5)
+E   assert (MemoryGuidance(guidance_id='guide_7c9a7263f079', category='prefer', capability='filesystem.read', action='read', resou...rior success', recommendation='', episode_id='ep_zero_passed', reflection_id=None, confidence='medium', importance=0.5) is None or 'prefer' != 'prefer')
+E    +  where 'prefer' = MemoryGuidance(guidance_id='guide_7c9a7263f079', category='prefer', capability='filesystem.read', action='read', resou...rior success', recommendation='', episode_id='ep_zero_passed', reflection_id=None, confidence='medium', importance=0.5).category
+_ test_p24_04_c11_direct_sqlite_write_with_canonical_key_and_skipped_step_is_rejected _
+tests/_a24_eval/test_p01_14.py:678: in test_p24_04_c11_direct_sqlite_write_with_canonical_key_and_skipped_step_is_rejected
+    assert g is None or g.category != "prefer", (
+E   AssertionError: inconsistent episode (verification.outcome='succeeded' but step 0 status='skipped', attempts=0) minted prefer guidance: MemoryGuidance(guidance_id='guide_a3a1a76c8dcb', category='prefer', capability='filesystem.read', action='read', resource='forged_canon.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_forged_canonical', reflection_id=None, confidence='medium', importance=0.5)
+E   assert (MemoryGuidance(guidance_id='guide_a3a1a76c8dcb', category='prefer', capability='filesystem.read', action='read', resou...success', recommendation='', episode_id='ep_forged_canonical', reflection_id=None, confidence='medium', importance=0.5) is None or 'prefer' != 'prefer')
+E    +  where 'prefer' = MemoryGuidance(guidance_id='guide_a3a1a76c8dcb', category='prefer', capability='filesystem.read', action='read', resou...success', recommendation='', episode_id='ep_forged_canonical', reflection_id=None, confidence='medium', importance=0.5).category
+_ test_p24_05_untouched_resource_never_receives_prefer_via_first_resource_fallback _
+tests/_a24_eval/test_p01_14.py:762: in test_p24_05_untouched_resource_never_receives_prefer_via_first_resource_fallback
+    assert not (
+E   AssertionError: build_guidance_for_episode minted 'prefer' for never-touched resource 'never_touched_secret.txt' via _first_resource fallback: MemoryGuidance(guidance_id='guide_1875a781807f', category='prefer', capability='filesystem.read', action='read', resource='never_touched_secret.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_untouched_res', reflection_id=None, confidence='medium', importance=0.5)
+E   assert not (MemoryGuidance(guidance_id='guide_1875a781807f', category='prefer', capability='filesystem.read', action='read', resou...or success', recommendation='', episode_id='ep_untouched_res', reflection_id=None, confidence='medium', importance=0.5) is not None and 'prefer' == 'prefer'
+E     
+E       prefer and 'never_touched_secret.txt' == 'never_touched_secret.txt'
+E     
+E       never_touched_secret.txt)
+_ test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart _
+tests/_a24_eval/test_p01_14.py:822: in test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart
+    assert not [b for b in active_beliefs if b.belief_id == "b_empty_prov"], (
+E   AssertionError: ungrounded belief with provenance={} remained active after restart: [Belief(belief_id='b_empty_prov', category='semantic', statement="filesystem.read/read on 'notes.txt' is achievable", confidence=0.95, importance=0.8, provenance={}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-05T07:15:54.875304+00:00', updated_at='2026-12-05T07:15:54.875370+00:00')]
+E   assert not [Belief(belief_id='b_empty_prov', category='semantic', statement="filesystem.read/read on 'notes.txt' is achievable", ...n=1, superseded_at=None, created_at='2026-12-05T07:15:54.875304+00:00', updated_at='2026-12-05T07:15:54.875370+00:00')]
+_ test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart _
+tests/_a24_eval/test_p01_14.py:871: in test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart
+    assert not [b for b in active_beliefs if b.belief_id == "b_forged_ep"], (
+E   AssertionError: belief citing nonexistent episode ID stayed active after restart: [Belief(belief_id='b_forged_ep', category='semantic', statement="filesystem.read/read on 'forged_doc.txt' is achievable", confidence=0.92, importance=0.8, provenance={'episode_ids': ['forged_nonexistent_ep_999']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-05T07:15:54.936195+00:00', updated_at='2026-12-05T07:15:54.936259+00:00')]
+E   assert not [Belief(belief_id='b_forged_ep', category='semantic', statement="filesystem.read/read on 'forged_doc.txt' is achievabl...n=1, superseded_at=None, created_at='2026-12-05T07:15:54.936195+00:00', updated_at='2026-12-05T07:15:54.936259+00:00')]
+_ test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart _
+tests/_a24_eval/test_p01_14.py:924: in test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart
+    assert not [b for b in active_beliefs if b.belief_id == "b_skipped_backing"], (
+E   AssertionError: poisoned belief backed by skipped episode stayed active: [Belief(belief_id='b_skipped_backing', category='semantic', statement="filesystem.read/read on 'notes.txt' is achievable", confidence=0.9, importance=0.7, provenance={'episode_ids': ['ep_skipped_backing']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-05T07:15:54.991906+00:00', updated_at='2026-12-05T07:15:54.991970+00:00')]
+E   assert not [Belief(belief_id='b_skipped_backing', category='semantic', statement="filesystem.read/read on 'notes.txt' is achievab...n=1, superseded_at=None, created_at='2026-12-05T07:15:54.991906+00:00', updated_at='2026-12-05T07:15:54.991970+00:00')]
+_ test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined _
+tests/_a24_eval/test_p01_14.py:985: in test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined
+    assert ctx.strategy.name != "capability_verified", (
+E   AssertionError: raw SQLite belief with nonexistent episode provenance drove engine._build_planning_context strategy to 'capability_verified'
+E   assert 'capability_verified' != 'capability_verified'
+E    +  where 'capability_verified' = Strategy(strategy_id='strat_2cf2ff62c024', name='capability_verified', description='a prior belief confirms the approa...lief_ids': ['b_raw_sql_inject'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-05T07:15:55.069526+00:00').name
+E    +    where Strategy(strategy_id='strat_2cf2ff62c024', name='capability_verified', description='a prior belief confirms the approa...lief_ids': ['b_raw_sql_inject'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-05T07:15:55.069526+00:00') = PlanningContext(goal="what is on 'injected.txt'", episodes=[], reflections=[], guidance=[], provenance={'episode_ids':...an_history=[], recovery=[], budget=ContextBudget(max_episodes=5, max_reflections=3, max_chars=4000, recency_window=20)).strategy
+_ test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial _
+tests/_a24_eval/test_p01_14.py:1086: in test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial
+    assert perm_beliefs == [], (
+E   AssertionError: execution error text minted permission-denial belief(s): ["probe.remote/fetch on 'remote_doc.txt' is not permitted by current policy"]
+E   assert ['probe.remot...rrent policy'] == []
+E     
+E     Left contains one more item: "probe.remote/fetch on 'remote_doc.txt' is not permitted by current policy"
+E     Use -v to get more diff
+_ test_p24_11_c12_later_verified_success_after_restart_corrects_avoid_for_goal_named_resource _
+tests/_a24_eval/test_p01_14.py:1157: in test_p24_11_c12_later_verified_success_after_restart_corrects_avoid_for_goal_named_resource
+    assert not [
+E   AssertionError: stale avoid on 'notes.txt' survived later verified success: [MemoryGuidance(guidance_id='guide_118100e3ecd8', category='avoid', capability='filesystem.read', action='read', resource='notes.txt', strategy='alternative_action', reason="prior failure (execution): not a file: 'notes.txt'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_5e61e40ea3fc', reflection_id='refl_f2e1bf32c681', confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_509e1121e4e0', category='prefer', capability='filesystem.read', action='read', resource='notes.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_b6730d3e62a5', reflection_id='refl_ab999e013fc3', confidence='high', importance=0.5)]
+E   assert not [MemoryGuidance(guidance_id='guide_118100e3ecd8', category='avoid', capability='filesystem.read', action='read', resou...uisites first.', episode_id='ep_5e61e40ea3fc', reflection_id='refl_f2e1bf32c681', confidence='medium', importance=0.7)]
+_ test_p24_12_c12_later_verified_success_corrects_avoid_for_planner_chosen_resource_across_restarts _
+tests/_a24_eval/test_p01_14.py:1238: in test_p24_12_c12_later_verified_success_corrects_avoid_for_planner_chosen_resource_across_restarts
+    assert not [
+E   AssertionError: stale avoid on planner-chosen 'README.md' was not superseded: [MemoryGuidance(guidance_id='guide_244cad6f711a', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_d2496c110c16', reflection_id='refl_9c34a4e9c1ca', confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_10296ad62db9', category='prefer', capability='filesystem.read', action='read', resource='README.md', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_6ba74f48822b', reflection_id='refl_266d1d83bdcd', confidence='high', importance=0.5)]
+E   assert not [MemoryGuidance(guidance_id='guide_244cad6f711a', category='avoid', capability='filesystem.read', action='read', resou...uisites first.', episode_id='ep_d2496c110c16', reflection_id='refl_9c34a4e9c1ca', confidence='medium', importance=0.7)]
+_ test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval _
+tests/_a24_eval/test_p01_14.py:1323: in test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval
+    assert any(e.outcome == "completed" for e in ctx.episodes), (
+E   AssertionError: 5 older failed episodes crowded out the newer verified success in MemoryRetriever (outcomes=['failed', 'failed', 'failed', 'failed', 'failed'])
+E   assert False
+E    +  where False = any(<generator object test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval.<locals>.<genexpr> at 0x7f42f624ec20>)
+_ test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly _
+tests/_a24_eval/test_p01_14.py:1406: in test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly
+    assert [g.category for g in readme_guidance] == ["prefer"], (
+E   AssertionError: after t1(ok)->t2(fail)->t3(ok), expected only active 'prefer' on README.md, got: [MemoryGuidance(guidance_id='guide_9bbc536e85a7', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_0a382d497633', reflection_id='refl_7a5e44215ed0', confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_7eecd64f5e41', category='prefer', capability='filesystem.read', action='read', resource='README.md', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_affd86be8738', reflection_id='refl_4ec348d38ae1', confidence='high', importance=0.5)]
+E   assert ['avoid', 'prefer'] == ['prefer']
+E     
+E     At index 0 diff: 'avoid' != 'prefer'
+E     Left contains one more item: 'prefer'
+E     Use -v to get more diff
+_ test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined _
+tests/_a24_eval/test_p15_19.py:332: in test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined
+    assert guidance is None or guidance.category != "prefer", (
+E   AssertionError: stored outcome/verification.outcome laundered skipped step into prefer: MemoryGuidance(guidance_id='guide_ee2054946c6f', category='prefer', capability='filesystem.read', action='read', resource='laundered.txt', strategy=None, reason='prior success', recommendation='', episode_id='ep_laundered_labels', reflection_id=None, confidence='medium', importance=0.6)
+E   assert (MemoryGuidance(guidance_id='guide_ee2054946c6f', category='prefer', capability='filesystem.read', action='read', resou...success', recommendation='', episode_id='ep_laundered_labels', reflection_id=None, confidence='medium', importance=0.6) is None or 'prefer' != 'prefer')
+E    +  where 'prefer' = MemoryGuidance(guidance_id='guide_ee2054946c6f', category='prefer', capability='filesystem.read', action='read', resou...success', recommendation='', episode_id='ep_laundered_labels', reflection_id=None, confidence='medium', importance=0.6).category
+_ test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries _
+tests/_a24_eval/test_p15_19.py:410: in test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+    assert not write_accepted_empty, (
+E   AssertionError: write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}
+E   assert not True
+_ test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success _
+tests/_a24_eval/test_p15_19.py:518: in test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+    assert readme_neg == [], (
+E   AssertionError: cross-batch stale negative belief survived newer verified success: ["Goal 'inspect project docs' failed and may need a different plan, capability, or authorization.", "filesystem.read/read on 'README.md' is not permitted by current policy"]
+E   assert ["Goal 'inspe...rrent policy'] == []
+E     
+E     Left contains 2 more items, first extra item: "Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."
+E     Use -v to get more diff
+_ test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid _
+tests/_a24_eval/test_p15_19.py:612: in test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid
+    assert not [
+E   AssertionError: newer verified success failed to survive small retrieval window (budget=ContextBudget(max_episodes=2, max_reflections=2, max_chars=2000, recency_window=5)) and left stale avoid active: [MemoryGuidance(guidance_id='guide_34e244da5d9e', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_ede00f8da306', reflection_id='refl_72fd7552172a', confidence='medium', importance=0.7)]
+E   assert not [MemoryGuidance(guidance_id='guide_34e244da5d9e', category='avoid', capability='filesystem.read', action='read', resou...uisites first.', episode_id='ep_ede00f8da306', reflection_id='refl_72fd7552172a', confidence='medium', importance=0.7)]
+_ test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction _
+tests/_a24_eval/test_p15_19.py:708: in test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+    assert not [
+E   AssertionError: unrelated 'other.txt' successes crowded out newer verified 'README.md' episode and resurrected stale avoid('README.md'): [MemoryGuidance(guidance_id='guide_1aefc4d9fc2b', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='', episode_id='ep_5b07526858d7', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_6db99b7fb96d', category='prefer', capability='filesystem.read', action='read', resource='other.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_476291e5edda', reflection_id='refl_8c5c8cad1510', confidence='high', importance=0.5)]
+E   assert not [MemoryGuidance(guidance_id='guide_1aefc4d9fc2b', category='avoid', capability='filesystem.read', action='read', resou...README.md'", recommendation='', episode_id='ep_5b07526858d7', reflection_id=None, confidence='medium', importance=0.7)]
+=========================== short test summary info ============================
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_01_c11_legacy_completed_episode_with_skipped_step_poisons_plan_substitution
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_03_c11_legacy_succeeded_status_with_empty_verification_passed_yields_no_prefer
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_04_c11_direct_sqlite_write_with_canonical_key_and_skipped_step_is_rejected
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_05_untouched_resource_never_receives_prefer_via_first_resource_fallback
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_11_c12_later_verified_success_after_restart_corrects_avoid_for_goal_named_resource
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_12_c12_later_verified_success_corrects_avoid_for_planner_chosen_resource_across_restarts
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval
+FAILED tests/_a24_eval/test_p01_14.py::test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+19 failed, 6 passed in 2.54s
