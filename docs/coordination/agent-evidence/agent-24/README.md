@@ -6,7 +6,7 @@
 - **Tested Source SHAs (each evaluated in an isolated checkout, never silently combined):**
   - `main`: `77dad38ed05e4992a471f86c205a626e96ab81a0`
   - PR #30 (`arena/851b650e-arion`): `3309d2cc4eb3da5e045891b411a125542179762c`
-  - PR #31 (`arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d59db6` -> exact `baa315b885c34e282ea4e8e450498d5459d59db6`
+  - PR #31 (`arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d5459d59db6` AND updated live tip `4346f1fa5223dbbed5c26e135fb01a17b38148c4` (`11 passed, 7 failed` under `--runxfail`: closes `P24-10`, while `P24-04`, `P24-05`, `P24-06`..`P24-09`, and `P24-13` remain open)
   - Agent 3 (`arena/b359d664-arion`): `f10fda73f2b99812beb7847f8ba3ff577a4b96c6`
 - **Primary Report:** [`docs/coordination/agent-reports/agent-24-legacy-memory-poisoning-and-correction.md`](../../agent-reports/agent-24-legacy-memory-poisoning-and-correction.md)
 - **Standalone Regression Suite:** [`tests/test_agent24_poisoning_and_correction.py`](../../../../tests/test_agent24_poisoning_and_correction.py) (`4` controls + `14` strict-`xfail` adversarial reproductions)

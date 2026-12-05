@@ -9,7 +9,7 @@
   - `main`: `77dad38ed05e4992a471f86c205a626e96ab81a0`
   - Agent 24 prior commit on `arena/ab1896cc-arion`: `82b667379ae75c8162dfb04823290139f883c114`
   - PR #30 (`arena/851b650e-arion` — Round 3 coordination gates): `3309d2cc4eb3da5e045891b411a125542179762c`
-  - PR #31 (`arena/37d122c8-arion` — Legacy memory revalidation & supersession): `baa315b885c34e282ea4e8e450498d5459d59db6`
+  - PR #31 (`arena/37d122c8-arion` — Legacy memory revalidation & supersession): `baa315b885c34e282ea4e8e450498d5459d59db6` AND live updated tip `4346f1fa5223dbbed5c26e135fb01a17b38148c4` (evaluated separately)
   - Agent 3 (`arena/b359d664-arion` — Memory promotion & outcome truth): `f10fda73f2b99812beb7847f8ba3ff577a4b96c6`
   - PR #29 (`arena/cd3201bc-arion` — Round 2.2/2.3 false-success loop harness): `39ade73276b94e4c7356e1e2ca2da7ef8375a1a6`
 - **Production Code Modified:** **None** (`git diff origin/main -- arion/ docs/agent_reports/` is empty, honoring the One-Production-Writer rule for Agent 6).
@@ -196,11 +196,12 @@ Agent 6 (sole authorized production writer) should implement five surgical, dete
 
 - **Overall Agent 24 Deliverable Status:** **`PORT AS REQUIREMENT`** (port `tests/test_agent24_poisoning_and_correction.py` and the five memory-integrity invariants into Agent 6's unified reliability branch).
 - **Mandatory Gate Verdicts Across Inspected Heads:**
+  - **Live PR #31 update check (`4346f1fa5223dbbed5c26e135fb01a17b38148c4`):** Agent 6's `4346f1fa` commit cleanly closes `P24-10` (`R3-G03` error-text denial inference), bringing `test_agent24_poisoning_and_correction.py --runxfail` on `4346f1fa` to **`11 passed, 7 failed`**. The **exact 7 remaining open failures on `4346f1fa`** are `P24-04` (canonical-key shortcut in `has_positive_success_evidence`), `P24-05` (untouched resource `_first_resource` fallback), `P24-06`..`P24-09` (all four `C11 poisoned` persisted SQLite belief provenance attacks), and `P24-13` (`C12` 5-failure `MemoryRetriever` salience crowding).
   - **C11 legacy (Legacy/seeded `completed` episodes without valid execution + verification):**
     - `main` (`77dad38`) & PR #30 (`3309d2cc`): **`REJECT`** (completely unguarded; reproduces `P24-01`..`P24-05`).
-    - PR #31 (`baa315b8`) & Agent 3 (`f10fda73`): **`PORT AS REQUIREMENT`** (partial — PR #31 fails `P24-04` & `P24-05` and regresses `R3-G03` `P24-10`; Agent 3 fails `P24-03` & `P24-05`).
+    - PR #31 (`baa315b8` & `4346f1fa`) & Agent 3 (`f10fda73`): **`PORT AS REQUIREMENT`** (partial — PR #31 @ `4346f1fa` still fails `P24-04` & `P24-05`; Agent 3 fails `P24-03` & `P24-05`).
   - **C11 poisoned (Persisted beliefs with missing, forged, or unverified-episode provenance):**
-    - `main` (`77dad38`), PR #30 (`3309d2cc`), PR #31 (`baa315b8`), **and** Agent 3 (`f10fda73`): **`REJECT` on all current heads / `PORT AS REQUIREMENT` to Agent 6** — **none** of the four branches revalidate persisted SQLite beliefs on startup/read (`P24-06`..`P24-09` and `test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy` fail on all 4 heads).
+    - `main` (`77dad38`), PR #30 (`3309d2cc`), PR #31 (`baa315b8` & `4346f1fa`), **and** Agent 3 (`f10fda73`): **`REJECT` on all current heads / `PORT AS REQUIREMENT` to Agent 6** — **none** of the branches revalidate persisted SQLite beliefs on startup/read (`P24-06`..`P24-09` and `test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy` fail on every head, including `4346f1fa`).
   - **C12 (Genuine later verified success after earlier `avoid` across restarts without erasing history):**
     - `main` (`77dad38`) & PR #30 (`3309d2cc`): **`REJECT`** (`main` skips and reports false `completed`; PR #30 skips and permanently `blocks`).
-    - PR #31 (`baa315b8`) & Agent 3 (`f10fda73`): **`PORT AS REQUIREMENT`** (incomplete — Agent 3 fails whenever the goal does not literally name the planner's resource `P24-12`, and PR #31 fails as soon as 5 prior failures crowd out the newer `completed` episode in `MemoryRetriever` `P24-13`).
+    - PR #31 (`baa315b8` & `4346f1fa`) & Agent 3 (`f10fda73`): **`PORT AS REQUIREMENT`** (incomplete — Agent 3 fails whenever the goal does not literally name the planner's resource `P24-12`, and PR #31 @ `4346f1fa` still fails as soon as 5 prior failures crowd out the newer `completed` episode in `MemoryRetriever` `P24-13`).
