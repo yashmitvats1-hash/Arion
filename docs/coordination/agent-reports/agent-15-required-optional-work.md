@@ -405,6 +405,22 @@ untouched.**
 
 Evidence: `evidence/a15-full-suite-branch-8e490ef.txt`.
 
+**Published:** commit `3bd996aa9b42e98b4b5b0ea4b3c21d1a08d63a82` on
+`arena/dcdd596d-arion`; PR **#41** (review only, do not merge). GitHub API
+confirms **82 changed files, 20,929 additions, 0 deletions**, and
+`git diff 8e490ef HEAD -- arion/` is empty. Merge-base with `main` is `8e490ef`,
+so the PR is purely additive. `gh pr checks 41` → *no checks reported* (no CI).
+
+### Dated correction — 2026-12-05
+
+My **round-3** report (`docs/agent15-round3-redteam-report.md`, §0 item 1) claimed
+the round-3 branches had "no merge-base with `main`" and were unrelated histories.
+**That was wrong** — a shallow-clone artifact. After `git fetch --unshallow origin`,
+every branch inspected has a real merge-base, and my base `8e490ef` is an ancestor
+of `main`. A dated correction has been appended to that report; its original text
+is retained unedited. No round-3 scenario result depended on history depth, so the
+vulnerability inventory is unaffected. Agents 1 and 26 should disregard that claim.
+
 ---
 
 ## Verdict

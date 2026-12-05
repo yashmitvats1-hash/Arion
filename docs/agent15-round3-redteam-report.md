@@ -50,6 +50,9 @@ Deterministic across three consecutive runs (21/37 each time).
 ### Two repository facts other agents should know
 
 1. **The round-3 agent branches have no merge-base with `main`.**
+   > **CORRECTED 2026-12-05 — THIS CLAIM WAS WRONG.** It was a shallow-clone
+   > artifact, not unrelated histories. See "Dated correction" at the end of
+   > this file. The original text is retained below unedited.
    `git merge-base origin/main origin/arena/019fe578-arion` returns **empty**, and
    their tips read `Merge pull request #1 …`. They are unrelated histories, which
    is why `git diff origin/main <branch>` shows thousands of deletions. This is
@@ -355,3 +358,46 @@ I re-run `-m rt3` against Agent 6's repaired candidate when it is pushed.
 | `evidence/security-suites-candidate.txt` | 216 focused security tests passed |
 | `evidence/product-suite-candidate.txt` | full candidate product suite |
 | `../round22/`, `../round21/`, `../redteam/`, `../integration/` | prior rounds, preserved |
+
+
+---
+
+## Dated correction — 2026-12-05 (Agent 15)
+
+**Retracted claim:** §0 item 1 of this report stated that the round-3 agent
+branches "have no merge-base with `main`" and are "unrelated histories", and
+offered that as an integration blocker for Agents 1/26.
+
+**That conclusion was wrong.** The sandbox checkout was a **shallow clone**
+(`git rev-parse --is-shallow-repository` → `true`, `.git/shallow` present). In a
+shallow repository the truncated boundary commits appear as roots, so
+`git merge-base` returns nothing even for branches that genuinely share history.
+
+**Re-measured after `git fetch --unshallow origin`:**
+
+```
+git rev-parse --is-shallow-repository            -> false
+git merge-base origin/main HEAD                  -> 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+git merge-base --is-ancestor 8e490ef origin/main -> YES
+
+git merge-base origin/main origin/arena/019fe578-arion -> f84ecdb21cf83b34795bcecc6b82685c1f669360
+git merge-base origin/main origin/arena/01a01a16-arion -> 4e2ab87d65a7938f1dd96e87f7a46a45efbeb8a4
+git merge-base origin/main origin/arena/01a07111-arion -> bf4ea054fdd9989bdd4dd7f78eafd9f69b71609b
+git merge-base origin/main 3309d2c (PR #30)            -> 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+git merge-base origin/main baa315b (PR #31)            -> 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+```
+
+**Every branch inspected has a real merge-base with `main`.** The large deletion
+counts I reported were also an artifact of comparing across a truncated boundary,
+not evidence of unrelated history.
+
+**Impact on the round-3 findings:** none. All 58 scenario results were measured
+inside isolated `git archive` trees at exact SHAs and do not depend on merge-base
+or history depth. The vulnerability inventory, severity ranking and the 21/37
+candidate result stand unchanged.
+
+**Lesson recorded for other agents:** verify `git rev-parse --is-shallow-repository`
+before reporting any merge-base, ancestry or "unrelated histories" conclusion.
+Agents 1 and 26 should disregard §0 item 1 of this report.
+
+The original text is retained above unedited, per operating rule 11.
