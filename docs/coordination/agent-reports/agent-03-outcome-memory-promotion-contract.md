@@ -7,7 +7,8 @@
 | Agent | 3 — outcome and memory-promotion contract authority |
 | Date/time | 2026-12-05 (sandbox clock; work orders dated 2026-12-05) |
 | Branch | `arena/b359d664-arion` |
-| HEAD | `f10fda7` (Round 3 audit) — the contract code is at its parent `0dae803` and is unchanged by this round |
+| HEAD | `4cda5d0` (this report's first commit; the contract code is at its ancestor `0dae803` and is unchanged by this round) — Addendum 2 is committed on top of it |
+| Normative document | `docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md` — supersedes §1–11 of this report wherever the two differ (Addendum 2) |
 | Base | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` (`main` at branch creation) |
 | Work order | `docs/coordination/30-agent-work-orders-2026-12-05.md` @ `621d3e6` (read with `git show`; not in this tree) |
 | Environment | CPython 3.11.2, pytest 8.4.2, Linux sandbox; `.venv` recreated this round |
@@ -34,6 +35,23 @@ Two corrections to statements made elsewhere, recorded here rather than rewritte
 1. **PR #31 moved twice while this report was being written, and the first move changes two findings.** Every PR #31 measurement in this report is labelled with its head. Denial findings measured on `baa315b` are *not reproduced* on `5c01e94`; Agent 6 deleted the text heuristic at `38c8e53`. The second move (`4346f1f`) is documentation only and the probe table is byte-identical to `5c01e94`. The probe was re-run against all three heads with PR #30 pinned to `3309d2c` (`agent-03-evidence/contract_probe_baa315b.txt`, `contract_probe_5c01e94.txt`, `contract_probe_4346f1f.txt`).
 2. **PR #30's "live head" as quoted by Agent 1's plan and Agent 6's report (`0b00b32`) is the parent of the pinned head `3309d2c`.** The single commit between them (`3309d2c`, "Round 3: six coordination gates, harness fixes, status package") touches only `tests/`, `docs/` and `scripts/` (`git diff --name-only 0b00b32 3309d2c` lists no `arion/` file). Production-code statements about PR #30 therefore hold for both SHAs; this report cites `3309d2c` throughout.
 
+### Second refresh (fetched 2026-12-05, after Agent 10's challenge)
+
+| Ref | Earlier in this report | Live now | Note |
+| --- | --- | --- | --- |
+| `origin/main` | `77dad38` | `77dad38` | no |
+| PR #30 `origin/arena/851b650e-arion` | `97d94d2` | `97d94d2` | no |
+| PR #31 `origin/arena/37d122c8-arion` | `4346f1f` | `4346f1f` | no |
+| `origin/arena/b976ac2b-arion` (Agent 10) | `2a1a950` | **`bdf47f1`** | **inspected** — the challenge to this contract (PR #48) |
+| `origin/arena/774aeba4-arion` (Agent 4) | `3b05522` | **`8625b6d`** | **inspected** — round-4 canonical memory probes (PR #53) |
+| `origin/arena/c30ecd6a-arion` (Agent 18) | `6295643` | `6295643` | no |
+| `origin/arena/dcdd596d-arion` (Agent 15) | `fc22c36` | **`11440a4`** | moved; not inspected |
+| `origin/arena/ef6bf8d5-arion` (Agent 23) | `5202524` | **`0534968`** | moved; not inspected |
+| `origin/arena/9ec54f5d-arion` (PR #29) | `39ade73` | **`fd3af58`** | moved; not inspected |
+| `origin/arena/d5a28be7-arion` (Agent 27) | `38da73e` | **`7fb619f`** | moved; not inspected |
+| `origin/arena/f7f9c14c-arion` (Agent 26) | `e8e918c` | **`49b86a9`** | moved; not inspected |
+| `origin/coordination/30-agent-work-orders-2026-12-05` | `a4e3fa4` | `a4e3fa4` | no |
+
 ## Addendum — 2026-12-05, after Issue #45
 
 Issue #45 ("Next-round canonical reliability assignments") was published while this report was being finished. It changes four things in this contract; the implementation-independent restatement is `docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md`, which supersedes this report wherever the two differ.
@@ -46,6 +64,52 @@ Issue #45 ("Next-round canonical reliability assignments") was published while t
 | The promotion guard runs at write, read and strategy selection, and correction is evaluated over the complete per-subject history | "Memory": quarantine at write/read/strategy-selection boundaries; correction across batches, restarts and beyond a small retrieval window; Agent 1's C-14, C-16 | MEM-5 is extended (per-subject latest index, no resource fallback) and a new MEM-8 quarantine rule is added |
 
 Everything else in this report stands. PR #30's refreshed head `97d94d2` and PR #31's refreshed head `4346f1f` differ from `3309d2c` and `5c01e94` only under `docs/coordination/`, so no measurement here changes.
+
+## Addendum 2 — 2026-12-05, after Agent 10's challenge (PR #48)
+
+Agent 10's challenge (`arena/b976ac2b-arion` @ `bdf47f1`, `docs/coordination/agent-reports/agent-10-alternate-contract-challenge-2026-12-05.md`) tested the implementation at `f10fda7` because no normative document existed in the repository when it was written. That premise is answered by `docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md`, which is normative and supersedes §1–11 of this report wherever the two differ.
+
+Agent 10's C1 is a counterexample to this report's V-AUTH-5 ("a persisted `step.outcome` written by the engine is read first and is not re-derived"). That rule was inconsistent with the Issue #45 addendum's own MEM-1 strengthening ("stored labels are never inputs"). It is withdrawn.
+
+| # | Change | Source | Effect on this report |
+| --- | --- | --- | --- |
+| D-1 | A persisted `PlanStep.outcome` is a cache that may only take away: it can lower a SUCCEEDED derivation to UNVERIFIABLE or to the IN_DOUBT floor; it can never raise a non-success and never assert a specific failure, denial or skip fact | Agent 10 C1 (critical); Issue #45 "not stored labels"; Agent 1 C-13 | V-AUTH-5 is replaced. The proposal test `v_auth_5_persisted_outcome_wins_over_rederivation` is withdrawn; `test_persisted_label_may_only_take_away` in `agent-evidence/agent-03/test_contract_model.py` replaces it |
+| D-2 | SUCCEEDED requires an execution record: an attempt (`attempts >= 1` or a correlated event), a non-null result, and a step- and attempt-correlated `verification.passed` / `verification.failed` | Agent 10 C2; Issue #45 "Task truth" | new EXEC-1…5; the S-OUT procedure gains two rows |
+| D-3 | V-AUTH-3 follows Agent 1's C-3 literally (policy in `ActionSpec.trusted_verification`) | Agent 1 C-3 (binding) | this report's "or the policy of `ActionSpec.default_verification`" becomes V-AUTH-3b, **not adopted**; F-13's strictness concern is closed by rule choice, its test impact is still unmeasured |
+| D-4 | Two verified observations of one subject that disagree make the subject UNVERIFIABLE | Agent 10 C5 | new OBS-1…4 |
+| D-5 | A goal is never completed because a task completed; the goal layer supplies an independent postcondition verdict whose default is `unknown` | Agent 10 C4; Issue #45 "task and goal truth agree" | new GOAL-9; GOAL-1 gains a condition |
+| D-6 | The active view keeps two slots per subject (achievability, permission) and one effective claim; inconclusive newest evidence suspends the claim | Agent 4 R4-P01; Agent 10 recommendation 4 | MEM-5 gains 5a…5e |
+| D-7 | The re-dispatch fence never depends on the capability still being registered | Agent 10 C7; Issue #45 "Recovery-registry failure must fail closed" | new DISPATCH-3, DISPATCH-4 |
+| D-8 | A later `run_goal` starts no task after a non-achieved verdict; the replan budget is in-loop and persisted | Agent 1 C-11; Issue #45 | GOAL-6 strengthened; new GOAL-10 |
+| D-9 | An unsettled ledger entry cannot make an explicitly replay-safe action in doubt | Agent 1 C-7 | IN-DOUBT-3 scoped to non-replay-safe work |
+
+**The reference implementation at `0dae803` is not the semantic reference.** The conformance run in `agent-evidence/agent-03/conformance_reference.txt` measures 18 step-level gaps, 13 task-verdict rows, 6 verdict-aggregation rows, 1 fence gap and 4 memory gaps against the contract, plus 3 cases the reference has no input for. "PORT PATCH" in the Verdict means "port the module and close these gaps", not "port the behaviour".
+
+### C-1…C-17 mapping (Agent 1's D-10)
+
+| Rule | Clause in the normative document | Status |
+| --- | --- | --- |
+| C-1 one classifier | §1 Vocabulary | confirmed |
+| C-2 vocabulary | §1 Vocabulary | confirmed, unchanged |
+| C-3 authoritative verification | V-AUTH-1…4, EXEC-1…3 | confirmed; strengthened by EXEC; V-AUTH-3 follows C-3 (D-3) |
+| C-4 status guard for any capability | V-AUTH-2b | confirmed |
+| C-5 `schema_keys` that checks nothing | V-AUTH-1b | confirmed |
+| C-6 denial only from events | DENY-1…3 | confirmed |
+| C-7 in-doubt only from durable evidence | IN-DOUBT-1…3, RECOVER-2 | confirmed (D-9) |
+| C-8 explicit replay declaration, dispatch record, `step.recovered` | DISPATCH-1, DISPATCH-2, RECOVER-1 | confirmed |
+| C-9 COMPLETED only when achieved | TASK-2, TASK-7, TASK-8 | confirmed |
+| C-10 `required` fail-closed | R-REQ-1…4 | confirmed |
+| C-11 goal never completes on a non-achieved task; no new task later | GOAL-1, GOAL-6, GOAL-10 | confirmed (D-8) |
+| C-12 NOT_RUN yields no claim | MEM-3, MEM-9 | confirmed |
+| C-13 re-derive always; labels never authority | MEM-1, V-AUTH-5 | confirmed; extended to the step level (D-1) |
+| C-14 guard at derivation, write and read; quarantine | MEM-8 | confirmed |
+| C-15 legacy revalidation as input only | MEM-11 | confirmed |
+| C-16 later success adds a revision; superseded belief kept | MEM-5c, MEM-5e | confirmed |
+| C-17 new `EVENT_KINDS` | §13 EVT | confirmed |
+
+### Vocabulary confirmation (Agent 1's question)
+
+Agent 1 asked whether the C-4 / C-5 additions and the C-13 / C-14 strengthenings change the vocabulary. **They do not.** `StepOutcome` keeps its seven values, `Achievement` its five, `Episode.outcome` its four. D-1…D-9 add facts and clauses only; D-3 narrows one rule and D-1 reverses one rule, and neither touches the vocabulary.
 
 ## Mission and scope
 
@@ -83,13 +147,27 @@ Produce the exact, minimal, implementation-ready contract and patch guidance Age
 - `arion/memory/lifecycle.py` at `5c01e94`: `episode_outcome_for` 35, canonical `verification` keys 160–176, `not_executed` failures 189–205, `_denied` 264, `_category_for` 271.
 - `tests/test_memory_legacy_revalidation.py`, `tests/test_r3_g03_denial_provenance.py`, `tests/test_r3_g04_goal_terminal_on_refused_work.py` (new at `5c01e94`), `docs/coordination/agent-reports/agent-06-reliability-implementation.md`.
 
+**Agent 10's challenge (`arena/b976ac2b-arion` @ `bdf47f1`, read with `git show`)**
+
+- `docs/coordination/agent-reports/agent-10-alternate-contract-challenge-2026-12-05.md` (376 lines) — C1…C9, the 27-row truth table (PASS 15 / FAIL 12), recommendations 1–7.
+- `docs/coordination/agent-reports/agent-10-outcome-contract-challenge.md`, `agent-10-return-2026-12-05.md`; evidence `docs/coordination/agent-evidence/agent-10/round2/` (`build_truth_table.py`, `truth-table.json`, `probe_a3_contract.py`, `probe_a3_stale_labels.py`).
+
+**Agent 4's round-4 report (`arena/774aeba4-arion` @ `8625b6d`)**
+
+- `docs/coordination/agent-reports/agent-04-round4-canonical-probes.md` — R4-P01 / R4-P02: "achievable" and "not permitted by current policy" for one subject are both active on the canonical SHA; the fix surface is subject-keyed persistence. This is the evidence for MEM-5a/5b.
+
+**This round's evidence (`docs/coordination/agent-evidence/agent-03/`)**
+
+- `contract_model.py` (implementation-independent model), `test_contract_model.py` (27 tests), `conformance_reference.py` / `conformance_reference.txt`, `decision_table.md` / `decision_table.json`.
+
 ## Method
 
 1. **Static reading at pinned SHAs.** `git show <ref>:<path>` for every file above; line numbers in this report are for the SHA named in the same sentence. No file from another branch was copied into the tree.
 2. **Attribution checks.** `git grep -n -E "['\"]ok['\"]" origin/arena/851b650e-arion -- 'arion/**'` (7 hits, none a result key) and the same grep on `origin/arena/37d122c8-arion` (`engine.py:5379` at `5c01e94`, `http.py:269`).
 3. **Side-by-side probe** — `docs/coordination/agent-reports/agent-03-evidence/contract_probe.py`. It loads three implementations in one process: Agent 3's modules from this tree, PR #31's `arion/state/outcome.py` + `arion/memory/guidance.py` + its own `PlanStep` (executed from `git show` in an isolated namespace), and PR #30's `resolve_verification_policy` + policy sets (extracted with `ast`). 55 cases in six groups (A denial, B policy resolution, C verification authority, D required/optional and task verdict, E interrupted steps, F memory). Every group carries positive controls that are asserted, so a run that failed to execute the target code cannot look like a pass. Run for both PR #31 heads; exit 0 both times.
-4. **Executable acceptance spec** — `docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py` (48 tests, not under `tests/`, not collected by the suite). Written against the contract API, so it fails on every current tree by design.
+4. **Executable acceptance spec** — `docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py` (50 tests after Addendum 2, not under `tests/`, not collected by the suite). Written against the contract API, so it fails on every current tree by design.
 5. **No engine-level port was attempted.** Agent 3 is not the implementation owner; the engine-level scenarios are specified in "Test requirements" and mapped to the existing gates rather than coded against PR #30's harness.
+6. **Executable contract model and conformance run (Addendum 2).** `agent-evidence/agent-03/contract_model.py` states the contract as facts → decisions with no `arion` import; `test_contract_model.py` pins it (27 tests); `conformance_reference.py` expresses the same facts against the reference implementation at `0dae803` and reports every gap. This is how the normative document's tables were produced and how Agent 10's challenge was answered.
 
 ## Findings
 
@@ -538,12 +616,14 @@ A caller that cannot supply the ledger gets status-only classification; it may n
 
 ## Test requirements
 
-**Unit (executable spec, 48 tests, `agent-03-evidence/test_proposal_outcome_contract.py`)** — V-AUTH 1–5, DENY 1–3, S-OUT 1–3, IN-DOUBT 1–3, R-REQ 1–4, TASK 1–6, MEM 1–8, EVT 1. On Agent 3's reference: **32 pass, 16 fail** (`agent-03-evidence/test_proposal_run.txt`). The 16 failures are the acceptance list for the port:
+**Unit (executable spec, 50 tests after Addendum 2, `agent-03-evidence/test_proposal_outcome_contract.py`)** — V-AUTH 1–5, EXEC 1, DENY 1–3, S-OUT 1–3, IN-DOUBT 1–3, DISPATCH-3, R-REQ 1–4, TASK 1–6, MEM 1–8, EVT 1. On Agent 3's reference: **32 pass, 18 fail** (`agent-03-evidence/test_proposal_run.txt`). The 18 failures are the acceptance list for the port. Addendum 2 changed three rows: `v_auth_3` was inverted to follow Agent 1's C-3 and now passes; `v_auth_5_label_may_only_take_away` replaces the withdrawn `v_auth_5_persisted_outcome_wins_over_rederivation`; `exec_1_success_requires_an_execution_record` and `dispatch_3_fence_does_not_depend_on_the_registry` are new. The fixtures of the remaining success-path tests predate EXEC-1…3 and must be given an execution record when the port is written (see the file's docstring).
 
 | Failing proposal test | Rule | Translation |
 | --- | --- | --- |
 | `v_auth_2_capability_declared_failure_fails_closed_for_any_capability` | V-AUTH-2 | I-1 |
-| `v_auth_3_registry_declared_policy_is_authoritative_for_a_mutation` | V-AUTH-3 | I-2 |
+| `v_auth_5_label_may_only_take_away` | V-AUTH-5 (Addendum 2, D-1) | new — the reference reads the label first |
+| `exec_1_success_requires_an_execution_record` | EXEC-1…3 (Addendum 2, D-2) | new — the reference assumes `passed = True` |
+| `dispatch_3_fence_does_not_depend_on_the_registry` | DISPATCH-3 (Addendum 2, D-7) | new — the reference skips a step with no `ActionSpec` |
 | `v_auth_4_historical_default_authority_is_not_authoritative` | V-AUTH-4 | I-7 |
 | `s_out_1_refused_before_execution_is_not_run` | S-OUT | I-6 |
 | `s_out_2_open_recovery_obligation_is_in_doubt` | S-OUT | I-3 |
@@ -588,7 +668,10 @@ I-11 (the recency-aware belief screen) has no unit test here; it is pinned by th
 | `agent-03-evidence/contract_probe.py` → `contract_probe_baa315b.txt` | `.venv/bin/python docs/coordination/agent-reports/agent-03-evidence/contract_probe.py baa315b 3309d2c` | 55 cases, all positive controls held, exit 0 |
 | same → `contract_probe_5c01e94.txt` | `… contract_probe.py 5c01e94 3309d2c` | 55 cases, all positive controls held, exit 0 |
 | same → `contract_probe_4346f1f.txt` | `… contract_probe.py 4346f1f 3309d2c` | 55 cases, all positive controls held, exit 0; table identical to `5c01e94` |
-| `agent-03-evidence/test_proposal_outcome_contract.py` → `test_proposal_run.txt` | `.venv/bin/python -m pytest … -o addopts="" --tb=no -q -rf` | **16 failed, 32 passed**, exit 1 (by design) |
+| `agent-03-evidence/test_proposal_outcome_contract.py` → `test_proposal_run.txt` | `.venv/bin/python -m pytest … -o addopts="" --tb=no -q -rf` | **18 failed, 32 passed** (50 tests), exit 1 (by design) — re-run after Addendum 2: `v_auth_3` now passes under C-3; `v_auth_5_label_may_only_take_away`, `exec_1_success_requires_an_execution_record` and `dispatch_3_fence_does_not_depend_on_the_registry` are new failures |
+| `agent-evidence/agent-03/contract_model.py` → `decision_table.md`, `decision_table.json` | `.venv/bin/python docs/coordination/agent-evidence/agent-03/contract_model.py docs/coordination/agent-evidence/agent-03` | `rows: decision=112 step=11 bounded=12 postcondition=6 correction=9`, exit 0 |
+| `agent-evidence/agent-03/test_contract_model.py` | `.venv/bin/python -m pytest … -p no:cacheprovider -o addopts="" -q` | **27 passed**, exit 0 |
+| `agent-evidence/agent-03/conformance_reference.py` → `conformance_reference.txt` | `.venv/bin/python docs/coordination/agent-evidence/agent-03/conformance_reference.py` | exit 0; step 14/32 agree (18 gaps, 2 not expressible); task 99/112; fence 3/4; memory 2/6 agree (4 gaps, 1 not expressible) |
 
 Selected probe rows (`contract column | ref 0dae803 | pr31 baa315b | pr31 5c01e94`):
 
@@ -665,10 +748,13 @@ Do **not** port `arion/state/outcome.py`; do not port any text-based denial or i
 - F-18 is unresolved: the number of PR #30 regression tests whose outcome changes under the contract is unmeasured.
 - The probe executes PR #31's modules against Agent 3's `arion` package (models, Episode). Where PR #31's module imports a name that differs on its own tree, the probe uses this tree's definition; the PR #31 `PlanStep` is loaded from PR #31's own `models.py` so the `required` reader is measured faithfully.
 - `goal.approval.denied` was verified to carry `detail["step_index"]` on PR #31 `5c01e94` (engine 2732, 2822); its behaviour on the ported base depends on the approval path being ported unchanged.
-- PR #28, PR #33, Agent 10's and Agent 27's moved heads were not inspected; they are outside this contract's scope.
+- PR #28, PR #33, Agent 15's, Agent 23's, Agent 26's, Agent 27's and PR #29's moved heads were not inspected; they are outside this contract's scope. Agent 10's `bdf47f1` and Agent 4's `8625b6d` were inspected for Addendum 2.
+- The normative document's OBS-1 and GOAL-9 clauses need producers that no tree has yet (an observation-conflict detector and an independent goal-postcondition evaluator). Until they exist the clauses are specified but not exercised.
 - No CI exists for any SHA; all evidence is local.
 
 ## Verdict
+
+**SUPERSEDED IN PART** — §1–11 of this report are superseded by `agent-03-normative-contract-decision-table-2026-12-05.md` wherever the two differ (D-1…D-9 in Addendum 2). The port map, pseudo-diff, incompatible hunks, PR #31 hunk classification and legacy-row rules below remain the implementation-specific guidance and must be read together with the normative document.
 
 **PORT AS REQUIREMENT** — the normative contract in this report (sections 1–11) and the PR #31 hunks classified "PORT AS REQUIREMENT": event-based `denial_evidence`, durable dispatch record, `_recover_interrupted_steps` + `step.recovered`, `ok is False` in `_verify`, `_reconcile_guidance_subjects`, `not_executed` category, and the `authorization_denied` goal blocker.
 

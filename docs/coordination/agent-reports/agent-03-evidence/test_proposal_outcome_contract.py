@@ -17,6 +17,17 @@ test_proposal_outcome_contract.py -q
 
 Rule ids (V-AUTH, S-OUT, R-REQ, DENY, IN-DOUBT, TASK, GOAL, MEM) are the ones
 used in the report.
+
+SUPERSEDED IN PART (2026-12-05, Addendum 2). The normative contract is now
+`docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md`.
+Three tests in this file were changed to match it (V-AUTH-3 now follows Agent 1's
+C-3; V-AUTH-5 is reversed; EXEC-1...3 and DISPATCH-3 are new). The remaining
+fixtures in this file predate EXEC: a SUCCEEDED fixture here usually carries no
+attempt, no result and no `verification.passed` event, so under the normative
+contract such a row is NOT_RUN or UNVERIFIABLE before any V-AUTH clause is
+reached. When the port is written, every success-path fixture must be given an
+execution record. The authority for EXEC, OBS, GOAL-9, MEM-5a...e and DISPATCH-3
+is `docs/coordination/agent-evidence/agent-03/test_contract_model.py`.
 """
 
 from __future__ import annotations
@@ -55,14 +66,15 @@ def ev(kind: str, step: int | None = None, **detail):
 
 def step(*, index=0, capability="probe.tool", action="run", policy="non_empty",
          args=None, status=StepStatus.SUCCEEDED, result=None, error=None,
-         required=True, outcome=None, guidance=None, verification_absent=False):
+         required=True, outcome=None, guidance=None, verification_absent=False,
+         attempts=0):
     return PlanStep(
         index=index, intent="probe", capability=capability, action=action,
         scope="probe:run", params={},
         verification=VerificationPolicy(policy, args or {}) if policy else None,
         verification_absent=verification_absent,
-        status=status, result=result, error=error, required=required,
-        outcome=outcome, guidance=list(guidance or []),
+        status=status, attempts=attempts, result=result, error=error,
+        required=required, outcome=outcome, guidance=list(guidance or []),
     )
 
 
@@ -111,13 +123,14 @@ def test_v_auth_2_http_status_guard_for_legacy_rows():
     assert canon.step_outcome(ok, [], spec()) is StepOutcome.SUCCEEDED
 
 
-def test_v_auth_3_registry_declared_policy_is_authoritative_for_a_mutation():
-    """V-AUTH-3. The capability author's own declaration (registry default,
-    recorded as authority="registry") is authoritative for a mutation, even
-    when the policy is shape-only."""
+def test_v_auth_3_registry_default_alone_is_not_authoritative_for_a_mutation():
+    """V-AUTH-3 (Addendum 2, D-3; Agent 1's C-3). A mutating action's policy
+    must be listed in `trusted_verification`. A registry default that is not
+    listed is UNVERIFIABLE. (The main report's V-AUTH-3b would have accepted
+    it; that reading is not adopted.)"""
     s = step(policy="non_empty", guidance=[normalized("registry", applied="non_empty")])
     sp = spec(side_effects="mutating", default={"policy": "non_empty"})
-    assert canon.step_outcome(s, [], sp) is StepOutcome.SUCCEEDED
+    assert canon.step_outcome(s, [], sp) is StepOutcome.UNVERIFIABLE
 
 
 def test_v_auth_3_plan_proposed_policy_is_not_authoritative_for_a_mutation():
@@ -143,11 +156,36 @@ def test_v_auth_4_historical_default_authority_is_not_authoritative():
     assert canon.step_outcome(s, [], spec()) is StepOutcome.UNVERIFIABLE
 
 
-def test_v_auth_5_persisted_outcome_wins_over_rederivation():
-    """V-AUTH-5 (holds on ref). The engine's persisted outcome is read first;
-    re-derivation only fills rows that carry none."""
-    s = step(policy="totally_unknown", outcome="succeeded")
-    assert canon.step_outcome(s, [], spec()) is StepOutcome.SUCCEEDED
+def test_v_auth_5_label_may_only_take_away():
+    """V-AUTH-5 (Addendum 2, D-1; Agent 10's C1). The persisted outcome is a
+    cache: it never raises a row and never asserts a specific fact."""
+    # elevation is ignored
+    assert canon.step_outcome(step(status=StepStatus.SKIPPED, outcome="succeeded"),
+                              [], spec()) is StepOutcome.SKIPPED
+    assert canon.step_outcome(step(status=StepStatus.FAILED, attempts=2, outcome="succeeded"),
+                              [ev("capability.executed", 0)], spec()) is StepOutcome.FAILED
+    assert canon.step_outcome(step(policy="totally_unknown", outcome="succeeded"),
+                              [], spec()) is StepOutcome.UNVERIFIABLE
+    # a label that lowers a success removes the claim and adds none
+    assert canon.step_outcome(step(attempts=1, result={"value": 1}, outcome="failed"),
+                              [ev("verification.passed", 0)], spec()) is StepOutcome.UNVERIFIABLE
+    # the in-doubt floor holds
+    assert canon.step_outcome(step(attempts=1, result={"value": 1}, outcome="in_doubt"),
+                              [ev("verification.passed", 0)], spec()) is StepOutcome.IN_DOUBT
+
+
+def test_exec_1_success_requires_an_execution_record():
+    """EXEC-1...3 (Addendum 2, D-2; Agent 10's C2). `status == SUCCEEDED` is a
+    lifecycle label: without an attempt, a result and a step- and
+    attempt-correlated verification verdict it establishes nothing."""
+    assert canon.step_outcome(step(), [], spec()) is StepOutcome.NOT_RUN
+    assert canon.step_outcome(step(result={"value": 1}), [], spec()) is StepOutcome.UNVERIFIABLE
+    ran = step(attempts=1, result={"value": 1})
+    assert canon.step_outcome(ran, [], spec()) is StepOutcome.UNVERIFIABLE
+    assert canon.step_outcome(ran, [ev("verification.passed", 0)], spec()) is StepOutcome.SUCCEEDED
+    assert canon.step_outcome(ran, [ev("verification.failed", 0)], spec()) is StepOutcome.FAILED
+    # a verdict for another step or another attempt is not this step's verdict
+    assert canon.step_outcome(ran, [ev("verification.passed", 1)], spec()) is StepOutcome.UNVERIFIABLE
 
 
 # --------------------------------------------------------------------------- #
@@ -266,6 +304,18 @@ def test_in_doubt_3_unsettled_mutation_fences_non_terminal_steps():
 
     t = task(step(index=0, status=StepStatus.RUNNING))
     fenced = canon.unsettled_mutations(t, [ev("mutation.attempted", 0)], Reg())
+    assert [s.index for s, _ in fenced] == [0]
+
+
+def test_dispatch_3_fence_does_not_depend_on_the_registry():
+    """DISPATCH-3 (Addendum 2, D-7; Agent 10's C7). The capability is no longer
+    registered at recovery time. Unknown is not safe: the step stays fenced."""
+    class Gone:
+        def action_spec(self, capability, action):
+            return None
+
+    t = task(step(index=0, status=StepStatus.RUNNING))
+    fenced = canon.unsettled_mutations(t, [ev("mutation.attempted", 0)], Gone())
     assert [s.index for s, _ in fenced] == [0]
 
 

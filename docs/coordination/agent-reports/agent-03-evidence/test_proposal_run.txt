@@ -1,20 +1,22 @@
 Agent 3 acceptance-spec run — test_proposal_outcome_contract.py on Agent 3's reference tree
-date: 2026-12-05 (sandbox clock)
-branch: arena/b359d664-arion   HEAD: f10fda7
+date: 2026-12-05 (sandbox clock), re-run after Addendum 2 (V-AUTH-3 now follows Agent 1's C-3; V-AUTH-5 reversed; EXEC-1...3 and DISPATCH-3 added)
+branch: arena/b359d664-arion   HEAD: 4cda5d0
+outcomes.py blob: 16ff6457a38ff291fa07372e6e9eb77d90c4db0c
+promotion.py blob: 9909b9ffee7ade9c4ad13583d8f2891d62259099
 environment: Python 3.11.2; pytest 8.4.2
 command: .venv/bin/python -m pytest docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py -p no:cacheprovider -o addopts="" --tb=no -q -rf
-exit code: 1 (the 16 failures are BY DESIGN: they are the gaps the port must close)
-
-.F.F..F....FF..F.FF...............F..FFF.F..FF.F                         [100%]
+exit code: 1 (the 18 failures are BY DESIGN: they are the gaps the port must close)
 =========================== short test summary info ============================
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_v_auth_2_capability_declared_failure_fails_closed_for_any_capability
-FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_v_auth_3_registry_declared_policy_is_authoritative_for_a_mutation
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_v_auth_4_historical_default_authority_is_not_authoritative
+FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_v_auth_5_label_may_only_take_away
+FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_exec_1_success_requires_an_execution_record
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_s_out_1_refused_before_execution_is_not_run
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_s_out_2_open_recovery_obligation_is_in_doubt
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_s_out_3_step_recovered_in_doubt_event_is_in_doubt
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_in_doubt_1_running_after_crash_undeclared_is_in_doubt
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_in_doubt_2_running_after_crash_explicit_replay_safe_is_not_run
+FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_dispatch_3_fence_does_not_depend_on_the_registry
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_task_4_optional_success_does_not_create_partial
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_mem_1_legacy_row_without_passed_list_is_not_positive
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_mem_2_legacy_row_with_contradictory_failed_list_is_not_positive
@@ -23,4 +25,4 @@ FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_c
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_mem_8_later_verified_success_supersedes_an_earlier_avoid
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_mem_8_newer_failure_supersedes_an_older_success
 FAILED docs/coordination/agent-reports/agent-03-evidence/test_proposal_outcome_contract.py::test_evt_1_contract_event_kinds_are_registered[step.recovered]
-16 failed, 32 passed in 0.11s
+18 failed, 32 passed in 0.13s
