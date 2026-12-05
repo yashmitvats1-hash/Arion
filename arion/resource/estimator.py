@@ -25,10 +25,25 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, replace
-from typing import Any, Iterable, Protocol
+from typing import Any, Iterable, Mapping, Protocol
 
 from arion.resource.errors import EstimateError
 from arion.resource.pricing import PriceTable
+
+
+def _est_nonneg_int(value: Any, what: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise EstimateError(f"{what} must be an int >= 0 (got {value!r})")
+    return value
+
+
+def _est_nonneg_finite(value: Any, what: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise EstimateError(f"{what} must be a finite number >= 0 (got {value!r})")
+    f = float(value)
+    if not math.isfinite(f) or f < 0.0:
+        raise EstimateError(f"{what} must be a finite number >= 0 (got {value!r})")
+    return f
 
 # --------------------------------------------------------------------------- #
 # Token heuristics (documented planning constants; ~4 chars per token)
@@ -74,6 +89,27 @@ class EstimateConfig:
     #: registry's retry_safe metadata is unavailable (integration maps it).
     mutating_retry_weight: float = 1.3
 
+    def __post_init__(self) -> None:
+        for name in (
+            "planning_system_prompt_tokens",
+            "catalog_tokens_per_capability",
+            "memory_digest_tokens",
+            "output_tokens_per_step",
+            "output_envelope_tokens",
+            "reflection_input_tokens",
+            "reflection_output_tokens",
+        ):
+            _est_nonneg_int(getattr(self, name), name)
+        for name in (
+            "tokens_per_char",
+            "unknown_capability_penalty",
+            "history_blend_weight",
+            "mutating_retry_weight",
+        ):
+            _est_nonneg_finite(getattr(self, name), name)
+        if not isinstance(self.reflection_enabled, bool):
+            raise EstimateError("reflection_enabled must be a bool")
+
 
 @dataclass(frozen=True)
 class StepCostProfile:
@@ -90,6 +126,16 @@ class StepCostProfile:
     network_bytes: int = 0
     failure_rate: float = 0.05
     mutating: bool = False
+
+    def __post_init__(self) -> None:
+        _est_nonneg_finite(self.cpu_seconds, "cpu_seconds")
+        _est_nonneg_int(self.memory_bytes, "memory_bytes")
+        _est_nonneg_int(self.storage_bytes, "storage_bytes")
+        _est_nonneg_int(self.network_requests, "network_requests")
+        _est_nonneg_int(self.network_bytes, "network_bytes")
+        _est_nonneg_finite(self.failure_rate, "failure_rate")
+        if not isinstance(self.mutating, bool):
+            raise EstimateError("mutating must be a bool")
 
 
 #: Default profiles for the capabilities Arion ships (M0-M9 registry).
@@ -175,18 +221,17 @@ class ResourceEstimate:
         )
 
     def scale(self, factor: float) -> "ResourceEstimate":
-        if not math.isfinite(factor) or factor < 0:
-            raise EstimateError(f"scale factor must be finite >= 0 (got {factor!r})")
+        f = _est_nonneg_finite(factor, "scale factor")
         return ResourceEstimate(
-            model_calls=int(self.model_calls * factor),
-            tokens_in=int(self.tokens_in * factor),
-            tokens_out=int(self.tokens_out * factor),
-            cost_usd=round(self.cost_usd * factor, 6),
-            cpu_seconds=round(self.cpu_seconds * factor, 6),
-            memory_bytes=int(self.memory_bytes * factor),
-            storage_bytes=int(self.storage_bytes * factor),
-            network_requests=int(self.network_requests * factor),
-            network_bytes=int(self.network_bytes * factor),
+            model_calls=int(self.model_calls * f),
+            tokens_in=int(self.tokens_in * f),
+            tokens_out=int(self.tokens_out * f),
+            cost_usd=round(self.cost_usd * f, 6),
+            cpu_seconds=round(self.cpu_seconds * f, 6),
+            memory_bytes=int(self.memory_bytes * f),
+            storage_bytes=int(self.storage_bytes * f),
+            network_requests=int(self.network_requests * f),
+            network_bytes=int(self.network_bytes * f),
             unknown_steps=self.unknown_steps,
         )
 
@@ -252,7 +297,13 @@ def estimate_plan(
     """
     cfg = config or EstimateConfig()
     table = prices or PriceTable.planning_snapshot()
+    if not isinstance(goal, str):
+        raise EstimateError(f"goal must be a string (got {type(goal).__name__})")
+    _est_nonneg_int(catalog_size, "catalog_size")
+    _est_nonneg_int(memory_digest_chars, "memory_digest_chars")
     refl_enabled = cfg.reflection_enabled if reflection_enabled is None else reflection_enabled
+    if not isinstance(refl_enabled, bool):
+        raise EstimateError("reflection_enabled must be a bool")
     norm = _normalize_steps(steps)
 
     # ---- model-call tokens (planning pass) ----
@@ -332,21 +383,32 @@ def estimate_from_history(
     samples the static profile wins; with many samples measurements dominate.
     """
     cfg = config or EstimateConfig()
-    w = cfg.history_blend_weight
-    if not (isinstance(w, float) and math.isfinite(w) and w >= 0):
-        raise EstimateError(f"history_blend_weight must be finite >= 0 (got {w!r})")
+    w = _est_nonneg_finite(cfg.history_blend_weight, "history_blend_weight")
 
     records = list(records)  # materialize once (callers may pass generators)
-    observed: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    observed: dict[tuple[str, str], list[Mapping[str, Any]]] = {}
     if not records:
         # No observations: the static estimate IS the estimate (callers pass
         # base=estimate_plan(...) and get it back untouched). Learning only
         # ever REPLACES per-action statics with measured blends.
         return base if base is not None else ResourceEstimate()
     for r in records:
+        if not isinstance(r, Mapping):
+            raise EstimateError("history records must be mappings")
         cap, act = r.get("capability"), r.get("action")
         if not isinstance(cap, str) or not isinstance(act, str):
             raise EstimateError("history records need string capability/action")
+        raw_att = r.get("attempts")
+        if raw_att is not None:
+            if isinstance(raw_att, bool) or not isinstance(raw_att, int) or raw_att < 1:
+                raise EstimateError(
+                    f"history record attempts must be int >= 1 (got {raw_att!r})")
+        raw_dur = r.get("duration_s")
+        if raw_dur is not None:
+            _est_nonneg_finite(raw_dur, "history record duration_s")
+        raw_sto = r.get("storage_bytes")
+        if raw_sto is not None:
+            _est_nonneg_finite(raw_sto, "history record storage_bytes")
         observed.setdefault((cap, act), []).append(r)
 
     merged_profiles: dict[tuple[str, str], StepCostProfile] = {}
@@ -355,12 +417,12 @@ def estimate_from_history(
         n = len(rows)
         denom = n + w
         # attempts -> retry weight; duration -> cpu; storage -> storage
-        attempts = [int(r.get("attempts", 1) or 1) for r in rows]
-        attempts = [max(1, a) for a in attempts]
+        attempts = [int(r["attempts"]) if r.get("attempts") is not None else 1
+                    for r in rows]
         durations = [float(r["duration_s"]) for r in rows
-                     if isinstance(r.get("duration_s"), (int, float))]
+                     if r.get("duration_s") is not None]
         storages = [int(r["storage_bytes"]) for r in rows
-                    if isinstance(r.get("storage_bytes"), (int, float))]
+                    if r.get("storage_bytes") is not None]
         failures = sum(1 for r in rows
                        if str(r.get("status", "completed")).lower()
                        not in ("completed", "success"))

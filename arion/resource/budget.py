@@ -167,10 +167,13 @@ class BudgetLedger:
 
     def used_fraction(self, dim: Dimension) -> float:
         """Committed usage / cap in [0, inf); 1.0+ means exhausted. Uncapped
-        dimensions report 0.0 (no pressure signal)."""
+        dimensions report 0.0 (no pressure signal); an explicit 0.0 cap is
+        already exhausted (1.0)."""
         cap = self._budget.cap(dim)
-        if cap is None or cap <= 0:
+        if cap is None:
             return 0.0
+        if cap == 0.0:
+            return 1.0
         return self.used(dim) / cap
 
     def refusals(self, dim: Dimension) -> int:

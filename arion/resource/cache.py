@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import threading
 from collections import OrderedDict
 from dataclasses import dataclass
@@ -81,8 +82,13 @@ class BoundedTTLCache:
         for name, value in (("max_entries", max_entries), ("max_bytes", max_bytes)):
             if not isinstance(value, int) or isinstance(value, bool) or value < 1:
                 raise ValueError(f"{name} must be an int >= 1 (got {value!r})")
-        if ttl_seconds is not None and ttl_seconds <= 0:
-            raise ValueError("ttl_seconds must be > 0 when set")
+        if ttl_seconds is not None:
+            if (isinstance(ttl_seconds, bool)
+                    or not isinstance(ttl_seconds, (int, float))
+                    or not math.isfinite(float(ttl_seconds))
+                    or float(ttl_seconds) <= 0.0):
+                raise ValueError("ttl_seconds must be finite > 0 when set")
+            ttl_seconds = float(ttl_seconds)
         self.max_entries = max_entries
         self.max_bytes = max_bytes
         self.ttl_seconds = ttl_seconds
@@ -94,6 +100,15 @@ class BoundedTTLCache:
         self._misses = 0
         self._evictions = 0
         self._expirations = 0
+
+    def _now(self) -> float:
+        raw = self._clock()
+        if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+            raise ValueError(f"cache clock must return a finite number (got {raw!r})")
+        f = float(raw)
+        if not math.isfinite(f):
+            raise ValueError(f"cache clock returned non-finite time {raw!r}")
+        return f
 
     # ------------------------------------------------------------------ #
 
@@ -129,7 +144,7 @@ class BoundedTTLCache:
     def get(self, key: str) -> Any | None:
         if not isinstance(key, str) or not key:
             raise ValueError("cache key must be a non-empty string")
-        now = self._clock()
+        now = self._now()
         with self._lock:
             entry = self._entries.get(key)
             if entry is None:
@@ -142,13 +157,16 @@ class BoundedTTLCache:
                 self._expirations += 1
                 self._misses += 1
                 return None
-            self._entries.move_to_end(key)
+            # FIFO insertion order preserved (ADR-PENDING D8 / R3: touch order
+            # must never reorder eviction).
             self._hits += 1
             return value
 
     def peek(self, key: str) -> Any | None:
         """Hit/miss WITHOUT counting or touching (for reporting)."""
-        now = self._clock()
+        if not isinstance(key, str) or not key:
+            raise ValueError("cache key must be a non-empty string")
+        now = self._now()
         with self._lock:
             entry = self._entries.get(key)
             if entry is None:
@@ -170,7 +188,7 @@ class BoundedTTLCache:
             raise ValueError("cache key must be a non-empty string")
         if not isinstance(size_hint, int) or isinstance(size_hint, bool) or size_hint <= 0:
             raise ValueError(f"size_hint must be a positive int (got {size_hint!r})")
-        now = self._clock()
+        now = self._now()
         with self._lock:
             self._purge_expired_locked(now)
             # replace-in-place accounting when the key already exists

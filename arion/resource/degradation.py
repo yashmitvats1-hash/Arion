@@ -25,11 +25,22 @@ it can never pause or grant AUTHORIZATION.
 
 from __future__ import annotations
 
+import math
 import threading
 from collections import deque
 from dataclasses import dataclass, field
 from enum import IntEnum
 from typing import Any, Callable, Mapping
+
+
+def _check_finite_nonneg(value: Any, what: str) -> float:
+    """Fail-closed numeric guard: rejects bool, non-numeric, NaN/Inf, and < 0."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{what} must be a finite number >= 0 (got {type(value).__name__})")
+    f = float(value)
+    if not math.isfinite(f) or f < 0.0:
+        raise ValueError(f"{what} must be a finite number >= 0 (got {value!r})")
+    return f
 
 
 class DegradationLevel(IntEnum):
@@ -88,6 +99,23 @@ class PressureSample:
     memory_percent: float | None = None
     refusals_recent: int = 0
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.budget_fractions, Mapping):
+            raise ValueError("budget_fractions must be a mapping")
+        for dim, frac in self.budget_fractions.items():
+            if not isinstance(dim, str) or not dim:
+                raise ValueError(f"budget_fractions key must be non-empty str (got {dim!r})")
+            _check_finite_nonneg(frac, f"budget_fractions[{dim!r}]")
+        if self.cpu_percent is not None:
+            _check_finite_nonneg(self.cpu_percent, "cpu_percent")
+        if self.memory_percent is not None:
+            _check_finite_nonneg(self.memory_percent, "memory_percent")
+        if (isinstance(self.refusals_recent, bool)
+                or not isinstance(self.refusals_recent, int)
+                or self.refusals_recent < 0):
+            raise ValueError(
+                f"refusals_recent must be an int >= 0 (got {self.refusals_recent!r})")
+
     def score(self) -> float:
         """The single pressure number the controller thresholds on: the max
         of all signals, normalized. Budget fractions dominate; system
@@ -102,15 +130,15 @@ class PressureSample:
         exhaustion or operator force, never a single spent cap."""
         signals: list[float] = []
         exhausted = 0
-        for frac in self.budget_fractions.values():
-            f = max(0.0, float(frac))
+        for dim, frac in self.budget_fractions.items():
+            f = _check_finite_nonneg(frac, f"budget_fractions[{dim!r}]")
             signals.append(f)
             if f >= 1.0:
                 exhausted += 1
         if self.cpu_percent is not None:
-            signals.append(max(0.0, float(self.cpu_percent)) / 100.0)
+            signals.append(_check_finite_nonneg(self.cpu_percent, "cpu_percent") / 100.0)
         if self.memory_percent is not None:
-            signals.append(max(0.0, float(self.memory_percent)) / 100.0)
+            signals.append(_check_finite_nonneg(self.memory_percent, "memory_percent") / 100.0)
         if self.refusals_recent:
             signals.append(min(0.3, 0.05 * float(self.refusals_recent)))
         base = max(signals) if signals else 0.0
@@ -136,6 +164,19 @@ class DegradationConfig:
     paused_at: float = 1.05
     hysteresis_margin: float = 0.05
     system_thresholds: bool = True   # include cpu/mem signals in the score
+
+    def __post_init__(self) -> None:
+        t = _check_finite_nonneg(self.throttle_at, "throttle_at")
+        r = _check_finite_nonneg(self.reduced_at, "reduced_at")
+        e = _check_finite_nonneg(self.essential_at, "essential_at")
+        p = _check_finite_nonneg(self.paused_at, "paused_at")
+        _check_finite_nonneg(self.hysteresis_margin, "hysteresis_margin")
+        if not isinstance(self.system_thresholds, bool):
+            raise ValueError("system_thresholds must be a bool")
+        if not (t <= r <= e <= p):
+            raise ValueError(
+                "degradation thresholds must be ordered: "
+                "throttle_at <= reduced_at <= essential_at <= paused_at")
 
 
 @dataclass(frozen=True)
@@ -190,6 +231,8 @@ class DegradationController:
 
     def __init__(self, config: DegradationConfig | None = None,
                  history_len: int = 16) -> None:
+        if isinstance(history_len, bool) or not isinstance(history_len, int) or history_len < 1:
+            raise ValueError(f"history_len must be an int >= 1 (got {history_len!r})")
         self.config = config or DegradationConfig()
         self._lock = threading.Lock()
         self._level = DegradationLevel.FULL
@@ -210,11 +253,22 @@ class DegradationController:
             self._forced = level
 
     def evaluate(self, sample: PressureSample) -> DegradationDecision:
+        if not isinstance(sample, PressureSample):
+            raise ValueError("evaluate() expects a PressureSample")
         score = sample.score()
         if not self.config.system_thresholds:
-            # budget-only mode: ignore system signals entirely
-            score = max((max(0.0, float(f)) for f in sample.budget_fractions.values()),
-                        default=0.0)
+            # budget-only mode: ignore system signals entirely, preserving
+            # multi-exhaustion escalation across budget dimensions
+            exhausted = 0
+            vals: list[float] = []
+            for dim, frac in sample.budget_fractions.items():
+                f = _check_finite_nonneg(frac, f"budget_fractions[{dim!r}]")
+                vals.append(f)
+                if f >= 1.0:
+                    exhausted += 1
+            score = max(vals, default=0.0)
+            if exhausted >= 2:
+                score += 0.05 * (exhausted - 1)
         natural = _natural_level(score, self.config)
         reasons: list[str] = []
         with self._lock:

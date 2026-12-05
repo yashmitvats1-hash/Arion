@@ -26,10 +26,11 @@ Usage sketch (integration milestone wires this into the engine):
 
 from __future__ import annotations
 
+import hashlib
 import threading
 from collections import deque
 from dataclasses import dataclass, field
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from arion.resource.budget import (
     BudgetExhaustedError,
@@ -39,7 +40,7 @@ from arion.resource.budget import (
     Reservation,
     ResourceBudget,
 )
-from arion.resource.cache import PlanningCache
+from arion.resource.cache import BoundedTTLCache, PlanningCache
 from arion.resource.degradation import (
     DegradationController,
     DegradationDecision,
@@ -84,6 +85,16 @@ class ResourceGovernorConfig:
     #: this scope's pressure. Unregistered pressure scope -> zero pressure.
     pressure_scope: str = "global"
     decisions_history: int = 32           # bounded in-memory decision tail
+
+    def __post_init__(self) -> None:
+        if (isinstance(self.decisions_history, bool)
+                or not isinstance(self.decisions_history, int)
+                or self.decisions_history < 1):
+            raise ResourceGovernorError("decisions_history must be an int >= 1")
+        if not isinstance(self.default_scope, str) or not self.default_scope:
+            raise ResourceGovernorError("default_scope must be a non-empty string")
+        if not isinstance(self.pressure_scope, str) or not self.pressure_scope:
+            raise ResourceGovernorError("pressure_scope must be a non-empty string")
 
 
 @dataclass
@@ -144,6 +155,9 @@ class ResourceGovernor:
         planning_cache: PlanningCache | None = None,
         registry_max_scopes: int = 512,
         config: ResourceGovernorConfig | None = None,
+        clock: Callable[[], float] | None = None,
+        id_factory: Callable[[int], str] | None = None,
+        timestamp_factory: Callable[[], str] | None = None,
     ) -> None:
         self.config = config or ResourceGovernorConfig()
         self.prices = prices or PriceTable.planning_snapshot()
@@ -156,11 +170,24 @@ class ResourceGovernor:
         self.estimate_config = estimate_config or EstimateConfig(
             reflection_enabled=self.config.reflection_enabled)
         self.degradation = degradation or DegradationController(degradation_config)
-        self.retry = RetryGovernor(**(retry_config or {}))
-        self.experiments = ExperimentLimiter(**(experiment_config or {}))
-        self.planning_cache = (planning_cache if planning_cache is not None
-                               else PlanningCache() if self.config.planning_cache
-                               else None)
+        retry_kw = dict(retry_config or {})
+        exp_kw = dict(experiment_config or {})
+        if clock is not None:
+            retry_kw.setdefault("clock", clock)
+            exp_kw.setdefault("clock", clock)
+        self.retry = RetryGovernor(**retry_kw)
+        self.experiments = ExperimentLimiter(**exp_kw)
+        if planning_cache is not None:
+            self.planning_cache: PlanningCache | None = planning_cache
+        elif self.config.planning_cache:
+            default_ttl_cache = BoundedTTLCache(
+                max_entries=128, max_bytes=8 * 1024 * 1024,
+                ttl_seconds=3600.0, clock=clock)
+            self.planning_cache = PlanningCache(cache=default_ttl_cache)
+        else:
+            self.planning_cache = None
+        self._id_factory = id_factory
+        self._timestamp_factory = timestamp_factory or utcnow
         self._lock = threading.Lock()
         self._admissions = 0
         self._decisions: deque[dict[str, Any]] = deque(
@@ -253,10 +280,13 @@ class ResourceGovernor:
                            refusals_recent=refusals))
         level = level_decision.level
 
-        # 2) difficulty + unpriced estimate (tokens are tier-independent)
-        difficulty = assess_difficulty(goal, steps, self.estimate_config)
+        # 2) difficulty + unpriced estimate (tokens are tier-independent).
+        #    Materialize steps ONCE so single-pass generators/iterators cannot
+        #    be exhausted by assess_difficulty before estimate_plan runs.
+        steps_list = list(steps)
+        difficulty = assess_difficulty(goal, steps_list, self.estimate_config)
         est = estimate_plan(
-            steps,
+            steps_list,
             goal=goal,
             catalog_size=self.config.catalog_size,
             memory_digest_chars=(self.config.memory_digest_chars
@@ -273,8 +303,9 @@ class ResourceGovernor:
         if (self.planning_cache is not None and catalog_obj is not None):
             cache_hit = self.planning_cache.get(goal, catalog_obj) is not None
 
-        # 4) hard pause: no new admissions at PAUSED
+        # 4) hard pause: no new admissions at PAUSED (no model spend -> $0)
         if level is DegradationLevel.PAUSED:
+            est.cost_usd = 0.0
             return self._finish(Admission(
                 admission_id=self._new_admission_id(),
                 scope=scope, allowed=False, reason="degradation_paused",
@@ -283,6 +314,7 @@ class ResourceGovernor:
                 difficulty_score=difficulty.score,
                 estimate=est, route=None,
                 reservations=[], cache_hit=cache_hit,
+                created_at=self._timestamp_factory(),
             ), goal=goal)
 
         # 5) route selection (level caps + pressure + difficulty + catalog)
@@ -317,7 +349,8 @@ class ResourceGovernor:
                     if not r.settled:
                         ledger.release(r)
                 reservations = []
-                # graceful: fall back to the deterministic route
+                # graceful: fall back to the deterministic route ($0 marginal)
+                est.cost_usd = 0.0
                 route = RouteDecision(
                     tier=None, model=None, placement=None,
                     reasons=tuple(route.reasons + (f"budget_exhausted:{exc.dimension}",)),
@@ -360,6 +393,7 @@ class ResourceGovernor:
             route=route,
             reservations=reservations,
             cache_hit=cache_hit,
+            created_at=self._timestamp_factory(),
         )
         return self._finish(admission, goal=goal)
 
@@ -398,10 +432,19 @@ class ResourceGovernor:
     def _new_admission_id(self) -> str:
         with self._lock:
             self._admissions += 1
+            if self._id_factory is not None:
+                return str(self._id_factory(self._admissions))
             return new_id("adm")
 
     def _finish(self, admission: Admission, goal: str = "") -> Admission:
-        """Record the bounded decision tail and return the admission."""
+        """Record the bounded decision tail and return the admission.
+
+        Privacy invariant (ADR-PENDING Invariant 6): decision snapshots
+        record only bounded hash/length metadata, NEVER raw goal text,
+        prompts, outputs, or inline credentials.
+        """
+        raw_goal = goal if isinstance(goal, str) else ""
+        goal_sha256 = hashlib.sha256(raw_goal.encode("utf-8")).hexdigest()[:16]
         record = {
             "admission_id": admission.admission_id,
             "scope": admission.scope,
@@ -412,7 +455,8 @@ class ResourceGovernor:
                      if admission.route and admission.route.tier else "deterministic"),
             "band": admission.difficulty_band,
             "cost_usd": round(admission.estimate.cost_usd, 6),
-            "goal": (goal or "")[:80],  # bounded, in-memory only
+            "goal_sha256": goal_sha256,
+            "goal_chars": len(raw_goal),
         }
         with self._lock:
             self._decisions.append(record)

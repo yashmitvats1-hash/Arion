@@ -34,6 +34,7 @@ Placement rules (local vs cloud), deterministic and ordered:
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any
@@ -77,11 +78,23 @@ class ModelProfile:
     note: str = ""
 
     def __post_init__(self) -> None:
+        if not isinstance(self.tier, ModelTier):
+            raise ModelPolicyError(f"model tier must be a ModelTier (got {self.tier!r})")
         if self.placement not in ("local", "cloud"):
             raise ModelPolicyError(
                 f"model placement must be 'local' or 'cloud' (got {self.placement!r})")
         if not isinstance(self.name, str) or not self.name:
             raise ModelPolicyError("model profile needs a non-empty name")
+        if (isinstance(self.latency_p50_ms, bool)
+                or not isinstance(self.latency_p50_ms, int)
+                or self.latency_p50_ms < 0):
+            raise ModelPolicyError("latency_p50_ms must be an int >= 0")
+        if (isinstance(self.context_tokens, bool)
+                or not isinstance(self.context_tokens, int)
+                or self.context_tokens < 1):
+            raise ModelPolicyError("context_tokens must be an int >= 1")
+        if not isinstance(self.available, bool):
+            raise ModelPolicyError("available must be a bool")
 
 
 @dataclass
@@ -155,6 +168,19 @@ class RoutingPolicy:
     #: local-only placements are mandatory regardless of difficulty
     local_only: bool = False
 
+    def __post_init__(self) -> None:
+        for name in ("hard_difficulty", "medium_difficulty", "pressure_step_down"):
+            val = getattr(self, name)
+            if (isinstance(val, bool)
+                    or not isinstance(val, (int, float))
+                    or not math.isfinite(float(val))
+                    or float(val) < 0.0):
+                raise ModelPolicyError(f"{name} must be finite >= 0 (got {val!r})")
+        if self.medium_difficulty > self.hard_difficulty:
+            raise ModelPolicyError("medium_difficulty must be <= hard_difficulty")
+        if not isinstance(self.local_only, bool):
+            raise ModelPolicyError("local_only must be a bool")
+
 
 #: Degradation level -> max tier allowed for model work (None = deterministic).
 _LEVEL_TIER_CAP: dict[DegradationLevel, ModelTier | None] = {
@@ -191,6 +217,14 @@ def select_route(
     """
     pol = policy or RoutingPolicy()
     cat = catalog or ModelCatalog()
+    if not isinstance(level, DegradationLevel):
+        raise ModelPolicyError(f"level must be a DegradationLevel (got {level!r})")
+    if (isinstance(pressure, bool)
+            or not isinstance(pressure, (int, float))
+            or not math.isfinite(float(pressure))
+            or float(pressure) < 0.0):
+        raise ModelPolicyError(f"pressure must be finite >= 0 (got {pressure!r})")
+    pressure = float(pressure)
     reasons: list[str] = []
     band = difficulty.band
 

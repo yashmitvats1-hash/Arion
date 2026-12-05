@@ -24,6 +24,7 @@ Honesty rules (read before trusting a number):
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
 
 AS_OF = "2026-12-03"
@@ -31,6 +32,15 @@ AS_OF = "2026-12-03"
 #: USD per 1,000,000 tokens. Per-million (not per-token) keeps the float
 #: arithmetic readable and matches how providers quote prices.
 _PER_MTOK = 1_000_000.0
+
+
+def _check_nonneg_finite(value: object, what: str) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError(f"{what} must be a number (got {type(value).__name__})")
+    f = float(value)
+    if not math.isfinite(f) or f < 0.0:
+        raise ValueError(f"{what} must be finite >= 0 (got {value!r})")
+    return f
 
 
 @dataclass(frozen=True)
@@ -42,17 +52,23 @@ class ModelPrice:
     output_usd_per_mtok: float
     note: str = ""
 
+    def __post_init__(self) -> None:
+        if not isinstance(self.tier, str) or not self.tier:
+            raise ValueError("price tier must be a non-empty string")
+        _check_nonneg_finite(self.input_usd_per_mtok, "input_usd_per_mtok")
+        _check_nonneg_finite(self.output_usd_per_mtok, "output_usd_per_mtok")
+
     def cost_usd(self, tokens_in: int, tokens_out: int) -> float:
         """Planning cost of one call with the given token counts.
 
         Deterministic; rounds to 6 decimals so ledger totals are stable
         across machines (no accumulation drift in benchmarks/reports).
         """
-        if tokens_in < 0 or tokens_out < 0:
-            raise ValueError("token counts must be >= 0")
+        t_in = _check_nonneg_finite(tokens_in, "tokens_in")
+        t_out = _check_nonneg_finite(tokens_out, "tokens_out")
         return round(
-            (tokens_in * self.input_usd_per_mtok
-             + tokens_out * self.output_usd_per_mtok) / _PER_MTOK,
+            (t_in * self.input_usd_per_mtok
+             + t_out * self.output_usd_per_mtok) / _PER_MTOK,
             6,
         )
 
@@ -106,11 +122,13 @@ class PriceTable:
 
     def register(self, price: ModelPrice) -> None:
         """Override (or add) one tier's planning price. Operator-controlled;
-        rejects negative prices (fail closed) and non-string tiers."""
+        rejects negative/non-finite prices (fail closed) and non-string tiers."""
+        if not isinstance(price, ModelPrice):
+            raise ValueError("register() expects a ModelPrice instance")
         if not isinstance(price.tier, str) or not price.tier:
             raise ValueError("price tier must be a non-empty string")
-        if price.input_usd_per_mtok < 0 or price.output_usd_per_mtok < 0:
-            raise ValueError("prices must be >= 0 (negative prices are meaningless)")
+        _check_nonneg_finite(price.input_usd_per_mtok, "input_usd_per_mtok")
+        _check_nonneg_finite(price.output_usd_per_mtok, "output_usd_per_mtok")
         self.prices[price.tier] = price
 
     def price_for(self, tier: str) -> ModelPrice:

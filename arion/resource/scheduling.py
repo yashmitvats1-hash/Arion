@@ -53,10 +53,20 @@ class SchedCandidate:
     def __post_init__(self) -> None:
         if not isinstance(self.key, str) or not self.key:
             raise ValueError("candidate key must be a non-empty string")
-        if not (math.isfinite(self.value) and self.value >= 0):
+        if (isinstance(self.value, bool)
+                or not isinstance(self.value, (int, float))
+                or not math.isfinite(float(self.value))
+                or float(self.value) < 0):
             raise ValueError(f"candidate value must be finite >= 0 (got {self.value!r})")
-        if not (math.isfinite(self.cost_usd) and self.cost_usd >= 0):
+        if (isinstance(self.cost_usd, bool)
+                or not isinstance(self.cost_usd, (int, float))
+                or not math.isfinite(float(self.cost_usd))
+                or float(self.cost_usd) < 0):
             raise ValueError(f"candidate cost_usd must be finite >= 0 (got {self.cost_usd!r})")
+        if (isinstance(self.enqueued_at, bool)
+                or not isinstance(self.enqueued_at, (int, float))
+                or not math.isfinite(float(self.enqueued_at))):
+            raise ValueError(f"candidate enqueued_at must be finite (got {self.enqueued_at!r})")
         if not isinstance(self.weight, int) or isinstance(self.weight, bool) or self.weight < 1:
             raise ValueError(f"candidate weight must be an int >= 1 (got {self.weight!r})")
 
@@ -77,13 +87,20 @@ class SchedulingPolicy:
     starvation_floor_seconds: float = 900.0
 
 
+def _check_finite_num(value: Any, what: str, *, nonneg: bool = True) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ResourceGovernorError(f"{what} must be finite (got {value!r})")
+    f = float(value)
+    if not math.isfinite(f) or (nonneg and f < 0.0):
+        bound = ">= 0" if nonneg else ""
+        raise ResourceGovernorError(f"{what} must be finite {bound} (got {value!r})".strip())
+    return f
+
+
 def _check_policy(policy: SchedulingPolicy) -> None:
-    if not (math.isfinite(policy.cost_alpha) and policy.cost_alpha >= 0):
-        raise ResourceGovernorError(
-            f"cost_alpha must be finite >= 0 (got {policy.cost_alpha!r})")
-    if not (math.isfinite(policy.aging_per_second) and policy.aging_per_second >= 0):
-        raise ResourceGovernorError(
-            f"aging_per_second must be finite >= 0 (got {policy.aging_per_second!r})")
+    _check_finite_num(policy.cost_alpha, "cost_alpha", nonneg=True)
+    _check_finite_num(policy.aging_per_second, "aging_per_second", nonneg=True)
+    _check_finite_num(policy.starvation_floor_seconds, "starvation_floor_seconds", nonneg=True)
 
 
 def priority(candidate: SchedCandidate, now: float,
@@ -91,7 +108,8 @@ def priority(candidate: SchedCandidate, now: float,
     """Effective priority of one candidate at time ``now`` (monotonic s)."""
     policy = policy or SchedulingPolicy()
     _check_policy(policy)
-    waited = max(0.0, now - candidate.enqueued_at)
+    ts = _check_finite_num(now, "now", nonneg=False)
+    waited = max(0.0, ts - candidate.enqueued_at)
     effective_value = candidate.value + policy.aging_per_second * waited
     denominator = (1.0 + candidate.cost_usd) ** policy.cost_alpha
     return (effective_value * candidate.weight) / denominator
@@ -104,6 +122,8 @@ def rank(candidates: Iterable[SchedCandidate], now: float,
     Sort key: priority DESC, enqueued_at ASC, key ASC (FIFO among equals).
     Returns a new list; inputs are never mutated."""
     policy = policy or SchedulingPolicy()
+    _check_policy(policy)
+    _check_finite_num(now, "now", nonneg=False)
     items = list(candidates)
     keyed = [(priority(c, now, policy), c) for c in items]
     keyed.sort(key=lambda pc: (-pc[0], pc[1].enqueued_at, pc[1].key))
@@ -119,19 +139,25 @@ def monetize(estimate: Any, *, usd_per_cpu_hour: float = 0.0,
     local resources are converted with operator coefficients (defaults 0:
     own hardware is free at the margin, matching the LOCAL tier price).
     Accepts any object with ``to_dict()`` (duck-typed estimate)."""
+    c_cpu = _check_finite_num(usd_per_cpu_hour, "usd_per_cpu_hour", nonneg=True)
+    c_net = _check_finite_num(usd_per_network_mb, "usd_per_network_mb", nonneg=True)
+    c_sto = _check_finite_num(usd_per_storage_mb, "usd_per_storage_mb", nonneg=True)
     try:
         d = estimate.to_dict()
     except AttributeError as exc:
         raise ResourceGovernorError(
             "monetize expects an estimate-like object with to_dict()") from exc
-    cpu_hours = float(d.get("cpu_seconds", 0.0)) / 3600.0
-    net_mb = float(d.get("network_bytes", 0)) / (1024 * 1024)
-    sto_mb = float(d.get("storage_bytes", 0)) / (1024 * 1024)
+    if not isinstance(d, dict):
+        raise ResourceGovernorError("monetize: estimate.to_dict() must return a dict")
+    cost_usd = _check_finite_num(d.get("cost_usd", 0.0), "estimate.cost_usd", nonneg=True)
+    cpu_hours = _check_finite_num(d.get("cpu_seconds", 0.0), "estimate.cpu_seconds", nonneg=True) / 3600.0
+    net_mb = _check_finite_num(d.get("network_bytes", 0), "estimate.network_bytes", nonneg=True) / (1024 * 1024)
+    sto_mb = _check_finite_num(d.get("storage_bytes", 0), "estimate.storage_bytes", nonneg=True) / (1024 * 1024)
     return round(
-        float(d.get("cost_usd", 0.0))
-        + cpu_hours * usd_per_cpu_hour
-        + net_mb * usd_per_network_mb
-        + sto_mb * usd_per_storage_mb,
+        cost_usd
+        + cpu_hours * c_cpu
+        + net_mb * c_net
+        + sto_mb * c_sto,
         6,
     )
 
