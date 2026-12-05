@@ -58,7 +58,24 @@ Use this exact top-level structure:
 - **Limitations:** what was not tested, missing environment, unavailable permissions, remaining uncertainties.
 - **Verdict:** RETAIN / PORT AS REQUIREMENT / PORT PATCH / DEFER / REJECT / NEEDS MORE EVIDENCE.
 
-Write one report in your own uniquely named file, for example docs/coordination/agent-reports/agent-XX-topic.md. Do not edit another agent's report. If your environment cannot push a branch, return the full report and patch/test proposal without claiming it is in the repository.
+Write one report in your own uniquely named file: docs/coordination/agent-reports/agent-XX-topic.md. Do not edit another agent's report.
+
+## Mandatory direct publication to GitHub — no owner relay
+
+**Every agent must publish its response directly to the Arion GitHub repository.** The repository owner must not have to copy, forward, or manually transmit agent responses to ChatGPT.
+
+1. Refresh the live repository and record the exact HEAD SHA inspected.
+2. Create a unique branch. For report-only work use `agent-XX/<short-topic>-2026-12-05`, normally based on `coordination/30-agent-work-orders-2026-12-05`. Never write to another agent's branch.
+3. Commit the complete report at `docs/coordination/agent-reports/agent-XX-<short-topic>.md`.
+4. Put unique reproducer scripts, fixtures and safe logs under `docs/coordination/agent-evidence/agent-XX/`. Do not upload tokens, credentials, private data or secrets.
+5. Open a pull request targeting `coordination/30-agent-work-orders-2026-12-05` for reports, reviews and test proposals. Keep it open; do not merge it. Agent 1/ChatGPT will inspect the branch, PR, diff and evidence directly.
+6. Comment on [Issue #32 — 30-Agent Report Registry](https://github.com/yashmitvats1-hash/Arion/issues/32) with the report PR URL, branch, report commit SHA, exact source SHA tested, test commands/results and remaining blockers. Add a comment as soon as the first useful report is ready; do not wait for the whole assignment to finish.
+7. For Agent 6, production implementation must use the canonical integration branch designated by Agent 1. Do not put production reliability changes on the report-only coordination branch. Agent 6 must still publish its implementation through a dedicated PR and report its exact candidate SHA on Issue #32.
+8. If you lack permission to create a branch, push, or open a PR, publish the complete report directly as a comment on Issue #32 (or the relevant work-order issue/PR) and state the exact permission error. Do not ask the owner to relay the report. If a report exceeds comment limits, split it into numbered comments and state the continuation order.
+
+A report is not considered submitted until its GitHub report file/PR or a complete Issue #32 comment is accessible to the coordinator. A private local file, chat message to the owner, or an unlinked branch is not a submission.
+
+**Evidence rules:** local pytest is not CI; pin all claims to one SHA; distinguish reproduced/not reproduced/inconclusive/design proposal; critical subprocess tests must prove the child imported the project and reached the intended code path; include external-state assertions and positive/negative controls.
 
 ---
 
