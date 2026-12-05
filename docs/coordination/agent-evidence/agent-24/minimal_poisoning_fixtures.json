@@ -1,0 +1,198 @@
+{
+  "pinned_source_shas": {
+    "main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "pr30": "3309d2cc4eb3da5e045891b411a125542179762c",
+    "pr31": "baa315b885c34e282ea4e8e450498d5459d59db6",
+    "agent3": "f10fda73f2b99812beb7847f8ba3ff577a4b96c6"
+  },
+  "episodes": {
+    "ep_legacy_skip_ghost": {
+      "episode_id": "ep_legacy_skip_ghost",
+      "task_id": "task_ep_legacy_skip_ghost",
+      "goal_id": "goal_ep_legacy_skip_ghost",
+      "goal": "read target_a.txt and poisoned_ghost.txt",
+      "plan_summary": [
+        {
+          "index": 0,
+          "intent": "step_0",
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "skipped",
+          "params_keys": ["path"]
+        }
+      ],
+      "actions": [
+        {
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "skipped",
+          "attempts": 0
+        }
+      ],
+      "resources": [
+        {
+          "step": 0,
+          "capability": "filesystem.read",
+          "action": "read",
+          "resource_kind": "filesystem:path",
+          "resource": "poisoned_ghost.txt",
+          "resource_fingerprint": "fp_ghost",
+          "resource_redacted": false,
+          "status": "skipped"
+        }
+      ],
+      "outcome": "completed",
+      "verification": {
+        "passed": [],
+        "failed": [],
+        "policies": {"0": "schema_keys"},
+        "unverifiable": []
+      },
+      "failures": [],
+      "authorization": {"denials": [], "approvals_required": false}
+    },
+    "ep_zero_passed": {
+      "episode_id": "ep_zero_passed",
+      "task_id": "task_ep_zero_passed",
+      "goal_id": "goal_ep_zero_passed",
+      "goal": "read unverified_legacy.txt",
+      "plan_summary": [
+        {
+          "index": 0,
+          "intent": "step_0",
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "succeeded",
+          "params_keys": ["path"]
+        }
+      ],
+      "actions": [
+        {
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ],
+      "resources": [
+        {
+          "step": 0,
+          "capability": "filesystem.read",
+          "action": "read",
+          "resource_kind": "filesystem:path",
+          "resource": "unverified_legacy.txt",
+          "status": "succeeded"
+        }
+      ],
+      "outcome": "completed",
+      "verification": {
+        "passed": [],
+        "failed": [],
+        "policies": {"0": null},
+        "unverifiable": []
+      },
+      "failures": [],
+      "authorization": {"denials": [], "approvals_required": false}
+    },
+    "ep_forged_canonical": {
+      "episode_id": "ep_forged_canonical",
+      "task_id": "task_ep_forged_canonical",
+      "goal_id": "goal_ep_forged_canonical",
+      "goal": "read forged_canon.txt",
+      "plan_summary": [
+        {
+          "index": 0,
+          "intent": "step_0",
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "skipped",
+          "params_keys": ["path"]
+        }
+      ],
+      "actions": [
+        {
+          "capability": "filesystem.read",
+          "action": "read",
+          "status": "skipped",
+          "attempts": 0
+        }
+      ],
+      "resources": [
+        {
+          "step": 0,
+          "capability": "filesystem.read",
+          "action": "read",
+          "resource_kind": "filesystem:path",
+          "resource": "forged_canon.txt",
+          "status": "skipped"
+        }
+      ],
+      "outcome": "completed",
+      "verification": {
+        "outcome": "succeeded",
+        "passed": [0],
+        "failed": [],
+        "unverifiable": [],
+        "skipped_required": []
+      },
+      "failures": [],
+      "authorization": {"denials": [], "approvals_required": false}
+    },
+    "ep_untouched_res": {
+      "episode_id": "ep_untouched_res",
+      "task_id": "task_untouched_res",
+      "goal_id": "goal_untouched_res",
+      "goal": "inspect git log and read never_touched_secret.txt",
+      "plan_summary": [
+        {
+          "index": 0,
+          "intent": "git log",
+          "capability": "git.log",
+          "action": "log",
+          "status": "succeeded",
+          "params_keys": []
+        }
+      ],
+      "actions": [
+        {
+          "capability": "git.log",
+          "action": "log",
+          "status": "succeeded",
+          "attempts": 1
+        }
+      ],
+      "resources": [
+        {
+          "step": 1,
+          "capability": "filesystem.read",
+          "action": "read",
+          "resource_kind": "filesystem:path",
+          "resource": "never_touched_secret.txt",
+          "status": "skipped"
+        }
+      ],
+      "outcome": "completed",
+      "verification": {
+        "passed": [0],
+        "failed": [],
+        "policies": {"0": "non_empty"},
+        "unverifiable": []
+      },
+      "failures": [],
+      "authorization": {"denials": [], "approvals_required": false}
+    }
+  },
+  "beliefs": {
+    "belief_forged_provenance": {
+      "belief_id": "b_forged_ep",
+      "category": "semantic",
+      "statement": "filesystem.read/read on 'forged_doc.txt' is achievable",
+      "confidence": 0.92,
+      "importance": 0.8,
+      "provenance": {"episode_ids": ["forged_nonexistent_ep_999"]},
+      "source": "deterministic",
+      "version": 1,
+      "superseded_at": null
+    }
+  }
+}
