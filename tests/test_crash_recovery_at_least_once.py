@@ -101,8 +101,9 @@ def test_hard_crash_after_external_effect_is_not_blindly_replayed(
     repo = Path(__file__).resolve().parents[1]
     env = {**os.environ, "PYTHONPATH": str(repo)}
     child = r'''
-import os, sys
+import json, os, sys
 from pathlib import Path
+import arion, arion.orchestration.engine as engine_module
 from arion.capabilities.registry import ActionSpec, CapabilityRegistry
 from arion.intelligence.planner import DeterministicPlanner
 from arion.intelligence.router import DeterministicRouter
@@ -112,6 +113,10 @@ from arion.orchestration.engine import ArionEngine
 from arion.state.store import SQLiteStorage
 
 db, marker = Path(sys.argv[1]), Path(sys.argv[2])
+fingerprint = marker.with_suffix(".import-fingerprint.json")
+with fingerprint.open("w", encoding="utf-8") as stream:
+    json.dump({"arion_file": arion.__file__, "engine_file": engine_module.__file__}, stream)
+    stream.flush(); os.fsync(stream.fileno())
 class CrashAfterEffect:
     name = "crash_probe.mutation"
     description = "append marker, then crash before returning"
@@ -135,6 +140,12 @@ os._exit(74)
         check=False,
     )
     assert crashed.returncode == 73, crashed.stderr
+    fingerprint = marker.with_suffix(".import-fingerprint.json")
+    assert fingerprint.is_file(), "crash child did not report its import fingerprint"
+    imported = __import__("json").loads(fingerprint.read_text(encoding="utf-8"))
+    assert set(imported) == {"arion_file", "engine_file"}
+    for value in imported.values():
+        assert Path(value).resolve().is_relative_to(repo.resolve()), (value, repo)
     assert marker.read_text(encoding="utf-8").splitlines() == ["effect"]
     # Engine revisions record different pre-dispatch durability states
     # (PLANNED/PENDING before an intent journal, RUNNING after one). In either
@@ -163,3 +174,17 @@ os._exit(74)
     assert recoveries[0].status.value == "required"
     resumed.shutdown()
     resumed.storage.close()
+
+    # A second, independent restart must honor the persisted in-doubt fence.
+    second_restart = _engine(db, marker)
+    try:
+        second_result = second_restart.run_task(task.id)
+        assert second_result.status is not TaskStatus.COMPLETED
+        assert second_result.steps[0].status.value != "succeeded"
+        assert marker.read_text(encoding="utf-8").splitlines() == ["effect"]
+        second_recoveries = second_restart.recovery_store.list_recoveries(task_id=task.id)
+        assert len(second_recoveries) == 1
+        assert second_recoveries[0].status.value == "required"
+    finally:
+        second_restart.shutdown()
+        second_restart.storage.close()

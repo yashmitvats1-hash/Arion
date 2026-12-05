@@ -122,9 +122,14 @@ def _hard_crash_child(db: Path, marker: Path) -> None:
 def _run_crash_child(db: Path, marker: Path) -> subprocess.CompletedProcess[str]:
     repo = Path(__file__).resolve().parents[1]
     code = (
-        "import sys\n"
+        "import json, os, sys\n"
         f"sys.path.insert(0, {str(repo)!r})\n"
         "from pathlib import Path\n"
+        "import arion, arion.orchestration.engine as engine_module\n"
+        f"fingerprint = Path({str(marker)!r}).with_suffix('.import-fingerprint.json')\n"
+        "payload = {'arion_file': arion.__file__, 'engine_file': engine_module.__file__}\n"
+        "with fingerprint.open('w', encoding='utf-8') as stream:\n"
+        "    json.dump(payload, stream); stream.flush(); os.fsync(stream.fileno())\n"
         "from tests.test_agent23_concurrent_crash_review import _hard_crash_child\n"
         f"_hard_crash_child(Path({str(db)!r}), Path({str(marker)!r}))\n"
     )
@@ -137,6 +142,16 @@ def _run_crash_child(db: Path, marker: Path) -> subprocess.CompletedProcess[str]
         timeout=30,
         check=False,
     )
+
+
+def _assert_child_import_fingerprint(marker: Path) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    fingerprint = marker.with_suffix(".import-fingerprint.json")
+    assert fingerprint.is_file(), "child did not write the import fingerprint"
+    imported = json.loads(fingerprint.read_text(encoding="utf-8"))
+    assert set(imported) == {"arion_file", "engine_file"}
+    for value in imported.values():
+        assert Path(value).resolve().is_relative_to(repo.resolve()), (value, repo)
 
 
 def _seed(db: Path, marker: Path) -> None:
@@ -207,6 +222,7 @@ def test_c08_crash_precondition_is_sibling_succeeded_and_required_step_running(
     _seed(db, marker)
     child = _run_crash_child(db, marker)
     assert child.returncode == CRASH_EXIT, child.stdout + child.stderr
+    _assert_child_import_fingerprint(marker)
     status, steps = _observed_state(db)
     assert status == "running"
     assert steps == [(0, "succeeded"), (1, "running")]
@@ -222,6 +238,7 @@ def test_c08_required_inflight_step_is_not_promoted_to_task_success(
     _seed(db, marker)
     child = _run_crash_child(db, marker)
     assert child.returncode == CRASH_EXIT, child.stdout + child.stderr
+    _assert_child_import_fingerprint(marker)
     assert _observed_state(db) == (
         "running", [(0, "succeeded"), (1, "running")]
     )
