@@ -1,0 +1,56 @@
+Agent 6 — Appendix E step 1 (canonical base) and Agent 6 port transplant
+Date: 2026-12-05 (UTC). Evidence level: observed / local test run. NOT GitHub Actions, NOT independently reviewed.
+Environment: git version 2.39.5; Python 3.11.2; pytest 9.2.0; Linux 6.1.158+; 2 CPUs.
+
+== 1. Appendix E step 1 — candidate/reliability-2026-12-05 base (Agent 6, per coordinator clarification on PR #30 2026-12-05T07:15:49Z and Issue #61)
+
+Commands (run in a detached worktree; no branch was created or pushed):
+  git fetch origin refs/heads/arena/851b650e-arion:refs/remotes/origin/arena/851b650e-arion
+  git worktree add --detach /tmp/arion_probe/wt_cand origin/arena/851b650e-arion     # 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+  git rebase --onto origin/main 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+
+Results:
+  rebase exit code                0 (no conflict; one commit dropped: d812726 "audit: import issue #18 adversarial audit harness (PR #21, baseline 8e490ef) -- patch contents already upstream")
+  resulting candidate base SHA    d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  tree                            22121b00ed3ad173716c789ac7ab2dfbba47abb5   (identical to the tree of 97d94d2)
+  git rev-parse HEAD:arion        906776843295cac07afa3b498dbe8af851086911   == Appendix E expectation 906776843295cac07afa3b498dbe8af851086911
+  git rev-parse HEAD:tests        6108f81647cbaa8aee0e4e7901d03a2510893056
+  origin/main                     77dad38ed05e4992a471f86c205a626e96ab81a0  (tree 386db08da5b612c44089e5772030783464f86ba9)
+  commits on top of main          48   (Appendix E says 47; the coordinator's instruction is to start from 97d94d2, which is 3309d2c plus one Agent 1 coordination-docs commit, hence 48)
+  git diff --stat 3309d2c..HEAD -- . ':(exclude)docs/coordination'   -> empty (0 lines)
+  git diff --stat 3309d2c..HEAD (all paths)                          -> 10 files, 2292 insertions, all under docs/coordination/agent-reports/ (Agent 1's report and evidence)
+
+Full suite on d03f4b02d8dc68efe589f5f86d23d4f84091a235 (local):
+  command: /tmp/arion_pytest_venv/bin/python -m pytest -q -p no:cacheprovider -rxX tests
+  result : 2651 passed, 3 skipped, 14 xfailed, 0 failed, exit 0   (Appendix E expected: 2651 passed, 3 skipped, 14 xfailed, exit 0)
+  the 14 xfailed instances are exactly the three gate modules (list in step1_full_d03f4b0.log); 0 xpassed.
+  log    : step1_full_d03f4b0.log
+
+== 2. Agent 6 port transplant onto the canonical base (tree-level; the round-3 commit history was lost by sandbox resets)
+
+  e11dd19c8378a68ff4293fb74c4b3106f8cc586b  Port Agent 6 round-3 reliability work onto the canonical base   (arion/, scripts/, tests/)
+  c850715082d3618c7617669718ac785f4dec2401  Add Agent 6 report, evidence and dated corrections               (docs/)
+  port tip tree                   4551aad4e73cf8b0d2bde22666c7010e74f8989c
+  port tip arion/                 ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+  port tip tests/                 0beec2e541e033db6f017fdeac4df0209ce34954
+  source of the transplanted tree  3f8957a2c66e5d0d438542149410292b950860ef (the surviving working tree of the lost 51d3e91/6293faf, re-committed on arena/59278080-arion after the third sandbox reset)
+  proof of identity                git diff --name-status 3f8957a c850715 -> 10 files, all Agent 1's report/evidence carried unchanged from the canonical base (port_tree_identity_3f8957a_vs_c850715.txt)
+  excluded from the port          arion/state/outcome.py, text-derived classifiers, permissive ActionSpec defaults, identity/**, initiative/** (none present); the 10 Agent 1 files are NOT deleted
+
+== 3. Verification on c850715082d3618c7617669718ac785f4dec2401 (local)
+
+  focused gates (port_focused_gates_c850715.log):
+    tests/test_round3_coordination_gates.py        7 passed   (R3-G01..G06)
+    tests/test_round21_outcome_truth.py           32 passed   (C03, C05, C07 x3, C11-legacy, C11-poisoned, C12)
+    tests/test_round22_false_success_loop.py      24 passed   (C08 [run_task] and [run_tasks])
+    tests/test_issue18_audit_regressions.py      23 passed, 1 skipped (empty UNFIXED_GATES parameter set)
+    PR #30 F-fix regression set (f01,f02,f03,f04,f07,f08,f09,f10,f11,f12,false_success_memory_invariant)   346 passed
+  audit scripts: PYTHONPATH=. python scripts/audit_issue18_controls.py -> 10 of 10 controls rejected, exit 0
+                 PYTHONPATH=. python scripts/audit_issue18_repro.py    -> 0 of 12 reproduced, exit 0
+  full suite (port_full_c850715.log):
+    command: /tmp/arion_pytest_venv/bin/python -m pytest -q -p no:cacheprovider -rxX tests
+    result : 2787 passed, 3 skipped, 0 failed, 0 xfailed, 0 xpassed, exit 0
+  skip accounting (port_skip_reasons_c850715.log):
+    tests/smoke/test_live_provider.py:265            ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set
+    tests/test_capabilities.py:53                    symlinks not supported on this platform
+    tests/test_issue18_audit_regressions.py:74       got empty parameter set for (probe, finding, invariant)  -> UNFIXED_GATES == [] (harness artefact, NOT a pass)

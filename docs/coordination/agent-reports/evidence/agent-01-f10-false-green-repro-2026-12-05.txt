@@ -1,0 +1,29 @@
+ARION - reproduction of the crash_append_duplicate false green (Agent 1, 2026-12-05)
+=====================================================================================
+Tree: PR #30 content (3309d2c) exported with `git archive` to /tmp/r4/trees/pr30.
+Interpreter: /tmp/r4/r4venv/bin/python (Python 3.11.2, pytest 9.2.0 ONLY - `arion` is NOT installed).
+Probe: evidence/agent-01-probe-f10-crash-append.py calls
+       scripts.audit_issue18_repro.crash_append_duplicate(root) and prints the result dict.
+
+A. No PYTHONPATH (the child process cannot import `arion`)
+   $ cd /tmp/r4/trees/pr30 && env -u PYTHONPATH /tmp/r4/r4venv/bin/python evidence/agent-01-probe-f10-crash-append.py
+   {"reproduced": false, "child_returncode": 1, "child_stdout": "",
+    "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/r4/trees/pr30/scripts/audit_issue18_repro.py\", line 29, in <module>\n    from arion.bootstrap import build_engine\nModuleNotFoundError: No module named 'arion'\n"}
+   => The probe reports "not reproduced" because the crash child never started.
+      tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+      therefore PASSES for the wrong reason (1 passed in 0.16 s).
+
+B. Positive control - the same probe with PYTHONPATH set to the tree root
+   $ cd /tmp/r4/trees/pr30 && PYTHONPATH=/tmp/r4/trees/pr30 /tmp/r4/r4venv/bin/python evidence/agent-01-probe-f10-crash-append.py
+   {"reproduced": false, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEA",
+    "goal_status": "blocked", "resumed_task_status": "failed", "task_status": "failed",
+    "append_attempts_total": 1, "recovery_records": 1}
+   => The child really crashed (exit 86), the effect was applied exactly once, the resume
+      fenced the task and wrote one recovery record. The F10 fix holds - but now through the
+      intended code path (test: 1 passed in 0.31 s).
+
+Reading: the probe's only crash check is `child.returncode != 86 or not crash-signal.txt`.
+Any child failure before the crash marker (import error, collection error, wrong interpreter)
+is read as "the defect did not reproduce". This is main's canonical asset (identical on
+77dad38 and 3309d2c); Agent 6's branch baa315b carries an 11-line fix (explicit PYTHONPATH
+for the child). Confirms Agent 6's report section 3 with an independent reproduction and a control.
