@@ -1,0 +1,16 @@
+Agent-4 round 2.1: goal-level truth probe against PR #30 head 5c77a23 (code 30f0dee)
+Command: /tmp/pr30/.venv/bin/python /tmp/agent4/probe_pr30_goal.py  (probe reproduced below;
+the permanent runnable form is scripts/agent4_round21_outcome_truth_repro.py on any tree)
+
+CASE 1 (PR#30): all-required-skipped
+  GOAL status : GoalStatus.BLOCKED
+  GOAL blockers: [{'type': 'work_skipped', 'plan_version': 1, 'steps': [{'step_index': 0, 'capability': 'filesystem.read', 'action': 'read', 'reason': 'prior failure (execution): no such file or directory; the goal explicitly names this resource, so substituting other work is not allowed'}], 'detail': "1 required step(s) of plan v1 were skipped (memory guidance) and never succeeded; the goal's work was not performed", 'key': 'work_skipped', 'added_at': '2026-12-04T03:55:05.298256+00:00'}]
+  TASK status : TaskStatus.COMPLETED steps=['skipped']
+  EPISODE     : outcome=failed verification={'passed': [], 'failed': [], 'skipped': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+
+CASE 12 (PR#30): stale avoid vs later verified success
+  context guidance: [('avoid', 'notes.txt'), ('prefer', 'notes.txt')]
+  GOAL status : GoalStatus.BLOCKED
+  TASK status : TaskStatus.COMPLETED steps=[('skipped', 'prior failure (execution): connection timeout; the goal expl...')]
+
+supersede_belief callers in PR#30 arion/ (production): NONE (only the definition at cognition/store.py:221)
