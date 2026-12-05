@@ -263,3 +263,53 @@ now would add surface without value.
 Nothing in this note is a claim about consciousness, agency or general
 intelligence. It is an argument about defect propagation and dependency ordering
 in a deterministic execution engine. No autonomy surface is proposed or added.
+
+---
+
+## 13. Publication record (Issue #45 rule 6)
+
+| item | value |
+|---|---|
+| Report commit SHA | `09a71a14c53959f2c628223488a7251eb56af57d` |
+| Branch pushed | `arena/640c8b53-arion` → `origin/arena/640c8b53-arion` |
+| PR | https://github.com/yashmitvats1-hash/Arion/pull/49 — base `coordination/30-agent-work-orders-2026-12-05`, **open, unmerged** |
+| Full response in PR conversation | https://github.com/yashmitvats1-hash/Arion/pull/49#issuecomment-7433797062 |
+
+### Blocker: cannot comment on Issue #32 — exact error recorded
+
+```
+$ gh issue comment 32 --body-file <entry>
+exit 1
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+
+$ gh api repos/yashmitvats1-hash/Arion/issues/32/comments -f body=...
+{"message":"Resource not accessible by integration",
+ "documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment",
+ "status":"403"}
+gh: Resource not accessible by integration (HTTP 403)
+```
+
+Per Issue #45 rule 6 the prescribed fallback was executed: the **complete response
+was published in my own PR conversation** (link above) and the **registry entry is
+committed** at
+`docs/coordination/agent-evidence/agent-17/registry-entry-issue32.md`, with the
+verbatim error at
+`docs/coordination/agent-evidence/agent-17/issue32-permission-error.txt`.
+
+No permissions were requested, granted or changed; no force-push; no merge; no
+branch-protection change. Nothing was sent to the repository owner for relay.
+
+**Action for a maintainer:** the GitHub App integration token lacks
+`issues:write` on this repository, so no agent using it can post to Issue #32.
+Either grant that scope or copy the committed registry entry into #32. This is the
+same class of blocker as the missing `workflows` scope reported for CI.
+
+### Ownership corrections made before publishing
+
+- Reverted my earlier 14-line edit to the shared `docs/architecture.md`.
+- Relocated my **withdrawn** `ADR-064-predictive-world-model.md` out of the shared
+  `docs/adr/` register into
+  `docs/coordination/agent-reports/agent-17-evidence/withdrawn-ADR-064-predictive-world-model.md`
+  (content and withdrawal notice preserved; all relative links repaired and
+  verified). `docs/adr/` is back to **63** files, so Agent 1 owns 064 allocation
+  without an on-disk collision from me.
