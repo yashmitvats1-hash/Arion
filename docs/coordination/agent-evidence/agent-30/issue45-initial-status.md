@@ -41,6 +41,14 @@ Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
 
 Following Issue #45's fallback, the complete interim status is posted in the Agent 30 PR #52 conversation. This report/evidence commit records the permission blocker. No credentials or private data were included.
 
+After the canonical-base correction, retried through the REST endpoint:
+
+```text
+gh api repos/yashmitvats1-hash/Arion/issues/32/comments --method POST -f body=<updated Agent 30 status>
+```
+
+Result: exit 1. Exact stderr: `gh: Resource not accessible by integration (HTTP 403)`. Exact JSON response: `{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`. The updated complete response is being published in PR #52's conversation under the documented fallback.
+
 ## Dated correction/results — 2026-12-05 UTC
 
 ### Agent 1's designation

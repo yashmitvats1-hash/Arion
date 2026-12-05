@@ -81,7 +81,7 @@ The principal risk is presenting baseline or PR-specific results as proof about 
 - **Production changes:** none; Agent 30 is report/test/evidence only.
 - **Shared-gate changes:** none.
 - **Current publication route:** this session's branch `arena/6f0ef84a-arion` (fixed by the workspace) with report PR #52 targeting `coordination/30-agent-work-orders-2026-12-05`.
-- **Issue #32 comment permission:** `gh issue comment 32 --repo yashmitvats1-hash/Arion --body <Agent 30 status>` failed with exit 1 and exact error `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`. Per Issue #45's fallback, the full status response is being published in PR #52's conversation and this permission error is recorded in the committed evidence file.
+- **Issue #32 comment permission:** the initial `gh issue comment 32 --repo yashmitvats1-hash/Arion --body <Agent 30 status>` failed with exit 1 and `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`. I retried by REST with `gh api repos/yashmitvats1-hash/Arion/issues/32/comments --method POST -f body=...`; that also failed with exit 1, HTTP 403, exact stderr `gh: Resource not accessible by integration (HTTP 403)` and response `{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`. Per Issue #45's fallback, the complete updated status and this exact permission error are being published in PR #52's conversation and recorded in the committed evidence.
 - **Dependency:** an explicit canonical branch and SHA from Agent 1 is required before reporting Issue #45 candidate test results.
 
 ## Limitations
