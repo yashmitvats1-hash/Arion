@@ -5,7 +5,7 @@
 - **Date:** 2026-12-05 (UTC 02:34 at last check).
 - **Branch:** `arena/39a8d010-arion` (PR #28, status `pr_open`).
 - **HEAD at start of this round:** `0ffa517` (Round-3 commit, pushed).
-- **HEAD at report time:** see the Integration section; the commit that carries this report is recorded there after it is made.
+- **HEAD at report time:** `fcc94c5` on `arena/39a8d010-arion` (see Integration).
 - **Repository:** `yashmitvats1-hash/Arion`, checkout `/home/user/Arion`.
 
 ## Mission and scope
@@ -78,7 +78,8 @@ Reassess the self-improvement design package on PR #28 against the current repos
 
 ## Integration
 - This report and the review belong to `docs/self-improvement/**` and `docs/coordination/agent-reports/**`. No production file is changed.
-- Commit to branch `arena/39a8d010-arion` (the session's current branch). No new branch. No merge, no closure, no force-push, no push to any other branch.
+- Commit to branch `arena/39a8d010-arion` (the session's current branch): **`fcc94c5`**, pushed fast-forward `0ffa517..fcc94c5`. No new branch, no force-push.
+- Reproduction commands and exit codes: `docs/self-improvement/repro/run_all.sh` exit 0 (matrix output in `repro/results-2026-12-05.txt`). No new branch. No merge, no closure, no force-push, no push to any other branch.
 - The rename of ADR-066 to `ADR-PENDING-…` is a staged `git mv` (history preserved); the number is not assigned.
 
 ## Limitations
