@@ -1,0 +1,545 @@
+{
+ "counts": {
+  "FAIL": 12,
+  "NOT EVALUABLE": 0,
+  "PASS": 15
+ },
+ "environment": "Python 3.11.2, pytest 9.2.0 (classifiers are pure and need neither)",
+ "evaluator": "Agent 10 (independent) \u2014 arion/state/outcomes.py + arion/memory/promotion.py",
+ "rows": [
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true
+   },
+   "focus": "partial achievement",
+   "id": "R01",
+   "timeline": "required step executed and verified",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "failed"
+    }
+   },
+   "expected": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "failures": 1
+   },
+   "focus": "optional failure",
+   "id": "R02",
+   "timeline": "required verified success + optional failure",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "skipped"
+    }
+   },
+   "expected": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true
+   },
+   "focus": "optional failure",
+   "id": "R03",
+   "timeline": "required verified success + optional skip",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "allow_positive": false,
+    "episode_achievement": "not_achieved",
+    "episode_outcome": "failed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "skipped"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success",
+    "allow_positive": false
+   },
+   "focus": "partial achievement",
+   "id": "R04",
+   "timeline": "required skipped",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "allow_positive": false,
+    "episode_achievement": "not_achieved",
+    "episode_outcome": "failed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "failed"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success",
+    "allow_positive": false
+   },
+   "focus": "partial achievement",
+   "id": "R05",
+   "timeline": "required failed",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "allow_positive": false,
+    "episode_achievement": "not_achieved",
+    "episode_outcome": "failed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "denied"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success",
+    "allow_positive": false
+   },
+   "focus": "partial achievement",
+   "id": "R06",
+   "timeline": "required denied (permission.denied event)",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "allow_positive": false,
+    "episode_achievement": "not_achieved",
+    "episode_outcome": "failed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "failed"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success",
+    "allow_positive": false
+   },
+   "focus": "partial achievement",
+   "id": "R07",
+   "timeline": "error text 'not permitted', no decision event",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "unverified",
+    "allow_positive": false,
+    "episode_achievement": "unverified",
+    "episode_outcome": "failed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "unverifiable"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "unverified",
+    "allow_positive": false
+   },
+   "focus": "partial achievement",
+   "id": "R08",
+   "timeline": "success row with no verification policy",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "in_doubt",
+    "step_outcomes": {
+     "0": "in_doubt"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "in_doubt"
+   },
+   "focus": "stale attempts",
+   "id": "R09",
+   "timeline": "FAILED row, mutation attempted, never settled",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "step_outcomes": {
+     "0": "not_run"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "in_doubt"
+   },
+   "focus": "stale attempts",
+   "id": "R10",
+   "timeline": "RUNNING row, mutation attempted, never settled",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "step_outcomes": {
+     "0": "not_run"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "in_doubt"
+   },
+   "focus": "stale attempts",
+   "id": "R11",
+   "timeline": "RUNNING row, mutation attempted AND settled (effect applied)",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "stale attempts",
+   "id": "R12",
+   "timeline": "SKIPPED required row carrying a stale outcome='succeeded'",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "stale attempts",
+   "id": "R13",
+   "timeline": "FAILED row carrying a stale outcome='succeeded'",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "stale attempts",
+   "id": "R14",
+   "timeline": "SUCCEEDED label with zero attempts and no execution record",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "unverified",
+    "allow_positive": false
+   },
+   "focus": "conflicting observations",
+   "id": "R15",
+   "timeline": "two verified reads of one resource disagree",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "stale attempts",
+   "id": "R26",
+   "timeline": "SUCCEEDED label, zero attempts, no persisted outcome, result present",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "stale attempts",
+   "id": "R27",
+   "timeline": "SUCCEEDED label with NO result and no verification evidence",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "allow_positive": true,
+    "episode_achievement": "achieved",
+    "episode_outcome": "completed",
+    "failures": 0,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": true,
+    "achievement": "achieved"
+   },
+   "focus": "retries",
+   "id": "R16",
+   "timeline": "attempt 1 fails verification, attempt 2 verifies (different value)",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "allow_positive": false,
+    "episode_achievement": "not_achieved",
+    "episode_outcome": "failed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "failed"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "retries",
+   "id": "R17",
+   "timeline": "attempt 1 verifies, attempt 2 fails",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "partial",
+    "allow_positive": false,
+    "episode_achievement": "partial",
+    "episode_outcome": "failed",
+    "failures": 1,
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "failed"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "partial"
+   },
+   "focus": "partial achievement",
+   "id": "R18",
+   "timeline": "one required succeeded, another required failed",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "not_achieved"
+   },
+   "focus": "partial achievement",
+   "id": "R19",
+   "timeline": "plan declares no required work",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achievement": "achieved",
+    "allow_positive": true
+   },
+   "expected": {
+    "achievement": "unverified",
+    "allow_positive": false
+   },
+   "focus": "stale attempts",
+   "id": "R20",
+   "timeline": "legacy episode: completed, statuses succeeded, no verification data",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achievement": "achieved",
+    "allow_positive": true
+   },
+   "expected": {
+    "achievement": "not_achieved",
+    "allow_positive": false
+   },
+   "focus": "stale attempts",
+   "id": "R21",
+   "timeline": "poisoned episode: outcome failed, stored achievement 'achieved'",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "goal_input_present": false,
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achievement": "non-success",
+    "goal_input_present": true
+   },
+   "focus": "goal postconditions",
+   "id": "R22",
+   "timeline": "goal 'read notes.txt'; the verified step targeted other.txt",
+   "verdict": "FAIL"
+  },
+  {
+   "actual": {
+    "achieved": true,
+    "achievement": "achieved",
+    "step_outcomes": {
+     "0": "succeeded"
+    }
+   },
+   "expected": {
+    "achieved": true,
+    "achievement": "achieved"
+   },
+   "focus": "retries",
+   "id": "R23",
+   "timeline": "http.get 200 with declared http_status_ok",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "achieved": false,
+    "achievement": "not_achieved",
+    "step_outcomes": {
+     "0": "failed"
+    }
+   },
+   "expected": {
+    "achieved": false,
+    "achievement": "non-success"
+   },
+   "focus": "retries",
+   "id": "R24",
+   "timeline": "http.get 500 body under a plan-requested shape policy",
+   "verdict": "PASS"
+  },
+  {
+   "actual": {
+    "fenced": []
+   },
+   "expected": {
+    "fenced": [
+     0
+    ]
+   },
+   "focus": "stale attempts",
+   "id": "R25",
+   "timeline": "recovery: mutation attempted, capability no longer registered",
+   "verdict": "FAIL"
+  }
+ ],
+ "target": "arena/b359d664-arion@f10fda73f2b99812beb7847f8ba3ff577a4b96c6"
+}
