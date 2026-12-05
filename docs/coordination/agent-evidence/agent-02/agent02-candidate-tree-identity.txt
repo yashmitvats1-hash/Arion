@@ -1,0 +1,45 @@
+# Agent 2 evidence — identity of the tested candidate tree (2026-12-05, local; not CI)
+## commit
+e0905fdc2b150a281cc38bd8b23dd1671e330061 e2f04c5e0b76b13a15c87ff8787db8fc62b96dae 2026-12-05 09:59:37 +0000 Agent 6 report: Round 4 addendum (Issue #61)
+## parents / lineage
+e0905fd 0a533a1 Agent 6 report: Round 4 addendum (Issue #61)
+0a533a1 c850715 Evidence: Appendix E step 1 (canonical base d03f4b0) and the Agent 6 port transplant
+c850715 e11dd19 Add Agent 6 report, evidence and dated corrections
+e11dd19 d03f4b0 Port Agent 6 round-3 reliability work onto the canonical base
+d03f4b0 0069d6f Agent 1 (2026-12-05): canonical branch plan, conflict/ADR register, port sequence (coordinator docs only)
+0069d6f e45a6a8 Round 3: six coordination gates, harness fixes, status package (tests and docs only)
+## tree hashes
+arion ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests 0beec2e541e033db6f017fdeac4df0209ce34954
+scripts 348c596012b6c2d030bfb0297e10cdb601fa3b2e
+docs 3d370d26fa6b7b6055e4002b42aa217e0cdae484
+## same trees at the other tips
+c850715 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 scripts=348c596012b6c2d030bfb0297e10cdb601fa3b2e
+0a533a1 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 scripts=348c596012b6c2d030bfb0297e10cdb601fa3b2e
+64c259c arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 scripts=348c596012b6c2d030bfb0297e10cdb601fa3b2e
+8959ba2 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 scripts=348c596012b6c2d030bfb0297e10cdb601fa3b2e
+## remote refs that contain e0905fd
+    origin/arena/59278080-arion
+## candidate/* refs on origin
+(end of candidate/* listing; empty means none)
+## .github in the candidate
+0
+## workflows / runs visible to this token
+## PRs whose head contains e0905fd
+
+## addendum (after the candidate branch advanced)
+origin/arena/59278080-arion moved from 8959ba2 (10:00:37Z) to 5c505a413de867d485a53ad8d66da5bd097cb9c2 (10:10:50Z):
+  83f42ce 10:06:17Z  F10 child-import attestation: fail closed on a foreign tree or an import failure
+  e035663 10:10:19Z  Evidence: F10 child-import attestation (pre-fix reproduction on d03f4b0, post-fix on 83f42ce)
+  2538aba 10:10:50Z  Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+  5c505a4 10:10:50Z  Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+trees at 5c505a4: arion ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 (unchanged); tests bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335; scripts 4d762df6ae3962243160d09f873dfe27d8a3ca35
+git diff --name-status e0905fd 5c505a4:
+  M pyproject.toml (addopts: -q  ->  -q --strict-markers --strict-config)
+  M scripts/audit_issue18_repro.py (+78: _child_env, _attest_child_tree, _require_intended_crash, child writes child-import.txt)
+  M tests/test_issue18_audit_regressions.py (+17: _run_probe turns a raising probe into a gate failure)
+  M tests/test_f10_crash_recovery_verification.py (+32)
+  A tests/test_f10_child_import_attestation.py (7 tests)
+  A docs/coordination/agent-evidence/agent-06/* (9 files), M docs/coordination/agent-reports/agent-06-reliability-candidate.md
+PR #62: OPEN, draft, head arena/59278080-arion @ 5c505a413de867d485a53ad8d66da5bd097cb9c2, base coordination/30-agent-work-orders-2026-12-05
+candidate/* refs on origin after the move: none

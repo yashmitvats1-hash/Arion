@@ -1,0 +1,4 @@
+# Agent 2 evidence — F05/F06 symlink skip-path demonstration on candidate e0905fd (read-only)
+...                                                                      [100%]
+3 passed in 0.23s
+exit=0

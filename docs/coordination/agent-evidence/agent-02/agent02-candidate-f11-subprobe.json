@@ -1,0 +1,3 @@
+# Agent 2 evidence — F11 independent sub-predicate probe on candidate e0905fd (tree /tmp/wt-cand, PYTHONPATH=/tmp/wt-cand)
+{"tree": "/tmp/wt-cand", "unknown_risk": {"approvals": 0, "capability": "probe.unknown_risk", "capability_executed": 0, "denial_events": 0, "file_written": false, "goal_status": null, "mutation_events": 0, "refusal": "ActionDeclarationError", "registered": false, "step_status": [], "task_status": null}, "unknown_side_effect": {"approvals": 0, "capability": "probe.unknown_side_effect", "capability_executed": 0, "denial_events": 0, "file_written": false, "goal_status": null, "mutation_events": 0, "refusal": "ActionDeclarationError", "registered": false, "step_status": [], "task_status": null}}
+exit=0

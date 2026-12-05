@@ -1,0 +1,446 @@
+# Agent 2 evidence — Round-4 single-point mutation sensitivity list re-run on candidate e0905fd (disposable worktree /tmp/wt-cand-mut3)
+# runner: agent02_mutation_sensitivity.py (same guard strings as on ddf9bba; gate_failed = the issue-18 gate file had failures)
+MUT F01: exit=1 timed_out=False n_failed=22 gate_failed=True 
+MUT F02: exit=1 timed_out=False n_failed=8 gate_failed=False 
+MUT F03: exit=None timed_out=None n_failed=None gate_failed=None pattern count 0 in arion/cognition/progress.py
+MUT F04a: exit=1 timed_out=False n_failed=1 gate_failed=False 
+MUT F04b: exit=1 timed_out=False n_failed=4 gate_failed=False 
+MUT F05: exit=0 timed_out=False n_failed=0 gate_failed=False 
+MUT F05b: exit=1 timed_out=False n_failed=2 gate_failed=False 
+MUT F07: exit=1 timed_out=False n_failed=6 gate_failed=True 
+MUT F08: exit=1 timed_out=False n_failed=5 gate_failed=True 
+MUT F09: exit=1 timed_out=False n_failed=7 gate_failed=True 
+MUT F10: exit=1 timed_out=False n_failed=13 gate_failed=False 
+MUT F11: exit=1 timed_out=False n_failed=47 gate_failed=False 
+MUT F12a: exit=1 timed_out=False n_failed=16 gate_failed=False 
+MUT F12b: exit=1 timed_out=False n_failed=20 gate_failed=True 
+# JSON detail (failed node ids per mutation)
+{
+ "F01": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 22,
+  "failed": [
+   "tests/test_f01_unsupported_intents.py::test_engine_does_not_complete_a_rename_goal",
+   "tests/test_f01_unsupported_intents.py::test_refusal_names_the_effect",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[I",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[a.txt",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[after",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[append",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[can",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[chmod",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[copy",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[copying",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[could",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[create",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[delete",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[do",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[move",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[please",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[read",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[remove",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[rename",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[run",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[write",
+   "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]"
+  ],
+  "gate_failed": true,
+  "ordinary_failed": [
+   "tests/test_f01_unsupported_intents.py::test_engine_does_not_complete_a_rename_goal",
+   "tests/test_f01_unsupported_intents.py::test_refusal_names_the_effect",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[I",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[a.txt",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[after",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[append",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[can",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[chmod",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[copy",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[copying",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[could",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[create",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[delete",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[do",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[move",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[please",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[read",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[remove",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[rename",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[run",
+   "tests/test_f01_unsupported_intents.py::test_unsupported_intents_are_refused_by_the_planner[write"
+  ]
+ },
+ "F02": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 8,
+  "failed": [
+   "tests/test_f02_goal_plan_coverage.py::test_check_goal_coverage_rejects_an_unresolvable_plan",
+   "tests/test_f02_goal_plan_coverage.py::test_empty_write_cannot_impersonate_a_delete",
+   "tests/test_f02_goal_plan_coverage.py::test_end_to_end_model_rename_goal_does_not_complete",
+   "tests/test_f02_goal_plan_coverage.py::test_external_effect_goal_with_a_read_only_plan_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_model_read_plan_for_a_rename_goal_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_read_plus_write_cannot_impersonate_a_rename",
+   "tests/test_f02_goal_plan_coverage.py::test_run_goal_with_a_read_only_plan_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_write_goal_with_a_read_only_plan_is_rejected"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f02_goal_plan_coverage.py::test_check_goal_coverage_rejects_an_unresolvable_plan",
+   "tests/test_f02_goal_plan_coverage.py::test_empty_write_cannot_impersonate_a_delete",
+   "tests/test_f02_goal_plan_coverage.py::test_end_to_end_model_rename_goal_does_not_complete",
+   "tests/test_f02_goal_plan_coverage.py::test_external_effect_goal_with_a_read_only_plan_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_model_read_plan_for_a_rename_goal_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_read_plus_write_cannot_impersonate_a_rename",
+   "tests/test_f02_goal_plan_coverage.py::test_run_goal_with_a_read_only_plan_is_rejected",
+   "tests/test_f02_goal_plan_coverage.py::test_write_goal_with_a_read_only_plan_is_rejected"
+  ]
+ },
+ "F03": {
+  "error": "pattern count 0 in arion/cognition/progress.py"
+ },
+ "F04a": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 1,
+  "failed": [
+   "tests/test_f04_http_status_verification.py::test_bounds_are_honoured"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f04_http_status_verification.py::test_bounds_are_honoured"
+  ]
+ },
+ "F04b": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 4,
+  "failed": [
+   "tests/test_f04_http_status_verification.py::test_model_plan_cannot_weaken_the_status_condition",
+   "tests/test_f04_http_status_verification.py::test_model_planner_http_plan_is_normalized_end_to_end",
+   "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+   "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f04_http_status_verification.py::test_model_plan_cannot_weaken_the_status_condition",
+   "tests/test_f04_http_status_verification.py::test_model_planner_http_plan_is_normalized_end_to_end",
+   "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+   "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]"
+  ]
+ },
+ "F05": {
+  "exit": 0,
+  "timed_out": false,
+  "n_failed": 0,
+  "failed": [],
+  "gate_failed": false,
+  "ordinary_failed": []
+ },
+ "F05b": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 2,
+  "failed": [
+   "tests/test_git_metadata_containment.py::test_git_logs_dir_symlink_rejected",
+   "tests/test_git_metadata_containment.py::test_git_refs_dir_symlink_rejected"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_git_metadata_containment.py::test_git_logs_dir_symlink_rejected",
+   "tests/test_git_metadata_containment.py::test_git_refs_dir_symlink_rejected"
+  ]
+ },
+ "F07": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 6,
+  "failed": [
+   "tests/test_f07_approval_payload_binding.py::test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>0]",
+   "tests/test_f07_approval_payload_binding.py::test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>3]",
+   "tests/test_f07_approval_payload_binding.py::test_fingerprint_carries_the_payload_digest_without_values",
+   "tests/test_f07_approval_payload_binding.py::test_payload_swap_after_approval_requires_a_fresh_approval",
+   "tests/test_f07_approval_payload_binding.py::test_read_only_step_is_bound_too",
+   "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]"
+  ],
+  "gate_failed": true,
+  "ordinary_failed": [
+   "tests/test_f07_approval_payload_binding.py::test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>0]",
+   "tests/test_f07_approval_payload_binding.py::test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>3]",
+   "tests/test_f07_approval_payload_binding.py::test_fingerprint_carries_the_payload_digest_without_values",
+   "tests/test_f07_approval_payload_binding.py::test_payload_swap_after_approval_requires_a_fresh_approval",
+   "tests/test_f07_approval_payload_binding.py::test_read_only_step_is_bound_too"
+  ]
+ },
+ "F08": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 5,
+  "failed": [
+   "tests/test_f08_redirect_policy_boundary.py::test_engine_authorizer_fails_closed_when_the_boundary_raises",
+   "tests/test_f08_redirect_policy_boundary.py::test_engine_authorizer_uses_the_live_policy_boundary",
+   "tests/test_f08_redirect_policy_boundary.py::test_every_hop_is_checked_not_only_the_first",
+   "tests/test_f08_redirect_policy_boundary.py::test_off_policy_redirect_is_refused_end_to_end",
+   "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]"
+  ],
+  "gate_failed": true,
+  "ordinary_failed": [
+   "tests/test_f08_redirect_policy_boundary.py::test_engine_authorizer_fails_closed_when_the_boundary_raises",
+   "tests/test_f08_redirect_policy_boundary.py::test_engine_authorizer_uses_the_live_policy_boundary",
+   "tests/test_f08_redirect_policy_boundary.py::test_every_hop_is_checked_not_only_the_first",
+   "tests/test_f08_redirect_policy_boundary.py::test_off_policy_redirect_is_refused_end_to_end"
+  ]
+ },
+ "F09": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 7,
+  "failed": [
+   "tests/test_f09_provider_bounded_read.py::test_body_one_byte_over_the_bound_is_rejected",
+   "tests/test_f09_provider_bounded_read.py::test_default_transport_bound_argument_is_honoured_directly",
+   "tests/test_f09_provider_bounded_read.py::test_default_transport_reads_at_most_the_bound_plus_one",
+   "tests/test_f09_provider_bounded_read.py::test_oversize_error_reports_the_bounded_figure_only",
+   "tests/test_f09_provider_bounded_read.py::test_oversize_is_never_retried",
+   "tests/test_f09_provider_bounded_read.py::test_read_bound_uses_the_configured_max_not_the_module_default",
+   "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]"
+  ],
+  "gate_failed": true,
+  "ordinary_failed": [
+   "tests/test_f09_provider_bounded_read.py::test_body_one_byte_over_the_bound_is_rejected",
+   "tests/test_f09_provider_bounded_read.py::test_default_transport_bound_argument_is_honoured_directly",
+   "tests/test_f09_provider_bounded_read.py::test_default_transport_reads_at_most_the_bound_plus_one",
+   "tests/test_f09_provider_bounded_read.py::test_oversize_error_reports_the_bounded_figure_only",
+   "tests/test_f09_provider_bounded_read.py::test_oversize_is_never_retried",
+   "tests/test_f09_provider_bounded_read.py::test_read_bound_uses_the_configured_max_not_the_module_default"
+  ]
+ },
+ "F10": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 13,
+  "failed": [
+   "tests/test_f10_crash_recovery_verification.py::test_at_most_once_is_per_step_lifetime_not_per_attempt",
+   "tests/test_f10_crash_recovery_verification.py::test_empty_enumeration_is_usable_and_means_no_intents",
+   "tests/test_f10_crash_recovery_verification.py::test_w0_crash_before_the_journal_row_replays_exactly_once",
+   "tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+   "tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+   "tests/test_f10_crash_recovery_verification.py::test_w4_crash_after_the_capability_before_the_settle_fences",
+   "tests/test_f10_crash_recovery_verification.py::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+   "tests/test_f10_crash_recovery_verification.py::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+   "tests/test_f10_crash_recovery_verification.py::test_w6_dispatch_path_fences_a_duplicate_intent_without_the_resume_fence",
+   "tests/test_f10_crash_recovery_verification.py::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+   "tests/test_f10_crash_recovery_verification.py::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+   "tests/test_mutation_crash_integrity.py::test_intent_persisted_before_dispatch_and_settled_after",
+   "tests/test_mutation_crash_integrity.py::test_journal_write_failure_fails_closed_without_dispatch"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f10_crash_recovery_verification.py::test_at_most_once_is_per_step_lifetime_not_per_attempt",
+   "tests/test_f10_crash_recovery_verification.py::test_empty_enumeration_is_usable_and_means_no_intents",
+   "tests/test_f10_crash_recovery_verification.py::test_w0_crash_before_the_journal_row_replays_exactly_once",
+   "tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+   "tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+   "tests/test_f10_crash_recovery_verification.py::test_w4_crash_after_the_capability_before_the_settle_fences",
+   "tests/test_f10_crash_recovery_verification.py::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+   "tests/test_f10_crash_recovery_verification.py::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+   "tests/test_f10_crash_recovery_verification.py::test_w6_dispatch_path_fences_a_duplicate_intent_without_the_resume_fence",
+   "tests/test_f10_crash_recovery_verification.py::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+   "tests/test_f10_crash_recovery_verification.py::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+   "tests/test_mutation_crash_integrity.py::test_intent_persisted_before_dispatch_and_settled_after",
+   "tests/test_mutation_crash_integrity.py::test_journal_write_failure_fails_closed_without_dispatch"
+  ]
+ },
+ "F11": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 47,
+  "failed": [
+   "tests/test_f11_closed_declaration_taxonomy.py::test_capability_validator_calls_the_action_validator",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_only_the_offending_action_is_named",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_refused_capability_never_becomes_visible",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_capability_cannot_be_registered",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[3]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[Critical]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[HIGH]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[None]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[True]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[critical]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[high",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[severe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effect_capability_cannot_be_registered",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[1]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[False]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[MUTATING]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[Mutating]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[None]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[destructive]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[mutating",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[read]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[write]"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f11_closed_declaration_taxonomy.py::test_capability_validator_calls_the_action_validator",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[0-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[1.0-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[None-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[false-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[value5-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-idempotent]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-retry_safe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_non_bool_execution_semantics_are_refused[yes-reversible]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_only_the_offending_action_is_named",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_refused_capability_never_becomes_visible",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_capability_cannot_be_registered",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[3]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[Critical]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[HIGH]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[None]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[True]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[critical]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[high",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_risk_is_refused[severe]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effect_capability_cannot_be_registered",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[1]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[False]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[MUTATING]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[Mutating]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[None]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[destructive]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[mutating",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[read]",
+   "tests/test_f11_closed_declaration_taxonomy.py::test_unknown_side_effects_is_refused[write]"
+  ]
+ },
+ "F12a": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 16,
+  "failed": [
+   "tests/test_f12_finite_observation_contract.py::test_nan_float_subclass_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_deep_in_the_structure_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_fails_the_step_before_persistence",
+   "tests/test_f12_finite_observation_contract.py::test_the_refusal_names_the_path_and_no_other_content"
+  ],
+  "gate_failed": false,
+  "ordinary_failed": [
+   "tests/test_f12_finite_observation_contract.py::test_nan_float_subclass_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_deep_in_the_structure_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_fails_the_step_before_persistence",
+   "tests/test_f12_finite_observation_contract.py::test_the_refusal_names_the_path_and_no_other_content"
+  ]
+ },
+ "F12b": {
+  "exit": 1,
+  "timed_out": false,
+  "n_failed": 20,
+  "failed": [
+   "tests/test_f12_finite_observation_contract.py::test_encoder_layer_refuses_a_value_the_traversal_cannot_see",
+   "tests/test_f12_finite_observation_contract.py::test_nan_float_subclass_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_deep_in_the_structure_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_fails_the_step_before_persistence",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery",
+   "tests/test_f12_finite_observation_contract.py::test_the_refusal_names_the_path_and_no_other_content",
+   "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+   "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]"
+  ],
+  "gate_failed": true,
+  "ordinary_failed": [
+   "tests/test_f12_finite_observation_contract.py::test_encoder_layer_refuses_a_value_the_traversal_cannot_see",
+   "tests/test_f12_finite_observation_contract.py::test_nan_float_subclass_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_at_top_level_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_deep_in_the_structure_is_refused",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[inf-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-list]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_a_sequence_is_refused[nan-tuple]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[-inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[inf]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_float_in_nested_mapping_is_refused[nan]",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_fails_the_step_before_persistence",
+   "tests/test_f12_finite_observation_contract.py::test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery",
+   "tests/test_f12_finite_observation_contract.py::test_the_refusal_names_the_path_and_no_other_content"
+  ]
+ }
+}

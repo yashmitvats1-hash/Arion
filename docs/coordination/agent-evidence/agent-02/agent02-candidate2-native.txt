@@ -1,0 +1,7 @@
+# Agent 2 evidence — native full suite on candidate tip 5c505a413de867d485a53ad8d66da5bd097cb9c2 (F10 attestation merge; arion tree unchanged = ad5e617d)
+# command: cd /tmp/wt-cand2 && PYTHONPATH=/tmp/wt-cand2 python -m pytest -q -ra -p no:cacheprovider   (default addopts of this tip: -q --strict-markers --strict-config)
+collected=2797 passed=2794 skipped=3 xfailed=0 xpassed=0 failed=0 errors=0
+  SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint
+  SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+  SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+exit=0

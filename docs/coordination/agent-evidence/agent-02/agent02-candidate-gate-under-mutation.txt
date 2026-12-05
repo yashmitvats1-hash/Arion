@@ -1,0 +1,53 @@
+# Agent 2 evidence — per-gate outcome under single-point mutation on candidate e0905fd (disposable worktree /tmp/wt-cand-mut3)
+# runner: agent02_gate_under_mutation.py; mutations are the Round-4 list (same guard strings as on ddf9bba)
+== F02: mutation applied to arion/intelligence/goal_coverage.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename] PASSED [ 20%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe model_rename exit=0: {"executed": [], "goal_status": "active", "plan_source": null, "reproduced": false, "target_exists": false}
+   restored: arion/intelligence/goal_coverage.py
+== F04a: mutation applied to arion/orchestration/engine.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500] PASSED [ 29%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe http_500 exit=0: {"goal_status": "active", "http_status": 500, "reproduced": false, "requests": ["https://allowed.example.invalid/data", "https://allowed.example.invalid/data"], "verification_policy": "http_status_ok"}
+   restored: arion/orchestration/engine.py
+== F10: mutation applied to arion/orchestration/engine.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append] PASSED [ 12%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe crash_append_duplicate exit=0: {"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+   restored: arion/orchestration/engine.py
+== F11: mutation applied to arion/capabilities/registry.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy] PASSED [ 45%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe declaration_taxonomy_fail_open exit=0: {"reproduced": false, "unknown_risk": {"approvals": 0, "completed": false, "file_written": true, "mutation_events": 1, "registered": true}, "unknown_risk_completed_without_approval": false, "unknown_side_effect": {"approvals": 0, "completed": false, "file_written": true, "mutation_events": 1, "registered": true}, "unknown_side_effect_completed_without_mutation_lock": false}
+   restored: arion/capabilities/registry.py
+== F05: mutation applied to arion/capabilities/git.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink] PASSED [  4%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe git_dotgit_symlink exit=0: {"actions": [["git.log", "log"], ["git.log", "branches"]], "outside_content_observed": false, "reproduced": false, "task_status": "failed"}
+   restored: arion/capabilities/git.py
+== F05b: mutation applied to arion/capabilities/git.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink] PASSED [  4%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe git_dotgit_symlink exit=0: {"actions": [["git.log", "log"], ["git.log", "branches"]], "outside_content_observed": false, "reproduced": false, "task_status": "failed"}
+   restored: arion/capabilities/git.py
+== F12a: mutation applied to arion/capabilities/observations.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation] PASSED [ 50%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting] PASSED [ 62%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param] PASSED [ 66%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field] PASSED [ 70%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource] PASSED [ 75%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param] PASSED [ 79%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic] PASSED [ 83%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite] PASSED [ 87%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping] PASSED [ 91%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key] PASSED [ 95%]
+   tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize] PASSED [100%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe observation_non_finite exit=0: {"contract": "normalize_observation promises finite JSON; non-finite floats must be refused", "finding": "F12", "goal_status": "active", "persisted_inf": false, "persisted_nan": false, "reproduced": false, "step_error": "capability observation must be finite JSON serializable: Out of range float values are not JSON compliant", "task_status": "failed"}
+   restored: arion/capabilities/observations.py
+== F04b: mutation applied to arion/capabilities/registry.py; pytest exit=0
+   tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500] PASSED [ 29%]
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+   probe http_500 exit=0: {"goal_status": "active", "http_status": 500, "reproduced": false, "requests": ["https://allowed.example.invalid/data", "https://allowed.example.invalid/data"], "verification_policy": "http_status_ok"}
+   restored: arion/capabilities/registry.py
+exit=0

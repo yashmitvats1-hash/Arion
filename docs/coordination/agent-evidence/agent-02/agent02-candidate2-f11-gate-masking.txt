@@ -1,0 +1,12 @@
+# Agent 2 evidence — F11 gate masking / silent-pass demonstration on candidate tip 5c505a4 (read-only)
+..F.F                                                                    [100%]
+=================================== FAILURES ===================================
+E   assert False is True
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f11_gate_masking_demo.py:79: assert False is True
+E   Failed: DID NOT RAISE AssertionError
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f11_gate_masking_demo.py:98: Failed: DID NOT RAISE AssertionError
+=========================== short test summary info ============================
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f11_gate_masking_demo.py::test_fix_absent_unknown_risk_fails_open_but_gate_still_passes
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f11_gate_masking_demo.py::test_per_predicate_assertions_fail_when_the_fix_is_absent
+2 failed, 3 passed in 0.86s
+exit=1

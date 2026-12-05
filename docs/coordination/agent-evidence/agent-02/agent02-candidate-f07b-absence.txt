@@ -1,0 +1,26 @@
+# Agent 2 evidence — F07b (resource-role approval binding, Agent 19) is absent from every agent branch and from the candidate
+## grep for 'f07b' (case-insensitive) under tests/ and scripts/ on every refs/remotes/origin/arena/* ref
+  origin/arena/4954427b-arion -> 1 files
+  origin/arena/dcdd596d-arion -> 1 files
+  (no lines above means no branch has an F07b test or script)
+## candidate e0905fd and 5c505a4
+  (no lines above means absent)
+## where F07b is described
+origin/arena/10181e62-arion:docs/coordination/agent-reports/agent-19-gate-bypass-review-round4.md:115:4. **New gate F07b:** approve with `dest=A`, retarget to `dest=B`, assert the approval is rejected — with the `require_approval` path asserted positively an
+origin/arena/10181e62-arion:docs/coordination/agent-reports/agent-19-gate-bypass-review-round4.md:373:4. Land the F19-9 gate **F07b** alongside the F19-3/F19-4 commit. The gate is test-only; it may be written by any agent.
+origin/arena/10181e62-arion:docs/coordination/agent-reports/agent-19-gate-bypass-review-round4.md:393:| F07b gate: approve A, retarget B, assert rejection | **PORT AS REQUIREMENT** — test-only, any agent may add |
+## approval-binding / retarget tests on agent-19 (the only 'retarget' hit is prose)
+  (no lines above means no test)
+## resource-role declaration exists in production (registry.py) but no test binds an approval to the role
+52:class ResourceRole:
+73:class ResourceDeclarationError(ValueError):
+138:    - resource_kind / resource_param: if the action targets a resource, the
+147:      `resource_kind`/`resource_param` remain supported as compatibility sugar
+155:      Reading `spec.resources` is always correct; `resource_kind`/
+156:      `resource_param` continue to reflect the PRIMARY (first-declared) role so
+163:    - security_relevant_params: param NAMES (besides resource_param) whose
+184:    resource_kind: str | None = None
+185:    resource_param: str | None = None
+218:        singular = self.resource_kind is not None or self.resource_param is not None
+222:                f"action {self.name!r} declares BOTH resource_kind/resource_param "
+230:            if self.resource_kind is None or self.resource_param is None:

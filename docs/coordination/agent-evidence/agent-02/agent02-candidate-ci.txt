@@ -1,0 +1,17 @@
+# Agent 2 evidence — CI state for the candidate SHAs (2026-12-05)
+## .github in e0905fd / 5c505a4 / origin/main / PR #30 head
+e0905fd: 0 files
+5c505a4: 0 files
+origin/main: 0 files
+97d94d2: 0 files
+## gh workflow list
+(empty output = no workflows visible)
+## gh run list (all)
+(empty output = no runs)
+## checks on PR #62 (head 5c505a4) and PR #30
+no checks reported on the 'arena/59278080-arion' branch
+no checks reported on the 'arena/851b650e-arion' branch
+## combined status of the two candidate commits
+e0905fdc2b150a281cc38bd8b23dd1671e330061: state=pending, statuses=[], total_count=0 (no status was ever reported for this commit)
+5c505a413de867d485a53ad8d66da5bd097cb9c2: state=pending, statuses=[], total_count=0 (no status was ever reported for this commit)
+## conclusion: no GitHub Actions workflow, run or check exists for any candidate SHA; every CI cell is NOT RUN.

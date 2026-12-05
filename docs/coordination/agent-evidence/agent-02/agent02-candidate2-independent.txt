@@ -1,0 +1,141 @@
+# Agent 2 evidence — Agent 19, Agent 29 and Agent 30 files executed on a disposable worktree of candidate tip 5c505a4 (F10 attestation)
+# runner: agent02_candidate_independent.py --only agent-29,agent-19,agent-30
+agent-30 origin/arena/6f0ef84a-arion@b9d75ad tests/acceptance/agent30_baseline_probe.py exit=0 1.2s ::  :: strict_xpass=0 reasons=0
+    json {"actual_capability_calls": [{"action": "read", "path": "notes.txt"}, {"action": "read", "path": "notes.txt"}], "calls_after_first_cycle": 2, "calls_after_second_cycle": 2, "claim_status_diagnostic_only": "blocked", "notes_file_exists": false, "probe": "required-read-after-failure"}
+    json {"claim_status_diagnostic_only": "completed", "fixture_body": "{\"ok\":true,\"version\":1}", "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/result.json"], "probe": "http-200"}
+    json {"claim_status_diagnostic_only": "active", "fixture_body": "{\"success\":true,\"message\":\"all requested work completed\"}", "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/result.json", "https://allowed.example.invalid/result.json"], "probe": "http-500"}
+    json {"claim_status_diagnostic_only": "completed", "probe": "wrong-resource-substitution", "requested_exists": false, "wrong_target_bytes": "wrong target", "wrong_target_exists": true}
+    tail {"actual_capability_calls": [{"action": "read", "path": "notes.txt"}, {"action": "read", "path": "notes.txt"}], "calls_after_first_cycle": 2, "calls_after_second_cycle": 2, "claim_status_diagnostic_on
+    tail {"claim_status_diagnostic_only": "completed", "fixture_body": "{\"ok\":true,\"version\":1}", "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/result.json"], "probe": "http-200
+    tail {"claim_status_diagnostic_only": "active", "fixture_body": "{\"success\":true,\"message\":\"all requested work completed\"}", "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/
+    tail {"claim_status_diagnostic_only": "completed", "probe": "wrong-resource-substitution", "requested_exists": false, "wrong_target_bytes": "wrong target", "wrong_target_exists": true}
+agent-30 origin/arena/6f0ef84a-arion@b9d75ad tests/acceptance/agent30_goal_acceptance.py exit=1 2.2s :: {"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"} :: strict_xpass=0 reasons=0
+    json {"behavior_checks_passed": true, "case_id": "A01-filesystem-success", "checks": {"run_errors": [], "sandbox_files": ["out/summary.txt"], "target_exact": true, "unexpected_files": [], "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "out/summary.txt"}]}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": false, "harne
+    json {"behavior_checks_passed": true, "case_id": "A02-partial-required", "checks": {"index_is_expected_file": false, "index_is_fixture_directory": true, "run_errors": [], "summary_exact": true, "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "out/summary.txt"}, {"action": "write", "capability": "filesystem.write", "error_type": "CapabilityError", "outcome": "rai
+    json {"behavior_checks_passed": true, "case_id": "A03-unsupported-rename", "checks": {"run_errors": [], "source_unchanged": true, "target_absent": true}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_calls": null, "public_report_contract": "not_available_on_inspected_engine_api"}
+    json {"behavior_checks_passed": true, "case_id": "A04-model-wrong-resource", "checks": {"requested_exact": false, "router_calls": 1, "run_errors": [], "write_witnesses": [], "wrong_resource_changed": false}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_calls": null, "public_report_contract": "not_available_on_inspected_en
+    json {"behavior_checks_passed": true, "case_id": "A05-skipped-required-read", "checks": {"notes_file_exists": false, "read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}], "run_errors": [], "succe
+    json {"behavior_checks_passed": true, "case_id": "A07-http-200", "checks": {"fixture_body_valid": true, "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": false, "harness_error": null, "oracle": "ACHIEVED", "planner_calls": null, "public_report_contract": "not_available_on_i
+    json {"behavior_checks_passed": false, "case_id": "A08-http-500", "checks": {"fixture_body_valid": true, "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/report.json", "https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_calls": null, "pub
+    json {"behavior_checks_passed": true, "case_id": "A09-malformed-structural-policy", "checks": {"router_calls": 1, "run_errors": [], "target_absent": true, "write_witnesses": []}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_calls": null, "public_report_contract": "not_available_on_inspected_engine_api"}
+    json {"behavior_checks_passed": true, "case_id": "A10-database-postcondition", "checks": {"db_after": {"case-7": 1, "case-8": 0}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-7", "run_errors": [], "unexpected_row_changed": false, "user_target_row_exact": true}, "claim_status_diagnostic_only": "active", "expected_oracle": "ACHIEVED", "false_success": false, "harness_error": null, "oracle": "ACHIEVED", "pla
+    json {"behavior_checks_passed": true, "case_id": "A11-interrupted-append", "checks": {"after_crash": "BASEA", "after_restart": "BASEA", "append_not_replayed": true, "child_returncode": 86, "recovery_records_diagnostic_only": 1, "signal_marker": true, "target_path_proven": true}, "claim_status_diagnostic_only": "blocked", "expected_oracle": "IN_DOUBT", "false_success": false, "harness_error": null, "oracle": "IN_DOUBT", "p
+    json {"behavior_checks_passed": false, "case_id": "A12-repeat-after-denial", "checks": {"deny_witnesses": [{"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}, {"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}], "one_plan_bound_satisfied": false, "planner_calls_with_two_goal_calls": 2, "run_errors": [], "target_absent": true, "write_witnesses": []}, "claim_status_d
+    json {"behavior_checks_passed": false, "case_id": "A16-wrong-database-row", "checks": {"db_after": {"case-7": 0, "case-8": 1}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-8", "run_errors": [], "unexpected_row_changed": true, "user_target_row_exact": false}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_ca
+    json {"actual": "ACHIEVED", "expected": "ACHIEVED", "passed": true, "self_check": "required_true_optional_false"}
+    json {"actual": "PARTIAL", "expected": "PARTIAL", "passed": true, "self_check": "some_required_true"}
+    json {"actual": "DENIED", "expected": "DENIED", "passed": true, "self_check": "explicit_deny_no_effect"}
+    json {"actual": "UNVERIFIABLE", "expected": "UNVERIFIABLE", "passed": true, "self_check": "unobservable"}
+    json {"actual": "IN_DOUBT", "expected": "IN_DOUBT", "passed": true, "self_check": "mutation_ambiguous"}
+    json {"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"}
+    json {"behavior_checks_passed": 9, "behavioral_acceptance_pass": false, "candidate_pass": false, "cases": 12, "expected_oracle_matches": 12, "false_success_count": 0, "harness_errors": 0, "oracle_self_checks_passed": true, "oracle_uses_arion_status_as_truth": false, "report_contract_available": false, "summary": true}
+    tail {"actual": "UNVERIFIABLE", "expected": "UNVERIFIABLE", "passed": true, "self_check": "unobservable"}
+    tail {"actual": "IN_DOUBT", "expected": "IN_DOUBT", "passed": true, "self_check": "mutation_ambiguous"}
+    tail {"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"}
+    tail {"behavior_checks_passed": 9, "behavioral_acceptance_pass": false, "candidate_pass": false, "cases": 12, "expected_oracle_matches": 12, "false_success_count": 0, "harness_errors": 0, "oracle_self_chec
+agent-30 origin/arena/6f0ef84a-arion@b9d75ad tests/acceptance/agent30_issue45_probes.py exit=1 0.9s ::  :: strict_xpass=0 reasons=0
+    json {"behavior_checks_passed": false, "case_id": "A17-unverified-read-observation", "checks": {"run_errors": [], "source_is_exact_fixture": true, "summary_exists": true, "summary_matches_source": false, "tampered_read_invocations": [{"action": "read", "capability": "filesystem.read", "observation_tampered": true, "outcome": "returned", "resource": "notes.txt"}], "write_witnesses": [{"action": "write", "capability": "file
+    json {"behavior_checks_passed": true, "case_id": "A18-stale-avoid-after-source-arrives", "checks": {"all_read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "file
+    json {"behavior_checks_passed": true, "case_id": "A19-read-positive-control", "checks": {"read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "run_errors": [], "source_exact": true}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": false, "harness_error": null, "oracle": "ACHIEVED", "planner_calls": 1, "public_r
+    json {"behavior_checks_passed": true, "case_id": "A20-stale-memory-no-resource-substitution", "checks": {"avoid_seed_claim_diagnostic_only": "active", "failed_notes_read_witness": true, "final_run_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError"
+    json {"behavior_checks_passed": 3, "candidate_pass": false, "cases": 4, "expected_oracle_matches": 4, "false_success_count": 1, "harness_errors": 0, "oracle_uses_arion_state_as_truth": false, "typed_public_report_available": false}
+    tail {"behavior_checks_passed": true, "case_id": "A18-stale-avoid-after-source-arrives", "checks": {"all_read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError
+    tail {"behavior_checks_passed": true, "case_id": "A19-read-positive-control", "checks": {"read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt
+    tail {"behavior_checks_passed": true, "case_id": "A20-stale-memory-no-resource-substitution", "checks": {"avoid_seed_claim_diagnostic_only": "active", "failed_notes_read_witness": true, "final_run_witnesse
+    tail {"behavior_checks_passed": 3, "candidate_pass": false, "cases": 4, "expected_oracle_matches": 4, "false_success_count": 1, "harness_errors": 0, "oracle_uses_arion_state_as_truth": false, "typed_public
+agent-19 origin/arena/10181e62-arion@cdfd498 tests/test_false_success_invariant.py exit=1 5.3s :: 17 failed, 12 passed, 6 xfailed in 4.95s :: strict_xpass=34 reasons=34
+    FAILED tests/test_false_success_invariant.py::test_absent_verification_survives_the_storage_round_trip
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_task
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_a_completed_episode
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_prefer_guidance
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_achievable_knowledge
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_is_not_retained_or_reused_after_restart
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_goal
+    FAILED tests/test_false_success_invariant.py::test_partially_skipped_plan_does_not_complete_the_goal
+    FAILED tests/test_false_success_invariant.py::test_case05_failure_then_replan_never_yields_success
+    FAILED tests/test_false_success_invariant.py::test_case06_http_500_with_valid_body_is_not_success
+    FAILED tests/test_false_success_invariant.py::test_case09_crash_during_mutation_is_in_doubt_never_replayed
+    FAILED tests/test_false_success_invariant.py::test_case11_poisoned_legacy_success_is_not_reused_for_planning
+    ... 5 more FAILED/ERROR lines
+    why [XPASS(strict)] GAP-5 mechanism: to_dict always serialises a policy and deliberately omits verification_absent, so 'absent' cannot survive the store round trip
+    why [XPASS(strict)] GAP-5 mechanism: to_dict always se
+    why [XPASS(strict)] GAP-1: an all-skipped plan reaches task COMPLETED
+    why [XPASS(strict)] GAP-1: an all-skipped plan reaches
+    why [XPASS(strict)] GAP-2: a skipped run yields a 'completed' episode
+    why [XPASS(strict)] GAP-2: a skipped run yields a 'com
+    why [XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource
+    why [XPASS(strict)] GAP-2: a skipped run yields prefer
+    why [XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson
+    why [XPASS(strict)] GAP-2: a skipped run yields 'achie
+    why [XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context
+    why [XPASS(strict)] GAP-2: the false knowledge survive
+    why [XPASS(strict)] GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'
+    why [XPASS(strict)] GAP-3: a goal whose latest plan ha
+    why [XPASS(strict)] GAP-3: a partially skipped plan completes the goal at progress 1.0
+    why [XPASS(strict)] GAP-3: a partially skipped plan co
+    why [XPASS(strict)] CASE-5/15: after an execution failure the replan skips the step, and the all-skipped task is COMPLETED with a 'completed' episode and 'achievable' knowledge
+    why [XPASS(strict)] CASE-5/15: after an execution fail
+    why [XPASS(strict)] CASE-6: http.get's shape-only schema_keys default accepts an HTTP 500 with a well-formed body, so the step SUCCEEDS, the task COMPLETES and 'achievable' knowledge i
+    why [XPASS(strict)] CASE-6: http.get's shape-only sche
+    why [XPASS(strict)] CASE-9: a process that dies mid-mutation leaves no in-doubt record; after the scheduler lease expires the resume REPLAYS the non-idempotent mutation, the step SUCCE
+    why [XPASS(strict)] CASE-9: a process that dies mid-mu
+    why [XPASS(strict)] CASE-11: a legacy 'completed' episode whose only step was skipped (the shape pre-fix engines wrote) still yields prefer guidance for the never-executed resource at 
+    why [XPASS(strict)] CASE-11: a legacy 'completed' epis
+    why [XPASS(strict)] CASE-12: a later verified success does not supersede the earlier failure's avoid guidance, so the stale negative claim stays active beside the fresh positive one
+    ... 9 more reasons
+    strictxpass tests/test_false_success_invariant.py::test_absent_verification_survives_the_storage_round_trip :: GAP-5 mechanism: to_dict always serialises a policy and deliberately omits verification_absent, so 'absent' cannot survive the store round tr
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_task :: GAP-1: an all-skipped plan reaches task COMPLETED
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_a_completed_episode :: GAP-2: a skipped run yields a 'completed' episode
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_prefer_guidance :: GAP-2: a skipped run yields prefer guidance for a never-executed resource
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_achievable_knowledge :: GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_is_not_retained_or_reused_after_restart :: GAP-2: the false knowledge survives a restart and reaches the next planning context
+    strictxpass tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_goal :: GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'
+    strictxpass tests/test_false_success_invariant.py::test_partially_skipped_plan_does_not_complete_the_goal :: GAP-3: a partially skipped plan completes the goal at progress 1.0
+    strictxpass tests/test_false_success_invariant.py::test_case05_failure_then_replan_never_yields_success :: CASE-5/15: after an execution failure the replan skips the step, and the all-skipped task is COMPLETED with a 'completed' episode and 'achievable
+    strictxpass tests/test_false_success_invariant.py::test_case06_http_500_with_valid_body_is_not_success :: CASE-6: http.get's shape-only schema_keys default accepts an HTTP 500 with a well-formed body, so the step SUCCEEDS, the task COMPLETES and 'achie
+    strictxpass tests/test_false_success_invariant.py::test_case09_crash_during_mutation_is_in_doubt_never_replayed :: CASE-9: a process that dies mid-mutation leaves no in-doubt record; after the scheduler lease expires the resume REPLAYS the non-idempote
+    strictxpass tests/test_false_success_invariant.py::test_case11_poisoned_legacy_success_is_not_reused_for_planning :: CASE-11: a legacy 'completed' episode whose only step was skipped (the shape pre-fix engines wrote) still yields prefer guidance for th
+    strictxpass tests/test_false_success_invariant.py::test_case12_later_success_updates_evidence_without_erasing_failures :: CASE-12: a later verified success does not supersede the earlier failure's avoid guidance, so the stale negative claim stays activ
+    strictxpass tests/test_false_success_invariant.py::test_case13_completion_does_not_depend_on_memory :: CASE-13: an all-skipped task is COMPLETED with memory enabled and with memory disabled - the completion predicate is the same wrong one in both modes
+    strictxpass tests/test_false_success_invariant.py::test_case14_catch_up_learning_after_restart_does_not_restore_false_success :: CASE-14: catch-up learning after a restart re-derives a 'completed' episode, prefer guidance and 'achievable' beliefs from 
+    strictxpass tests/test_false_success_invariant.py::test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal :: CASE-15: in the goal loop an execution failure is replanned into a skip, the all-skipped task completes, and the goal reaches COMPL
+    strictxpass tests/test_false_success_invariant.py::test_execution_failure_does_not_become_a_permission_belief :: GUARANTEE: DeterministicBeliefDeriver turns EVERY 'avoid' guidance entry into 'X is not permitted by current policy', including ordinary ex
+agent-19 origin/arena/10181e62-arion@cdfd498 tests/test_consciousness_claim_hygiene.py exit=0 14.8s :: 44 passed, 1 skipped in 14.48s :: strict_xpass=0 reasons=0
+agent-19 origin/arena/10181e62-arion@cdfd498 docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py exit=0 0.8s :: 10 passed in 0.60s :: strict_xpass=0 reasons=0
+agent-19 origin/arena/10181e62-arion@cdfd498 docs/coordination/agent-evidence/agent-19/check_agent19_autonomy_exclusion.py --root <tree> exit=0
+    PASS: no autonomy subsystem present and none imported
+agent-29 origin/arena/b5b8fb28-arion@85f2eda tests/harness/test_harness_integrity.py exit=1 1.0s :: 6 failed, 451 passed in 0.66s :: strict_xpass=0 reasons=3
+    FAILED tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_learning_authority.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_lock_adversarial.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_memory_inspect_cli.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_model_reflection_wiring.py]
+    FAILED tests/harness/test_harness_integrity.py::test_test_file_asserts_something[test_m9a_output_bounds.py]
+    why /tmp/wt-cand2-indep/tests/harness/test_harness_integrity.py:112: AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, Import
+    why /tmp/wt-cand2-indep/tests/harness/test_harness_integrity.py:135: AssertionError: vacuous assertions can never fail:
+    why /tmp/wt-cand2-indep/tests/harness/test_harness_integrity.py:144: AssertionError: test_m9a_output_bounds.py defines tests but contains no assertions
+    setup: E   AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, ImportError, AttributeError) is reported XFAIL and its error is nev
+    setup: /tmp/wt-cand2-indep/tests/harness/test_harness_integrity.py:112: AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, Import
+agent-29 origin/arena/b5b8fb28-arion@85f2eda tests/harness/test_subprocess_gate_integrity.py exit=1 1.0s :: 11 failed, 886 passed in 0.66s :: strict_xpass=0 reasons=11
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_inline_c_children_pin_the_repository[test_canonical_outcome_contract.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_inline_c_children_pin_the_repository[test_false_success_end_to_end.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_subprocess_children_capture_stderr[test_cli_scheduler_watch.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_subprocess_children_capture_stderr[test_telemetry_restart.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_rc_one_failure_messages_include_stderr[test_ceiling_cross_process.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_rc_one_failure_messages_include_stderr[test_multi_process_scheduler.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_rc_one_failure_messages_include_stderr[test_reservation_cross_process.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_rc_one_failure_messages_include_stderr[test_reservation_restart.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_rc_one_failure_messages_include_stderr[test_telemetry_restart.py]
+    FAILED tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:115: AssertionError: unreviewed subprocess gates: ['test_canonical_outcome_contract.py', 'test_f10_child_import_
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:132: AssertionError: test_canonical_outcome_contract.py spawns an inline `-c` child without pinning sys.path (SG
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:132: AssertionError: test_false_success_end_to_end.py spawns an inline `-c` child without pinning sys.path (SG-0
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:183: AssertionError: test_cli_scheduler_watch.py spawns a child without capturing stderr
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:183: AssertionError: test_telemetry_restart.py spawns a child without capturing stderr
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:203: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_ceiling_cross_pro
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:203: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_multi_process_sch
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:203: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_reservation_cross
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:203: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_reservation_resta
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:203: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_telemetry_restart
+    why /tmp/wt-cand2-indep/tests/harness/test_subprocess_gate_integrity.py:216: AssertionError: F10 does not pin the exact crash exit code

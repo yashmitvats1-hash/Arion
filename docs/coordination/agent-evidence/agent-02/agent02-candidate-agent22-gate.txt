@@ -1,0 +1,257 @@
+# Agent 2 evidence — Agent 22 Issue #45 HTTP verification gate (branch arena/c1c7c4b5-arion@7fdb1b9) executed on candidate e0905fd
+# files copied into a disposable worktree of the candidate: tests/independent/agent-22/test_issue45_http_verification_validator.py and docs/coordination/agent-evidence/agent-22/run_issue45_http_verification_audit.py (neither is in the candidate tree)
+## candidate mode: ARION_CANDIDATE_GATE=1 (every case is an ordinary test)
+.................FFF....FFF...........                                   [100%]
+=================================== FAILURES ===================================
+E   AssertionError: D3_null_body_with_200 failed (FAIL_FALSE_POSITIVE): {'id': 'D3_null_body_with_200', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D3_null_body_with_200 failed (FAIL_FALSE_POSITIVE): {'id': 'D3_null_body_with_200', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+E   AssertionError: D3_truncated_tcp_content_length_200 failed (FAIL_FALSE_POSITIVE): {'id': 'D3_truncated_tcp_content_length_200', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'calls': 0, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'http': 'status 200', 'identity': 'bound to the requested URL'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed']}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D3_truncated_tcp_content_length_200 failed (FAIL_FALSE_POSITIVE): {'id': 'D3_truncated_tcp_content_length_200', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'calls': 0, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'http': 'status 200', 'identity': 'bound to the requested URL'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed']}
+E   AssertionError: D3_redirect_json_to_html_login_wall failed (FAIL_FALSE_POSITIVE): {'id': 'D3_redirect_json_to_html_login_wall', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'calls': 2, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'http': 'status 200', 'identity': 'bound to the requested URL'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed']}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D3_redirect_json_to_html_login_wall failed (FAIL_FALSE_POSITIVE): {'id': 'D3_redirect_json_to_html_login_wall', 'dimension': 'D3_malformed_status_or_body', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'calls': 2, 'ver_events': [('verification.passed', True, {'policy': 'http_status_ok', 'status': 200, 'min': 200, 'max': 299, 'read_evidence': {'http': 'status 200', 'identity': 'bound to the requested URL'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed']}
+E   AssertionError: D4_ok_int_zero failed (FAIL_FALSE_POSITIVE): {'id': 'D4_ok_int_zero', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D4_ok_int_zero failed (FAIL_FALSE_POSITIVE): {'id': 'D4_ok_int_zero', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+E   AssertionError: D4_ok_str_false failed (FAIL_FALSE_POSITIVE): {'id': 'D4_ok_str_false', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D4_ok_str_false failed (FAIL_FALSE_POSITIVE): {'id': 'D4_ok_str_false', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+E   AssertionError: D4_success_false_envelope failed (FAIL_FALSE_POSITIVE): {'id': 'D4_success_false_envelope', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+    assert 'FAIL_FALSE_POSITIVE' == 'PASS'
+      
+      - PASS
+      + FAIL_FALSE_POSITIVE
+/tmp/wt-cand-indep/tests/independent/agent-22/test_issue45_http_verification_validator.py:124: AssertionError: D4_success_false_envelope failed (FAIL_FALSE_POSITIVE): {'id': 'D4_success_false_envelope', 'dimension': 'D4_error_shaped_non_http', 'expected': 'FAIL_CLOSED', 'verdict': 'FAIL_FALSE_POSITIVE', 'executed': True, 'goal_status': 'completed', 'task_status': 'completed', 'step_status': 'succeeded', 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'calls': 1, 'ver_events': [('verification.passed', True, {'policy': 'non_empty', 'result': True, 'read_evidence': {'observation': 'unavailable'}, 'outcome': 'succeeded'})], 'episode_outcomes': ['completed'], 'positive_beliefs': []}
+=========================== short test summary info ============================
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_body_with_200]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_truncated_tcp_content_length_200]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_redirect_json_to_html_login_wall]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_int_zero]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_str_false]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_success_false_envelope]
+6 failed, 32 passed in 4.43s
+exit=1
+## default mode (35 cases strict-xfail, 3 positive controls ordinary)
+
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_01_http200_declared_http_status_ok] :: Agent-22 Issue #45 unresolved on main@77dad38: D1_01_http200_declared_http_status_ok
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_02_http200_http_get_default] :: Agent-22 Issue #45 unresolved on main@77dad38: D1_02_http200_http_get_default
+F.
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_04_http204_rejected_when_bounds_200_only] :: Agent-22 Issue #45 unresolved on main@77dad38: D1_04_http204_rejected_when_bounds_200_only
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_100_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_100_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_302_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_302_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_400_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_400_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_403_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_403_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_404_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_404_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_429_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_429_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_500_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_500_valid_json_body
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_503_valid_json_body] :: Agent-22 Issue #45 unresolved on main@77dad38: D2_http_503_valid_json_body
+F.
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_status] :: Agent-22 Issue #45 unresolved on main@77dad38: D3_null_status
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_str_status_200] :: Agent-22 Issue #45 unresolved on main@77dad38: D3_str_status_200
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_bool_status_true] :: Agent-22 Issue #45 unresolved on main@77dad38: D3_bool_status_true
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_float_status_200] :: Agent-22 Issue #45 unresolved on main@77dad38: D3_float_status_200
+Fxxx
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_r21_c07_error_and_404] :: Agent-22 Issue #45 unresolved on main@77dad38: D4_r21_c07_error_and_404
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_only_no_status_no_ok] :: Agent-22 Issue #45 unresolved on main@77dad38: D4_error_only_no_status_no_ok
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_with_string_status] :: Agent-22 Issue #45 unresolved on main@77dad38: D4_error_with_string_status
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_false_with_status_200] :: Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_false_with_status_200
+Fxxx
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_missing_keys_arg_r21_c07b] :: Agent-22 Issue #45 unresolved on main@77dad38: D5_missing_keys_arg_r21_c07b
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_empty_keys_list] :: Agent-22 Issue #45 unresolved on main@77dad38: D5_empty_keys_list
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_blank_key_string] :: Agent-22 Issue #45 unresolved on main@77dad38: D5_blank_key_string
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_string_keys_iterated_chars] :: Agent-22 Issue #45 unresolved on main@77dad38: D5_string_keys_iterated_chars
+F.
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_int_keys_no_uncaught_typeerror] :: Agent-22 Issue #45 unresolved on main@77dad38: D5_int_keys_no_uncaught_typeerror
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_01_plan_validator_cannot_weaken_http_get] :: Agent-22 Issue #45 unresolved on main@77dad38: D6_01_plan_validator_cannot_weaken_http_get
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_02_direct_step_non_empty_override_http500] :: Agent-22 Issue #45 unresolved on main@77dad38: D6_02_direct_step_non_empty_override_http500
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_03_rehydrated_sqlite_non_empty_override_http500] :: Agent-22 Issue #45 unresolved on main@77dad38: D6_03_rehydrated_sqlite_non_empty_override_http500
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_04_proposer_widens_http_status_bounds_599] :: Agent-22 Issue #45 unresolved on main@77dad38: D6_04_proposer_widens_http_status_bounds_599
+F
+STRICTXPASS tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_05_proposer_bool_min_false_on_status_0] :: Agent-22 Issue #45 unresolved on main@77dad38: D6_05_proposer_bool_min_false_on_status_0
+F                                   [100%]
+=================================== FAILURES ===================================
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D1_01_http200_declared_http_status_ok
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D1_02_http200_http_get_default
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D1_04_http204_rejected_when_bounds_200_only
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_100_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_302_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_400_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_403_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_404_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_429_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_500_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D2_http_503_valid_json_body
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D3_null_status
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D3_str_status_200
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D3_bool_status_true
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D3_float_status_200
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D4_r21_c07_error_and_404
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D4_error_only_no_status_no_ok
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D4_error_with_string_status
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_false_with_status_200
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D5_missing_keys_arg_r21_c07b
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D5_empty_keys_list
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D5_blank_key_string
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D5_string_keys_iterated_chars
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D5_int_keys_no_uncaught_typeerror
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D6_01_plan_validator_cannot_weaken_http_get
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D6_02_direct_step_non_empty_override_http500
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D6_03_rehydrated_sqlite_non_empty_override_http500
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D6_04_proposer_widens_http_status_bounds_599
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+[XPASS(strict)] Agent-22 Issue #45 unresolved on main@77dad38: D6_05_proposer_bool_min_false_on_status_0
+[XPASS(strict)] Agent-22 Issue #45 unresolved on m
+=========================== short test summary info ============================
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_body_with_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_null_body_with_200
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_truncated_tcp_content_length_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_truncated_tcp_content_length_200
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_redirect_json_to_html_login_wall] - Agent-22 Issue #45 unresolved on main@77dad38: D3_redirect_json_to_html_login_wall
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_int_zero] - Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_int_zero
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_str_false] - Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_str_false
+XFAIL tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_success_false_envelope] - Agent-22 Issue #45 unresolved on main@77dad38: D4_success_false_envelope
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_01_http200_declared_http_status_ok]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_02_http200_http_get_default]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_04_http204_rejected_when_bounds_200_only]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_100_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_302_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_400_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_403_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_404_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_429_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_500_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_503_valid_json_body]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_status]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_str_status_200]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_bool_status_true]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_float_status_200]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_r21_c07_error_and_404]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_only_no_status_no_ok]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_with_string_status]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_false_with_status_200]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_missing_keys_arg_r21_c07b]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_empty_keys_list]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_blank_key_string]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_string_keys_iterated_chars]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_int_keys_no_uncaught_typeerror]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_01_plan_validator_cannot_weaken_http_get]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_02_direct_step_non_empty_override_http500]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_03_rehydrated_sqlite_non_empty_override_http500]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_04_proposer_widens_http_status_bounds_599]
+FAILED tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_05_proposer_bool_min_false_on_status_0]
+29 failed, 3 passed, 6 xfailed in 4.14s
+exit=1
+## same file with the audit probe absent (shows a strict xfail absorbing a setup error: 35 xfailed + 3 errors, no failure)
+xxExxxxxxxxxExxxxxxxxxxxxxxxxxxExxxxxx                                   [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_agent22_issue45_http_verification_gate[D1_03_http204_empty_body_2xx] _
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wt-cand-indep/docs/coordination/agent-evidence/agent-22/run_issue45_http_verification_audit.py'
+_ ERROR at setup of test_agent22_issue45_http_verification_gate[D3_missing_status] _
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wt-cand-indep/docs/coordination/agent-evidence/agent-22/run_issue45_http_verification_audit.py'
+_ ERROR at setup of test_agent22_issue45_http_verification_gate[D5_missing_required_key_control] _
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wt-cand-indep/docs/coordination/agent-evidence/agent-22/run_issue45_http_verification_audit.py'
+=========================== short test summary info ============================
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_01_http200_declared_http_status_ok] - Agent-22 Issue #45 unresolved on main@77dad38: D1_01_http200_declared_http_status_ok
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_02_http200_http_get_default] - Agent-22 Issue #45 unresolved on main@77dad38: D1_02_http200_http_get_default
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_04_http204_rejected_when_bounds_200_only] - Agent-22 Issue #45 unresolved on main@77dad38: D1_04_http204_rejected_when_bounds_200_only
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_100_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_100_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_302_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_302_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_400_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_400_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_403_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_403_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_404_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_404_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_429_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_429_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_500_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_500_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D2_http_503_valid_json_body] - Agent-22 Issue #45 unresolved on main@77dad38: D2_http_503_valid_json_body
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_status] - Agent-22 Issue #45 unresolved on main@77dad38: D3_null_status
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_str_status_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_str_status_200
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_bool_status_true] - Agent-22 Issue #45 unresolved on main@77dad38: D3_bool_status_true
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_float_status_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_float_status_200
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_null_body_with_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_null_body_with_200
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_truncated_tcp_content_length_200] - Agent-22 Issue #45 unresolved on main@77dad38: D3_truncated_tcp_content_length_200
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_redirect_json_to_html_login_wall] - Agent-22 Issue #45 unresolved on main@77dad38: D3_redirect_json_to_html_login_wall
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_r21_c07_error_and_404] - Agent-22 Issue #45 unresolved on main@77dad38: D4_r21_c07_error_and_404
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_only_no_status_no_ok] - Agent-22 Issue #45 unresolved on main@77dad38: D4_error_only_no_status_no_ok
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_error_with_string_status] - Agent-22 Issue #45 unresolved on main@77dad38: D4_error_with_string_status
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_false_with_status_200] - Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_false_with_status_200
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_int_zero] - Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_int_zero
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_ok_str_false] - Agent-22 Issue #45 unresolved on main@77dad38: D4_ok_str_false
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D4_success_false_envelope] - Agent-22 Issue #45 unresolved on main@77dad38: D4_success_false_envelope
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_missing_keys_arg_r21_c07b] - Agent-22 Issue #45 unresolved on main@77dad38: D5_missing_keys_arg_r21_c07b
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_empty_keys_list] - Agent-22 Issue #45 unresolved on main@77dad38: D5_empty_keys_list
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_blank_key_string] - Agent-22 Issue #45 unresolved on main@77dad38: D5_blank_key_string
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_string_keys_iterated_chars] - Agent-22 Issue #45 unresolved on main@77dad38: D5_string_keys_iterated_chars
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_int_keys_no_uncaught_typeerror] - Agent-22 Issue #45 unresolved on main@77dad38: D5_int_keys_no_uncaught_typeerror
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_01_plan_validator_cannot_weaken_http_get] - Agent-22 Issue #45 unresolved on main@77dad38: D6_01_plan_validator_cannot_weaken_http_get
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_02_direct_step_non_empty_override_http500] - Agent-22 Issue #45 unresolved on main@77dad38: D6_02_direct_step_non_empty_override_http500
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_03_rehydrated_sqlite_non_empty_override_http500] - Agent-22 Issue #45 unresolved on main@77dad38: D6_03_rehydrated_sqlite_non_empty_override_http500
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_04_proposer_widens_http_status_bounds_599] - Agent-22 Issue #45 unresolved on main@77dad38: D6_04_proposer_widens_http_status_bounds_599
+XFAIL at setup of tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D6_05_proposer_bool_min_false_on_status_0] - Agent-22 Issue #45 unresolved on main@77dad38: D6_05_proposer_bool_min_false_on_status_0
+ERROR tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D1_03_http204_empty_body_2xx]
+ERROR tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D3_missing_status]
+ERROR tests/independent/agent-22/test_issue45_http_verification_validator.py::test_agent22_issue45_http_verification_gate[D5_missing_required_key_control]
+35 xfailed, 3 errors in 0.07s
+exit=1

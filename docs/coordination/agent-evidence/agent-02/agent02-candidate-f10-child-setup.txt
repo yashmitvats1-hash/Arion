@@ -1,0 +1,4 @@
+# Agent 2 evidence — F10 child-import / setup-error demonstration on candidate e0905fd (read-only)
+......                                                                   [100%]
+6 passed in 1.07s
+exit=0

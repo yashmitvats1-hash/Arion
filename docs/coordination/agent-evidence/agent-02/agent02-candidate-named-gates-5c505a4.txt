@@ -1,0 +1,111 @@
+# tree: /tmp/wt-cand2  HEAD: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# named round-gate nodes collected: 24
+## tests/test_round3_coordination_gates.py: 5 nodes
+  tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+  tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+  tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+  tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+  tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+## tests/test_round21_outcome_truth.py: 15 nodes
+  tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+  tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]
+  tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]
+  tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+  tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy
+  tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+  tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+  tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+  tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+  tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+  tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+  tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+  tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge
+  tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+  tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes
+## tests/test_round22_false_success_loop.py: 4 nodes
+  tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+  tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+  tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+  tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+## run default: {'PASSED': 24} :: ============================== 24 passed in 4.76s ==============================
+  PASSED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+  PASSED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+  PASSED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+  PASSED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+  PASSED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+  PASSED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+  PASSED tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]
+  PASSED tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]
+  PASSED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+  PASSED tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy
+  PASSED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+  PASSED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+  PASSED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+  PASSED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+  PASSED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+  PASSED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+  PASSED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+  PASSED tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge
+  PASSED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+  PASSED tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes
+  PASSED tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+## run --runxfail: {'PASSED': 24} :: ============================== 24 passed in 4.56s ==============================
+  PASSED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+  PASSED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+  PASSED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+  PASSED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+  PASSED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+  PASSED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+  PASSED tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]
+  PASSED tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]
+  PASSED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+  PASSED tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy
+  PASSED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+  PASSED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+  PASSED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+  PASSED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+  PASSED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+  PASSED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+  PASSED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+  PASSED tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge
+  PASSED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+  PASSED tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes
+  PASSED tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+  PASSED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+## tests/test_issue18_audit_regressions.py (F05-F12 and controls), default mode
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]
+  PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]
+  SKIPPED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+  PASSED tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]
+  PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]
+  SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+  summary: ======================== 23 passed, 1 skipped in 1.85s =========================
+## xfail / skip marker census in the candidate's gate files
+  tests/test_round3_coordination_gates.py: marker lines=0 strict=True=1
+  tests/test_round21_outcome_truth.py: marker lines=0 strict=True=1
+  tests/test_round22_false_success_loop.py: marker lines=0 strict=True=0
+  tests/test_issue18_audit_regressions.py: marker lines=1 strict=True=1

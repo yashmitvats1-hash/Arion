@@ -1,0 +1,48 @@
+# Agent 2 evidence — F10 child-import / setup-error demonstration on candidate tip 5c505a4 (F10 attestation commit 83f42ce); read-only
+# Round-4 reading: all 6 demonstration tests PASSED on e0905fd, i.e. the F10 gate passed on every child setup failure.
+# On 5c505a4 a demonstration test that expects the gate to pass must now FAIL.
+.FFFF.                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_child_setup_failure_is_reported_as_a_gate_pass[1-ModuleNotFoundError: No module named 'arion'\n] _
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py:63: in test_child_setup_failure_is_reported_as_a_gate_pass
+    r = repro.crash_append_duplicate(_root())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+scripts/audit_issue18_repro.py:90: in _attest_child_tree
+    raise RuntimeError(
+E   RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "ModuleNotFoundError: No module named 'arion'\n", "parent_tree": "/tmp/wt-cand2/arion/__init__.py"}
+_ test_child_setup_failure_is_reported_as_a_gate_pass[1-AssertionError: child should have exited inside capability\n] _
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py:63: in test_child_setup_failure_is_reported_as_a_gate_pass
+    r = repro.crash_append_duplicate(_root())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+scripts/audit_issue18_repro.py:90: in _attest_child_tree
+    raise RuntimeError(
+E   RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "AssertionError: child should have exited inside capability\n", "parent_tree": "/tmp/wt-cand2/arion/__init__.py"}
+___________ test_child_setup_failure_is_reported_as_a_gate_pass[0-] ____________
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py:63: in test_child_setup_failure_is_reported_as_a_gate_pass
+    r = repro.crash_append_duplicate(_root())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+scripts/audit_issue18_repro.py:90: in _attest_child_tree
+    raise RuntimeError(
+E   RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 0, "child_stdout": "", "child_stderr": "", "parent_tree": "/tmp/wt-cand2/arion/__init__.py"}
+_ test_child_setup_failure_is_reported_as_a_gate_pass[2-SyntaxError: invalid syntax\n] _
+/home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py:63: in test_child_setup_failure_is_reported_as_a_gate_pass
+    r = repro.crash_append_duplicate(_root())
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+scripts/audit_issue18_repro.py:90: in _attest_child_tree
+    raise RuntimeError(
+E   RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 2, "child_stdout": "", "child_stderr": "SyntaxError: invalid syntax\n", "parent_tree": "/tmp/wt-cand2/arion/__init__.py"}
+=========================== short test summary info ============================
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[1-ModuleNotFoundError: No module named 'arion'\n]
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[1-AssertionError: child should have exited inside capability\n]
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[0-]
+FAILED ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[2-SyntaxError: invalid syntax\n]
+4 failed, 2 passed in 1.27s
+exit=1

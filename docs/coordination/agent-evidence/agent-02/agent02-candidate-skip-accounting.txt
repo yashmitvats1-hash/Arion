@@ -1,0 +1,9 @@
+# Agent 2 evidence — skip accounting on candidate e0905fd (native full suite, 2790 collected)
+# 3 skips; 0 xfail; 0 xpass; exit 0
+## 1. tests/smoke/test_live_provider.py:265 — environment gate (no ARION_LLM_BASE_URL/API_KEY). Not a product gate; smoke test of a live provider.
+## 2. tests/test_capabilities.py:53 — test_escape_via_symlink_blocked. FALSE skip: the sandbox fixture already creates repo/escape.txt as a symlink, the test's symlink_to() raises FileExistsError (an OSError) and the test reads it as 'symlinks not supported'. Demonstrated in agent02-candidate-vacuous-skip.txt. The boundary assertion never runs on this platform.
+## 3. tests/test_issue18_audit_regressions.py:74 — test_issue18_desired_invariant[NOTSET]: UNFIXED_GATES is an empty list, so the strict-xfail gate is collected with an empty parameter set. Issue #45 line 31: 'Preserve the original issue-18 gates F05-F12 (including the F11 gate; no empty parameter sets or silent skips).' The same skip is present on 5c505a4.
+## xfail accounting
+candidate e0905fd: xfailed=0 (all 14 strict xfails of the base were removed: R21-C03, C05, C07x3, C11x2, C12; R22-C08x2; R3-G01, G02, G03, G06)
+base d03f4b0: xfailed=14 (2651 passed / 3 skipped / 14 xfailed)
+## is the empty-parameter node a pass? no: it is a skip, and a skip is not a pass.
