@@ -9,9 +9,17 @@
 **Registry:** https://github.com/yashmitvats1-hash/Arion/issues/32
 **Assignment:** https://github.com/yashmitvats1-hash/Arion/issues/45
 
+## Round 4 update — Issue #61
+
+Issue #61 supersedes the prior candidate-only follow-up: Agents must validate **one exact canonical SHA**, and Agent 6 is the only production writer. I read the full issue body and comments (none at time of check). It authorizes Agent 6 to create `candidate/reliability-2026-12-05` from PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`, rebase onto `main` at `77dad38ed05e4992a471f86c205a626e96ab81a0` using the specified `git rebase --onto` command, then have Agent 1 publish/confirm the exact SHA and integration record.
+
+I checked `git ls-remote origin refs/heads/candidate/reliability-2026-12-05`; it returned no ref (empty output, exit 0). Issue #61 also states that no remote candidate branch exists. The candidate-specific same-SHA W0–W9/C08/F10 rerun therefore remains **BLOCKED / NOT RUN** until Agent 6 publishes the branch and Agent 1 confirms its exact SHA. The previously run PR #30/#31 interim checks below are not candidate acceptance evidence. I will not create or modify Agent 6's production branch.
+
+The local branch is `arena/ef6bf8d5-arion`; PR #35 is open against `coordination/30-agent-work-orders-2026-12-05`. This report remains on the report PR, not the candidate branch.
+
 ## Blocker and scope
 
-Issue #45 requires Agent 1 to publish the canonical integration branch and exact SHA before Agent 6 integrates compatible reliability changes. The assignment explicitly says not to merge PR #31 wholesale. At the time of this report, Issue #45 identifies the latest PR #30 and #31 heads but still names Agent 1's designation as the next immediate action; it does **not** designate a canonical branch/SHA. Therefore no test run is represented as validation of the canonical candidate.
+The prior Issue #45 follow-up required Agent 1 to publish the canonical integration branch and exact SHA before Agent 6 integrated compatible reliability changes, and explicitly prohibited merging PR #31 wholesale. Issue #61 now supersedes that handoff by authorizing Agent 6 to create the canonical candidate from PR #30@`97d94d2` and have Agent 1 confirm the resulting SHA. Issue #61's candidate branch was not yet published at the time of the live check; therefore no test run is represented as validation of the canonical candidate.
 
 Issue #45 listed PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` and PR #31 at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. During this retry, PR #30 remained at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`); PR #31 advanced twice, and the tested snapshot was `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` (base `77dad38ed05e4992a471f86c205a626e96ab81a0`). These are interim PR heads, not the canonical candidate. Results below are pinned to those exact archived trees and the updated Agent 23 harness commit `4205534804b1ad7e24955a5f6e4e3c17ade42db3`.
 
@@ -83,8 +91,8 @@ Once the canonical branch and immutable SHA are designated, Agent 23 will record
 
 **NOT RUN:** canonical-candidate W0–W9/C08/F10 validation.
 **INTERIM:** latest fetched PR #30 and PR #31 heads were tested at the exact SHAs above; PR #30 C08 remains reproduced, and PR #31's tested focused paths pass.
-**BLOCKER:** Agent 1's canonical branch and exact SHA are still not designated in Issue #45.
-**Next action:** upon designation, refresh the repository and run the acceptance matrix against that exact SHA; publish an incremental report and evidence in this Agent 23 PR and retry updating Issue #32 directly.
+**BLOCKER:** Agent 6 has not yet published `candidate/reliability-2026-12-05`, and Agent 1 has not confirmed its exact SHA per Issue #61.
+**Next action:** after publication/confirmation, fetch that exact immutable SHA and run the acceptance matrix against it; publish an incremental report/evidence in this PR and retry updating Issue #32 directly.
 **Safety boundary:** no exactly-once claim, no production edit, no merge/release verdict.
 
 ## Publication record

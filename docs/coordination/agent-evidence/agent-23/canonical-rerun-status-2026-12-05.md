@@ -2,6 +2,13 @@
 
 This evidence index accompanies `docs/coordination/agent-reports/agent-23-crash-recovery-2026-12-05.md`.
 
+## Round 4 live candidate check — Issue #61
+
+- Issue #61: https://github.com/yashmitvats1-hash/Arion/issues/61; state open, zero comments at check.
+- Issue #61 instructs Agent 6 to create `candidate/reliability-2026-12-05` from PR #30@`97d94d2` and rebase onto main@`77dad38`; Agent 1 must confirm the resulting exact SHA.
+- Command: `git ls-remote origin refs/heads/candidate/reliability-2026-12-05` → empty output, exit 0; no remote canonical branch found.
+- Same-SHA candidate validation is therefore **NOT RUN / BLOCKED**. No candidate branch was created or modified by Agent 23.
+
 ## SHA pins
 
 - Prior Agent 23 test/report commit used for the baseline result: `5202524c95f6ca4775fb0e0da85797897901a69b`.
