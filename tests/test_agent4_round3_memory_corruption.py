@@ -143,6 +143,26 @@ def _achievable_beliefs(beliefs):
 # Positive controls
 # ---------------------------------------------------------------------------
 
+def _registry_for_read():
+    """A minimal capability registry that DECLARES the read action's
+    resource, matching the production shape the candidate's resource-aware
+    contract requires (build_episode_from_task only records `resources`
+    when the registry declares resource_kind/resource_param)."""
+    from arion.capabilities.registry import ActionSpec
+
+    class _ReadRegistry:
+        def action_spec(self, capability, action):
+            if capability == "filesystem.read" and action == "read":
+                return ActionSpec(
+                    name="read", description="read a file",
+                    required_scope="filesystem:read",
+                    resource_kind="file", resource_param="path",
+                )
+            return None
+
+    return _ReadRegistry()
+
+
 def test_control_genuine_verified_success_promotes_normally():
     """A task that genuinely completed with verified work still teaches
     success — the fixes must not break the healthy promotion path."""
@@ -155,7 +175,7 @@ def test_control_genuine_verified_success_promotes_normally():
             status=StepStatus.SUCCEEDED, result={"content": "hello"}, attempts=1,
         )],
     )
-    episode = build_episode_from_task(task, [], registry=None)
+    episode = build_episode_from_task(task, [], registry=_registry_for_read())
     assert episode.outcome == "completed"
     reflection, guidance, beliefs = _promote(episode)
     assert _prefer_guidance(guidance), "genuine success must still produce prefer"
