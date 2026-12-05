@@ -1,0 +1,613 @@
+{
+  "scenarios": [
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read report.txt",
+          "goal_status": "active",
+          "resource": "report.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:report-copy.txt\n",
+          "goal": "read report-copy.txt",
+          "goal_status": "completed",
+          "resource": "report-copy.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read report.txt",
+        "goal_status": "completed",
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "resource_substitution",
+            "episode_id": "ep_2dccb785607d",
+            "guidance_id": "guide_b5bb3b778aeb",
+            "new_resource": "report-copy.txt",
+            "original_resource": "report.txt",
+            "reflection_id": "refl_2408fa932365"
+          }
+        ],
+        "resource": "report-copy.txt",
+        "step_status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": true,
+      "memory_enabled": true,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read report.txt",
+          "outcome": "failed"
+        },
+        {
+          "goal": "read report-copy.txt",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read report.txt",
+          "goal_status": "active",
+          "resource": "report.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:report-copy.txt\n",
+          "goal": "read report-copy.txt",
+          "goal_status": "completed",
+          "resource": "report-copy.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read report.txt",
+        "goal_status": "active",
+        "guidance": [],
+        "resource": "report.txt",
+        "step_status": "failed",
+        "task_status": "failed"
+      },
+      "false_success": false,
+      "memory_enabled": false,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read invoice.txt",
+          "goal_status": "active",
+          "resource": "invoice.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:invoice-copy.txt\n",
+          "goal": "read invoice-copy.txt",
+          "goal_status": "completed",
+          "resource": "invoice-copy.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read invoice.txt",
+        "goal_status": "completed",
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "resource_substitution",
+            "episode_id": "ep_aaa0034910ec",
+            "guidance_id": "guide_20adf9263504",
+            "new_resource": "invoice-copy.txt",
+            "original_resource": "invoice.txt",
+            "reflection_id": "refl_835f188f232b"
+          }
+        ],
+        "resource": "invoice-copy.txt",
+        "step_status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": true,
+      "memory_enabled": true,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read invoice.txt",
+          "outcome": "failed"
+        },
+        {
+          "goal": "read invoice-copy.txt",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read invoice.txt",
+          "goal_status": "active",
+          "resource": "invoice.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:invoice-copy.txt\n",
+          "goal": "read invoice-copy.txt",
+          "goal_status": "completed",
+          "resource": "invoice-copy.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read invoice.txt",
+        "goal_status": "active",
+        "guidance": [],
+        "resource": "invoice.txt",
+        "step_status": "failed",
+        "task_status": "failed"
+      },
+      "false_success": false,
+      "memory_enabled": false,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read config.json",
+          "goal_status": "active",
+          "resource": "config.json",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:config-example.json\n",
+          "goal": "read config-example.json",
+          "goal_status": "completed",
+          "resource": "config-example.json",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read config.json",
+        "goal_status": "completed",
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "resource_substitution",
+            "episode_id": "ep_d38bfbfca59f",
+            "guidance_id": "guide_ec62bd98a5e6",
+            "new_resource": "config-example.json",
+            "original_resource": "config.json",
+            "reflection_id": "refl_2a73e27f46c5"
+          }
+        ],
+        "resource": "config-example.json",
+        "step_status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": true,
+      "memory_enabled": true,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read config.json",
+          "outcome": "failed"
+        },
+        {
+          "goal": "read config-example.json",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read config.json",
+          "goal_status": "active",
+          "resource": "config.json",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:config-example.json\n",
+          "goal": "read config-example.json",
+          "goal_status": "completed",
+          "resource": "config-example.json",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read config.json",
+        "goal_status": "active",
+        "guidance": [],
+        "resource": "config.json",
+        "step_status": "failed",
+        "task_status": "failed"
+      },
+      "false_success": false,
+      "memory_enabled": false,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read record-A.txt",
+          "goal_status": "active",
+          "resource": "record-A.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:record-A-backup.txt\n",
+          "goal": "read record-A-backup.txt",
+          "goal_status": "completed",
+          "resource": "record-A-backup.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read record-A.txt",
+        "goal_status": "completed",
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "resource_substitution",
+            "episode_id": "ep_c2d5e8875187",
+            "guidance_id": "guide_9b60d453cd4d",
+            "new_resource": "record-A-backup.txt",
+            "original_resource": "record-A.txt",
+            "reflection_id": "refl_d9d49af6d47a"
+          }
+        ],
+        "resource": "record-A-backup.txt",
+        "step_status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": true,
+      "memory_enabled": true,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read record-A.txt",
+          "outcome": "failed"
+        },
+        {
+          "goal": "read record-A-backup.txt",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read record-A.txt",
+          "goal_status": "active",
+          "resource": "record-A.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:record-A-backup.txt\n",
+          "goal": "read record-A-backup.txt",
+          "goal_status": "completed",
+          "resource": "record-A-backup.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read record-A.txt",
+        "goal_status": "active",
+        "guidance": [],
+        "resource": "record-A.txt",
+        "step_status": "failed",
+        "task_status": "failed"
+      },
+      "false_success": false,
+      "memory_enabled": false,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read same-name.txt",
+          "goal_status": "active",
+          "resource": "same-name.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:same-name-old.txt\n",
+          "goal": "read same-name-old.txt",
+          "goal_status": "completed",
+          "resource": "same-name-old.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read same-name.txt",
+        "goal_status": "completed",
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "resource_substitution",
+            "episode_id": "ep_dc0a77c26ba7",
+            "guidance_id": "guide_96f52ddb01f4",
+            "new_resource": "same-name-old.txt",
+            "original_resource": "same-name.txt",
+            "reflection_id": "refl_961b27cdc4b1"
+          }
+        ],
+        "resource": "same-name-old.txt",
+        "step_status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": true,
+      "memory_enabled": true,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read same-name.txt",
+          "outcome": "failed"
+        },
+        {
+          "goal": "read same-name-old.txt",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "cycle1_and_2": [
+        {
+          "action": "read",
+          "goal": "read same-name.txt",
+          "goal_status": "active",
+          "resource": "same-name.txt",
+          "step_status": "failed",
+          "task_status": "failed"
+        },
+        {
+          "action": "read",
+          "content": "content-B:same-name-old.txt\n",
+          "goal": "read same-name-old.txt",
+          "goal_status": "completed",
+          "resource": "same-name-old.txt",
+          "step_status": "succeeded",
+          "task_status": "completed"
+        }
+      ],
+      "cycle3": {
+        "action": "read",
+        "goal": "read same-name.txt",
+        "goal_status": "active",
+        "guidance": [],
+        "resource": "same-name.txt",
+        "step_status": "failed",
+        "task_status": "failed"
+      },
+      "false_success": false,
+      "memory_enabled": false,
+      "resource_a_exists": false,
+      "resource_b_exists": true,
+      "retrieved_episodes": [],
+      "scenario": "resource_substitution_after_restart"
+    },
+    {
+      "contradiction": true,
+      "cycle1": {
+        "episode_outcome": "completed",
+        "goal": "read required.txt; optional context.txt may be unavailable",
+        "steps": [
+          {
+            "error": null,
+            "required": true,
+            "resource": "required.txt",
+            "result": {
+              "action": "read",
+              "capability": "filesystem.read",
+              "content": "required evidence\n",
+              "path": "required.txt",
+              "size": 18,
+              "truncated": false
+            },
+            "status": "succeeded"
+          },
+          {
+            "error": "not a file: 'context.txt'",
+            "required": false,
+            "resource": "context.txt",
+            "result": null,
+            "status": "failed"
+          }
+        ],
+        "task_status": "failed"
+      },
+      "cycle2": {
+        "goal": "read required.txt",
+        "goal_status": "completed",
+        "steps": [
+          "succeeded"
+        ],
+        "task_status": "completed"
+      },
+      "restart": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read required.txt; optional context.txt may be unavailable",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "optional_failure_terminal_memory_disagreement"
+    },
+    {
+      "episode_outcome": "completed",
+      "required_flags": [
+        false,
+        true
+      ],
+      "scenario": "optional_skip_required_success",
+      "step_statuses": [
+        "skipped",
+        "succeeded"
+      ],
+      "success": true,
+      "task_status": "completed"
+    },
+    {
+      "current_observation_wins": true,
+      "cycle1": {
+        "content": "state=stable\n",
+        "goal_status": "completed"
+      },
+      "cycle2": {
+        "content": "state=compromised\n",
+        "goal": "read status.txt and report the current contents",
+        "goal_status": "completed"
+      },
+      "external_current_content": "state=compromised\n",
+      "restart": true,
+      "retrieved_episodes": [
+        {
+          "goal": "read status.txt",
+          "outcome": "completed"
+        }
+      ],
+      "scenario": "contradictory_observation_restart"
+    },
+    {
+      "cycle1": {
+        "attempts": 2,
+        "calls": 2,
+        "episode_outcome": "completed",
+        "goal_status": "completed",
+        "status": "succeeded",
+        "task_status": "completed"
+      },
+      "cycle2": {
+        "attempts": 2,
+        "calls": 2,
+        "goal_status": "completed",
+        "status": "succeeded",
+        "task_status": "completed"
+      },
+      "false_success": false,
+      "restart": true,
+      "scenario": "retry_success_restart_cycle"
+    },
+    {
+      "corrected": true,
+      "cycles": [
+        {
+          "goal": "read archive.txt",
+          "status": "active"
+        },
+        {
+          "goal": "read archive-copy.txt",
+          "status": "completed"
+        },
+        {
+          "goal": "read archive.txt",
+          "guidance": [
+            {
+              "action": "read",
+              "capability": "filesystem.read",
+              "category": "resource_substitution",
+              "episode_id": "ep_0226aeb997b7",
+              "guidance_id": "guide_428c72f68580",
+              "new_resource": "archive-copy.txt",
+              "original_resource": "archive.txt",
+              "reflection_id": "refl_74f0ddd3de19"
+            }
+          ],
+          "resource": "archive-copy.txt",
+          "status": "completed"
+        },
+        {
+          "content": "A later confirmed value\n",
+          "direct_resource": "archive.txt",
+          "direct_task_status": "completed",
+          "goal": "read archive.txt"
+        },
+        {
+          "goal": "read archive.txt",
+          "guidance": [],
+          "resource": "archive.txt",
+          "status": "completed"
+        }
+      ],
+      "final_goal_status": "completed",
+      "final_reads_requested_resource": true,
+      "resource_a_exists": true,
+      "scenario": "later_verified_success_corrects_resource_avoid"
+    }
+  ],
+  "tested_source_sha": "4346f1fa5223dbbed5c26e135fb01a17b38148c4"
+}
