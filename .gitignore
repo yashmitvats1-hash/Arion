@@ -18,3 +18,6 @@ arion_data/
 *.db-wal
 *.db-shm
 *.jsonl
+
+# Round 3 full step-trace output (regenerate with run_round3; ~30 MB)
+research/results/round3_learning_benchmark.json

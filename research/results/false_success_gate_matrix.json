@@ -1,0 +1,1361 @@
+{
+  "8e490ef": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/851b650e-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 14,
+        "failed": 2
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "passed",
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 6
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "passed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "passed",
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 6,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "passed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 7,
+        "failed": 1
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 5
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "passed",
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 28
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "passed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "passed",
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "passed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "passed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "passed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "passed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "passed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 7
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "passed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "passed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "passed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "passed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/9ec54f5d-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 6,
+        "failed": 10
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "passed",
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 9
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "passed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "passed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "passed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 14,
+        "failed": 14
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/774aeba4-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/b976ac2b-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/6e25153b-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 6
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py::test_single_cycle_denied_work_fails_closed_and_never_mints_prefer_or_belief": "passed",
+        "test_false_success_memory_reliability_e2e.py::test_single_cycle_failed_work_records_failure_and_never_mints_prefer_or_belief": "passed",
+        "test_false_success_memory_reliability_e2e.py::test_mutating_step_without_usable_verification_policy_refused_before_execution": "passed",
+        "test_false_success_memory_reliability_e2e.py::test_bounded_collaboration_preserves_authz_approval_and_blocks_false_belief_promotion": "passed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_failed_then_skipped_work_cannot_complete_persist_belief_or_retarget_future_plan": "failed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_denied_then_skipped_work_cannot_complete_goal_or_mint_achievable_belief": "failed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_http_500_upstream_failure_cannot_verify_persist_belief_or_cascade_to_future_fetches": "failed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_vacuous_unverified_read_step_cannot_mint_prefer_or_verified_belief": "failed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_unsupported_mutation_intent_cannot_complete_via_read_or_poison_beliefs": "failed",
+        "test_false_success_memory_reliability_e2e.py::test_e2e_memory_resource_substitution_cannot_complete_explicit_file_goal_with_wrong_file": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/39a8d010-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "origin/arena/b359d664-arion": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 4,
+        "failed": 12
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-01f52669-r2": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 1,
+        "failed": 8
+      },
+      "outcomes": {
+        "test_round2_outcome_contract.py::test_memory_off_repeats_the_honest_outcome": "passed",
+        "test_round2_outcome_contract.py::test_execution_failure_does_not_become_a_permission_belief": "failed",
+        "test_round2_outcome_contract.py::test_in_doubt_mutation_teaches_nothing_about_the_resource": "failed",
+        "test_round2_outcome_contract.py::test_shape_only_verification_cannot_promote_an_unestablished_effect": "failed",
+        "test_round2_outcome_contract.py::test_terminal_task_has_no_step_left_pending": "failed",
+        "test_round2_outcome_contract.py::test_later_failure_retracts_the_earlier_prefer": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_resource_is_not_substituted": "failed",
+        "test_round2_outcome_contract.py::test_goal_named_guard_is_not_opt_in": "failed",
+        "test_round2_outcome_contract.py::test_restart_does_not_resurrect_skipped_work_as_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "failed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "failed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "failed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 7
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-6": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 12,
+        "failed": 16
+      },
+      "outcomes": {
+        "test_false_success_memory_invariant.py::test_fully_succeeded_task_is_still_completed": "passed",
+        "test_false_success_memory_invariant.py::test_real_failure_still_yields_avoid_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_real_success_still_yields_prefer_guidance": "passed",
+        "test_false_success_memory_invariant.py::test_mixed_episode_avoids_only_the_step_that_really_failed": "passed",
+        "test_false_success_memory_invariant.py::test_denied_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_failed_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_work_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_unverified_mutation_is_a_recovery_case_not_success": "passed",
+        "test_false_success_memory_invariant.py::test_no_episode_ever_records_a_success_without_a_verification_policy": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[failed]": "passed",
+        "test_false_success_memory_invariant.py::test_non_terminal_success_statuses_are_never_completed_episodes[awaiting_approval]": "passed",
+        "test_false_success_memory_invariant.py::test_raising_capability_never_becomes_success_or_knowledge": "passed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_a_skipped_step_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_completed_task_with_an_unverified_success_is_not_a_completed_episode": "failed",
+        "test_false_success_memory_invariant.py::test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_step_is_recorded_as_a_typed_failure_not_as_success": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_success_is_recorded_as_a_typed_failure": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_unverified_work_yields_no_guidance": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_reflection_does_not_claim_success": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_never_becomes_success_or_knowledge": "failed",
+        "test_false_success_memory_invariant.py::test_skipped_work_knowledge_does_not_survive_a_restart": "failed",
+        "test_false_success_memory_invariant.py::test_catch_up_learning_does_not_mint_a_success_episode": "failed",
+        "test_false_success_memory_invariant.py::test_real_verified_success_still_becomes_prefer_and_achievable": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_resource_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_explicitly_named_resource_is_never_action_substituted": "failed",
+        "test_false_success_memory_invariant.py::test_substitution_still_applies_when_the_goal_does_not_name_the_resource": "failed",
+        "test_false_success_memory_invariant.py::test_goal_naming_a_resource_never_completes_by_doing_other_work": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-12": {
+      "exit_code": 2,
+      "counts": {
+        "error": 1
+      },
+      "outcomes": {
+        "test_false_success_memory_reliability_e2e.py": "error"
+      },
+      "stderr_tail": ""
+    },
+    "agent-9": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 3,
+        "failed": 4
+      },
+      "outcomes": {
+        "test_false_success_memory_e2e.py::test_denied_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_failed_work_never_becomes_success_or_trusted_knowledge": "passed",
+        "test_false_success_memory_e2e.py::test_unverifiable_mutation_is_refused_before_any_side_effect": "passed",
+        "test_false_success_memory_e2e.py::test_memory_guided_skip_cannot_complete_goal_with_zero_executions": "failed",
+        "test_false_success_memory_e2e.py::test_read_cannot_satisfy_rename_postcondition": "failed",
+        "test_false_success_memory_e2e.py::test_http_500_cannot_verify_as_successful_fetch": "failed",
+        "test_false_success_memory_e2e.py::test_non_finite_observation_cannot_complete_or_persist": "failed"
+      },
+      "stderr_tail": ""
+    }
+  }
+}

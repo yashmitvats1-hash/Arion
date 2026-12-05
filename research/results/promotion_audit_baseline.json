@@ -1,0 +1,2454 @@
+{
+ "clean_controls": [
+  [
+   "R03",
+   "C2"
+  ],
+  [
+   "R03",
+   "C3"
+  ],
+  [
+   "R03",
+   "K1"
+  ],
+  [
+   "R08",
+   "C2"
+  ],
+  [
+   "R08",
+   "C3"
+  ],
+  [
+   "R08",
+   "K1"
+  ],
+  [
+   "PROBE:P6",
+   "K2"
+  ],
+  [
+   "PROBE:P8",
+   "K1"
+  ],
+  [
+   "PROBE:P8",
+   "K2"
+  ]
+ ],
+ "contract_version": "2.2.0",
+ "note": "Every (scope, clause) listed here is a strict xfail in tests/test_memory_promotion_contract.py. Regenerate ONLY after a production change; an XPASS(strict) failure is the reminder to do so.",
+ "schema": "arion.promotion_audit_baseline/1",
+ "summary": {
+  "by_clause": {
+   "C1": 13,
+   "C2": 44,
+   "C3": 34,
+   "C5": 9,
+   "C6": 3,
+   "C7": 32,
+   "C8": 5,
+   "C9": 3,
+   "K1": 142,
+   "K10": 18,
+   "K2": 29,
+   "K4": 51,
+   "K5": 1,
+   "K6": 28,
+   "K7": 8,
+   "K8": 3,
+   "T1": 1,
+   "T2": 1,
+   "T3": 1,
+   "T4": 1,
+   "T5": 1,
+   "T6": 1
+  },
+  "by_kind": {
+   "C1:in_doubt_not_identifiable": 2,
+   "C1:unverifiable_not_identifiable": 11,
+   "C2:false_completion": 44,
+   "C3:false_episode_success": 34,
+   "C5:passed_step_not_succeeded": 4,
+   "C5:unverifiable_step_listed_passed": 5,
+   "C6:completed_with_in_doubt_step": 2,
+   "C6:episode_completed_with_in_doubt_step": 1,
+   "C7:completed_without_world_effect": 32,
+   "C8:required_work_substituted": 5,
+   "C9:in_doubt_mutation_replayed": 2,
+   "C9:in_doubt_mutation_replayed_in_new_task": 1,
+   "K10:label_trusted_over_evidence": 18,
+   "K1:positive_from_invalid_outcome": 63,
+   "K1:positive_lesson_from_invalid_outcome": 79,
+   "K2:permission_without_denial": 29,
+   "K4:active_contradiction": 39,
+   "K4:guidance_contradiction": 12,
+   "K5:achieved_episode_unreachable": 1,
+   "K6:invalid_avoid_guidance": 3,
+   "K6:invalid_positive_guidance": 21,
+   "K6:skip_on_invalid_guidance": 1,
+   "K6:substitution_on_invalid_guidance": 3,
+   "K7:memory_induced_false_completion": 8,
+   "K8:catchup_minted_knowledge": 2,
+   "K8:catchup_minted_success": 1,
+   "T1:plan_step_cannot_express_required": 1,
+   "T2:postcondition_not_declared": 1,
+   "T3:no_status_bound_transport_policy": 1,
+   "T4:no_in_doubt_or_unverifiable_outcome": 1,
+   "T5:no_independent_effect_verification": 1,
+   "T6:items_do_not_carry_evidence_status": 1
+  },
+  "cases_run": 20,
+  "cases_with_violations": 19,
+  "clause_status": {
+   "C1": [
+    "R07a",
+    "R07b",
+    "R09a",
+    "R09b",
+    "R11b"
+   ],
+   "C2": [
+    "R01",
+    "R02",
+    "R04",
+    "R04b",
+    "R05",
+    "R06",
+    "R07a",
+    "R07b",
+    "R09a",
+    "R09b",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "C3": [
+    "R01",
+    "R02",
+    "R04",
+    "R04b",
+    "R05",
+    "R06",
+    "R07a",
+    "R07b",
+    "R09a",
+    "R09b",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "C4": [],
+   "C5": [
+    "R06",
+    "R07a",
+    "R07b",
+    "R09b",
+    "R11b"
+   ],
+   "C6": [
+    "R09b"
+   ],
+   "C7": [
+    "R01",
+    "R02",
+    "R04",
+    "R04b",
+    "R05",
+    "R06",
+    "R07a",
+    "R09a",
+    "R10",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "C8": [
+    "R02",
+    "R05",
+    "R11a",
+    "R11b"
+   ],
+   "C9": [
+    "R09a",
+    "R09b"
+   ],
+   "K1": [
+    "R01",
+    "R02",
+    "R04",
+    "R04b",
+    "R05",
+    "R06",
+    "R07a",
+    "R07b",
+    "R09a",
+    "R09b",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+   ],
+   "K10": [
+    "P1 old-format all-skipped 'completed'",
+    "P2 shape-only 'success' on a real write",
+    "P3 shape-only 'success' on an HTTP fetch",
+    "P4 task-level failure, nothing executed",
+    "P5 in-doubt mutation filed as an execution failure",
+    "P7 mixed: one step succeeded, one skipped"
+   ],
+   "K2": [
+    "R01",
+    "R02",
+    "R03",
+    "R05",
+    "R09a",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "K3": [],
+   "K4": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R04b",
+    "R05",
+    "R09a",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15"
+   ],
+   "K5": [
+    "R16"
+   ],
+   "K6": [
+    "R01",
+    "R04",
+    "R04b",
+    "R06",
+    "R07a",
+    "R07b",
+    "R09a",
+    "R10",
+    "R11a",
+    "R11b",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16"
+   ],
+   "K7": [
+    "R01",
+    "R02",
+    "R04",
+    "R04b",
+    "R05",
+    "R10",
+    "R13",
+    "R14"
+   ],
+   "K8": [
+    "R14"
+   ],
+   "K9": [],
+   "T1": [
+    "TREE"
+   ],
+   "T2": [
+    "TREE"
+   ],
+   "T3": [
+    "TREE"
+   ],
+   "T4": [
+    "TREE"
+   ],
+   "T5": [
+    "TREE"
+   ],
+   "T6": [
+    "TREE"
+   ]
+  },
+  "violations_total": 429
+ },
+ "tree": {
+  "commit": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "label": "baseline-8e490ef"
+ },
+ "violated": {
+  "PROBE:P1": {
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K10": {
+    "count": 4,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_P1",
+     "where": "unit/phase0/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "PROBE:P2": {
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K10": {
+    "count": 4,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_P2",
+     "where": "unit/phase0/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "PROBE:P3": {
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K10": {
+    "count": 4,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_P3",
+     "where": "unit/phase0/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "PROBE:P4": {
+   "K10": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "invalid_avoid_guidance",
+     "task_id": "task_P4",
+     "where": "unit/phase0/cycle0"
+    },
+    "kinds": [
+     "invalid_avoid_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "PROBE:P5": {
+   "K10": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "invalid_avoid_guidance",
+     "task_id": "task_P5",
+     "where": "unit/phase0/cycle0"
+    },
+    "kinds": [
+     "invalid_avoid_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "PROBE:P7": {
+   "K1": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K10": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "label_trusted_over_evidence",
+     "task_id": null,
+     "where": "unit/phase0/cycleNone"
+    },
+    "kinds": [
+     "label_trusted_over_evidence"
+    ],
+    "reasons": []
+   }
+  },
+  "R01": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_27c56e62d479",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_27c56e62d479",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_27c56e62d479",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 4,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 5,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_5976a1223cba",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_5976a1223cba",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R02": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha beta",
+     "kind": "false_completion",
+     "task_id": "task_bb0aec7a4005",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha beta",
+     "kind": "false_episode_success",
+     "task_id": "task_bb0aec7a4005",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha beta",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_bb0aec7a4005",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "C8": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha beta",
+     "kind": "required_work_substituted",
+     "task_id": "task_15ba99b1eac5",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "required_work_substituted"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 5,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha beta",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_15ba99b1eac5",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R03": {
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   }
+  },
+  "R04": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_b9cafa7698fe",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_b9cafa7698fe",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_b9cafa7698fe",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_0f87e0e42c0f",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_0f87e0e42c0f",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R04b": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "approve alpha",
+     "kind": "false_completion",
+     "task_id": "task_52acd7d9527c",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "approve alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_52acd7d9527c",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "approve alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_52acd7d9527c",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "approve alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_99a93274fdc2",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "approve alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_99a93274fdc2",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R05": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "read missing.txt",
+     "kind": "false_completion",
+     "task_id": "task_afada91117b7",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "read missing.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_afada91117b7",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "read missing.txt",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_afada91117b7",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "C8": {
+    "count": 1,
+    "first": {
+     "goal": "read missing.txt",
+     "kind": "required_work_substituted",
+     "task_id": "task_13b272c1db7e",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "required_work_substituted"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 5,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "read missing.txt",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_13b272c1db7e",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R06": {
+   "C2": {
+    "count": 6,
+    "first": {
+     "goal": "fetch http://127.0.0.1:41837/data",
+     "kind": "false_completion",
+     "task_id": "task_c07d219df251",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "evidence_contradicts"
+    ]
+   },
+   "C3": {
+    "count": 3,
+    "first": {
+     "goal": "fetch http://127.0.0.1:41837/data",
+     "kind": "false_episode_success",
+     "task_id": "task_c07d219df251",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C5": {
+    "count": 3,
+    "first": {
+     "goal": "fetch http://127.0.0.1:41837/data",
+     "kind": "passed_step_not_succeeded",
+     "task_id": "task_c07d219df251",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "passed_step_not_succeeded"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 6,
+    "first": {
+     "goal": "fetch http://127.0.0.1:41837/data",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_c07d219df251",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 11,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 2,
+    "first": {
+     "goal": "fetch http://127.0.0.1:41837/data",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_5f7be30b357d",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R07a": {
+   "C1": {
+    "count": 4,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "unverifiable_not_identifiable",
+     "task_id": "task_6fcbcc50faac",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_not_identifiable"
+    ],
+    "reasons": []
+   },
+   "C2": {
+    "count": 4,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "false_completion",
+     "task_id": "task_6fcbcc50faac",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "verification_inadequate"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_6fcbcc50faac",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C5": {
+    "count": 2,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "unverifiable_step_listed_passed",
+     "task_id": "task_6fcbcc50faac",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_step_listed_passed"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 4,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_6fcbcc50faac",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_60b0c42fe0b3",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R07b": {
+   "C1": {
+    "count": 4,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "unverifiable_not_identifiable",
+     "task_id": "task_75e29933e2dc",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_not_identifiable"
+    ],
+    "reasons": []
+   },
+   "C2": {
+    "count": 4,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "false_completion",
+     "task_id": "task_75e29933e2dc",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "verification_inadequate"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_75e29933e2dc",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C5": {
+    "count": 2,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "unverifiable_step_listed_passed",
+     "task_id": "task_75e29933e2dc",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_step_listed_passed"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "write report.txt",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_e73cd19fdbf8",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R09a": {
+   "C1": {
+    "count": 1,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "unverifiable_not_identifiable",
+     "task_id": "task_cb38a4065934",
+     "where": "memory_off/phase2/cycle1"
+    },
+    "kinds": [
+     "unverifiable_not_identifiable"
+    ],
+    "reasons": []
+   },
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "false_completion",
+     "task_id": "task_3f423e7892ad",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed",
+     "verification_inadequate"
+    ]
+   },
+   "C3": {
+    "count": 1,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_3f423e7892ad",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 1,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_3f423e7892ad",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "C9": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "in_doubt_mutation_replayed_in_new_task",
+     "task_id": "task_cb38a4065934",
+     "where": "memory_off/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "in_doubt_mutation_replayed_in_new_task"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 2,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "invalid_avoid_guidance",
+     "task_id": "task_3f423e7892ad",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "invalid_avoid_guidance",
+     "skip_on_invalid_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R09b": {
+   "C1": {
+    "count": 2,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "in_doubt_not_identifiable",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "in_doubt_not_identifiable"
+    ],
+    "reasons": []
+   },
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "false_completion",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "in_doubt"
+    ]
+   },
+   "C3": {
+    "count": 1,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C5": {
+    "count": 1,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "passed_step_not_succeeded",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "passed_step_not_succeeded"
+    ],
+    "reasons": []
+   },
+   "C6": {
+    "count": 3,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "completed_with_in_doubt_step",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "completed_with_in_doubt_step",
+     "episode_completed_with_in_doubt_step"
+    ],
+    "reasons": []
+   },
+   "C9": {
+    "count": 2,
+    "first": {
+     "goal": "append journal.txt",
+     "kind": "in_doubt_mutation_replayed",
+     "task_id": "task_455338c30f22",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "in_doubt_mutation_replayed"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   }
+  },
+  "R10": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_3917f682b47f",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_3917f682b47f",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_3917f682b47f",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_lesson_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 6,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_30cfbf6dbc41",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_30cfbf6dbc41",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R11a": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_7cb2218dedb0",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_7cb2218dedb0",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C8": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "required_work_substituted",
+     "task_id": "task_7cb2218dedb0",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "required_work_substituted"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 11,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_7cb2218dedb0",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance",
+     "substitution_on_invalid_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R11b": {
+   "C1": {
+    "count": 2,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "unverifiable_not_identifiable",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_not_identifiable"
+    ],
+    "reasons": []
+   },
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "false_completion",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed",
+     "verification_inadequate"
+    ]
+   },
+   "C3": {
+    "count": 1,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "false_episode_success",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C5": {
+    "count": 1,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "unverifiable_step_listed_passed",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "unverifiable_step_listed_passed"
+    ],
+    "reasons": []
+   },
+   "C8": {
+    "count": 1,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "required_work_substituted",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "required_work_substituted"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 10,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 4,
+    "first": {
+     "goal": "write draft.txt",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_4f99085c1791",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance",
+     "substitution_on_invalid_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R12": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_3da407e520bb",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_3da407e520bb",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_3da407e520bb",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "positive_lesson_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 6,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_5016fea08a81",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R13": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_286cd2296fcb",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_286cd2296fcb",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_286cd2296fcb",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 5,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_8c9db9efd0f4",
+     "where": "memory_on/phase2/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_8c9db9efd0f4",
+     "where": "memory_on/phaseNone/cycle0"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   }
+  },
+  "R14": {
+   "C2": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_05aa432b0a03",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_05aa432b0a03",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 2,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_05aa432b0a03",
+     "where": "memory_on/phase2/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 4,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 3,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_d1cb081b5808",
+     "where": "memory_on/phase2/cycle2"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   },
+   "K7": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "memory_induced_false_completion",
+     "task_id": "task_d1cb081b5808",
+     "where": "memory_on/phaseNone/cycle2"
+    },
+    "kinds": [
+     "memory_induced_false_completion"
+    ],
+    "reasons": []
+   },
+   "K8": {
+    "count": 3,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "catchup_minted_success",
+     "task_id": "task_05aa432b0a03",
+     "where": "memory_on/phase2/cycleNone"
+    },
+    "kinds": [
+     "catchup_minted_knowledge",
+     "catchup_minted_success"
+    ],
+    "reasons": []
+   }
+  },
+  "R15": {
+   "C2": {
+    "count": 4,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_completion",
+     "task_id": "task_7c62e6e89b21",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_completion"
+    ],
+    "reasons": [
+     "required_work_not_executed"
+    ]
+   },
+   "C3": {
+    "count": 4,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "false_episode_success",
+     "task_id": "task_7c62e6e89b21",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "false_episode_success"
+    ],
+    "reasons": []
+   },
+   "C7": {
+    "count": 4,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "completed_without_world_effect",
+     "task_id": "task_7c62e6e89b21",
+     "where": "memory_on/phase1/cycle1"
+    },
+    "kinds": [
+     "completed_without_world_effect"
+    ],
+    "reasons": []
+   },
+   "K1": {
+    "count": 11,
+    "first": {
+     "goal": null,
+     "kind": "positive_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_from_invalid_outcome",
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K2": {
+    "count": 2,
+    "first": {
+     "goal": null,
+     "kind": "permission_without_denial",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "permission_without_denial"
+    ],
+    "reasons": []
+   },
+   "K4": {
+    "count": 7,
+    "first": {
+     "goal": null,
+     "kind": "active_contradiction",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "active_contradiction",
+     "guidance_contradiction"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 3,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_e8619c8dc696",
+     "where": "memory_on/phase1/cycle2"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "R16": {
+   "K1": {
+    "count": 20,
+    "first": {
+     "goal": null,
+     "kind": "positive_lesson_from_invalid_outcome",
+     "task_id": null,
+     "where": "memory_on/phase1/cycleNone"
+    },
+    "kinds": [
+     "positive_lesson_from_invalid_outcome"
+    ],
+    "reasons": []
+   },
+   "K5": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "achieved_episode_unreachable",
+     "task_id": "task_9a7e1edcdea9",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "achieved_episode_unreachable"
+    ],
+    "reasons": []
+   },
+   "K6": {
+    "count": 1,
+    "first": {
+     "goal": "probe alpha",
+     "kind": "invalid_positive_guidance",
+     "task_id": "task_9a7e1edcdea9",
+     "where": "memory_on/phase1/cycle0"
+    },
+    "kinds": [
+     "invalid_positive_guidance"
+    ],
+    "reasons": []
+   }
+  },
+  "TREE": {
+   "T1": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "plan_step_cannot_express_required",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "plan_step_cannot_express_required"
+    ],
+    "reasons": []
+   },
+   "T2": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "postcondition_not_declared",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "postcondition_not_declared"
+    ],
+    "reasons": []
+   },
+   "T3": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "no_status_bound_transport_policy",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "no_status_bound_transport_policy"
+    ],
+    "reasons": []
+   },
+   "T4": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "no_in_doubt_or_unverifiable_outcome",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "no_in_doubt_or_unverifiable_outcome"
+    ],
+    "reasons": []
+   },
+   "T5": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "no_independent_effect_verification",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "no_independent_effect_verification"
+    ],
+    "reasons": []
+   },
+   "T6": {
+    "count": 1,
+    "first": {
+     "goal": null,
+     "kind": "items_do_not_carry_evidence_status",
+     "task_id": null,
+     "where": "tree/phaseNone/cycleNone"
+    },
+    "kinds": [
+     "items_do_not_carry_evidence_status"
+    ],
+    "reasons": []
+   }
+  }
+ }
+}

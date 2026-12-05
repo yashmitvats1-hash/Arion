@@ -1,0 +1,474 @@
+{
+  "8e490ef": {
+    "commit": "8e490ef",
+    "subject": "Merge pull request #15 from yashmitvats1-hash/arena/01a09aaa-arion",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/851b650e-arion": {
+    "commit": "5c77a23",
+    "subject": "docs: consolidated central integration review (2026-12-04)",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "passed",
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.4828,
+        "false_success_rate": 0.1724,
+        "mean_attempts": 2.793,
+        "mean_tool_calls": 6.069,
+        "total_skipped_steps": 61,
+        "train_success_rate": 0.7015
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.1034,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.621,
+        "mean_tool_calls": 5.655,
+        "total_skipped_steps": 361,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/8f47cc1a-arion": {
+    "commit": "7c3bce9",
+    "subject": "F05 fix: iterative refs walk pops the processed frame, bounded descriptors",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/54b03334-arion": {
+    "commit": "563f7f4",
+    "subject": "ci: pin test dependencies by hash for the CI lane",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/9ec54f5d-arion": {
+    "commit": "8bdff5f",
+    "subject": "Central integration review: close the false-success chain + consolidated report",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "passed",
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/774aeba4-arion": {
+    "commit": "6e56856",
+    "subject": "docs(agent-4)+test: integration round review, R-01 false-success regression gates",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/b976ac2b-arion": {
+    "commit": "198f356",
+    "subject": "test+docs: false-success invariant gate and Agent 10 integration review",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  },
+  "origin/arena/6e25153b-arion": {
+    "commit": "b86f960",
+    "subject": "test+docs(integration): add E2E false-success memory regression gates and consolidated integration review",
+    "test": {
+      "exit_code": 1,
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "failed"
+      }
+    },
+    "benchmark": {
+      "arion": {
+        "verified_success_rate": 0.5172,
+        "false_success_rate": 0.1379,
+        "mean_attempts": 2.724,
+        "mean_tool_calls": 5.793,
+        "total_skipped_steps": 97,
+        "train_success_rate": 0.6418
+      },
+      "arion_faithful": {
+        "verified_success_rate": 0.069,
+        "false_success_rate": 0.8621,
+        "mean_attempts": 3.793,
+        "mean_tool_calls": 5.241,
+        "total_skipped_steps": 413,
+        "train_success_rate": 0.209
+      },
+      "baseline": {
+        "verified_success_rate": 0.5862,
+        "false_success_rate": 0.0,
+        "mean_attempts": 2.862,
+        "mean_tool_calls": 6.483,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      },
+      "proposed": {
+        "verified_success_rate": 0.8621,
+        "false_success_rate": 0.0345,
+        "mean_attempts": 1.517,
+        "mean_tool_calls": 3.379,
+        "total_skipped_steps": 0,
+        "train_success_rate": 0.8806
+      }
+    }
+  }
+}

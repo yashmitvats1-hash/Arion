@@ -1,0 +1,92 @@
+{
+  "base": "origin/arena/851b650e-arion",
+  "base_commit": "9589780",
+  "guard_patch": "7c68303..origin/arena/9ec54f5d-arion -- arion/memory/guidance.py arion/memory/reflector.py",
+  "note": "temporary composition in a temp dir; nothing is merged into the repository",
+  "gates": {
+    "agent-01f52669": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 11,
+        "failed": 5
+      },
+      "outcomes": {
+        "test_false_success_memory_regression.py::test_skipped_work_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_produce_prefer_guidance": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_become_an_achievable_belief": "passed",
+        "test_false_success_memory_regression.py::test_denied_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_failed_work_is_not_completed_and_not_preferred": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_prefer_never_names_the_skipped_resource": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_goal_is_not_completed": "passed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_record_a_succeeded_strategy_outcome": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_steer_a_later_goal": "passed",
+        "test_false_success_memory_regression.py::test_verified_success_still_completes_and_is_preferred": "passed",
+        "test_false_success_memory_regression.py::test_skipped_work_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_skipped_work_does_not_create_a_completed_episode": "failed",
+        "test_false_success_memory_regression.py::test_unverified_success_does_not_produce_prefer_guidance": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_task_is_not_recorded_completed": "failed",
+        "test_false_success_memory_regression.py::test_partial_skip_does_not_create_a_completed_episode": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-11": {
+      "exit_code": 0,
+      "counts": {
+        "passed": 9
+      },
+      "outcomes": {
+        "test_false_success_regression.py::test_all_skipped_completion_is_audited_not_hidden": "passed",
+        "test_false_success_regression.py::test_all_skipped_never_mints_prefer_guidance": "passed",
+        "test_false_success_regression.py::test_all_skipped_reflection_never_claims_success": "passed",
+        "test_false_success_regression.py::test_all_skipped_persists_no_achievable_belief": "passed",
+        "test_false_success_regression.py::test_all_skipped_memory_informs_no_future_decision": "passed",
+        "test_false_success_regression.py::test_partial_skip_prefer_names_only_the_executed_success": "passed",
+        "test_false_success_regression.py::test_denied_task_fails_closed_and_learns_avoidance": "passed",
+        "test_false_success_regression.py::test_verification_failure_is_never_success": "passed",
+        "test_false_success_regression.py::test_verification_refused_never_executes_and_never_succeeds": "passed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-4": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 3
+      },
+      "outcomes": {
+        "test_agent4_false_success_memory_regression.py::test_denied_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_failed_work_produces_avoid_guidance_never_prefer": "passed",
+        "test_agent4_false_success_memory_regression.py::test_skipped_steps_never_enter_verification_passed": "passed",
+        "test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode": "passed",
+        "test_agent4_false_success_memory_regression.py::test_guidance_and_beliefs_carry_no_authority_fields": "passed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs": "failed",
+        "test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success": "failed"
+      },
+      "stderr_tail": ""
+    },
+    "agent-10": {
+      "exit_code": 1,
+      "counts": {
+        "passed": 5,
+        "failed": 5
+      },
+      "outcomes": {
+        "test_no_false_success_invariant.py::test_unsupported_intent_never_completes_without_its_postcondition": "passed",
+        "test_no_false_success_invariant.py::test_policy_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_approval_denial_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_http_error_status_never_becomes_success": "passed",
+        "test_no_false_success_invariant.py::test_verified_success_is_still_recorded": "passed",
+        "test_no_false_success_invariant.py::test_failed_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success": "failed",
+        "test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial": "failed",
+        "test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified": "failed",
+        "test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report": "failed"
+      },
+      "stderr_tail": ""
+    }
+  },
+  "patch_applied": true,
+  "patch_stderr": "Checking patch arion/memory/guidance.py...\nChecking patch arion/memory/reflector.py...\nApplied patch arion/memory/guidance.py cleanly.\nApplied patch arion/memory/reflector.py cleanly.\n"
+}

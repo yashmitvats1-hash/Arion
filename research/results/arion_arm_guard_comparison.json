@@ -1,0 +1,804 @@
+{
+  "8e490ef": {
+    "summary": {
+      "correct_outcome_rate": 1.0,
+      "false_success_rate": 0.1379,
+      "mean_attempts": 2.724,
+      "mean_tool_calls": 5.793,
+      "scenarios": 27,
+      "test_tasks": 29,
+      "total_denied": 0,
+      "total_guidance_substitutions": 132,
+      "total_repeated_failures": 29,
+      "total_skipped_steps": 97,
+      "train_success_rate": 0.6418,
+      "verified_success_rate": 0.5172
+    },
+    "per_scenario": [
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S01"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 2,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 12,
+          "verified": 0
+        },
+        "scenario": "S02"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 15,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 0
+        },
+        "scenario": "S03"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 12,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S04"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S05"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 4,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S06"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S07"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S08"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S09"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 0
+        },
+        "scenario": "S10"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 5,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S11"
+      },
+      {
+        "arion": {
+          "attempts": 8,
+          "correct": 2,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 2,
+          "skipped": 1,
+          "tasks": 2,
+          "tool_calls": 15,
+          "verified": 0
+        },
+        "scenario": "S12"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 2,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 2,
+          "tool_calls": 8,
+          "verified": 2
+        },
+        "scenario": "S13"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S14"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S15"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 12,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 0
+        },
+        "scenario": "S16"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 3,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 0
+        },
+        "scenario": "S17"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 4,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S18"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 6,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 22,
+          "verified": 0
+        },
+        "scenario": "S19"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S20"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S21"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S22"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S23"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 6,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 20,
+          "verified": 0
+        },
+        "scenario": "S24"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 2,
+          "tasks": 1,
+          "tool_calls": 1,
+          "verified": 0
+        },
+        "scenario": "S25"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 48,
+          "tasks": 1,
+          "tool_calls": 3,
+          "verified": 1
+        },
+        "scenario": "S26"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S27"
+      }
+    ],
+    "episodes": {
+      "completed": 216,
+      "completed_with_zero_succeeded_steps": 0,
+      "completed_with_unverifiable_steps": 0
+    }
+  },
+  "origin/arena/9ec54f5d-arion": {
+    "summary": {
+      "correct_outcome_rate": 1.0,
+      "false_success_rate": 0.1379,
+      "mean_attempts": 2.724,
+      "mean_tool_calls": 5.793,
+      "scenarios": 27,
+      "test_tasks": 29,
+      "total_denied": 0,
+      "total_guidance_substitutions": 132,
+      "total_repeated_failures": 29,
+      "total_skipped_steps": 97,
+      "train_success_rate": 0.6418,
+      "verified_success_rate": 0.5172
+    },
+    "per_scenario": [
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S01"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 2,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 12,
+          "verified": 0
+        },
+        "scenario": "S02"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 15,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 0
+        },
+        "scenario": "S03"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 12,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S04"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S05"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 4,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S06"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S07"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S08"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S09"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 0
+        },
+        "scenario": "S10"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 5,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S11"
+      },
+      {
+        "arion": {
+          "attempts": 8,
+          "correct": 2,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 2,
+          "skipped": 1,
+          "tasks": 2,
+          "tool_calls": 15,
+          "verified": 0
+        },
+        "scenario": "S12"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 2,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 2,
+          "tool_calls": 8,
+          "verified": 2
+        },
+        "scenario": "S13"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S14"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S15"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 12,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 0
+        },
+        "scenario": "S16"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 1,
+          "repeated_failures": 0,
+          "skipped": 3,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 0
+        },
+        "scenario": "S17"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 4,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 8,
+          "verified": 0
+        },
+        "scenario": "S18"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 6,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 22,
+          "verified": 0
+        },
+        "scenario": "S19"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 4,
+          "verified": 1
+        },
+        "scenario": "S20"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S21"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S22"
+      },
+      {
+        "arion": {
+          "attempts": 3,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 1,
+          "tasks": 1,
+          "tool_calls": 5,
+          "verified": 1
+        },
+        "scenario": "S23"
+      },
+      {
+        "arion": {
+          "attempts": 4,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 6,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 20,
+          "verified": 0
+        },
+        "scenario": "S24"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 2,
+          "tasks": 1,
+          "tool_calls": 1,
+          "verified": 0
+        },
+        "scenario": "S25"
+      },
+      {
+        "arion": {
+          "attempts": 2,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 48,
+          "tasks": 1,
+          "tool_calls": 3,
+          "verified": 1
+        },
+        "scenario": "S26"
+      },
+      {
+        "arion": {
+          "attempts": 1,
+          "correct": 1,
+          "denied": 0,
+          "false_success": 0,
+          "repeated_failures": 0,
+          "skipped": 0,
+          "tasks": 1,
+          "tool_calls": 2,
+          "verified": 1
+        },
+        "scenario": "S27"
+      }
+    ],
+    "episodes": {
+      "completed": 216,
+      "completed_with_zero_succeeded_steps": 0,
+      "completed_with_unverifiable_steps": 0
+    }
+  }
+}

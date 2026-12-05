@@ -1,0 +1,58 @@
+=== tests/test_f01_unsupported_intents.py
+      1 ERROR
+ERROR tests/test_f01_unsupported_intents.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+--- exit=2
+=== tests/test_f02_goal_plan_coverage.py
+     13 FAILED
+     19 PASSED
+FAILED tests/test_f02_goal_plan_coverage.py::test_fallback_does_not_complete_a_rename_goal
+FAILED tests/test_f02_goal_plan_coverage.py::test_end_to_end_model_rename_goal_does_not_complete
+--- exit=1
+=== tests/test_f03_skipped_work.py
+     12 FAILED
+      6 PASSED
+FAILED tests/test_f03_skipped_work.py::test_creating_the_file_and_replanning_lets_the_goal_complete
+FAILED tests/test_f03_skipped_work.py::test_shared_goal_loop_blocks_on_skipped_work
+--- exit=1
+=== tests/test_f04_http_status_verification.py
+     22 FAILED
+      9 PASSED
+FAILED tests/test_f04_http_status_verification.py::test_transient_500_then_200_succeeds_on_retry
+FAILED tests/test_f04_http_status_verification.py::test_model_planner_http_plan_is_normalized_end_to_end
+--- exit=1
+=== tests/test_f07_approval_payload_binding.py
+     26 FAILED
+      5 PASSED
+FAILED tests/test_f07_approval_payload_binding.py::test_pre_f07_stored_fingerprint_never_matches
+FAILED tests/test_f07_approval_payload_binding.py::test_read_only_step_is_bound_too
+--- exit=1
+=== tests/test_f08_redirect_policy_boundary.py
+     11 FAILED
+      3 PASSED
+FAILED tests/test_f08_redirect_policy_boundary.py::test_off_policy_redirect_is_refused_end_to_end
+FAILED tests/test_f08_redirect_policy_boundary.py::test_every_hop_is_checked_not_only_the_first
+--- exit=1
+=== tests/test_f09_provider_bounded_read.py
+      8 FAILED
+     10 PASSED
+FAILED tests/test_f09_provider_bounded_read.py::test_injected_transport_non_text_body_fails_closed
+FAILED tests/test_f09_provider_bounded_read.py::test_default_transport_bound_argument_is_honoured_directly
+--- exit=1
+=== tests/test_f10_crash_recovery_verification.py
+      1 ERROR
+ERROR tests/test_f10_crash_recovery_verification.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+--- exit=2
+=== tests/test_f11_closed_declaration_taxonomy.py
+      1 ERROR
+ERROR tests/test_f11_closed_declaration_taxonomy.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+--- exit=2
+=== tests/test_f12_finite_observation_contract.py
+     18 FAILED
+      7 PASSED
+FAILED tests/test_f12_finite_observation_contract.py::test_non_finite_observation_fails_the_step_before_persistence
+FAILED tests/test_f12_finite_observation_contract.py::test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery
+--- exit=1
+done
