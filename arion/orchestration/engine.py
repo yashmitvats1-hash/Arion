@@ -99,6 +99,7 @@ from arion.state.outcome import (
     TaskOutcome,
     describe_unsatisfied,
     is_in_doubt,
+    denial_evidence,
     step_outcome,
     task_outcome,
     task_succeeded,
@@ -2020,9 +2021,11 @@ class ArionEngine:
                     task = self._run_task_owned(
                         task.id, goal_run_claim=goal_run_claim
                     )
-                    if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
+                    if task.status is TaskStatus.FAILED:
+                        self._block_on_refused_required_work(goal_id, gm, task)
+                        return gm.get_goal(goal_id)  # caller decides next step
+                    if task.status in (TaskStatus.AWAITING_APPROVAL,
+                                       TaskStatus.RUNNING):  # RUNNING = clean stop
                         return gm.get_goal(goal_id)  # caller decides next step
                 continue
 
@@ -2053,10 +2056,76 @@ class ArionEngine:
                 task = self._run_task_owned(
                     task.id, goal_run_claim=goal_run_claim
                 )
-                if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
+                if task.status is TaskStatus.FAILED:
+                    self._block_on_refused_required_work(goal_id, gm, task)
                     return gm.get_goal(goal_id)
+                if task.status in (TaskStatus.AWAITING_APPROVAL,
+                                   TaskStatus.RUNNING):  # RUNNING = clean stop
+                    return gm.get_goal(goal_id)
+
+    def _block_on_refused_required_work(self, goal_id: str, gm, task) -> bool:
+        """R3-G04: refused or never-executed required work is a DEAD END.
+
+        Replanning cannot conjure authorization the policy refused, nor
+        execution evidence that never existed. Left ACTIVE, every caller
+        iteration would mint another failed task - unbounded accumulation -
+        while the goal never converges. The goal therefore becomes durably
+        BLOCKED with an explicit, auditable blocker, and repeated calls return
+        the same state without creating work.
+
+        Only two outcomes block: DENIED (authoritative refusal) and SKIPPED
+        (required work deliberately not executed - no execution evidence
+        exists, so replanning has nothing to learn from). An ordinary FAILED
+        task keeps today's semantics: the caller may replan.
+        """
+        try:
+            events = self.storage.list_events(task.id)
+        except Exception:
+            return False
+        denial_steps = frozenset(
+            step.index for step in task.steps
+            if denial_evidence(events, step_index=step.index)
+        )
+        try:
+            outcome = task_outcome(task, denial_steps=denial_steps)
+        except Exception:
+            return False
+        if outcome is TaskOutcome.DENIED:
+            blocker_type = "authorization_denied"
+            reason = "required work was refused by authorization"
+            steps = sorted(denial_steps)
+        elif outcome is TaskOutcome.SKIPPED:
+            blocker_type = "required_work_not_executed"
+            reason = "required work was deliberately not executed"
+            steps = sorted(
+                step.index for step in task.steps
+                if getattr(step, "required", True)
+                and step.status is StepStatus.SKIPPED
+            )
+        else:
+            return False
+        goal = gm.get_goal(goal_id)
+        if goal is None:
+            return False
+        if getattr(goal.status, "value", goal.status) != "active":
+            return False  # never rewrite an existing decision
+        try:
+            gm.set_blocked(goal_id, {
+                "type": blocker_type,
+                "key": blocker_type,
+                "reason": reason,
+                "task_id": task.id,
+                "steps": steps,
+            }, reason=blocker_type)
+        except Exception:
+            return False
+        self._emit("goal.blocked", task_id=task.id, detail={
+            "goal_id": goal_id,
+            "blocker": blocker_type,
+            "outcome": outcome.value,
+            "steps": steps,
+        })
+        return True
 
     def _block_on_open_recovery(self, goal_id: str, gm) -> bool:
         """Gate the goal before planning while a mutation recovery is open (ADR-020).
@@ -3794,7 +3863,19 @@ class ArionEngine:
         own outcome plus the memory-promotion contract decide what (if
         anything) may be learned.
         """
-        outcome = task_outcome(task)
+        # R3-G03: the completion verdict reads denial from step-correlated
+        # authoritative audit events, never from error wording. A capability
+        # that fails with "permission denied" in its message is a FAILED step;
+        # only the authorization/approval layer can refuse work.
+        try:
+            audit_events = self.storage.list_events(task.id)
+        except Exception:
+            audit_events = []
+        denial_steps = frozenset(
+            step.index for step in task.steps
+            if denial_evidence(audit_events, step_index=step.index)
+        )
+        outcome = task_outcome(task, denial_steps=denial_steps)
         skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
         base_detail = {
             "steps": len(task.steps),
@@ -3804,7 +3885,8 @@ class ArionEngine:
                 1 for st in task.steps if getattr(st, "required", True)),
             "unsatisfied_required": [
                 {"index": index, "outcome": step.value}
-                for index, step in unsatisfied_required(task)[:10]
+                for index, step in unsatisfied_required(
+                    task, denial_steps=denial_steps)[:10]
             ],
         }
         if outcome is TaskOutcome.SUCCEEDED:
@@ -3821,7 +3903,8 @@ class ArionEngine:
         # explanation must never read like a summary of completed work.
         task.status = TaskStatus.FAILED
         task.completed_at = utcnow()
-        task.error = task.error or describe_unsatisfied(task, outcome)
+        task.error = task.error or describe_unsatisfied(
+            task, outcome, denial_steps=denial_steps)
         self.storage.save_task(task)
         self._checkpoint(task, reason=f"task outcome {outcome.value}")
         self._emit(

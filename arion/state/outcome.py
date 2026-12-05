@@ -26,9 +26,12 @@ Design constraints honoured here:
   summary is NOT proof. Only SUCCEEDED (verified) counts as accomplishment.
 * Coordination is not epistemology: reaching a terminal task state is not a
   success claim. `task_outcome` is the ONLY authority for "did this work".
-* DENIED is derived from authorization evidence (the denial markers the
-  authorization/approval layer writes into `step.error`), never from an
-  ordinary execution error.
+* DENIED is derived ONLY from step-correlated authoritative authorization
+  evidence: a persisted `permission.denied` / `approval.denied` /
+  `goal.approval.denied` audit event for that step. Error wording is never
+  proof - capability messages, HTTP bodies and provider text are
+  attacker-influenced data - and the round-2.2 text heuristic has been
+  deleted rather than kept as a fallback (R3-G03).
 * Fail closed: unknown/absent signals resolve to NOT_RUN / UNVERIFIABLE, both
   of which are non-success.
 """
@@ -39,17 +42,13 @@ from enum import Enum
 
 from arion.state.models import PlanStep, StepStatus, Task
 
-# Markers written by the authorization / approval layer when it refuses work.
-# This is the ONLY evidence from which DENIED may be inferred.
-DENIAL_MARKERS = (
-    "not permitted",
-    "outside boundary",
-    "no resource boundary",
-    "approval denied",
-    "approval expired",
-    "explicitly denied",
-    "fail closed",
-)
+# Audit kinds the authorization / approval layer emits when it REFUSES work.
+# These are the only evidence from which DENIED may be inferred (R3-G03).
+AUTHORITATIVE_DENIAL_KINDS = frozenset({
+    "permission.denied",
+    "approval.denied",
+    "goal.approval.denied",
+})
 
 # Markers written by the recovery/fencing path when a mutating step's effect on
 # the world is unknown (ADR-020): the operation MAY have applied.
@@ -96,9 +95,36 @@ def _matches(error: str | None, markers: tuple[str, ...]) -> bool:
     return any(marker in text for marker in markers)
 
 
-def is_denial(error: str | None) -> bool:
-    """True iff the error text carries authorization/approval denial evidence."""
-    return _matches(error, DENIAL_MARKERS)
+def denial_evidence(
+    events,
+    *,
+    step_index: int | None = None,
+    step_id: str | None = None,
+) -> bool:
+    """True iff authoritative authorization evidence refused this work.
+
+    Correlated by step: an event counts for a step only when its `step_id`
+    (``step_<index>``) or its ``detail["step_index"]`` matches. Goal-level
+    approval denials are task-scoped and therefore apply to the step they
+    name. Absent specific correlation the answer is False - unknown fails
+    closed, and refusal is never inferred from prose.
+    """
+    for event in events or ():
+        if getattr(event, "kind", None) not in AUTHORITATIVE_DENIAL_KINDS:
+            continue
+        if step_index is None and step_id is None:
+            return True
+        detail = getattr(event, "detail", None) or {}
+        event_step_id = getattr(event, "step_id", None) or detail.get("step_id")
+        event_index = detail.get("step_index")
+        if step_id is not None and event_step_id == step_id:
+            return True
+        if step_index is not None:
+            if event_index == step_index:
+                return True
+            if event_step_id == f"step_{step_index}":
+                return True
+    return False
 
 
 def is_in_doubt(error: str | None) -> bool:
@@ -111,8 +137,18 @@ def has_verification(step: PlanStep) -> bool:
     return step.verification is not None and bool(getattr(step.verification, "policy", None))
 
 
-def step_outcome(step: PlanStep) -> StepOutcome:
-    """Canonical outcome for ONE step, from durable step state only."""
+def step_outcome(
+    step: PlanStep,
+    *,
+    denied: bool = False,
+) -> StepOutcome:
+    """Canonical outcome for ONE step, from durable step state.
+
+    ``denied`` must be the value of `denial_evidence()` for this step. It
+    defaults to False on purpose: an execution error whose message merely
+    mentions permissions is a FAILED step, never a refusal. Text is not
+    evidence, so the absence of proof resolves to the non-denial outcome.
+    """
     if step.status == StepStatus.SUCCEEDED:
         # "executed" is not "achieved": a success with no verification policy
         # never established the postcondition.
@@ -122,7 +158,7 @@ def step_outcome(step: PlanStep) -> StepOutcome:
     if step.status == StepStatus.FAILED:
         if is_in_doubt(step.error):
             return StepOutcome.IN_DOUBT
-        if is_denial(step.error):
+        if denied:
             return StepOutcome.DENIED
         return StepOutcome.FAILED
     # PENDING / RUNNING: never dispatched to a terminal outcome.
@@ -138,11 +174,23 @@ def optional_steps(task: Task) -> list[PlanStep]:
     return [s for s in task.steps if not getattr(s, "required", True)]
 
 
-def _required_outcomes(task: Task) -> list[StepOutcome]:
-    return [step_outcome(s) for s in required_steps(task)]
+def _denied_for(task: Task, step: PlanStep, denial_steps) -> bool:
+    """Authoritative denial flag for one step.
+
+    ``denial_steps=None`` means the caller supplied no audit evidence, which
+    resolves to "not proven denied" - never to a text guess.
+    """
+    if denial_steps is None:
+        return False
+    return step.index in denial_steps
 
 
-def task_outcome(task: Task) -> TaskOutcome:
+def _required_outcomes(task: Task, denial_steps=None) -> list[StepOutcome]:
+    return [step_outcome(s, denied=_denied_for(task, s, denial_steps))
+            for s in required_steps(task)]
+
+
+def task_outcome(task: Task, *, denial_steps=None) -> TaskOutcome:
     """Canonical verdict for a task.
 
     Precedence (most severe first), evaluated over REQUIRED steps except where
@@ -164,18 +212,19 @@ def task_outcome(task: Task) -> TaskOutcome:
     if not task.steps:
         return TaskOutcome.NOT_RUN
     for step in task.steps:
-        if step_outcome(step) is StepOutcome.IN_DOUBT:
+        if step_outcome(step, denied=_denied_for(task, step, denial_steps)) is StepOutcome.IN_DOUBT:
             return TaskOutcome.IN_DOUBT
 
     required = required_steps(task)
     if not required:
         # A plan with no required step can only be a success if everything it
         # did declare executed and verified. Fail closed otherwise.
-        if all(step_outcome(s) is StepOutcome.SUCCEEDED for s in task.steps):
+        if all(step_outcome(s, denied=_denied_for(task, s, denial_steps))
+               is StepOutcome.SUCCEEDED for s in task.steps):
             return TaskOutcome.SUCCEEDED
         return TaskOutcome.NOT_RUN
 
-    outcomes = _required_outcomes(task)
+    outcomes = _required_outcomes(task, denial_steps)
     for outcome, verdict in (
         (StepOutcome.DENIED, TaskOutcome.DENIED),
         (StepOutcome.FAILED, TaskOutcome.FAILED),
@@ -188,27 +237,28 @@ def task_outcome(task: Task) -> TaskOutcome:
     return TaskOutcome.SUCCEEDED
 
 
-def task_succeeded(task: Task) -> bool:
+def task_succeeded(task: Task, *, denial_steps=None) -> bool:
     """The single predicate every consumer must use for "this worked"."""
-    return task_outcome(task) in SUCCESS_OUTCOMES
+    return task_outcome(task, denial_steps=denial_steps) in SUCCESS_OUTCOMES
 
 
-def unsatisfied_required(task: Task) -> list[tuple[int, StepOutcome]]:
+def unsatisfied_required(task: Task, *, denial_steps=None) -> list[tuple[int, StepOutcome]]:
     """(step index, outcome) for every required step that is not SUCCEEDED."""
     out: list[tuple[int, StepOutcome]] = []
     for step in required_steps(task):
-        outcome = step_outcome(step)
+        outcome = step_outcome(step, denied=_denied_for(task, step, denial_steps))
         if outcome is not StepOutcome.SUCCEEDED:
             out.append((step.index, outcome))
     return out
 
 
-def describe_unsatisfied(task: Task, outcome: TaskOutcome | None = None) -> str:
+def describe_unsatisfied(task: Task, outcome: TaskOutcome | None = None, *,
+                         denial_steps=None) -> str:
     """Bounded, deterministic explanation of why a task is not successful."""
-    verdict = outcome or task_outcome(task)
+    verdict = outcome or task_outcome(task, denial_steps=denial_steps)
     if verdict is TaskOutcome.SUCCEEDED:
         return ""
-    unsatisfied = unsatisfied_required(task)
+    unsatisfied = unsatisfied_required(task, denial_steps=denial_steps)
     if not unsatisfied:
         return f"task outcome {verdict.value}: no verified required work"
     detail = ", ".join(f"step {index} {out.value}" for index, out in unsatisfied[:4])
@@ -217,12 +267,14 @@ def describe_unsatisfied(task: Task, outcome: TaskOutcome | None = None) -> str:
     return f"task outcome {verdict.value}: required work unsatisfied ({detail})"
 
 
-def verification_status(task: Task) -> str:
+def verification_status(task: Task, *, denial_steps=None) -> str:
     """Bounded machine-readable verification verdict for provenance records."""
-    if task_outcome(task) is TaskOutcome.SUCCEEDED:
+    if task_outcome(task, denial_steps=denial_steps) is TaskOutcome.SUCCEEDED:
         return "verified"
-    if any(step_outcome(s) is StepOutcome.UNVERIFIABLE for s in required_steps(task)):
+    if any(step_outcome(s, denied=_denied_for(task, s, denial_steps))
+           is StepOutcome.UNVERIFIABLE for s in required_steps(task)):
         return "unverifiable"
-    if any(step_outcome(s) is StepOutcome.IN_DOUBT for s in task.steps):
+    if any(step_outcome(s, denied=_denied_for(task, s, denial_steps))
+           is StepOutcome.IN_DOUBT for s in task.steps):
         return "in_doubt"
     return "unverified"

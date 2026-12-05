@@ -175,7 +175,11 @@ def test_authorization_decisions_never_reused_after_metadata_change(tmp_path, sa
     engine.policy = ResourcePolicy(allowed_scopes={"filesystem:read"},  # git:read denied
                                    boundaries={FS: RelativePathBoundary()})
     g2 = engine.run_goal(gid)
-    assert g2.status == GoalStatus.ACTIVE  # replanned; task failed on authz
+    # R3-G04: the replanned task was refused by authorization, which is a dead
+    # end - the goal is durably BLOCKED instead of lingering ACTIVE and minting
+    # another failed task on every call. The point of this test is unchanged:
+    # the new attempt was replanned and decided FRESH against live policy.
+    assert g2.status == GoalStatus.BLOCKED
     tasks = gm.task_history(gid)
     assert tasks[-1].status == TaskStatus.FAILED
     assert "git:read" in (tasks[-1].error or "")

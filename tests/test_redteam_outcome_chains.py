@@ -39,7 +39,8 @@ from arion.state.models import (
     TaskStatus,
     VerificationPolicy,
 )
-from arion.state.outcome import StepOutcome, TaskOutcome, step_outcome, task_outcome
+from arion.state.outcome import (
+    StepOutcome, TaskOutcome, denial_evidence, step_outcome, task_outcome)
 from arion.state.store import SQLiteStorage
 
 FS = "filesystem:path"
@@ -120,7 +121,9 @@ def test_chain_b_repeated_denials_never_become_success(tmp_path, sandbox):
     for _ in range(3):
         _, result = _cycle(engine, "README.md")
         assert result.status == TaskStatus.FAILED
-        assert step_outcome(result.steps[0]) is StepOutcome.DENIED
+        denied = denial_evidence(storage.list_events(result.id), step_index=0)
+        assert denied is True, "the refusal must be proven by an audit event"
+        assert step_outcome(result.steps[0], denied=denied) is StepOutcome.DENIED
     assert _all_positive(memory) == []
     # The denial did teach a PERMISSION belief (authorization evidence) - and
     # only that.

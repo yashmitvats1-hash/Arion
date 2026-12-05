@@ -65,6 +65,7 @@ from arion.state.models import (
 from arion.state.outcome import (
     StepOutcome,
     TaskOutcome,
+    denial_evidence,
     step_outcome,
     task_outcome,
     task_succeeded,
@@ -294,7 +295,12 @@ def test_case04_denial_then_replanning_never_succeeds(tmp_path, sandbox):
 
     assert result.status == TaskStatus.FAILED
     assert result.steps[0].status == StepStatus.FAILED
-    assert step_outcome(result.steps[0]) is StepOutcome.DENIED
+    # R3-G03: DENIED is proven by the step-correlated authorization event, not
+    # by the error wording the policy happened to write.
+    events = storage.list_events(task.id)
+    denied = denial_evidence(events, step_index=0)
+    assert denied is True
+    assert step_outcome(result.steps[0], denied=denied) is StepOutcome.DENIED
     episode, reflection, guidance, beliefs = _assert_no_positive_knowledge(
         memory, task.id, "CASE04")
     assert episode.outcome == "denied"
@@ -852,15 +858,23 @@ def test_outcome_vocabulary_is_complete_and_exclusive():
 
 
 def test_denied_is_authorization_evidence_only():
-    """DENIED comes from the authorization/approval layer's markers, never from
-    an ordinary execution error that happens to contain similar words."""
-    from arion.state.outcome import is_denial
+    """DENIED comes from a step-correlated authorization event, never from an
+    ordinary execution error that happens to contain similar words.
 
-    assert is_denial("not permitted: outside boundary")
-    assert is_denial("approval denied")
-    assert not is_denial("FileNotFoundError: missing.txt")
-    assert not is_denial("capability raised unexpected error: boom")
-    assert not is_denial(None)
+    Round 3 (R3-G03) deleted the text heuristic entirely: there is no
+    error-string predicate left to misuse.
+    """
+    import arion.state.outcome as outcome_module
+    from arion.observability.events import AuditEvent
+
+    assert not hasattr(outcome_module, "is_denial"), "text heuristic must be gone"
+    prose = AuditEvent(id="e1", kind="error", task_id="t", step_id="step_0",
+                       detail={"error": "not permitted: outside boundary"})
+    assert denial_evidence([prose], step_index=0) is False
+    real = AuditEvent(id="e2", kind="permission.denied", task_id="t",
+                      step_id="step_0", detail={"scope": "filesystem:read"})
+    assert denial_evidence([real], step_index=0) is True
+    assert denial_evidence([real], step_index=1) is False
 
 
 def test_required_defaults_true_and_persists_compactly():
