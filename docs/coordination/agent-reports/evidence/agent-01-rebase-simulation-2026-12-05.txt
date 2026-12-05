@@ -1,0 +1,57 @@
+ARION - dry-run rebase of PR #30 onto main (Agent 1, 2026-12-05)
+================================================================
+Purpose: establish, without touching any published ref, exactly what "PR #30 rebased onto
+current main" produces. Executed in a THROWAWAY CLONE (`git clone --shared /home/user/Arion
+/tmp/r4/sim`), detached HEAD, no branch created, no ref in the real repository modified.
+
+Preconditions in the real repository (read-only):
+  git rev-parse --is-shallow-repository   -> true      (fresh sandbox clone)
+  git merge-base 77dad38 3309d2c          -> (empty)   `fatal: refusing to merge unrelated histories`
+  git fetch --unshallow origin            -> is-shallow-repository = false
+  git merge-base 77dad38 3309d2c          -> 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+
+Topology facts used:
+  8e490ef..3309d2c = 49 commits (first-parent chain of 25 incl. merge 830cdb1; PR #25 side = 24 commits)
+  PR #25 side commits touching the three issue-18 assets: d812726 (import), 3122728 (F05),
+      c1d2365 (F06), 0bcad88 (F10). d812726 content is byte-identical to PR #21 (1bbad35) for
+      all 7 issue-18 files (verified per file with `git diff 1bbad35:<f> d812726:<f>`).
+
+Command:
+  cd /tmp/r4/sim && git checkout --detach 3309d2c
+  git -c rebase.backend=merge rebase --onto 77dad38 8e490ef
+
+Result (exit 0, no conflict, no manual resolution):
+  Rebasing (1/48) dropping d812726 ... -- patch contents already upstream
+  Rebasing (2/48) ... Rebasing (48/48)
+  Successfully rebased and updated detached HEAD.
+  rebased HEAD  = 7905ad6d154c800c2c48ac56f8eccfcd5ae97711 (47 commits on top of 77dad38)
+  main..rebased = 47 commits, rebased..main = 0 commits
+
+Tree identity (the decisive result):
+  tree(3309d2c) = 8ceab15f01fc39c1e3184af5830d14c446735d48
+  tree(rebased) = 8ceab15f01fc39c1e3184af5830d14c446735d48      IDENTICAL
+  arion/   3309d2c=906776843295cac07afa3b498dbe8af851086911  rebased=906776843295cac07afa3b498dbe8af851086911
+  scripts/ 3309d2c=9190c15e729e2262c05316f5348eedec0daa6129  rebased=9190c15e729e2262c05316f5348eedec0daa6129
+  tests/   3309d2c=6108f81647cbaa8aee0e4e7901d03a2510893056  rebased=6108f81647cbaa8aee0e4e7901d03a2510893056
+  docs/    3309d2c=cb7de69a296dfa6b395a1c0f48537b0eb0ccfb35  rebased=cb7de69a296dfa6b395a1c0f48537b0eb0ccfb35
+  git diff --stat 3309d2c <rebased>  -> empty
+
+Audit assets after the rebase (blob ids):
+  scripts/audit_issue18_controls.py        main=edd8b576  PR30=cde62305  rebased=cde62305
+  scripts/audit_issue18_repro.py           main=c30d31de  PR30=954a403a  rebased=954a403a
+  tests/test_issue18_audit_regressions.py  main=561469cc  PR30=92579131  rebased=92579131
+
+Why a MERGE reports three conflicts while the REBASE is clean:
+  git merge-tree --write-tree --name-only 77dad38 3309d2c  -> 3 add/add conflicts
+      (scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py,
+       tests/test_issue18_audit_regressions.py)
+  Both sides ADDED these files relative to the merge base 8e490ef (main via PR #21, PR #30 via
+  d812726) and then PR #30 modified them. A rebase replays d812726 first; git recognises that
+  its patch is already upstream and drops it, so every later hunk applies as an ordinary
+  modification of main's canonical version.
+
+Conclusion: "PR #30 rebased onto current main" is a pure history rewrite with an IDENTICAL
+tree. main's canonical versions of the three issue-18 assets are preserved by construction and
+PR #30's twelve verified deltas are re-applied automatically (see agent-01-audit-asset-deltas).
+No delta has to be re-applied by hand; the only hand edit the candidate needs on these assets
+is the crash-child proof-of-execution fix (see agent-01-f10-false-green-repro).
