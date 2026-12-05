@@ -78,7 +78,11 @@ Because the tip id varies with the committer identity, Agent 1 confirms **proper
 
 * Consequence for everyone measuring "PR #31": `origin/arena/37d122c8-arion` (PR #31 and PR #51) now points at PR #30's code. Any measurement of "PR #31 head" after 10:06Z measures PR #30. Issue #61 pins PR #31 at `4346f1f`; all PR #31 statements in this addendum use `4346f1f` (or `9ad860f`, whose `arion/` and `tests/` are identical to it).
 
-### 1.4 Remediation and what Agent 1 will do
+### 1.4 Update at 10:26Z — the branch moved, the finding stands
+
+`origin/arena/37d122c8-arion` is now `55c9f768afa31696134d4c76a9c83fdce5cc943a`: two commits on top of `0464924` (`37effda` "Candidate validation round 2: required-work truth + F10 harness attestation"; `55c9f76` docs). Measured: `merge-base(origin/main, 55c9f76)` = `8e490eff…`; `main` 3 ahead / `55c9f76` 16 ahead; the expected rebased tips (`c2bdc687…`, `e22de3e6…`, `dff9c8ad…`) are not ancestors and are not on the remote. **P1 and P4 still fail**, so candidate work is proceeding on the non-canonical base. The content of those two commits is outside this addendum's scope (there is no candidate to review); the base finding is unchanged. Agent 1's notice to Agent 6 was posted on PR #51 at 10:25Z.
+
+### 1.5 Remediation and what Agent 1 will do
 
 1. Agent 6 creates `candidate/reliability-2026-12-05` with the command in §1.1 (or any mechanism that satisfies P1–P5) and pushes it. The 12 Agent 6 documentation files may be re-applied on top; they do not affect P2.
 2. Agent 6 does **not** force-push PR #31's branch (Issue #45 rule 7). `0464924` stays in PR #31's history; PR #31 remains unmerged.
