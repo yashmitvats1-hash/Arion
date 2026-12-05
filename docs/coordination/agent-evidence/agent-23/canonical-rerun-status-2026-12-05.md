@@ -4,7 +4,7 @@ This evidence index accompanies `docs/coordination/agent-reports/agent-23-crash-
 
 ## SHA pins
 
-- Agent 23 source/report commit: `5202524c95f6ca4775fb0e0da85797897901a69b`.
+- Prior Agent 23 test/report commit used for the baseline result: `5202524c95f6ca4775fb0e0da85797897901a69b`.
 - Production implementation under local baseline test: `77dad38ed05e4992a471f86c205a626e96ab81a0`.
 - Issue #45 listed PR #30: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`.
 - Issue #45 listed PR #31: `4346f1fa5223dbbed5c26e135fb01a17b38148c4`.

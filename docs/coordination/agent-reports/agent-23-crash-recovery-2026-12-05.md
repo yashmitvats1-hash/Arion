@@ -2,7 +2,7 @@
 
 **Assignment:** Issue #45, Agent 23 — re-run W0–W9 and C08/F10 on the canonical reliability candidate.
 **Status:** **BLOCKED / NOT RUN on canonical candidate.**
-**Report commit/source tree inspected:** `5202524c95f6ca4775fb0e0da85797897901a69b` (Agent 23 report/tests commit; production implementation remains the baseline).
+**Source/test commit exercised for baseline result:** `5202524c95f6ca4775fb0e0da85797897901a69b` (Agent 23 tests/report plus unchanged baseline implementation).
 **Implementation baseline:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
 **Current branch:** `arena/ef6bf8d5-arion` (Arena-fixed branch name; PR #35 targets the coordination branch).
 **Report PR:** https://github.com/yashmitvats1-hash/Arion/pull/35
