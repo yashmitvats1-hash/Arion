@@ -251,3 +251,50 @@ To eliminate the 266-line inline diff in `arion/interfaces/cli.py` and the optio
 ## Verdict
 
 **DEFER** integration of `arion/maintenance/**` until after the canonical reliability candidate passes Agent 28's release gate, and **RETAIN** the isolated `arion/maintenance/**` package and its 185-test suite on `arena/0078b87a-arion` for post-gate integration via the single `register_maintenance_cli` registration point once `M-F2`, `M-F3`, `M-F5`, and central ADR numbering are applied.
+
+---
+
+## Issue #45 Follow-Up: Post-Reliability Backlog (`M-F2` / `M-F3` / `M-F5`) & `PB-LEARNING-CATCHUP` Gate Confirmation (Dated 2026-12-05)
+
+*Added per [Issue #45 — Next-round canonical reliability assignments](https://github.com/yashmitvats1-hash/Arion/issues/45) (preserving all earlier sections intact per Rule 11).*
+
+### 1. Refreshed Repository Snapshot & Candidate Isolation Confirmation
+- **`origin/main`**: `77dad38ed05e4992a471f86c205a626e96ab81a0`
+- **PR #30 (`origin/arena/851b650e-arion`)**: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (Agent 1 canonical integration plan published; `arion/` tree `906776843295cac07afa3b498dbe8af851086911` verified byte-identical to `3309d2cc4eb3da5e045891b411a125542179762c`)
+- **PR #31 (`origin/arena/37d122c8-arion`)**: `4346f1fa5223dbbed5c26e135fb01a17b38148c4`
+- **Inspected `arion/maintenance/**` Source SHA**: `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420` (zero production edits made after `cbd98b0`)
+- **Candidate Exclusion Confirmed**: `arion/maintenance/**` is **completely excluded** from the canonical reliability candidate (`candidate/reliability-2026-12-05`). Zero production files were modified in this round.
+
+### 2. Explicit Confirmation: `PB-LEARNING-CATCHUP` Remains Disabled Until Memory-Promotion Is Accepted
+- **Source location (`cbd98b0`)**: `arion/maintenance/playbooks.py:613-664` (`PB-LEARNING-CATCHUP`, `tier=RepairTier.POLICY`, `addresses=('memory.learning_backlog',)`).
+- **Default state verified in code (`arion/maintenance/policy.py:160-175`)**:
+  1. `MaintenancePolicy.enabled` defaults to `False` (all repairs refused fail-closed at Guard 3).
+  2. `MaintenancePolicy.conditional_playbooks` defaults to `frozenset()` (even if `enabled=True` is set by an operator, `RepairTier.POLICY` playbooks including `PB-LEARNING-CATCHUP` remain disabled unless `PB-LEARNING-CATCHUP` is explicitly listed in `ARION_MAINT_CONDITIONAL`).
+  3. Placing `PB-LEARNING-CATCHUP` in `ARION_MAINT_AUTO` raises `MaintenancePolicyError` (`test_load_maintenance_policy_parses_env_and_fails_closed`).
+- **Hard Gating Rule (`M-F4`)**:
+  - `PB-LEARNING-CATCHUP` calls `ctx.engine.learn_from_terminal_tasks(limit=ctx.policy.learning_catchup_limit)`.
+  - It **must remain disabled and excluded from `conditional_playbooks`** until:
+    1. Agent 3's normative outcome & memory-promotion contract (`ADR-070` / `ADR-071`: `arion/state/outcomes.py`, `arion/memory/promotion.py`) is implemented by Agent 6 on the canonical reliability candidate;
+    2. `R21-C11` (poisoned legacy episodes/beliefs quarantine at write/read/strategy boundaries) and `R21-C12` (cross-batch/restart correction) pass ordinary regression gates and Agent 24's `P24-01..P24-14` validation suite; and
+    3. Agent 28 issues a `PASS` release verdict on the exact candidate SHA.
+
+### 3. Post-Reliability Remediation Backlog (`M-F2`, `M-F3`, `M-F5`, `M-F6`, `ADR-073`)
+
+Proposed patch hunks are recorded in [`docs/coordination/agent-evidence/agent-08/post_reliability_backlog_patches.diff`](../agent-evidence/agent-08/post_reliability_backlog_patches.diff) (proposal only; not applied during the reliability freeze).
+
+| Backlog ID | Finding | Exact Location (`cbd98b0`) | Defect / Hazard Summary | Exact Post-Gate Remediation | Acceptance Verification |
+|---|---|---|---|---|---|
+| **`MB-01`** | `M-F2` | `arion/maintenance/supervisor.py:354-366, 412-450` | `MaintenanceSupervisor.run(repair=True)` selects non-terminal interrupted repairs (`APPLYING`, `APPLIED`, `ISOLATED`, `AUTHORIZED`) into `live` and invokes `executor.execute(record.repair_id)`, which refuses (`terminal=False`) and decrements the per-run `budget` instead of reconciling the interrupted repair first. | Invoke `outcomes.extend(self._executor.reconcile(now=current))` at the start of `MaintenanceSupervisor.run(repair=True)` before scanning `open_incidents()`. | Add test asserting that `supervisor.run(repair=True)` after a simulated `APPLYING` crash reconciles the stranded repair to `ESCALATED` (`applied=False, verified=False`) in the same pass without wasting the run budget. |
+| **`MB-02`** | `M-F3` | `arion/maintenance/executor.py:354-358` | Guard 4 single-flight filters `self._store.inflight_repairs()` with `r.state is RepairState.APPLYING`, allowing a second repair `r2` to execute (`state='verified', applied=True`) while an earlier repair `r1` is stranded in `RepairState.APPLIED` (post-apply, pre-verify crash) before `reconcile()` runs. | Remove `and r.state is RepairState.APPLYING` from Guard 4 so any repair returned by `self._store.inflight_repairs()` (`APPLYING` or `APPLIED`) blocks concurrent repair execution with `terminal=False`. | Re-run `probe_maintenance_review.py` (`M_F3_single_flight_applied_bypass`) and assert `out_b.state is RepairState.PROPOSED`, `out_b.applied is False`, `"is in flight" in out_b.reason`. |
+| **`MB-03`** | `M-F5` | `arion/maintenance/store.py:1091-1116` | `SQLiteMaintenanceStore.consume_budgets()` (a) overwrites `window_start = now` on every within-window charge (`used < limit`), sliding the budget window forward on each attempt, and (b) appends `(scope, 0)` instead of `(scope, 1)` when `seconds_between(window_start, now) >= float(window_seconds)`, granting `limit + 1` attempts on window rollover. | Store `(scope, win_start, used)` tuples in `charged`: on expired window (`seconds_between(window_start, now) >= float(window_seconds)`), record `(scope, now, 1)`; on within-window charge (`used < limit`), record `(scope, window_start, used + 1)`. | Re-run `probe_maintenance_review.py` (`M_F5_consume_budgets_window_and_rollover`) and assert `t10_window_start == t0_window_start`, `granted_at_t61s is True`, and `used_after_rollover == 1`. |
+| **`MB-04`** | `M-F4` | `arion/maintenance/playbooks.py:613-664` | `PB-LEARNING-CATCHUP` (`RepairTier.POLICY`) delegates to `ctx.engine.learn_from_terminal_tasks(limit=...)` and depends on canonical task-outcome and memory-promotion enforcement. | Keep disabled until Agent 6's `ADR-070`/`ADR-071` changes pass Agent 28's release gate; post-gate, add a precondition check in `_learning_dry_run` / `_learning_apply` verifying that `arion.memory.promotion` is present and active. | Verify `PB-LEARNING-CATCHUP` refuses to promote unverified/skipped/in-doubt tasks (`R21-C11`, `R22-C08`) when run against post-gate `ArionEngine`. |
+| **`MB-05`** | `M-F6` | `arion/interfaces/cli.py`, `arion/state/store.py`, `arion/observability/events.py`, `docs/architecture.md`, `docs/agent-8-self-maintenance-and-diagnostics.md` | Shared-hook overlap (`4` conflict hunks in `cli.py` and `1` in `events.py` vs PR #31; `1` in `docs/architecture.md` vs PR #29) and `ADR-TBD (Agent 8)` placeholder. | Extract CLI parser/dispatch into `arion/maintenance/cli.py` (`register_maintenance_cli` / `run_maintenance_cli`, leaving a 4-line registration hook in `arion/interfaces/cli.py`), omit `arion/state/store.py` diff (fallback already exists in `indicators.py:169` & `evidence.py:170`), and assign **`ADR-073`** (first free ADR number in Agent 1's Appendix C register on `97d94d2`). | `git merge-tree` against the post-gate `main` shows zero conflict hunks; all 190 maintenance + CLI tests pass. |
+
+### 4. Direct GitHub Publication & Issue #32 Permission Boundary Record
+- **Report PR (Open, targeting `coordination/30-agent-work-orders-2026-12-05`)**: [PR #43](https://github.com/yashmitvats1-hash/Arion/pull/43)
+- **Issue #32 Comment Permission Error Recorded**: Attempting `gh issue comment 32` / `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` with the sandbox GitHub App installation token returns:
+  ```json
+  {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}
+  ```
+  Per Issue #45 Rule 6 (*"If the token cannot comment on #32, publish the complete response in your own PR conversation and commit the registry entry/evidence; record the exact 403/permission error"*), the complete Issue #32 registry entry is committed at [`docs/coordination/agent-evidence/agent-08/issue32_registry_entry.md`](../agent-evidence/agent-08/issue32_registry_entry.md) and published in the PR #43 description/conversation.
+
