@@ -1,0 +1,1207 @@
+{
+ "tree": "/tmp/agent21-cand",
+ "arion": "/tmp/agent21-cand/arion/__init__.py",
+ "calls": 9,
+ "scenarios": {
+  "skip": {
+   "after_drive": {
+    "goal_description": "read agent21-absent.txt",
+    "step_required": [
+     true
+    ],
+    "step_resources": [
+     "agent21-absent.txt"
+    ],
+    "step_errors": [
+     false
+    ],
+    "episode_verification": [
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [
+       0
+      ],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "skipped"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     }
+    ],
+    "episode_full": [
+     "Episode(episode_id='ep_f519c0a8e08a', goal='read agent21-absent.txt', outcome='failed', task_id='task_73dd616b81f5', goal_id='goal_2f6994ebf7d7', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'skipped', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'skipped', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'skipped'}], verification={'passed': [], 'failed': [], 'skipped': [0], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'skipped'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'prior failure (execution): not a file', 'category': 'skipped_work'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:skipped_work', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_6f61cca33b7e', lifecycle='consolidated', created_at='2026-12-05T10:12:57.460190+00:00', updated_at='2026-12-05T10:12:57.465666+00:00')"
+    ],
+    "prefer_guidance": [],
+    "achievability_beliefs": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.skipped",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ],
+    "goal_status": "blocked",
+    "goal_blockers": [
+     "work_skipped"
+    ],
+    "episode_outcomes": [
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 2,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 3,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 4,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 5,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 6,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 7,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 8,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 9,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "failed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    }
+   ]
+  },
+  "failure": {
+   "after_drive": {
+    "goal_description": "read agent21-absent.txt",
+    "step_required": [
+     true
+    ],
+    "step_resources": [
+     "agent21-absent.txt"
+    ],
+    "step_errors": [
+     true
+    ],
+    "episode_verification": [
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     }
+    ],
+    "episode_full": [
+     "Episode(episode_id='ep_e83a4fe12eb6', goal='read agent21-absent.txt', outcome='failed', task_id='task_3a768fd18396', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_bd3bcc301e28', lifecycle='consolidated', created_at='2026-12-05T10:12:57.990237+00:00', updated_at='2026-12-05T10:12:57.996067+00:00')",
+     "Episode(episode_id='ep_7d232526ed47', goal='read agent21-absent.txt', outcome='failed', task_id='task_ce48f8a4467a', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_54dc1053479a', lifecycle='consolidated', created_at='2026-12-05T10:12:57.937617+00:00', updated_at='2026-12-05T10:12:57.943416+00:00')",
+     "Episode(episode_id='ep_85ab7ac3732e', goal='read agent21-absent.txt', outcome='failed', task_id='task_dc85ed401dce', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_f0522ff703c7', lifecycle='consolidated', created_at='2026-12-05T10:12:57.881297+00:00', updated_at='2026-12-05T10:12:57.887410+00:00')",
+     "Episode(episode_id='ep_4d0c20a5cf03', goal='read agent21-absent.txt', outcome='failed', task_id='task_04c65e5a8d9d', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_3e79694a0c23', lifecycle='consolidated', created_at='2026-12-05T10:12:57.822440+00:00', updated_at='2026-12-05T10:12:57.828271+00:00')",
+     "Episode(episode_id='ep_fd72d0185b69', goal='read agent21-absent.txt', outcome='failed', task_id='task_3b8814d4cfc3', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_ab1ed2aa47f0', lifecycle='consolidated', created_at='2026-12-05T10:12:57.761872+00:00', updated_at='2026-12-05T10:12:57.767761+00:00')",
+     "Episode(episode_id='ep_957b47eaa288', goal='read agent21-absent.txt', outcome='failed', task_id='task_9c2ed3bcc6cc', goal_id='goal_71157091dbe6', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_af9e8f46facf', lifecycle='consolidated', created_at='2026-12-05T10:12:57.701226+00:00', updated_at='2026-12-05T10:12:57.708662+00:00')"
+    ],
+    "prefer_guidance": [],
+    "achievability_beliefs": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  },
+  "denial": {
+   "after_drive": {
+    "goal_description": "write agent21-present.txt",
+    "step_required": [
+     true
+    ],
+    "step_resources": [
+     "agent21-present.txt"
+    ],
+    "step_errors": [
+     true
+    ],
+    "episode_verification": [
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [],
+      "skipped": [],
+      "denied": [
+       0
+      ],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "denied"
+      },
+      "policies": {
+       "0": "write_verified"
+      }
+     }
+    ],
+    "episode_full": [
+     "Episode(episode_id='ep_dc43059bb13b', goal='write agent21-present.txt', outcome='denied', task_id='task_a09d1336f984', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_8442e1035a58', lifecycle='consolidated', created_at='2026-12-05T10:12:58.466481+00:00', updated_at='2026-12-05T10:12:58.474161+00:00')",
+     "Episode(episode_id='ep_194b5fed618e', goal='write agent21-present.txt', outcome='denied', task_id='task_136c0e00fde6', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_a88784e3f123', lifecycle='consolidated', created_at='2026-12-05T10:12:58.381501+00:00', updated_at='2026-12-05T10:12:58.388265+00:00')",
+     "Episode(episode_id='ep_af5f81f46817', goal='write agent21-present.txt', outcome='denied', task_id='task_8421d6e777e4', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_319415de17d9', lifecycle='consolidated', created_at='2026-12-05T10:12:58.320901+00:00', updated_at='2026-12-05T10:12:58.327390+00:00')",
+     "Episode(episode_id='ep_c33b60840051', goal='write agent21-present.txt', outcome='denied', task_id='task_e2300a511685', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_497a855012ca', lifecycle='consolidated', created_at='2026-12-05T10:12:58.262635+00:00', updated_at='2026-12-05T10:12:58.268411+00:00')",
+     "Episode(episode_id='ep_123f5a58ac8b', goal='write agent21-present.txt', outcome='denied', task_id='task_a09bf0928adf', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_6fcedc385c3a', lifecycle='consolidated', created_at='2026-12-05T10:12:58.208100+00:00', updated_at='2026-12-05T10:12:58.214169+00:00')",
+     "Episode(episode_id='ep_12b797333946', goal='write agent21-present.txt', outcome='denied', task_id='task_2338db66124e', goal_id='goal_01ed05510120', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_b216e2777bde', lifecycle='consolidated', created_at='2026-12-05T10:12:58.153603+00:00', updated_at='2026-12-05T10:12:58.160848+00:00')"
+    ],
+    "prefer_guidance": [],
+    "achievability_beliefs": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "permission.denied",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.normalized"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "denied",
+     "denied",
+     "denied",
+     "denied",
+     "denied",
+     "denied"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  },
+  "unverifiable": {
+   "after_drive": {
+    "goal_description": "read agent21-present.txt",
+    "step_required": [
+     true
+    ],
+    "step_resources": [
+     "agent21-present.txt"
+    ],
+    "step_errors": [
+     true
+    ],
+    "episode_verification": [
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     },
+     {
+      "passed": [],
+      "failed": [
+       0
+      ],
+      "skipped": [],
+      "denied": [],
+      "unverifiable": [],
+      "in_doubt": [],
+      "not_run": [],
+      "required": [
+       0
+      ],
+      "optional": [],
+      "achieved": false,
+      "outcomes": {
+       "0": "failed"
+      },
+      "policies": {
+       "0": "schema_keys"
+      }
+     }
+    ],
+    "episode_full": [
+     "Episode(episode_id='ep_db754765a72d', goal='read agent21-present.txt', outcome='failed', task_id='task_b6ea6e88911c', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_8620f93377e9', lifecycle='consolidated', created_at='2026-12-05T10:12:58.957144+00:00', updated_at='2026-12-05T10:12:58.963573+00:00')",
+     "Episode(episode_id='ep_64774618811c', goal='read agent21-present.txt', outcome='failed', task_id='task_eec82deff53a', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_0fa39941d003', lifecycle='consolidated', created_at='2026-12-05T10:12:58.890402+00:00', updated_at='2026-12-05T10:12:58.896423+00:00')",
+     "Episode(episode_id='ep_0d4a376ee5cf', goal='read agent21-present.txt', outcome='failed', task_id='task_9375b8a9b1cc', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_a11514d7165c', lifecycle='consolidated', created_at='2026-12-05T10:12:58.831630+00:00', updated_at='2026-12-05T10:12:58.836958+00:00')",
+     "Episode(episode_id='ep_d773f3372f6e', goal='read agent21-present.txt', outcome='failed', task_id='task_d6f487d4db4e', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_de7e9acfadf4', lifecycle='consolidated', created_at='2026-12-05T10:12:58.774061+00:00', updated_at='2026-12-05T10:12:58.779345+00:00')",
+     "Episode(episode_id='ep_bbb70ba3dc4c', goal='read agent21-present.txt', outcome='failed', task_id='task_24162c4ef4b8', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_8d8ed81fd60c', lifecycle='consolidated', created_at='2026-12-05T10:12:58.715351+00:00', updated_at='2026-12-05T10:12:58.721449+00:00')",
+     "Episode(episode_id='ep_d51740d1293a', goal='read agent21-present.txt', outcome='failed', task_id='task_d7c578dcc986', goal_id='goal_35dbe67a6a01', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'verification failed', 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_aeef80ec03b1', lifecycle='consolidated', created_at='2026-12-05T10:12:58.657452+00:00', updated_at='2026-12-05T10:12:58.664188+00:00')"
+    ],
+    "prefer_guidance": [],
+    "achievability_beliefs": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "step_results": [
+     true
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "observation.recorded",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.failed"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  }
+ }
+}

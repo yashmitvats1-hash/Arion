@@ -1,0 +1,169 @@
+{
+ "tree": "/tmp/agent21-cand",
+ "arion": "/tmp/agent21-cand/arion/__init__.py",
+ "optional_failure/run_goal": {
+  "task_status": "failed",
+  "step_statuses": [
+   "succeeded",
+   "failed"
+  ],
+  "step_attempts": [
+   1,
+   2
+  ],
+  "step_required": [
+   true,
+   false
+  ],
+  "step_errors": [
+   false,
+   true
+  ],
+  "goal_status": "active",
+  "goal_blockers": [],
+  "episode_outcomes": [
+   "failed"
+  ],
+  "episode_verification": [
+   {
+    "passed": [
+     0
+    ],
+    "failed": [
+     1
+    ],
+    "skipped": [],
+    "denied": [],
+    "unverifiable": [],
+    "in_doubt": [],
+    "not_run": [],
+    "required": [
+     0,
+     1
+    ],
+    "optional": [],
+    "achieved": false,
+    "outcomes": {
+     "0": "succeeded",
+     "1": "failed"
+    },
+    "policies": {
+     "0": "schema_keys",
+     "1": "schema_keys"
+    }
+   }
+  ],
+  "prefer_guidance": [],
+  "achievability_beliefs": [],
+  "event_kinds": [
+   "belief.derived",
+   "capability.discovered",
+   "capability.executed",
+   "checkpoint.persisted",
+   "error",
+   "memory.episode.recorded",
+   "memory.retrieval.completed",
+   "observation.recorded",
+   "permission.checked",
+   "plan.produced",
+   "planning.context.created",
+   "planning.memory.influence",
+   "reflection.created",
+   "step.retrying",
+   "step.started",
+   "strategy.selected",
+   "task.created",
+   "task.failed",
+   "task.planning",
+   "task.resumed",
+   "verification.passed"
+  ],
+  "positive_episodes": [],
+  "episode_task_ids": [
+   "task_cf0c1fade4a5"
+  ],
+  "task_id": "task_cf0c1fade4a5"
+ },
+ "optional_skip/run_goal": {
+  "task_status": "failed",
+  "step_statuses": [
+   "succeeded",
+   "skipped"
+  ],
+  "step_attempts": [
+   1,
+   0
+  ],
+  "step_required": [
+   true,
+   false
+  ],
+  "step_errors": [
+   false,
+   false
+  ],
+  "goal_status": "active",
+  "goal_blockers": [],
+  "episode_outcomes": [
+   "failed"
+  ],
+  "episode_verification": [
+   {
+    "passed": [
+     0
+    ],
+    "failed": [],
+    "skipped": [
+     1
+    ],
+    "denied": [],
+    "unverifiable": [],
+    "in_doubt": [],
+    "not_run": [],
+    "required": [
+     0,
+     1
+    ],
+    "optional": [],
+    "achieved": false,
+    "outcomes": {
+     "0": "succeeded",
+     "1": "skipped"
+    },
+    "policies": {
+     "0": "schema_keys",
+     "1": "schema_keys"
+    }
+   }
+  ],
+  "prefer_guidance": [],
+  "achievability_beliefs": [],
+  "event_kinds": [
+   "belief.derived",
+   "capability.discovered",
+   "capability.executed",
+   "checkpoint.persisted",
+   "memory.episode.recorded",
+   "memory.retrieval.completed",
+   "observation.recorded",
+   "permission.checked",
+   "plan.produced",
+   "planning.context.created",
+   "planning.memory.influence",
+   "reflection.created",
+   "step.skipped",
+   "step.started",
+   "strategy.selected",
+   "task.created",
+   "task.failed",
+   "task.planning",
+   "task.resumed",
+   "verification.passed"
+  ],
+  "positive_episodes": [],
+  "episode_task_ids": [
+   "task_15e390465487"
+  ],
+  "task_id": "task_15e390465487"
+ }
+}

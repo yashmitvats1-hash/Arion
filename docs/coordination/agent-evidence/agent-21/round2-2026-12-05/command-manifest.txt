@@ -1,0 +1,181 @@
+### G01/G04/C03/C08/C09 on PR #30 refreshed head 97d94d2c
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr30b --gate-source /tmp/agent21-pr30b --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-pr30-97d94d2c.json bytes=4245
+
+### G01/G04/C03/C08/C09 on PR #31 refreshed head 4346f1fa (gates transplanted)
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr31b-gates --gate-source /tmp/agent21-pr31b-gates --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-pr31-4346f1fa.json bytes=1938
+
+### G01/G04/C03/C08/C09 on main baseline 77dad38 (gates transplanted)
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-main-gates --gate-source /tmp/agent21-main-gates --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-main-77dad38.json bytes=5843
+
+### 64-probe suite pinned to PR #30 refreshed head 97d94d2c
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr30b AGENT21_EXPECT_ARION=/tmp/agent21-pr30b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-pr30-97d94d2c.log bytes=12819
+
+### 64-probe suite pinned to PR #31 refreshed head 4346f1fa
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr31b AGENT21_EXPECT_ARION=/tmp/agent21-pr31b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-pr31-4346f1fa.log bytes=5600
+
+### 64-probe suite pinned to main baseline 77dad38
+cwd=/tmp
+$ env PYTHONPATH=/home/user/Arion AGENT21_EXPECT_ARION=/home/user/Arion/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-main-77dad38.log bytes=15981
+
+### 64-probe suite unpinned in working tree (shared-suite safety)
+cwd=/home/user/Arion
+$ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider tests/test_agent21_30_terminal_state_proposal.py
+exit=0 output=probe-pytest-unpinned.log bytes=100
+
+### 9 restart-separated run_goal calls, four unsuccessful outcomes, PR #31 4346f1fa
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr31b 9
+exit=0 output=series-pr31-4346f1fa-9calls.json bytes=44259
+
+### 9 restart-separated run_goal calls, four unsuccessful outcomes, PR #30 97d94d2c
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr30b 9
+exit=0 output=series-pr30-97d94d2c-9calls.json bytes=44490
+
+### 5 restart-separated run_goal calls, mixed required/optional plans, PR #31 4346f1fa
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr31b 5 optional_failure,optional_skip
+exit=0 output=series-pr31-4346f1fa-optional.json bytes=22871
+
+### mixed required/optional store dump, PR #31 4346f1fa
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-pr31b
+exit=0 output=optional-dump-pr31-4346f1fa.json bytes=3424
+
+### mixed required/optional store dump, PR #30 97d94d2c (expected optionality gap)
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-pr30b
+exit=1 output=optional-dump-pr30-97d94d2c.log bytes=974
+
+### mixed required/optional store dump, main 77dad38 (expected optionality gap)
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /home/user/Arion
+exit=1 output=optional-dump-main-77dad38.log bytes=974
+
+### default-planner + memory flow, PR #31 4346f1fa
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-pr31b
+exit=0 output=default-flow-pr31-4346f1fa.json bytes=3875
+
+### default-planner + memory flow, PR #30 97d94d2c
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-pr30b
+exit=0 output=default-flow-pr30-97d94d2c.json bytes=3473
+
+### required-skip repeat diagnostic, PR #31 4346f1fa
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-pr31b --calls 4
+exit=0 output=repeat-pr31-4346f1fa.json bytes=3118
+
+### required-skip repeat diagnostic, PR #30 97d94d2c
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-pr30b --calls 4
+exit=0 output=repeat-pr30-97d94d2c.json bytes=3026
+
+### PR #30 refreshed head 97d94d2c full suite, ordinary run
+cwd=/tmp/agent21-pr30b
+$ env PYTHONPATH=/tmp/agent21-pr30b timeout 1500 /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider
+exit=0 output=suite-pr30-97d94d2c.log bytes=3096
+
+### PR #31 refreshed head 4346f1fa full suite, ordinary run
+cwd=/tmp/agent21-pr31b
+$ env PYTHONPATH=/tmp/agent21-pr31b timeout 1500 /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider
+exit=0 output=suite-pr31-4346f1fa.log bytes=2615
+
+### 64-probe suite pinned to PR #54 canonical-port candidate 95bc87f5
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr54 AGENT21_EXPECT_ARION=/tmp/agent21-pr54/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-pr54-95bc87f5.log bytes=2209
+
+### G01/G04/C03/C08/C09 (PR #30 ORIGINAL gate text) pinned to PR #54 tree
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr54-gates --gate-source /tmp/agent21-pr54-gates --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-pr54-95bc87f5-original-gates.json bytes=1932
+
+### G01/G02/G03/G04/G06/C03/C05/C07/C08/C09 via PR #54 OWN unmarked gate text
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr54 --gate-source /tmp/agent21-pr54 --gates test_g01_skipped_required_step_is_not_a_completed_task test_g02_not_run_step_yields_no_capability_claim test_g03_error_text_is_not_authorization_evidence test_g04_skipped_required_work_reaches_a_terminal_goal_state test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c05_permission_belief_requires_an_authorization_decision test_c07_structural_verification_is_not_verified_success_memory_on test_c07_a_policy_that_checks_nothing_is_not_verified_success test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True
+exit=0 output=gate-matrix-pr54-95bc87f5-own-gates.json bytes=2570
+
+### 9 restart-separated run_goal calls, four unsuccessful outcomes, PR #54 95bc87f5
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr54 9
+exit=0 output=series-pr54-95bc87f5-9calls.json bytes=49149
+
+### 5 restart-separated run_goal calls, mixed required/optional plans, PR #54 95bc87f5
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr54 5 optional_failure,optional_skip
+exit=0 output=series-pr54-95bc87f5-optional.json bytes=9834
+
+### mixed required/optional store dump, PR #54 95bc87f5
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-pr54
+exit=0 output=optional-dump-pr54-95bc87f5.json bytes=3147
+
+### default-planner + memory flow, PR #54 95bc87f5
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-pr54
+exit=0 output=default-flow-pr54-95bc87f5.json bytes=3775
+
+### required-skip repeat diagnostic, PR #54 95bc87f5
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-pr54 --calls 4
+exit=0 output=repeat-pr54-95bc87f5.json bytes=3012
+
+### PR #54 canonical-port candidate 95bc87f5 full suite, ordinary run with xfail/skip reasons
+cwd=/tmp/agent21-pr54
+$ env PYTHONPATH=/tmp/agent21-pr54 timeout 1500 python -m pytest -o addopts='' -q -rxs -p no:cacheprovider
+exit=1 output=suite-pr54-95bc87f5.log bytes=9048
+
+### concurrency-race reproduction attempts, tests/test_concurrency_model.py (module scope)
+cwd=per tree, 5 repeats each; PR #54 95bc87f5, PR #31 4346f1fa, PR #30 97d94d2c, main 77dad38e
+$ env PYTHONPATH=<tree> timeout 120 python -m pytest -o addopts='' -q -p no:cacheprovider tests/test_concurrency_model.py
+exit=0 on all 20 runs output=concurrency-race-repro.txt
+note: the whole-suite failure of test_read_write_interaction_same_resource recorded in suite-pr54-95bc87f5.log
+did NOT reproduce in any isolated module run (17 passed, 5x per tree, 4 trees).
+
+### PR #54 95bc87f5 full suite, SECOND ordinary run (reproducibility check)
+cwd=/tmp/agent21-pr54
+$ env PYTHONPATH=/tmp/agent21-pr54 timeout 1500 /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rxs -p no:cacheprovider
+exit=0 output=suite-pr54-95bc87f5-run2.log bytes=3573
+note: 2693 passed, 3 skipped, 0 failed, 0 xfailed => the run-1 concurrency failure is a NON-REPRODUCED race, not a code defect.
+
+### issue #18 gate-module skip/xfail accounting (F05-F12 preservation check)
+cwd=/tmp/agent21-pr30b ; /tmp/agent21-pr31b ; /tmp/agent21-pr54
+$ env PYTHONPATH=<tree> python -m pytest -o addopts='' -q -rxXs -p no:cacheprovider tests/test_issue18_audit_regressions.py
+exit=0 output=issue18-accounting-agent21-pr30b.log issue18-accounting-agent21-pr31b.log issue18-accounting-pr54-95bc87f5.log
+result: PR #30 97d94d2c -> FIXED_GATES=[F05,F06,F10,F01,F02,F03,F04,F07,F08,F09,F11,F12] all ordinary-passing, UNFIXED_GATES empty, 23 passed + 1 harness skip (empty param set)
+        PR #54 95bc87f5 -> identical shape: all twelve findings ordinary-passing, UNFIXED_GATES empty, 23 passed + 1 harness skip
+        PR #31 4346f1fa -> 13 passed + NINE strict xfails (F01,F02,F05,F06,F07,F08,F09,F11,F12) = nine open issue-18 defects
+        main 77dad38e    -> DEFECT_GATES strict-xfail for all twelve (F01-F12)
+
+### 9-call run_goal series / optional series / dumps / default flow / repeat diagnostics
+See the per-entry sections above; every JSON in this directory was produced by one of the commands recorded here.
+No command in this manifest is a GitHub Actions run. check_runs.total_count=0 on every measured head
+(see ../../../agent-reports/agent-21-terminal-state-validation-round2.md), so NOTHING here is CI.
+### C11-poisoned / C12 correction gates, in-tree ordinary run (no --runxfail)
+cwd=per tree
+$ env PYTHONPATH=<tree> python -m pytest -o addopts='' -q -rxXs -p no:cacheprovider tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes
+exit=0 output=c11-c12-agent21-pr54.log
+exit=0 output=c11-c12-agent21-pr30b.log
+cwd=/tmp/agent21-pr31b ; exit=4 output=c11-c12-agent21-pr31b.log
+note: PR #31 4346f1fa does not define the C11/C12 gate functions at all ("no tests ran"), so those
+gates are NOT PRESENT (not merely unfixed) on that tree; the poisoned-memory question there belongs
+to Agent 24's separate probe set.
+
+### integrity of the frozen copies in this directory
+$ md5sum tests/test_agent21_30_terminal_state_proposal.py <evidence>/terminal-state-probe-64.py /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+f1ee3371f28c90b4b3085f662aaab67c  (all three identical - the committed copy IS the module that produced every probe log above)
+$ md5sum scripts/agent21_optional_outcome_dump.py <evidence>/agent21_optional_outcome_dump.py
+62ead4e4ca5ca32883b49a407cc56ae6  (identical)

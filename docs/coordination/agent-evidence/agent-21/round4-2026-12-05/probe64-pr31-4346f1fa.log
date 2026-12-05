@@ -1,0 +1,49 @@
+.........................F.F.........FFF.....F.............F....         [100%]
+=================================== FAILURES ===================================
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: ('optional_failure', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: ('optional_failure', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: ('optional_failure', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: optional_failure: memory records a positive episode ['completed'] while the durable task row is failed (steps=['succeeded', 'failed'] attempts=[1, 2])
+    assert False
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:525: AssertionError: optional_failure: memory records a positive episode ['completed'] while the durable task row is failed (steps=['succeeded', 'failed'] attempts=[1, 2])
+E   AssertionError: optional_failure: 4 positive episode(s) ['completed', 'completed', 'completed', 'completed'] against 0 COMPLETED task row(s) ['failed', 'failed', 'failed', 'failed'] - memory claims verified success the authoritative rows do not contain
+    assert 4 <= 0
+     +  where 4 = len([Episode(episode_id='ep_ea71bdb16f3d', goal='read agent21-present.txt and agent21-absent.txt', outcome='completed', ta...ifecycle='consolidated', created_at='2026-12-05T10:04:52.466105+00:00', updated_at='2026-12-05T10:04:52.473119+00:00')])
+     +  and   0 = len([])
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:587: AssertionError: optional_failure: 4 positive episode(s) ['completed', 'completed', 'completed', 'completed'] against 0 COMPLETED task row(s) ['failed', 'failed', 'failed', 'failed'] - memory claims verified success the authoritative rows do not contain
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_task]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_tasks]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_goal]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_persisted_state_agrees_across_task_event_goal_and_memory[optional_failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_positive_episodes_never_outnumber_completed_task_rows[optional_failure]
+7 failed, 57 passed in 9.15s

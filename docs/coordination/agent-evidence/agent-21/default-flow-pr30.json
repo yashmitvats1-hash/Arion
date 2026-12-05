@@ -1,0 +1,171 @@
+{
+ "tree": "/tmp/agent21-pr30",
+ "arion": "/tmp/agent21-pr30/arion/__init__.py",
+ "call1": {
+  "returned": "active",
+  "goal_blockers": [],
+  "task_count": 1,
+  "tasks": [
+   {
+    "id": "task_e9e3dadda2ce",
+    "status": "failed",
+    "plan_version": 1,
+    "steps": [
+     {
+      "index": 0,
+      "status": "failed",
+      "attempts": 2,
+      "capability": "filesystem.read",
+      "skipped_reason": null
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "outcome": "failed",
+    "task_id": "task_e9e3dadda2ce",
+    "verification": {
+     "passed": [],
+     "failed": [
+      0
+     ],
+     "skipped": [],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": []
+    }
+   }
+  ]
+ },
+ "call2": {
+  "returned": "blocked",
+  "goal_blockers": [
+   "work_skipped"
+  ],
+  "task_count": 2,
+  "tasks": [
+   {
+    "id": "task_e9e3dadda2ce",
+    "status": "failed",
+    "plan_version": 1,
+    "steps": [
+     {
+      "index": 0,
+      "status": "failed",
+      "attempts": 2,
+      "capability": "filesystem.read",
+      "skipped_reason": null
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ]
+   },
+   {
+    "id": "task_286c2e6609fc",
+    "status": "completed",
+    "plan_version": 2,
+    "steps": [
+     {
+      "index": 0,
+      "status": "skipped",
+      "attempts": 0,
+      "capability": "filesystem.read",
+      "skipped_reason": "prior failure (execution): not a file: 'agent21-absent.txt'; the goal explicitly names this resource, so substituting other work is not allowed"
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "checkpoint.persisted",
+     "goal.replanned",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "planning.memory.transformation",
+     "reflection.created",
+     "step.skipped",
+     "strategy.selected",
+     "task.completed",
+     "task.created",
+     "task.planning",
+     "task.resumed"
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "outcome": "failed",
+    "task_id": "task_286c2e6609fc",
+    "verification": {
+     "passed": [],
+     "failed": [],
+     "skipped": [
+      0
+     ],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": []
+    }
+   },
+   {
+    "outcome": "failed",
+    "task_id": "task_e9e3dadda2ce",
+    "verification": {
+     "passed": [],
+     "failed": [
+      0
+     ],
+     "skipped": [],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": []
+    }
+   }
+  ]
+ }
+}

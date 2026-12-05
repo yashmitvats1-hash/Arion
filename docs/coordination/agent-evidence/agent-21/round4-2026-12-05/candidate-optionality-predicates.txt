@@ -1,0 +1,109 @@
+# Candidate e0905fdc2b150a281cc38bd8b23dd1671e330061 — two competing 'which steps are REQUIRED?' predicates
+# (grep/sed evidence; no production file was modified)
+
+## 1. arion/state/models.py — the predicate the engine's completion decision calls
+173:def task_required_steps(task: "Task") -> list["PlanStep"]:
+174-    """Every step of the plan that is not explicitly marked optional."""
+175-    return [s for s in task.steps if not getattr(s, "optional", False)]
+176-
+
+## 2. arion/orchestration/engine.py — the call site (_task_completion, the canonical completion predicate)
+   1:        """
+   2:        if self._settle_interrupted_mutations(task):
+   3:            return True
+   4:        return self._recover_interrupted_steps(task, goal_run_claim)
+   5:
+   6:    def _task_completion(self, task: Task) -> tuple[bool, str, list[PlanStep]]:
+   7:        """The canonical completion predicate with its reason code.
+   8:
+   9:        achieved  <=>  the plan declares required work (P0)
+   10:                       and every REQUIRED step SUCCEEDED (P1)
+   11:                       and no step is IN_DOUBT (P2)
+   12:        """
+   13:        in_doubt = [s for s in task.steps if s.status == StepStatus.IN_DOUBT]
+   14:        if in_doubt:
+   15:            return False, "mutation_in_doubt", task_unachieved_steps(task) or in_doubt
+   16:        required = task_required_steps(task)
+   17:        if not required:
+   18:            # No required work exists, so none can have been verified.
+   19:            return False, "no_required_work", []
+   20:        unachieved = [s for s in required if s.status != StepStatus.SUCCEEDED]
+   21:        if unachieved:
+   22:            return False, f"required_step_{unachieved[0].status.value}", unachieved
+   23:        return True, "achieved", []
+   24:
+
+## 3. arion/state/outcomes.py — the OTHER predicate (honours both spellings)
+82:def step_is_required(step: Any) -> bool:
+83-    """Whether the plan author declared this step REQUIRED.
+84-
+85-    `PlanStep.required` is the canonical field (default True). An external
+86-    planner may instead express optionality as `optional=True`; that is
+87-    honoured at the boundary and canonicalized by the engine. Anything that is
+88-    not an explicit declaration is REQUIRED (fail closed).
+89-    """
+90-    if bool(getattr(step, "optional", False)):
+91-        return False
+92-    required = getattr(step, "required", True)
+93-    return required if isinstance(required, bool) else True
+94-
+
+## 4. arion/state/outcomes.py — evaluate_completion documents itself as authoritative
+def evaluate_completion(
+    task: Task,
+    events: Iterable[Any] | None = None,
+    registry: Any | None = None,
+) -> CompletionVerdict:
+    """The authoritative task-completion predicate.
+
+    COMPLETED is allowed only when every required step is SUCCEEDED. A task
+    with no required step cannot be achieved (fail closed): "nothing was
+    required" is not evidence that anything was accomplished.
+    """
+    outcomes = step_outcomes(task.steps, events, registry)
+    required_steps = [s for s in task.steps if step_is_required(s)]
+    optional_steps = [s for s in task.steps if not step_is_required(s)]
+    required_outcomes = [outcomes[s.index] for s in required_steps]
+    blocking = [
+
+## 5. callers of evaluate_completion / step_is_required in production code (arion/, excluding __pycache__)
+/tmp/agent21-cand/arion/state/models.py:264:    #   boundary (`step_is_required`).
+/tmp/agent21-cand/arion/state/outcomes.py:82:def step_is_required(step: Any) -> bool:
+/tmp/agent21-cand/arion/state/outcomes.py:330:def evaluate_completion(
+/tmp/agent21-cand/arion/state/outcomes.py:342:    required_steps = [s for s in task.steps if step_is_required(s)]
+/tmp/agent21-cand/arion/state/outcomes.py:343:    optional_steps = [s for s in task.steps if not step_is_required(s)]
+/tmp/agent21-cand/arion/state/outcomes.py:436:    "evaluate_completion",
+/tmp/agent21-cand/arion/state/outcomes.py:438:    "step_is_required",
+
+## 6. callers in tests/
+
+## 7. arion/memory/lifecycle.py — the persisted episode record's required/optional lists (optional-only read)
+        # A step that never ran (pending/running/not_run) says nothing about
+        # its resource.
+        "not_run": _with(StepOutcome.NOT_RUN),
+        "required": [s.index for s in task.steps if not getattr(s, "optional", False)],
+        "optional": [s.index for s in task.steps if getattr(s, "optional", False)],
+        "achieved": bool(task_achieved(task) and task.status == TaskStatus.COMPLETED),
+        "outcomes": {str(i): o.value for i, o in outcomes.items()},
+
+## 8. PlanStep optionality fields and their serialization
+247:    optional: bool = False
+268:    required: bool = True
+301:            d["optional"] = True
+303:            d["required"] = False
+333:            optional=bool(d.get("optional", False)),
+336:            required=(d.get("required", True) if isinstance(d.get("required", True), bool) else True),
+
+## 9. __pycache__ — CHECKED AND WITHDRAWN (no finding)
+The extracted tarball at /tmp/agent21-cand contains 303 .pyc files under arion/**/__pycache__.
+Those are artifacts of MY OWN validation runs (pytest/imports inside the extracted tree), not
+committed content. Verified against the API:
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/e0905fdc2b150a281cc38bd8b23dd1671e330061?recursive=1 \
+    --jq '[.tree[]|select(.path|endswith(".pyc"))]|length'
+0
+(same query on 77dad38e, 97d94d2c and 95bc87f5 -> 0)
+$ gh api repos/.../contents/arion/memory/__pycache__?ref=e0905fd... -> 404 Not Found
+
+So the candidate tree tracks no bytecode. This item is recorded so that nobody (including a later
+Agent 21 run) mistakes a validator's own runtime artifacts for a repository hygiene defect.
