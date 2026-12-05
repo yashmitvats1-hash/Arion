@@ -296,6 +296,8 @@ class StrategySelector:
 
         # Rule 4: a semantic belief says the approach is achievable
         for b in beliefs:
+            if getattr(b, "superseded_at", None) is not None:
+                continue
             if b.category == "semantic" and "achievable" in b.statement.lower() and \
                _goal_related(goal_description, b.statement):
                 provenance["belief_ids"].append(b.belief_id)

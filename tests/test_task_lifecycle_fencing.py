@@ -538,7 +538,10 @@ def test_required_recovery_fences_task_after_split_crash(
     first.storage.save_task = original_save
     mid = first.storage.load_task(task.id)
     recoveries = first.storage.list_recoveries(task_id=task.id)
-    assert mid.steps[0].status is StepStatus.PENDING
+    # R22-C08: the non-retry-safe invocation is durably recorded as RUNNING
+    # before dispatch, so the crashed failed-snapshot leaves that dispatch
+    # record behind (previously the step looked like it never started).
+    assert mid.steps[0].status in (StepStatus.PENDING, StepStatus.RUNNING)
     assert [record.status.value for record in recoveries] == ["required"]
     assert capability.calls == 1
     first.shutdown(); first.storage.close()

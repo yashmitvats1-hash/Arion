@@ -84,11 +84,52 @@ class StepStatus(str, Enum):
     SKIPPED = "skipped"  # deliberately not executed (e.g. memory-driven guidance)
 
 
+class StepOutcome(str, Enum):
+    """Canonical step-level outcome lattice (Round 2.2 truth contract).
+
+    Distinguishes execution occurrence, authorization, verification,
+    in-doubt mutation state, and unexecuted work:
+      SUCCEEDED    - executed AND authoritative verification passed
+      SKIPPED      - deliberately skipped before execution
+      DENIED       - blocked by authorization policy or approval denial/expiry
+      FAILED       - deterministic capability execution or verification failure
+      UNVERIFIABLE - missing/unknown/refused verification policy or unverified result
+      IN_DOUBT     - non-retry-safe mutation failed/lost lock/unconfirmed (recovery required)
+      NOT_RUN      - step never reached execution (pending/interrupted)
+    """
+
+    SUCCEEDED = "succeeded"
+    SKIPPED = "skipped"
+    DENIED = "denied"
+    FAILED = "failed"
+    UNVERIFIABLE = "unverifiable"
+    IN_DOUBT = "in_doubt"
+    NOT_RUN = "not_run"
+
+
+class Achievement(str, Enum):
+    """Task-level achievement classification (Agent 3 canonical contract).
+
+    Answers what the task actually accomplished, separate from TaskStatus:
+      ACHIEVED     - every required step executed and passed authoritative verification
+      PARTIAL      - at least one step succeeded, but not all required steps achieved
+      NOT_ACHIEVED - no required work achieved (or no required work declared)
+      IN_DOUBT     - a required step's mutation/execution outcome is uncertain
+      UNVERIFIED   - required step executed without authoritative verification
+    """
+
+    ACHIEVED = "achieved"
+    PARTIAL = "partial"
+    NOT_ACHIEVED = "not_achieved"
+    IN_DOUBT = "in_doubt"
+    UNVERIFIED = "unverified"
+
+
 @dataclass
 class VerificationPolicy:
     """How the orchestrator decides a step's observation is acceptable."""
 
-    policy: str  # one of: non_empty | exists | schema_keys
+    policy: str  # non_empty | schema_keys | write_verified | append_verified | http_status_ok
     args: dict[str, Any] = field(default_factory=dict)
 
 
@@ -109,6 +150,8 @@ class PlanStep:
     depends_on: list[int] = field(default_factory=list)  # indices of prerequisite steps
     guidance: list[dict[str, Any]] = field(default_factory=list)  # memory-driven transformation provenance (informational)
     skipped_reason: str | None = None  # why this step was deliberately skipped (guidance)
+    required: bool = True  # whether this step is required for goal/task completion (False = explicitly optional)
+    outcome: str | None = None  # canonical StepOutcome value recorded by orchestration
     # ADR-060 D5: True when this step was rehydrated from a stored plan that
     # carried NO verification at all, as opposed to one that explicitly asked
     # for `non_empty`. The two are indistinguishable once the historical
@@ -117,6 +160,10 @@ class PlanStep:
     # is honoured. Deliberately NOT serialized by `to_dict` - it is a property
     # of one rehydration, not of the plan, so no schema change is implied.
     verification_absent: bool = False
+
+    @property
+    def optional(self) -> bool:
+        return not self.required
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -139,11 +186,19 @@ class PlanStep:
             d["guidance"] = self.guidance
         if self.skipped_reason:
             d["skipped_reason"] = self.skipped_reason
+        if not self.required:
+            d["required"] = False
+        if self.outcome is not None:
+            d["outcome"] = self.outcome
         return d
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "PlanStep":
         v = d.get("verification", {}) or {}
+        req = d.get("required")
+        if req is None and "optional" in d:
+            req = not bool(d["optional"])
+        required = True if req is None else bool(req)
         return cls(
             index=d["index"],
             intent=d.get("intent", ""),
@@ -166,7 +221,97 @@ class PlanStep:
             depends_on=list(d.get("depends_on", []) or []),
             guidance=list(d.get("guidance", []) or []),
             skipped_reason=d.get("skipped_reason"),
+            required=required,
+            outcome=d.get("outcome"),
         )
+
+
+_orig_planstep_init = PlanStep.__init__
+
+
+def _planstep_init(self: PlanStep, *args: Any, optional: bool | None = None, **kwargs: Any) -> None:
+    if optional is not None and "required" not in kwargs:
+        kwargs["required"] = not bool(optional)
+    _orig_planstep_init(self, *args, **kwargs)
+
+
+PlanStep.__init__ = _planstep_init  # type: ignore[method-assign]
+
+
+def classify_step_outcome(step: PlanStep, *, terminal_task: bool = False) -> StepOutcome:
+    """Resolve the canonical 7-state StepOutcome for one PlanStep."""
+    explicit = getattr(step, "outcome", None)
+    if step.status == StepStatus.SUCCEEDED:
+        if (
+            getattr(step, "verification_absent", False)
+            or step.verification is None
+            or not step.verification.policy
+            or explicit == StepOutcome.UNVERIFIABLE.value
+        ):
+            return StepOutcome.UNVERIFIABLE
+        return StepOutcome.SUCCEEDED
+    if step.status == StepStatus.SKIPPED:
+        return StepOutcome.SKIPPED
+    if step.status in (StepStatus.PENDING, StepStatus.RUNNING):
+        return StepOutcome.NOT_RUN
+    # StepStatus.FAILED
+    if explicit in (
+        StepOutcome.DENIED.value,
+        StepOutcome.UNVERIFIABLE.value,
+        StepOutcome.IN_DOUBT.value,
+        StepOutcome.FAILED.value,
+    ):
+        return StepOutcome(explicit)
+    err = (step.error or "").lower()
+    if "recovery required" in err or "mutation lock ownership lost" in err or "in_doubt" in err:
+        return StepOutcome.IN_DOUBT
+    if any(
+        marker in err
+        for marker in (
+            "verification policy",
+            "unverifiable",
+            "refusing to execute a mutation",
+        )
+    ):
+        return StepOutcome.UNVERIFIABLE
+    return StepOutcome.FAILED
+
+
+def is_task_completed(task: "Task", *, open_recoveries: int = 0) -> tuple[bool, str | None]:
+    """Authoritative completion predicate for a Task.
+
+    A task is genuinely completed iff:
+      1. It has at least one step and zero open recovery-required records.
+      2. No step finished IN_DOUBT (even optional mutations must stay fenced).
+      3. Every required step (`step.required is True and not step.optional`)
+         actually SUCCEEDED and carries positive verification (never SKIPPED,
+         FAILED, or UNVERIFIABLE). Optional steps that are SKIPPED or cleanly
+         FAILED do not erase verified required success.
+      4. At least one required step actually executed and SUCCEEDED (a
+         100%-skipped task with zero executed work cannot claim completion).
+    """
+    if not task.steps:
+        return False, "task has no steps"
+    if open_recoveries > 0:
+        return False, "task has open in-doubt mutation recovery"
+    succeeded_count = 0
+    for step in task.steps:
+        outcome = classify_step_outcome(step, terminal_task=True)
+        if outcome == StepOutcome.IN_DOUBT:
+            return False, f"step {step.index} is in_doubt"
+        required = bool(getattr(step, "required", True)) and not bool(getattr(step, "optional", False))
+        if not required:
+            if step.status in (StepStatus.SUCCEEDED, StepStatus.SKIPPED, StepStatus.FAILED):
+                continue
+            return False, f"optional step {step.index} did not reach terminal state ({outcome.value})"
+        if step.status != StepStatus.SUCCEEDED:
+            return False, f"required step {step.index} did not succeed ({outcome.value})"
+        if outcome == StepOutcome.UNVERIFIABLE:
+            return False, f"step {step.index} lacks authoritative verification"
+        succeeded_count += 1
+    if succeeded_count == 0:
+        return False, "no required step executed and succeeded"
+    return True, None
 
 
 @dataclass

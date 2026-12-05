@@ -94,7 +94,22 @@ class MemoryRetriever:
             scored.append((score, episode))
         # deterministic: score desc, then created_at desc (recency breaks ties)
         scored.sort(key=lambda pair: (pair[0], pair[1].created_at), reverse=True)
-        return [ep for _, ep in scored[:top_k]]
+        selected = [ep for _, ep in scored[:top_k]]
+        # Do not let older high-salience failure episodes crowd out a newer
+        # verified success when selecting an unfiltered window (R21-C12 / P24-13).
+        if outcome is None and top_k >= 2 and len(scored) > top_k:
+            from arion.memory.lifecycle import is_episode_verified_success
+
+            if not any(is_episode_verified_success(ep) for ep in selected):
+                oldest_selected_ts = min(ep.created_at for ep in selected)
+                newer_verified = [
+                    ep for _, ep in scored[top_k:]
+                    if is_episode_verified_success(ep) and ep.created_at > oldest_selected_ts
+                ]
+                if newer_verified:
+                    newest_ok = max(newer_verified, key=lambda ep: ep.created_at)
+                    selected[-1] = newest_ok
+        return selected
 
 
 def build_planning_context(
@@ -135,7 +150,16 @@ def build_planning_context(
     reflections = sorted(reflections, key=lambda r: r.created_at, reverse=True)[: budget.max_reflections]
 
     # Recommendations: deterministic guidance derived from the retrieved memory.
-    guidance = DeterministicMemoryGuidance().build(episodes, reflections)
+    # Also include recent verified completed episodes for this goal so a later
+    # verified success is never starved out of temporal avoid-lifting by older
+    # high-salience failure episodes.
+    seen_ep_ids = {e.episode_id for e in episodes}
+    guidance_episodes = list(episodes)
+    for ep in retriever.retrieve(goal, top_k=budget.max_episodes, outcome="completed", capabilities=capabilities):
+        if ep.episode_id not in seen_ep_ids:
+            guidance_episodes.append(ep)
+            seen_ep_ids.add(ep.episode_id)
+    guidance = DeterministicMemoryGuidance().build(guidance_episodes, reflections)
 
     # Provenance: which memories influenced this context (IDs only).
     provenance = {

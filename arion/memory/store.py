@@ -440,7 +440,13 @@ class SQLiteMemoryStore:
             "ORDER BY created_at DESC LIMIT ?",
             (*params, max(1, filters.limit)),
         ).fetchall()
-        return [_episode_from_row(r) for r in rows]
+        out: list[Episode] = []
+        for r in rows:
+            try:
+                out.append(_episode_from_row(r))
+            except (json.JSONDecodeError, ValueError, TypeError, KeyError):
+                continue
+        return out
 
     @_threadsafe
     def list_recent(self, limit: int = 10) -> list[Episode]:
@@ -448,7 +454,13 @@ class SQLiteMemoryStore:
             f"SELECT {', '.join(_EPISODE_COLS)} FROM episodic_memories ORDER BY created_at DESC LIMIT ?",
             (max(1, limit),),
         ).fetchall()
-        return [_episode_from_row(r) for r in rows]
+        out: list[Episode] = []
+        for r in rows:
+            try:
+                out.append(_episode_from_row(r))
+            except (json.JSONDecodeError, ValueError, TypeError, KeyError):
+                continue
+        return out
 
     # ---- reflections ----
 

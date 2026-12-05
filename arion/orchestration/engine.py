@@ -24,22 +24,33 @@ Conceptual flow per task:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import os
 import threading as _threading
 from dataclasses import dataclass
 from typing import Any
 
 from arion.capabilities.observations import normalize_observation
+from arion.capabilities.redirects import redirect_authorizer_scope
 from arion.capabilities.registry import (
     CapabilityError,
     CapabilityRegistry,
     VerificationResolutionError,
+    is_explicitly_replay_safe,
     is_mutating,
     resolve_verification_policy,
 )
 from arion.cognition.goals import GoalPlanLineageError
 from arion.state.approvals import ApprovalError, ApprovalRequest, ApprovalStatus, ApprovalStore
 from arion.state.locks import GOAL_RUN_RESOURCE_KIND
+from arion.state.intents import (
+    MutationIntent,
+    MutationIntentError,
+    OUTCOME_FAILED,
+    OUTCOME_RECOVERY,
+    OUTCOME_SUCCEEDED,
+)
 from arion.state.recovery import MutationRecovery, RecoveryError, RecoveryStatus
 from arion.state.scheduler_work import SchedulerStateError, SchedulerWorkStatus
 from arion.intelligence.plan_schema import PlanValidationError
@@ -86,16 +97,39 @@ from arion.state.models import (
     GoalStateError,
     GoalStatus,
     PlanStep,
+    StepOutcome,
     StepStatus,
     VerificationPolicy,
     TASK_TERMINAL_STATUSES,
     Task,
     TaskStateError,
     TaskStatus,
+    classify_step_outcome,
+    is_task_completed,
     new_id,
     utcnow,
 )
 from arion.state.store import DEFAULT_CHECKPOINT_RETENTION, Storage
+
+
+def _observation_is_error_shaped(result: Any) -> bool:
+    """Detect structured error-shaped capability observations (R21-C07)."""
+    if not isinstance(result, dict):
+        return False
+    err = result.get("error")
+    if err is not None and err not in (False, "", 0, [], {}):
+        return True
+    if result.get("ok") is False or result.get("success") is False:
+        return True
+    status = result.get("status")
+    if isinstance(status, int) and not isinstance(status, bool):
+        if status < 200 or status >= 400:
+            return True
+    elif isinstance(status, str) and status.strip().lower() in (
+        "error", "failed", "failure", "denied", "rejected", "timeout", "timed_out"
+    ):
+        return True
+    return False
 
 
 def _iso_plus(iso: str, seconds: float) -> str:
@@ -109,6 +143,23 @@ def _iso_plus(iso: str, seconds: float) -> str:
 
 
 _RECOVERY_PERSISTENCE_MARKER = "mutation recovery persistence failed"
+
+
+class MutationIntentAlreadyJournaled(MutationIntentError):
+    """An intent row for this ``(task, step)`` ALREADY EXISTS.
+
+    Distinct from "the journal could not be written".  A row can only exist
+    because an earlier dispatch of this exact step journaled it - in this
+    process or a previous one - so the mutation MAY ALREADY HAVE BEEN
+    APPLIED and its outcome is uncertain.  Callers must fence the step into
+    recovery; they must never treat it as a clean failure (which would let a
+    goal replan and apply a replay-unsafe side effect a second time).
+
+    The journal contract defines exactly one typed refusal for the recorder:
+    a duplicate row.  Every other recorder failure (I/O, lock, schema) is a
+    different exception type and keeps the "nothing was dispatched, so no
+    side effect exists" classification.
+    """
 
 
 @dataclass
@@ -319,6 +370,13 @@ class ArionEngine:
         """
         if self.recovery_store is None or not goal_id:
             return False
+        lister = getattr(self.recovery_store, "list_recoveries", None)
+        if not callable(lister):
+            # No recovery API: no durable recovery records can exist here.
+            # The dispatch invariant guarantees journaled replay-unsafe
+            # mutations never ran without a usable registry, and crash
+            # residue is fenced at task execution (issue #23 F10).
+            return False
         return any(
             r.status == RecoveryStatus.REQUIRED
             for r in self.recovery_store.list_recoveries(goal_id=goal_id)
@@ -347,7 +405,7 @@ class ArionEngine:
 
     def _reconcile_missing_recovery_records(self, goal_id: str) -> None:
         """Repair a task-only fallback after recovery-table unavailability."""
-        if self.recovery_store is None:
+        if self.recovery_store is None or not self._recovery_mechanism_usable():
             return
         for task in self.storage.list_tasks(status=TaskStatus.FAILED.value):
             if task.goal_id != goal_id:
@@ -374,6 +432,13 @@ class ArionEngine:
         callers that resume a task directly (ADR-040).
         """
         if task.status in TASK_TERMINAL_STATUSES or self.recovery_store is None:
+            return False
+        lister = getattr(self.recovery_store, "list_recoveries", None)
+        if not callable(lister):
+            # No recovery API at all: no durable recovery records can exist
+            # here (the dispatch invariant guarantees journaled replay-unsafe
+            # mutations never ran without a usable registry).  Crash residue
+            # is fenced - fail closed - at the in-doubt mutation fence.
             return False
         try:
             own = [
@@ -410,6 +475,42 @@ class ArionEngine:
         })
         return True
 
+    def _fail_task_unreadable_journal(
+        self, task: Task, candidates: list[PlanStep],
+    ) -> None:
+        """Terminalize a task closed when the mutation journal is UNREADABLE.
+
+        Absent/raising/malformed intent enumeration leaves dispatch state
+        UNKNOWN (issue #23 fourth pass).  The task fails with zero further
+        capability invocations; the journal is left completely untouched -
+        an unreadable journal is never interpreted as "no open intents" and
+        its intents are never silently cleared or settled - and no recovery
+        record is created, because an obligation cannot be grounded in
+        evidence we cannot read.  The replay-unsafe steps' outcomes stay
+        unknown (non-terminal), exactly like
+        ``_fail_in_doubt_without_recovery``.
+        """
+        detail = sanitize_error_text(
+            "mutation journal unreadable: cannot verify dispatch state for "
+            f"replay-unsafe step(s) {sorted(c.index for c in candidates)}; "
+            "failing closed - no capability ran, nothing was replayed, and "
+            "the journal was not modified",
+            max_length=500,
+        )
+        for candidate in candidates:
+            candidate.error = candidate.error or detail
+        task.status = TaskStatus.FAILED
+        task.error = detail
+        task.completed_at = task.completed_at or utcnow()
+        try:
+            self.storage.save_task(task)
+        except TaskStateError:
+            canonical = self.storage.load_task(task.id)
+            canonical.status = TaskStatus.FAILED
+            canonical.error = detail
+            canonical.completed_at = canonical.completed_at or utcnow()
+            self.storage.save_task(canonical)
+
     def _record_recovery_required(self, task: Task, step: PlanStep, spec,
                                   reason: str) -> MutationRecovery | None:
         """Durably commit recovery authority and its failed-task mirror.
@@ -425,6 +526,7 @@ class ArionEngine:
         if step.status != StepStatus.FAILED:
             step.status = StepStatus.FAILED
             step.result = None
+        step.outcome = StepOutcome.IN_DOUBT.value
         step.error = step.error or bounded_reason
         task.status = TaskStatus.FAILED
         task.error = step.error
@@ -512,6 +614,12 @@ class ArionEngine:
                 if canonical is not None:
                     task.__dict__.update(canonical.__dict__)
 
+        # Issue #23 / F10: a durable recovery record IS the settlement of an
+        # uncertain mutation - close the intent row (bookkeeping), linked to
+        # the recovery record's id.
+        self._settle_mutation_intents(
+            task.id, step, OUTCOME_RECOVERY, recovery_id=rec.recovery_id,
+        )
         if created:
             self._emit("recovery.required", task_id=task.id, step_id=_step_id(step),
                        success=False, detail={
@@ -558,6 +666,14 @@ class ArionEngine:
         and the goal may plan again' - it cannot execute a capability, cannot
         grant authorization, cannot reuse or resurrect approvals, and cannot
         erase the mutation-failure history (the record + audit trail persist).
+
+        Fresh-authorization invariant (issue #23): acknowledgement is NOT
+        authorization for the next attempt.  The re-execution is a NEW task
+        that passes through the full live authorization pipeline - a FRESH
+        approval decision is solicited per execution attempt, and a denial
+        is honored (the mutation does not run).  The ack itself solicits no
+        approval and touches no file (regression-tested in
+        ``tests/test_recovery_ack_fresh_authorization.py``).
         """
         if self.recovery_store is None:
             raise RecoveryError("recovery registry is not available on this engine")
@@ -606,6 +722,323 @@ class ArionEngine:
             except Exception:
                 pass
         return self.recovery_store.get_recovery(recovery_id)
+
+    # ---------- durable mutation intents / crash integrity (issue #23 / F10) ----------
+
+    def _recovery_mechanism_usable(self) -> bool:
+        """True when the engine can durably create, enumerate and acknowledge
+        recovery obligations - the mandatory companion of every journaled
+        replay-unsafe mutation (issue #23 F10 recovery capability invariant).
+
+        A usable mechanism must cover the full lifecycle: create the
+        obligation (``create_recovery`` or ``commit_recovery_requirement``),
+        enumerate it (``list_recoveries``), inspect it (``get_recovery``)
+        and acknowledge it (``transition_recovery``).  Anything less cannot
+        fence an in-doubt mutation after a crash - so such a mutation must
+        never be dispatched in the first place.
+        """
+        store = self.recovery_store
+        if store is None:
+            return False
+        can_create = (
+            callable(getattr(store, "create_recovery", None))
+            or callable(getattr(store, "commit_recovery_requirement", None))
+        )
+        return (
+            can_create
+            and callable(getattr(store, "list_recoveries", None))
+            and callable(getattr(store, "get_recovery", None))
+            and callable(getattr(store, "transition_recovery", None))
+        )
+
+    def _persist_mutation_intent(self, task: Task, step: PlanStep, spec) -> None:
+        """Durably journal a replay-unsafe mutation BEFORE dispatch.
+
+        Called immediately before the capability is invoked for a mutating,
+        non-retry-safe action.  Any failure here fails CLOSED: the capability
+        never executes, so no side effect exists and no recovery record is
+        required (same contract as a refused mutation lock).
+
+        Recovery capability invariant (issue #23 F10): a journaled
+        replay-unsafe mutation must NEVER execute unless the engine has a
+        usable recovery mechanism.  A storage configuration that can journal
+        the mutation but cannot record/enumerate/acknowledge its recovery
+        obligation would leave a crash window with NO way to fence the
+        uncertain side effect - dispatch is refused before the journal row
+        and before the capability runs.
+
+        Journal-interface completeness (issue #23 fourth pass): the storage
+        must expose the COMPLETE journal contract - durable recording AND
+        reliable open-intent enumeration AND point-read AND settlement.  A
+        recorder without an enumerator could take this intent and then hide
+        it after a crash (the resume fence reads the JOURNAL, not the
+        registry), so the journal is probed for readability BEFORE the row
+        is written and long before any capability runs.
+        """
+        if not self._recovery_mechanism_usable():
+            raise MutationIntentError(
+                "no usable recovery mechanism (cannot durably create, "
+                "enumerate and acknowledge recovery obligations); "
+                "refusing to dispatch a journaled replay-unsafe mutation"
+            )
+        for name in (
+            "record_mutation_intent",
+            "list_mutation_intents",
+            "get_mutation_intent",
+            "settle_mutation_intent",
+        ):
+            if not callable(getattr(self.storage, name, None)):
+                raise MutationIntentError(
+                    "storage exposes an incomplete mutation-intent journal "
+                    f"interface (missing {name}): refusing to dispatch a "
+                    "journaled replay-unsafe mutation"
+                )
+        if self._journal_open_steps(task) is None:
+            raise MutationIntentError(
+                "mutation-intent journal enumeration is unusable (absent, "
+                "raising, or malformed): refusing to dispatch a journaled "
+                "replay-unsafe mutation"
+            )
+        recorder = self.storage.record_mutation_intent
+        resource = (
+            step.params.get(spec.resource_param)
+            if getattr(spec, "resource_param", None) else None
+        )
+        try:
+            recorder(MutationIntent(
+                intent_id=new_id("intent"),
+                task_id=task.id,
+                step_index=step.index,
+                attempt=step.attempts,
+                capability=step.capability,
+                action=step.action,
+                resource=resource if isinstance(resource, str) else None,
+            ))
+        except MutationIntentError as exc:
+            # The journal refused a SECOND row for this (task, step): an
+            # earlier dispatch already happened, so the outcome is uncertain
+            # (not "nothing happened").  Re-raise as the distinct type the
+            # dispatch path fences into recovery.
+            raise MutationIntentAlreadyJournaled(str(exc)) from exc
+
+    def _settle_mutation_intents(
+        self, task_id: str, step: PlanStep, outcome: str,
+        recovery_id: str | None = None,
+    ) -> None:
+        """Best-effort bookkeeping: close the intent row once the outcome is
+        durable.  The in-doubt fence treats a durable terminal step (or a
+        recovery record) as authoritative settlement regardless of row
+        state, so a failure here is never unsafe - and settlement as
+        'recovery' passes the durable recovery record's id (the store
+        refuses a fake recovery settlement)."""
+        settler = getattr(self.storage, "settle_mutation_intent", None)
+        if not callable(settler):
+            return
+        try:
+            settler(task_id=task_id, step_index=step.index, outcome=outcome,
+                    recovery_id=recovery_id)
+        except Exception:
+            pass
+
+    def _journal_steps(self, task: Task, *, open_only: bool) -> set[int] | None:
+        """Step indexes the journal holds an intent row for.
+
+        ``open_only=True``  -> only in-flight rows (dispatch-state probe).
+        ``open_only=False`` -> every row, settled or not (resume fence).
+
+        Returns ``None`` when the journal cannot be verified: the enumerator
+        is absent, raises, or returns malformed rows.  ``None`` NEVER means
+        "no intents" - an unreadable journal is an UNKNOWN, and an unknown
+        fails closed (issue #23 fourth pass): never replay, never silently
+        clear or settle intents one cannot read.
+        """
+        lister = getattr(self.storage, "list_mutation_intents", None)
+        if not callable(lister):
+            return None
+        try:
+            rows = lister(task_id=task.id, open_only=open_only)
+            if rows is None:
+                return None
+            steps: set[int] = set()
+            for row in rows:
+                index = getattr(row, "step_index", None)
+                if isinstance(index, bool) or not isinstance(index, int):
+                    # Malformed row: the enumerator cannot be trusted.
+                    return None
+                steps.add(index)
+            return steps
+        except Exception:
+            return None
+
+    def _journal_open_steps(self, task: Task) -> set[int] | None:
+        """Step indexes with OPEN (in-flight) mutation intents for the task."""
+        return self._journal_steps(task, open_only=True)
+
+    def _replay_unsafe_unfinished(
+        self, task: Task, step: PlanStep | None = None,
+    ) -> list[PlanStep]:
+        """Replay-unsafe non-terminal steps of the task (or just ``step``)."""
+        candidates = [step] if step is not None else list(task.steps)
+        terminal = (
+            StepStatus.SUCCEEDED, StepStatus.FAILED, StepStatus.SKIPPED
+        )
+        unfinished: list[PlanStep] = []
+        for candidate in candidates:
+            if candidate.status in terminal:
+                continue
+            spec = self.registry.action_spec(
+                candidate.capability, candidate.action
+            )
+            if spec is None:
+                # Unfinished dispatch of an unclassifiable action: replay
+                # safety cannot be proven -> treated as replay-unsafe.
+                unfinished.append(candidate)
+                continue
+            if getattr(spec, "retry_safe", False):
+                continue  # replay after a crash is the declared contract
+            if not is_mutating(spec):
+                continue
+            unfinished.append(candidate)
+        return unfinished
+
+    def _in_doubt_steps(
+        self, task: Task, step: PlanStep | None = None,
+    ) -> list[PlanStep] | None:
+        """Return replay-unsafe steps whose mutation outcome is not durable.
+
+        A journal row for a step that has NO durable terminal outcome means
+        the mutation MAY already have applied:
+
+        * an OPEN (in_flight) row - the process died in the
+          side-effect/persistence window;
+        * a SETTLED row - the journal was closed but the durable step
+          outcome it claims is missing, i.e. the process died between
+          settling the journal and persisting the outcome (the
+          ``_execute_with_retries`` settle runs before the caller's durable
+          save for steps with no lockable resource).  A settlement is only
+          corroborated by a durable terminal step; without one it is an
+          uncorroborated claim, and the outcome is treated as uncertain.
+
+        Both cases fence into recovery instead of replaying.  Before this
+        correction a settled row was read as "nothing in doubt", the step
+        failed as a CLEAN failure on the duplicate-intent refusal, and the
+        goal replanned - applying a replay-unsafe side effect a second time
+        with no operator acknowledgement.
+
+        Retry-safe actions are excluded (replay is their declared
+        contract).  An unreadable journal fails closed - uncertainty about
+        dispatch state fences, never replays.
+
+        Recovery-registry availability is deliberately NOT consulted here
+        (issue #23 F10): an engine that journaled the mutation but has no
+        usable recovery mechanism must still detect the in-doubt step and
+        fail closed - never replay it because the fence cannot record a
+        recovery obligation.
+
+        Returns ``None`` when the journal cannot be enumerated (absent,
+        raising, or malformed enumeration) and at least one replay-unsafe
+        step is unfinished (issue #23 fourth pass).  Dispatch state is then
+        UNKNOWN and the caller must fail closed without replaying or
+        settling anything - a recorder without an enumerator can hide an
+        in-flight intent, so a missing/raising/untrusted enumerator is
+        NEVER read as "no open intents".
+        """
+        unfinished = self._replay_unsafe_unfinished(task, step=step)
+        if not unfinished:
+            return []
+        dispatched = self._journal_steps(task, open_only=False)
+        if dispatched is None:
+            return None
+        return [c for c in unfinished if c.index in dispatched]
+
+    def _fence_task_on_in_doubt_mutation(
+        self, task: Task, step: PlanStep | None = None,
+    ) -> bool:
+        """Fence in-doubt replay-unsafe mutations into recovery (issue #23).
+
+        A hard crash between side effect and outcome persistence leaves the
+        mutation uncertain.  Blind replay could duplicate a non-retry-safe
+        append; instead each in-doubt step gets a durable REQUIRED recovery
+        record and the task fails closed until an operator acknowledges it
+        (ADR-020 semantics).  When NO usable recovery mechanism exists the
+        task still fails closed (``_fail_in_doubt_without_recovery``): the
+        mutation is never replayed and never marked complete.  Returns True
+        when at least one step fenced.  When the journal itself cannot be
+        enumerated the task fails closed WITHOUT touching it (``None``
+        result from ``_in_doubt_steps``): no capability runs, no intent is
+        cleared or settled, and no recovery record is fabricated from
+        evidence we cannot read (issue #23 fourth pass).
+        """
+        if task.status in TASK_TERMINAL_STATUSES:
+            return False
+        in_doubt = self._in_doubt_steps(task, step=step)
+        if in_doubt is None:
+            self._fail_task_unreadable_journal(
+                task, self._replay_unsafe_unfinished(task, step=step),
+            )
+            return True
+        fenced = False
+        for candidate in in_doubt:
+            spec = self.registry.action_spec(
+                candidate.capability, candidate.action
+            )
+            reason = (
+                "in-doubt non-retry-safe mutation after interruption "
+                "(intent journaled, outcome unknown); recovery required "
+                "instead of blind replay"
+            )
+            if not self._recovery_mechanism_usable():
+                self._fail_in_doubt_without_recovery(task, candidate, reason)
+                fenced = True
+                continue
+            rec = self._record_recovery_required(task, candidate, spec, reason)
+            self._settle_mutation_intents(
+                task.id, candidate, OUTCOME_RECOVERY,
+                recovery_id=getattr(rec, "recovery_id", None),
+            )
+            fenced = True
+        return fenced
+
+    def _fail_in_doubt_without_recovery(
+        self, task: Task, step: PlanStep, reason: str,
+    ) -> None:
+        """Terminalize a task closed around an in-doubt mutation that has NO
+        usable recovery mechanism (issue #23 F10).
+
+        Fail closed, with evidence preserved: the task fails terminal (never
+        re-run); the step stays NON-terminal because its outcome is genuinely
+        unknown; the mutation-intent row stays OPEN as durable evidence that
+        the mutation may exist.  Nothing is replayed and the mutation is
+        never marked complete.  The task itself is terminal (ADR-020: never
+        re-run), so if a usable recovery mechanism is configured later the
+        open intent stands as the durable evidence an operator reconciles
+        explicitly - a fresh plan goes through the full live authorization
+        pipeline and carries its own intent.
+        """
+        error = sanitize_error_text(
+            f"recovery required: {reason}; no usable recovery mechanism is "
+            f"configured ({step.capability}.{step.action} step "
+            f"{step.index}), so the mutation is not replayed and not marked "
+            f"complete",
+            max_length=500,
+        )
+        step.outcome = StepOutcome.IN_DOUBT.value
+        step.error = step.error or error
+        task.status = TaskStatus.FAILED
+        task.error = error
+        task.completed_at = task.completed_at or utcnow()
+        try:
+            self.storage.save_task(task)
+        except TaskStateError:
+            canonical = self.storage.load_task(task.id)
+            if canonical is not None:
+                task.__dict__.update(canonical.__dict__)
+        self._emit("task.failed", task_id=task.id, detail={
+            "step_index": step.index,
+            "error": error,
+            "recovery_required": True,
+        })
+        self._record_memory(task)
 
     # ---------- per-goal run ownership (ADR-045/052) ----------
 
@@ -1341,6 +1774,7 @@ class ArionEngine:
         )
         if decision.outcome == PolicyOutcome.DENY:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = present_resource_reason(
                 decision.reason, request.resource_kind, request.resource
             )
@@ -1388,6 +1822,27 @@ class ArionEngine:
             retry_safe=spec.retry_safe,
             resources=resolved,
         )
+
+    def _redirect_authorizer(self):
+        """Per-hop policy check for redirect-following capabilities (F08).
+
+        Returns callable(initial_url, target_url) -> bool.  The LIVE policy's
+        'url' boundary decides; a policy that exposes no such boundary, a
+        boundary without `allows`, or a boundary that raises all fail closed
+        (the hop is refused).
+        """
+        def authorize(initial: str, target: str) -> bool:
+            boundaries = getattr(self.policy, "boundaries", None)
+            boundary = boundaries.get("url") if isinstance(boundaries, dict) else None
+            allows = getattr(boundary, "allows", None)
+            if not callable(allows):
+                return False
+            try:
+                return bool(allows(target))
+            except Exception:
+                return False
+
+        return authorize
 
     def _release_mutation_lock(self, lock, task: Task, step: PlanStep) -> None:
         """Release the advisory lock after the mutation window (idempotent).
@@ -1755,8 +2210,18 @@ class ArionEngine:
             if not self._goal_run_lease_current(
                     goal_id, goal_run_claim, "post-evaluation"):
                 return gm.get_goal(goal_id)
+            if not self._clear_stale_blockers(goal_id, gm, result):
+                return gm.get_goal(goal_id)
             action = result.next_action
             if action in ("none", "paused"):
+                return gm.get_goal(goal_id)
+            if action == "skipped_work":
+                # F03: required steps of the latest plan were skipped (memory
+                # guidance) and never succeeded.  Stop cleanly and durably
+                # BLOCK the goal with an explainable blocker - a skipped step
+                # is avoided work, never completed work, and replanning in a
+                # loop would only skip it again.
+                self._block_on_skipped_work(goal_id, gm, result)
                 return gm.get_goal(goal_id)
             if action == "await_approval":
                 # approval-pending: stop cleanly; never spin on the awaiting
@@ -1777,11 +2242,14 @@ class ArionEngine:
                         pending = self._run_task_owned(
                             pending.id, goal_run_claim=goal_run_claim
                         )
-                        if pending.status in (
+                        if (pending.status in (
                                 TaskStatus.FAILED,
                                 TaskStatus.AWAITING_APPROVAL,
                                 TaskStatus.RUNNING,
-                        ):
+                        ) and not (
+                                pending.status == TaskStatus.FAILED
+                                and pending.error == "required step(s) skipped (not executed)"
+                        )):
                             return gm.get_goal(goal_id)
                         continue
                     continue
@@ -1879,9 +2347,11 @@ class ArionEngine:
                     task = self._run_task_owned(
                         task.id, goal_run_claim=goal_run_claim
                     )
-                    if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
+                    if (task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
+                           TaskStatus.RUNNING)  # RUNNING = clean stop
                            # (cross-process capacity exhausted)
+                           and not (task.status == TaskStatus.FAILED
+                                    and task.error == "required step(s) skipped (not executed)")):
                         return gm.get_goal(goal_id)  # caller decides next step
                 continue
 
@@ -1892,11 +2362,12 @@ class ArionEngine:
                 pending = self._run_task_owned(
                     pending.id, goal_run_claim=goal_run_claim
                 )
-                if pending.status in (
+                if (pending.status in (
                         TaskStatus.FAILED,
                         TaskStatus.AWAITING_APPROVAL,
                         TaskStatus.RUNNING,
-                ):
+                ) and not (pending.status == TaskStatus.FAILED
+                           and pending.error == "required step(s) skipped (not executed)")):
                     return gm.get_goal(goal_id)
                 continue
             if self._block_on_missing_capability(goal_id, gm):
@@ -1912,10 +2383,52 @@ class ArionEngine:
                 task = self._run_task_owned(
                     task.id, goal_run_claim=goal_run_claim
                 )
-                if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
+                if (task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
+                           TaskStatus.RUNNING)  # RUNNING = clean stop
                            # (cross-process capacity exhausted)
+                           and not (task.status == TaskStatus.FAILED
+                                    and task.error == "required step(s) skipped (not executed)")):
                     return gm.get_goal(goal_id)
+
+    def _clear_stale_blockers(self, goal_id: str, gm, result) -> bool:
+        """Drop blocker mirrors the evaluator judged stale (F03).
+
+        A `work_skipped` blocker is a mirror of "the latest plan has required
+        steps that were skipped and never succeeded".  Once that is no longer
+        true the mirror must be removed before any transition, because a
+        BLOCKED goal can only move to ACTIVE/FAILED/CANCELLED.
+
+        Returns False when a mirror could not be removed - the caller then
+        stops cleanly instead of acting on a goal whose durable state it
+        cannot prove.
+        """
+        evidence = result.evidence if isinstance(result.evidence, dict) else {}
+        for key in evidence.get("stale_blockers") or []:
+            try:
+                gm.clear_blocker(goal_id, key, reason="stale_blocker_cleared")
+            except Exception:
+                return False
+        return True
+
+    def _block_on_skipped_work(self, goal_id: str, gm, result) -> bool:
+        """Durably BLOCK a goal whose required plan steps were skipped (F03)."""
+        blocker = None
+        for candidate in (result.blockers or []):
+            if (candidate.get("key") or candidate.get("type")) == "work_skipped":
+                blocker = candidate
+                break
+        if blocker is None:
+            blocker = {
+                "type": "work_skipped",
+                "detail": "required plan steps were skipped and never succeeded",
+            }
+        gm.set_blocked(goal_id, blocker, reason="work_skipped")
+        self._emit("goal.work_skipped", task_id=None, success=False, detail={
+            "goal_id": goal_id,
+            "plan_version": blocker.get("plan_version"),
+            "steps": (blocker.get("steps") or [])[:10],
+        })
+        return True
 
     def _block_on_open_recovery(self, goal_id: str, gm) -> bool:
         """Gate the goal before planning while a mutation recovery is open (ADR-020).
@@ -2097,6 +2610,7 @@ class ArionEngine:
             "depends_on": list(candidate.depends_on),
             "guidance": list(candidate.guidance),
             "skipped_reason": candidate.skipped_reason,
+            "required": bool(getattr(candidate, "required", True)),
             "max_attempts": candidate.max_attempts,
             "planned_status": (
                 StepStatus.SKIPPED.value
@@ -2455,7 +2969,11 @@ class ArionEngine:
             task.status = TaskStatus.RUNNING
         else:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = reason
+            for st in task.steps:
+                if st.index != step.index and st.status in (StepStatus.PENDING, StepStatus.RUNNING):
+                    st.outcome = classify_step_outcome(st, terminal_task=True).value
             task.status = TaskStatus.FAILED
             task.error = reason
             task.completed_at = utcnow()
@@ -2554,7 +3072,11 @@ class ArionEngine:
             self._approval_mirror(task, step, req,
                                   req.decision_actor or "reconciler")
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = reason
+            for st in task.steps:
+                if st.index != step.index and st.status in (StepStatus.PENDING, StepStatus.RUNNING):
+                    st.outcome = classify_step_outcome(st, terminal_task=True).value
             task.status = TaskStatus.FAILED
             task.error = reason
             task.completed_at = utcnow()
@@ -2596,7 +3118,11 @@ class ArionEngine:
         else:
             rec["outcome"] = "denied"
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = "approval denied"
+            for st in task.steps:
+                if st.index != step.index and st.status in (StepStatus.PENDING, StepStatus.RUNNING):
+                    st.outcome = classify_step_outcome(st, terminal_task=True).value
             task.status = TaskStatus.FAILED
             task.error = "approval denied"
             task.completed_at = utcnow()
@@ -2925,6 +3451,20 @@ class ArionEngine:
         if self._fence_task_on_open_recovery(task):
             return task
 
+        # Issue #23 / F10: a journaled mutation intent without a durable
+        # outcome means the side effect may already exist (hard crash in the
+        # side-effect/persistence window).  Fence into recovery - never
+        # blindly replay a non-retry-safe mutation.
+        if self._fence_task_on_in_doubt_mutation(task):
+            return task
+
+        # R22-C08: reconcile any durable RUNNING steps left by a hard crash
+        # before entering the dispatch loop. Retry-safe read-only steps are
+        # cleanly re-queued to PENDING (bounded to prevent crash loops);
+        # non-retry-safe or mutating steps fail closed as IN_DOUBT/recovery.
+        if self._recover_abandoned_running_steps(task):
+            return self.storage.load_task(task.id) or task
+
         if not task.steps:
             task = self._plan(task, goal_run_claim=goal_run_claim)
             if self._goal_is_paused(task):
@@ -2990,25 +3530,14 @@ class ArionEngine:
                 return task
             if self._fence_task_on_open_recovery(task):
                 return task
+            if self._fence_task_on_in_doubt_mutation(task):
+                return task
 
             pending = [i for i, st in enumerate(task.steps) if st.status == StepStatus.PENDING]
             if not pending:
-                if self._observe_goal_pause(task):
-                    return self.storage.load_task(task.id) or task
-                if not self._goal_run_allows_task(
-                        task, goal_run_claim, "task completion"):
-                    return self.storage.load_task(task.id) or task
-                # every step handled -> terminal COMPLETED (existing semantics)
-                skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-                task.status = TaskStatus.COMPLETED
-                task.completed_at = utcnow()
-                self.storage.save_task(task)
-                self._checkpoint(task, reason="task completed")
-                self._emit("task.completed", task_id=task.id,
-                           detail={"steps": len(task.steps), "skipped_steps": skipped})
-                self._record_memory(task)
-                self._cancel_waiters_for_task(task)
-                return task
+                return self._finalize_task_no_pending(
+                    task, goal_run_claim=goal_run_claim, shared=False
+                )
 
             cursor = min(pending)
             task.current_step = cursor
@@ -3098,17 +3627,29 @@ class ArionEngine:
                 self.storage.save_task(task)
                 self._checkpoint(task, reason="awaiting approval")
                 return task
-            if cstep.status == StepStatus.FAILED or any(
-                    task.steps[i].status == StepStatus.FAILED for i in dispatch):
-                failed_step = next((task.steps[i] for i in dispatch
-                                    if task.steps[i].status == StepStatus.FAILED), cstep)
+            fatal_step = next(
+                (
+                    st for st in (
+                        [task.steps[i] for i in dispatch]
+                        + ([cstep] if cstep.index not in dispatch else [])
+                    )
+                    if st.status == StepStatus.FAILED and (
+                        (getattr(st, "required", True) and not getattr(st, "optional", False))
+                        or classify_step_outcome(st, terminal_task=True) == StepOutcome.IN_DOUBT
+                    )
+                ),
+                None,
+            )
+            if fatal_step is not None:
+                for st in task.steps:
+                    st.outcome = classify_step_outcome(st, terminal_task=True).value
                 task.status = TaskStatus.FAILED
-                task.error = failed_step.error or "step failed"
+                task.error = fatal_step.error or "step failed"
                 task.completed_at = utcnow()
                 self.storage.save_task(task)
                 self._cancel_waiters_for_task(task)
                 self._emit("task.failed", task_id=task.id,
-                           detail={"step_index": failed_step.index, "error": task.error})
+                           detail={"step_index": fatal_step.index, "error": task.error})
                 self._record_memory(task)
                 return task
             self._checkpoint(task, reason="step completed")
@@ -3237,6 +3778,12 @@ class ArionEngine:
                 if self._fence_task_on_open_recovery(task):
                     results[tid] = task
                     continue
+                if self._fence_task_on_in_doubt_mutation(task):
+                    results[tid] = task
+                    continue
+                if round_no == 1 and self._recover_abandoned_running_steps(task):
+                    results[tid] = self.storage.load_task(task.id) or task
+                    continue
                 if not task.steps:
                     task = self._plan(
                         task, goal_run_claim=goal_run_claim
@@ -3355,10 +3902,21 @@ class ArionEngine:
                     self._checkpoint(task, reason="awaiting approval")
                     results[tid] = task
                     continue
-                failed_indices = [i for i in info["candidates"] + info["parked"]
-                                  if task.steps[i].status == StepStatus.FAILED]
-                if cstep.status == StepStatus.FAILED or failed_indices:
+                failed_indices = [
+                    i for i in info["candidates"] + info["parked"]
+                    if task.steps[i].status == StepStatus.FAILED and (
+                        (getattr(task.steps[i], "required", True) and not getattr(task.steps[i], "optional", False))
+                        or classify_step_outcome(task.steps[i], terminal_task=True) == StepOutcome.IN_DOUBT
+                    )
+                ]
+                cstep_fatal = cstep.status == StepStatus.FAILED and (
+                    (getattr(cstep, "required", True) and not getattr(cstep, "optional", False))
+                    or classify_step_outcome(cstep, terminal_task=True) == StepOutcome.IN_DOUBT
+                )
+                if cstep_fatal or failed_indices:
                     failed_step = task.steps[failed_indices[0]] if failed_indices else cstep
+                    for st in task.steps:
+                        st.outcome = classify_step_outcome(st, terminal_task=True).value
                     task.status = TaskStatus.FAILED
                     task.error = failed_step.error or "step failed"
                     task.completed_at = utcnow()
@@ -3635,29 +4193,204 @@ class ArionEngine:
         except Exception:
             pass
 
+    def _recover_abandoned_running_steps(self, task: Task) -> bool:
+        """Reconcile durable StepStatus.RUNNING steps after an interruption (R22-C08 / R3-G06).
+
+        Only steps whose ActionSpec EXPLICITLY declares
+        ``retry_safe=True``, ``idempotent=True``, and
+        ``side_effects in {"none", "read_only"}`` may be returned to PENDING.
+        Undeclared, non-retry-safe, non-idempotent, mutating, or unknown
+        actions fail closed as IN_DOUBT with a durable recovery record and
+        ``step.recovered`` audit event.
+        """
+        running_steps = [st for st in task.steps if st.status == StepStatus.RUNNING]
+        if not running_steps:
+            return False
+
+        fenced = False
+        changed = False
+        fence_reason = None
+        fence_step = None
+        for st in running_steps:
+            spec = self.registry.action_spec(st.capability, st.action)
+            prior_requeues = sum(
+                1 for g in (st.guidance or [])
+                if isinstance(g, dict) and g.get("kind") == "crash_recovery_requeue"
+            )
+            retryable = (
+                spec is not None
+                and is_explicitly_replay_safe(spec)
+                and prior_requeues < 2
+            )
+            if retryable:
+                st.status = StepStatus.PENDING
+                st.outcome = None
+                st.result = None
+                st.error = None
+                interrupted_attempts = st.attempts
+                st.attempts = max(0, st.attempts - 1)
+                st.guidance.append({
+                    "kind": "crash_recovery_requeue",
+                    "previous_status": "running",
+                    "prior_requeues": prior_requeues,
+                    "attempts_refunded": interrupted_attempts - st.attempts,
+                })
+                changed = True
+                self._emit(
+                    "step.recovered",
+                    task_id=task.id,
+                    step_id=_step_id(st),
+                    detail={
+                        "step_index": st.index,
+                        "decision": "retry",
+                        "action": f"{st.capability}.{st.action}",
+                        "retry_safe": True,
+                        "attempts": st.attempts,
+                    },
+                )
+                self._emit(
+                    "task.resumed",
+                    task_id=task.id,
+                    step_id=_step_id(st),
+                    detail={
+                        "step_index": st.index,
+                        "recovered_to_pending": True,
+                        "prior_requeues": prior_requeues,
+                    },
+                )
+            else:
+                st.status = StepStatus.FAILED
+                st.outcome = StepOutcome.IN_DOUBT.value
+                st.result = None
+                if prior_requeues >= 2:
+                    st.error = "in doubt: step interrupted repeatedly while running; crash loop fenced; recovery required"
+                else:
+                    st.error = (
+                        st.error
+                        or "in doubt: step interrupted while running without explicit retry-safe/idempotent declaration; recovery required"
+                    )
+                self._emit(
+                    "step.recovered",
+                    task_id=task.id,
+                    step_id=_step_id(st),
+                    success=False,
+                    detail={
+                        "step_index": st.index,
+                        "decision": "in_doubt",
+                        "action": f"{st.capability}.{st.action}",
+                        "retry_safe": False,
+                        "reason": "crash_loop" if prior_requeues >= 2 else "unknown or non-idempotent effect",
+                    },
+                )
+                if self._recovery_mechanism_usable():
+                    self._record_recovery_required(task, st, spec, st.error)
+                fenced = True
+                changed = True
+                fence_step = fence_step or st
+                fence_reason = fence_reason or st.error
+
+        if fenced:
+            for st in task.steps:
+                if st.status in (StepStatus.PENDING, StepStatus.RUNNING):
+                    st.outcome = classify_step_outcome(st, terminal_task=True).value
+            task.status = TaskStatus.FAILED
+            task.error = fence_reason or "task interrupted while step running"
+            task.completed_at = task.completed_at or utcnow()
+            canonical = self.storage.load_task(task.id)
+            if canonical is None or canonical.status not in TASK_TERMINAL_STATUSES:
+                self.storage.save_task(task)
+            else:
+                task.__dict__.update(canonical.__dict__)
+            self._cancel_waiters_for_task(task)
+            self._emit("task.failed", task_id=task.id, detail={
+                "step_index": fence_step.index if fence_step is not None else None,
+                "error": task.error,
+                "interrupted_running": True,
+            })
+            self._record_memory(task)
+            return True
+
+        if changed:
+            self.storage.save_task(task)
+            self._checkpoint(task, reason="recovered running step to pending")
+        return False
+
+    def _finalize_task_no_pending(
+        self, task: Task, goal_run_claim=None, *, shared: bool = False
+    ) -> Task:
+        """Authoritative terminal decision when no PENDING steps remain.
+
+        Never marks a task COMPLETED merely because pending is empty: checks
+        pause, ownership, terminal-goal/recovery fences, non-terminal RUNNING
+        steps, explicit required vs optional step execution, and verification.
+        """
+        if not self._goal_run_allows_task(
+                task, goal_run_claim,
+                "shared task completion" if shared else "task completion"):
+            return self.storage.load_task(task.id) or task
+        if shared and self._fail_task_for_terminal_goal(
+                task, phase="shared completion"):
+            return self.storage.load_task(task.id) or task
+        if self._observe_goal_pause(task):
+            return self.storage.load_task(task.id) or task
+        if shared and self._fence_task_on_open_recovery(task):
+            return self.storage.load_task(task.id) or task
+
+        open_rec = 0
+        lister = getattr(self.recovery_store, "list_recoveries", None) if self.recovery_store is not None else None
+        if callable(lister):
+            try:
+                open_rec = sum(
+                    1 for r in lister(task.goal_id or None)
+                    if r.task_id == task.id and r.status == RecoveryStatus.REQUIRED
+                )
+            except Exception:
+                open_rec = 1  # fail closed if recovery store cannot be checked
+
+        ok, reason = is_task_completed(task, open_recoveries=open_rec)
+        for st in task.steps:
+            st.outcome = classify_step_outcome(st, terminal_task=True).value
+
+        if ok:
+            skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
+            task.status = TaskStatus.COMPLETED
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            self._checkpoint(task, reason="task completed")
+            self._emit("task.completed", task_id=task.id,
+                       detail={"steps": len(task.steps), "skipped_steps": skipped})
+            self._record_memory(task)
+            self._cancel_waiters_for_task(task)
+            return task
+
+        skipped_required = any(
+            st.status == StepStatus.SKIPPED and getattr(st, "required", True)
+            for st in task.steps
+        )
+        all_exec_or_skipped = all(
+            st.status in (StepStatus.SUCCEEDED, StepStatus.SKIPPED)
+            for st in task.steps
+        )
+        task.status = TaskStatus.FAILED
+        if skipped_required and all_exec_or_skipped and not open_rec:
+            task.error = "required step(s) skipped (not executed)"
+        else:
+            task.error = reason or "task did not complete required verified work"
+        task.completed_at = utcnow()
+        self.storage.save_task(task)
+        self._cancel_waiters_for_task(task)
+        self._emit("task.failed", task_id=task.id, detail={
+            "error": task.error,
+            "reason": reason,
+        })
+        self._record_memory(task)
+        return task
+
     def _complete_task_shared(
         self, task: Task, goal_run_claim=None
     ) -> None:
-        """Terminal COMPLETED handling shared by the multi-task driver."""
-        if not self._goal_run_allows_task(
-                task, goal_run_claim, "shared task completion"):
-            return
-        if self._fail_task_for_terminal_goal(
-                task, phase="shared completion"):
-            return
-        if self._observe_goal_pause(task):
-            return
-        if self._fence_task_on_open_recovery(task):
-            return
-        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-        task.status = TaskStatus.COMPLETED
-        task.completed_at = utcnow()
-        self.storage.save_task(task)
-        self._checkpoint(task, reason="task completed")
-        self._emit("task.completed", task_id=task.id,
-                   detail={"steps": len(task.steps), "skipped_steps": skipped})
-        self._record_memory(task)
-        self._cancel_waiters_for_task(task)
+        """Terminal handling shared by the multi-task driver."""
+        self._finalize_task_no_pending(task, goal_run_claim=goal_run_claim, shared=True)
 
     def run_goals(self, goal_ids: list[str], max_replans: int = 5) -> dict[str, Goal]:
         """Drive only goals whose durable run lease this engine owns."""
@@ -3736,6 +4469,15 @@ class ArionEngine:
                     results[gid] = gm.get_goal(gid)
                     continue
                 action = result.next_action
+                if not self._clear_stale_blockers(gid, gm, result):
+                    results[gid] = gm.get_goal(gid)
+                    continue
+                if action == "skipped_work":
+                    # F03 (shared loop): skipped required work blocks the goal
+                    # durably; it consumes no worker and is never completed.
+                    self._block_on_skipped_work(gid, gm, result)
+                    results[gid] = gm.get_goal(gid)
+                    continue
                 if action == "complete":
                     if not self._goal_run_lease_current(
                             gid, goal_run_claim, "shared goal completion"):
@@ -3887,6 +4629,7 @@ class ArionEngine:
                 "action": step.action,
                 "scope": step.scope,
                 "status": step.status.value,
+                "required": bool(getattr(step, "required", True)),
                 "param_keys": sorted(step.params),
                 "verification": {
                     "policy": step.verification.policy,
@@ -4272,14 +5015,24 @@ class ArionEngine:
                         StepStatus.SKIPPED,
                     )):
                 try:
-                    durable = self.storage.load_task(task.id)
-                    if (durable is None
-                            or durable.status not in TASK_TERMINAL_STATUSES):
-                        self.storage.save_task(task)
-                    else:
-                        task.__dict__.update(durable.__dict__)
+                    with self._inflight_lock:
+                        durable = self.storage.load_task(task.id)
+                        if (durable is None
+                                or durable.status not in TASK_TERMINAL_STATUSES):
+                            self.storage.save_task(task)
+                        else:
+                            task.__dict__.update(durable.__dict__)
                 except BaseException as exc:
                     persistence_error = exc
+            # Issue #23 / F10: terminal outcome persisted (or adopted) above,
+            # so the mutation-intent journal row can be closed (bookkeeping).
+            if step.status in (
+                    StepStatus.SUCCEEDED, StepStatus.FAILED, StepStatus.SKIPPED):
+                self._settle_mutation_intents(
+                    task.id, step,
+                    OUTCOME_SUCCEEDED if step.status == StepStatus.SUCCEEDED
+                    else OUTCOME_FAILED,
+                )
 
             if work_id is not None and self.scheduler_registry is not None:
                 terminal = (
@@ -4317,6 +5070,12 @@ class ArionEngine:
     ) -> None:
         if not self._goal_run_allows_task(
                 task, goal_run_claim, "capability pipeline"):
+            return
+        # Issue #23 / F10 choke point: NEVER re-dispatch a replay-unsafe
+        # mutation whose journaled intent is unsettled.  A crash between the
+        # side effect and outcome persistence leaves the step in doubt; it
+        # fences into recovery here instead of being replayed blindly.
+        if self._fence_task_on_in_doubt_mutation(task, step=step):
             return
         self._emit(
             "step.started",
@@ -4377,6 +5136,7 @@ class ArionEngine:
 
         if decision.outcome == PolicyOutcome.DENY:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = present_resource_reason(
                 decision.reason, request.resource_kind, request.resource
             )
@@ -4484,6 +5244,7 @@ class ArionEngine:
             return True
         if outcome == ApprovalOutcome.DENIED:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = "approval denied"
             self._append_approval_record(task, step, request, decision, "denied", actor="system")
             self._emit(
@@ -4643,6 +5404,31 @@ class ArionEngine:
             return record
         return None
 
+    @staticmethod
+    def _params_digest(params: dict[str, Any]) -> str:
+        """Stable digest of the COMPLETE parameter set (issue #22 F07).
+
+        An approval authorizes one exact payload, not merely a capability and
+        a resource: a write of "APPROVED_PAYLOAD" must never authorize a write
+        of something else.  Only params the ActionSpec declares
+        security-relevant used to be bound, so `content` could be swapped
+        after approval and the step still resumed as approved.
+
+        The digest is a sha256 over a canonical JSON encoding, so no parameter
+        VALUE (which may be large or sensitive) is persisted in the approval
+        record.  Params that cannot be canonically encoded are UNBOUND: the
+        digest is unique per call, so it can never equal a stored digest and
+        no approval can be reused for them (fail closed).
+        """
+        try:
+            canonical = json.dumps(
+                params, sort_keys=True, separators=(",", ":"),
+                ensure_ascii=True, allow_nan=False,
+            )
+        except (TypeError, ValueError):
+            return f"unbound:{new_id('fp')}"
+        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
     def _authz_fingerprint_base(self, request: AuthorizationRequest) -> dict[str, Any]:
         fp: dict[str, Any] = {
             "capability": request.capability,
@@ -4662,14 +5448,19 @@ class ArionEngine:
         fp["security_relevant_params"] = {
             key: request.params.get(key) for key in srp if key in request.params
         }
+        # F07: bind the approval to the complete payload.  Any change to ANY
+        # parameter - declared security-relevant or not - changes the digest
+        # and forces a FRESH approval.
+        fp["params_digest"] = self._params_digest(request.params)
         return fp
 
     def _authz_fingerprint(self, request: AuthorizationRequest) -> dict[str, Any]:
         """Canonical approval fingerprint without persisting exact resource.
 
-        Exact-change detection uses the stable resource hash. Operational
-        parameters remain excluded unless the ActionSpec marks them security
-        relevant. See ADR-037.
+        Exact-change detection uses the stable resource hash plus a digest of
+        the complete parameter set (F07). No parameter value is persisted;
+        declared security-relevant params are also carried by value because
+        they are non-secret flags by contract. See ADR-037.
         """
         fp = self._authz_fingerprint_base(request)
         presentation = present_resource(request.resource_kind, request.resource)
@@ -4824,6 +5615,16 @@ class ArionEngine:
                 self._release_mutation_lock(lock, task, step)
                 if persistence_error is not None:
                     raise persistence_error
+            # Issue #23 / F10: once the terminal step outcome is durable,
+            # close the mutation-intent journal row (bookkeeping; the fence
+            # treats the durable snapshot as authoritative regardless).
+            if step.status in (
+                    StepStatus.SUCCEEDED, StepStatus.FAILED, StepStatus.SKIPPED):
+                self._settle_mutation_intents(
+                    task.id, step,
+                    OUTCOME_SUCCEEDED if step.status == StepStatus.SUCCEEDED
+                    else OUTCOME_FAILED,
+                )
 
     def _execute_attempts(
         self,
@@ -4847,6 +5648,96 @@ class ArionEngine:
                 return
             step.attempts += 1
             step.status = StepStatus.RUNNING
+            if mutating and not spec.retry_safe:
+                # Issue #23 / F10: durably journal the mutation intent BEFORE
+                # dispatch.  A hard crash after the side effect but before the
+                # outcome is persisted leaves this row open, and the resume
+                # path fences it into recovery instead of replaying blindly.
+                # If the journal cannot be written, the capability NEVER
+                # executes (fail closed) and no side effect exists.
+                try:
+                    self._persist_mutation_intent(task, step, spec)
+                except MutationIntentAlreadyJournaled as exc:
+                    # A row for THIS (task, step) already exists: an earlier
+                    # dispatch happened, so the mutation may already have been
+                    # applied and its outcome is uncertain.  Fence into
+                    # recovery - never a clean failure, which would let the
+                    # goal replan and apply a replay-unsafe side effect again
+                    # without an operator acknowledgement.  The step status is
+                    # left to the fence: REQUIRED recovery terminalizes it;
+                    # the no-recovery path keeps it NON-terminal with the
+                    # intent row open as evidence.
+                    step.result = None
+                    step.error = sanitize_error_text(
+                        "mutation already journaled for this step; outcome "
+                        f"uncertain; recovery required: {exc}",
+                        max_length=500,
+                    )
+                    self._emit(
+                        "mutation.requires_recovery", task_id=task.id,
+                        step_id=_step_id(step), success=False,
+                        detail={"error": step.error,
+                                "attempt": step.attempts},
+                    )
+                    reason = (
+                        "in-doubt non-retry-safe mutation (intent already "
+                        "journaled for this step; outcome unknown); recovery "
+                        "required instead of a clean failure"
+                    )
+                    if self._recovery_mechanism_usable():
+                        self._record_recovery_required(task, step, spec, reason)
+                    else:
+                        self._fail_in_doubt_without_recovery(task, step, reason)
+                    return
+                except Exception as exc:
+                    step.status = StepStatus.FAILED
+                    step.outcome = StepOutcome.FAILED.value
+                    step.result = None
+                    step.error = sanitize_error_text(
+                        f"mutation intent persistence failed closed: {exc}",
+                        max_length=500,
+                    )
+                    self._emit(
+                        "error", task_id=task.id, step_id=_step_id(step),
+                        success=False, detail={"error": step.error},
+                    )
+                    return
+            # R22-C08 / R3-G06: persist a durable dispatch record (step RUNNING)
+            # BEFORE invoking non-retry-safe side effects (or any action that
+            # explicitly declares retry_safe=False), so a crash inside
+            # capability.execute() cannot leave the step PENDING.
+            needs_dispatch_record = (
+                (mutating and not getattr(spec, "retry_safe", False))
+                or (
+                    not getattr(spec, "retry_safe", False)
+                    and "retry_safe" in getattr(spec, "_declared_fields", frozenset())
+                )
+            )
+            if needs_dispatch_record:
+                try:
+                    with self._inflight_lock:
+                        durable = self.storage.load_task(task.id)
+                        if durable is not None and durable.status in TASK_TERMINAL_STATUSES:
+                            task.__dict__.update(durable.__dict__)
+                            return
+                        self.storage.save_task(task)
+                except Exception as exc:
+                    step.status = StepStatus.FAILED
+                    step.outcome = StepOutcome.FAILED.value
+                    step.result = None
+                    step.error = sanitize_error_text(
+                        "dispatch record could not be persisted; refusing to "
+                        f"execute a non-retry-safe action: {exc}",
+                        max_length=500,
+                    )
+                    self._emit(
+                        "error",
+                        task_id=task.id,
+                        step_id=_step_id(step),
+                        success=False,
+                        detail={"error": step.error, "category": "durable_dispatch"},
+                    )
+                    return
             if mutating:
                 self._emit("mutation.attempted", task_id=task.id, step_id=_step_id(step), detail={
                     "capability": getattr(capability, "name", step.capability),
@@ -4856,9 +5747,14 @@ class ArionEngine:
                 })
             try:
                 setattr(step, "_capability_started", True)
-                raw_observation = capability.execute(
-                    step.action, dict(step.params)
-                )
+                # F08: a redirect hop is a new resource the policy never saw.
+                # Bind the per-hop policy check for this invocation so a
+                # redirect-following capability cannot leave the authorized
+                # 'url' boundary.
+                with redirect_authorizer_scope(self._redirect_authorizer()):
+                    raw_observation = capability.execute(
+                        step.action, dict(step.params)
+                    )
                 # ADR-035: verification and persistence receive one detached,
                 # JSON-compatible, finite snapshot. For a non-retry-safe
                 # mutation, a contract failure is handled by the existing
@@ -4871,6 +5767,7 @@ class ArionEngine:
                 # no longer valid. Never retry without reacquiring; fence it as
                 # explicit recovery even when action metadata said retry-safe.
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.IN_DOUBT.value
                 step.result = None
                 step.error = sanitize_error_text(
                     f"mutation lock ownership lost after execution: {exc}",
@@ -4910,6 +5807,11 @@ class ArionEngine:
                 continue
             except Exception as exc:  # unexpected capability/extension failure
                 step.status = StepStatus.FAILED
+                step.outcome = (
+                    StepOutcome.IN_DOUBT.value
+                    if (mutating and not spec.retry_safe)
+                    else StepOutcome.FAILED.value
+                )
                 step.error = sanitize_error_text(
                     f"capability raised unexpected error: {exc!r}",
                     max_length=500,
@@ -4936,6 +5838,7 @@ class ArionEngine:
 
             if self._verify(task, step):
                 step.status = StepStatus.SUCCEEDED
+                step.outcome = StepOutcome.SUCCEEDED.value
                 step.error = None
                 if mutating:
                     self._emit("mutation.succeeded", task_id=task.id, step_id=_step_id(step), detail={
@@ -4988,6 +5891,7 @@ class ArionEngine:
         # unconfirmed.
         recovery_needed = mutating and not spec.retry_safe and (exec_error is not None or verify_failed)
         if recovery_needed:
+            step.outcome = StepOutcome.IN_DOUBT.value
             self._emit("mutation.requires_recovery", task_id=task.id,
                        step_id=_step_id(step), success=False,
                        detail={"error": step.error, "attempt": step.attempts})
@@ -4996,6 +5900,10 @@ class ArionEngine:
             # an explicit recovery transition. This is a gate, NOT an
             # authorization - every new mutation still needs its own approval.
             self._record_recovery_required(task, step, spec, step.error)
+        elif verify_failed and (step.verification is None or not step.verification.policy):
+            step.outcome = StepOutcome.UNVERIFIABLE.value
+        else:
+            step.outcome = StepOutcome.FAILED.value
 
     def _normalize_step_verification(
         self, task: Task, step: PlanStep, spec
@@ -5023,6 +5931,7 @@ class ArionEngine:
             # A mutating action with no usable verification policy is refused
             # BEFORE authorization and execution - the mutation never happens.
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.UNVERIFIABLE.value
             step.error = sanitize_error_text(str(exc), max_length=500)
             self._emit(
                 "verification.refused",
@@ -5068,16 +5977,49 @@ class ArionEngine:
         return True
 
     def _verify(self, task: Task, step: PlanStep) -> bool:
-        policy = step.verification.policy
-        result = step.result or {}
-        if policy == "non_empty":
-            ok = bool(result)
-            detail = {"policy": policy, "result": result is not None}
+        policy = step.verification.policy if step.verification else None
+        result = step.result if isinstance(step.result, dict) else (step.result or {})
+        res_dict = result if isinstance(result, dict) else {}
+        if not isinstance(policy, str) or not policy:
+            ok = False
+            detail = {"policy": policy, "error": "missing verification policy"}
+        elif policy == "non_empty":
+            ok = bool(result) and not _observation_is_error_shaped(result)
+            detail = {
+                "policy": policy,
+                "result": step.result is not None,
+                "error_shaped": _observation_is_error_shaped(result),
+            }
         elif policy == "schema_keys":
-            keys = step.verification.args.get("keys", [])
-            missing = [k for k in keys if k not in result]
-            ok = not missing
-            detail = {"policy": policy, "missing": missing}
+            args = step.verification.args if step.verification else {}
+            keys = args.get("keys") if isinstance(args, dict) else None
+            if (
+                not isinstance(keys, (list, tuple))
+                or len(keys) == 0
+                or not all(isinstance(k, str) and bool(k.strip()) for k in keys)
+            ):
+                ok = False
+                detail = {"policy": policy, "error": "schema_keys requires non-empty string keys"}
+            elif _observation_is_error_shaped(result):
+                ok = False
+                detail = {"policy": policy, "error_shaped": True}
+            else:
+                missing = [k for k in keys if k not in res_dict]
+                ok = not missing
+                detail = {"policy": policy, "missing": missing}
+        elif policy == "http_status_ok":
+            # F04: the fetch succeeded only if the response status is inside
+            # the accepted range (registry default: 2xx).  A 4xx/5xx answer
+            # is a parsed response, not a successful fetch.
+            status = res_dict.get("status")
+            low = step.verification.args.get("min", 200)
+            high = step.verification.args.get("max", 299)
+            ok = (
+                isinstance(status, int) and not isinstance(status, bool)
+                and isinstance(low, int) and isinstance(high, int)
+                and low <= status <= high
+            )
+            detail = {"policy": policy, "status": status, "min": low, "max": high}
         elif policy == "write_verified":
             # ADR-019: confirm the intended postcondition WITHOUT another
             # mutation - the capability reported the exact byte size of the
@@ -5087,32 +6029,36 @@ class ArionEngine:
             content = step.params.get("content")
             if isinstance(content, str):
                 expected = len(content.encode("utf-8"))
-            ok = bool(result.get("written")) and isinstance(result.get("size"), int) and \
-                result["size"] == expected
+            ok = bool(res_dict.get("written")) and isinstance(res_dict.get("size"), int) and \
+                res_dict["size"] == expected
             detail = {"policy": policy, "expected_size": expected,
-                      "reported_size": result.get("size")}
+                      "reported_size": res_dict.get("size")}
         elif policy == "append_verified":
             # ADR-020: confirm the intended postcondition WITHOUT another
             # mutation - prior_size + exactly the appended bytes must equal the
             # reported new size, and the appended bytes must match the planned
             # content length. Deterministic, no filesystem re-check needed.
+            # NOTE (issue #23 F10): this is a size-arithmetic postcondition
+            # ONLY - it is NOT an independent duplicate-execution detector.
+            # Duplicate prevention is the mutation-intent journal plus the
+            # in-doubt fence (see ADR-064).
             expected = None
             content = step.params.get("content")
             if isinstance(content, str):
                 expected = len(content.encode("utf-8"))
-            prior = result.get("prior_size")
-            appended = result.get("appended_bytes")
+            prior = res_dict.get("prior_size")
+            appended = res_dict.get("appended_bytes")
             ok = (
-                bool(result.get("appended"))
+                bool(res_dict.get("appended"))
                 and isinstance(prior, int)
                 and isinstance(appended, int)
-                and isinstance(result.get("size"), int)
+                and isinstance(res_dict.get("size"), int)
                 and appended == expected
-                and result["size"] == prior + appended
+                and res_dict["size"] == prior + appended
             )
             detail = {"policy": policy, "expected_appended": expected,
                       "reported_appended": appended, "prior_size": prior,
-                      "reported_size": result.get("size")}
+                      "reported_size": res_dict.get("size")}
         else:
             ok = False
             detail = {"policy": policy, "error": "unknown verification policy"}
@@ -5254,7 +6200,7 @@ class ArionEngine:
             # layer (ADR-015 addendum Phase B). It can never authorize.
             if self.strategy_selector is not None:
                 try:
-                    beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else []
+                    beliefs = self.cognition.snapshot(limit_beliefs=100).beliefs if self.cognition else []
                     env_state = self.world_monitor.current_state() if self.world_monitor else {}
                     previous_strategies: list[str] = []
                     if self.goal_manager is not None and task.goal_id:

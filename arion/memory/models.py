@@ -21,6 +21,12 @@ from arion.state.models import new_id, utcnow
 
 # Outcome vocabulary for episodes.
 EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered")
+# Failure categories that mean "the planned work did not happen / was never
+# established" - NOT "the resource was tried and failed". A step that was
+# skipped (memory guidance avoided it) or that reported success with no
+# verification policy proves nothing about the resource, so an episode made
+# only of these can never be a success and must never teach `avoid`/`prefer`.
+NON_EXECUTION_FAILURE_CATEGORIES = ("skipped_work", "unverified")
 # Learning lifecycle states (ADR-013 addendum): recorded -> reflected ->
 # consolidated. "recorded" is the retryable state (a crash mid-learning
 # leaves the episode recorded; the catch-up pass resumes from there).
@@ -47,6 +53,7 @@ class Episode:
     importance: float = 0.5                                          # 0..1 salience
     reflection_id: str | None = None
     lifecycle: str = "recorded"                                      # learning lifecycle state
+    achievement: str | None = None
     created_at: str = field(default_factory=utcnow)
     updated_at: str = field(default_factory=utcnow)
 
@@ -80,6 +87,7 @@ class Episode:
             "importance": self.importance,
             "reflection_id": self.reflection_id,
             "lifecycle": self.lifecycle,
+            "achievement": self.achievement,
             "created_at": self.created_at,
             "updated_at": self.updated_at,
         }
@@ -103,6 +111,7 @@ class Episode:
             importance=float(d.get("importance", 0.5)),
             reflection_id=d.get("reflection_id"),
             lifecycle=d.get("lifecycle", "recorded"),
+            achievement=d.get("achievement"),
             created_at=d.get("created_at", utcnow()),
             updated_at=d.get("updated_at", utcnow()),
         )

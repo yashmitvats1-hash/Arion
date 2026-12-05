@@ -149,6 +149,24 @@ def _threadsafe(method):
     return wrapper
 
 
+def _semantic_subject_prefix(statement: str) -> str | None:
+    """Return the canonical '{cap}/{act} on {resource!r} ' subject prefix
+    for polarity-carrying semantic beliefs so contradictory active beliefs
+    about the same resource supersede one another cleanly."""
+    for suffix in (" is achievable", " is not permitted by current policy"):
+        if statement.endswith(suffix):
+            return statement[: -len(suffix)] + " "
+    marker = " failed ("
+    idx = statement.rfind(marker)
+    if idx > 0 and statement.endswith(")"):
+        return statement[:idx] + " "
+    return None
+
+
+def _like_escape(prefix: str) -> str:
+    return prefix.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 class SQLiteCognitiveStore:
     """Durable SQLite cognitive state (beliefs, preferences, environment facts)."""
 
@@ -290,20 +308,48 @@ class SQLiteCognitiveStore:
             max_version = max((b.version for b in lineage), default=0)
 
             now = utcnow()
+            subject_prefix = (
+                _semantic_subject_prefix(belief.statement)
+                if belief.category == "semantic" else None
+            )
+            subject_superseded_ids: list[str] = []
+            subject_max_version = max_version
+            if subject_prefix is not None:
+                subject_rows = self._conn.execute(
+                    "SELECT " + ", ".join(_BELIEF_COLS)
+                    + " FROM beliefs WHERE category=? AND statement LIKE ? ESCAPE '\\' AND statement<>?",
+                    (belief.category, _like_escape(subject_prefix) + "%", belief.statement),
+                ).fetchall()
+                subject_beliefs = [_belief_from_row(r) for r in subject_rows]
+                subject_max_version = max(
+                    [max_version, *(b.version for b in subject_beliefs)],
+                    default=0,
+                )
+            else:
+                subject_beliefs = []
+
             if active:
                 canonical = max(active, key=lambda b: (b.confidence, b.created_at, b.belief_id))
                 if canonical.confidence >= float(belief.confidence):
-                    # Adopt: equal/higher active revision already canonical.
+                    # Even when adopting canonical, ensure any contradictory
+                    # opposite-polarity active rows for the same subject stay superseded.
+                    for opp in subject_beliefs:
+                        if opp.superseded_at is None:
+                            self._conn.execute(
+                                "UPDATE beliefs SET superseded_at=?, updated_at=? WHERE belief_id=?",
+                                (now, now, opp.belief_id),
+                            )
+                            subject_superseded_ids.append(opp.belief_id)
                     self._conn.commit()
                     return BeliefPersistResult(belief=canonical, created=False,
-                                              superseded_ids=())
+                                              superseded_ids=tuple(subject_superseded_ids))
                 # Strictly higher confidence: supersede ALL currently-active
                 # rows in the lineage FIRST (so the partial UNIQUE INDEX on
                 # active (category, statement) is satisfied when the new
                 # revision is inserted), then insert the new active revision
                 # at the next monotonic version. Normally exactly one prior
                 # is active; the loop also heals any pre-backstop duplicate.
-                new_version = max_version + 1
+                new_version = subject_max_version + 1
                 belief.version = new_version
                 belief.superseded_at = None
                 belief.created_at = belief.created_at or now
@@ -316,6 +362,13 @@ class SQLiteCognitiveStore:
                         (now, now, prior.belief_id),
                     )
                     superseded_ids.append(prior.belief_id)
+                for opp in subject_beliefs:
+                    if opp.superseded_at is None:
+                        self._conn.execute(
+                            "UPDATE beliefs SET superseded_at=?, updated_at=? WHERE belief_id=?",
+                            (now, now, opp.belief_id),
+                        )
+                        superseded_ids.append(opp.belief_id)
                 try:
                     self._conn.execute(
                         "INSERT INTO beliefs "
@@ -365,11 +418,18 @@ class SQLiteCognitiveStore:
             # No active revision. A superseded-only lineage (e.g. pruned
             # history where the active row was deleted) keeps appending at
             # the next version; a fresh lineage starts at version 1.
-            new_version = max_version + 1
+            new_version = subject_max_version + 1
             belief.version = new_version
             belief.superseded_at = None
             belief.created_at = belief.created_at or now
             belief.updated_at = now
+            for opp in subject_beliefs:
+                if opp.superseded_at is None:
+                    self._conn.execute(
+                        "UPDATE beliefs SET superseded_at=?, updated_at=? WHERE belief_id=?",
+                        (now, now, opp.belief_id),
+                    )
+                    subject_superseded_ids.append(opp.belief_id)
             try:
                 self._conn.execute(
                     "INSERT INTO beliefs "
@@ -396,7 +456,7 @@ class SQLiteCognitiveStore:
                 return self.persist_belief(belief, _attempt=_attempt + 1)
             self._conn.commit()
             return BeliefPersistResult(belief=belief, created=True,
-                                      superseded_ids=())
+                                      superseded_ids=tuple(subject_superseded_ids))
         except sqlite3.Error:
             self._conn.rollback()
             raise

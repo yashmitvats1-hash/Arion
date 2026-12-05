@@ -14,27 +14,109 @@ from __future__ import annotations
 
 from typing import Any
 
-from arion.memory.models import Episode, EPISODE_OUTCOMES
+from arion.capabilities.registry import KNOWN_VERIFICATION_POLICIES
+from arion.memory.models import Episode, EPISODE_OUTCOMES, NON_EXECUTION_FAILURE_CATEGORIES
+from arion.memory.promotion import episode_achievement
 from arion.observability.events import AuditEvent
 from arion.resource_identifiers import present_resource
-from arion.state.models import PlanStep, StepStatus, Task, TaskStatus, new_id, utcnow
+from arion.state.models import (
+    Achievement,
+    PlanStep,
+    StepOutcome,
+    StepStatus,
+    Task,
+    TaskStatus,
+    classify_step_outcome,
+    is_task_completed,
+    new_id,
+    utcnow,
+)
+from arion.state.outcomes import evaluate_completion, step_outcome as canonical_step_outcome
 
-_DENY_MARKERS = ("not permitted", "outside boundary", "no resource boundary", "approval denied",
-                 "explicitly denied", "fail closed")
+
+def skipped_steps_of(task: Task) -> list[int]:
+    """Indices of steps that were deliberately NOT executed."""
+    return [s.index for s in task.steps if s.status == StepStatus.SKIPPED]
+
+
+def unverifiable_steps_of(task: Task) -> list[int]:
+    """Indices of steps that reported success or non-terminal status without verification."""
+    return [
+        s.index for s in task.steps
+        if (
+            s.status == StepStatus.SUCCEEDED
+            and (
+                getattr(s, "verification_absent", False)
+                or s.verification is None
+                or not s.verification.policy
+                or getattr(s, "outcome", None) == StepOutcome.UNVERIFIABLE.value
+            )
+        )
+        or s.status in (StepStatus.PENDING, StepStatus.RUNNING)
+    ]
+
+
+def is_episode_verified_success(episode: Episode) -> bool:
+    """Re-validate an episode (including legacy stored rows) before allowing
+    it to promote positive guidance, achievability beliefs, or verified strategies.
+    """
+    if episode.outcome == "completed":
+        return episode_achievement(episode) is Achievement.ACHIEVED
+    if episode.outcome != "recovered":
+        return False
+    v = episode.verification or {}
+    optional_indices = {
+        s.get("index")
+        for s in (episode.plan_summary or [])
+        if isinstance(s, dict) and not bool(s.get("required", True))
+    }
+    failed_indices = [idx for idx in (v.get("failed") or []) if idx not in optional_indices]
+    if failed_indices or v.get("unverifiable") or v.get("non_terminal") or v.get("skipped_required"):
+        return False
+    passed = list(v.get("passed") or [])
+    if not passed:
+        return False
+    policies = v.get("policies")
+    if isinstance(policies, dict):
+        for idx in passed:
+            pol = policies.get(str(idx))
+            if pol is None:
+                pol = policies.get(idx)
+            if not isinstance(pol, str) or pol not in KNOWN_VERIFICATION_POLICIES:
+                return False
+    if episode.plan_summary:
+        has_succeeded = False
+        for s in episode.plan_summary:
+            st = s.get("status")
+            req = bool(s.get("required", True))
+            if st == "succeeded":
+                if req:
+                    has_succeeded = True
+            elif st in ("skipped", "failed"):
+                if req:
+                    return False
+            else:
+                return False
+        if not has_succeeded:
+            return False
+    return True
 
 
 def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> str:
     """completed | failed | denied | recovered
 
-    'recovered' requires a genuine mid-execution resume: a task.resumed event
-    whose checkpoint had begun executing steps (mid_execution=True). A
-    plan-only checkpoint (the normal start-of-run boundary) is NOT an
-    interruption - resuming from it is a plain completed run, so successful
-    tasks still yield 'completed' episodes (and prefer guidance).
+    A task yields 'completed' or 'recovered' ONLY when the authoritative
+    completion predicate holds (all required steps executed and verified,
+    at least one step succeeded, no unverifiable steps). Skipped-only or
+    unverified tasks map to 'failed' so they can never mint positive
+    knowledge or achievability beliefs.
     """
     denials = [e for e in (events or []) if e.kind in ("permission.denied", "approval.denied")]
     if denials and task.status == TaskStatus.FAILED:
         return "denied"
+    completed_ok, _ = is_task_completed(task)
+    if not completed_ok:
+        return "failed"
     resumed = [e for e in (events or []) if e.kind == "task.resumed"]
     mid_execution = any(bool(e.detail.get("mid_execution")) for e in resumed)
     if mid_execution and task.status == TaskStatus.COMPLETED:
@@ -62,6 +144,7 @@ def build_episode_from_task(
     """
     events = events or []
     outcome = episode_outcome_for(task, events)
+    verdict = evaluate_completion(task, events, registry)
 
     plan_summary = [
         {
@@ -70,6 +153,10 @@ def build_episode_from_task(
             "capability": s.capability,
             "action": s.action,
             "status": s.status.value,
+            "outcome": canonical_step_outcome(
+                s, events, registry.action_spec(s.capability, s.action) if registry is not None else None
+            ).value,
+            "required": bool(getattr(s, "required", True)),
             "params_keys": sorted(s.params.keys()),  # keys only - never values
         }
         for s in task.steps
@@ -105,30 +192,86 @@ def build_episode_from_task(
     # dangerous - a capability returned successfully and nothing established
     # that the intended outcome occurred - so that "executed" can never again
     # be silently equated with "achieved".
+    step_outcomes = {
+        str(s.index): classify_step_outcome(s, terminal_task=True).value
+        for s in task.steps
+    }
+    unverifiable = unverifiable_steps_of(task)
+    non_terminal = [
+        s.index for s in task.steps
+        if s.status in (StepStatus.PENDING, StepStatus.RUNNING)
+    ]
+    skipped_required = [
+        s.index for s in task.steps
+        if s.status == StepStatus.SKIPPED and getattr(s, "required", True)
+    ]
     verification = {
-        "passed": [s.index for s in task.steps if s.status == StepStatus.SUCCEEDED],
+        "passed": [
+            s.index for s in task.steps
+            if classify_step_outcome(s, terminal_task=True) == StepOutcome.SUCCEEDED
+        ],
         "failed": [s.index for s in task.steps if s.status == StepStatus.FAILED],
+        "skipped": skipped_steps_of(task),
+        "skipped_required": skipped_required,
+        "non_terminal": non_terminal,
         "policies": {
             str(s.index): (s.verification.policy if s.verification else None)
             for s in task.steps
         },
-        "unverifiable": [
-            s.index
-            for s in task.steps
-            if s.status == StepStatus.SUCCEEDED
-            and (s.verification is None or not s.verification.policy)
-        ],
+        "step_outcomes": step_outcomes,
+        "unverifiable": unverifiable,
     }
 
     failures: list[dict[str, Any]] = []
+    recovered_in_doubt_steps = {
+        e.step_id for e in events
+        if e.kind == "step.recovered" and (e.detail or {}).get("decision") == "in_doubt"
+    }
     for s in task.steps:
         if s.status == StepStatus.FAILED and s.error:
+            step_out = canonical_step_outcome(
+                s, events, registry.action_spec(s.capability, s.action) if registry is not None else None
+            )
+            if step_out == StepOutcome.IN_DOUBT and (
+                f"step_{s.index}" in recovered_in_doubt_steps
+                or (s.error or "").lower().startswith("in doubt: step interrupted")
+            ):
+                cat = "interrupted"
+            else:
+                cat = (
+                    "in_doubt" if step_out == StepOutcome.IN_DOUBT
+                    else ("verification" if step_out == StepOutcome.UNVERIFIABLE else _category_for(s, task, events))
+                )
             failures.append({
                 "step": s.index,
                 "capability": s.capability,
                 "action": s.action,
                 "error": s.error[:500],
-                "category": _category_for(s, task, events),
+                "category": cat,
+            })
+        elif s.status == StepStatus.SKIPPED and getattr(s, "required", True):
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": (s.skipped_reason or "required step skipped")[:500],
+                "category": "skipped_work",
+            })
+        elif s.status in (StepStatus.PENDING, StepStatus.RUNNING):
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": f"step interrupted in non-terminal status {s.status.value}",
+                "category": "interrupted",
+            })
+        elif s.index in unverifiable:
+            failures.append({
+                "step": s.index,
+                "capability": s.capability,
+                "action": s.action,
+                "error": "step reported success without a verification policy; outcome unconfirmed",
+                "category": "unverified",
             })
     if task.error and not failures:
         failures.append({"step": None, "error": task.error[:500], "category": _category_for(None, task, events)})
@@ -184,6 +327,7 @@ def build_episode_from_task(
         recovery=recovery,
         tags=sorted(tags),
         importance=_importance_for(outcome),
+        achievement=verdict.achievement.value,
         created_at=utcnow(),
         updated_at=utcnow(),
     )

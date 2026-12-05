@@ -38,10 +38,17 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from arion.memory.models import Episode, Reflection
-from arion.state.models import PlanStep, new_id
+from arion.memory.lifecycle import is_episode_verified_success
+from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
+from arion.memory.promotion import episode_achievement, filter_guidance
+from arion.state.models import Achievement, PlanStep, new_id
 
 GUIDANCE_CATEGORIES = ("avoid", "prefer", "informational")
+
+
+def has_positive_success_evidence(episode: Episode) -> bool:
+    """R21-C11: re-derive positive evidence instead of trusting an outcome label."""
+    return episode_achievement(episode) is Achievement.ACHIEVED
 
 # resource_param resolver: (capability, action) -> param key holding the resource
 ResourceParamResolver = Callable[[str, str], str | None]
@@ -151,6 +158,20 @@ def _first_successful_resource(episode: Episode) -> dict | None:
     for r in episode.resources:
         if r.get("status") == "succeeded" and r.get("resource"):
             return r
+    if has_positive_success_evidence(episode):
+        succeeded_steps = {
+            s.get("index"): s
+            for s in (episode.plan_summary or [])
+            if isinstance(s, dict) and s.get("status") == "succeeded"
+        }
+        for r in episode.resources:
+            if not r.get("resource"):
+                continue
+            if r.get("status") is not None and r.get("status") != "succeeded":
+                continue
+            step_idx = r.get("step")
+            if step_idx is None or step_idx in succeeded_steps:
+                return r
     return None
 
 
@@ -214,15 +235,19 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "failed":
+        non_exec = set(NON_EXECUTION_FAILURE_CATEGORIES) | {"skipped_required_work", "interrupted"}
+        real = [f for f in episode.failures if f.get("category") not in non_exec]
+        if episode.failures and not real:
+            return None
         # target the resource of the FAILED step specifically
-        failed_step = next((f.get("step") for f in episode.failures if f.get("step") is not None), None)
+        failed_step = next((f.get("step") for f in real if f.get("step") is not None), None)
         entry = _entry_for_step(episode, failed_step) if failed_step is not None else None
         resource = entry.get("resource") if entry else _first_resource(episode)
         cap = entry.get("capability") if entry else cap
         act = entry.get("action") if entry else act
-        category = next((f.get("category") for f in episode.failures if f.get("category")), "execution")
+        category = next((f.get("category") for f in real if f.get("category")), "execution")
         reason = f"prior failure ({category}): " + (
-            next((f.get("error", "") for f in episode.failures), "")[:200]
+            next((f.get("error", "") for f in real), "")[:200]
         )
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, reason, base
@@ -241,17 +266,22 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "completed":
-        # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
+        if not has_positive_success_evidence(episode) or not is_episode_verified_success(episode):
+            return None
+        # prefer the first SUCCEEDED step's resource (never synthesize prefer
+        # from unexecuted or skipped resources)
         entry = _first_successful_resource(episode)
-        resource = entry.get("resource") if entry else _first_resource(episode)
-        cap = entry.get("capability") if entry else cap
-        act = entry.get("action") if entry else act
+        if entry is None:
+            return None
+        resource = entry.get("resource")
+        cap = entry.get("capability") or cap
+        act = entry.get("action") or act
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, "prior success on redacted resource", base
         )
         if informational is not None:
             return informational
-        return MemoryGuidance(
+        candidate = MemoryGuidance(
             guidance_id=new_id("guide"),
             category="prefer",
             capability=cap,
@@ -260,6 +290,8 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
             reason="prior success",
             **base,
         )
+        kept = filter_guidance(episode, [candidate])
+        return kept[0] if kept else None
 
     return None  # recovered or no useful signal
 
@@ -269,16 +301,44 @@ class DeterministicMemoryGuidance:
 
     def build(self, episodes: list[Episode], reflections: list[Reflection]) -> list[MemoryGuidance]:
         ref_by_ep = {r.episode_id: r for r in reflections}
+        ep_by_id = {e.episode_id: e for e in episodes}
         guidance: list[MemoryGuidance] = []
         for ep in episodes:
             g = build_guidance_for_episode(ep, ref_by_ep.get(ep.episode_id))
             if g is not None:
                 guidance.append(g)
+
+        # Temporal contradiction reconciliation:
+        # If a transient execution failure ('avoid' with strategy != 'defer')
+        # is STRICTLY OLDER than a genuinely verified 'prefer' on the same
+        # (capability, action, resource), the newer verified success supersedes
+        # the stale transient avoid so repaired prerequisites can execute again.
+        # Conversely, a newer (or equal-time) failure/denial keeps 'avoid'
+        # dominant over older 'prefer'.
+        newest_prefer_ts: dict[tuple[str | None, str | None, str | None], str] = {}
+        for g in guidance:
+            if g.category == "prefer" and g.capability and g.resource:
+                ep = ep_by_id.get(g.episode_id)
+                ts = ep.created_at if ep is not None else ""
+                rkey = (g.capability, g.action, g.resource)
+                if ts > newest_prefer_ts.get(rkey, ""):
+                    newest_prefer_ts[rkey] = ts
+
+        filtered: list[MemoryGuidance] = []
+        for g in guidance:
+            if g.category == "avoid" and g.strategy != "defer" and g.capability and g.resource:
+                ep = ep_by_id.get(g.episode_id)
+                ts = ep.created_at if ep is not None else ""
+                rkey = (g.capability, g.action, g.resource)
+                if newest_prefer_ts.get(rkey, "") > ts:
+                    continue
+            filtered.append(g)
+
         # Deduplicate deterministically: keep the highest-importance entry per
         # (category, capability, action, resource); stable by guidance order.
         best: dict[tuple, MemoryGuidance] = {}
         order: list[tuple] = []
-        for g in guidance:
+        for g in filtered:
             key = (g.category, g.capability, g.action, g.resource)
             if key not in best or g.importance > best[key].importance:
                 best[key] = g
@@ -300,11 +360,20 @@ class DeterministicMemoryGuidance:
 # ---------------------------------------------------------------------------
 
 
+def _goal_names_resource(goal_description: str | None, resource: str) -> bool:
+    """True when the goal text explicitly names this exact resource."""
+    if not goal_description or not resource:
+        return False
+    tokens = {t.strip(".,;:!?\"'()[]{}") for t in goal_description.split()}
+    return resource in tokens
+
+
 def apply_guidance_to_steps(
     steps: list[PlanStep],
     guidance: list[MemoryGuidance],
     resource_param_resolver: ResourceParamResolver | None = None,
     action_meta_resolver: ActionMetaResolver | None = None,
+    goal_description: str | None = None,
 ) -> PlanTransformation:
     """Re-target steps away from known-failing resources WITHOUT mutating inputs.
 
@@ -367,6 +436,7 @@ def apply_guidance_to_steps(
             continue
 
         s = copy.deepcopy(step)
+        goal_named = _goal_names_resource(goal_description, target)
 
         # Strategy 1: resource substitution (same capability+action, safe resource).
         # The preferred resource must NOT itself be a known-failing target
@@ -379,7 +449,7 @@ def apply_guidance_to_steps(
                 for g in avoid
             )
         )
-        if alt is not None and alt.resource and not alt_avoided:
+        if not goal_named and alt is not None and alt.resource and not alt_avoided:
             s.params[param_key] = alt.resource
             provenance = {
                 "category": "resource_substitution",
@@ -399,7 +469,7 @@ def apply_guidance_to_steps(
         # Strategy 2: action substitution (different action, same capability).
         # Same race guard: never substitute onto an avoided resource.
         alt_action = None
-        for g in prefer_by_capability.get(step.capability, []):
+        for g in ([] if goal_named else prefer_by_capability.get(step.capability, [])):
             if g.action != step.action and g.resource and not any(
                 a.capability == g.capability and a.action == g.action and a.resource == g.resource
                 for a in avoid
@@ -461,6 +531,12 @@ def apply_guidance_to_steps(
         }
         s.status = StepStatus.SKIPPED
         s.skipped_reason = hit.reason[:200] or "no safe alternative per memory guidance"
+        if goal_named:
+            s.skipped_reason = (
+                f"{s.skipped_reason}; the goal explicitly names this resource, "
+                "so substituting other work is not allowed"
+            )[:200]
+            provenance["substitution_refused"] = True
         s.guidance.append(provenance)
         decisions.append({"step_index": step.index, **provenance})
         transformed.append(s)

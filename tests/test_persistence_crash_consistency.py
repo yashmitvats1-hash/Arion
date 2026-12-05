@@ -93,7 +93,13 @@ def test_task_update_abort_retains_recovery_and_prevents_replay(
         first.run_task(task.id)
 
     # Combined transaction rolled back, then the recovery-only fallback won.
-    assert first.storage.load_task(task.id).steps[0].status is StepStatus.PENDING
+    # R22-C08: a non-retry-safe invocation is durably recorded as RUNNING
+    # before it is attempted, so the rolled-back failed-snapshot leaves the
+    # dispatch record behind instead of a "never started" PENDING step.
+    assert first.storage.load_task(task.id).steps[0].status in (
+        StepStatus.PENDING,
+        StepStatus.RUNNING,
+    )
     recoveries = first.storage.list_recoveries(task_id=task.id)
     assert len(recoveries) == 1
     assert recoveries[0].status is RecoveryStatus.REQUIRED

@@ -24,8 +24,11 @@ from arion.state.models import new_id, utcnow
 
 BELIEF_CATEGORIES = ("semantic", "procedural", "preference", "environment")
 BELIEF_SOURCES = ("deterministic", "model")
-PROVENANCE_KEYS = frozenset({"episode_ids", "reflection_ids", "guidance_ids",
-                             "consolidation_ids"})
+PROVENANCE_KEYS = frozenset({
+    "episode_ids", "reflection_ids", "guidance_ids", "consolidation_ids",
+    "outcomes", "achievements", "verification_status",
+    "denial_episode_ids", "superseded_belief_ids", "correction_reasons",
+})
 STATEMENT_MAX = 600
 
 

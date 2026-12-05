@@ -14,7 +14,9 @@ notes") against a sandboxed repo with race conditions:
   Cycle 3  - an irrelevant world change (system_uptime) does NOT trigger a
              replan; a material world change (registered_capabilities) DOES:
              plan v3 (strategy `defer_retry` escalation) is produced, all
-             previous plan versions stay immutable, and the goal completes.
+             previous plan versions stay immutable, and the goal is durably
+             BLOCKED on skipped work: v3 skips the known-bad read, and skipped
+             work is avoided work, never completed work (issue #22 F03).
   Restart  - a fresh process is simulated against the SAME database between
              Cycle 2 and Cycle 3: goal state / plan versions / progress /
              provenance survive, no plan version is duplicated, and
@@ -47,7 +49,7 @@ from arion.memory.store import SQLiteMemoryStore
 from arion.observability.events import EventLogger
 from arion.orchestration.authz import RelativePathBoundary, ResourcePolicy
 from arion.orchestration.engine import ArionEngine
-from arion.state.models import GoalStatus, TaskStatus
+from arion.state.models import GoalStatus, StepStatus, TaskStatus
 from arion.state.store import SQLiteStorage
 
 FS = "filesystem:path"
@@ -274,8 +276,17 @@ def main() -> int:
                                       (2, "replan_task_failed", "avoid_known_failures"),
                                       (3, "replan_world_changed", "defer_retry")],
             f"history={_plan_table(gm2, gid)}")
-    _checks(failures, "goal COMPLETED only after all work handled",
-            g3.status == GoalStatus.COMPLETED, g3.status_value)
+    # F03: the v3 read step is SKIPPED by memory guidance, so the goal's
+    # required work was AVOIDED, not done. The goal must be durably BLOCKED
+    # with a work_skipped blocker and must never be COMPLETED on skipped work.
+    _checks(failures, "skipped required work BLOCKS the goal (never COMPLETED)",
+            g3.status == GoalStatus.BLOCKED
+            and any((b.get("key") or b.get("type")) == "work_skipped"
+                    for b in (g3.blockers or [])),
+            f"status={g3.status_value} "
+            f"blockers={[b.get('key') or b.get('type') for b in (g3.blockers or [])]}")
+    _checks(failures, "goal.work_skipped event emitted",
+            "goal.work_skipped" in _event_kinds(storage2))
     v3 = history3[2]["plan_summary"]
     read3 = next(s for s in v3 if s.get("action") == "read")
     _checks(failures, "v3 read step explicitly SKIPPED with guidance provenance",
@@ -290,10 +301,12 @@ def main() -> int:
     _checks(failures, "world.state.changed event emitted",
             "world.state.changed" in _event_kinds(storage2))
 
-    # completed goal is terminal: another run_goal creates NO new version
-    engine2.run_goal(gid)
-    _checks(failures, "terminal goal: no further plan versions",
-            [p["plan_version"] for p in gm2.plan_history(gid)] == [1, 2, 3])
+    # a BLOCKED goal without new information is not replanned: another
+    # run_goal creates NO new version and leaves the goal BLOCKED
+    g3b = engine2.run_goal(gid)
+    _checks(failures, "blocked goal: no further plan versions without new information",
+            [p["plan_version"] for p in gm2.plan_history(gid)] == [1, 2, 3]
+            and g3b.status == GoalStatus.BLOCKED, g3b.status_value)
 
     # ------------------------------------------------------------------ #
     # Phase 5: authorization is re-evaluated from CURRENT live metadata
@@ -336,12 +349,32 @@ def main() -> int:
     print("  old successful authorization decisions are NEVER reused after "
           "resource/action metadata changes")
 
-    # restore live metadata; the goal replans and completes (denial -> learning)
+    # Restore live metadata. The denial is remembered as an `avoid` on
+    # (read, notes.txt) and the goal explicitly asks for notes.txt, so the
+    # required read is SKIPPED - never replaced by other work - and the goal
+    # blocks on work_skipped.
+    #
+    # This check used to assert COMPLETED, and it passed for the wrong reason:
+    # a task that had skipped its required read was recorded as a `completed`
+    # episode, which produced a false `prefer` for `list .`; the next cycle
+    # substituted the read of notes.txt with a directory listing and the goal
+    # reported COMPLETED with notes.txt never read. See
+    # tests/test_false_success_memory_invariant.py.
     engine2.registry.register(FilesystemReadCapability(sandbox))
     wm2.observe("registered_capabilities", sorted(engine2.registry.list()), source="system")
     g2c = engine2.run_goal(g2b.id)
-    _checks(failures, "goal recovers after metadata restored (replan, not stale retry)",
-            g2c.status == GoalStatus.COMPLETED, g2c.status_value)
+    g2c_last = gm2.task_history(g2b.id)[-1]
+    _checks(failures, "restored metadata: required read is SKIPPED, never replaced by other work",
+            g2c.status == GoalStatus.BLOCKED
+            and any((b.get("key") or b.get("type")) == "work_skipped"
+                    for b in (g2c.blockers or []))
+            and [(s.action, s.params.get("path"), s.status) for s in g2c_last.steps]
+                == [("read", "notes.txt", StepStatus.SKIPPED)],
+            f"status={g2c.status_value} "
+            f"steps={[(s.action, s.params.get('path'), s.status.value) for s in g2c_last.steps]}")
+    _checks(failures, "no capability executed for the substituted goal (notes.txt never read)",
+            [e for e in storage2.list_events(g2c_last.id)
+             if e.kind == "capability.executed"] == [])
 
     # ------------------------------------------------------------------ #
     # Phase 6: strategy selection demonstrates blocked_missing_capability

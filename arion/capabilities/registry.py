@@ -36,6 +36,39 @@ class CapabilityDeclarationError(ValueError):
     """
 
 
+RISK_LEVELS: frozenset[str] = frozenset({"none", "low", "medium", "high"})
+SIDE_EFFECTS: frozenset[str] = frozenset({"none", "read_only", "mutating", "irreversible"})
+
+
+class ActionDeclarationError(CapabilityDeclarationError):
+    """Raised when an ActionSpec carries a value outside the closed taxonomy."""
+
+
+def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+    """Fail closed on an ActionSpec whose declared vocabulary is unknown."""
+    if not isinstance(spec, ActionSpec):
+        return
+    where = f"action {spec.name!r}"
+    if capability is not None:
+        where = f"capability {capability!r} {where}"
+    if spec.risk not in RISK_LEVELS:
+        raise ActionDeclarationError(
+            f"{where} declares risk={spec.risk!r}, which is outside the closed "
+            f"risk taxonomy {sorted(RISK_LEVELS)} (fail closed)"
+        )
+    if spec.side_effects not in SIDE_EFFECTS:
+        raise ActionDeclarationError(
+            f"{where} declares side_effects={spec.side_effects!r}, which is outside "
+            f"the closed side-effect taxonomy {sorted(SIDE_EFFECTS)} (fail closed)"
+        )
+    if not isinstance(spec.reversible, bool):
+        raise ActionDeclarationError(f"{where} declares non-bool reversible={spec.reversible!r}")
+    if not isinstance(spec.idempotent, bool):
+        raise ActionDeclarationError(f"{where} declares non-bool idempotent={spec.idempotent!r}")
+    if not isinstance(spec.retry_safe, bool):
+        raise ActionDeclarationError(f"{where} declares non-bool retry_safe={spec.retry_safe!r}")
+
+
 @dataclass(frozen=True)
 class ResourceRole:
     """One named resource slot of an action (ADR-061 D1).
@@ -126,6 +159,10 @@ class ActionSpec:
     security_relevant_params: list[str] = field(default_factory=list)
     resources: list[ResourceRole] = field(default_factory=list)
 
+    @property
+    def explicitly_replay_safe(self) -> bool:
+        return is_explicitly_replay_safe(self)
+
     def __post_init__(self) -> None:
         """Normalize the two spellings into exactly one representation.
 
@@ -212,6 +249,62 @@ class ActionSpec:
             # the singular keys above still carry the primary role.
             "resources": [r.to_dict() for r in self.resources],
         }
+
+
+_ACTION_SPEC_POS_FIELDS = (
+    "name",
+    "description",
+    "required_scope",
+    "params",
+    "risk",
+    "side_effects",
+    "reversible",
+    "idempotent",
+    "retry_safe",
+)
+_orig_actionspec_init = ActionSpec.__init__
+
+
+def _actionspec_init(self: ActionSpec, *args: Any, **kwargs: Any) -> None:
+    declared = set(kwargs.keys()) | set(_ACTION_SPEC_POS_FIELDS[:len(args)])
+    self._declared_fields = frozenset(declared)
+    _orig_actionspec_init(self, *args, **kwargs)
+    # Fail-closed defaults for mutating/irreversible/unknown side effects when
+    # the caller omitted retry_safe / idempotent (never default mutations to
+    # retry_safe=True).
+    if self.side_effects not in ("none", "read_only"):
+        if "retry_safe" not in declared:
+            self.retry_safe = False
+        if "idempotent" not in declared:
+            self.idempotent = False
+        if "reversible" not in declared:
+            self.reversible = False
+
+
+ActionSpec.__init__ = _actionspec_init  # type: ignore[method-assign]
+
+
+def is_explicitly_replay_safe(spec: Any) -> bool:
+    """True ONLY when the action explicitly declares retry_safe=True,
+    idempotent=True, and side_effects in {"none", "read_only"}.
+
+    Undeclared retry/idempotency semantics are treated as unknown and fenced
+    on crash recovery rather than silently replayed (R3-G06 / R22-C08).
+    """
+    if spec is None:
+        return False
+    side_effects = getattr(spec, "side_effects", None)
+    if side_effects not in ("none", "read_only"):
+        return False
+    if getattr(spec, "retry_safe", False) is not True:
+        return False
+    if getattr(spec, "idempotent", False) is not True:
+        return False
+    if isinstance(spec, ActionSpec):
+        declared = getattr(spec, "_declared_fields", frozenset())
+        if not ({"retry_safe", "idempotent", "side_effects"} <= declared):
+            return False
+    return True
 
 
 class Capability(Protocol):
@@ -325,6 +418,7 @@ def validate_capability_declaration(capability: Any) -> None:
                 f"source of truth and an action without one cannot be decided "
                 f"(fail closed)"
             )
+        validate_action_declaration(action, capability=name)
 
 
 class CapabilityRegistry:
@@ -385,6 +479,16 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
     "schema_keys",
     "write_verified",
     "append_verified",
+    "http_status_ok",
+})
+
+# Semantic verification policies verify the intended effect/status rather than
+# merely shape/non-emptiness. Registry defaults in this set outrank plan-level
+# requests even on read-only actions (e.g. HTTP 500 must fail http_status_ok).
+SEMANTIC_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "write_verified",
+    "append_verified",
+    "http_status_ok",
 })
 
 # The historical rehydration default (`PlanStep.from_dict`). Retained for
@@ -395,11 +499,22 @@ HISTORICAL_DEFAULT_POLICY = "non_empty"
 
 def is_mutating(spec: ActionSpec) -> bool:
     """Whether an action changes the world (ADR-006 side-effect taxonomy)."""
+    if spec.side_effects not in SIDE_EFFECTS:
+        return True
     return spec.side_effects in ("mutating", "irreversible")
 
 
 class VerificationResolutionError(CapabilityError):
     """A mutating action has no usable verification policy (fail closed)."""
+
+
+def _valid_schema_keys_args(args: dict[str, Any]) -> bool:
+    keys = args.get("keys")
+    return (
+        isinstance(keys, (list, tuple))
+        and len(keys) > 0
+        and all(isinstance(k, str) and bool(k.strip()) for k in keys)
+    )
 
 
 def resolve_verification_policy(
@@ -444,6 +559,9 @@ def resolve_verification_policy(
     req_args = dict(getattr(requested, "args", {}) or {}) if requested is not None else {}
     req_missing = not isinstance(req_policy, str) or not req_policy
 
+    if default_policy in SEMANTIC_VERIFICATION_POLICIES:
+        return default_policy, default_args, "registry"
+
     if not is_mutating(spec):
         # Read-only: the historical model is untouched. An unknown policy is
         # left in place so `_verify` fails it closed at execution time.
@@ -457,6 +575,11 @@ def resolve_verification_policy(
     if default_policy is not None:
         return default_policy, default_args, "registry"
     if not req_missing and req_policy in KNOWN_VERIFICATION_POLICIES:
+        if req_policy == "schema_keys" and not _valid_schema_keys_args(req_args):
+            raise VerificationResolutionError(
+                f"mutating action {spec.name!r} requests 'schema_keys' without "
+                f"non-empty string keys (fail closed)"
+            )
         return req_policy, req_args, "explicit"
 
     reason = (

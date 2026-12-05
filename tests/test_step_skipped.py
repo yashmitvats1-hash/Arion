@@ -51,9 +51,11 @@ def _step(index, capability="filesystem.read", action="read", params=None, depen
     )
 
 
-def _skip_step(step, reason="no safe alternative per memory guidance"):
+def _skip_step(step, reason="no safe alternative per memory guidance", *, optional=True):
     """Manually apply an explicit skip (same semantics as guidance)."""
     step.status = StepStatus.SKIPPED
+    if optional:
+        step.required = False
     step.skipped_reason = reason
     step.guidance.append({
         "category": "step_skipped", "capability": step.capability, "action": step.action,
@@ -72,19 +74,24 @@ def _make_task(engine, steps):
 
 
 def test_all_steps_skipped_completes_with_audit(tmp_path, sandbox):
+    """All required steps skipped -> terminal FAILED state (never false COMPLETED),
+    with full skip audit and zero capability executions."""
     engine, storage = _engine(tmp_path / "skip.db", sandbox)
-    steps = [_skip_step(_step(0)), _skip_step(_step(1, action="list", params={"path": "."}))]
+    steps = [
+        _skip_step(_step(0), optional=False),
+        _skip_step(_step(1, action="list", params={"path": "."}), optional=False),
+    ]
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    # terminal state reached - never a dangling 'planned' or RuntimeError
-    assert result.status == TaskStatus.COMPLETED
+    # terminal state reached - never a dangling 'planned' or false 'completed'
+    assert result.status == TaskStatus.FAILED
     assert all(s.status == StepStatus.SKIPPED for s in result.steps)
-    # audit: step.skipped per skipped step + task.completed with skipped count
+    # audit: step.skipped per skipped step + task.failed (no task.completed)
     kinds = [e.kind for e in storage.list_events(task.id)]
     assert kinds.count("step.skipped") == 2
-    completed = [e for e in storage.list_events(task.id) if e.kind == "task.completed"][0]
-    assert completed.detail["skipped_steps"] == 2
+    assert "task.failed" in kinds
+    assert "task.completed" not in kinds
     # nothing was executed
     assert not [e for e in storage.list_events(task.id) if e.kind == "capability.executed"]
     storage.close()

@@ -20,6 +20,15 @@ from __future__ import annotations
 from arion.cognition.deriver import BeliefDeriver, DeterministicBeliefDeriver
 from arion.cognition.models import Belief, CognitiveSnapshot
 from arion.cognition.store import SQLiteCognitiveStore
+from arion.memory.lifecycle import is_episode_verified_success
+from arion.memory.promotion import (
+    classify_guidance,
+    corrections_for,
+    guard_beliefs,
+    is_positive_achievability,
+    lesson_claims_success,
+    parse_subject,
+)
 from arion.memory.retrieval import MemoryRetriever
 
 
@@ -42,12 +51,66 @@ class CognitiveState:
         durable changes - concurrent losers and idempotent observations
         are not counted).
         """
-        beliefs = self.deriver.derive(episodes, reflections, guidance)
+        beliefs = guard_beliefs(
+            self.deriver.derive(episodes, reflections, guidance),
+            episodes,
+            reflections,
+        )
         new_count = 0
         for b in beliefs:
             if self._persist_belief(b):
                 new_count += 1
         return new_count
+
+    def _belief_has_poisoned_provenance(self, b: Belief) -> bool:
+        """True if an active positive/achievability belief lacks valid episode
+        provenance or references a missing/unverified episode (R21-C11).
+        """
+        if self.memory is None:
+            return False
+        statement = b.statement or ""
+        claims_positive = (
+            (b.category == "semantic" and is_positive_achievability(statement))
+            or lesson_claims_success(statement)
+        )
+        if not claims_positive:
+            return False
+        ep_ids = [
+            ep_id for ep_id in ((b.provenance or {}).get("episode_ids") or [])
+            if isinstance(ep_id, str) and ep_id
+        ]
+        if not ep_ids:
+            return True
+        getter = getattr(self.memory, "get_episode", None)
+        if not callable(getter):
+            return False
+        for ep_id in ep_ids:
+            ep = getter(ep_id)
+            if ep is None or not is_episode_verified_success(ep):
+                return True
+        return False
+
+    def _supersede_contradicted_subject_beliefs(self, incoming: Belief) -> None:
+        """Cross-batch subject-keyed correction (R21-C12 / R3-M07): keep at
+        most one active polarity for `(capability, action, resource)` while
+        preserving immutable history via `supersede_belief`.
+        """
+        cap, act, res = parse_subject(incoming.statement or "")
+        if cap is None:
+            return
+        incoming_pos = is_positive_achievability(incoming.statement or "")
+        for existing in self.cognition.list_beliefs(limit=200):
+            if existing.belief_id == incoming.belief_id:
+                continue
+            e_cap, e_act, e_res = parse_subject(existing.statement or "")
+            if (e_cap, e_act, e_res) != (cap, act, res):
+                continue
+            existing_pos = is_positive_achievability(existing.statement or "")
+            if existing_pos != incoming_pos:
+                try:
+                    self.cognition.supersede_belief(existing.belief_id)
+                except Exception:
+                    pass
 
     def persist_belief(self, b: Belief) -> bool:
         """Authoritative belief persistence (see ``SQLiteCognitiveStore.persist_belief``).
@@ -55,8 +118,11 @@ class CognitiveState:
         Routes through the storage-layer transactional claim so the facade
         and the engine cannot diverge. Returns True only when this call
         inserted a NEW revision (a durable change); False when the
-        observation was adopted by an equal/higher canonical active belief.
+        observation was adopted by an equal/higher canonical active belief
+        or refused due to poisoned episode provenance.
         """
+        if self._belief_has_poisoned_provenance(b):
+            return False
         result = self.cognition.persist_belief(b)
         canonical = result.belief
         # Reflect the canonical row's authoritative identity/version back
@@ -72,6 +138,7 @@ class CognitiveState:
         b.source = canonical.source
         b.created_at = canonical.created_at
         b.updated_at = canonical.updated_at
+        self._supersede_contradicted_subject_beliefs(canonical)
         return result.created
 
     # Backwards-compatible alias for the previous private seam.
@@ -99,6 +166,41 @@ class CognitiveState:
         paired_refs = [ref_by_ep[e.episode_id] for e in episodes if e.episode_id in ref_by_ep]
         guidance = DeterministicMemoryGuidance().build(episodes, paired_refs)
         new_count = self.derive_and_store(episodes, paired_refs, guidance)
+        # Reconcile active achievability beliefs against newer contradicting
+        # episodes (R21-C12): only supersede when the contradicting failure
+        # occurred strictly after the latest verified success for that subject.
+        ep_by_id = {
+            getattr(e, "episode_id", None): e
+            for e in episodes
+            if getattr(e, "episode_id", None)
+        }
+        for old_b, corrected_b in corrections_for(self.cognition.list_beliefs(limit=200), episodes):
+            cap, act, res = parse_subject(old_b.statement or "")
+            if cap is None:
+                continue
+            cand_ids = list((corrected_b.provenance or {}).get("episode_ids") or [])
+            fail_ep = ep_by_id.get(cand_ids[-1]) if cand_ids else None
+            if fail_ep is None:
+                continue
+            latest_pos_ts = ""
+            for ep in episodes:
+                if not classify_guidance(ep).allow_positive:
+                    continue
+                for r in getattr(ep, "resources", None) or []:
+                    if not isinstance(r, dict):
+                        continue
+                    if r.get("capability") == cap and (not act or r.get("action") == act) and (not res or str(r.get("resource") or "") == res):
+                        ts = str(getattr(ep, "created_at", "") or "")
+                        if ts > latest_pos_ts:
+                            latest_pos_ts = ts
+            if latest_pos_ts and str(getattr(fail_ep, "created_at", "") or "") <= latest_pos_ts:
+                continue
+            try:
+                self.cognition.supersede_belief(old_b.belief_id)
+            except Exception:
+                pass
+            if self._persist_belief(corrected_b):
+                new_count += 1
         if include_consolidations:
             consolidations = self.memory.list_consolidations(limit=max(1, limit))
             for b in self._consolidation_beliefs(consolidations):
@@ -142,7 +244,16 @@ class CognitiveState:
         return out
 
     def snapshot(self, limit_beliefs: int = 50) -> CognitiveSnapshot:
-        beliefs = self.cognition.list_beliefs(limit=limit_beliefs)
+        raw_beliefs = self.cognition.list_beliefs(limit=limit_beliefs)
+        beliefs: list[Belief] = []
+        for b in raw_beliefs:
+            if self._belief_has_poisoned_provenance(b):
+                try:
+                    self.cognition.supersede_belief(b.belief_id)
+                except Exception:
+                    pass
+                continue
+            beliefs.append(b)
         preferences = self.cognition.list_preferences(limit=limit_beliefs)
         environment = self.cognition.list_environment_facts(limit=limit_beliefs)
         return CognitiveSnapshot(
@@ -164,6 +275,8 @@ class CognitiveState:
         tokens = set(re.findall(r"[a-z0-9_]+", goal.lower()))
         scored = []
         for b in self.cognition.list_beliefs(limit=500):
+            if self._belief_has_poisoned_provenance(b):
+                continue
             bt = set(re.findall(r"[a-z0-9_]+", b.statement.lower()))
             score = len(tokens & bt) + b.importance
             if score > 0:

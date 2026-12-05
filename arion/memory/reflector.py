@@ -13,7 +13,8 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from arion.memory.models import Episode, Reflection
+from arion.memory.lifecycle import is_episode_verified_success
+from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
 from arion.state.models import new_id, utcnow
 
 CONFIDENCES = ("low", "medium", "high")
@@ -53,9 +54,15 @@ class DeterministicReflector:
         what_worked = "Completed steps: " + (", ".join(succeeded[:5]) if succeeded else "none") + "."
 
         failed = episode.failures
-        if failed:
-            detail = "; ".join(f.get("error", "")[:120] for f in failed[:3])
-            what_failed = f"{len(failed)} failure(s): {detail}"
+        non_exec = set(NON_EXECUTION_FAILURE_CATEGORIES) | {"skipped_required_work", "interrupted"}
+        not_executed = [f for f in failed if f.get("category") in non_exec]
+        executed_failures = [f for f in failed if f.get("category") not in non_exec]
+        if executed_failures:
+            detail = "; ".join(f.get("error", "")[:120] for f in executed_failures[:3])
+            what_failed = f"{len(executed_failures)} failure(s): {detail}"
+        elif not_executed:
+            detail = "; ".join(f.get("error", "")[:120] for f in not_executed[:3])
+            what_failed = f"{len(not_executed)} step(s) not executed or not verified: {detail}"
         elif episode.authorization.get("denials"):
             denials = episode.authorization["denials"]
             what_failed = "Authorization denied: " + "; ".join(
@@ -65,10 +72,25 @@ class DeterministicReflector:
             what_failed = "No step failures."
 
         if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
-            confidence = "high" if not failed else "medium"
+            if not is_episode_verified_success(episode):
+                why = "Required work did not execute and pass authoritative verification."
+                lesson = f"Goal {goal!r} lacked verified execution; achievability cannot be confirmed."
+                recommendation = "Execute and verify required steps before reusing this plan."
+                confidence = "low"
+            else:
+                non_exec_optional = [
+                    s for s in episode.plan_summary
+                    if not bool(s.get("required", True)) and s.get("status") in ("skipped", "failed")
+                ]
+                if not non_exec_optional:
+                    why = "All planned steps succeeded and passed verification."
+                    lesson = f"Goal {goal!r} is achievable with the current capability set."
+                    recommendation = "Reuse a similar plan for comparable goals."
+                else:
+                    why = "All required steps succeeded and passed verification (optional steps skipped or failed)."
+                    lesson = "All required steps succeeded and passed verification; optional step failures did not block required work."
+                    recommendation = "Reuse verified required steps; inspect optional steps independently if needed."
+                confidence = "high" if not failed else "medium"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."

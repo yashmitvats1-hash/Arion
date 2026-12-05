@@ -141,6 +141,9 @@ class PlanValidator:
                     verification=verification,
                     depends_on=list(s.depends_on),
                     guidance=guidance,
+                    # Phase 2.3: model output cannot mark steps optional;
+                    # validated model-proposed steps default to required=True.
+                    required=True,
                 )
             )
         return topo_sort_steps(steps)

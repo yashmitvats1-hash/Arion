@@ -48,11 +48,11 @@ MAX_PARAMS_PER_STEP = 32             # maximum params keys per step
 MAX_STEP_STRING = 2000               # maximum chars per step-level string
 
 # Allowed verification policies (mirrors the engine's _verify implementation).
-VERIFICATION_POLICIES = ("non_empty", "schema_keys")
+VERIFICATION_POLICIES = ("non_empty", "schema_keys", "write_verified", "append_verified", "http_status_ok")
 
 # Allowed top-level keys and per-step keys.
 TOP_LEVEL_KEYS = frozenset({"version", "intent", "steps"})
-STEP_KEYS = frozenset({"intent", "capability", "action", "params", "verification", "depends_on"})
+STEP_KEYS = frozenset({"intent", "capability", "action", "params", "verification", "depends_on", "required"})
 
 # Fields the model must NEVER set: the system resolves these from the
 # capability registry and the authorization layer. Rejected with a clear error.
@@ -161,6 +161,7 @@ class StructuredStep:
     params: dict[str, Any] = field(default_factory=dict)
     verification: VerificationPolicy = field(default_factory=lambda: VerificationPolicy("non_empty"))
     depends_on: list[int] = field(default_factory=list)
+    required: bool = True
 
     def to_dict(self) -> dict[str, Any]:
         d: dict[str, Any] = {
@@ -172,6 +173,8 @@ class StructuredStep:
         }
         if self.depends_on:
             d["depends_on"] = self.depends_on
+        if not self.required:
+            d["required"] = False
         return d
 
     @classmethod
@@ -266,6 +269,10 @@ class StructuredStep:
             if ref < 0 or ref >= index:
                 raise PlanSchemaValidationError(f"step {index}: 'depends_on' may only reference earlier steps (got {ref})")
 
+        required = d.get("required", True)
+        if not isinstance(required, bool):
+            raise PlanSchemaValidationError(f"step {index}: 'required' must be a boolean")
+
         return cls(
             intent=intent,
             capability=capability,
@@ -273,6 +280,7 @@ class StructuredStep:
             params=dict(params),
             verification=verification,
             depends_on=list(depends_on),
+            required=required,
         )
 
 

@@ -22,7 +22,9 @@ from typing import Protocol
 
 from arion.cognition.models import Belief
 from arion.memory.guidance import MemoryGuidance
+from arion.memory.lifecycle import is_episode_verified_success
 from arion.memory.models import Episode, Reflection
+from arion.memory.promotion import episode_has_authorization_denial, guard_beliefs
 from arion.state.models import new_id, utcnow
 
 _CONFIDENCE_MAP = {"low": 0.4, "medium": 0.7, "high": 0.9}
@@ -61,21 +63,35 @@ class DeterministicBeliefDeriver:
 
     def derive(self, episodes: list[Episode], reflections: list[Reflection], guidance: list[MemoryGuidance]) -> list[Belief]:
         ref_by_ep = {r.episode_id: r for r in reflections}
+        ep_by_id = {e.episode_id: e for e in episodes}
         beliefs: list[Belief] = []
         for g in guidance:
-            ep = next((e for e in episodes if e.episode_id == g.episode_id), None)
+            ep = ep_by_id.get(g.episode_id)
             if ep is None:
                 continue
             ref = ref_by_ep.get(ep.episode_id)
             prov = _provenance_for(ep, ref, g)
             conf = _confidence(ref, g.importance)
             if g.category == "avoid":
-                statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                is_policy_denial = (
+                    episode_has_authorization_denial(ep)
+                    and ep.outcome == "denied"
+                )
+                if is_policy_denial:
+                    statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                else:
+                    cat = next(
+                        (f.get("category") for f in (ep.failures or []) if f.get("category")),
+                        "execution",
+                    )
+                    statement = f"{g.capability}/{g.action} on {g.resource!r} failed ({cat})"
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
                     confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
                 ))
             elif g.category == "prefer":
+                if not is_episode_verified_success(ep):
+                    continue
                 statement = f"{g.capability}/{g.action} on {g.resource!r} is achievable"
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
@@ -83,6 +99,10 @@ class DeterministicBeliefDeriver:
                 ))
         # procedural beliefs from reflections (bounded statements)
         for ref in reflections:
+            ep = ep_by_id.get(ref.episode_id)
+            if ep is not None and "is achievable" in (ref.lesson or "").lower():
+                if not is_episode_verified_success(ep):
+                    continue
             prov = {"episode_ids": [ref.episode_id], "reflection_ids": [ref.reflection_id], "guidance_ids": []}
             conf = _CONFIDENCE_MAP.get(ref.confidence, 0.5)
             if ref.lesson:
@@ -91,7 +111,7 @@ class DeterministicBeliefDeriver:
                     statement=ref.lesson[:500], confidence=conf, importance=ref.importance,
                     provenance=prov, source="deterministic",
                 ))
-        return _dedupe(beliefs)
+        return _dedupe(guard_beliefs(beliefs, episodes, reflections))
 
 
 def _dedupe(beliefs: list[Belief]) -> list[Belief]:

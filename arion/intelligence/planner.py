@@ -43,6 +43,161 @@ _ACTION_TEMPLATES: dict[str, dict[str, Any]] = {
 }
 
 
+# Effects the deterministic planner has NO template for.  It can only inspect
+# (filesystem.read list/read), read git history (git.log) and fetch a URL
+# (http.get).  A goal that asks for one of these effects must be REFUSED:
+# silently planning a read of a path that happens to appear in the text turns
+# an unsupported task into a "successful" one (issue #22 F01 - "rename
+# source.txt to target.txt" used to complete as a read of source.txt).
+_UNSUPPORTED_EFFECT_VERBS = frozenset({
+    "rename", "move", "mv", "delete", "remove", "rm", "copy", "cp", "duplicate",
+    "create", "write", "append", "edit", "modify", "replace", "overwrite",
+    "truncate", "touch", "mkdir", "chmod", "chown", "symlink", "link",
+    "upload", "send", "email", "post", "put", "patch", "publish", "deploy",
+    "install", "execute", "exec", "run", "invoke", "trigger", "schedule",
+    "cancel", "approve", "reject", "purchase", "pay", "transfer", "insert",
+    "change", "update", "merge", "push", "rebase", "checkout",
+    "revert", "restore", "import", "export", "sync", "migrate",
+})
+
+# Verbs that make a goal explicitly inspection-shaped.
+_READ_INTENT_VERBS = frozenset({
+    "read", "show", "list", "view", "open", "display", "print", "cat",
+    "inspect", "summarize", "summarise", "explore", "review", "search",
+    "find", "grep", "look", "check", "examine", "describe", "explain",
+    "what", "which", "who", "where", "when", "how", "tell", "get", "fetch",
+    "download", "query", "history", "log", "diff", "status",
+})
+
+_FILENAME_TOKEN = re.compile(r"\.\w+$")
+
+# Words after which a verb reads as a REQUEST ("... and delete it", "please
+# rename ...", "the file should be deleted").  A verb anywhere else in the
+# sentence is treated as a noun/modifier ("show the change log") and does not
+# refuse an inspection goal.
+_IMPERATIVE_TRIGGERS = frozenset({
+    "and", "then", "also", "please", "to", "must", "should", "will",
+    "can", "could", "would", "after", "before", "finally", "next", "first",
+    "second", "not", "never", "do", "dont", "don't", "now",
+})
+
+# "... be deleted", "was moved": a passive request.  A passive verb in a
+# sentence that already contains a read-intent word describes a past event
+# instead ("what has been changed", "tell me which files were deleted").
+_COPULA_TRIGGERS = frozenset({"be", "been", "is", "are", "was", "were"})
+
+# "can you delete ..." - "you" only introduces a request after a modal.
+_MODALS_BEFORE_YOU = frozenset({
+    "can", "could", "would", "will", "should", "must", "do", "dont", "don't",
+})
+
+
+def _prose_tokens(text: str) -> list[tuple[str, bool]]:
+    """(token, clause_initial) for the goal words that are NOT identifiers.
+
+    ``post-processing.md`` and ``https://host/path`` are identifiers, not
+    requests; only the prose around them is classified.  A token is
+    clause-initial when it is the first token or follows a token ending in a
+    comma/semicolon ("read notes.txt, delete it").
+    """
+    out: list[tuple[str, bool]] = []
+    previous_raw = ""
+    for index, raw in enumerate(re.split(r"\s+", text)):
+        token = raw.strip(".,;:!?\"'()[]{}").lower()
+        if not token:
+            continue
+        clause_initial = index == 0 or previous_raw.rstrip("\"')]}").endswith((",", ";"))
+        previous_raw = raw
+        if "/" in token or "\\" in token or ":" in token or _FILENAME_TOKEN.search(token):
+            continue
+        out.append((token, clause_initial))
+    return out
+
+
+def _verb_forms(token: str) -> set[str]:
+    """A token plus its simple inflections ("renamed" -> "rename")."""
+    forms = {token}
+    if token.endswith("ied") and len(token) > 4:
+        forms.add(token[:-3] + "y")
+    if token.endswith("ies") and len(token) > 4:
+        forms.add(token[:-3] + "y")
+    if token.endswith("ing") and len(token) > 5:
+        base = token[:-3]
+        forms.add(base)
+        forms.add(base + "e")
+        if len(base) >= 3 and base[-1] == base[-2]:
+            forms.add(base[:-1])
+    if token.endswith("ed") and len(token) > 4:
+        forms.add(token[:-2])
+        forms.add(token[:-1])
+    if token.endswith("es") and len(token) > 4:
+        forms.add(token[:-2])
+    if token.endswith("s") and len(token) > 3:
+        forms.add(token[:-1])
+    return forms
+
+
+def requested_effects(goal_description: str, vocabulary) -> list[str]:
+    """The effects from ``vocabulary`` that a goal REQUESTS, in prose order.
+
+    A verb is read as a request when it stands in imperative position:
+
+    - the first prose word, or the first word of a clause in base form
+      ("read notes.txt, delete it");
+    - after a request trigger ("and", "please", "to", a modal, ...);
+    - after a modal + "you" ("can you delete ...");
+    - after a copula ("be deleted", "was moved") unless a read-intent word
+      came earlier in the sentence ("what has been changed" is inspection).
+
+    A verb anywhere else is a noun/modifier ("show the change log", "the
+    report, updated last week") and is not a request.  Path/URL/filename
+    tokens are never read as requests, and an explicitly read-shaped
+    git-history goal ("show the last merge commit") is inspection.
+    """
+    text = goal_description.lower().strip()
+    tokens = _prose_tokens(text)
+    words = [token for token, _ in tokens]
+    if (DeterministicPlanner._is_git_goal(text)
+            and any(w in _READ_INTENT_VERBS for w in words)):
+        return []
+    found: list[str] = []
+    for index, (word, clause_initial) in enumerate(tokens):
+        form: str | None = None
+        if index == 0 or (clause_initial and word in vocabulary):
+            form = word if word in vocabulary else None
+        if form is None and index > 0:
+            previous = words[index - 1]
+            before_previous = words[index - 2] if index >= 2 else ""
+            if previous in _COPULA_TRIGGERS:
+                if any(w in _READ_INTENT_VERBS for w in words[:index]):
+                    continue  # descriptive passive, not a request
+            elif previous == "you":
+                if before_previous not in _MODALS_BEFORE_YOU:
+                    continue
+            elif previous not in _IMPERATIVE_TRIGGERS:
+                continue
+        if form is None:
+            for candidate in _verb_forms(word):
+                if candidate in vocabulary:
+                    form = candidate
+                    break
+        if form is not None and form not in found:
+            found.append(form)
+    return found
+
+
+def unsupported_intent(goal_description: str) -> str | None:
+    """The unsupported effect a goal REQUESTS, or None.
+
+    Documented residual: a mutation expressed only as a bare noun phrase
+    ("source.txt -> target.txt", "old.txt, gone") is not classified and still
+    reaches the read fallback.  Closing that needs semantic understanding,
+    which is what the model-backed planner is for (issue #22 F02).
+    """
+    found = requested_effects(goal_description, _UNSUPPORTED_EFFECT_VERBS)
+    return found[0] if found else None
+
+
 class DeterministicPlanner:
     """Rule-based planner: map goal intents to capability actions.
 
@@ -65,6 +220,21 @@ class DeterministicPlanner:
     ) -> list[PlanStep]:
         text = goal_description.lower().strip()
 
+        # F01: refuse an effect this planner cannot perform.  The fallback
+        # below would otherwise turn "rename source.txt to target.txt" into a
+        # read of source.txt and the goal would COMPLETE with the rename
+        # never done.  An unsupported intent is refused, never substituted.
+        unsupported = unsupported_intent(goal_description)
+        if unsupported is not None:
+            raise ValueError(
+                f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                f"asks for the {unsupported!r} effect, which this planner has no "
+                "template for (it can only inspect files, read git history, or "
+                "fetch a URL); refusing instead of planning a different task "
+                "(use a model-backed planner or register a capability that "
+                "performs this effect)"
+            )
+
         # HTTP-fetch goals (ADR-018): the http.get capability is used when it
         # is registered and the goal asks to fetch a URL.
         if self._is_http_goal(text) and registry.has("http.get"):
@@ -82,7 +252,7 @@ class DeterministicPlanner:
                     action="get",
                     scope="http:get",
                     params={"url": url},
-                    verification=VerificationPolicy("schema_keys", {"keys": ["status", "body"]}),
+                    verification=VerificationPolicy("http_status_ok", {"min": 200, "max": 299}),
                 )
             ]
         # Git-history goals (ADR-017): the git.log capability is used when it
@@ -109,6 +279,20 @@ class DeterministicPlanner:
                 ),
             ]
         else:
+            # An http/git goal whose capability is NOT registered must be
+            # refused, not downgraded to a read of a token in the text (the
+            # engine's missing_capability gate blocks such goals earlier; this
+            # keeps a direct planner call honest too).
+            if self._is_http_goal(text):
+                raise ValueError(
+                    f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                    "is an HTTP fetch goal but capability 'http.get' is not registered"
+                )
+            if self._is_git_goal(text):
+                raise ValueError(
+                    f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
+                    "is a git-history goal but capability 'git.log' is not registered"
+                )
             if not registry.has("filesystem.read"):
                 raise ValueError("capability 'filesystem.read' not registered - cannot plan")
             if "summarize" in text or "explore" in text or "inspect" in text:
@@ -168,6 +352,7 @@ class DeterministicPlanner:
                 context.guidance,
                 resource_param_resolver=lambda cap, act: registry_resource_param(registry, cap, act),
                 action_meta_resolver=lambda cap, act: registry.action_spec(cap, act),
+                goal_description=goal_description,
             )
             self.last_transformation = transformation
             steps = transformation.transformed
