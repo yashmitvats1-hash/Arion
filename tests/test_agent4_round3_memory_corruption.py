@@ -121,7 +121,21 @@ def _prefer_guidance(guidance):
 
 
 def _achievable_beliefs(beliefs):
-    return [b for b in beliefs if "achievable" in b.statement]
+    """Positive achievable claims only.
+
+    The invariant under test is "no positive achievable knowledge". A
+    cautionary statement ("do not treat as proven achievable") is negative
+    knowledge and must not match. The production positive claim is the
+    semantic belief "... is achievable" (deriver._claim_for); strategy rule 4
+    (capability_verified) consumes semantic beliefs only. Matching the
+    positive-claim form keeps the baseline defect detectable (baseline emits
+    the positive claim) without over-firing on explicit cautions.
+    """
+    return [
+        b for b in beliefs
+        if b.category == "semantic"
+        and b.statement.rstrip().endswith("is achievable")
+    ]
 
 
 # ---------------------------------------------------------------------------
