@@ -1,0 +1,20 @@
+# Agent 6 evidence: R3-G03 probe BEFORE the fix
+# sha: baa315b885c34e282ea4e8e450498d5459d59db6
+# command: PYTHONPATH=/tmp/wt-baa315b python3 scripts/probe_r3_g03_denial_provenance.py
+# date: 2026-12-05T06:56:08Z
+
+{
+  "authoritative_denial_events": [],
+  "canonical_task_outcome": "denied",
+  "episode_outcome": "denied",
+  "episode_tags": [],
+  "error_text": "permission denied: caller not permitted to read this path",
+  "failure_categories": [
+    "authorization"
+  ],
+  "task_status": "failed",
+  "verification_denied_steps": [
+    0
+  ]
+}
+EXIT=1

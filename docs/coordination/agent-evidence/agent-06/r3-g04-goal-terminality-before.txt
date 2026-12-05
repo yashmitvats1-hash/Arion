@@ -1,0 +1,70 @@
+# Agent 6 evidence: R3-G04 goal terminality — BEFORE the fix
+# sha (baseline): baa315b885c34e282ea4e8e450498d5459d59db6
+# command: (cd worktree && PYTHONPATH=/tmp/wt-baa315b python3 scripts/probe_r3_g04_goal_terminality.py)
+# date: 2026-12-05T06:56:24Z
+# exit: 1
+
+[
+  {
+    "call": 0,
+    "goal_status": "active",
+    "durable_goal_status": "active",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": []
+  },
+  {
+    "call": 1,
+    "goal_status": "active",
+    "durable_goal_status": "active",
+    "tasks_created": 2,
+    "task_statuses": [
+      "failed",
+      "failed"
+    ],
+    "blockers": []
+  },
+  {
+    "call": 2,
+    "goal_status": "active",
+    "durable_goal_status": "active",
+    "tasks_created": 3,
+    "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+    ],
+    "blockers": []
+  },
+  {
+    "call": 3,
+    "goal_status": "active",
+    "durable_goal_status": "active",
+    "tasks_created": 4,
+    "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+    ],
+    "blockers": []
+  },
+  {
+    "call": 4,
+    "goal_status": "active",
+    "durable_goal_status": "active",
+    "tasks_created": 5,
+    "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+    ],
+    "blockers": []
+  }
+]
+
+RESULT: tasks_created=5 terminal_goal=False

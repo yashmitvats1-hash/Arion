@@ -1,0 +1,10 @@
+# Agent 6 evidence: full local suite
+# sha: 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+# date: 2026-12-05T07:01:16Z
+# command: python3 -m pytest
+# environment: CPython 3.11.2, pytest pytest 9.2.0
+# NOTE: local only - no GitHub Actions workflow exists in this repository.
+
+...............................................                          [100%]
+2268 passed, 2 skipped, 9 xfailed in 222.93s (0:03:42)
+EXIT=0

@@ -1,0 +1,70 @@
+# Agent 6 evidence: R3-G04 goal terminality — AFTER the fix
+# sha: 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+# command: PYTHONPATH=. python3 scripts/probe_r3_g04_goal_terminality.py
+# date: 2026-12-05T06:56:24Z
+# exit: 0
+
+[
+  {
+    "call": 0,
+    "goal_status": "blocked",
+    "durable_goal_status": "blocked",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": [
+      "authorization_denied"
+    ]
+  },
+  {
+    "call": 1,
+    "goal_status": "blocked",
+    "durable_goal_status": "blocked",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": [
+      "authorization_denied"
+    ]
+  },
+  {
+    "call": 2,
+    "goal_status": "blocked",
+    "durable_goal_status": "blocked",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": [
+      "authorization_denied"
+    ]
+  },
+  {
+    "call": 3,
+    "goal_status": "blocked",
+    "durable_goal_status": "blocked",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": [
+      "authorization_denied"
+    ]
+  },
+  {
+    "call": 4,
+    "goal_status": "blocked",
+    "durable_goal_status": "blocked",
+    "tasks_created": 1,
+    "task_statuses": [
+      "failed"
+    ],
+    "blockers": [
+      "authorization_denied"
+    ]
+  }
+]
+
+RESULT: tasks_created=1 terminal_goal=True
