@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/audit-event-v2.json",
+  "title": "Arion audit event (v2)",
+  "description": "One row of the audit trail, extended from arion/observability/events.py. Every v1 field keeps its name and meaning. v2 adds goal linkage, a monotonic sequence, a hash chain and the policy version in force. event_hash = sha256('arion-audit-v1\\0' + canonical_json(event without event_hash)), where the hashed object includes prev_hash; the first event of a chain has prev_hash = 64 zeros. The kind must exist in EVENT_KINDS; the 42 kinds this package adds are listed in $defs.new_kinds for reference and are not enforced by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "sequence",
+    "ts",
+    "kind",
+    "actor",
+    "actor_kind",
+    "success",
+    "detail",
+    "prev_hash",
+    "event_hash"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^evt_[0-9a-f]{12}$" },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonic per installation, assigned inside the required sink's transaction. A gap means a deletion."
+    },
+    "ts": { "type": "string", "format": "date-time" },
+    "kind": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+      "description": "Must be a member of EVENT_KINDS. AuditEvent construction refuses an unknown kind."
+    },
+    "actor": { "type": "string", "minLength": 1 },
+    "actor_kind": {
+      "enum": ["user", "agent", "service", "system"],
+      "description": "Distinguishes a human decision from a system-side transition without parsing actor strings."
+    },
+    "task_id": { "type": ["string", "null"] },
+    "step_id": { "type": ["string", "null"] },
+    "goal_id": {
+      "type": ["string", "null"],
+      "description": "First-class column. Goal-scoped events carried this only inside detail in v1."
+    },
+    "work_id": { "type": ["string", "null"] },
+    "success": { "type": "boolean" },
+    "detail": {
+      "type": "object",
+      "description": "Bounded, sanitized projection. Never contains payload bytes, secrets or unsanitized error text."
+    },
+    "policy_version": { "type": ["integer", "null"], "minimum": 1 },
+    "policy_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "prev_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "event_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "$defs": {
+    "new_kinds": {
+      "type": "string",
+      "enum": [
+        "policy.loaded",
+        "policy.changed",
+        "policy.rejected",
+        "policy.mismatch",
+        "control.command.received",
+        "control.command.rejected",
+        "control.state.changed",
+        "control.observed",
+        "control.read_failed",
+        "control.halt.set",
+        "control.halt.cleared",
+        "control.lease.renewed",
+        "control.lease.expired",
+        "approval.revoked",
+        "approval.consumed",
+        "approval.cancelled",
+        "approval.superseded",
+        "approval.brief.generated",
+        "approval.payload_revealed",
+        "approval.decision_rejected",
+        "grant.created",
+        "grant.consumed",
+        "grant.revoked",
+        "grant.expired",
+        "grant.suspended",
+        "grant.denied",
+        "budget.charged",
+        "budget.soft_exceeded",
+        "budget.hard_exceeded",
+        "uncertainty.raised",
+        "uncertainty.cleared",
+        "denial.recorded",
+        "denial.suppressed",
+        "attention.created",
+        "attention.escalated",
+        "attention.acknowledged",
+        "attention.resolved",
+        "oversight.friction.raised",
+        "oversight.friction.lowered",
+        "oversight.review.sampled",
+        "oversight.review.completed",
+        "api.auth.failed"
+      ]
+    }
+  }
+}

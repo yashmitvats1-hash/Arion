@@ -1,0 +1,70 @@
+01_all_required_skipped          ok        case 1 (unnamed): all required steps skipped
+01_all_required_skipped          ok        case 1 (named): all required steps skipped
+
+after: 0 of 2 observations violate the canonical outcome contract
+case 01 exit=0
+02_some_required_skipped         ok        case 2 (unnamed): some required steps skipped
+02_some_required_skipped         ok        case 2 (named): some required steps skipped
+
+after: 0 of 2 observations violate the canonical outcome contract
+case 02 exit=0
+03_optional_skip                 ok        case 3: optional skip, required verified
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 03 exit=0
+04_denial_then_replan            ok        case 4: denial then replanning
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 04 exit=0
+05_failure_then_replan           ok        case 5: capability failure then replanning
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 05 exit=0
+06_http_500                      ok        case 6 (memory=on): HTTP 500
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 06 exit=0
+07_unverifiable                  ok        case 7a (memory=on): no declared evidence
+07_unverifiable                  ok        case 7b (memory=on): self-reported mutation
+
+after: 0 of 2 observations violate the canonical outcome contract
+case 07 exit=0
+08_interrupted_before_step       ok        case 8 (memory=on): interrupted before a required step
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 08 exit=0
+09_in_doubt_after_crash          ok        case 9 (memory=on): crash after a non-retry-safe append
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 09 exit=0
+10_conflicting_outcomes          ok        case 10: conflicting outcomes across attempts
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 10 exit=0
+11_poisoned_positive_guidance    ok        case 11a: poisoned success episode (no verified step)
+11_poisoned_positive_guidance    ok        case 11b: poisoned success episode (claims a verified step)
+11_poisoned_positive_guidance    ok        case 11c: poisoned prefer beside a real avoid
+
+after: 0 of 3 observations violate the canonical outcome contract
+case 11 exit=0
+12_later_success_corrects        ok        case 12a: later genuine success corrects a false failure
+12_later_success_corrects        ok        case 12b: later genuine success corrects an earlier failure
+
+after: 0 of 2 observations violate the canonical outcome contract
+case 12 exit=0
+13_memory_disabled               ok        case 13a (memory off): all required steps skipped
+13_memory_disabled               ok        case 13b (memory off): denial
+13_memory_disabled               ok        case 6 (memory=off): HTTP 500
+13_memory_disabled               ok        case 7a (memory=off): no declared evidence
+13_memory_disabled               ok        case 7b (memory=off): self-reported mutation
+
+after: 0 of 5 observations violate the canonical outcome contract
+case 13 exit=0
+14_restart_and_recovery          ok        case 14: restart, then a new goal with poisoned memory
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 14 exit=0
+15_multi_cycle_skip              ok        case 15: earlier failure leads to a later skip
+
+after: 0 of 1 observations violate the canonical outcome contract
+case 15 exit=0

@@ -1,0 +1,100 @@
+....s................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+.................................s...................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+......................................F................................. [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 41%]
+...............................................s........................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+......................................................                   [100%]
+=================================== FAILURES ===================================
+___________ test_crash_mid_flight_restart_resumes_without_duplicate ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-21/test_crash_mid_flight_restart_0')
+
+    def test_crash_mid_flight_restart_resumes_without_duplicate(tmp_path):
+        sb = _sandbox(tmp_path)
+        db = tmp_path / "q.db"
+    
+        class CrashSleeper:
+            """Real clock; first sleep advances, second raises (simulated crash
+            while step1 is durably waiting on the lock)."""
+    
+            def __init__(self):
+                self.n = 0
+    
+            def __call__(self, seconds):
+                self.n += 1
+                if self.n > 1:
+                    raise RuntimeError("simulated crash while waiting for mutation lock")
+                time.sleep(seconds)
+    
+        # step0 (write a) is independent; step1 (write b) contends on a foreign
+        # holder, enters the durable FIFO queue, then the sleeper crashes the run.
+        holder = SQLiteStorage(db)
+        holder_lock = holder.acquire(FS, canonical_resource(FS, "b.txt"),
+                                     "filesystem.write", "write", "proc-holder",
+                                     3600.0, now=None)
+        planner = TwoStepPlanner([
+            ("write a", "filesystem.write", "write", "filesystem:write",
+             {"path": "a.txt", "content": "x", "overwrite": True},
+             VerificationPolicy("write_verified")),
+            ("write b", "filesystem.write", "write", "filesystem:write",
+             {"path": "b.txt", "content": "y", "overwrite": True},
+             VerificationPolicy("write_verified")),
+        ])
+        write_cap = SlowWriteCapability(sb, sleep=0.05)
+        engine, gm, storage, _ = _engine(db, sb, planner, write_cap=write_cap,
+                                         max_concurrency=2, sleeper=CrashSleeper(),
+                                         approve_required=False)
+        engine.lock_wait_max_seconds = 30.0
+        engine.lock_wait_backoff_base = 0.01
+        engine.lock_wait_backoff_max = 0.02
+        gid = engine.submit_goal("write a and b").id
+        with pytest.raises(RuntimeError, match="simulated crash"):
+            engine.run_goal(gid)
+        # durable per-step state: step0 SUCCEEDED (its mutation happened exactly
+        # once), step1 still PENDING with bounded lock_wait metadata
+        task = gm.task_history(gid)[-1]
+        assert task.steps[0].status == StepStatus.SUCCEEDED
+        assert task.steps[1].status == StepStatus.PENDING
+>       assert task.lock_wait is not None and task.lock_wait["resource"] == "b.txt"
+E       AssertionError: assert (None is not None)
+E        +  where None = Task(id='task_dc470697c2ec', goal_id='goal_cbb1b7b9b09f', description='write a and b', status=<TaskStatus.RUNNING: 'ru...=None, created_at='2026-12-05T07:04:05.334064+00:00', updated_at='2026-12-05T07:04:05.453876+00:00', completed_at=None).lock_wait
+
+tests/test_concurrency_model.py:722: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+EXIT=1

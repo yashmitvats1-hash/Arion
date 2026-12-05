@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "command_id": "ctl_7f6e5d4c3b2a",
+  "kind": "pause",
+  "scope": "goal",
+  "goal_id": "goal_07640f04f471",
+  "task_id": null,
+  "issued_at": "2026-12-03T17:01:02+00:00",
+  "issued_by": "user:owner",
+  "issued_by_kind": "user",
+  "channel": "api",
+  "reason": "I want to read the second step before it runs.",
+  "confirm": null,
+  "expected_generation": 12,
+  "accepted": true,
+  "rejection_reason": null,
+  "state_before": "active",
+  "state_after": "paused",
+  "affected": {
+    "approvals_cancelled": 0,
+    "grants_suspended": 0,
+    "grants_revoked": 0,
+    "processes_observed": 0,
+    "in_flight_steps": 0
+  },
+  "audit_event_id": "evt_c0ffee000002",
+  "policy_version": 1
+}
