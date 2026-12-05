@@ -1,0 +1,10 @@
+Agent 1 - canonical rebase reproduction (issue #61). 2026-12-05T10:24:06Z, git version 2.39.5
+Command (in a throwaway clone): git checkout --detach 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b && git -c user.name=N -c user.email=E -c rebase.backend=merge rebase --committer-date-is-author-date --onto 77dad38ed05e4992a471f86c205a626e96ab81a0 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+PR #30 commits not in main: 50 ; merge commits among them: 1 ; dropped by rebase: 1 (d812726064c0cf910366e0ee25000992487a24ee, patch contents already upstream) => 48 commits on top of main
+
+Arion Agent 1 <agent-01@users.noreply.github.com>          rc=0 tip=c2bdc687b5deda0b96ed4ea38cb427e74fd7c5c2 tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5 commits=48 mb(main)=77dad38ed05e
+Arion Agent 6 <agent6@arion.local>                         rc=0 tip=e22de3e68ca902a519c6a26db68fe819a948d922 tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5 commits=48 mb(main)=77dad38ed05e
+yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> rc=0 tip=dff9c8ad644621a98ed7f2aa0d7b3e8921a8a992 tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5 commits=48 mb(main)=77dad38ed05e
+
+All runs: identical tree 22121b00ed3ad173716c789ac7ab2dfbba47abb5 (== 97d94d2^{tree}), 48 commits, merge-base with main == 77dad38ed0.
+The tip id is a function of the committer identity; the acceptance criteria are the properties P1-P5 in the addendum.

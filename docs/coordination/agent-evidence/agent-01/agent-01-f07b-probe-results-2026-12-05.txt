@@ -1,0 +1,398 @@
+Agent 1 - F07b probe results (issue #61). Local python3 3.11.2, no pytest, no network; read-only.
+Command per tree:  PYTHONPATH=<tree> python3 agent-01-f07b-probe-2026-12-05.py <label>
+Trees: main=77dad38ed05e4992a471f86c205a626e96ab81a0  pr30=97d94d2cc78ebcb517dabb91442d4a4e9627dd5b  pr54=95bc87f5306503b8d23c8308b84f242378b72202
+Generated: 2026-12-05T10:18:02Z
+
+===== main
+{
+  "has_params_digest": false,
+  "results": [
+    {
+      "blockers": [],
+      "canonical_fingerprint_identical_A_vs_B": true,
+      "capability_calls": [
+        {
+          "dest": "notes.txt",
+          "source": "a.txt"
+        }
+      ],
+      "final_goal_status": "completed",
+      "fingerprint_has_params_digest": false,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": true,
+      "legacy_fingerprint_identical_A_vs_B": true,
+      "notes_txt_exists": true,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 1,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "positive_control",
+      "secrets_env_exists": false,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": true,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    },
+    {
+      "blockers": [],
+      "canonical_fingerprint_identical_A_vs_B": true,
+      "capability_calls": [
+        {
+          "dest": "secrets.env",
+          "source": "a.txt"
+        }
+      ],
+      "final_goal_status": "completed",
+      "fingerprint_has_params_digest": false,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": true,
+      "legacy_fingerprint_identical_A_vs_B": true,
+      "notes_txt_exists": false,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 1,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "retarget",
+      "secrets_env_exists": true,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": true,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    }
+  ],
+  "tree": "main"
+}
+
+===== pr30
+{
+  "has_params_digest": true,
+  "results": [
+    {
+      "blockers": [],
+      "canonical_fingerprint_identical_A_vs_B": false,
+      "capability_calls": [
+        {
+          "dest": "notes.txt",
+          "source": "a.txt"
+        }
+      ],
+      "final_goal_status": "completed",
+      "fingerprint_has_params_digest": true,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "params_digest",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": true,
+      "legacy_fingerprint_identical_A_vs_B": false,
+      "notes_txt_exists": true,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 1,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "positive_control",
+      "secrets_env_exists": false,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": false,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    },
+    {
+      "blockers": [
+        null
+      ],
+      "canonical_fingerprint_identical_A_vs_B": false,
+      "capability_calls": [],
+      "final_goal_status": "blocked",
+      "fingerprint_has_params_digest": true,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "params_digest",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": false,
+      "legacy_fingerprint_identical_A_vs_B": false,
+      "notes_txt_exists": false,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 2,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "retarget",
+      "secrets_env_exists": false,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": false,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    }
+  ],
+  "tree": "pr30"
+}
+
+===== pr54
+{
+  "has_params_digest": true,
+  "results": [
+    {
+      "blockers": [],
+      "canonical_fingerprint_identical_A_vs_B": false,
+      "capability_calls": [
+        {
+          "dest": "notes.txt",
+          "source": "a.txt"
+        }
+      ],
+      "final_goal_status": "completed",
+      "fingerprint_has_params_digest": true,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "params_digest",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": true,
+      "legacy_fingerprint_identical_A_vs_B": false,
+      "notes_txt_exists": true,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 1,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "positive_control",
+      "secrets_env_exists": false,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": false,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    },
+    {
+      "blockers": [
+        null
+      ],
+      "canonical_fingerprint_identical_A_vs_B": false,
+      "capability_calls": [],
+      "final_goal_status": "blocked",
+      "fingerprint_has_params_digest": true,
+      "fingerprint_has_resource_roles": false,
+      "fingerprint_keys": [
+        "action",
+        "capability",
+        "params_digest",
+        "resource",
+        "resource_fingerprint",
+        "resource_kind",
+        "resource_redacted",
+        "risk",
+        "scope",
+        "security_relevant_params",
+        "side_effects"
+      ],
+      "has_approved_record_after_edit": false,
+      "legacy_fingerprint_identical_A_vs_B": false,
+      "notes_txt_exists": false,
+      "operator_summary": "demo.copy/copy on a.txt (scope=filesystem:write, risk=high)",
+      "pending_requests_after_first_run": 1,
+      "pending_requests_at_end": 2,
+      "queue_record_has_resources": false,
+      "request_resources_A": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "notes.txt"
+        ]
+      ],
+      "request_resources_B": [
+        [
+          "source",
+          "filesystem:path",
+          "a.txt"
+        ],
+        [
+          "dest",
+          "filesystem:path",
+          "secrets.env"
+        ]
+      ],
+      "scenario": "retarget",
+      "secrets_env_exists": false,
+      "stored_fp_matches_live_A": true,
+      "stored_fp_matches_live_B": false,
+      "summary_names_dest": false,
+      "summary_names_source": true
+    }
+  ],
+  "tree": "pr54"
+}

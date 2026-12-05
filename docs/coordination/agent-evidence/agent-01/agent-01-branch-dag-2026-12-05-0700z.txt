@@ -1,0 +1,209 @@
+ARION branch / commit DAG  (Agent 1, issue #45, generated 2026-12-05; read-only git inspection)
+main=77dad38ed05e4992a471f86c205a626e96ab81a0  PR30=97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+
+name   head      mb(main)  main<->head  mb(PR30)  PR30<->head  files  arion tests docs other  branch
+main   77dad38e  77dad38e     0/0       8e490eff     3/50         0      0     0     0     0   origin/main
+PR30   97d94d2c  8e490eff    50/3       97d94d2c     0/0        133     26    43    56     8   origin/arena/851b650e-arion
+PR31   4346f1fa  8e490eff    10/3       8e490eff    10/50        76     28    25    17     6   origin/arena/37d122c8-arion
+a3     f10fda73  8e490eff     6/3       8e490eff     6/50       127     19    26    80     2   origin/arena/b359d664-arion
+a10    b9a4d3c1  8e490eff     8/3       8e490eff     8/50        59     15    17    27     0   origin/arena/b976ac2b-arion
+PR29   fd3af582  8e490eff     9/3       8e490eff     9/50        36     13    12     9     2   origin/arena/9ec54f5d-arion
+PR28   51dd100c  77dad38e    10/0       8e490eff    13/50        27      0     2    25     0   origin/arena/39a8d010-arion
+a27    7fb619f2  77dad38e     3/0       8e490eff     6/50        15      0     1     9     5   origin/arena/d5a28be7-arion
+a8     e376fb83  8e490eff     3/3       8e490eff     3/50        33     17     8     8     0   origin/arena/0078b87a-arion
+a12    a172f7a2  8e490eff     7/3       8e490eff     7/50        31      9     6    13     3   origin/arena/6e25153b-arion
+a4     3b05522b  8e490eff     7/3       8e490eff     7/50        27      0     4    22     1   origin/arena/774aeba4-arion
+a22    8ad8db2e  77dad38e     3/0       8e490eff     6/50        10      0     2     6     2   origin/arena/c1c7c4b5-arion
+a24    3d3f4b3d  77dad38e     5/0       8e490eff     8/50         7      0     2     5     0   origin/arena/ab1896cc-arion
+a19    85d59971  77dad38e     5/0       8e490eff     8/50        59      0     2    57     0   origin/arena/10181e62-arion
+coord  a4e3fa4b  77dad38e     2/0       8e490eff     5/50         1      0     0     1     0   origin/coordination/30-agent-work-orders-2026-12-05
+PR35   5202524c  77dad38e     1/0       8e490eff     4/50         5      0     3     2     0   origin/arena/ef6bf8d5-arion
+PR36   8eef0ff8  77dad38e     1/0       8e490eff     4/50         6      0     4     2     0   origin/arena/8f8b0796-arion
+PR37   a0e4c84f  8e490eff     3/3       8e490eff     3/50        27      0     4     9    14   origin/arena/4954427b-arion
+PR39   49b86a93  77dad38e     2/0       8e490eff     5/50         3      0     0     3     0   origin/arena/f7f9c14c-arion
+PR41   fc22c369  8e490eff     2/3       8e490eff     2/50        82      0     7    59    16   origin/arena/dcdd596d-arion
+PR44   3bfdb209  77dad38e     5/0       8e490eff     8/50        33      0     1    28     4   origin/arena/b8381118-arion
+PR46   62956431  8e490eff     2/3       8e490eff     2/50         4      0     0     4     0   origin/arena/c30ecd6a-arion
+b30    01c821d0  77dad38e     1/0       8e490eff     4/50         3      0     2     1     0   origin/arena/6f0ef84a-arion
+b29    fc5954a5  77dad38e     1/0       8e490eff     4/50         4      0     1     3     0   origin/arena/b5b8fb28-arion
+b02    cefbb473  8e490eff     4/3       8e490eff     4/50        74      0     3     1    70   origin/arena/01f52669-arion
+
+Columns: 'main<->head' = commits head is ahead of main / commits head is behind main.
+         'PR30<->head' = commits head is ahead of PR #30 / behind PR #30.
+         files = paths changed between merge-base(main, head) and head.
+
+== main 77dad38ed05e4992a471f86c205a626e96ab81a0  origin/main
+   note    : repository main (PR #21 merge)
+   tip     : Merge pull request #21 from yashmitvats1-hash/arena/82c68d7f-arion (2026-12-04T10:23:37+05:30)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 0, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 3, behind 50
+   arion/  : (none)
+
+== PR30 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b  origin/arena/851b650e-arion
+   note    : Agent 1 session branch; round-3 review candidate; canonical BASE
+   tip     : Agent 1 (2026-12-05): canonical branch plan, conflict/ADR register, port sequence (coordinator docs only) (2026-12-05T02:49:27+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 50, behind 3
+   vs PR30 : merge-base 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b, ahead 0, behind 0
+   arion/  : arion/capabilities/append.py, arion/capabilities/dirfs.py, arion/capabilities/filesystem.py, arion/capabilities/git.py, arion/capabilities/http.py, arion/capabilities/observations.py, arion/capabilities/redirects.py, arion/capabilities/registry.py, arion/capabilities/search.py, arion/capabilities/write.py, arion/cognition/deriver.py, arion/cognition/progress.py, arion/intelligence/goal_coverage.py, arion/intelligence/model_planner.py, arion/intelligence/planner.py, arion/intelligence/providers/openai_compat.py, arion/intelligence/router.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/models.py, arion/memory/reflector.py, arion/observability/events.py, arion/orchestration/engine.py, arion/state/intents.py, arion/state/models.py, arion/state/store.py
+
+== PR31 4346f1fa5223dbbed5c26e135fb01a17b38148c4  origin/arena/37d122c8-arion
+   note    : Agent 6 (draft PR #31): requirements source only, never merged
+   tip     : docs(coordination): publish Agent 6 response on GitHub (HEAD, targets, results, blockers) (2026-12-05T02:45:32+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 10, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 10, behind 50
+   arion/  : arion/capabilities/http.py, arion/cognition/deriver.py, arion/cognition/models.py, arion/cognition/progress.py, arion/cognition/state.py, arion/identity/__init__.py, arion/identity/backup.py, arion/identity/continuity.py, arion/identity/manifest.py, arion/identity/migration.py, arion/identity/store.py, arion/initiative/__init__.py, arion/initiative/backlog.py, arion/initiative/dedup.py, arion/initiative/detector.py, arion/initiative/models.py, arion/initiative/policy.py, arion/initiative/ranking.py, arion/initiative/scheduler.py, arion/initiative/store.py, arion/interfaces/cli.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/observability/events.py, arion/orchestration/engine.py, arion/state/models.py, arion/state/outcome.py
+
+== a3 f10fda73f2b99812beb7847f8ba3ff577a4b96c6  origin/arena/b359d664-arion
+   note    : Agent 3 outcome/promotion semantic reference
+   tip     : Round 3 (Agent 3): continuous-learning audit, 54-scenario benchmark, 12 regression gates (2026-12-04T11:13:51+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 6, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 6, behind 50
+   arion/  : arion/capabilities/append.py, arion/capabilities/registry.py, arion/capabilities/write.py, arion/cognition/deriver.py, arion/cognition/goals.py, arion/cognition/models.py, arion/cognition/progress.py, arion/cognition/state.py, arion/intelligence/planner.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/models.py, arion/memory/promotion.py, arion/memory/reflector.py, arion/memory/store.py, arion/observability/events.py, arion/orchestration/engine.py, arion/state/models.py, arion/state/outcomes.py
+
+== a10 b9a4d3c12e85e079951115809916193a13e5ceef  origin/arena/b976ac2b-arion
+   note    : Agent 10 contract challenger (docs added)
+   tip     : Agent 10: publish the agent return (first synchronized return + completion) (2026-12-05T02:46:05+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 8, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 8, behind 50
+   arion/  : arion/bootstrap.py, arion/capabilities/http.py, arion/capabilities/registry.py, arion/cognition/deriver.py, arion/cognition/models.py, arion/cognition/progress.py, arion/intelligence/model_planner.py, arion/intelligence/planner.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/models.py, arion/memory/reflector.py, arion/observability/events.py, arion/orchestration/engine.py, arion/state/models.py
+
+== PR29 fd3af58206869c1648d871aaacb11a41eef462af  origin/arena/9ec54f5d-arion
+   note    : Agent 11 resource governor (out of candidate)
+   tip     : docs(agent-11): add 30-agent operation resource-governor isolation and readiness report (2026-12-05T03:00:35+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 9, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 9, behind 50
+   arion/  : arion/memory/guidance.py, arion/memory/reflector.py, arion/resource/__init__.py, arion/resource/budget.py, arion/resource/cache.py, arion/resource/degradation.py, arion/resource/errors.py, arion/resource/estimator.py, arion/resource/governor.py, arion/resource/limits.py, arion/resource/model_policy.py, arion/resource/pricing.py, arion/resource/scheduling.py
+
+== PR28 51dd100cc6d0b73676b40f30996f007c34d017d0  origin/arena/39a8d010-arion
+   note    : Agent 9 self-improvement design (out of candidate)
+   tip     : docs(agent-09): record report HEAD fcc94c5 (2026-12-05T02:36:18+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 10, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 13, behind 50
+   arion/  : (none)
+
+== a27 7fb619f26d1682bd66f52f76160390e5638d44c9  origin/arena/d5a28be7-arion
+   note    : Agent 27 CI lane
+   tip     : docs(agent-27): add local machine-readable CI evidence bundle for Issue #32 (2026-12-05T02:47:32+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 3, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 6, behind 50
+   arion/  : (none)
+
+== a8 e376fb838daf9291d3f6bd2b67979563b5900b99  origin/arena/0078b87a-arion
+   note    : Agent 8 maintenance (out of candidate)
+   tip     : docs(agent-08): add reproducible evidence scripts and outputs under docs/coordination/agent-evidence/agent-08 (2026-12-05T02:52:54+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 3, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 3, behind 50
+   arion/  : arion/interfaces/cli.py, arion/maintenance/__init__.py, arion/maintenance/classification.py, arion/maintenance/detectors.py, arion/maintenance/evidence.py, arion/maintenance/executor.py, arion/maintenance/hypotheses.py, arion/maintenance/indicators.py, arion/maintenance/models.py, arion/maintenance/playbooks.py, arion/maintenance/policy.py, arion/maintenance/rehearsal.py, arion/maintenance/reporting.py, arion/maintenance/store.py, arion/maintenance/supervisor.py, arion/observability/events.py, arion/state/store.py
+
+== a12 a172f7a250aba3ee98fb50eaf8496c96d84e7028  origin/arena/6e25153b-arion
+   note    : Agent 12 collaboration (out of candidate)
+   tip     : docs(agent-12): add agent-12 evidence bundle and refreshed coordination refs for GitHub publication (2026-12-05T02:52:18+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 7, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 7, behind 50
+   arion/  : arion/collaboration/__init__.py, arion/collaboration/benchmarks.py, arion/collaboration/canonical_contracts.py, arion/collaboration/conflict.py, arion/collaboration/delegation.py, arion/collaboration/evidence.py, arion/collaboration/misinformation.py, arion/collaboration/protocol.py, arion/collaboration/verification.py
+
+== a4 3b05522bd9151fe007db35575022fc734fcf92b1  origin/arena/774aeba4-arion
+   note    : Agent 4 memory/persistence review
+   tip     : test(agent-4)+docs: R3-M07 cross-batch correction gate; F7 finding (PR31 fix is single-batch only) (2026-12-05T02:33:38+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 7, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 7, behind 50
+   arion/  : (none)
+
+== a22 8ad8db2e2b7a28933f4240872f0f0468d87d1e89  origin/arena/c1c7c4b5-arion
+   note    : Agent 22 HTTP verification validator
+   tip     : docs(agent-22)+test: HTTP-response validator & verification authority truth table (2026-12-05T02:53:08+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 3, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 6, behind 50
+   arion/  : (none)
+
+== a24 3d3f4b3d3621a43bef95ab6e32ae4b3da74e0f98  origin/arena/ab1896cc-arion
+   note    : Agent 24 poisoned-memory validator
+   tip     : docs(agent-24): add live PR #31 4346f1fa verification results (11 passed, 7 open failures) (2026-12-05T02:52:27+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 5, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 8, behind 50
+   arion/  : (none)
+
+== a19 85d599712f45c222dcb9892e4017934e48412b65  origin/arena/10181e62-arion
+   note    : Agent 19 safety/oversight
+   tip     : Agent 19 follow-up: the F19 fix-space is a contract change, not a patch (2026-12-05T02:56:19+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 5, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 8, behind 50
+   arion/  : (none)
+
+== coord a4e3fa4b8a6de86d5f56903e54281d2ca54950eb  origin/coordination/30-agent-work-orders-2026-12-05
+   note    : coordination branch / PR #33
+   tip     : docs(coordination): require direct GitHub agent submissions (2026-12-05T08:08:47+05:30)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 2, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 5, behind 50
+   arion/  : (none)
+
+== PR35 5202524c95f6ca4775fb0e0da85797897901a69b  origin/arena/ef6bf8d5-arion
+   note    : independent crash-recovery validation report
+   tip     : Add independent crash recovery validation report (2026-12-05T02:46:14+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 1, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 50
+   arion/  : (none)
+
+== PR36 8eef0ff823b1aaff95ead37fcc8baf42272e44c6  origin/arena/8f8b0796-arion
+   note    : Agent 28 release judge
+   tip     : Document independent release judgment and regression gates (2026-12-05T02:46:40+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 1, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 50
+   arion/  : (none)
+
+== PR37 a0e4c84f3d9979be06153ed09e2c10f9684088ea  origin/arena/4954427b-arion
+   note    : Agent 14 authorization/denial provenance
+   tip     : Agent 14: Restore prior evaluation/audit artifacts alongside Issue #45 deliverables (2026-12-05T06:54:28+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 3, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 3, behind 50
+   arion/  : (none)
+
+== PR39 49b86a93734a98fdc3216a439dbbdace9806b056  origin/arena/f7f9c14c-arion
+   note    : Agent 26 conflict/ADR resolver
+   tip     : docs(agent-26): add evidence snapshot, repro script and 02:47Z delta (2026-12-05T02:49:02+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 2, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 5, behind 50
+   arion/  : (none)
+
+== PR41 fc22c369e82bfc23a5aaec0f2812e4af9217cfe1  origin/arena/dcdd596d-arion
+   note    : Agent 15 required/optional semantics
+   tip     : Agent 15: dated correction — 'unrelated histories' was a shallow-clone artifact (2026-12-05T02:53:47+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 2, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 2, behind 50
+   arion/  : (none)
+
+== PR44 3bfdb2094e127c02baa3f8c692c8c54d1232ad41  origin/arena/b8381118-arion
+   note    : Agent 21 terminal-state validator
+   tip     : Agent 21: record cross-posted per-SHA verdicts on PR #30 and PR #31 (2026-12-05T02:59:59+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 5, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 8, behind 50
+   arion/  : (none)
+
+== PR46 6295643122d638676dab8b2b94e4eba6055119ed  origin/arena/c30ecd6a-arion
+   note    : Agent 18 security red team
+   tip     : docs(agent18): add Issue #45 red-team status report (2026-12-05T06:53:12+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 2, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 2, behind 50
+   arion/  : (none)
+
+== b30 01c821d0eaa291be5d79ee63c300119d84df88c9  origin/arena/6f0ef84a-arion
+   note    : Agent 30 black-box goal evaluator
+   tip     : docs(test): publish Agent 30 goal evaluator (2026-12-05T02:46:42+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 1, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 50
+   arion/  : (none)
+
+== b29 fc5954a58c4ce966b5000b579dd72311ef1c1df5  origin/arena/b5b8fb28-arion
+   note    : Agent 29 test-harness integrity
+   tip     : Agent 29: test-harness integrity and false-green audit (2026-12-05T03:14:05+00:00)
+   vs main : merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0, ahead 1, behind 0
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 50
+   arion/  : (none)
+
+== b02 cefbb473d5da3fbbceb7b2afa2bfe04b5fd83de9  origin/arena/01f52669-arion
+   note    : Agent 2 release-gate traceability
+   tip     : Agent 2: record the publication outcome (session-branch push, Issue #32 403, PR #30 pointer) (2026-12-05T05:31:22+00:00)
+   vs main : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 3
+   vs PR30 : merge-base 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7, ahead 4, behind 50
+   arion/  : (none)
+

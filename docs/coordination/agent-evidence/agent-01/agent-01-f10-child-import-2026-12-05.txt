@@ -1,0 +1,14 @@
+Agent 1 - F10 child-import measurement (issue #61). 2026-12-05T10:18:27Z, python3 3.11.2, local only.
+Condition: the PARENT imports arion through sys.path (as pytest does via rootdir); PYTHONPATH is UNSET in the environment, so the child
+process (sys.executable scripts/audit_issue18_repro.py --case _crash_child) sees only sys.path[0]=scripts/.
+Command: env -u PYTHONPATH python3 -c "import sys,runpy; sys.path.insert(0,'<tree>'); sys.argv=['scripts/audit_issue18_repro.py','--case','crash_append_duplicate','--workdir','<tmp>']; runpy.run_path('scripts/audit_issue18_repro.py', run_name='__main__')"
+
+===== tree pr30
+{"case": "crash_append_duplicate", "child_returncode": 1, "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/r4/issue61/pr30/scripts/audit_issue18_repro.py\", line 29, in <module>\n    from arion.bootstrap import build_engine\nModuleNotFoundError: No module named 'arion'\n", "child_stdout": "", "reproduced": false}
+
+===== tree pr54
+{"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+
+Gate under test (PR #30, tests/test_issue18_audit_regressions.py:67-72):
+    result = probe(_root(tmp_path)); if result.get('skipped'): pytest.skip(...); assert not result.get('reproduced')
+=> with child_returncode 1 / ModuleNotFoundError the ordinary test test_issue18_fixed_invariant[F10-crash-append] PASSES.

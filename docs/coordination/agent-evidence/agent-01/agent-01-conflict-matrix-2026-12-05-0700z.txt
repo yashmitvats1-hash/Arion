@@ -1,0 +1,473 @@
+ARION pairwise conflict matrix (Agent 1, issue #45, generated 2026-12-05)
+Method: git merge-tree --write-tree --name-only <A> <B> (git 2.39.5); 'shared' = paths changed on both
+sides relative to merge-base(A,B); 'auto-merged shared' = shared paths that merge-tree did not report as conflicts
+(candidates for SEMANTIC conflict - they must be reviewed by hand).
+Details are printed only for pairs with a conflict or with a shared arion/ or tests/ path.
+
+pair            merge-base  conflicts  shared  auto-merged-shared
+a3    x a10     8e490eff    14         17      3
+PR30  x a3      8e490eff    12         18      6
+PR30  x a10     8e490eff    12         17      5
+PR30  x PR31    8e490eff    11         20      9
+PR31  x a10     8e490eff    10         14      4
+PR31  x a3      8e490eff    9          13      4
+PR30  x PR28    8e490eff    3          7       4
+PR30  x PR35    8e490eff    3          7       4
+PR30  x PR36    8e490eff    3          7       4
+PR30  x PR39    8e490eff    3          7       4
+PR30  x PR44    8e490eff    3          7       4
+PR30  x a19     8e490eff    3          7       4
+PR30  x a22     8e490eff    3          7       4
+PR30  x a24     8e490eff    3          7       4
+PR30  x a27     8e490eff    3          7       4
+PR30  x b29     8e490eff    3          7       4
+PR30  x b30     8e490eff    3          7       4
+PR30  x coord   8e490eff    3          7       4
+main  x PR30    8e490eff    3          7       4
+PR31  x PR29    8e490eff    3          3       0
+PR31  x PR28    8e490eff    2          7       5
+PR31  x PR35    8e490eff    2          7       5
+PR31  x PR36    8e490eff    2          7       5
+PR31  x PR39    8e490eff    2          7       5
+PR31  x PR44    8e490eff    2          7       5
+PR31  x a19     8e490eff    2          7       5
+PR31  x a22     8e490eff    2          7       5
+PR31  x a24     8e490eff    2          7       5
+PR31  x a27     8e490eff    2          7       5
+PR31  x b29     8e490eff    2          7       5
+PR31  x b30     8e490eff    2          7       5
+PR31  x coord   8e490eff    2          7       5
+main  x PR31    8e490eff    2          7       5
+PR31  x a8      8e490eff    2          2       0
+a10   x PR29    8e490eff    2          2       0
+a3    x PR29    8e490eff    2          2       0
+PR30  x PR29    8e490eff    1          2       1
+a3    x PR41    8e490eff    1          2       1
+PR29  x a8      8e490eff    1          1       0
+PR31  x PR41    8e490eff    1          1       0
+PR30  x a8      8e490eff    0          2       2
+a10   x a8      8e490eff    0          1       1
+a27   x b02     8e490eff    0          1       1
+a3    x a8      8e490eff    0          1       1
+PR28  x PR35    77dad38e    0          0       0
+PR28  x PR36    77dad38e    0          0       0
+PR28  x PR37    8e490eff    0          0       0
+PR28  x PR39    77dad38e    0          0       0
+PR28  x PR41    8e490eff    0          0       0
+PR28  x PR44    77dad38e    0          0       0
+PR28  x PR46    8e490eff    0          0       0
+PR28  x a12     8e490eff    0          0       0
+PR28  x a19     77dad38e    0          0       0
+PR28  x a22     77dad38e    0          0       0
+PR28  x a24     77dad38e    0          0       0
+PR28  x a27     77dad38e    0          0       0
+PR28  x a4      8e490eff    0          0       0
+PR28  x a8      8e490eff    0          0       0
+PR28  x b02     8e490eff    0          0       0
+PR28  x b29     77dad38e    0          0       0
+PR28  x b30     77dad38e    0          0       0
+PR28  x coord   77dad38e    0          0       0
+PR29  x PR28    8e490eff    0          0       0
+PR29  x PR35    8e490eff    0          0       0
+PR29  x PR36    8e490eff    0          0       0
+PR29  x PR37    8e490eff    0          0       0
+PR29  x PR39    8e490eff    0          0       0
+PR29  x PR41    8e490eff    0          0       0
+PR29  x PR44    8e490eff    0          0       0
+PR29  x PR46    8e490eff    0          0       0
+PR29  x a12     8e490eff    0          0       0
+PR29  x a19     8e490eff    0          0       0
+PR29  x a22     8e490eff    0          0       0
+PR29  x a24     8e490eff    0          0       0
+PR29  x a27     8e490eff    0          0       0
+PR29  x a4      8e490eff    0          0       0
+PR29  x b02     8e490eff    0          0       0
+PR29  x b29     8e490eff    0          0       0
+PR29  x b30     8e490eff    0          0       0
+PR29  x coord   8e490eff    0          0       0
+PR30  x PR37    8e490eff    0          0       0
+PR30  x PR41    8e490eff    0          0       0
+PR30  x PR46    8e490eff    0          0       0
+PR30  x a12     8e490eff    0          0       0
+PR30  x a4      8e490eff    0          0       0
+PR30  x b02     8e490eff    0          0       0
+PR31  x PR37    8e490eff    0          0       0
+PR31  x PR46    8e490eff    0          0       0
+PR31  x a12     8e490eff    0          0       0
+PR31  x a4      8e490eff    0          0       0
+PR31  x b02     8e490eff    0          0       0
+PR35  x PR36    77dad38e    0          0       0
+PR35  x PR37    8e490eff    0          0       0
+PR35  x PR39    77dad38e    0          0       0
+PR35  x PR41    8e490eff    0          0       0
+PR35  x PR44    77dad38e    0          0       0
+PR35  x PR46    8e490eff    0          0       0
+PR35  x b02     8e490eff    0          0       0
+PR35  x b29     77dad38e    0          0       0
+PR35  x b30     77dad38e    0          0       0
+PR36  x PR37    8e490eff    0          0       0
+PR36  x PR39    77dad38e    0          0       0
+PR36  x PR41    8e490eff    0          0       0
+PR36  x PR44    77dad38e    0          0       0
+PR36  x PR46    8e490eff    0          0       0
+PR36  x b02     8e490eff    0          0       0
+PR36  x b29     77dad38e    0          0       0
+PR36  x b30     77dad38e    0          0       0
+PR37  x PR39    8e490eff    0          0       0
+PR37  x PR41    8e490eff    0          0       0
+PR37  x PR44    8e490eff    0          0       0
+PR37  x PR46    8e490eff    0          0       0
+PR37  x b02     8e490eff    0          0       0
+PR37  x b29     8e490eff    0          0       0
+PR37  x b30     8e490eff    0          0       0
+PR39  x PR41    8e490eff    0          0       0
+PR39  x PR44    77dad38e    0          0       0
+PR39  x PR46    8e490eff    0          0       0
+PR39  x b02     8e490eff    0          0       0
+PR39  x b29     77dad38e    0          0       0
+PR39  x b30     77dad38e    0          0       0
+PR41  x PR44    8e490eff    0          0       0
+PR41  x PR46    8e490eff    0          0       0
+PR41  x b02     8e490eff    0          0       0
+PR41  x b29     8e490eff    0          0       0
+PR41  x b30     8e490eff    0          0       0
+PR44  x PR46    8e490eff    0          0       0
+PR44  x b02     8e490eff    0          0       0
+PR44  x b29     77dad38e    0          0       0
+PR44  x b30     77dad38e    0          0       0
+PR46  x b02     8e490eff    0          0       0
+PR46  x b29     8e490eff    0          0       0
+PR46  x b30     8e490eff    0          0       0
+a10   x PR28    8e490eff    0          0       0
+a10   x PR35    8e490eff    0          0       0
+a10   x PR36    8e490eff    0          0       0
+a10   x PR37    8e490eff    0          0       0
+a10   x PR39    8e490eff    0          0       0
+a10   x PR41    8e490eff    0          0       0
+a10   x PR44    8e490eff    0          0       0
+a10   x PR46    8e490eff    0          0       0
+a10   x a12     8e490eff    0          0       0
+a10   x a19     8e490eff    0          0       0
+a10   x a22     8e490eff    0          0       0
+a10   x a24     8e490eff    0          0       0
+a10   x a27     8e490eff    0          0       0
+a10   x a4      8e490eff    0          0       0
+a10   x b02     8e490eff    0          0       0
+a10   x b29     8e490eff    0          0       0
+a10   x b30     8e490eff    0          0       0
+a10   x coord   8e490eff    0          0       0
+a12   x PR35    8e490eff    0          0       0
+a12   x PR36    8e490eff    0          0       0
+a12   x PR37    8e490eff    0          0       0
+a12   x PR39    8e490eff    0          0       0
+a12   x PR41    8e490eff    0          0       0
+a12   x PR44    8e490eff    0          0       0
+a12   x PR46    8e490eff    0          0       0
+a12   x a19     8e490eff    0          0       0
+a12   x a22     8e490eff    0          0       0
+a12   x a24     8e490eff    0          0       0
+a12   x a4      8e490eff    0          0       0
+a12   x b02     8e490eff    0          0       0
+a12   x b29     8e490eff    0          0       0
+a12   x b30     8e490eff    0          0       0
+a12   x coord   8e490eff    0          0       0
+a19   x PR35    77dad38e    0          0       0
+a19   x PR36    77dad38e    0          0       0
+a19   x PR37    8e490eff    0          0       0
+a19   x PR39    77dad38e    0          0       0
+a19   x PR41    8e490eff    0          0       0
+a19   x PR44    77dad38e    0          0       0
+a19   x PR46    8e490eff    0          0       0
+a19   x b02     8e490eff    0          0       0
+a19   x b29     77dad38e    0          0       0
+a19   x b30     77dad38e    0          0       0
+a19   x coord   77dad38e    0          0       0
+a22   x PR35    77dad38e    0          0       0
+a22   x PR36    77dad38e    0          0       0
+a22   x PR37    8e490eff    0          0       0
+a22   x PR39    77dad38e    0          0       0
+a22   x PR41    8e490eff    0          0       0
+a22   x PR44    77dad38e    0          0       0
+a22   x PR46    8e490eff    0          0       0
+a22   x a19     77dad38e    0          0       0
+a22   x a24     77dad38e    0          0       0
+a22   x b02     8e490eff    0          0       0
+a22   x b29     77dad38e    0          0       0
+a22   x b30     77dad38e    0          0       0
+a22   x coord   77dad38e    0          0       0
+a24   x PR35    77dad38e    0          0       0
+a24   x PR36    77dad38e    0          0       0
+a24   x PR37    8e490eff    0          0       0
+a24   x PR39    77dad38e    0          0       0
+a24   x PR41    8e490eff    0          0       0
+a24   x PR44    77dad38e    0          0       0
+a24   x PR46    8e490eff    0          0       0
+a24   x a19     77dad38e    0          0       0
+a24   x b02     8e490eff    0          0       0
+a24   x b29     77dad38e    0          0       0
+a24   x b30     77dad38e    0          0       0
+a24   x coord   77dad38e    0          0       0
+a27   x PR35    77dad38e    0          0       0
+a27   x PR36    77dad38e    0          0       0
+a27   x PR37    8e490eff    0          0       0
+a27   x PR39    77dad38e    0          0       0
+a27   x PR41    8e490eff    0          0       0
+a27   x PR44    77dad38e    0          0       0
+a27   x PR46    8e490eff    0          0       0
+a27   x a12     8e490eff    0          0       0
+a27   x a19     77dad38e    0          0       0
+a27   x a22     77dad38e    0          0       0
+a27   x a24     77dad38e    0          0       0
+a27   x a4      8e490eff    0          0       0
+a27   x a8      8e490eff    0          0       0
+a27   x b29     77dad38e    0          0       0
+a27   x b30     77dad38e    0          0       0
+a27   x coord   77dad38e    0          0       0
+a3    x PR28    8e490eff    0          0       0
+a3    x PR35    8e490eff    0          0       0
+a3    x PR36    8e490eff    0          0       0
+a3    x PR37    8e490eff    0          0       0
+a3    x PR39    8e490eff    0          0       0
+a3    x PR44    8e490eff    0          0       0
+a3    x PR46    8e490eff    0          0       0
+a3    x a12     8e490eff    0          0       0
+a3    x a19     8e490eff    0          0       0
+a3    x a22     8e490eff    0          0       0
+a3    x a24     8e490eff    0          0       0
+a3    x a27     8e490eff    0          0       0
+a3    x a4      8e490eff    0          0       0
+a3    x b02     8e490eff    0          0       0
+a3    x b29     8e490eff    0          0       0
+a3    x b30     8e490eff    0          0       0
+a3    x coord   8e490eff    0          0       0
+a4    x PR35    8e490eff    0          0       0
+a4    x PR36    8e490eff    0          0       0
+a4    x PR37    8e490eff    0          0       0
+a4    x PR39    8e490eff    0          0       0
+a4    x PR41    8e490eff    0          0       0
+a4    x PR44    8e490eff    0          0       0
+a4    x PR46    8e490eff    0          0       0
+a4    x a19     8e490eff    0          0       0
+a4    x a22     8e490eff    0          0       0
+a4    x a24     8e490eff    0          0       0
+a4    x b02     8e490eff    0          0       0
+a4    x b29     8e490eff    0          0       0
+a4    x b30     8e490eff    0          0       0
+a4    x coord   8e490eff    0          0       0
+a8    x PR35    8e490eff    0          0       0
+a8    x PR36    8e490eff    0          0       0
+a8    x PR37    8e490eff    0          0       0
+a8    x PR39    8e490eff    0          0       0
+a8    x PR41    8e490eff    0          0       0
+a8    x PR44    8e490eff    0          0       0
+a8    x PR46    8e490eff    0          0       0
+a8    x a12     8e490eff    0          0       0
+a8    x a19     8e490eff    0          0       0
+a8    x a22     8e490eff    0          0       0
+a8    x a24     8e490eff    0          0       0
+a8    x a4      8e490eff    0          0       0
+a8    x b02     8e490eff    0          0       0
+a8    x b29     8e490eff    0          0       0
+a8    x b30     8e490eff    0          0       0
+a8    x coord   8e490eff    0          0       0
+b29   x b02     8e490eff    0          0       0
+b30   x b02     8e490eff    0          0       0
+b30   x b29     77dad38e    0          0       0
+coord x PR35    77dad38e    0          0       0
+coord x PR36    77dad38e    0          0       0
+coord x PR37    8e490eff    0          0       0
+coord x PR39    77dad38e    0          0       0
+coord x PR41    8e490eff    0          0       0
+coord x PR44    77dad38e    0          0       0
+coord x PR46    8e490eff    0          0       0
+coord x b02     8e490eff    0          0       0
+coord x b29     77dad38e    0          0       0
+coord x b30     77dad38e    0          0       0
+main  x PR28    77dad38e    0          0       0
+main  x PR29    8e490eff    0          0       0
+main  x PR35    77dad38e    0          0       0
+main  x PR36    77dad38e    0          0       0
+main  x PR37    8e490eff    0          0       0
+main  x PR39    77dad38e    0          0       0
+main  x PR41    8e490eff    0          0       0
+main  x PR44    77dad38e    0          0       0
+main  x PR46    8e490eff    0          0       0
+main  x a10     8e490eff    0          0       0
+main  x a12     8e490eff    0          0       0
+main  x a19     77dad38e    0          0       0
+main  x a22     77dad38e    0          0       0
+main  x a24     77dad38e    0          0       0
+main  x a27     77dad38e    0          0       0
+main  x a3      8e490eff    0          0       0
+main  x a4      8e490eff    0          0       0
+main  x a8      8e490eff    0          0       0
+main  x b02     8e490eff    0          0       0
+main  x b29     77dad38e    0          0       0
+main  x b30     77dad38e    0          0       0
+main  x coord   77dad38e    0          0       0
+
+--- details (pairs with a conflict or a shared arion/ or tests/ path) --
+
+main  x PR30   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+main  x PR31   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR30  x PR31   mb=8e490eff  conflicts=11  shared=20  auto-merged-shared=9
+      CONFLICT: arion/cognition/deriver.py, arion/cognition/progress.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py, tests/test_replanning.py, tests/test_step_skipped.py
+      AUTO    : arion/capabilities/http.py, arion/observability/events.py, arion/state/models.py, docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, tests/test_checkpoint_retention.py, tests/test_write_authorization.py
+
+PR30  x a3     mb=8e490eff  conflicts=12  shared=18  auto-merged-shared=6
+      CONFLICT: arion/capabilities/registry.py, arion/cognition/deriver.py, arion/cognition/progress.py, arion/intelligence/planner.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, tests/test_checkpoint_retention.py, tests/test_replanning.py, tests/test_scheduler_restart.py, tests/test_step_skipped.py
+      AUTO    : arion/capabilities/append.py, arion/capabilities/write.py, arion/memory/models.py, arion/observability/events.py, arion/state/models.py, tests/test_verification_authority.py
+
+PR30  x a10    mb=8e490eff  conflicts=12  shared=17  auto-merged-shared=5
+      CONFLICT: arion/capabilities/http.py, arion/cognition/progress.py, arion/intelligence/model_planner.py, arion/intelligence/planner.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/models.py, arion/memory/reflector.py, arion/orchestration/engine.py, tests/test_checkpoint_retention.py, tests/test_replanning.py, tests/test_scheduler_restart.py
+      AUTO    : arion/capabilities/registry.py, arion/cognition/deriver.py, arion/observability/events.py, arion/state/models.py, tests/test_step_skipped.py
+
+PR30  x PR29   mb=8e490eff  conflicts=1  shared=2  auto-merged-shared=1
+      CONFLICT: arion/memory/guidance.py
+      AUTO    : arion/memory/reflector.py
+
+PR30  x PR28   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x a27    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x a8     mb=8e490eff  conflicts=0  shared=2  auto-merged-shared=2
+      AUTO    : arion/observability/events.py, arion/state/store.py
+
+PR30  x a22    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x a24    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x a19    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x coord  mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x PR35   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x PR36   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x PR39   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x PR44   mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x b30    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR30  x b29    mb=8e490eff  conflicts=3  shared=7  auto-merged-shared=4
+      CONFLICT: scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json
+
+PR31  x a3     mb=8e490eff  conflicts=9  shared=13  auto-merged-shared=4
+      CONFLICT: arion/cognition/deriver.py, arion/cognition/models.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, arion/state/models.py, tests/test_replanning.py, tests/test_step_skipped.py
+      AUTO    : arion/cognition/progress.py, arion/cognition/state.py, arion/observability/events.py, tests/test_checkpoint_retention.py
+
+PR31  x a10    mb=8e490eff  conflicts=10  shared=14  auto-merged-shared=4
+      CONFLICT: arion/cognition/deriver.py, arion/cognition/models.py, arion/cognition/progress.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, arion/state/models.py, tests/test_replanning.py, tests/test_step_skipped.py
+      AUTO    : arion/capabilities/http.py, arion/observability/events.py, tests/test_checkpoint_retention.py, tests/test_task_lifecycle_fencing.py
+
+PR31  x PR29   mb=8e490eff  conflicts=3  shared=3  auto-merged-shared=0
+      CONFLICT: arion/memory/guidance.py, arion/memory/reflector.py, tests/test_false_success_regression.py
+
+PR31  x PR28   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x a27    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x a8     mb=8e490eff  conflicts=2  shared=2  auto-merged-shared=0
+      CONFLICT: arion/interfaces/cli.py, arion/observability/events.py
+
+PR31  x a22    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x a24    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x a19    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x coord  mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x PR35   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x PR36   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x PR39   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x PR41   mb=8e490eff  conflicts=1  shared=1  auto-merged-shared=0
+      CONFLICT: README.md
+
+PR31  x PR44   mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x b30    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+PR31  x b29    mb=8e490eff  conflicts=2  shared=7  auto-merged-shared=5
+      CONFLICT: scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py
+      AUTO    : docs/agent_reports/ARENA_ISSUE_18_AUDIT.md, docs/agent_reports/evidence/issue18-controls.json, docs/agent_reports/evidence/issue18-final-summary.txt, docs/agent_reports/evidence/issue18-probes.json, scripts/audit_issue18_controls.py
+
+a3    x a10    mb=8e490eff  conflicts=14  shared=17  auto-merged-shared=3
+      CONFLICT: arion/capabilities/registry.py, arion/cognition/deriver.py, arion/cognition/models.py, arion/cognition/progress.py, arion/intelligence/planner.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, arion/state/models.py, tests/test_checkpoint_retention.py, tests/test_replanning.py, tests/test_scheduler_restart.py, tests/test_step_skipped.py
+      AUTO    : arion/memory/models.py, arion/observability/events.py, tests/test_verification_engine_authority.py
+
+a3    x PR29   mb=8e490eff  conflicts=2  shared=2  auto-merged-shared=0
+      CONFLICT: arion/memory/guidance.py, arion/memory/reflector.py
+
+a3    x a8     mb=8e490eff  conflicts=0  shared=1  auto-merged-shared=1
+      AUTO    : arion/observability/events.py
+
+a3    x PR41   mb=8e490eff  conflicts=1  shared=2  auto-merged-shared=1
+      CONFLICT: pyproject.toml
+      AUTO    : tests/conftest.py
+
+a10   x PR29   mb=8e490eff  conflicts=2  shared=2  auto-merged-shared=0
+      CONFLICT: arion/memory/guidance.py, arion/memory/reflector.py
+
+a10   x a8     mb=8e490eff  conflicts=0  shared=1  auto-merged-shared=1
+      AUTO    : arion/observability/events.py
+
+PR29  x a8     mb=8e490eff  conflicts=1  shared=1  auto-merged-shared=0
+      CONFLICT: docs/architecture.md
+

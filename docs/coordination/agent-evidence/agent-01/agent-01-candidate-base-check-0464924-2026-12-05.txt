@@ -1,0 +1,33 @@
+Agent 1 - canonical-base property check of 0464924eb1425f5621c9afae4c63a1375aec3abe (issue #61). 2026-12-05T10:18:27Z, git version 2.39.5
+ref: origin/arena/37d122c8-arion (PR #31 and PR #51 head) ; subject: candidate base: PR #30 rebased onto main (canonical reliability candidate)
+author/committer: Arion Agent 6 <agent6@arion.local> 2026-12-05T10:06:09+00:00
+parents: 9ad860fa1b02ddf68c517257c70806ffd1d8d8e7
+tree: 58c628de748160994bd5ada038be98b473c0d3b1
+P1 merge-base(origin/main, C) = 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7   expected 77dad38ed05e4992a471f86c205a626e96ab81a0   => FAIL
+fatal: ambiguous argument 'origin/main...C': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+   rev-list --left-right --count origin/main...0464924 =   (main ahead / C ahead)
+P2 tree equality with PR #30 (97d94d2): 22121b00ed3ad173716c789ac7ab2dfbba47abb5 vs 58c628de748160994bd5ada038be98b473c0d3b1
+   arion  pr30=906776843295cac07afa3b498dbe8af851086911  C=906776843295cac07afa3b498dbe8af851086911  main=86d8375181a48b37d31b2167cd1058ca0ef905b8
+   tests  pr30=6108f81647cbaa8aee0e4e7901d03a2510893056  C=6108f81647cbaa8aee0e4e7901d03a2510893056  main=7b1603ffe91514204f8b2a3c15d95dc562fc8416
+   scripts  pr30=9190c15e729e2262c05316f5348eedec0daa6129  C=9190c15e729e2262c05316f5348eedec0daa6129  main=41387751657e8ee485b07465b6e3890d9f038d06
+   docs  pr30=d8693f3c01fcaf7526bd396f73d2b9b9845f5039  C=f8de65aae946820853c4ece73d09ce63ca70487b  main=334294cb7c0d0905d991c5e285f61185b3dc3c04
+   docs/adr  pr30=cf80a27ba998561c2c41fc2c096180981c7f5d89  C=cf80a27ba998561c2c41fc2c096180981c7f5d89  main=c30338aff51c58da08d6f5881c54124341ab6859
+   whole-tree diff 97d94d2 -> C:
+      A	docs/coordination/agent-evidence/agent-06/issue32-comment-attempt.txt
+      A	docs/coordination/agent-evidence/agent-06/pytest-full-suite.txt
+      A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-after.txt
+      A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-before.txt
+      A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-after.txt
+      A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-before.txt
+      A	docs/coordination/agent-evidence/agent-06/task-episode-agreement.txt
+      A	docs/coordination/agent-reports/agent-06-interim-status-2026-12-05.md
+      A	docs/coordination/agent-reports/agent-06-issue32-entry.md
+      A	docs/coordination/agent-reports/agent-06-port-queue.md
+      A	docs/coordination/agent-reports/agent-06-reliability-implementation.md
+      A	docs/coordination/agent-reports/agent-06-response.md
+P3 out-of-scope paths in C: arion/{identity,initiative,resource,maintenance,collaboration} -> 0 ; arion/state/outcome.py -> 0 ; docs/adr autonomous-initiative|persistent-identity ADRs -> 0 (the only 'identity' file is ADR-063-approval-and-lock-identity-projections.md, present on PR #30 and main)
+P4 history: commits origin/main..C = 14 (expected 48 for the rebase of PR #30); first-parent tip parent = 9ad860fa1b02ddf68c517257c70806ffd1d8d8e7
+Expected canonical base (Agent 1, reproduced twice): c2bdc687b5deda0b96ed4ea38cb427e74fd7c5c2, tree 22121b00ed3ad173716c789ac7ab2dfbba47abb5
+Remote refs named candidate/* at 2026-12-05T10:18:27Z: 0

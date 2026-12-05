@@ -1,0 +1,42 @@
+Agent 1 - PR #30 x PR #31 real three-way merge at PR #31@4346f1f (issue #61). git version 2.39.5, 2026-12-05T10:18:11Z
+A = 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b (PR #30)   B = 4346f1fa5223dbbed5c26e135fb01a17b38148c4 (PR #31)
+Method: throwaway clone, checkout --detach B, 'git merge --no-commit --no-ff [-s STRATEGY] A'; per conflicted file count '<<<<<<< ' markers and 'git diff --cc' hunks.
+
+== strategy ort (merge exit 1)
+   arion/cognition/deriver.py                              markers=1 cc_hunks=1
+   arion/cognition/progress.py                             markers=2 cc_hunks=3
+   arion/memory/guidance.py                                markers=2 cc_hunks=2
+   arion/memory/lifecycle.py                               markers=3 cc_hunks=4
+   arion/memory/reflector.py                               markers=1 cc_hunks=1
+   arion/orchestration/engine.py                           markers=4 cc_hunks=4
+   scripts/audit_issue18_controls.py                       markers=2 cc_hunks=2
+   scripts/audit_issue18_repro.py                          markers=5 cc_hunks=5
+   tests/test_issue18_audit_regressions.py                 markers=4 cc_hunks=2
+   tests/test_replanning.py                                markers=4 cc_hunks=4
+   tests/test_step_skipped.py                              markers=1 cc_hunks=1
+   files=11 marker_regions_total=29
+== strategy recursive (merge exit 1)
+   arion/cognition/deriver.py                              markers=1 cc_hunks=1
+   arion/cognition/progress.py                             markers=2 cc_hunks=3
+   arion/memory/guidance.py                                markers=2 cc_hunks=2
+   arion/memory/lifecycle.py                               markers=3 cc_hunks=4
+   arion/memory/reflector.py                               markers=1 cc_hunks=1
+   arion/orchestration/engine.py                           markers=5 cc_hunks=4
+   scripts/audit_issue18_controls.py                       markers=2 cc_hunks=2
+   scripts/audit_issue18_repro.py                          markers=5 cc_hunks=5
+   tests/test_issue18_audit_regressions.py                 markers=4 cc_hunks=2
+   tests/test_replanning.py                                markers=4 cc_hunks=4
+   tests/test_step_skipped.py                              markers=1 cc_hunks=1
+   files=11 marker_regions_total=30
+
+== auto-merged shared paths (20 shared - 11 conflicted = 9)
+   CLEAN     arion/capabilities/http.py
+   CLEAN     arion/observability/events.py
+   CLEAN     arion/state/models.py
+   IDENTICAL docs/agent_reports/ARENA_ISSUE_18_AUDIT.md
+   IDENTICAL docs/agent_reports/evidence/issue18-controls.json
+   IDENTICAL docs/agent_reports/evidence/issue18-final-summary.txt
+   IDENTICAL docs/agent_reports/evidence/issue18-probes.json
+   CLEAN     tests/test_checkpoint_retention.py
+   CLEAN     tests/test_write_authorization.py
+   shared=20 conflicted=11

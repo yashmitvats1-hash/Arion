@@ -1,0 +1,618 @@
+ARION port inventory (Agent 1, issue #45, 2026-12-05)
+Three-way view of every arion/ file changed by PR #30, Agent 3 (f10fda7) or PR #31 (4346f1f) relative to the common base 8e490ef.
+For each side: insertions/deletions and the hunk contexts (function/class) that side introduced or modified.
+
+== arion/capabilities/append.py
+   PR30 : +64/-7  hunks=7
+           Appends plain text to a sandboxed, repo-relative file:
+           from __future__ import annotations
+           from typing import Any
+           class FilesystemAppendCapability:
+           class FilesystemAppendCapability:
+           class FilesystemAppendCapability:
+           class FilesystemAppendCapability:
+   a3   : +4/-0  hunks=1
+           class FilesystemAppendCapability:
+   PR31 : (unchanged)
+
+== arion/capabilities/dirfs.py
+   PR30 : +838/-0  hunks=1
+           
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/filesystem.py
+   PR30 : +179/-14  hunks=15
+           and uses NO shell execution. All paths are resolved against the config
+           import os
+           from typing import Any
+           _MAX_READ_BYTES = 1_000_000  # 1 MB per file, hard cap
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+           class FilesystemReadCapability:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/git.py
+   PR30 : +363/-21  hunks=17
+           Security:
+           from __future__ import annotations
+           from pathlib import Path
+           from typing import Any
+           _MAX_REF_LINES = 500
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+           class GitLogCapability:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/http.py
+   PR30 : +18/-1  hunks=4
+           Security model (network access is NOT arbitrary):
+           from urllib.parse import urljoin, urlsplit
+           class HttpGetCapability:
+           class HttpGetCapability:
+   a3   : (unchanged)
+   PR31 : +9/-0  hunks=2
+           class HttpGetCapability:
+           class HttpGetCapability:
+
+== arion/capabilities/observations.py
+   PR30 : +29/-6  hunks=8
+           import json
+           class ObservationContractError(CapabilityError):
+           def _validate_mapping_keys(value: Any, path: str = "observation") -> N
+           def _validate_mapping_keys(value: Any, path: str = "observation") -> N
+           def normalize_observation(
+           def normalize_observation(
+           def normalize_observation(
+           def normalize_observation(
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/redirects.py
+   PR30 : +45/-0  hunks=1
+           
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/registry.py
+   PR30 : +109/-1  hunks=6
+           class CapabilityDeclarationError(ValueError):
+           class Capability(Protocol):
+           def validate_capability_declaration(capability: Any) -> None:
+           KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+           def is_mutating(spec: ActionSpec) -> bool:
+           def resolve_verification_policy(
+   a3   : +24/-0  hunks=3
+           class ActionSpec:
+           class ActionSpec:
+           KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+   PR31 : (unchanged)
+
+== arion/capabilities/search.py
+   PR30 : +42/-1  hunks=5
+           authorization exists to prevent. A plan must name the directory it sea
+           from __future__ import annotations
+           from pathlib import Path
+           class FilesystemSearchCapability:
+           class FilesystemSearchCapability:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/capabilities/write.py
+   PR30 : +108/-14  hunks=9
+           filesystem.write is the ONLY write path in Arion:
+           from __future__ import annotations
+           from typing import Any
+           class FilesystemWriteCapability:
+           class FilesystemWriteCapability:
+           class FilesystemWriteCapability:
+           class FilesystemWriteCapability:
+           class FilesystemWriteCapability:
+           class FilesystemWriteCapability:
+   a3   : +6/-0  hunks=1
+           class FilesystemWriteCapability:
+   PR31 : (unchanged)
+
+== arion/cognition/deriver.py
+   PR30 : +8/-0  hunks=1
+           class DeterministicBeliefDeriver:
+   a3   : +33/-8  hunks=9
+           from arion.memory.models import Episode, Reflection
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+   PR31 : +148/-33  hunks=16
+           with FULL provenance:
+           with FULL provenance:
+           _CONFIDENCE_MAP = {"low": 0.4, "medium": 0.7, "high": 0.9}
+           class BeliefDeriver(Protocol):
+           def _provenance_for(episode: Episode, reflection: Reflection | None, g
+           def _confidence(reflection: Reflection | None, importance: float) -> f
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           class DeterministicBeliefDeriver:
+           def _dedupe(beliefs: list[Belief]) -> list[Belief]:
+
+== arion/cognition/goals.py
+   PR30 : (unchanged)
+   a3   : +84/-14  hunks=7
+           class GoalManager:
+           class GoalManager:
+           class GoalManager:
+           class GoalManager:
+           class GoalManager:
+           class GoalManager:
+           class GoalManager:
+   PR31 : (unchanged)
+
+== arion/cognition/models.py
+   PR30 : (unchanged)
+   a3   : +11/-2  hunks=1
+           BELIEF_SOURCES = ("deterministic", "model")
+   PR31 : +5/-1  hunks=1
+           PROVENANCE_KEYS = frozenset({"episode_ids", "reflection_ids", "guidanc
+
+== arion/cognition/progress.py
+   PR30 : +79/-4  hunks=6
+           next_action values:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+   a3   : +22/-3  hunks=5
+           from arion.state.models import Goal, GoalStatus, StepStatus, TaskStatu
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+   PR31 : +56/-4  hunks=7
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+           class DeterministicProgressEvaluator:
+
+== arion/cognition/state.py
+   PR30 : (unchanged)
+   a3   : +36/-1  hunks=4
+           class CognitiveState:
+           class CognitiveState:
+           class CognitiveState:
+           class CognitiveState:
+   PR31 : +35/-0  hunks=2
+           class CognitiveState:
+           class CognitiveState:
+
+== arion/identity/__init__.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +23/-0  hunks=1
+           
+
+== arion/identity/backup.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +151/-0  hunks=1
+           
+
+== arion/identity/continuity.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +279/-0  hunks=1
+           
+
+== arion/identity/manifest.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +137/-0  hunks=1
+           
+
+== arion/identity/migration.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +103/-0  hunks=1
+           
+
+== arion/identity/store.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +311/-0  hunks=1
+           
+
+== arion/initiative/__init__.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +30/-0  hunks=1
+           
+
+== arion/initiative/backlog.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +219/-0  hunks=1
+           
+
+== arion/initiative/dedup.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +145/-0  hunks=1
+           
+
+== arion/initiative/detector.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +224/-0  hunks=1
+           
+
+== arion/initiative/models.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +342/-0  hunks=1
+           
+
+== arion/initiative/policy.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +161/-0  hunks=1
+           
+
+== arion/initiative/ranking.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +182/-0  hunks=1
+           
+
+== arion/initiative/scheduler.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +158/-0  hunks=1
+           
+
+== arion/initiative/store.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +319/-0  hunks=1
+           
+
+== arion/intelligence/goal_coverage.py
+   PR30 : +154/-0  hunks=1
+           
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/intelligence/model_planner.py
+   PR30 : +13/-1  hunks=4
+           The model proposes a structured plan; the PlanValidator validates it a
+           from arion.intelligence.errors import PlanValidationError, PlanningErr
+           class RealModelPlanner:
+           class RealModelPlanner:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/intelligence/planner.py
+   PR30 : +186/-1  hunks=5
+           _ACTION_TEMPLATES: dict[str, dict[str, Any]] = {
+           class DeterministicPlanner:
+           class DeterministicPlanner:
+           class DeterministicPlanner:
+           class DeterministicPlanner:
+   a3   : +2/-0  hunks=1
+           class DeterministicPlanner:
+   PR31 : (unchanged)
+
+== arion/intelligence/providers/openai_compat.py
+   PR30 : +61/-13  hunks=11
+           library (urllib), so there is no hard SDK dependency.
+           def _parse_retry_after(value: str | None) -> float | None:
+           def _default_transport(url: str, headers: dict[str, str], body: str, t
+           def _default_transport(url: str, headers: dict[str, str], body: str, t
+           def _make_timeout_transport(timeout: float) -> Transport:
+           def _make_timeout_transport(timeout: float) -> Transport:
+           class OpenAICompatModelRouter:
+           class OpenAICompatModelRouter:
+           class OpenAICompatModelRouter:
+           class OpenAICompatModelRouter:
+           class OpenAICompatModelRouter:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/intelligence/router.py
+   PR30 : +11/-0  hunks=1
+           class DeterministicRouter:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/interfaces/cli.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +180/-0  hunks=4
+           def build_parser() -> argparse.ArgumentParser:
+           def main(argv: list[str] | None = None) -> int:
+           def _dispatch_command(args, engine: ArionEngine) -> int:
+           def _dispatch_command(args, engine: ArionEngine) -> int:
+
+== arion/memory/guidance.py
+   PR30 : +51/-7  hunks=12
+           from typing import Any, Callable
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           class DeterministicMemoryGuidance:
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+   a3   : +101/-9  hunks=11
+           def _capability_action(episode: Episode) -> tuple[str | None, str | No
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           class DeterministicMemoryGuidance:
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+           def apply_guidance_to_steps(
+   PR31 : +130/-3  hunks=6
+           def _capability_action(episode: Episode) -> tuple[str | None, str | No
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           def build_guidance_for_episode(episode: Episode, reflection: Reflectio
+           class DeterministicMemoryGuidance:
+           class DeterministicMemoryGuidance:
+
+== arion/memory/lifecycle.py
+   PR30 : +56/-10  hunks=10
+           from typing import Any
+           _DENY_MARKERS = ("not permitted", "outside boundary", "no resource bou
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+   a3   : +116/-0  hunks=9
+           from __future__ import annotations
+           from arion.observability.events import AuditEvent
+           from arion.state.models import PlanStep, StepStatus, Task, TaskStatus,
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+   PR31 : +110/-16  hunks=15
+           from arion.state.models import PlanStep, StepStatus, Task, TaskStatus,
+           from arion.state.models import PlanStep, StepStatus, Task, TaskStatus,
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def episode_outcome_for(task: Task, events: list[AuditEvent] | None = 
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+           def build_episode_from_task(
+
+== arion/memory/models.py
+   PR30 : +6/-0  hunks=1
+           EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered")
+   a3   : +10/-0  hunks=3
+           class Episode:
+           class Episode:
+           class Episode:
+   PR31 : (unchanged)
+
+== arion/memory/promotion.py
+   PR30 : (unchanged)
+   a3   : +507/-0  hunks=1
+           
+   PR31 : (unchanged)
+
+== arion/memory/reflector.py
+   PR30 : +27/-9  hunks=3
+           from typing import Protocol
+           class DeterministicReflector:
+           class DeterministicReflector:
+   a3   : +45/-5  hunks=3
+           from arion.memory.models import Episode, Reflection
+           class DeterministicReflector:
+           class DeterministicReflector:
+   PR31 : +49/-8  hunks=2
+           class DeterministicReflector:
+           class DeterministicReflector:
+
+== arion/memory/store.py
+   PR30 : (unchanged)
+   a3   : +28/-1  hunks=7
+           CREATE TABLE IF NOT EXISTS episodic_memories (
+           _EPISODE_COLS = [
+           class SQLiteMemoryStore:
+           class SQLiteMemoryStore:
+           class SQLiteMemoryStore:
+           class SQLiteMemoryStore:
+           def _episode_from_row(row: tuple[Any, ...]) -> Episode:
+   PR31 : (unchanged)
+
+== arion/observability/events.py
+   PR30 : +1/-0  hunks=1
+           EVENT_KINDS = (
+   a3   : +8/-0  hunks=1
+           EVENT_KINDS = (
+   PR31 : +23/-0  hunks=2
+           EVENT_KINDS = (
+           EVENT_KINDS = (
+
+== arion/orchestration/engine.py
+   PR30 : +636/-7  hunks=29
+           from __future__ import annotations
+           from arion.capabilities.observations import normalize_observation
+           from arion.state.locks import GOAL_RUN_RESOURCE_KIND
+           _RECOVERY_PERSISTENCE_MARKER = "mutation recovery persistence failed"
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+   a3   : +397/-38  hunks=42
+           side effect is never blindly re-run.
+           from arion.orchestration.authz import (
+           from arion.state.models import (
+           from arion.state.models import (
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           ... 2 more
+   PR31 : +342/-25  hunks=11
+           from arion.state.models import (
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+           class ArionEngine:
+
+== arion/state/intents.py
+   PR30 : +143/-0  hunks=1
+           
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
+== arion/state/models.py
+   PR30 : +1/-1  hunks=1
+           class VerificationPolicy:
+   a3   : +77/-2  hunks=8
+           class StepStatus(str, Enum):
+           class VerificationPolicy:
+           class PlanStep:
+           class PlanStep:
+           class PlanStep:
+           class PlanStep:
+           class PlanStep:
+           class PlanStep:
+   PR31 : +11/-0  hunks=3
+           class PlanStep:
+           class PlanStep:
+           class PlanStep:
+
+== arion/state/outcome.py
+   PR30 : (unchanged)
+   a3   : (unchanged)
+   PR31 : +280/-0  hunks=1
+           
+
+== arion/state/outcomes.py
+   PR30 : (unchanged)
+   a3   : +416/-0  hunks=1
+           
+   PR31 : (unchanged)
+
+== arion/state/store.py
+   PR30 : +190/-0  hunks=5
+           CREATE INDEX IF NOT EXISTS idx_recoveries_task ON mutation_recoveries(
+           class SQLiteStorage:
+           class SQLiteStorage:
+           class SQLiteStorage:
+           class SQLiteStorage:
+   a3   : (unchanged)
+   PR31 : (unchanged)
+
