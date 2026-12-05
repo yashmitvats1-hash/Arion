@@ -3,19 +3,20 @@
 ## Identity
 - **Agent:** Agent 12 — Collaboration subsystem independent review (Arena.ai Agent Mode)
 - **Date / Time (UTC):** 2026-12-05 (30-Agent Reliability Operation; sandbox date `2026-12-03 UTC`, work-order packet dated `2026-12-05`)
-- **Active branch:** `arena/6e25153b-arion`
-- **Inspected pre-commit HEAD SHA on `arena/6e25153b-arion`:** `0a4c9b42e16c496305424dbbc8a4417201f1d808`
+- **Active branch:** `arena/6e25153b-arion` *(fixed Arena session branch; cannot rename or switch to `agent-12/*`)*
+- **Tested collaboration source SHA on `arena/6e25153b-arion`:** `0a4c9b42e16c496305424dbbc8a4417201f1d808` *(initial probes committed at `d39e71f196bf2dd34be0f249966f333c4fb812d8`; `arion/` untouched across both commits)*
 - **Merge-base / Base SHA (`main` fork point):** `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`
-- **Refreshed live repository refs verified at start of task:**
+- **Refreshed live repository refs verified:**
   - `origin/main`: `77dad38ed05e4992a471f86c205a626e96ab81a0` *(unchanged from pinned starting snapshot)*
-  - `origin/coordination/30-agent-work-orders-2026-12-05`: `621d3e6eb074811f612563b715a684a7233fbea5`
-  - PR `#30` (`origin/arena/851b650e-arion`): `3309d2cc4eb3da5e045891b411a125542179762c` *(unchanged; 0 GitHub Actions checks)*
-  - PR `#31` (`origin/arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d5459d59db6` *(unchanged; 0 GitHub Actions checks)*
+  - `origin/coordination/30-agent-work-orders-2026-12-05`: `621d3e6eb074811f612563b715a684a7233fbea5` at audit start $\rightarrow$ refreshed to `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb` (Issue `#32` direct-publication protocol)
+  - PR `#30` (`origin/arena/851b650e-arion`): `3309d2cc4eb3da5e045891b411a125542179762c` at audit start *(subsequently moved on remote to `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`; 0 GitHub Actions checks)*
+  - PR `#31` (`origin/arena/37d122c8-arion`): `baa315b885c34e282ea4e8e450498d5459d59db6` at audit start *(subsequently moved on remote to `4346f1fa5223dbbed5c26e135fb01a17b38148c4`; 0 GitHub Actions checks)*
   - Agent 3 semantic reference (`origin/arena/b359d664-arion`): `f10fda73f2b99812beb7847f8ba3ff577a4b96c6`
   - PR `#29` (`origin/arena/9ec54f5d-arion`, Agent 11): `39ade732dfe3bc19b5dd3a538078ff7435a758a9`
-  - PR `#28` (`origin/arena/39a8d010-arion`, Agent 9): `0ffa517903e8a66198aaf5573c4c0c0cbcc36963`
+  - PR `#28` (`origin/arena/39a8d010-arion`, Agent 9): `0ffa517903e8a66198aaf5573c4c0c0cbcc36963` $\rightarrow$ `51dd100cc6d0b73676b40f30996f007c34d017d0`
   - PR `#27` (`origin/arena/54b03334-arion`): `563f7f4dafaf32440b96c56f54711c63b39ef10d`
-  - Agent 4 (`origin/arena/774aeba4-arion`): `acf486b3f65ab86bab8b4a96a5c37ef67dbbbb88` *(moved on 2026-12-05 with Agent 4's 30-agent report)*
+  - Agent 4 (`origin/arena/774aeba4-arion`): `acf486b3f65ab86bab8b4a96a5c37ef67dbbbb88` $\rightarrow$ `3b05522bd9151fe007db35575022fc734fcf92b1`
+- **Evidence bundle directory:** `docs/coordination/agent-evidence/agent-12/` (`evidence-manifest.json`, `probe-run-output.txt`) and `tests/test_agent12_round4_collaboration_review_probes.py`
 - **Production-code & isolation discipline:** `0` files modified under `arion/` (including `arion/collaboration/**`) in this review round; `0` imports of `arion.collaboration` exist anywhere in `arion/` outside `arion/collaboration/`.
 
 ---
