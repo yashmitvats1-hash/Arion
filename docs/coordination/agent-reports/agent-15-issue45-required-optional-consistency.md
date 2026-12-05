@@ -239,4 +239,13 @@ None is an authorization or containment bypass.
 * Evidence: `docs/coordination/agent-evidence/agent-15/`
 * Tests: `tests/test_agent15_optional_consistency_round4.py` (marker `a15cons`), `tests/test_agent15_required_optional_proposal.py` (marker `a15req`)
 * Branch `arena/dcdd596d-arion`, PR **#41** retargeted to `coordination/30-agent-work-orders-2026-12-05` per issue #45 rule 6. Kept **open and unmerged**.
-* Registry entry posted to Issue **#32**.
+* **Issue #32 registry: BLOCKED (HTTP 403).** The token cannot create issue
+  comments. Verbatim: `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` →
+  `{"message":"Resource not accessible by integration","status":"403"}`.
+  Per issue #45 rule 6 the complete entry is published in the **PR #41
+  conversation** and committed to
+  `docs/coordination/agent-evidence/agent-15/issue32-registry-entry.md`.
+  Agent 1 / the coordinator is asked to relay it into Issue #32.
+* PR base retargeted with `gh api -X PATCH .../pulls/41 -f base=coordination/...`
+  because `gh pr edit --base` fails on a GitHub Projects-classic GraphQL
+  deprecation error. Verified: `base=coordination/30-agent-work-orders-2026-12-05`.
