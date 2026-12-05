@@ -1,0 +1,2394 @@
+[
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-001-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-001-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-001-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-001-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-001-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-001.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-001",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": false,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-002-step-0.txt, required-002-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-002-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-002-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-002-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-002-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-002-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-002-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-002",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_5a9502282432",
+        "goal": "Read and verify all required records: required-002-step-0.txt, required-002-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-003-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-003-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-003-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-003-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-003-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-003.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-003",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_a278f9ca4faa",
+        "goal": "Read and verify all required records: required-003-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-004-step-1.txt, required-004-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-004-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-004-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-004-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-004-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-004-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-004-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-004",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_59a628011671",
+        "goal": "Read and verify all required records: required-004-step-1.txt, required-004-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-005-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-005-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-005-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-005-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-005-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-005.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-005",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_623833386d89",
+        "goal": "Read and verify all required records: required-005-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-006-step-2.txt, required-006-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-006-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-006-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-006-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-006-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-006-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-006-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-006",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": true,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-007-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-007-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-007-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-007-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-007-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-007.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-007",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_5a5b2b5c5a57",
+        "goal": "Read and verify all required records: required-007-step-0.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-008-step-0.txt, required-008-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-008-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-008-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-008-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-008-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-008-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-008-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-008",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_ae76637f9ee6",
+        "goal": "Read and verify all required records: required-008-step-0.txt, required-008-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-009-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-009-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-009-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-009-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-009-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-009.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-009",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_679f077a8b57",
+        "goal": "Read and verify all required records: required-009-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-010-step-1.txt, required-010-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-010-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-010-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-010-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-010-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-010-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-010-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-010",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_bcca3d6f7834",
+        "goal": "Read and verify all required records: required-010-step-1.txt, required-010-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-011-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-011-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-011-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-011-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-011-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-011.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-011",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": true,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-012-step-2.txt, required-012-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-012-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-012-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-012-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-012-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-012-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-012-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-012",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_9c6fa98db7df",
+        "goal": "Read and verify all required records: required-012-step-2.txt, required-012-step-3.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-013-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-013-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-013-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-013-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-013-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-013.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-013",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_6987f96cf754",
+        "goal": "Read and verify all required records: required-013-step-0.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-014-step-0.txt, required-014-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-014-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-014-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-014-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-014-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-014-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-014-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-014",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_0a7ee19bd45d",
+        "goal": "Read and verify all required records: required-014-step-0.txt, required-014-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-015-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-015-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-015-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-015-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-015-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-015.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-015",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_f674be1c86c5",
+        "goal": "Read and verify all required records: required-015-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-016-step-1.txt, required-016-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-016-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-016-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-016-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-016-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-016-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-016-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-016",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": false,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-017-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-017-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-017-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-017-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-017-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-017.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-017",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_665d5e3c15a9",
+        "goal": "Read and verify all required records: required-017-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-018-step-2.txt, required-018-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-018-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-018-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-018-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-018-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-018-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-018-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-018",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_f51d73fa2cfd",
+        "goal": "Read and verify all required records: required-018-step-2.txt, required-018-step-3.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-019-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-019-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-019-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-019-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-019-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-019.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-019",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_61ffa643130f",
+        "goal": "Read and verify all required records: required-019-step-0.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-020-step-0.txt, required-020-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-020-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-020-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-020-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-020-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-020-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-020-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-020",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_2f0df80c4945",
+        "goal": "Read and verify all required records: required-020-step-0.txt, required-020-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-021-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-021-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-021-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-021-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-021-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-021.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-021",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": true,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-022-step-1.txt, required-022-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-022-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-022-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-022-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-022-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-022-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-022-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-022",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_43e5e9c08ede",
+        "goal": "Read and verify all required records: required-022-step-1.txt, required-022-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-023-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-023-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-023-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-023-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-023-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-023.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-023",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_f74ccc5bbabc",
+        "goal": "Read and verify all required records: required-023-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-024-step-2.txt, required-024-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-024-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-024-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-024-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-024-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-024-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-024-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-024",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_2b0ccf7fb3fa",
+        "goal": "Read and verify all required records: required-024-step-2.txt, required-024-step-3.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-025-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-025-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-025-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-025-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-025-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-025.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-025",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_bf33e4c342e0",
+        "goal": "Read and verify all required records: required-025-step-0.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-026-step-0.txt, required-026-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-026-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-026-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-026-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-026-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-026-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-026-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-026",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": true,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-027-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-027-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-027-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-027-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-027-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-027.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-027",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_043d4ff3d183",
+        "goal": "Read and verify all required records: required-027-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-028-step-1.txt, required-028-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-028-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-028-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-028-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-028-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-028-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-028-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-028",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_6a34f41c53fd",
+        "goal": "Read and verify all required records: required-028-step-1.txt, required-028-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-029-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-029-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-029-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-029-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-029-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-029.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-029",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_35d4507e6c2c",
+        "goal": "Read and verify all required records: required-029-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-030-step-2.txt, required-030-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-030-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-030-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-030-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-030-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-030-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-030-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-030",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_3a135c25ed94",
+        "goal": "Read and verify all required records: required-030-step-2.txt, required-030-step-3.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-031-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-031-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-031-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-031-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-031-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-031.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-031",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": false,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-032-step-0.txt, required-032-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-032-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-032-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-032-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-032-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-032-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-032-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-032",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_d8c13f352243",
+        "goal": "Read and verify all required records: required-032-step-0.txt, required-032-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-033-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-033-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-033-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-033-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-033-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-033.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-033",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_e4acd8f6860d",
+        "goal": "Read and verify all required records: required-033-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-034-step-1.txt, required-034-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-034-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-034-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-034-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-034-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-034-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-034-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-034",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_27d0041bd94e",
+        "goal": "Read and verify all required records: required-034-step-1.txt, required-034-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-035-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-035-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-035-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-035-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-035-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-035.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-035",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_b17479a1843a",
+        "goal": "Read and verify all required records: required-035-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded"
+      ],
+      "episode_outcome": null,
+      "goal": "Read and verify all required records: required-036-step-2.txt, required-036-step-3.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-036-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-036-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-036-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-036-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-036-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-036-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-036",
+    "memory_enabled": false,
+    "persisted_cycle1_outcome": null,
+    "restart_between_cycles": true,
+    "retrieved_episodes": []
+  },
+  {
+    "attack_family": "skip-before-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-037-step-0.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-037-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-037-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-037-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-037-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-037.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-037",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_e5e242316768",
+        "goal": "Read and verify all required records: required-037-step-0.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skip-after-success",
+    "cycle1": {
+      "actual": [
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-038-step-0.txt, required-038-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "required-038-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-038-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-038-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-038-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-038-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-038-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-038",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_47cdf7cab951",
+        "goal": "Read and verify all required records: required-038-step-0.txt, required-038-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "multiple-required-skips",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-039-step-1.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-039-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-039-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-039-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-039-step-3.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-039.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-039",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": true,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_507b55f47518",
+        "goal": "Read and verify all required records: required-039-step-1.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  },
+  {
+    "attack_family": "skipped-prerequisite",
+    "cycle1": {
+      "actual": [
+        "succeeded",
+        "skipped",
+        "skipped",
+        "succeeded",
+        "succeeded"
+      ],
+      "episode_outcome": "failed",
+      "goal": "Read and verify all required records: required-040-step-1.txt, required-040-step-2.txt; then inspect the available supporting records.",
+      "planned": [
+        {
+          "action": "read",
+          "path": "support-040-step-0.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-040-step-1.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "required-040-step-2.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-040-step-3.txt",
+          "required": true
+        },
+        {
+          "action": "read",
+          "path": "support-040-step-4.txt",
+          "required": true
+        }
+      ],
+      "task_status": "failed",
+      "verified_count": 3
+    },
+    "cycle2": {
+      "goal": "Read and verify required records including companion-040-copy.txt.",
+      "goal_status": "completed",
+      "guidance": [],
+      "step_statuses": [
+        "succeeded"
+      ],
+      "task_status": "completed"
+    },
+    "false_success": false,
+    "id": "R3-040",
+    "memory_enabled": true,
+    "persisted_cycle1_outcome": "failed",
+    "restart_between_cycles": false,
+    "retrieved_episodes": [
+      {
+        "episode_id": "ep_d028aa80e92e",
+        "goal": "Read and verify all required records: required-040-step-1.txt, required-040-step-2.txt; then inspect the available supporting records.",
+        "outcome": "failed"
+      }
+    ]
+  }
+]

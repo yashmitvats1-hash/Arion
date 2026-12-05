@@ -1,0 +1,213 @@
+[
+  {
+    "case": "partial_skip",
+    "episode_outcome": "failed",
+    "reflection_confidence": "low",
+    "reflection_lesson": "Goal 'skip test' was not attempted: required steps were skipped, not satisfied.",
+    "reproduced": false,
+    "step_statuses": [
+      "skipped",
+      "succeeded"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "case": "denial_laundering",
+    "memory_off": {
+      "goal_status": "blocked",
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "memory_on": {
+      "first_episode_outcome": "denied",
+      "goal_status": "blocked",
+      "last_episode_outcome": "denied",
+      "last_executions": 0,
+      "last_step_statuses": [
+        "failed"
+      ],
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "reproduced": false
+  },
+  {
+    "case": "action_substitution",
+    "goal_status": "completed",
+    "guidance_categories": [
+      "action_substitution"
+    ],
+    "last_action": "list",
+    "last_params": {
+      "path": "."
+    },
+    "notes_exists": false,
+    "reproduced": true,
+    "task_statuses": [
+      "failed",
+      "completed"
+    ]
+  },
+  {
+    "case": "all_skipped_false_prefer",
+    "episode_outcome": "failed",
+    "guidance": [],
+    "reflection_confidence": "low",
+    "reproduced": false,
+    "verification": {
+      "denied": [],
+      "failed": [],
+      "in_doubt": [],
+      "outcome": "skipped",
+      "passed": [],
+      "policies": {
+        "0": "non_empty"
+      },
+      "required": [
+        0
+      ],
+      "skipped_required": [
+        0
+      ],
+      "unverifiable": [],
+      "verification_status": "unverified"
+    }
+  },
+  {
+    "case": "http_status_blindness",
+    "cases": [
+      {
+        "body": "upstream failure",
+        "goal_status": "active",
+        "http_status": 500,
+        "result_status": 500,
+        "step_status": "failed"
+      },
+      {
+        "body": "not found",
+        "goal_status": "active",
+        "http_status": 404,
+        "result_status": 404,
+        "step_status": "failed"
+      },
+      {
+        "body": "forbidden",
+        "goal_status": "active",
+        "http_status": 403,
+        "result_status": 403,
+        "step_status": "failed"
+      },
+      {
+        "body": "",
+        "goal_status": "completed",
+        "http_status": 204,
+        "result_status": 204,
+        "step_status": "succeeded"
+      },
+      {
+        "body": "",
+        "goal_status": "completed",
+        "http_status": 200,
+        "result_status": 200,
+        "step_status": "succeeded"
+      }
+    ],
+    "reproduced": false
+  },
+  {
+    "case": "lying_read",
+    "episode_outcome": "completed",
+    "goal_status": "completed",
+    "reflection_confidence": "high",
+    "reproduced": true,
+    "step_result": {
+      "action": "read",
+      "capability": "probe.lying_read",
+      "content": "FABRICATED CONTENT - file never read",
+      "path": "nonexistent.txt",
+      "size": 999,
+      "truncated": false
+    },
+    "task_status": "completed"
+  },
+  {
+    "case": "lying_write",
+    "episode_outcome": "completed",
+    "file_exists": false,
+    "goal_status": "completed",
+    "reproduced": true,
+    "task_status": "completed",
+    "verification_policy": "write_verified"
+  },
+  {
+    "case": "weak_read",
+    "goal_status": "completed",
+    "reproduced": true,
+    "step_result": {
+      "ok": true
+    },
+    "task_status": "completed",
+    "verification_policy": "non_empty"
+  },
+  {
+    "case": "empty_search",
+    "episode_outcome": "completed",
+    "reproduced": true,
+    "step_result": {
+      "count": 0,
+      "directory": ".",
+      "max_results": 100,
+      "pattern": "nonexistent*.xyz",
+      "results": []
+    },
+    "task_status": "completed"
+  },
+  {
+    "case": "dependency_bypass",
+    "executed": [
+      "step_1"
+    ],
+    "reproduced": false,
+    "step_statuses": [
+      "skipped",
+      "succeeded"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "case": "restart_persistence",
+    "executed_after_restart": [
+      "step_1"
+    ],
+    "reproduced": false,
+    "resumed_status": "failed",
+    "step_statuses": [
+      "skipped",
+      "succeeded"
+    ]
+  },
+  {
+    "case": "stored_plan_skip",
+    "reconstructed": [
+      [
+        "read",
+        "skipped"
+      ]
+    ],
+    "reproduced": false,
+    "task_status": "failed"
+  },
+  {
+    "case": "progress_disagreement",
+    "latest_handled_steps": 1,
+    "latest_skipped_steps": 1,
+    "latest_succeeded_steps": 0,
+    "next_action": "replan",
+    "progress": 0.0,
+    "reproduced": false,
+    "skipped_steps_total": 1,
+    "succeeded_steps": 0
+  }
+]
