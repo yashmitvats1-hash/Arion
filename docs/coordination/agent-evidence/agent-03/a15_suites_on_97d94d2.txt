@@ -1,0 +1,288 @@
+# Agent 3 - Agent 15's required/optional suites executed on PR #30 @ 97d94d2 (reproduction of Agent 15's published counts)
+# subject: PR #30 head 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b (arena/851b650e-arion)
+# test files: Agent 15, commit 0262d40 (arena/dcdd596d-arion, PR #41) - copied unmodified into the scratch tree /tmp/pr30/tests/
+# command: /home/user/Arion/.venv/bin/python -m pytest tests/test_agent15_optional_authorization_round4.py tests/test_agent15_optional_consistency_round4.py tests/test_agent15_required_optional_proposal.py -q -p no:cacheprovider -o addopts="" -W ignore::pytest.PytestUnknownMarkWarning -rA
+# environment: CPython 3.11.2, pytest 8.4.2, local sandbox
+# exit code: 1 ; result: 10 failed, 49 passed in 5.09s (59 collected) - identical to Agent 15's published "10 failed, 49 passed"
+............FF...........FFF......F.F......FF.F............              [100%]
+=================================== FAILURES ===================================
+_______________ test_a7_optional_skip_preserves_required_success _______________
+
+    def test_a7_optional_skip_preserves_required_success() -> None:
+        s = optional(read_step(1, "a.txt"))
+        s.status = StepStatus.SKIPPED
+        s.skipped_reason = "memory guidance"
+        o = run_case("A-7 optional skip", [read_step(0, "a.txt"), s])
+>       assert o.goal == "completed", (
+            "A-7: a skipped OPTIONAL step erased verified required success.\n" + o.show())
+E       AssertionError: A-7: a skipped OPTIONAL step erased verified required success.
+E         [A-7 optional skip] task=completed goal=blocked progress=0.50
+E           steps=[('read', 'succeeded'), ('read', 'skipped')]
+E           episodes=['failed']
+E           events=['task.created', 'task.planning', 'step.skipped', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived']
+E           extra={'refused': None, 'required_flags': [True, True], 'skipped_reasons': [None, 'memory guidance'], 'errors': [None, None], 'pending_approvals': 0, 'approval_statuses': []}
+E       assert 'blocked' == 'completed'
+E         
+E         - completed
+E         + blocked
+
+tests/test_agent15_optional_authorization_round4.py:482: AssertionError
+_____________ test_a7_optional_failure_preserves_required_success ______________
+
+    def test_a7_optional_failure_preserves_required_success() -> None:
+        f = optional(PlanStep(index=1, intent="optional", capability="a15o.failing",
+                              action="read", scope="filesystem:read",
+                              params={"path": "a.txt"},
+                              verification=VerificationPolicy("non_empty", {})))
+        o = run_case("A-7 optional failure", [read_step(0, "a.txt"), f], with_failing=True)
+>       assert o.goal == "completed", (
+            "A-7: a FAILED optional step erased verified required success.\n" + o.show())
+E       AssertionError: A-7: a FAILED optional step erased verified required success.
+E         [A-7 optional failure] task=failed goal=active progress=0.50
+E           steps=[('read', 'succeeded'), ('read', 'failed')]
+E           episodes=['failed']
+E           events=['task.created', 'task.planning', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'step.retrying', 'capability.executed', 'error', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']
+E           extra={'refused': None, 'required_flags': [True, True], 'skipped_reasons': [None, None], 'errors': [None, 'transient upstream I/O error'], 'pending_approvals': 0, 'approval_statuses': []}
+E       assert 'active' == 'completed'
+E         
+E         - completed
+E         + active
+
+tests/test_agent15_optional_authorization_round4.py:492: AssertionError
+_ test_completed_task_implies_positive_episode_and_goal[required_success_optional_skip] _
+
+name = 'required_success_optional_skip'
+fn = <function case_required_success_optional_skip at 0x7f77984b3380>
+
+    @pytest.mark.parametrize("name,fn", CASES, ids=[n for n, _ in CASES])
+    def test_completed_task_implies_positive_episode_and_goal(name: str, fn: Any) -> None:
+        """A completed task must be corroborated by memory AND the goal authority."""
+        r = fn()
+        if r.task == "completed":
+>           assert r.positive_episode, (
+                f"CONTRADICTION ({name}): task completed but no positive episode "
+                f"{r.episodes}.\n" + r.show())
+E           AssertionError: CONTRADICTION (required_success_optional_skip): task completed but no positive episode ['failed'].
+E             [required success + optional SKIP] task=completed goal=blocked progress=0.50 objective_met=True
+E               steps=[('read', 'succeeded'), ('read', 'skipped')]
+E               episodes=['failed']
+E               extra={'refused': None, 'required_flags': [True, True], 'blockers': ['work_skipped']}
+E           assert False
+E            +  where False = Row(case='required success + optional SKIP', task='completed', goal='blocked', progress=0.5, episodes=['failed'], step...'skipped')], objective_met=True, extra={'refused': None, 'required_flags': [True, True], 'blockers': ['work_skipped']}).positive_episode
+
+tests/test_agent15_optional_consistency_round4.py:285: AssertionError
+_____ test_completed_task_implies_positive_episode_and_goal[required_skip] _____
+
+name = 'required_skip', fn = <function case_required_skip at 0x7f77984b34c0>
+
+    @pytest.mark.parametrize("name,fn", CASES, ids=[n for n, _ in CASES])
+    def test_completed_task_implies_positive_episode_and_goal(name: str, fn: Any) -> None:
+        """A completed task must be corroborated by memory AND the goal authority."""
+        r = fn()
+        if r.task == "completed":
+>           assert r.positive_episode, (
+                f"CONTRADICTION ({name}): task completed but no positive episode "
+                f"{r.episodes}.\n" + r.show())
+E           AssertionError: CONTRADICTION (required_skip): task completed but no positive episode ['failed'].
+E             [required SKIP] task=completed goal=blocked progress=0.00 objective_met=False
+E               steps=[('read', 'skipped')]
+E               episodes=['failed']
+E               extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}
+E           assert False
+E            +  where False = Row(case='required SKIP', task='completed', goal='blocked', progress=0.0, episodes=['failed'], steps=[('read', 'skipped')], objective_met=False, extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}).positive_episode
+
+tests/test_agent15_optional_consistency_round4.py:285: AssertionError
+_ test_completed_task_implies_positive_episode_and_goal[legacy_missing_required] _
+
+name = 'legacy_missing_required'
+fn = <function case_legacy_missing_required at 0x7f77984b3560>
+
+    @pytest.mark.parametrize("name,fn", CASES, ids=[n for n, _ in CASES])
+    def test_completed_task_implies_positive_episode_and_goal(name: str, fn: Any) -> None:
+        """A completed task must be corroborated by memory AND the goal authority."""
+        r = fn()
+        if r.task == "completed":
+>           assert r.positive_episode, (
+                f"CONTRADICTION ({name}): task completed but no positive episode "
+                f"{r.episodes}.\n" + r.show())
+E           AssertionError: CONTRADICTION (legacy_missing_required): task completed but no positive episode ['failed'].
+E             [legacy row, no required flag] task=completed goal=blocked progress=0.00 objective_met=False
+E               steps=[('read', 'skipped')]
+E               episodes=['failed']
+E               extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}
+E           assert False
+E            +  where False = Row(case='legacy row, no required flag', task='completed', goal='blocked', progress=0.0, episodes=['failed'], steps=[('read', 'skipped')], objective_met=False, extra={'refused': None, 'required_flags': [True], 'blockers': ['work_skipped']}).positive_episode
+
+tests/test_agent15_optional_consistency_round4.py:285: AssertionError
+____________ test_optional_failure_does_not_erase_required_success _____________
+
+    def test_optional_failure_does_not_erase_required_success() -> None:
+        r = case_required_success_optional_failure()
+>       assert r.goal == "completed", (
+            "All REQUIRED work executed and passed authoritative verification; only "
+            "an OPTIONAL step failed. The goal must still complete, with the optional "
+            "failure scoped to that step.\n" + r.show())
+E       AssertionError: All REQUIRED work executed and passed authoritative verification; only an OPTIONAL step failed. The goal must still complete, with the optional failure scoped to that step.
+E         [required success + optional FAILED] task=failed goal=active progress=0.50 objective_met=True
+E           steps=[('read', 'succeeded'), ('read', 'failed')]
+E           episodes=['failed']
+E           extra={'refused': None, 'required_flags': [True, True], 'blockers': []}
+E       assert 'active' == 'completed'
+E         
+E         - completed
+E         + active
+
+tests/test_agent15_optional_consistency_round4.py:313: AssertionError
+______________ test_optional_skip_does_not_erase_required_success ______________
+
+    def test_optional_skip_does_not_erase_required_success() -> None:
+        r = case_required_success_optional_skip()
+>       assert r.goal == "completed", (
+            "A skipped OPTIONAL step must not block verified required work.\n" + r.show())
+E       AssertionError: A skipped OPTIONAL step must not block verified required work.
+E         [required success + optional SKIP] task=completed goal=blocked progress=0.50 objective_met=True
+E           steps=[('read', 'succeeded'), ('read', 'skipped')]
+E           episodes=['failed']
+E           extra={'refused': None, 'required_flags': [True, True], 'blockers': ['work_skipped']}
+E       assert 'blocked' == 'completed'
+E         
+E         - completed
+E         + blocked
+
+tests/test_agent15_optional_consistency_round4.py:329: AssertionError
+________ test_c2_optional_skip_must_not_erase_verified_required_success ________
+
+    def test_c2_optional_skip_must_not_erase_verified_required_success() -> None:
+        m = measure("C2 optional skipped + required verified",
+                    [read_step(0, "a.txt"), mark_optional(mark_skipped(read_step(1, "b.txt")))],
+                    objective_met=True)
+        assert m.path_executed, "target path did not execute"
+>       assert m.goal_status == "completed", (
+            "C2 OVER-BLOCKING: the only skipped step was marked OPTIONAL and the "
+            "required read genuinely executed and passed verification, yet the goal "
+            "was not completed. A skipped optional step must not erase verified "
+            "required success.\n" + m.show())
+E       AssertionError: C2 OVER-BLOCKING: the only skipped step was marked OPTIONAL and the required read genuinely executed and passed verification, yet the goal was not completed. A skipped optional step must not erase verified required success.
+E         [C2 optional skipped + required verified] task=completed goal=blocked progress=0.50 achievement=TASK_GOAL_DISAGREE
+E           steps=[('read', 'succeeded'), ('read', 'skipped')]
+E           episodes=['failed']
+E           guidance=[]
+E           beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+E           path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': True, 'calls': None, 'skipped_only': 1, 'refused': None}
+E       assert 'blocked' == 'completed'
+E         
+E         - completed
+E         + blocked
+
+tests/test_agent15_required_optional_proposal.py:362: AssertionError
+________ test_c2_optional_skip_must_not_erase_positive_required_memory _________
+
+    def test_c2_optional_skip_must_not_erase_positive_required_memory() -> None:
+        m = measure("C2 memory",
+                    [read_step(0, "a.txt"), mark_optional(mark_skipped(read_step(1, "b.txt")))],
+                    objective_met=True)
+>       assert m.positive_memory, (
+            "C2 OVER-BLOCKING: verified required work produced NO positive episode "
+            "because an unrelated optional step was skipped. Arion cannot learn from "
+            "genuine success.\n" + m.show())
+E       AssertionError: C2 OVER-BLOCKING: verified required work produced NO positive episode because an unrelated optional step was skipped. Arion cannot learn from genuine success.
+E         [C2 memory] task=completed goal=blocked progress=0.50 achievement=TASK_GOAL_DISAGREE
+E           steps=[('read', 'succeeded'), ('read', 'skipped')]
+E           episodes=['failed']
+E           guidance=[]
+E           beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+E           path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': True, 'calls': None, 'skipped_only': 1, 'refused': None}
+E       assert []
+E        +  where [] = Measured(case='C2 memory', task_status='completed', goal_status='blocked', progress=0.5, achievement='TASK_GOAL_DISAGR...d=True, extra={'blockers': ['work_skipped'], 'objective_met': True, 'calls': None, 'skipped_only': 1, 'refused': None}).positive_memory
+
+tests/test_agent15_required_optional_proposal.py:373: AssertionError
+___________ test_c4_optional_failure_must_not_erase_required_success ___________
+
+    def test_c4_optional_failure_must_not_erase_required_success() -> None:
+        optional = mark_optional(PlanStep(
+            index=1, intent="optional", capability="a15.failing", action="read",
+            scope="filesystem:read", params={"path": "b.txt"},
+            verification=VerificationPolicy("non_empty", {})))
+        m = measure("C4 required ok + optional failed",
+                    [read_step(0, "a.txt"), optional],
+                    register=lambda root: Failing(), objective_met=True)
+        assert m.path_executed, "target path did not execute"
+>       assert m.goal_status == "completed", (
+            "C4 OVER-BLOCKING: all REQUIRED work executed and verified; only an "
+            "OPTIONAL step failed. The goal must still be achievable, with the "
+            "optional failure recorded separately.\n" + m.show())
+E       AssertionError: C4 OVER-BLOCKING: all REQUIRED work executed and verified; only an OPTIONAL step failed. The goal must still be achievable, with the optional failure recorded separately.
+E         [C4 required ok + optional failed] task=failed goal=active progress=0.50 achievement=NOT_ACHIEVED
+E           steps=[('read', 'succeeded'), ('read', 'failed')]
+E           episodes=['failed']
+E           guidance=[]
+E           beliefs=["Goal 'read a.txt' failed and may need a different plan, capability, or authorization.", "a15.failing/read on 'b.txt' is not permitted by current policy"]
+E           path_executed=True extra={'blockers': [], 'objective_met': True, 'calls': 1, 'skipped_only': 0, 'refused': None}
+E       assert 'active' == 'completed'
+E         
+E         - completed
+E         + active
+
+tests/test_agent15_required_optional_proposal.py:414: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a1_approval_fingerprint_is_identical_for_required_and_optional
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a1_optional_step_still_requires_approval
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a2_terminal_task_cannot_be_rewound
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a2_required_resource_retarget_after_approval_is_rejected
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a3_optional_resource_retarget_after_approval_is_rejected
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a3_retarget_binding_is_the_same_for_required_and_optional
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a4_optional_denial_is_explicit_not_a_silent_skip
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a4_optional_denial_emits_denial_evidence
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a5_optional_denial_mints_no_positive_knowledge
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a5_denied_optional_write_never_touches_the_resource
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a6_optional_awaiting_approval_is_not_success
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a6_awaiting_optional_step_is_not_marked_succeeded
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a8_task_row_and_completion_event_agree[required]
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a8_task_row_and_completion_event_agree[optional]
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a8_task_and_episode_agree[required]
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a8_task_and_episode_agree[optional]
+PASSED tests/test_agent15_optional_authorization_round4.py::test_a8_control_genuine_required_write_completes_everywhere
+PASSED tests/test_agent15_optional_consistency_round4.py::test_task_and_episode_never_contradict[required_success_optional_failure]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_task_and_episode_never_contradict[required_success_optional_skip]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_task_and_episode_never_contradict[required_skip]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_task_and_episode_never_contradict[legacy_missing_required]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_task_and_episode_never_contradict[control_all_required_verified]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[required_success_optional_failure]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[control_all_required_verified]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_no_false_success[required_success_optional_failure]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_no_false_success[required_success_optional_skip]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_no_false_success[required_skip]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_no_false_success[legacy_missing_required]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_no_false_success[control_all_required_verified]
+PASSED tests/test_agent15_optional_consistency_round4.py::test_optional_failure_is_scoped_to_the_optional_step
+PASSED tests/test_agent15_optional_consistency_round4.py::test_required_skip_is_never_success
+PASSED tests/test_agent15_optional_consistency_round4.py::test_legacy_row_without_required_defaults_to_required
+PASSED tests/test_agent15_optional_consistency_round4.py::test_legacy_skipped_row_does_not_complete
+PASSED tests/test_agent15_optional_consistency_round4.py::test_required_flag_roundtrips
+PASSED tests/test_agent15_optional_consistency_round4.py::test_control_genuine_success_completes_everywhere
+PASSED tests/test_agent15_required_optional_proposal.py::test_c1_all_required_skipped_is_not_success
+PASSED tests/test_agent15_required_optional_proposal.py::test_c3_partial_required_failure_is_not_success
+PASSED tests/test_agent15_required_optional_proposal.py::test_c5_verified_success_plus_guidance_skip_is_not_full_success
+PASSED tests/test_agent15_required_optional_proposal.py::test_c6_empty_plan_is_not_accomplishment
+PASSED tests/test_agent15_required_optional_proposal.py::test_c7_legacy_row_defaults_to_required
+PASSED tests/test_agent15_required_optional_proposal.py::test_c7_legacy_skipped_row_still_blocks
+PASSED tests/test_agent15_required_optional_proposal.py::test_c7_roundtrip_absent_required_stays_required
+PASSED tests/test_agent15_required_optional_proposal.py::test_c8_retry_that_succeeds_is_authoritative
+PASSED tests/test_agent15_required_optional_proposal.py::test_c8_earlier_success_does_not_survive_a_failed_final_attempt
+PASSED tests/test_agent15_required_optional_proposal.py::test_control_all_required_verified_completes
+PASSED tests/test_agent15_required_optional_proposal.py::test_control_required_write_verified_completes
+PASSED tests/test_agent15_required_optional_proposal.py::test_control_ordinary_failure_is_not_a_denial
+PASSED tests/test_agent15_required_optional_proposal.py::test_c8_unexpected_exception_ignores_declared_retry_safe
+PASSED tests/test_agent15_required_optional_proposal.py::test_c9_skipped_required_work_reaches_a_durable_terminal_state
+FAILED tests/test_agent15_optional_authorization_round4.py::test_a7_optional_skip_preserves_required_success
+FAILED tests/test_agent15_optional_authorization_round4.py::test_a7_optional_failure_preserves_required_success
+FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[required_success_optional_skip]
+FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[required_skip]
+FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[legacy_missing_required]
+FAILED tests/test_agent15_optional_consistency_round4.py::test_optional_failure_does_not_erase_required_success
+FAILED tests/test_agent15_optional_consistency_round4.py::test_optional_skip_does_not_erase_required_success
+FAILED tests/test_agent15_required_optional_proposal.py::test_c2_optional_skip_must_not_erase_verified_required_success
+FAILED tests/test_agent15_required_optional_proposal.py::test_c2_optional_skip_must_not_erase_positive_required_memory
+FAILED tests/test_agent15_required_optional_proposal.py::test_c4_optional_failure_must_not_erase_required_success
+10 failed, 49 passed in 5.09s
