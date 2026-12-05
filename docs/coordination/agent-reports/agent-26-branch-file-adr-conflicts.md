@@ -405,3 +405,13 @@ Independently refresh the live GitHub branch, pull-request, issue, status-check,
    - **B-4 (L74):** Claims PR `#29`'s `tests/test_false_success_regression.py` collides *"with `main`'s version"*. **False:** `tests/test_false_success_regression.py` does **not exist on `main@77dad38`** (`ls` exit non-zero); it collides with **PR `#31`'s own added file**.
    - **B-5 (L75):** Claims `ADR-064` is claimed by `≥4 documents` without naming PR `#31`'s own `ADR-064-autonomous-initiative.md` (now only **2** `ADR-064` files remain: `#25/#27/#30` and `#31`).
 
+### 12.4 Live Publication Delta (`2026-12-05T02:47:37Z` — Issue `#32` Submission)
+Full raw ref listing and reproducible read-only commands saved in `docs/coordination/agent-evidence/agent-26/`:
+- **`docs/coordination/agent-evidence/agent-26/live-refs-snapshot.txt`** (live snapshot at `2026-12-05T02:47:37Z`: **42 remote branches**, **12 open PRs**, **Issue `#32`** report registry created; `actions/runs` still **`0`**).
+- **`docs/coordination/agent-evidence/agent-26/repro_commands.sh`** (read-only verification script).
+- **2 open PR heads moved since `02:35:11Z` (re-checked with real `git merge-file -p`):**
+  1. **`PR #31` (`arena/37d122c8-arion`):** `baa315b885c3` → **`4346f1fa5223`** (`+12` files touched incl. `engine.py`, `lifecycle.py`, `outcome.py`, `tests/test_write_authorization.py`, `tests/test_goal_blocked_capability.py`). Against `PR #30 @ 3309d2cc`: `arion/orchestration/engine.py` increased **`4h → 5h`** (`rc=5`); `arion/memory/lifecycle.py` remains **`3h`** (`rc=3`); `tests/test_write_authorization.py` is a **new overlap (`rc=0`, clean auto-merge)**; `tests/test_goal_blocked_capability.py` has `0` overlap. Updated `PR#30 × PR#31` totals: **20 common files (4 identical, 5 clean auto-merge, 11 conflicting, 30 total hunks)**.
+  2. **`PR #28` (`arena/39a8d010-arion`):** `0ffa517903e8` → **`51dd100cc6d0`** — **Agent 9 resolved its unilateral `ADR-066` claim!** File is now **`docs/adr/ADR-PENDING-safe-self-improvement-boundary.md`** *(PR `#28` title still says `ADR-064` — stale title)*.
+- **Branch-name note (Issue `#32` Step 2):** This Arena session pins branch name to `arena/f7f9c14c-arion` (branch creation/renaming is disallowed by the sandbox session contract). The report PR targets `coordination/30-agent-work-orders-2026-12-05` cleanly from `arena/f7f9c14c-arion`.
+
+

@@ -1,0 +1,97 @@
+ARION — AGENT 26 LIVE REFS & PUBLICATION EVIDENCE SNAPSHOT
+==========================================================
+Snapshot UTC:          2026-12-05T02:47:37Z
+Total remote branches: 42
+Open pull requests:    12
+GitHub Actions runs:   0
+Sandbox environment:   git 2.39.5, Python 3.11.2, pytest NOT installed
+
+--- OPEN PULL REQUESTS ---
+PR #37 draft=True  arena/4954427b-arion                         -> main                                   head=91ff43498bbf updated=2026-12-05T02:47:20Z
+PR #36 draft=False arena/8f8b0796-arion                         -> main                                   head=8eef0ff823b1 updated=2026-12-05T02:46:49Z
+PR #35 draft=False arena/ef6bf8d5-arion                         -> main                                   head=5202524c95f6 updated=2026-12-05T02:46:33Z
+PR #34 draft=False arena/774aeba4-arion                         -> main                                   head=3b05522bd915 updated=2026-12-05T02:45:03Z
+PR #33 draft=True  coordination/30-agent-work-orders-2026-12-05 -> main                                   head=a4e3fa4b8a6d updated=2026-12-05T02:39:09Z
+PR #31 draft=True  arena/37d122c8-arion                         -> main                                   head=4346f1fa5223 updated=2026-12-05T02:47:05Z
+PR #30 draft=False arena/851b650e-arion                         -> main                                   head=3309d2cc4eb3 updated=2026-12-04T12:16:47Z
+PR #29 draft=False arena/9ec54f5d-arion                         -> main                                   head=39ade732dfe3 updated=2026-12-04T11:07:23Z
+PR #28 draft=False arena/39a8d010-arion                         -> main                                   head=51dd100cc6d0 updated=2026-12-05T02:45:49Z
+PR #27 draft=False arena/54b03334-arion                         -> main                                   head=563f7f4dafaf updated=2026-11-16T04:50:32Z
+PR #25 draft=False arena/8f47cc1a-arion                         -> main                                   head=7c3bce901ac8 updated=2026-11-16T04:50:30Z
+PR #16 draft=True  project/2026-10-31-charter-roadmap           -> main                                   head=9909988c45c4 updated=2026-11-02T04:56:10Z
+
+--- DELTAS SINCE REPORT CONFLICT MATRIX (2026-12-05T02:25:50Z) ---
+PR #31 (arena/37d122c8-arion): baa315b885c3 -> 4346f1fa5223 (+3/-0)
+  M +49/-28 arion/memory/lifecycle.py
+  M +92/-9 arion/orchestration/engine.py
+  M +89/-37 arion/state/outcome.py
+  A +182/-0 docs/coordination/agent-reports/agent-06-reliability-implementation.md
+  A +110/-0 docs/coordination/agent-reports/agent-06-response.md
+  A +103/-0 scripts/probe_r3_g03_denial_provenance.py
+  M +5/-1 tests/test_goal_blocked_capability.py
+  M +24/-10 tests/test_outcome_truth_round2_2.py
+  A +193/-0 tests/test_r3_g03_denial_provenance.py
+  A +187/-0 tests/test_r3_g04_goal_terminal_on_refused_work.py
+  M +5/-2 tests/test_redteam_outcome_chains.py
+  M +5/-1 tests/test_write_authorization.py
+PR #28 (arena/39a8d010-arion): 0ffa517903e8 -> 51dd100cc6d0 (+2/-0)
+  R +46/-27 docs/adr/ADR-PENDING-safe-self-improvement-boundary.md
+  M +7/-0 docs/agent9-round3-self-improvement-audit.md
+  M +7/-0 docs/agent9-round3/failure-scenarios.md
+  M +12/-3 docs/agent9-round3/implementation-backlog.md
+  A +99/-0 docs/coordination/agent-reports/agent-09-self-improvement.md
+  M +4/-3 docs/self-improvement/01-workflow-audit.md
+  M +11/-7 docs/self-improvement/02-self-improvement-pipeline.md
+  M +2/-2 docs/self-improvement/06-rollback-approval-policy.md
+  A +298/-0 docs/self-improvement/08-reliability-round-review.md
+  M +14/-8 docs/self-improvement/README.md
+  A +50/-0 docs/self-improvement/repro/probe_c05.py
+  A +22/-0 docs/self-improvement/repro/probe_capability_paths.py
+  A +30/-0 docs/self-improvement/repro/probe_inflight.py
+  A +95/-0 docs/self-improvement/repro/probe_selfmod.py
+  A +274/-0 docs/self-improvement/repro/results-2026-12-05.txt
+  A +38/-0 docs/self-improvement/repro/run_all.sh
+
+--- ALL REMOTE BRANCHES ---
+arena/0078b87a-arion                             bf0a5fabcaf4cbe153bed3556847d435db882deb
+arena/019fe578-arion                             f84ecdb21cf83b34795bcecc6b82685c1f669360
+arena/01a00a1d-arion                             746b55706b20d1e250eb50c96136002775300e36
+arena/01a01327-arion                             ba608caf4594ccffdd0c458c3866d8a9b81ae99e
+arena/01a0137d-arion                             4562c46da49cc5ac915a0fc16b28aaf549d8d967
+arena/01a01392-arion                             329ea56f7a438771967f86c57e6b4e42c0eca0f1
+arena/01a015a8-arion                             d76d2ce6e7a51dfabdad61cbe5aa97f79c6f8933
+arena/01a01902-arion                             1528cbad48f7bfe1f5cd5ae0429493d551ea4568
+arena/01a01a16-arion                             4e2ab87d65a7938f1dd96e87f7a46a45efbeb8a4
+arena/01a02e85-arion                             70d08a7596516a39bdaa15296d690b3a3007cb67
+arena/01a03c0e-arion                             9d5fe5bd233b28df1de00586939560245f3c1edc
+arena/01a04d3d-arion                             3817ce02ed6da66f5db9f1820953e0f7702f97e6
+arena/01a05249-arion                             55edde6864d3d0727311f9c9aca8a302b1c47715
+arena/01a06d35-arion                             909eee7e1a1d19d9a5e59d50ab878d187c2e02d2
+arena/01a07111-arion                             bf4ea054fdd9989bdd4dd7f78eafd9f69b71609b
+arena/01a08189-arion                             2c28d924264c92306ef887023abb2e36c8d8f43e
+arena/01a09aaa-arion                             2d689ec84e91ff3baac40e77361f5d076474767b
+arena/10181e62-arion                             bc4c3a7bb098399a8144219d1d0833e34948a9d3
+arena/37d122c8-arion                             4346f1fa5223dbbed5c26e135fb01a17b38148c4
+arena/39a8d010-arion                             51dd100cc6d0b73676b40f30996f007c34d017d0
+arena/4954427b-arion                             91ff43498bbf1d08bf8ae80ae079e10b9717c2ae
+arena/54b03334-arion                             563f7f4dafaf32440b96c56f54711c63b39ef10d
+arena/6e25153b-arion                             0a4c9b42e16c496305424dbbc8a4417201f1d808
+arena/6f0ef84a-arion                             01c821d0eaa291be5d79ee63c300119d84df88c9
+arena/774aeba4-arion                             3b05522bd9151fe007db35575022fc734fcf92b1
+arena/82c68d7f-arion                             1bbad351f6fd9f37d996a05351457eb374ac3365
+arena/851b650e-arion                             3309d2cc4eb3da5e045891b411a125542179762c
+arena/8f47cc1a-arion                             7c3bce901ac84005e3a3b382fb7072da643a71ca
+arena/8f8b0796-arion                             8eef0ff823b1aaff95ead37fcc8baf42272e44c6
+arena/9ec54f5d-arion                             39ade732dfe3bc19b5dd3a538078ff7435a758a9
+arena/ab1896cc-arion                             666a7cab3cfaff79a1114aa12e30201cca7c245d
+arena/b359d664-arion                             f10fda73f2b99812beb7847f8ba3ff577a4b96c6
+arena/b8381118-arion                             236896ec2eec448e0bbbd3aef83868f5e18f3beb
+arena/b976ac2b-arion                             b9a4d3c12e85e079951115809916193a13e5ceef
+arena/c1c7c4b5-arion                             5a2714b6a62e4db4fd3076ed108719086449b555
+arena/c30ecd6a-arion                             0978a91f79bd440c392d66c21bd723b56b6f9073
+arena/d5a28be7-arion                             7fb619f26d1682bd66f52f76160390e5638d44c9
+arena/ef6bf8d5-arion                             5202524c95f6ca4775fb0e0da85797897901a69b
+arena/f7f9c14c-arion                             e8e918cf190883f9c5328ad64aeaa16fd31442f5
+coordination/30-agent-work-orders-2026-12-05     a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+main                                             77dad38ed05e4992a471f86c205a626e96ab81a0
+project/2026-10-31-charter-roadmap               9909988c45c4603d7543e4eaa3aa427d5e837ef1
