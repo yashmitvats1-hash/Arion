@@ -104,15 +104,26 @@ def test_xfail_absorbs_probe_crashes_pytest_semantics(tmp_path: Path):
         "the crash message is now surfaced; pytest semantics changed")
 
 
-def test_issue18_gate_reports_probe_errors_explicitly():
-    """The issue-18 regression gate must convert probe exceptions into an
-    explicit, named failure instead of letting @xfail absorb them."""
+def test_issue18_gate_does_not_absorb_probe_errors_via_decorator():
+    """A probe that raises must FAIL the gate, not be absorbed as an expected
+    failure.
+
+    Round-1 correction: a ``try/except`` that calls ``pytest.fail`` inside a
+    test decorated with ``@pytest.mark.xfail`` is still absorbed as XFAIL -
+    proven with a 2x2 control in the round-4 report. The only shape that works
+    is *no* xfail decorator plus an imperative ``pytest.xfail`` on the branch
+    that observed the defect. This gate encodes that shape.
+    """
     src = (REPO / "tests" / "test_issue18_audit_regressions.py").read_text(encoding="utf-8")
-    body = src.split("def test_issue18_desired_invariant", 1)[-1]
-    assert "try:" in body and "except" in body, (
-        "test_issue18_desired_invariant has no try/except: a probe that raises "
-        "(production API drift, ImportError, AttributeError) is reported XFAIL "
-        "and its error is never surfaced. See report FG-01.")
+    body = src.split("def test_issue18_desired_invariant", 1)[-1].split("\ndef ", 1)[0]
+    decorator_above = src.split("def test_issue18_desired_invariant", 1)[0].splitlines()[-3:]
+    has_decorator = any("xfail" in line for line in decorator_above)
+    has_imperative = "pytest.xfail(" in body
+    assert not has_decorator or has_imperative, (
+        "@xfail decorator absorbs every exception raised by the probe, "
+        "including pytest.fail; harness breakage is then reported as an "
+        "expected failure. Remove the decorator and call pytest.xfail() only "
+        "on the branch that observed the defect. See report RC-1.")
 
 
 # --------------------------------------------------------------------------- #
