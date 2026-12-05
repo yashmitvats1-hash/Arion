@@ -48,6 +48,7 @@ Review the long-term memory and persistence design package on `arena/774aeba4-ar
    - PR #30 head `0b00b32` (prior round, evidence file preserved): `4 passed, 6 xfailed`.
    - PR #31 head `baa315b` (fresh clone `/tmp/pr31`, own venv): `4 passed, 3 xfailed, 3 XPASS(strict)` — R3-M01/M02/M03 fixed; R3-M04/M05/M06 still red. My round-2.2 file on PR #31: `2 passed, 1 xfailed, 5 XPASS(strict)`.
 5. During step 4, my R3-M02 gate's helper (`"achievable" in statement`) over-fired on PR #31's cautionary procedural belief ("do not treat as proven achievable"). I tightened the helper to the positive-claim form (semantic belief ending in "is achievable" — the exact form strategy rule 4 consumes). Re-verified: baseline still `4 passed, 6 xfailed` (no weakening of baseline detection); PR #31 now correctly XPASSes M02. The change is documented in the test file and here; it is a precision fix, not a weakening (see Evidence).
+6. Second pass (2026-12-05): added gate R3-M07 (cross-batch correction) to close the INCONCLUSIVE item. Baseline: `4 passed, 7 xfailed` (`--runxfail`: `7 failed, 4 passed`). PR #31: `4 passed, 4 xfailed, 3 XPASS(strict)` — R3-M07 still red with identical assertion text on both trees (F7).
 
 Environment: Python 3.11.2, pytest 9.2.0, local sandbox. No CI exists (PR #27 stale since 2026-11-16; Agent 27's newer CI branch not visible by name). No production code edited by me (`git diff 8e490ef..HEAD -- arion/` empty).
 
@@ -93,6 +94,7 @@ Environment: Python 3.11.2, pytest 9.2.0, local sandbox. No CI exists (PR #27 st
 | R3-M04 prune orphans provenance | xfail (defect) | xfail (defect) | xfail (defect) |
 | R3-M05 corrupt JSON row poisons retrieval | xfail (defect) | xfail (defect) | xfail (defect) |
 | R3-M06 unknown-outcome row raises | xfail (defect) | xfail (defect) | xfail (defect) |
+| R3-M07 cross-batch contradiction (added 2026-12-05) | xfail (defect) | — | xfail (defect) |
 | Controls (4) | pass | pass | pass |
 | Round-2.2 gates (6) | 2 pass / 4 xfail | 2 XPASS / 4 xfail | **5 XPASS / 1 xfail** |
 
@@ -115,7 +117,7 @@ Exact commands (per-tree venvs, `arion.__file__` asserted):
 ## Recommended action
 
 1. **Port PR #31's memory semantics as requirements, not as code:** `has_positive_success_evidence` (read-time re-derivation), subject-keyed reconciliation (deriver + guidance), authorization-evidence gate for "not permitted", cautionary-belief pattern. Re-point the DENIED branch at step-correlated `permission.denied`/`approval.denied` events (R3-G03); **reject `outcome.py`'s text-marker inference**.
-2. **Add the cross-batch contradiction test** (INCONCLUSIVE above) before declaring R3-M03 closed — single-batch reconciliation is necessary but not sufficient.
+2. **Close the cross-batch gap (F7/R2):** subject-keyed persistence or a correction edge evaluated inside the `persist_belief` transaction. Gate R3-M07 pins it; single-batch reconciliation is necessary but not sufficient.
 3. **Keep R3-M04/M05/M06 open** as Agent 6's retention/read-path work (tombstones, per-row quarantine + audit events, `user_version` stamping). Do not let the promotion fixes mask them.
 4. **Do not port PR #29's memory hunks** (superseded, F4).
 5. **Defer everything else** (taxonomy, correction edges, migration job, benchmark) until Agent 3's canonical contract exists — see Verdict.
@@ -143,4 +145,4 @@ Exact commands (per-tree venvs, `arion.__file__` asserted):
 
 **REJECT** — `arion/state/outcome.py`'s text-derived denial inference (R1) and PR #29's memory hunks (F4) as candidate inputs.
 
-**RETAIN** — my gate suites (`test_agent4_round3_memory_corruption.py` et al.) as the permanent regression pins; R3-M04/M05/M06 stay red until Agent 6 closes them.
+**RETAIN** — my gate suites (`test_agent4_round3_memory_corruption.py` et al.) as the permanent regression pins; R3-M04/M05/M06/M07 stay red until Agent 6 closes them.

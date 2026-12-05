@@ -76,6 +76,7 @@ R3_UNFIXED_GATES = (
     "R3-M04-prune-orphans-active-belief-provenance",
     "R3-M05-corrupt-json-row-poisons-whole-retrieval",
     "R3-M06-unknown-outcome-row-raises-out-of-search",
+    "R3-M07-cross-batch-belief-contradiction-stays-active",
 )
 
 FAR_FUTURE = "2999-01-01T00:00:00+00:00"
@@ -423,3 +424,75 @@ def test_gate_unknown_outcome_row_must_be_quarantined_not_raise(tmp_path):
     store = _poisoned_store(tmp_path, outcome_ok="teleported")
     rows = store.search_episodes(EpisodeFilter())  # desired: healthy row survives
     assert [r.episode_id for r in rows] == ["ep_healthy"]
+
+
+@pytest.mark.xfail(strict=True, reason=(
+    "R3-M07: belief correction must survive across derive() batches — a "
+    "verified success persisted in a LATER batch must correct a stale "
+    "denial-derived avoid belief persisted in an EARLIER batch. "
+    "persist_belief lineage is statement-keyed, so cross-batch "
+    "contradiction stays active (R21-C12 persistence level; single-batch "
+    "reconciliation in PR #31 does not cover this; "
+    "docs/agent-4-round3-memory-architecture.md §5.3)"
+))
+def test_gate_cross_batch_success_must_correct_stale_avoid(tmp_path):
+    """Two separate learning passes (the normal production shape: each
+    terminal task triggers its own reflect -> guidance -> derive -> persist
+    cycle) must not leave contradictory active beliefs about one subject.
+
+    Batch 1 persists a denial-derived negative belief; batch 2 (later,
+    separate derive() call) persists a verified-success positive belief for
+    the same capability/action/resource. The active view must contain at
+    most one polarity — the correction must be durable, not batch-local.
+    """
+    denied = _episode(
+        episode_id="ep_denied_xb", goal="write the ledger", outcome="denied",
+        task_id="task_denied_xb",
+        plan_summary=[{"index": 0, "intent": "write ledger",
+                       "capability": "filesystem.write", "action": "write",
+                       "status": "denied", "params_keys": ["path"]}],
+        resources=[{"step": 0, "capability": "filesystem.write", "action": "write",
+                    "resource_kind": "file", "resource": "ledger.txt",
+                    "resource_redacted": False, "status": "denied"}],
+        authorization={"denials": [{"scope": "filesystem:write",
+                                    "resource": "ledger.txt",
+                                    "reason": "not permitted by policy"}],
+                       "approvals_required": False},
+        tags=["filesystem.write", "outcome:denied"], importance=0.65,
+    )
+    succeeded = _episode(
+        episode_id="ep_ok_xb", goal="write the ledger", outcome="completed",
+        task_id="task_ok_xb",
+        plan_summary=[{"index": 0, "intent": "write ledger",
+                       "capability": "filesystem.write", "action": "write",
+                       "status": "succeeded", "params_keys": ["path"]}],
+        resources=[{"step": 0, "capability": "filesystem.write", "action": "write",
+                    "resource_kind": "file", "resource": "ledger.txt",
+                    "resource_redacted": False, "status": "succeeded"}],
+        verification={"passed": [0], "failed": [], "policies": {"0": "non_empty"},
+                      "unverifiable": []},
+        tags=["filesystem.write", "outcome:completed"], importance=0.5,
+    )
+    cog = SQLiteCognitiveStore(tmp_path / "cog.db")
+    # Batch 1: the denial is learned and persisted FIRST (earlier in time).
+    ref1 = DeterministicReflector().reflect(denied)
+    g1 = DeterministicMemoryGuidance().build([denied], [ref1])
+    for b in DeterministicBeliefDeriver().derive([denied], [ref1], g1):
+        cog.persist_belief(b)
+    # Batch 2: the verified success is learned LATER, in a separate pass.
+    ref2 = DeterministicReflector().reflect(succeeded)
+    g2 = DeterministicMemoryGuidance().build([succeeded], [ref2])
+    for b in DeterministicBeliefDeriver().derive([succeeded], [ref2], g2):
+        cog.persist_belief(b)
+    active = cog.list_beliefs()
+    negative = [b for b in active
+                if "ledger.txt" in b.statement
+                and ("not permitted" in b.statement or "fails (" in b.statement)]
+    positive = [b for b in active
+                if "ledger.txt" in b.statement
+                and b.statement.rstrip().endswith("is achievable")]
+    assert not (negative and positive), (
+        "contradictory active beliefs about one subject persisted across "
+        f"batches: negative={[(b.statement, b.confidence) for b in negative]} "
+        f"positive={[(b.statement, b.confidence) for b in positive]}"
+    )
