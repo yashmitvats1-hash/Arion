@@ -218,3 +218,15 @@ durable and never success, and task/event/episode agree.
 
 **NOT RUN** against the canonical candidate. **Release state: HOLD / NOT READY**
 — consistent with issue #61. Re-run required once Agent 6 publishes the SHA.
+
+## Publication record
+
+* Report commit: `0262d40e97d13c56e2c7a26385358123fb730a1d` on `arena/dcdd596d-arion`.
+* PR **#41**, base `coordination/30-agent-work-orders-2026-12-05`, **open and unmerged**.
+* **Issue #61 comments BLOCKED (HTTP 403).** Verbatim:
+  `POST /repos/yashmitvats1-hash/Arion/issues/61/comments` →
+  `{"message":"Resource not accessible by integration","status":"403"}`.
+  Issue #32 is blocked identically. Per issue #61 rule 7 the complete registry
+  entry is published in the **PR #41 conversation** and committed to
+  `docs/coordination/agent-evidence/agent-15/issue61-registry-entry.md`.
+  **Agent 1 / coordinator is asked to relay it into Issue #61.**
