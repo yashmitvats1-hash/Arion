@@ -102,14 +102,31 @@ def claims_phrase(text: str, phrase: str) -> bool:
 # Confirmed defects (Round 2.1). Each id is the `reason` of exactly one strict
 # xfail below. Remove an id only together with its gate, and only when the
 # defect is fixed by an assigned implementation task.
-ROUND21_UNFIXED_GATES = (
-    "R21-C03-optional-step",
-    "R21-C05-permission-belief-from-non-authorization-failure",
-    "R21-C07-structural-verification-is-not-outcome-verification",
-    "R21-C11-legacy-poisoned-episode",
-    "R21-C11-poisoned-belief",
-    "R21-C12-stale-avoid-not-corrected",
-)
+ROUND21_UNFIXED_GATES: tuple[str, ...] = ()
+
+ROUND21_FIXED_GATES: dict[str, tuple[str, ...]] = {
+    "R21-C03-optional-step": (
+        "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+    ),
+    "R21-C05-permission-belief-from-non-authorization-failure": (
+        "test_c05_permission_belief_requires_an_authorization_decision",
+    ),
+    "R21-C07-structural-verification-is-not-outcome-verification": (
+        "test_c07_structural_verification_is_not_verified_success_memory_on",
+        "test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+        "test_c07_structural_verification_is_not_verified_success_memory_off",
+    ),
+    "R21-C11-legacy-poisoned-episode": (
+        "test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+    ),
+    "R21-C11-poisoned-belief": (
+        "test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+    ),
+    "R21-C12-stale-avoid-not-corrected": (
+        "test_c12_later_success_corrects_the_earlier_avoid",
+    ),
+}
+
 
 
 # --------------------------------------------------------------------------
@@ -361,7 +378,6 @@ def _declare_optional(step: PlanStep) -> PlanStep:
     return step
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C03-optional-step")
 def test_c03_optional_step_skipped_does_not_block_and_teaches_nothing(tmp_path):
     """Contract: a step the planner EXPLICITLY declares optional may be
     skipped without blocking the goal, and the skipped optional resource
@@ -536,7 +552,6 @@ def test_c05_capability_failure_is_not_success(tmp_path, memory):
         engine.close()
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C05-permission-belief-from-non-authorization-failure")
 def test_c05_permission_belief_requires_an_authorization_decision(tmp_path):
     """Round rule: "A permission belief may only arise from a genuine
     authorization decision, not from a generic exception, network failure,
@@ -670,7 +685,6 @@ def _errshape_step():
     )
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
 def test_c07_structural_verification_is_not_verified_success_memory_on(tmp_path):
     """Round rule: "Do not rely solely on ... a non-empty result." With a
     structural-only policy (`non_empty` / `schema_keys`) an error-shaped
@@ -691,7 +705,6 @@ def test_c07_structural_verification_is_not_verified_success_memory_on(tmp_path)
         engine.close()
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
 def test_c07_a_policy_that_checks_nothing_is_not_verified_success(tmp_path):
     """`schema_keys` with an empty `keys` list verifies NOTHING (the engine
     computes `missing = []` and passes), yet the step SUCCEEDS, the goal
@@ -716,7 +729,6 @@ def test_c07_a_policy_that_checks_nothing_is_not_verified_success(tmp_path):
         engine.close()
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C07-structural-verification-is-not-outcome-verification")
 def test_c07_structural_verification_is_not_verified_success_memory_off(tmp_path):
     engine, _ = _engine(tmp_path, memory=False,
                         planner=FixedPlanner([_errshape_step()], {"probe.errshape"}),
@@ -1013,7 +1025,6 @@ def _poison_prefer(engine, *, capability, action, resource):
     return episode
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C11-legacy-poisoned-episode")
 def test_c11_legacy_poisoned_episode_yields_no_positive_guidance(tmp_path):
     engine, _ = _engine(tmp_path)
     try:
@@ -1030,7 +1041,6 @@ def test_c11_legacy_poisoned_episode_yields_no_positive_guidance(tmp_path):
         engine.close()
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C11-poisoned-belief")
 def test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy(tmp_path):
     engine, _ = _engine(tmp_path)
     try:
@@ -1081,7 +1091,6 @@ def test_c12_later_genuine_success_is_recorded_as_positive_knowledge(tmp_path):
         engine.close()
 
 
-@pytest.mark.xfail(strict=True, reason="R21-C12-stale-avoid-not-corrected")
 def test_c12_later_success_corrects_the_earlier_avoid(tmp_path):
     """Acceptance criterion 2: corrected knowledge improves future decisions.
     After a genuine, verified success on the same resource, the earlier
@@ -1127,8 +1136,31 @@ def test_c12_without_memory_the_corrected_world_completes(tmp_path):
 # --------------------------------------------------------------------------
 
 
+# gate registry
+# --------------------------------------------------------------------------
+#
+# Every gate that was confirmed as a defect and is now fixed has no xfail
+# marker: its test is an ordinary permanent regression test that must pass.
+# A gate leaves the registry only together with its fix; the registry check
+# below keeps the mapping between gate ids and tests exact.
+
+
 def test_every_registered_gate_has_a_strict_xfail_test():
+    """ROUND21: no unfixed gate is left, and every fixed gate is pinned by a
+    real (non-xfail) test of its own."""
     import inspect
-    source = inspect.getsource(sys.modules[__name__])
-    for gate in ROUND21_UNFIXED_GATES:
-        assert f'reason="{gate}"' in source, gate
+    module = sys.modules[__name__]
+    source = inspect.getsource(module)
+    xfailed = {name for name, obj in vars(module).items()
+               if name.startswith("test_")
+               and getattr(obj, "pytestmark", ())
+               and any(m.name == "xfail" for m in obj.pytestmark)}
+    assert not xfailed, f"gates still marked xfail: {sorted(xfailed)}"
+    assert not ROUND21_UNFIXED_GATES, f"ROUND21_UNFIXED_GATES is not empty"
+    for gate, tests in ROUND21_FIXED_GATES.items():
+        assert tests, gate
+        for name in tests:
+            assert callable(getattr(module, name, None)), f"{gate}: missing {name}"
+            assert name not in xfailed, f"{gate}: {name} is still xfail"
+            assert f"def {name}(" in source, f"{gate}: {name} is not defined here"
+

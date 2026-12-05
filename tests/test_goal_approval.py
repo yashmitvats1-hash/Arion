@@ -57,6 +57,12 @@ class ReviewCapability:
         self.calls.append(dict(params))
         return {"review": "ok", "path": params.get("path")}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"review": "ok", "path": params.get("path")}
+
 
 class TwoStepPlanner:
     """Plan: step0 filesystem.list (low risk), step1 repo.review (approval)."""
@@ -247,7 +253,10 @@ def test_approval_denied_is_durable_and_explainable(tmp_path, sandbox):
     resolved = engine.resolve_approval(task.id, ApprovalOutcome.DENIED, actor="user:alice")
     assert resolved.status == TaskStatus.FAILED
     assert resolved.error == "approval denied"
+    # A human refusal: canonical outcome DENIED (an authorization decision,
+    # not an execution failure); the lifecycle label stays FAILED.
     assert resolved.steps[1].status == StepStatus.FAILED
+    assert resolved.steps[1].outcome == "denied"
     assert resolved.steps[1].error == "approval denied"
     # goal unblocked (approval question resolved); NOT completed
     assert gm.get_goal(gid).status == GoalStatus.ACTIVE

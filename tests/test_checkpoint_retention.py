@@ -45,6 +45,16 @@ class _PayloadCapability:
         return {"body": f"payload-{index}:" + "x" * self.payload_size,
                 "index": index}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2).
+
+        The engine never accepts a read's own report as evidence: it asks for
+        this second observation, which does not count as an execution.
+        """
+        index = params["index"]
+        return reported == {"body": f"payload-{index}:" + "x" * self.payload_size,
+                            "index": index}
+
 
 class _ManyStepPlanner:
     def __init__(self, count: int, *, capability: str = "checkpoint.payload",
@@ -244,6 +254,19 @@ class _DurableMutationCapability:
             handle.write(f"{index}\n")
         return {"body": "applied", "index": index}
 
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The effect is not bytes at a path the engine could read back itself,
+        so it asks for this observation; the executor's own report is never
+        evidence for a mutation.
+        """
+        try:
+            lines = self.log_path.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return None
+        return str(params["index"]) in lines
+
 
 def test_retained_latest_snapshot_does_not_replay_completed_mutations(
     tmp_path: Path,
@@ -299,6 +322,16 @@ def test_retained_latest_snapshot_does_not_replay_completed_mutations(
     )
     resumed = resumed_engine.run_task(task.id)
 
+    # Canonical outcome (Round 2.2, T5): the crash left step `crash_index`
+    # with a durably recorded attempt and no settled outcome, so it is
+    # IN_DOUBT - never automatically repeated, and never completed. The
+    # mutations that did complete before the crash are not replayed either.
+    assert resumed.status is TaskStatus.FAILED
+    assert [step.status for step in resumed.steps[:crash_index]] == [
+        StepStatus.SUCCEEDED
+    ] * crash_index
+    assert resumed.steps[crash_index].status is StepStatus.IN_DOUBT
+    assert resumed_capability.calls == []
     assert resumed.status is TaskStatus.FAILED
     assert resumed_capability.calls == []
     assert log_path.read_text(encoding="utf-8").splitlines() == [
@@ -333,9 +366,13 @@ def test_retained_latest_snapshot_does_not_replay_completed_mutations(
     resumed_engine.run_task(follow_task.id)
 
     assert resumed_capability.calls == list(range(crash_index, count))
+    # every index exactly once: the completed mutations were never replayed,
+    # the uncertain one was applied by the acknowledged fresh task, once.
     assert log_path.read_text(encoding="utf-8").splitlines() == [
         str(index) for index in range(count)
     ]
+    assert [record.step_index for record in
+            resumed_engine.recovery_store.list_recoveries()] == [crash_index]
     assert len(resumed_storage.list_checkpoints(task.id)) == DEFAULT_CHECKPOINT_RETENTION
     assert [r.status for r in resumed_engine.recovery_store.list_recoveries()] == [
         RecoveryStatus.ACKNOWLEDGED

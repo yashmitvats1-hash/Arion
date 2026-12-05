@@ -93,12 +93,23 @@ from tests.test_round22_false_success_loop import (  # noqa: E402
     _resume_after_concurrent_crash,
 )
 
-ROUND3_UNFIXED_GATES = (
-    "R3-G01-skipped-required-step-is-not-a-completed-task",
-    "R3-G02-not-run-step-yields-no-capability-claim",
-    "R3-G03-error-text-is-not-authorization-evidence",
-    "R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration",
-)
+ROUND3_UNFIXED_GATES: tuple[str, ...] = ()
+
+ROUND3_FIXED_GATES: dict[str, tuple[str, ...]] = {
+    "R3-G01-skipped-required-step-is-not-a-completed-task": (
+        "test_g01_skipped_required_step_is_not_a_completed_task",
+    ),
+    "R3-G02-not-run-step-yields-no-capability-claim": (
+        "test_g02_not_run_step_yields_no_capability_claim",
+    ),
+    "R3-G03-error-text-is-not-authorization-evidence": (
+        "test_g03_error_text_is_not_authorization_evidence",
+    ),
+    "R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration": (
+        "test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+    ),
+}
+
 
 # Hold on this branch; failing on candidate trees (see the table above).
 ROUND3_CANDIDATE_GATES = (
@@ -121,7 +132,6 @@ _DURABLE_NON_SUCCESS = frozenset({
 # --------------------------------------------------------------------------
 
 
-@pytest.mark.xfail(strict=True, reason="R3-G01-skipped-required-step-is-not-a-completed-task")
 def test_g01_skipped_required_step_is_not_a_completed_task(tmp_path):
     """The milestone rule is "a skipped required operation cannot become a
     successful task or goal". The knowledge layer is already protected on
@@ -152,7 +162,6 @@ def test_g01_skipped_required_step_is_not_a_completed_task(tmp_path):
 # --------------------------------------------------------------------------
 
 
-@pytest.mark.xfail(strict=True, reason="R3-G02-not-run-step-yields-no-capability-claim")
 def test_g02_not_run_step_yields_no_capability_claim(tmp_path):
     """After the R22-C08 concurrent crash the required step never reached a
     terminal state. Closing the false POSITIVE (no "achievable") is not
@@ -209,7 +218,6 @@ class _UpstreamWording:
         raise RuntimeError("remote service: operation not permitted by upstream provider")
 
 
-@pytest.mark.xfail(strict=True, reason="R3-G03-error-text-is-not-authorization-evidence")
 def test_g03_error_text_is_not_authorization_evidence(tmp_path):
     """R21-C05 in its textual form: a classification that infers DENIED from
     substrings of an error message ("not permitted", "outside boundary", ...)
@@ -425,7 +433,6 @@ def _effect_lines(root: Path) -> list[str]:
     return log.read_text(encoding="utf-8").splitlines() if log.exists() else []
 
 
-@pytest.mark.xfail(strict=True, reason="R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration")
 def test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration(tmp_path):
     """Agent 6's round-3 recovery re-dispatches an interrupted step when the
     action "declares" `retry_safe AND idempotent AND side_effects in
@@ -477,7 +484,31 @@ def test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarat
 # --------------------------------------------------------------------------
 
 
+# gate registry
+# --------------------------------------------------------------------------
+#
+# Every gate that was confirmed as a defect and is now fixed has no xfail
+# marker: its test is an ordinary permanent regression test that must pass.
+# A gate leaves the registry only together with its fix; the registry check
+# below keeps the mapping between gate ids and tests exact.
+
+
 def test_every_registered_gate_has_a_strict_xfail_test():
-    source = inspect.getsource(sys.modules[__name__])
-    for gate in ROUND3_UNFIXED_GATES:
-        assert f'reason="{gate}"' in source, gate
+    """ROUND3: no unfixed gate is left, and every fixed gate is pinned by a
+    real (non-xfail) test of its own."""
+    import inspect
+    module = sys.modules[__name__]
+    source = inspect.getsource(module)
+    xfailed = {name for name, obj in vars(module).items()
+               if name.startswith("test_")
+               and getattr(obj, "pytestmark", ())
+               and any(m.name == "xfail" for m in obj.pytestmark)}
+    assert not xfailed, f"gates still marked xfail: {sorted(xfailed)}"
+    assert not ROUND3_UNFIXED_GATES, f"ROUND3_UNFIXED_GATES is not empty"
+    for gate, tests in ROUND3_FIXED_GATES.items():
+        assert tests, gate
+        for name in tests:
+            assert callable(getattr(module, name, None)), f"{gate}: missing {name}"
+            assert name not in xfailed, f"{gate}: {name} is still xfail"
+            assert f"def {name}(" in source, f"{gate}: {name} is not defined here"
+

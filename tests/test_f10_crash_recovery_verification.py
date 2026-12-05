@@ -120,6 +120,20 @@ class _ExternalEffect:
             self._die()
         return {"applied": True, "note": params["note"]}
 
+    def observe_effect(self, action, params):
+        """Separate, read-only observation of the external effect.
+
+        The effect is not bytes at a path the engine could read back itself
+        (this capability declares no resource kind), so the engine asks for
+        this observation. The executor's own report is never evidence for a
+        mutation: only what the durable effect log shows now counts.
+        """
+        try:
+            lines = self.log.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return False
+        return params["note"] in lines
+
 
 class _FixedPlanner:
     last_source = "deterministic"

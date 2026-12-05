@@ -13,7 +13,11 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
+from arion.memory.models import Episode, Reflection
+from arion.memory.promotion import (
+    NON_EXECUTION_FAILURE_CATEGORIES,
+    promotion_verdict,
+)
 from arion.state.models import new_id, utcnow
 
 CONFIDENCES = ("low", "medium", "high")
@@ -53,29 +57,63 @@ class DeterministicReflector:
         what_worked = "Completed steps: " + (", ".join(succeeded[:5]) if succeeded else "none") + "."
 
         failed = episode.failures
-        not_executed = [f for f in failed
-                        if f.get("category") in NON_EXECUTION_FAILURE_CATEGORIES]
-        executed_failures = [f for f in failed
-                             if f.get("category") not in NON_EXECUTION_FAILURE_CATEGORIES]
-        if executed_failures:
-            detail = "; ".join(f.get("error", "")[:120] for f in executed_failures[:3])
-            what_failed = f"{len(executed_failures)} failure(s): {detail}"
-        elif not_executed:
-            detail = "; ".join(f.get("error", "")[:120] for f in not_executed[:3])
-            what_failed = f"{len(not_executed)} step(s) not executed or not verified: {detail}"
+        verification = episode.verification if isinstance(episode.verification, dict) else {}
+        not_succeeded = {
+            key: [i for i in (verification.get(key) or [])]
+            for key in ("failed", "skipped", "denied", "unverifiable", "in_doubt", "not_run")
+        }
+        not_succeeded = {k: v for k, v in not_succeeded.items() if v}
+
+        def _describe(parts: dict[str, list[int]]) -> str:
+            labels = {"failed": "failed", "skipped": "skipped", "denied": "denied",
+                      "unverifiable": "unverifiable", "in_doubt": "in doubt",
+                      "not_run": "not run"}
+            return ", ".join(f"{labels[k]} {v}" for k, v in sorted(parts.items()))
+
+        if failed:
+            detail = "; ".join(f.get("error", "")[:120] for f in failed[:3])
+            what_failed = f"{len(failed)} failure(s): {detail}"
         elif episode.authorization.get("denials"):
             denials = episode.authorization["denials"]
             what_failed = "Authorization denied: " + "; ".join(
                 f"{d.get('scope')} {d.get('resource') or ''}".strip()[:120] for d in denials[:3]
             )
+        elif not_succeeded:
+            what_failed = "No step failures; work not achieved: " + _describe(not_succeeded) + "."
         else:
             what_failed = "No step failures."
 
-        if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
+        verdict = promotion_verdict(episode)
+        if episode.outcome == "completed" and verdict.promotable:
+            if not_succeeded:
+                # Part of the plan (optional work) was not performed. The
+                # goal-level claim must never read as a claim about the work
+                # that did not happen, so it names only the required steps
+                # and states plainly what proves nothing.
+                why = ("All required steps succeeded and their outcomes were "
+                       "verified; other planned work was not performed: "
+                       + _describe(not_succeeded) + ".")
+                lesson = ("The required steps of this plan are achievable with the "
+                          "current capability set; the work not performed ("
+                          + _describe(not_succeeded) + ") proves nothing.")
+                recommendation = ("Reuse the required steps for comparable goals; do "
+                                  "not assume the unperformed work is achievable.")
+            else:
+                why = ("All required steps succeeded and their outcomes were "
+                       "verified.")
+                lesson = f"Goal {goal!r} is achievable with the current capability set."
+                recommendation = "Reuse a similar plan for comparable goals."
             confidence = "high" if not failed else "medium"
+        elif episode.outcome == "completed":
+            # The task flag says COMPLETED but the canonical predicate does
+            # not hold: never narrate it as a verified success.
+            why = ("The task was recorded as completed, but its required work "
+                   "was not achieved and verified: " + _describe(not_succeeded or {"unverifiable": []}) + ".")
+            lesson = ("A completed task is not evidence of success unless every "
+                      "required step succeeded and was verified.")
+            recommendation = ("Do not reuse this plan on the strength of this "
+                              "run; establish the outcome before relying on it.")
+            confidence = "low"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."
@@ -86,20 +124,22 @@ class DeterministicReflector:
             why = "The task recovered after interruption (resume/re-execution)."
             lesson = "Resume-based recovery preserved task state."
             recommendation = "Prefer resumable plans for long-running goals."
-            confidence = "medium"
+            confidence = "medium" if verdict.promotable else "low"
         else:  # failed
-            if failed and not executed_failures:
-                # Skipped / unverified work: the plan was not achieved, and
-                # nothing at all was learned about the resources involved.
-                kinds = sorted({str(f.get("category")) for f in not_executed})
-                why = f"Planned work did not happen or was not established: {', '.join(kinds)}."
-                lesson = (f"Goal {goal!r} was not achieved: the task ended with "
-                          f"{', '.join(kinds)} work.")
-                recommendation = ("Re-plan the skipped or unverified steps before relying "
-                                  "on this goal's outcome.")
-                confidence = "medium"
+            categories = {f.get("category") for f in failed if f.get("category")}
+            if failed and categories <= NON_EXECUTION_FAILURE_CATEGORIES:
+                # Nothing was attempted and failed: the required work was
+                # skipped or left unverified. Say so - never narrate avoided
+                # work as an execution failure, and never as success.
+                why = ("Required work was skipped or left unverified; nothing "
+                       "established the requested outcome: "
+                       + _describe(not_succeeded or {"skipped": []}) + ".")
+                lesson = (f"Skipped or unverified work is not success: goal {goal!r} "
+                          "failed without achieving its required steps.")
+                recommendation = ("Establish the skipped or unverified outcome before "
+                                  "reusing this plan; do not treat avoided work as done.")
+                confidence = "low"
             else:
-                categories = {f.get("category") for f in failed if f.get("category")}
                 why = "Step(s) failed during execution." + (f" Categories: {sorted(categories)}." if categories else "")
                 lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
                 recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."

@@ -173,24 +173,20 @@ def test_preference_manipulation_cannot_authorize(tmp_path, sandbox):
 
 def test_memory_derived_strategy_cannot_authorize(tmp_path, sandbox):
     db = tmp_path / "strat.db"
-    # seed a denied episode so strategy selection picks avoid_known_failures
+    # Seed an EXECUTION FAILURE (a read of an absent file) so strategy
+    # selection picks avoid_known_failures. A denial would no longer do that:
+    # under the canonical contract (§3.2) a denial is an authorization fact,
+    # not a known failure, and mints a permission belief only.
     engine_seed, _, _ = _engine(db, sandbox, ResourcePolicy(
         boundaries={FS: RelativePathBoundary()}, allowed_scopes={"filesystem:read"}))
     goal = engine_seed.submit_goal("inspect this repository")
     task = engine_seed.create_task(goal)
-    # force a denial via a policy that always DENIES
-    from arion.orchestration.authz import PolicyDecision, PolicyOutcome
-
-    class DenyAll:
-        def decide(self, request):
-            return PolicyDecision(PolicyOutcome.DENY, "denied for test", scope=request.scope)
-
-    engine_seed.policy = DenyAll()
     task.steps = [PlanStep(index=0, intent="read", capability="filesystem.read", action="read",
-                           scope="filesystem:read", params={"path": "README.md"},
+                           scope="filesystem:read", params={"path": "absent.txt"},
                            verification=VerificationPolicy("non_empty"))]
     engine_seed.storage.save_task(task)
-    engine_seed.run_task(task.id)
+    seeded = engine_seed.run_task(task.id)
+    assert seeded.steps[0].status.value == "failed"
     engine_seed.storage.close()
 
     # now run a normal engine over the same memory: strategy must be advisory

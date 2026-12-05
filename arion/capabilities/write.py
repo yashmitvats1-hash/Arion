@@ -75,6 +75,10 @@ class FilesystemWriteCapability:
                 "overwrite": {"type": "boolean", "required": False},
             },
             default_verification={"policy": "write_verified", "args": {}},
+            # The author declares this policy authoritative evidence of the
+            # effect (canonical outcome contract: a mutation is verified only
+            # by a trusted effect policy or by independent evidence).
+            trusted_verification=("write_verified",),
             security_relevant_params=["overwrite"],
         ),
     ]

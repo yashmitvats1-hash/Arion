@@ -119,13 +119,30 @@ def test_noncanonical_duplicate_cannot_rescue_a_skipped_canonical_step():
     assert r.evidence["latest_skipped_only_steps"] == 2
 
 
-def test_failed_authoritative_task_takes_precedence_over_skipped_work():
+def test_attempted_failure_takes_precedence_over_skipped_work():
+    """A real failure outranks skipped work on the same plan: replan."""
+    tasks = [
+        _task(task_id="t_a", status="failed",
+              steps=[_step(0, "failed"), _step(1, "skipped")]),
+    ]
+    r = _evaluate(_goal(), tasks, _plan(2))
+    assert r.next_action == "replan"
+    assert r.evidence["reason"] == "task_failed"
+
+
+def test_task_failed_only_by_skips_is_skipped_work_not_a_replan_trigger():
+    """Canonical outcome contract: a task with a skipped REQUIRED step is
+    FAILED, so "failed" no longer implies "execution failed". A task whose
+    only unachieved required work was skipped is avoided work: it blocks with
+    work_skipped instead of replanning into the same skip (R3-G04)."""
     tasks = [
         _task(task_id="t_a", status="failed", steps=[_step(0, "skipped")]),
     ]
     r = _evaluate(_goal(), tasks, _plan(1))
-    assert r.next_action == "replan"
-    assert r.evidence["reason"] == "task_failed"
+    assert r.next_action == "skipped_work"
+    assert r.status == GoalStatus.BLOCKED.value
+    assert [b["type"] for b in r.blockers] == ["work_skipped"]
+    assert r.evidence["reason"] == "work_skipped"
 
 
 def test_skipped_step_outside_the_plan_summary_does_not_block():
@@ -241,7 +258,10 @@ def test_memory_skip_blocks_the_goal_instead_of_completing_it(tmp_path):
         assert "prior failure" in blocker["steps"][0]["reason"]
 
         tasks = engine.goal_manager.task_history(goal.id)
-        assert [t.status.value for t in tasks] == ["failed", "completed"]
+        # Canonical outcome contract: a task with a skipped REQUIRED step is
+        # FAILED, never COMPLETED (PR #30 kept the task COMPLETED and blocked
+        # only the goal). The goal blocker below is unchanged.
+        assert [t.status.value for t in tasks] == ["failed", "failed"]
         skipped = tasks[-1].steps[0]
         assert skipped.status == StepStatus.SKIPPED
         assert skipped.guidance and skipped.guidance[0]["category"] == "step_skipped"

@@ -274,6 +274,11 @@ class HttpGetCapability:
             "url": url_presentation.display,
             "url_fingerprint": url_presentation.fingerprint,
             "url_redacted": url_presentation.redacted,
+            # The URL this call was ASKED for, as a correlation fingerprint
+            # only (never the exact value, which may carry a query string).
+            # `url` above is the FINAL URL after redirects; the engine binds
+            # verification evidence to the REQUESTED target through this.
+            "requested_url_fingerprint": present_resource("url", url).fingerprint,
             "status": resp.status,
             "headers": _retained_response_headers(resp.headers),
             "body": resp.body,

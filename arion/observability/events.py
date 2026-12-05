@@ -29,7 +29,6 @@ EVENT_KINDS = (
     "goal.replanned",
     "goal.blocked",
     "goal.unblocked",
-    "goal.work_skipped",
     "goal.approval.pending",
     "goal.approval.granted",
     "goal.approval.denied",
@@ -40,6 +39,9 @@ EVENT_KINDS = (
     "goal.run.ownership_lost",
     "goal.completion.fenced",
     "goal.failure.fenced",
+    # Round 3: required steps of the latest plan were skipped and never
+    # succeeded; the goal is durably BLOCKED with a work_skipped blocker.
+    "goal.work_skipped",
     "capability.unavailable",
     "capability.available",
     "task.approval.resumed",
@@ -76,6 +78,9 @@ EVENT_KINDS = (
     "planning.memory.influence",
     "planning.memory.transformation",
     "belief.derived",
+    # Round 3: a stored belief retired because its own provenance no longer
+    # supports it (history is kept; only the active set changes).
+    "belief.retired",
     "step.skipped",
     "world.state.changed",
     "strategy.selected",

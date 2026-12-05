@@ -443,6 +443,20 @@ class GitLogCapability:
             return self._branches(params)
         raise CapabilityError(f"unknown action {action!r} for {self.name}")
 
+    def observe_read(self, action: str, params: dict[str, Any], reported: dict[str, Any]) -> bool | None:
+        """Separate, read-only re-observation of the repository (Round 2.2).
+
+        The engine does not accept a read's own report as evidence. `log` and
+        `branches` are pure functions of the repository's ref files, so the
+        engine asks for this second observation and compares it with what was
+        reported; a mismatch means the repository changed under the
+        observation, never a formatting difference.
+        """
+        try:
+            return self.execute(action, params) == reported
+        except Exception:
+            return None
+
     def _log(self, params: dict[str, Any]) -> dict[str, Any]:
         rel = params.get("repo")
         if not isinstance(rel, str) or not rel:

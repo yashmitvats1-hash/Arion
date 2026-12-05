@@ -73,6 +73,11 @@ FORBIDDEN_STEP_FIELDS = frozenset(
         "authorization",
         "boundary",
         "allowed",
+        # Whether work is REQUIRED or optional is trusted planning metadata,
+        # not model output: a model that could mark its own steps optional
+        # could turn unexecuted work into a successful task. Every step of a
+        # model-produced plan is required.
+        "optional",
     }
 )
 
@@ -89,8 +94,15 @@ def validate_verification_spec(policy: Any, args: Any, where: str = "verificatio
         raise PlanSchemaValidationError(f"{where}: verification args must be an object")
     if policy == "schema_keys":
         keys = args.get("keys")
-        if not isinstance(keys, list) or not all(isinstance(k, str) for k in keys):
+        if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
             raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' requires args.keys as a list of strings")
+        if not keys:
+            # An empty key list verifies nothing; accepting it would let a
+            # structurally perfect error response pass as success.
+            raise PlanSchemaValidationError(
+                f"{where}: policy 'schema_keys' requires a non-empty args.keys "
+                "(a requirement that checks nothing is not a requirement)"
+            )
     return VerificationPolicy(policy=policy, args=dict(args))
 
 

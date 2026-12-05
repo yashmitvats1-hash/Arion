@@ -62,6 +62,10 @@ class FilesystemAppendCapability:
                 "create": {"type": "boolean", "required": False},
             },
             default_verification={"policy": "append_verified", "args": {}},
+            # The author declares this policy authoritative evidence of the
+            # effect (canonical outcome contract: a mutation is verified only
+            # by a trusted effect policy or by independent evidence).
+            trusted_verification=("append_verified",),
             security_relevant_params=["create"],
         ),
     ]

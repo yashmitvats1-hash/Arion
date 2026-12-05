@@ -54,6 +54,16 @@ class _CountRead:
         self.calls += 1
         return {"ok": True, "call": self.calls}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2).
+
+        The engine never accepts a read's own report as evidence. This
+        capability has no external resource; what it can attest to is that the
+        reported observation is the one its own record shows - so a forged or
+        replayed result is refuted instead of being recorded as success.
+        """
+        return reported == {"ok": True, "call": self.calls}
+
 
 class _BlockingRead(_CountRead):
     def __init__(self) -> None:
@@ -546,7 +556,10 @@ def test_required_recovery_fences_task_after_split_crash(
     resumed = _engine(db, capability, "lifecycle:write")
     result = resumed.run_task(task.id)
     assert result.status is TaskStatus.FAILED
-    assert result.steps[0].status is StepStatus.FAILED
+    # Canonical outcome (Round 2.2, T5): a non-retry-safe mutation that was
+    # attempted and whose outcome is not durably settled is IN_DOUBT - neither
+    # completed nor failed, and never automatically repeated.
+    assert result.steps[0].status is StepStatus.IN_DOUBT
     assert "recovery required" in (result.error or "")
     assert capability.calls == 1
     resumed.shutdown(); resumed.storage.close()

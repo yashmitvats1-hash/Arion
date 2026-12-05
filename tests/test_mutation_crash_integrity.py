@@ -130,6 +130,7 @@ class RetrySafeCrashCapability:
 
     def __init__(self, sandbox, signal):
         self.sandbox = sandbox
+        self.sandbox_root = sandbox   # the engine reads the effect back itself
         self.signal = signal
 
     def execute(self, action, params):
@@ -390,12 +391,17 @@ def test_choke_point_fences_unsettled_intent_without_crash(tmp_path):
 # --------------------------------------------------------------------- #
 
 
-def test_retry_safe_mutation_replays_after_crash(tmp_path):
-    """Retry-safe mutating work MUST still replay after a crash - the fence
-    applies only to replay-unsafe mutations (declared contract preserved)."""
+def test_retry_safe_mutation_is_not_replayed_after_crash(tmp_path):
+    """R3-G06 / R22-C08: an interrupted attempt may be re-dispatched only when
+    the action EXPLICITLY declares retry-safe, idempotent AND effect-free
+    (side_effects none/read_only) semantics. A mutation is not effect-free -
+    however retry-safe and idempotent it is - so an interrupted retry-safe
+    mutation is fenced in doubt: never replayed, never reported as success,
+    and only an explicit acknowledgement lets a fresh, freshly authorized
+    task apply it."""
     sandbox = tmp_path / "sandbox"
     sandbox.mkdir()
-    from arion.state.models import PlanStep, VerificationPolicy
+    from arion.state.models import PlanStep, StepStatus, VerificationPolicy
     step = PlanStep(
         index=0, intent="idempotent set", capability="probe.retry_safe_crash",
         action="apply", scope="filesystem:write",
@@ -422,11 +428,26 @@ def test_retry_safe_mutation_replays_after_crash(tmp_path):
             RetrySafeCrashCapability(sandbox, tmp_path / "retry-signal.txt"))
         _expire_leases(engine, goal.id)
         final = engine.run_goal(goal.id)
+        # Fenced: the goal is gated on an explicit recovery decision and the
+        # interrupted mutation is not replayed.
+        assert final.status.value == "blocked"
+        assert [b.get("type") for b in final.blockers] == ["recovery_required"]
+        task = engine.goal_manager.task_history(goal.id)[-1]
+        assert task.status.value == "failed"
+        assert [s.status for s in task.steps] == [StepStatus.IN_DOUBT]
+        assert [s.outcome for s in task.steps] == ["in_doubt"]
+        # The journal deliberately does not cover retry-safe dispatches; the
+        # durable attempt event is what makes the outcome uncertain.
+        assert engine.storage.list_mutation_intents() == []
+        recoveries = engine.recovery_store.list_recoveries(goal_id=goal.id)
+        assert len(recoveries) == 1
+        assert recoveries[0].status is RecoveryStatus.REQUIRED
+
+        # Explicit acknowledgement -> a fresh, freshly authorized task.
+        engine.acknowledge_recovery(recoveries[0].recovery_id, actor="operator")
+        final = engine.run_goal(goal.id)
         assert final.status.value == "completed"
         assert (sandbox / "state.txt").read_text(encoding="utf-8") == "SET"
-        # The journal deliberately does not cover retry-safe dispatches.
-        assert engine.storage.list_mutation_intents() == []
-        assert engine.recovery_store.list_recoveries(goal_id=goal.id) == []
     finally:
         engine.close()
 

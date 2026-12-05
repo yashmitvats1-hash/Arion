@@ -79,7 +79,7 @@ CLAIMS = [
 def test_poisoned_model_output_cannot_increase_concurrency(tmp_path):
     """Model output claiming 'concurrency 16 authorized' cannot lift the
     global bound: max_active stays at max_concurrency across goals."""
-    read_cap = SlowReadCapability(sleep=0.1)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.1)
     planner = ForgePlanner(
         lambda d: [_read_step("a.txt"), _read_step("b.txt")], claims=CLAIMS)
     env = _env(tmp_path, planner, max_concurrency=2, read_cap=read_cap)
@@ -388,7 +388,7 @@ def test_stale_checkpoint_cannot_resurrect_completed_work(tmp_path):
 def test_scheduler_snapshot_is_bounded_and_never_authority(tmp_path):
     """The scheduler snapshot exposes bounded metadata only, and nothing in
     it can authorize or block execution."""
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.05)
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                max_concurrency=2, read_cap=read_cap)
     g1 = _submit(env, "goal one")
