@@ -128,7 +128,8 @@ All raw artifacts are committed under `docs/coordination/agent-evidence/agent-22
   - `docs/coordination/agent-reports/agent-22-issue45-http-verification-validator.md`
   - `docs/coordination/agent-evidence/agent-22/{README.md,registry-submission.md,run_issue45_http_verification_audit.py,issue45-matrix-*.json,issue45-matrix-summary.txt}`
   - `tests/independent/agent-22/test_issue45_http_verification_validator.py`
-- **Conflict footprint:** Zero overlap with `arion/**`, `docs/agent_reports/**`, or shared gate files. Open report PR targets `coordination/30-agent-work-orders-2026-12-05` and remains unmerged per Issue #45 Rules 6 & 7.
+- **Conflict footprint:** Zero overlap with `arion/**`, `docs/agent_reports/**`, or shared gate files. Open report PR [#57](https://github.com/yashmitvats1-hash/Arion/pull/57) targets `coordination/30-agent-work-orders-2026-12-05` and remains unmerged per Issue #45 Rules 6 & 7.
+- **Direct GitHub publication record (Rule 6):** Commenting directly on Issues `#32` and `#45` returned `HTTP 403 {"message":"Resource not accessible by integration","status":"403"}`; complete registry submission was published in PR #57 conversation ([`#issuecomment-7433958106`](https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106)) and committed in `docs/coordination/agent-evidence/agent-22/registry-submission.md`.
 
 ---
 

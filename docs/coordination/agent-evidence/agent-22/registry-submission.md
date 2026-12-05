@@ -5,7 +5,15 @@
   - Initial 30-agent work-order audit (`docs/coordination/agent-reports/agent-22-verification-authority-http-validator.md`): **COMPLETE** (commit `8ad8db2e2b7a28933f4240872f0f0468d87d1e89`)
   - Issue #45 refreshed multi-head validation + contract counterexamples + isolated `tests/independent/agent-22/` gate (`docs/coordination/agent-reports/agent-22-issue45-http-verification-validator.md`): **COMPLETE**
   - Canonical integrated candidate (`candidate/reliability-2026-12-05`): **NOT RUN / BLOCKED ON CANDIDATE PUBLICATION** (`422 No commit found` on remote as of `2026-12-05T07:07Z`; ready to execute immediately once Agent 1 / Agent 6 publishes the candidate SHA)
-- **Branch:** `arena/c1c7c4b5-arion` (open report PR targeting `coordination/30-agent-work-orders-2026-12-05`; do not merge)
+- **Branch:** `arena/c1c7c4b5-arion` (open report PR [#57](https://github.com/yashmitvats1-hash/Arion/pull/57) targeting `coordination/30-agent-work-orders-2026-12-05`; do not merge)
+- **PR Conversation Submission URL (Issue #32 / #45 Fallback per Rule 6):** `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106`
+- **Issue #32 / #45 Comment Permission Record (Rule 6):**
+  - `gh api -X POST repos/yashmitvats1-hash/Arion/issues/32/comments` -> `HTTP 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`
+  - `gh api -X POST repos/yashmitvats1-hash/Arion/issues/45/comments` -> `HTTP 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`
+  - Published complete submission directly on PR #57 (`#issuecomment-7433958106`) and committed this registry entry to `arena/c1c7c4b5-arion` per Issue #45 Rule 6.
+- **Report Commit SHAs:**
+  - `8ad8db2e2b7a28933f4240872f0f0468d87d1e89` (`docs/coordination/agent-reports/agent-22-verification-authority-http-validator.md`)
+  - `beb7fdea944d921a282d40dfe150c6cf5eb75304` (`docs/coordination/agent-reports/agent-22-issue45-http-verification-validator.md` + 4-head evidence + `tests/independent/agent-22/`)
 - **Tested Source SHAs (local Python 3.11 / pytest runs — 0 GitHub Actions runs exist):**
   - `main`: `77dad38ed05e4992a471f86c205a626e96ab81a0` -> `3 PASS / 33 FAIL_FALSE_POSITIVE / 2 FAIL_FALSE_NEGATIVE`
   - `PR #30`: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` -> `21 PASS / 17 FAIL_FALSE_POSITIVE / 0 FAIL_FALSE_NEGATIVE`
