@@ -1,0 +1,118 @@
+# Agent 8 — Issue #61 (Round 4) same-SHA validation evidence
+# generated: 2026-12-05T10:10:07Z
+# environment: Python 3.11.2; git 2.39.5; POSIX shell
+# Agent 8 branch: arena/0078b87a-arion @ 77e3a63b1bbfc09ae35fb34cb5831a7b84850cb4
+
+## 1. Trees of the published Round 4 candidate refs
+8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7   tree=f62d413047d2ec3fdaa3653b287e0b7fedecf5c1
+cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420   tree=98e378c8f0733cd8170838a2313163370e86385a
+d03f4b02d8dc68efe589f5f86d23d4f84091a235   tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+c850715082d3618c7617669718ac785f4dec2401   tree=4551aad4e73cf8b0d2bde22666c7010e74f8989c
+8959ba233e3599e70ecf3f85a27967a2dc8a36ce   tree=78baf86b3c9dce8babc505cf2551326fcdeb3bdf
+85ac43aa51b0c7ebdb06c231f6455580b858a141   tree=94e8491212366973d770506cf3917d63a489dafa
+
+## 2. arion/ package inventory (maintenance exclusion proof)
+--- d03f4b02d8dc68efe589f5f86d23d4f84091a235 arion/* top-level packages ---
+capabilities cognition intelligence interfaces memory notifications observability orchestration runtime state 
+  arion/maintenance present? 0 files
+  arion/identity|initiative|resource|collaboration files? 0
+--- c850715082d3618c7617669718ac785f4dec2401 arion/* top-level packages ---
+capabilities cognition intelligence interfaces memory notifications observability orchestration runtime state 
+  arion/maintenance present? 0 files
+  arion/identity|initiative|resource|collaboration files? 0
+
+## 3. Three-way merge: Agent 8 (cbd98b0) into candidate (c850715) on branch base 8e490ef
+merge-tree exit=0
+conflict markers: 0
+files changed in both:
+  arion/interfaces/cli.py
+  arion/observability/events.py
+  arion/state/store.py
+
+## 4. Shared-hook divergence (candidate c850715 -> Agent 8 cbd98b0)
+--- arion/observability/events.py ---
+  -    "goal.work_skipped",
+  -    "belief.retired",
+  +    "maintenance.run.completed",
+  +    "maintenance.indicators.collected",
+  +    "maintenance.signal.detected",
+  +    "maintenance.incident.opened",
+  +    "maintenance.incident.resolved",
+  +    "maintenance.incident.escalated",
+  +    "maintenance.hypothesis.generated",
+  +    "maintenance.repair.proposed",
+  +    "maintenance.repair.isolated",
+  +    "maintenance.repair.authorized",
+  +    "maintenance.repair.refused",
+  +    "maintenance.repair.applying",
+  +    "maintenance.repair.applied",
+  +    "maintenance.repair.verified",
+  +    "maintenance.repair.failed",
+  +    "maintenance.repair.rolled_back",
+  +    "maintenance.repair.escalated",
+  +    "maintenance.rehearsal.completed",
+  +    "maintenance.authorization.requested",
+  +    "maintenance.authorization.approved",
+  +    "maintenance.authorization.denied",
+  +    "maintenance.authorization.expired",
+  +    "maintenance.budget.denied",
+  +    "maintenance.breaker.opened",
+  +    "maintenance.breaker.half_open",
+  +    "maintenance.breaker.closed",
+  +    "maintenance.breaker.reset",
+  added_kinds=27 removed_kinds=2
+--- arion/interfaces/cli.py: _STEP_MARKS present on cbd98b0? ---
+  ABSENT -> taking cbd98b0 cli.py wholesale would regress candidate Round 3 total status-mark map
+--- line counts ---
+  candidate state/store.py=5487  agent8 state/store.py=5325  (agent8 behind by 162 lines)
+
+## 5. PB-LEARNING-CATCHUP / catch-up learning gating
+--- candidate c850715082d3618c7617669718ac785f4dec2401: callers of ArionEngine.learn_from_terminal_tasks ---
+  c850715082d3618c7617669718ac785f4dec2401:scripts/demo_adr013_learning_loop.py:334:    engine.learn_from_terminal_tasks()
+--- agent8 cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420: policy defaults ---
+  154:    enabled: bool = False
+  156:    conditional_playbooks: frozenset[str] = field(default_factory=frozenset)
+--- agent8 cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420: PB-LEARNING-CATCHUP definition ---
+  909:        _pb("PB-LEARNING-CATCHUP", "Record episodes for terminal tasks",
+  910-            ("memory.learning_backlog",), RepairTier.POLICY,
+  911-            Reversibility.IRREVERSIBLE_FAIL_CLOSED, BlastRadius.SUBSYSTEM,
+  912-            idempotent=True,
+--- agent8 cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420: authorization gate for POLICY tier (policy.py) ---
+          if not self.enabled:
+              return PolicyDecision(False, tier, "maintenance policy is disabled")
+          if tier is RepairTier.AUTO:
+              if playbook_id in self.auto_playbooks:
+                  return PolicyDecision(True, tier, "listed in policy.auto_playbooks")
+              return PolicyDecision(False, tier,
+                                    "playbook is not listed in policy.auto_playbooks")
+          if tier is RepairTier.POLICY:
+              if playbook_id in self.conditional_playbooks:
+                  return PolicyDecision(True, tier,
+                                        "listed in policy.conditional_playbooks")
+              return PolicyDecision(
+                  False, tier, "playbook is not listed in policy.conditional_playbooks"
+              )
+          raise MaintenancePolicyError(f"unsupported tier: {tier!r}")  # pragma: no cover
+  
+
+## 6. Agent 3 PR #60 contract refs needed by MB-04
+  85ac43aa51b0c7ebdb06c231f6455580b858a141:docs/coordination/agent-reports/agent-03-outcome-memory-promotion-contract.md:7
+  85ac43aa51b0c7ebdb06c231f6455580b858a141:docs/coordination/agent-reports/agent-03-outcome-memory-promotion-contract.md:79:| D-4 | Two verified observations of one subject that disagree make the subject UNVERIFIABLE | Agent 10 C5 | new OBS-1…4 |
+  85ac43aa51b0c7ebdb06c231f6455580b858a141:docs/coordination/agent-reports/agent-03-outcome-memory-promotion-contract.md:80:| D-5 | A goal is never completed because a task completed; the goal layer supplies an independent postcondition verdict whose default is `unknown` | Agent 10 C4; Issue #45 "task and goal truth agree" | new GOAL-9; GOAL-1 gains a condition |
+  85ac43aa51b0c7ebdb06c231f6455580b858a141:docs/coordination/agent-reports/agent-03-outcome-memory-promotion-contract.md:752:- The normative document's OBS-1 and GOAL-9 clauses need producers that no tree has yet (an observation-conflict detector and an independent goal-postcondition evaluator). Until they exist the clauses are specified but not exercised.
+
+## 7. Verdict
+  maintenance_excluded_from_canonical_base=true
+  maintenance_excluded_from_candidate=true
+  git_level_conflicts_agent8_vs_candidate=0
+  whole_file_hook_apply_safe=false (would drop goal.work_skipped, belief.retired, _STEP_MARKS)
+  additive_event_kinds_safe_if_patched=27
+  pb_learning_catchup_enabled=false on both agent8 source and candidate
+
+## 8. Scope note
+  This file is documentation-only evidence. No test suite was executed in the Issue #61 round:
+  the .venv used for the Issue #45 run is not present in the current container, so no new
+  pytest result is claimed. The previously committed local run remains
+  docs/coordination/agent-evidence/agent-08/pytest_results.txt (190 passed, Python 3.11.2,
+  pytest 9.0.3, exit 0) and is local evidence only — Local tests are not CI.
+  No GitHub Actions run was observed for d03f4b0 / c850715 / 8959ba2 in this round.

@@ -1705,6 +1705,34 @@ deterministic path). 16 tests failed at `main`.
   baseline failures were resolved by a two-file fix; **no pre-existing test was
   modified**, and all 8 original `test_search.py` tests pass unchanged.
 
+## Self-maintenance and diagnostics (ADR-TBD (Agent 8))
+
+`arion/maintenance/` provides bounded, deterministic self-observation, fault
+classification, evidence collection, hypothesis generation, and guarded repair
+execution over existing durable seams:
+
+- **Diagnosis is not authority (D1):** the maintenance journal
+  (`maintenance_incidents`, `maintenance_repairs`, `maintenance_authorizations`,
+  `maintenance_budgets`, `maintenance_breakers`) is observational and never
+  grants permission, relaxes policy, or re-executes tasks/goals/capabilities.
+- **13 read-only probes & 39 deterministic detectors (D3):** bounded indicator
+  collection with per-probe failure isolation (`maintenance.probe_failed`).
+- **5-class fault taxonomy & bounded evidence (D4):** ordered rules
+  (`logic > configuration > dependency > persistent > transient`) and
+  secret-free, step-free `EvidenceBundle` payloads capped at 8 KiB.
+- **Closed 31-playbook catalog across 4 tiers (D5):** 7 `AUTO` playbooks
+  (fail-closed lease/waiter/work/approval reclamation), 5 `POLICY` playbooks
+  (dead-letter retry, WAL checkpoint, learning catch-up, worker restart,
+  scheduler telemetry pruning), 11 `HUMAN` playbooks (2 executable with an
+  explicit human authorization record, 9 guidance-only), and 8 `FORBIDDEN`
+  playbooks (`apply=None`, named only in refusals).
+- **8-guard repair executor & isolated SQLite snapshot rehearsal (D6):**
+  journal integrity → catalog/self-reference → operator policy (`enabled=False`
+  by default) / human authorization → single-flight → circuit breakers &
+  cooldowns → sliding-window budgets → read-only dry-run → isolated SQLite
+  online-backup rehearsal (`shadow=True`) → apply → fresh-read verify →
+  reversibility-aware rollback or escalation.
+
 ## Security boundary (first slice)
 
 No shell, no subprocess, no dynamic code execution anywhere in the core.

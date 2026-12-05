@@ -1,0 +1,75 @@
+{
+  "M_F1_pre_apply_reconcile": {
+    "applied": false,
+    "breaker_released_from_half_open": true,
+    "breaker_state_after_reconcile": "open",
+    "final_repair_state": "escalated",
+    "reconciled_count": 1,
+    "status": "CONFIRMED_FIXED",
+    "verified": false
+  },
+  "M_F2_supervisor_run_with_inflight": {
+    "applied": false,
+    "outcome_reason": "another repair (repair_249ba8245827) is in flight",
+    "outcome_state": "proposed",
+    "status": "CONFIRMED",
+    "still_applying_until_explicit_reconcile": true,
+    "verified": false
+  },
+  "M_F3_single_flight_applied_bypass": {
+    "r_a_state_during_r_b_execute": "applied",
+    "r_b_applied": true,
+    "r_b_outcome_state": "verified",
+    "r_b_verified": true,
+    "status": "CONFIRMED"
+  },
+  "M_F5_consume_budgets_window_and_rollover": {
+    "granted_at_t61s": false,
+    "granted_at_t71s": true,
+    "status": "CONFIRMED",
+    "t0_used": 1,
+    "t0_window_start": "2026-12-03T12:00:00+00:00",
+    "t10_used": 2,
+    "t10_window_start_overwritten": "2026-12-03T12:00:10+00:00",
+    "used_after_t71s_rollover": 0
+  },
+  "catalog_summary": {
+    "executable_by_tier": {
+      "auto": 7,
+      "human": 2,
+      "policy": 5
+    },
+    "executable_human_playbooks": [
+      "PB-ACKNOWLEDGE-RECOVERY",
+      "PB-PAUSE-GOAL"
+    ],
+    "forbidden_playbooks": [
+      "PB-FORBIDDEN-RELAX-AUTHORIZATION",
+      "PB-FORBIDDEN-DISABLE-SECURITY-CONTROL",
+      "PB-FORBIDDEN-SHELL-COMMAND",
+      "PB-FORBIDDEN-PRIVILEGE-ESCALATION",
+      "PB-FORBIDDEN-DELETE-AUDIT-HISTORY",
+      "PB-FORBIDDEN-PROCESS-CONTROL",
+      "PB-FORBIDDEN-RESTORE-LIVE-DATABASE",
+      "PB-FORBIDDEN-REEXECUTE-WORK"
+    ],
+    "guidance_only_human_playbooks": [
+      "PB-RECHECK-GOAL-BLOCKERS",
+      "PB-RESUME-STUCK-TASK",
+      "PB-RECONFIGURE-APPROVAL-TTL",
+      "PB-REGISTER-CAPABILITY",
+      "PB-RECONFIGURE-SCHEDULER",
+      "PB-RECONFIGURE-PROVIDER",
+      "PB-INVESTIGATE-DEPENDENCY",
+      "PB-FIX-INVARIANT-VIOLATION",
+      "PB-REPAIR-MAINTENANCE-SELF"
+    ],
+    "tiers": {
+      "auto": 7,
+      "forbidden": 8,
+      "human": 11,
+      "policy": 5
+    },
+    "total_playbooks": 31
+  }
+}
