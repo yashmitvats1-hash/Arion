@@ -1,10 +1,11 @@
-# Agent 4 registry entry — round 4 (Issue #45)
+# Agent 4 registry entry — round 4 (Issue #45 / Issue #61)
 
 Published 2026-12-05. Registry target: Issue #32.
 
-## Issue #32 permission error (recorded per Issue #45 rule 6)
+## Issue #32 permission error (recorded per Issue #45 rule 6 / Issue #61 rule 7)
 
-The integration token **cannot comment on Issue #32**. Exact error:
+The integration token **cannot comment on Issue #32**. Exact error (both
+attempts, 2026-12-05):
 
 ```
 $ gh issue comment 32 --body '...'
@@ -62,3 +63,27 @@ candidate). Agent 4's gates are ready to re-run against
 `candidate/reliability-2026-12-05` the moment Agent 6 publishes it.
 
 **Blockers:** none for Agent 4. Awaiting Agent 6's candidate branch.
+
+## Issue #61 — candidate validation (appended 2026-12-05)
+
+**Candidate SHA validated:** `8959ba2` (`arena/59278080-arion`, Agent 6
+PR #62); `arion/` subtree `ad5e617d` = Agent 6 tested source `c850715`.
+Agent 3 contract present; PR #31 competing `state/outcome.py` absent.
+Named branch `candidate/reliability-2026-12-05` not yet on origin —
+validated the published candidate lineage SHA.
+
+| Suite | Candidate `8959ba2` |
+| --- | --- |
+| round-3 + round-4 gates | `3 failed, 6 passed, 6 xfailed` (3 "failed" = M01–M03 XPASS strict = FIXED) |
+| `--runxfail` open gates | `6 failed, 9 passed` |
+| round22 / outcome_truth / false_success | all 15 "failures" XPASS strict = FIXED |
+
+**FIXED by Agent 6 port:** R3-M01/M02/M03 + all 15 round-2.1/2.2
+false-success gates. **OPEN on candidate:** R3-M04/M05/M06/M07 +
+R4-P01/P02 (prune tombstones, per-row quarantine, cross-batch,
+subject-keyed, restart).
+
+**Verdict:** CANDIDATE PARTIALLY VALIDATED — memory/persistence
+acceptance surface NOT PASS; six durable-layer gates remain open on the
+exact SHA. **Blockers:** Agent 6 to close the six durable-layer gates and
+re-validate on the same immutable SHA; retire XPASS markers per D-11.
