@@ -1,0 +1,81 @@
+.F.....F....F....F.......FFF.........FFFFFF..FFF....FF.....FF...         [100%]
+=================================== FAILURES ===================================
+E   AssertionError: PlanStep exposes neither `optional` nor `required`; fields=['action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', 'index', 'intent', 'max_attempts', 'params', 'result', 'scope', 'skipped_reason', 'status', 'verification', 'verification_absent']
+    assert ('optional' in {'action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', ...} or 'required' in {'action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', ...})
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:78: AssertionError: PlanStep exposes neither `optional` nor `required`; fields=['action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', 'index', 'intent', 'max_attempts', 'params', 'result', 'scope', 'skipped_reason', 'status', 'verification', 'verification_absent']
+E   AssertionError: skip/run_task: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:292: AssertionError: skip/run_task: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: skip/run_tasks: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:292: AssertionError: skip/run_tasks: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: skip/run_goal: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:292: AssertionError: skip/run_goal: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: ('skip', {'goal_description': 'read agent21-absent.txt', 'step_required': [True], 'step_resources': ['agent21-absent.txt'], 'step_errors': [False], ...})
+    assert False
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:519: AssertionError: ('skip', {'goal_description': 'read agent21-absent.txt', 'step_required': [True], 'step_resources': ['agent21-absent.txt'], 'step_errors': [False], ...})
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+E   AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:123: AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_plan_step_can_express_optionality
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_task-skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_tasks-skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_goal-skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_task]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_tasks]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_goal]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_task]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_tasks]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_goal]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_persisted_state_agrees_across_task_event_goal_and_memory[optional_failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_persisted_state_agrees_across_task_event_goal_and_memory[optional_skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_persisted_state_agrees_across_task_event_goal_and_memory[skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_no_positive_memory_promotion_for_unperformed_work[optional_failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_no_positive_memory_promotion_for_unperformed_work[optional_skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_positive_episodes_never_outnumber_completed_task_rows[optional_failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_positive_episodes_never_outnumber_completed_task_rows[optional_skip]
+20 failed, 44 passed in 8.04s

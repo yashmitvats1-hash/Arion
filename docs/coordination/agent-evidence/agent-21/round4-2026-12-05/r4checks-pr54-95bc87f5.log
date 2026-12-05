@@ -1,0 +1,42 @@
+.FFF.FFF.F............sssss.s.s.s...                                     [100%]
+=================================== FAILURES ===================================
+E   AssertionError: failure: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+    assert 'active' in {'blocked', 'cancelled', 'failed'}
+     +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:217: AssertionError: failure: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E   AssertionError: denial: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[0]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+    assert 'active' in {'blocked', 'cancelled', 'failed'}
+     +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:217: AssertionError: denial: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[0]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E   AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+    assert 'active' in {'blocked', 'cancelled', 'failed'}
+     +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:217: AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E   AssertionError: failure: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+    assert 5 == 1
+     +  where 5 = len({2, 3, 4, 5, 6})
+     +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:241: AssertionError: failure: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E   AssertionError: denial: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+    assert 5 == 1
+     +  where 5 = len({2, 3, 4, 5, 6})
+     +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:241: AssertionError: denial: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E   AssertionError: unverifiable: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+    assert 5 == 1
+     +  where 5 = len({2, 3, 4, 5, 6})
+     +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:241: AssertionError: unverifiable: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E   AssertionError: a live, step-correlated authorization denial produced durable goal blockers [] and goal status 'active'; the denial must be visible at goal level as an authorization/approval blocker, not folded into a generic failure. task=failed steps=['failed'] attempts=[0] episodes=['denied']
+    assert False
+     +  where False = any(<generator object test_r4_step_correlated_denial_reaches_a_durable_authorization_blocker.<locals>.<genexpr> at 0x7f8ba4854ac0>)
+/tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py:262: AssertionError: a live, step-correlated authorization denial produced durable goal blockers [] and goal status 'active'; the denial must be visible at goal level as an authorization/approval blocker, not folded into a generic failure. task=failed steps=['failed'] attempts=[0] episodes=['denied']
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_first_call_terminality_for_required_unsuccess[failure]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_first_call_terminality_for_required_unsuccess[denial]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_first_call_terminality_for_required_unsuccess[unverifiable]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_repeated_run_goal_never_mints_a_new_task[failure]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_repeated_run_goal_never_mints_a_new_task[denial]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_repeated_run_goal_never_mints_a_new_task[unverifiable]
+FAILED agent21-probe/test_agent21_61_candidate_terminality_checks.py::test_r4_step_correlated_denial_reaches_a_durable_authorization_blocker
+7 failed, 21 passed, 8 skipped in 4.17s

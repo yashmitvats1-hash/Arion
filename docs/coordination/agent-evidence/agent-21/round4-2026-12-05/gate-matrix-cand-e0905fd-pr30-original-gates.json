@@ -1,0 +1,60 @@
+{
+  "pinned_tree": "/tmp/agent21-cand-gates",
+  "gate_source_tree": "/tmp/agent21-cand-gates",
+  "arion_file": "/tmp/agent21-cand-gates/arion/__init__.py",
+  "engine_file": "/tmp/agent21-cand-gates/arion/orchestration/engine.py",
+  "models_file": "/tmp/agent21-cand-gates/arion/state/models.py",
+  "arion_matches_pin": true,
+  "planstep_optionality_fields": [
+    "optional",
+    "required"
+  ],
+  "sys_path_head": [
+    "/tmp/agent21-cand-gates",
+    "/home/user/Arion/scripts",
+    "/usr/lib/python311.zip",
+    "/usr/lib/python3.11"
+  ],
+  "gates": [
+    {
+      "gate": "test_g01_skipped_required_step_is_not_a_completed_task",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_task]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c08_concurrent_crash_in_flight_step_is_not_success[entry=run_tasks]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c09_in_doubt_second_restart_stays_fenced[memory=True]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_c09_in_doubt_second_restart_stays_fenced[memory=False]",
+      "module": "tests.test_round22_false_success_loop",
+      "verdict": "PASS"
+    }
+  ]
+}

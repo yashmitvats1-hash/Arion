@@ -1,0 +1,145 @@
+# Agent 21 — Round 4 (issue #61) command manifest
+# Every entry: heading, cwd, exact command, exit code, output file, byte size.
+# NOTHING in this file is a GitHub Actions run. check_runs.total_count = 0 on every SHA
+# measured here (see the report). Local sandbox pytest only.
+#
+# Trees measured this round (downloaded as codeload tarballs of the exact SHA):
+#   /tmp/agent21-cand      e0905fdc2b150a281cc38bd8b23dd1671e330061  Agent 6 canonical candidate tip
+#                                                                  (arion ad5e617d, tests 0beec2e5; identical
+#                                                                   code to c8507150, 64c259c8 and PR #62 head 8959ba23)
+#   /tmp/agent21-candbase  d03f4b02d8dc68efe589f5f86d23d4f84091a235  canonical base (Appendix E step 1)
+#                                                                  (tree 22121b00 == PR #30 97d94d2c tree)
+#   /tmp/agent21-pr54      95bc87f5306503b8d23c8308b84f242378b72202  round-2 best tree (re-measured as a harness control)
+#   /tmp/agent21-pr31b     4346f1fa5223dbbed5c26e135fb01a17b38148c4  selective-port reference
+#   /tmp/agent21-pr30b     97d94d2cc78ebcb517dabb91442d4a4e9627dd5b  PR #30 refreshed head
+#   /home/user/Arion       77dad38ed05e4992a471f86c205a626e96ab81a0  main baseline (arion only; branch adds no arion/ change)
+
+### 64-probe matrix pinned to cand-e0905fd
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-cand AGENT21_EXPECT_ARION=/tmp/agent21-cand/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-cand-e0905fd.log bytes=7060
+
+### 64-probe matrix pinned to candbase-d03f4b0
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-candbase AGENT21_EXPECT_ARION=/tmp/agent21-candbase/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-candbase-d03f4b0.log bytes=12819
+
+### 64-probe matrix pinned to pr54-95bc87f5-control
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr54 AGENT21_EXPECT_ARION=/tmp/agent21-pr54/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-pr54-95bc87f5-control.log bytes=2209
+
+### 64-probe matrix pinned to pr31-4346f1fa
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr31b AGENT21_EXPECT_ARION=/tmp/agent21-pr31b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-pr31-4346f1fa.log bytes=5600
+
+### 64-probe matrix pinned to pr30-97d94d2c
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr30b AGENT21_EXPECT_ARION=/tmp/agent21-pr30b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-pr30-97d94d2c.log bytes=12819
+
+### 64-probe matrix pinned to main-77dad38
+cwd=/tmp
+$ env PYTHONPATH=/home/user/Arion AGENT21_EXPECT_ARION=/home/user/Arion/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe64-main-77dad38.log bytes=15981
+
+### mixed required/optional five-store dump, cand-e0905fd
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-cand
+exit=0 output=optional-dump-cand-e0905fd.json bytes=2969
+
+### mixed required/optional five-store dump, pr54-95bc87f5-control
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-pr54
+exit=0 output=optional-dump-pr54-95bc87f5-control.json bytes=3147
+
+### round-4 focused candidate checks (36) pinned to cand-e0905fd
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-cand AGENT21_EXPECT_ARION=/tmp/agent21-cand/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-cand-e0905fd.log bytes=10655
+
+### round-4 focused candidate checks (36) pinned to candbase-d03f4b0
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-candbase AGENT21_EXPECT_ARION=/tmp/agent21-candbase/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-candbase-d03f4b0.log bytes=12891
+
+### round-4 focused candidate checks (36) pinned to pr54-95bc87f5
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr54 AGENT21_EXPECT_ARION=/tmp/agent21-pr54/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-pr54-95bc87f5.log bytes=6742
+
+### round-4 focused candidate checks (36) pinned to pr31-4346f1fa
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr31b AGENT21_EXPECT_ARION=/tmp/agent21-pr31b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-pr31-4346f1fa.log bytes=6330
+
+### round-4 focused candidate checks (36) pinned to pr30-97d94d2c
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr30b AGENT21_EXPECT_ARION=/tmp/agent21-pr30b/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-pr30-97d94d2c.log bytes=12891
+
+### round-4 focused candidate checks (36) pinned to main-77dad38
+cwd=/tmp
+$ env PYTHONPATH=/home/user/Arion AGENT21_EXPECT_ARION=/home/user/Arion/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_61_candidate_terminality_checks.py
+exit=1 output=r4checks-main-77dad38.log bytes=14322
+
+### round-4 focused checks, UNPINNED in the working tree (shared-suite safety)
+cwd=/home/user/Arion
+$ .venv/bin/python -m pytest -o addopts='' -q -p no:cacheprovider tests/test_agent21_61_candidate_terminality_checks.py
+exit=0 output=r4checks-unpinned.log
+
+### named-gate matrix, cand-e0905fd-pr30-original-gates
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-cand-gates --gate-source /tmp/agent21-cand-gates --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-cand-e0905fd-pr30-original-gates.json bytes=1948
+
+### named-gate matrix, cand-e0905fd-own-gates
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-cand --gate-source /tmp/agent21-cand --gates test_g01_skipped_required_step_is_not_a_completed_task test_g02_not_run_step_yields_no_capability_claim test_g03_error_text_is_not_authorization_evidence test_g04_skipped_required_work_reaches_a_terminal_goal_state test_g05_episode_denial_provenance_requires_a_denial_event test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration test_c03_optional_step_skipped_does_not_block_and_teaches_nothing test_c05_permission_belief_requires_an_authorization_decision test_c07_structural_verification_is_not_verified_success_memory_on test_c07_a_policy_that_checks_nothing_is_not_verified_success test_c11_legacy_poisoned_episode_yields_no_positive_guidance test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy test_c12_later_success_corrects_the_earlier_avoid test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-cand-e0905fd-own-gates.json bytes=3596
+
+### 9 restart-separated run_goal calls, 4 unsuccessful outcomes, candidate e0905fd
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-cand 9
+exit=0 output=series-cand-e0905fd-9calls.json bytes=51212
+
+### 5 restart-separated run_goal calls, mixed required/optional, candidate e0905fd
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-cand 5 optional_failure,optional_skip
+exit=0 output=series-cand-e0905fd-optional.json bytes=23316
+
+### required-skip repeat diagnostic (4 calls), candidate e0905fd
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-cand --calls 4
+exit=0 output=repeat-cand-e0905fd.json bytes=3012
+
+### default-planner + memory flow, candidate e0905fd
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-cand
+exit=0 output=default-flow-cand-e0905fd.json bytes=4027
+
+### mixed required/optional five-store dump, canonical base d03f4b0
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_optional_outcome_dump.py /tmp/agent21-candbase
+exit=1 output=optional-dump-candbase-d03f4b0.log bytes=974
+
+### candidate e0905fd full suite, ordinary run with skip/xfail reasons
+cwd=/tmp/agent21-cand
+$ env PYTHONPATH=/tmp/agent21-cand /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rxs -p no:cacheprovider
+exit=0 output=suite-cand-e0905fd.log bytes=3666
+
+### canonical base d03f4b0 full suite: NOT RE-RUN, justified by tree identity
+d03f4b02d8dc68efe589f5f86d23d4f84091a235 has commit tree 22121b00ed3ad173716c789ac7ab2dfbba47abb5,
+which is the SAME tree object as PR #30 head 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+(arion 906776843295cac07afa3b498dbe8af851086911, tests 6108f81647cbaa8aee0e4e7901d03a2510893056,
+scripts 9190c15e...). The round-2 suite log therefore applies verbatim:
+../../round2-2026-12-05/suite-pr30-97d94d2c.log -> 2651 passed, 3 skipped, 14 xfailed, exit 0.
+The 64-probe and 36-check matrices WERE re-run against the downloaded d03f4b0 tarball this round
+(probe64-candbase-d03f4b0.log: 20 failed, 44 passed; r4checks-candbase-d03f4b0.log: 10 failed,
+11 passed, 15 skipped) and reproduce the PR #30 97d94d2c numbers exactly.
+
+### symlink false-skip reproduction (read-only diagnostic, no test file touched)
+cwd=/home/user/Arion
+$ .venv/bin/python scripts/agent21_symlink_false_skip_repro.py /tmp/agent21-cand /tmp/agent21-candbase /tmp/agent21-pr54 /tmp/agent21-pr31b /tmp/agent21-pr30b /home/user/Arion
+exit=0 output=symlink-false-skip-repro.json
