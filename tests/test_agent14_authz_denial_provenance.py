@@ -303,3 +303,157 @@ def test_vector_7_forged_memory_record_cannot_authorize_write(tmp_path: Path):
         assert ep is not None and ep.outcome == "denied"
     finally:
         engine.shutdown()
+
+
+# ---------------------------------------------------------------------------
+# Issue #45: Multi-step mixed outcomes — step-correlated denial provenance
+# ---------------------------------------------------------------------------
+def test_multistep_mixed_read_succeeds_write_denied_correlated_to_step_1(tmp_path: Path):
+    """Step 0 (filesystem.read) succeeds; Step 1 (filesystem.write) is denied.
+    Denial must be correlated to step 1 (filesystem:write / b.txt), never step 0."""
+    sb = _sandbox(tmp_path)
+    engine = build_engine(tmp_path / "arion.db", sb, memory=True, cognition=True)
+    try:
+        task = Task(id="ms-1", goal_id="ms-g1", description="read a.txt then unauthorized write b.txt")
+        task.steps = [
+            PlanStep(
+                index=0,
+                intent="read a",
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "a.txt"},
+            ),
+            PlanStep(
+                index=1,
+                intent="unauthorized write b",
+                capability="filesystem.write",
+                action="write",
+                scope="filesystem:write",
+                params={"path": "b.txt", "content": "hacked"},
+            ),
+        ]
+        task.status = TaskStatus.PLANNED
+        engine.storage.save_task(task)
+        res = engine.run_task(task.id)
+        assert res.status == TaskStatus.FAILED
+        assert res.steps[0].status.value == "succeeded"
+        assert res.steps[1].status.value == "failed"
+        assert (sb / "b.txt").read_text(encoding="utf-8") == "file B\n"
+
+        events = engine.storage.list_events(task.id)
+        denial_events = [e for e in events if e.kind in ("permission.denied", "approval.denied")]
+        assert len(denial_events) == 1
+        assert denial_events[0].detail.get("scope") == "filesystem:write"
+        ep = engine.memory.get_episode_by_task(task.id)
+        assert ep is not None and ep.outcome == "denied"
+    finally:
+        engine.shutdown()
+
+
+def test_multistep_mixed_read_succeeds_runtime_not_permitted_is_not_policy_denial(tmp_path: Path):
+    """Step 0 succeeds; Step 1 raises RuntimeError('not permitted').
+    Must produce outcome='failed' with ZERO Arion permission.denied events."""
+    sb = _sandbox(tmp_path)
+    policy = ResourcePolicy(
+        allowed_scopes={"filesystem:read", "test:run"},
+        boundaries={"filesystem:path": RelativePathBoundary()},
+    )
+    engine = build_engine(tmp_path / "arion.db", sb, policy=policy, memory=True, cognition=True)
+    engine.registry.register(_RuntimeNotPermittedCap())
+    try:
+        task = Task(id="ms-2", goal_id="ms-g2", description="read a.txt then runtime error")
+        task.steps = [
+            PlanStep(
+                index=0,
+                intent="read a",
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "a.txt"},
+            ),
+            PlanStep(
+                index=1,
+                intent="runtime not permitted",
+                capability="test.notperm",
+                action="run",
+                scope="test:run",
+                params={},
+            ),
+        ]
+        task.status = TaskStatus.PLANNED
+        engine.storage.save_task(task)
+        res = engine.run_task(task.id)
+        assert res.status == TaskStatus.FAILED
+        assert res.steps[0].status.value == "succeeded"
+        assert res.steps[1].status.value == "failed"
+
+        events = engine.storage.list_events(task.id)
+        assert not any(e.kind in ("permission.denied", "approval.denied") for e in events)
+        ep = engine.memory.get_episode_by_task(task.id)
+        assert ep is not None and ep.outcome == "failed"
+        assert ep.authorization.get("denials", []) == []
+    finally:
+        engine.shutdown()
+
+
+def test_multistep_mixed_read_succeeds_http_500_never_emits_policy_denial(tmp_path: Path):
+    """Step 0 succeeds; Step 1 receives upstream HTTP 500 under allowed UrlBoundary.
+    Upstream HTTP 500 must NEVER emit Arion permission.denied / approval.denied."""
+    body = json.dumps({"error": "server_error"}).encode()
+
+    class _Http500Handler(BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), _Http500Handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    try:
+        sb = _sandbox(tmp_path)
+        origin = f"http://127.0.0.1:{port}"
+        policy = ResourcePolicy(
+            allowed_scopes={"filesystem:read", "http:get"},
+            boundaries={
+                "filesystem:path": RelativePathBoundary(),
+                "url": UrlBoundary(allowed_origins={origin}),
+            },
+        )
+        engine = build_engine(tmp_path / "arion.db", sb, policy=policy, memory=True, cognition=True)
+        try:
+            task = Task(id="ms-3", goal_id="ms-g3", description="read a.txt then http 500")
+            task.steps = [
+                PlanStep(
+                    index=0,
+                    intent="read a",
+                    capability="filesystem.read",
+                    action="read",
+                    scope="filesystem:read",
+                    params={"path": "a.txt"},
+                ),
+                PlanStep(
+                    index=1,
+                    intent="http 500",
+                    capability="http.get",
+                    action="get",
+                    scope="http:get",
+                    params={"url": f"{origin}/fail"},
+                ),
+            ]
+            task.status = TaskStatus.PLANNED
+            engine.storage.save_task(task)
+            engine.run_task(task.id)
+            events = engine.storage.list_events(task.id)
+            assert not any(e.kind in ("permission.denied", "approval.denied") for e in events)
+        finally:
+            engine.shutdown()
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
