@@ -80,7 +80,8 @@ The principal risk is presenting baseline or PR-specific results as proof about 
 
 - **Production changes:** none; Agent 30 is report/test/evidence only.
 - **Shared-gate changes:** none.
-- **Current publication route:** this session's branch `arena/6f0ef84a-arion` (fixed by the workspace) with a report PR targeting `coordination/30-agent-work-orders-2026-12-05`.
+- **Current publication route:** this session's branch `arena/6f0ef84a-arion` (fixed by the workspace) with report PR #52 targeting `coordination/30-agent-work-orders-2026-12-05`.
+- **Issue #32 comment permission:** `gh issue comment 32 --repo yashmitvats1-hash/Arion --body <Agent 30 status>` failed with exit 1 and exact error `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`. Per Issue #45's fallback, the full status response is being published in PR #52's conversation and this permission error is recorded in the committed evidence file.
 - **Dependency:** an explicit canonical branch and SHA from Agent 1 is required before reporting Issue #45 candidate test results.
 
 ## Limitations

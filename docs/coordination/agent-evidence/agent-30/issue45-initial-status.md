@@ -31,6 +31,16 @@ PYTHONPATH=. python tests/acceptance/agent30_goal_acceptance.py
 
 Recorded summary: 12 cases; 12/12 expected oracle classifications matched; 8/12 behavioral checks passed; six false-success claims; zero harness errors; six pure-oracle self-checks passed. Cases included wrong-resource substitution (A04) and an absent required read/missing summary (A05). This baseline subset did not exercise stale-memory influence/correction or the newly assigned unverified-read case; A05 did not seed a prior-memory record. No CI claim is made.
 
+## Publication permission fallback
+
+Attempted to register the interim status on Issue #32 with `gh issue comment 32 --repo yashmitvats1-hash/Arion --body <Agent 30 status>`; the tool exited 1 with the exact response:
+
+```text
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+```
+
+Following Issue #45's fallback, the complete interim status is posted in the Agent 30 PR #52 conversation. This report/evidence commit records the permission blocker. No credentials or private data were included.
+
 ## Required next evidence
 
 Once Agent 1 provides one exact canonical SHA, run isolated resettable external-state cases for resource/action substitution, required-work skipping, misleading/unverified reads, and stale/poisoned memory. Record pre/post fixture state, invocation witnesses, user-facing claim separately from the oracle, positive controls, exact commands, and the tested SHA. Keep production and shared gate files untouched.
