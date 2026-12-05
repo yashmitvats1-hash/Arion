@@ -66,6 +66,52 @@ def test_cli_resume_completed_task_is_idempotent(tmp_path, capsys, monkeypatch):
     assert "status: completed" in out
 
 
+def test_cli_status_prints_every_canonical_step_status(capsys):
+    """A step status the interface has never seen must not crash `status`.
+
+    The engine's canonical outcome vocabulary (skipped / denied / not_run /
+    unverifiable / in_doubt) is wider than the four labels the CLI was
+    written for; a task whose dependent step never ran used to raise
+    KeyError('not_run') from the status printer.
+    """
+    from arion.interfaces.cli import _STEP_MARKS, _print_task
+    from arion.state.models import (
+        PlanStep, StepStatus, Task, TaskStatus, VerificationPolicy,
+    )
+
+    # every status the engine can persist has a mark ...
+    assert {s.value for s in StepStatus} <= set(_STEP_MARKS)
+
+    steps = [
+        PlanStep(index=i, intent=f"step {i}", capability="filesystem.read",
+                 action="read", scope="filesystem:read", params={"path": "x"},
+                 verification=VerificationPolicy("non_empty"), status=status)
+        for i, status in enumerate(StepStatus)
+    ]
+    task = Task(id="task_all_statuses", goal_id=None, description="every status",
+                steps=steps, status=TaskStatus.FAILED)
+
+    class _Storage:
+        def load_task(self, task_id):
+            return task if task_id == task.id else None
+
+    class _Engine:
+        storage = _Storage()
+
+    _print_task(_Engine(), "task_all_statuses")
+    out = capsys.readouterr().out
+    assert "task task_all_statuses: FAILED" in out
+    for i, status in enumerate(StepStatus):
+        assert f"[{_STEP_MARKS[status.value]}] step {i}:" in out
+    # ... and an unknown label degrades to "?", it never raises.
+    class _FutureStatus(str):
+        value = "future_status"   # a label this build has never seen
+
+    task.steps[0].status = _FutureStatus()
+    _print_task(_Engine(), "task_all_statuses")
+    assert "[?] step 0:" in capsys.readouterr().out
+
+
 def test_cli_capabilities(tmp_path, capsys, monkeypatch):
     monkeypatch.chdir(tmp_path)
     rc, out = _run(["capabilities", "--db", str(tmp_path / "arion.db")], capsys)

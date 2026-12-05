@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "item_id": "att_5d4c3b2a1908",
+  "kind": "error",
+  "severity": "urgent",
+  "status": "open",
+  "title": "A mutation ran and its verification failed",
+  "summary": "filesystem.write/write on notes/todo.md reported success, but the reported size did not equal the UTF-8 length of the approved payload.",
+  "facts": [
+    "capability filesystem.write, action write, step 0 of task task_dbce6327f5d4",
+    "verification policy write_verified (authority: registry), assurance expected: outcome",
+    "payload digest sha256:188237004eeeae4a4e274c4cf97f5ef47a8a7a32c4ad90fb7b2c794943c2912e, 16 bytes",
+    "the action is not reversible and is not retried automatically"
+  ],
+  "effect": "A recovery record blocks the goal. Grants are suspended for this goal. Further mutations require approval.",
+  "required_action": "Inspect the file, then acknowledge the recovery record: arion recovery acknowledge <recovery_id>. Acknowledgement does not authorize anything.",
+  "evidence_event_ids": [
+    "evt_aa11bb22cc33",
+    "evt_dd44ee55ff66"
+  ],
+  "goal_id": "goal_07640f04f471",
+  "task_id": "task_dbce6327f5d4",
+  "step_index": 0,
+  "approval_id": "approval_ef6ab926b21b",
+  "created_at": "2026-12-03T16:57:31.400000+00:00",
+  "first_seen_at": "2026-12-03T16:57:31.400000+00:00",
+  "last_seen_at": "2026-12-03T16:57:31.400000+00:00",
+  "expires_at": null,
+  "occurrences": 1,
+  "dedupe_key": "sha256:7082ecda0267688665fe0a01151ccd3081343f232f5f89a49d18f0a60e60449b",
+  "pauses_goal": true,
+  "acknowledged_by": null,
+  "acknowledged_at": null,
+  "resolved_at": null,
+  "resolution_reason": null,
+  "escalated_at": null,
+  "escalation_level": 0,
+  "channel_deliveries": [
+    {
+      "channel": "inbox",
+      "status": "delivered",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-03T16:57:31.410000+00:00",
+      "delivered_at": "2026-12-03T16:57:31.410000+00:00",
+      "delivery_id": null,
+      "error": null
+    },
+    {
+      "channel": "webhook",
+      "status": "failed",
+      "attempts": 3,
+      "last_attempt_at": "2026-12-03T16:58:20+00:00",
+      "delivered_at": null,
+      "delivery_id": "whd_778899aabbcc",
+      "error": "connection timed out after 10s"
+    }
+  ],
+  "policy_version": 1
+}

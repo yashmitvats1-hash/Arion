@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T17:01:02.100000+00:00",
+  "generation": 13,
+  "installation": {
+    "state": "running",
+    "since": "2026-12-03T09:00:00+00:00",
+    "by": "user:owner",
+    "reason": "clear-halt after the incident of 2026-12-02",
+    "command_id": "ctl_112233445566",
+    "halt": {
+      "active": false,
+      "set_at": "2026-12-02T22:10:00+00:00",
+      "set_by": "user:owner",
+      "reason": "unexpected write",
+      "command_id": "ctl_998877665544",
+      "cleared_at": "2026-12-03T09:00:00+00:00",
+      "cleared_by": "user:owner",
+      "clear_reason": "root cause was a plan I had approved; boundary narrowed instead"
+    },
+    "sentinel": {
+      "path": "arion_data/HALT",
+      "present": false,
+      "observed_at": "2026-12-03T09:00:00+00:00",
+      "note": null
+    },
+    "lease": {
+      "required": true,
+      "lease_seconds": 14400,
+      "expires_at": "2026-12-03T21:00:00+00:00",
+      "last_renewed_at": "2026-12-03T17:00:00+00:00",
+      "last_renewed_by": "user:owner"
+    }
+  },
+  "goals": [
+    {
+      "goal_id": "goal_07640f04f471",
+      "state": "paused",
+      "since": "2026-12-03T17:01:02+00:00",
+      "by": "user:owner",
+      "reason": "I want to read the second step before it runs.",
+      "command_id": "ctl_7f6e5d4c3b2a",
+      "pending_approvals": 1,
+      "suspended_approval_ids": [
+        "approval_ef6ab926b21b"
+      ],
+      "paused_by_attention": null
+    }
+  ],
+  "tasks": [],
+  "policy_version": 1,
+  "policy_digest": "sha256:9a523266e3177fcb629463b8a0f63bf87938f253b80e8d6899609b258f93ec3d",
+  "state_digest": "sha256:678613471e2aca481f36318aab4cf047612f1afd434ec54a62fd553ba9b50cf0"
+}

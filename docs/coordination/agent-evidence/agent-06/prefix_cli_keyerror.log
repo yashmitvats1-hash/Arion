@@ -1,0 +1,8 @@
+task task_all_statuses: FAILED
+  goal: every status
+  [-] step 0: step 0 (filesystem.read/read)
+  [>] step 1: step 1 (filesystem.read/read)
+  [ok] step 2: step 2 (filesystem.read/read)
+  [x] step 3: step 3 (filesystem.read/read)
+DEFECT: status printer raised KeyError(KeyError('skipped'))
+exit=1

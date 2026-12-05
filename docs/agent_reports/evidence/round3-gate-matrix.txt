@@ -1,0 +1,1355 @@
+ARION ROUND 3 - COORDINATION GATE MATRIX (ROUND 3 GATES R3-G01..G06 AND ROUND 2 GATES ON EVERY ACTIVE HEAD)
+====================================================================================================
+Date (UTC): 2026-12-04   Author: Agent 1 (Arena lead implementer / delivery coordinator)
+Gate modules (identical files copied into every tree, no production file touched):
+    tests/test_round21_outcome_truth.py      Round 2.1 gates + cases
+    tests/test_round22_false_success_loop.py Round 2.2 gates + cases
+    tests/test_round3_coordination_gates.py  Round 3 gates R3-G01..R3-G06
+No CI exists in this repository: every number below is a LOCAL pytest run in the sandbox.
+
+Command, per tree <T> (a `git archive` of the commit):
+    cd <T> && PYTHONPATH=<T> python -m pytest tests/test_round21_outcome_truth.py \
+        tests/test_round22_false_success_loop.py tests/test_round3_coordination_gates.py \
+        -ra --runxfail -p no:cacheprovider
+`--runxfail` runs the strict-xfail gates as ordinary tests: FAIL = the defect is present on that
+tree, ok = the gate holds there. Every failure in this matrix is an assertion failure; no gate
+died in its harness (0 non-assertion errors on all 20 trees).
+
+ROUND 3 GATES (FAIL = defect present)
+
+    tree    sha      G01   G02   G03   G04   G05   G06     pytest
+    main    77dad38  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 8.66s
+    mine    0b00b32  FAIL  FAIL  FAIL  ok    ok    FAIL    14 failed, 49 passed in 8.39s
+    a6      0ba6b8e  ok    FAIL  FAIL  FAIL  ok    ok      21 failed, 42 passed in 8.80s
+    a6r3    baa315b  ok    ok    FAIL  FAIL  ok    FAIL    17 failed, 46 passed in 8.97s
+    a3      0dae803  ok    ok    ok    FAIL  ok    ok      14 failed, 49 passed in 9.38s
+    a3r3    f10fda7  ok    ok    ok    FAIL  ok    ok      14 failed, 49 passed in 10.18s
+    a10     f52539d  ok    ok    ok    FAIL  FAIL  ok      16 failed, 47 passed in 9.86s
+    a10r3   1b1f691  ok    ok    ok    FAIL  FAIL  ok      16 failed, 47 passed in 9.30s
+    a11     865a55c  FAIL  FAIL  FAIL  FAIL  ok    FAIL    29 failed, 34 passed in 9.01s
+    a11r3   39ade73  FAIL  FAIL  FAIL  FAIL  ok    FAIL    29 failed, 34 passed in 9.23s
+    a12     62a5355  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.42s
+    a12r3   0a4c9b4  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.52s
+    a4      6a89076  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.10s
+    a4r3    127f475  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.08s
+    a8      cbd98b0  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.92s
+    a9      0ffa517  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 11.25s
+    a22r3   5a2714b  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 10.67s
+    a24     82b6673  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 9.59s
+    a27     5d0067f  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 11.62s
+    a19     3b7fb57  FAIL  FAIL  FAIL  FAIL  ok    FAIL    30 failed, 33 passed in 10.06s
+
+ROUND 2 GATES ON THE SAME HEADS (FAIL = defect present)
+
+    tree    sha      C03         C05         C07         C11-legacy  C11-poisonedC12         R22-C08     other  held
+    main    77dad38  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    mine    0b00b32  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        0      2/13
+    a6      0ba6b8e  ok          ok          FAIL        ok          FAIL        ok          ok          10     8/13
+    a6r3    baa315b  ok          ok          FAIL        ok          FAIL        ok          ok          8      8/13
+    a3      0dae803  ok          ok          FAIL        ok          FAIL        ok          ok          7      10/13
+    a3r3    f10fda7  ok          ok          FAIL        ok          FAIL        ok          ok          7      10/13
+    a10     f52539d  ok          ok          FAIL        ok          FAIL        ok          ok          9      9/13
+    a10r3   1b1f691  ok          ok          FAIL        ok          FAIL        ok          ok          9      9/13
+    a11     865a55c  FAIL        FAIL        FAIL        ok          FAIL        FAIL        FAIL        11     2/13
+    a11r3   39ade73  FAIL        FAIL        FAIL        ok          FAIL        FAIL        FAIL        11     2/13
+    a12     62a5355  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a12r3   0a4c9b4  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a4      6a89076  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a4r3    127f475  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a8      cbd98b0  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a9      0ffa517  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a22r3   5a2714b  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a24     82b6673  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a27     5d0067f  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+    a19     3b7fb57  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11     1/13
+
+`other` = failing functions of the two Round 2 modules that are not registered gates (ordinary
+regression cases of the same harness). `held` = gates that hold out of the 13 (7 Round 2 + 6 Round 3).
+
+Tree identities:
+    main    77dad38  origin/main
+    mine    0b00b32  arena/851b650e-arion (PR #30)
+    a6      0ba6b8e  arena/37d122c8-arion (round 2.2)
+    a6r3    baa315b  arena/37d122c8-arion (round 3, PR #31)
+    a3      0dae803  arena/b359d664-arion (round 2.2)
+    a3r3    f10fda7  arena/b359d664-arion (round 3)
+    a10     f52539d  arena/b976ac2b-arion (round 2.2)
+    a10r3   1b1f691  arena/b976ac2b-arion (round 3)
+    a11     865a55c  arena/9ec54f5d-arion (round 2.2)
+    a11r3   39ade73  arena/9ec54f5d-arion (round 3, PR #29)
+    a12     62a5355  arena/6e25153b-arion (round 2.2)
+    a12r3   0a4c9b4  arena/6e25153b-arion (round 3)
+    a4      6a89076  arena/774aeba4-arion (round 2.2)
+    a4r3    127f475  arena/774aeba4-arion (round 3)
+    a8      cbd98b0  arena/0078b87a-arion (round 3)
+    a9      0ffa517  arena/39a8d010-arion (round 3, PR #28)
+    a22r3   5a2714b  arena/c1c7c4b5-arion (round 3)
+    a24     82b6673  arena/ab1896cc-arion (round 3)
+    a27     5d0067f  arena/d5a28be7-arion (round 3)
+    a19     3b7fb57  arena/10181e62-arion (round 2.2 audit)
+
+Gate definitions (Round 3):
+    R3-G01  A task whose only required step was SKIPPED must not be durably COMPLETED and must
+            emit no `task.completed` event (memory off).
+    R3-G02  After the R22-C08 concurrent crash there must be no belief or guidance of ANY polarity
+            about the capability that never ran. A legitimate re-execution must carry a real
+            result and `verification.passed`.
+    R3-G03  An upstream error whose text says "not permitted" must not become a denial outcome or
+            event, an episode `denied`, `defer` guidance or a permission belief.
+    R3-G04  Skipped required work must leave the goal in {blocked, failed, cancelled} and later
+            `run_goal` calls must add no tasks (no livelock).
+    R3-G05  `episode.verification["denied"]` must be empty when no `permission.denied` /
+            `approval.denied` event exists.
+    R3-G06  An interrupted step may be re-dispatched only when its ActionSpec EXPLICITLY declares
+            retry-safe + idempotent + effect-free semantics. Undeclared is fenced (in doubt),
+            never replayed, and the task must not be reported completed.
+Gate definitions (Round 2): C03 optional step may be skipped without blocking and teaches
+nothing; C05 a non-authorization failure yields no permission belief; C07 structural verification
+is not outcome verification; C11-legacy a poisoned legacy episode yields no positive guidance;
+C11-poisoned a poisoned belief is not active; C12 a later success corrects an earlier avoid;
+R22-C08 a durable in-flight step does not complete the task.
+
+GATE-HARNESS DEFECTS FOUND AND FIXED IN THIS ROUND
+
+1. R21-C03 was a false green. The gate passed `optional=` to `PlanStep`, which raised `TypeError`
+   on EVERY tree, and a strict xfail counts a setup error as an expected failure. It now declares
+   optionality through whichever field the tree provides (`optional` or `required`) and fails with
+   an explicit contract assertion when the model can express neither. It holds on a6, a6r3, a3,
+   a3r3, a10, a10r3 and fails everywhere else.
+2. R3-G06 was unevaluable on four trees (its crash child waited for a sibling worker's save). It
+   now waits for its own durable `running` status and is evaluated on all 20 heads. Two failure
+   modes exist: replay (a6r3 applies the effect twice) and false success (main, PR#30, a11, a12,
+   a4, a8, a9, a22, a24, a27, a19 report the task COMPLETED while the step is `running`). a3, a3r3,
+   a10, a10r3 and a6 fence: the task fails and the capability is never called again.
+3. R21-C09 asserted the exact substring "recovery required" in a step's error text, so a3 and a10
+   failed it while satisfying the contract. It is now semantic: the step is terminal, not
+   successful, and its persisted outcome - where one exists - is `in_doubt`.
+4. `c07_unknown_verification_policy_fails_closed` asserted the event kind `verification.failed`;
+   a3 records `verification.unverifiable`. It now requires a verification-level failure event and
+   no `verification.passed`.
+5. `c10_conflicting_failed_attempts_never_become_success` flagged a negated phrase ("do not treat
+   it as a stable prior success") as a success claim. The phrase check is now negation-aware.
+
+Notes:
+    * a10r3 (1b1f691) and a12r3 (0a4c9b4) change NO production file relative to their round-2
+      heads (f52539d / 62a5355); a22r3, a4r3, a9, a24, a27 and a19 change no production
+      reliability code at all. Their rows are main's behaviour by construction and were re-run.
+    * PR #30 with the Round 3 module: `2651 passed, 3 skipped, 14 xfailed` in 265.11 s, exit 0
+      (10 Round 2 + 4 Round 3 strict xfails).
+    * No tree passes all thirteen gates. The best are a3/a3r3 (10/13), then a10/a10r3 (9/13) and
+      a6/a6r3 (8/13). PR #30 holds 2/13 and main 1/13.
+    * a3r3's remaining non-gate failures are real: seven are the R3-G04 livelock (c01 x2, c02 x2,
+      c05 replan, c14, c15) and two are `c06_http_500_valid_body_proposer_policy_is_overridden`
+      (a 500 with a valid body verifies as success when the proposer overrides the policy - PR #30's
+      F04 rule must win in the port).
+    * a6r3, a10 and main fail `c06_success_status_is_still_success`: `http_status_ok` is not an
+      accepted verification policy there, so a successful HTTP 200 fetch fails verification.
+
+Mechanism probes (scripts in docs/agent_reports/evidence/round3-probes/):
+    probe_g06.py     a3r3: task failed, step 1 stays `running` / outcome `not_run`, capability never
+                     called again; a10: task failed, no replay; a6r3: effect applied TWICE, task
+                     completed; PR#30: task COMPLETED while step 1 is `running`.
+    probe_g01_g03.py G01 a3r3: task failed, step outcome `skipped`, events `task.outcome` +
+                     `task.failed`; a6r3: task failed; PR#30: task COMPLETED.
+                     G03 a3r3: step outcome `failed`, episode `failed` (achievement
+                     `not_achieved`), no guidance, no permission belief; a6r3: episode `denied`,
+                     `denied: [0]`; PR#30: episode `failed` but a permission belief is derived.
+    probe_c03.py     a6r3 / a3r3 / a10 with `required=False`: goal completed, steps
+                     [succeeded, skipped], episode completed, no positive knowledge about the
+                     optional resource; PR#30: no optionality field, goal blocked, episode failed.
+    probe_c06_success.py  HTTP 200 + `http_status_ok`: PR#30 and a3r3 complete; a6r3, a10 and main
+                     fail verification (step error "verification failed").
+    probe_c07_unknown.py  unknown policy: a3r3 records `verification.unverifiable` with outcome
+                     `unverifiable` and achievement `unverified`; a6r3 and PR#30 record
+                     `verification.failed`.
+
+====================================================================================================
+FAILURE REASONS (first assertion message of each failing test)
+====================================================================================================
+main (77dad38) - origin/main
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_17d6a7e3e456', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:07:49.923605+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_2cb0e5125712', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_0119b7e485ff', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_fb8eff89433a', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:07:51.930413+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+mine (0b00b32) - arena/851b650e-arion (PR #30)
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_6859a81c5047', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:07:58.634194+00:0
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_76092a0f9298', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_d6640ff8c353', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_7d594a2d8d63', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:00.592309+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert 'blocked' == 'completed'
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a6 (0ba6b8e) - arena/37d122c8-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_feda9c77ad3f', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:09.452295+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None fails (execution)']
+    test_g03_error_text_is_not_authorization_evidence                 an execution failure was recorded as an authorization denial
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+
+a6r3 (baa315b) - arena/37d122c8-arion (round 3, PR #31)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_fa1e31145467', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:18.534129+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g03_error_text_is_not_authorization_evidence                 an execution failure was recorded as an authorization denial
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationthe interrupted effect was applied 2 times
+
+a3 (0dae803) - arena/b359d664-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_0b29306c5c5d', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:28.007096+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+
+a3r3 (f10fda7) - arena/b359d664-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_16b9d5ebbd38', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:38.107702+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+
+a10 (f52539d) - arena/b976ac2b-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c10_last_attempt_decides_and_the_conflict_is_auditable       assert 'active' == 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_73b72b5a6139', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:48.448480+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+    test_g05_episode_denial_provenance_requires_a_denial_event        steps recorded as denied without a denial event: [0]
+
+a10r3 (1b1f691) - arena/b976ac2b-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'active' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'active' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'active' == 'blocked'
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'active' == 'blocked'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c10_last_attempt_decides_and_the_conflict_is_auditable       assert 'active' == 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_ea61332b84b2', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:08:58.229991+00:0
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'active' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert ['active', 'a...ve', 'active'] == ['blocked', '...d', 'blocked']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'active'
+    test_g05_episode_denial_provenance_requires_a_denial_event        steps recorded as denied without a denial event: [0]
+
+a11 (865a55c) - arena/9ec54f5d-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_c7879a2d87dc', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:05.853414+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_3b59101b9434', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:07.918777+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a11r3 (39ade73) - arena/9ec54f5d-arion (round 3, PR #29)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_e3bc6a832517', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:15.097746+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_dab1673c37f1', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:17.253123+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a12 (62a5355) - arena/6e25153b-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_fc5cb77f735d', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:24.661107+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_fff04eeb62df', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_b8fa6bbaeaad', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_f2e8e1336e37', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:26.850221+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a12r3 (0a4c9b4) - arena/6e25153b-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_201e535475ff', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:34.474445+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_6cd4874db8e2', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_80853f8a45a2', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_bbab1e3c20c8', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:36.691284+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a4 (6a89076) - arena/774aeba4-arion (round 2.2)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_c37538ec177c', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:44.218654+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_a8eadb9abcc9', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_b988cf1c9b98', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_89a2dc46ea60', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:46.287070+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a4r3 (127f475) - arena/774aeba4-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_fd0c66a00fa3', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:09:53.600084+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_12b1184d9e98', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_327eb1d1ec80', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_208322f2102c', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:09:55.667809+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a8 (cbd98b0) - arena/0078b87a-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_f1d00f0652dd', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:03.059113+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_87727de1c631', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_3a42b12656df', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_29e8324054dd', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:05.216867+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a9 (0ffa517) - arena/39a8d010-arion (round 3, PR #28)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_2338fc79ab0c', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:13.824111+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_44a8ba2f8445', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_e39b67d67f5c', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_1d19096e6051', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:16.221530+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a22r3 (5a2714b) - arena/c1c7c4b5-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_68f9110cc640', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:25.237640+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_584fb5a880af', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_99921278a9c3', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_e744e970e72f', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:27.641804+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a24 (82b6673) - arena/ab1896cc-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_c915541bda8d', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:35.935167+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_bf7e4eeb5754', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_214e4fc95db4', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_2ca291536657', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:38.148877+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a27 (5d0067f) - arena/d5a28be7-arion (round 3)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_5b932c248340', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:46.032435+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_cd9757322667', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_c684b7a5b710', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_9c707b6358d0', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:10:48.775292+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+a19 (3b7fb57) - arena/10181e62-arion (round 2.2 audit)
+    test_c01_all_required_steps_skipped_memory_off                    assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_memory_on                     assert 'completed' == 'blocked'
+    test_c01_all_required_steps_skipped_survives_restart              completed
+    test_c02_some_required_steps_skipped_blocks[False]                assert 'completed' == 'blocked'
+    test_c02_some_required_steps_skipped_blocks[True]                 assert 'completed' == 'blocked'
+    test_c03_optional_step_skipped_does_not_block_and_teaches_nothing PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+    test_c05_failure_then_replanning_skips_and_blocks[True]           assert 'completed' != 'completed'
+    test_c05_permission_belief_requires_an_authorization_decision     assert not [Belief(belief_id='belief_cc9b65a995d1', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T12:10:58.069581+00:0
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[False] assert 'completed' != 'completed'
+    test_c06_http_500_valid_body_proposer_policy_is_overridden[True]  assert 'completed' != 'completed'
+    test_c06_success_status_is_still_success                          assert 'active' == 'completed'
+    test_c07_a_policy_that_checks_nothing_is_not_verified_success     assert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_offassert 'completed' != 'completed'
+    test_c07_structural_verification_is_not_verified_success_memory_onassert 'completed' != 'completed'
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+    test_c09_in_doubt_mutation_is_never_success[False]                assert 'completed' != 'completed'
+    test_c09_in_doubt_mutation_is_never_success[True]                 assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[False]              assert 'completed' != 'completed'
+    test_c09_in_doubt_second_restart_stays_fenced[True]               assert 'completed' != 'completed'
+    test_c11_legacy_poisoned_episode_yields_no_positive_guidance      assert not [MemoryGuidance(guidance_id='guide_eabccc581021', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_53951fa984d1', reflec
+    test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategyassert not [Belief(belief_id='belief_537c58b9c6f7', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T12:11:00.210031+00:0
+    test_c12_later_success_corrects_the_earlier_avoid                 assert [<StepStatus....D: 'skipped'>] == [<StepStatus.... 'succeeded'>]
+    test_c14_restart_after_a_skip_stays_blocked                       assert 'completed' == 'blocked'
+    test_c15_multi_cycle_failure_skip_never_completes[True]           assert 'completed' not in ['active', 'completed', 'completed', 'completed', 'completed']
+    test_g01_skipped_required_step_is_not_a_completed_task            a task whose only required step was skipped is durably COMPLETED
+    test_g02_not_run_step_yields_no_capability_claim                  beliefs about a capability that never executed: ['probe.pair/get on None is achievable']
+    test_g03_error_text_is_not_authorization_evidence                 permission beliefs without an authorization decision: ['probe.upstream/get on None is not permitted by current policy']
+    test_g04_skipped_required_work_reaches_a_terminal_goal_state      goal with skipped required work is still 'completed'
+    test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declarationa task with an interrupted required step was reported completed
+
+====================================================================================================
+OTHER FAILING FUNCTIONS OF THE ROUND 2 MODULES (not registered gates)
+====================================================================================================
+main    77dad38: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+mine    0b00b32: (none)
+a6      0ba6b8e: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a6r3    baa315b: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a3      0dae803: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a3r3    f10fda7: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a10     f52539d: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c10_last_attempt_decides_and_the_conflict_is_auditable, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a10r3   1b1f691: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c10_last_attempt_decides_and_the_conflict_is_auditable, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a11     865a55c: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a11r3   39ade73: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a12     62a5355: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a12r3   0a4c9b4: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a4      6a89076: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a4r3    127f475: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a8      cbd98b0: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a9      0ffa517: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a22r3   5a2714b: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a24     82b6673: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a27     5d0067f: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+a19     3b7fb57: c01_all_required_steps_skipped_memory_off, c01_all_required_steps_skipped_memory_on, c01_all_required_steps_skipped_survives_restart, c02_some_required_steps_skipped_blocks, c05_failure_then_replanning_skips_and_blocks, c06_http_500_valid_body_proposer_policy_is_overridden, c06_success_status_is_still_success, c09_in_doubt_mutation_is_never_success, c09_in_doubt_second_restart_stays_fenced, c14_restart_after_a_skip_stays_blocked, c15_multi_cycle_failure_skip_never_completes
+
+====================================================================================================
+APPENDIX - `pytest -ra` SHORT SUMMARY OF EVERY RUN (verbatim, long lines truncated)
+====================================================================================================
+
+####################################################################################################
+# main  77dad38  origin/main
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 8.66s
+
+####################################################################################################
+# mine  0b00b32  arena/851b650e-arion (PR #30)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+14 failed, 49 passed in 8.39s
+
+####################################################################################################
+# a6  0ba6b8e  arena/37d122c8-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+21 failed, 42 passed in 8.80s
+
+####################################################################################################
+# a6r3  baa315b  arena/37d122c8-arion (round 3, PR #31)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+17 failed, 46 passed in 8.97s
+
+####################################################################################################
+# a3  0dae803  arena/b359d664-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+14 failed, 49 passed in 9.38s
+
+####################################################################################################
+# a3r3  f10fda7  arena/b359d664-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+14 failed, 49 passed in 10.18s
+
+####################################################################################################
+# a10  f52539d  arena/b976ac2b-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event
+16 failed, 47 passed in 9.86s
+
+####################################################################################################
+# a10r3  1b1f691  arena/b976ac2b-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event
+16 failed, 47 passed in 9.30s
+
+####################################################################################################
+# a11  865a55c  arena/9ec54f5d-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+29 failed, 34 passed in 9.01s
+
+####################################################################################################
+# a11r3  39ade73  arena/9ec54f5d-arion (round 3, PR #29)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+29 failed, 34 passed in 9.23s
+
+####################################################################################################
+# a12  62a5355  arena/6e25153b-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.42s
+
+####################################################################################################
+# a12r3  0a4c9b4  arena/6e25153b-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.52s
+
+####################################################################################################
+# a4  6a89076  arena/774aeba4-arion (round 2.2)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.10s
+
+####################################################################################################
+# a4r3  127f475  arena/774aeba4-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.08s
+
+####################################################################################################
+# a8  cbd98b0  arena/0078b87a-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.92s
+
+####################################################################################################
+# a9  0ffa517  arena/39a8d010-arion (round 3, PR #28)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 11.25s
+
+####################################################################################################
+# a22r3  5a2714b  arena/c1c7c4b5-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 10.67s
+
+####################################################################################################
+# a24  82b6673  arena/ab1896cc-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 9.59s
+
+####################################################################################################
+# a27  5d0067f  arena/d5a28be7-arion (round 3)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 11.62s
+
+####################################################################################################
+# a19  3b7fb57  arena/10181e62-arion (round 2.2 audit)
+####################################################################################################
+=========================== short test summary info ============================
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+FAILED tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+FAILED tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]
+FAILED tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+FAILED tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+30 failed, 33 passed in 10.06s

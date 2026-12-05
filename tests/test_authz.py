@@ -209,6 +209,12 @@ def test_non_resource_capability_runs_without_boundary(sandbox, db_path):
         def execute(self, action, params):
             return {"time": "12:00:00"}
 
+        def observe_read(self, action, params, reported):
+            """Separate, read-only re-observation (Round 2.2): the engine never
+            accepts a read's own report as evidence; this re-derives the
+            observation for the requested resource and compares it."""
+            return reported == {"time": "12:00:00"}
+
     engine, task = _run_steps(
         sandbox, db_path,
         [_step(intent="time", capability="clock.now", action="now", scope="clock:read", params={})],

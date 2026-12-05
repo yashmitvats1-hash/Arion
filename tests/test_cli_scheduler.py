@@ -19,19 +19,20 @@ from arion.state.store import SQLiteStorage
 from arion.interfaces.cli import main as cli_main
 
 from tests.test_cross_goal_concurrency import (
-    _env,
-    _submit,
-    _task_for,
     SlowReadCapability,
     TwoStepPlanner,
+    _env,
     _read_step,
+    _sandbox,
+    _submit,
+    _task_for,
 )
 
 
 def _seed(tmp_path, db_name="cli.db"):
     """One completed goal run, producing durable registry rows."""
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
-               max_concurrency=2, read_cap=SlowReadCapability(sleep=0.01),
+               max_concurrency=2, read_cap=SlowReadCapability(_sandbox(tmp_path), sleep=0.01),
                db_name=db_name)
     g1 = _submit(env, "goal one")
     g2 = _submit(env, "goal two")

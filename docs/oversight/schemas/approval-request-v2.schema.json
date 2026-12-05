@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/approval-request-v2.json",
+  "title": "Arion approval request (v2)",
+  "description": "Durable record of one REQUIRE_APPROVAL pause, extended from arion/state/approvals.py. Existing fields keep their names and meanings; every v2 field is additive and has a default so legacy rows rehydrate. The payload itself is never stored here: only per-parameter digests, sizes and bounded previews.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "approval_id",
+    "task_id",
+    "step_index",
+    "capability",
+    "action",
+    "scope",
+    "risk",
+    "side_effects",
+    "summary",
+    "status",
+    "requester_actor",
+    "actor_chain",
+    "params_keys",
+    "fingerprint",
+    "created_at",
+    "updated_at"
+  ],
+  "properties": {
+    "approval_id": { "type": "string", "pattern": "^approval_[0-9a-f]{12}$" },
+    "task_id": { "type": "string" },
+    "step_index": { "type": "integer", "minimum": 0 },
+    "goal_id": { "type": ["string", "null"] },
+    "capability": { "type": "string" },
+    "action": { "type": "string" },
+    "scope": { "type": "string" },
+    "risk": { "enum": ["none", "low", "medium", "high"] },
+    "side_effects": { "enum": ["none", "read_only", "mutating", "irreversible"] },
+    "resource_kind": { "type": ["string", "null"], "description": "Primary role kind (ADR-061 invariant 16)." },
+    "resource": { "type": ["string", "null"], "description": "Primary role display value." },
+    "summary": { "type": "string", "maxLength": 300 },
+    "status": {
+      "enum": ["pending", "approved", "denied", "expired", "revoked", "cancelled", "superseded", "consumed"]
+    },
+    "requester_actor": { "type": "string" },
+    "actor_chain": { "type": "array", "items": { "type": "string" } },
+    "params_keys": { "type": "array", "items": { "type": "string" }, "description": "Parameter NAMES only (v1 field, retained)." },
+    "fingerprint": {
+      "type": "object",
+      "description": "Canonical authorization fingerprint. v1 records have no fingerprint_version and are never matched by a v2 request."
+    },
+    "decision_actor": { "type": ["string", "null"] },
+    "decided_at": { "type": ["string", "null"], "format": "date-time" },
+    "expired_at": { "type": ["string", "null"], "format": "date-time" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+
+    "fingerprint_version": { "type": "integer", "enum": [1, 2], "default": 1 },
+    "fingerprint_digest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "sha256 over the canonical fingerprint JSON. What a decision must echo."
+    },
+    "payload_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "payload_manifest": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type", "bytes", "digest", "bound", "preview_mode"],
+        "properties": {
+          "name": { "type": "string" },
+          "type": { "type": "string" },
+          "bytes": { "type": "integer", "minimum": 0 },
+          "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "bound": { "type": "boolean" },
+          "preview_mode": { "enum": ["digest_only", "prefix", "full"] },
+          "preview": { "type": "string", "maxLength": 4096 }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "default": [],
+      "description": "Ordered role view (ADR-063 D2). Closes the deferred human-surface gap: the operator sees every role the approval binds.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "resource_kind", "resource", "resource_fingerprint", "resource_redacted"],
+        "properties": {
+          "role": { "type": "string" },
+          "resource_kind": { "type": "string" },
+          "resource": { "type": ["string", "null"] },
+          "resource_fingerprint": { "type": ["string", "null"] },
+          "resource_redacted": { "type": "boolean" }
+        }
+      }
+    },
+    "brief": {
+      "type": ["object", "null"],
+      "description": "The action brief as rendered at request time (action-brief-v1). Stored so that the audit can show exactly what the human was asked."
+    },
+    "brief_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time", "description": "created_at + approvals.ttl_seconds. Always set for v2." },
+    "policy_version": { "type": ["integer", "null"], "minimum": 1 },
+    "policy_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "grant_ineligible": { "type": "boolean", "default": false, "description": "True when no grant could convert this request to allow: grants are disabled at this level, the target is sensitive, the action is irreversible, or an uncertainty signal is active." },
+    "confirm": { "enum": ["none", "typed_resource"], "default": "none" },
+
+    "decision_channel": { "type": ["string", "null"], "enum": ["cli", "api", "ui", null] },
+    "decision_reason": { "type": ["string", "null"], "maxLength": 500 },
+    "decision_fingerprint_digest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "The digest the human echoed. Equal to fingerprint_digest at decision time; recorded so a mismatch is provable."
+    },
+    "consumed_at": { "type": ["string", "null"], "format": "date-time" },
+    "consumed_fingerprint_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "revoked_at": { "type": ["string", "null"], "format": "date-time" },
+    "revoked_by": { "type": ["string", "null"] },
+    "revoke_reason": { "type": ["string", "null"], "maxLength": 500 },
+    "superseded_by": { "type": ["string", "null"] },
+    "suspended_by_control": { "type": ["string", "null"], "description": "control_command id that paused this request's scope. While set, the TTL clock is stopped." },
+    "close_reason": { "type": ["string", "null"], "maxLength": 200, "description": "Machine-readable reason for a non-decision terminal state: ttl_expired, grace_expired, operator_stop, policy_changed, fingerprint_version_upgrade, replaced_by_fresh_request." }
+  }
+}

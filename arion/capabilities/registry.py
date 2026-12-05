@@ -36,6 +36,18 @@ class CapabilityDeclarationError(ValueError):
     """
 
 
+# --- closed policy vocabularies (ADR-062 D2) -------------------------------
+#
+# These are the ONLY values the authorization and containment readers can
+# decide on. They are spelled out here rather than read back out of
+# ResourcePolicy because the taxonomy is a property of the DECLARATION
+# contract, not of one policy instance: a policy can deny a risk level or
+# require approval for it, but it can never invent a new level or make an
+# unknown one mean something.
+RISK_LEVELS: frozenset[str] = frozenset({"none", "low", "medium", "high"})
+SIDE_EFFECTS: frozenset[str] = frozenset({"none", "read_only", "mutating", "irreversible"})
+
+
 @dataclass(frozen=True)
 class ResourceRole:
     """One named resource slot of an action (ADR-061 D1).
@@ -66,6 +78,40 @@ class ResourceDeclarationError(ValueError):
     """
 
 
+class _Undeclared:
+    """Sentinel: the author passed NO value for a crash-relevant declaration.
+
+    It must be distinguishable from an explicit ``None``: an explicit ``None``
+    is a malformed declaration and is refused at registration (closed
+    taxonomy, F11), while an omitted value is an UNDECLARED property - the
+    spec keeps a permissive resolved value for the existing readers and
+    remembers that nobody declared it, so an interrupted attempt is fenced
+    instead of replayed.
+    """
+
+    _instance: "_Undeclared | None" = None
+
+    def __new__(cls) -> "_Undeclared":
+        if cls._instance is None:
+            cls._instance = super().__new__(cls)
+        return cls._instance
+
+    def __repr__(self) -> str:  # pragma: no cover - diagnostics only
+        return "<undeclared>"
+
+    def __copy__(self) -> "_Undeclared":
+        return self
+
+    def __deepcopy__(self, memo) -> "_Undeclared":
+        return self
+
+    def __reduce__(self):
+        return (_Undeclared, ())
+
+
+UNDECLARED = _Undeclared()
+
+
 @dataclass
 class ActionSpec:
     """Declarative metadata for one capability action (ADR-009).
@@ -78,6 +124,17 @@ class ActionSpec:
     - reversible / idempotent / retry_safe: execution-semantics metadata
       (ADR-010). retry_safe=False means a failure must NOT be automatically
       retried (the operation may have partially applied).
+
+      Omitting `side_effects`, `idempotent` or `retry_safe` leaves that
+      property UNDECLARED. An undeclared property keeps its permissive
+      default for every existing reader, but the spec remembers that nobody
+      declared it (`*_declared` below). Passing `None` explicitly is NOT the
+      same thing: it is a value outside the closed taxonomy and is refused at
+      registration (F11). A crash leaves the outcome of an
+      in-flight invocation unknown, and repeating it is then a guess: only an
+      action whose author EXPLICITLY declared it retry-safe, idempotent and
+      effect-free may be re-dispatched after a crash (`replay_declared`).
+      Undeclared is unknown, and unknown is fenced, never replayed.
     - resource_kind / resource_param: if the action targets a resource, the
       kind ("filesystem:path", future "url", "queue:name", ...) and the params
       key that holds the resource identifier. The policy requires an explicit
@@ -115,22 +172,49 @@ class ActionSpec:
     required_scope: str
     params: dict[str, Any] = field(default_factory=dict)
     risk: str = "low"
-    side_effects: str = "read_only"
+    # `None` = undeclared (see the class docstring). Resolved in
+    # __post_init__ so no reader ever observes `None`.
+    # Omitting one of these three leaves the property UNDECLARED (the
+    # sentinel); passing None explicitly is malformed and refused at
+    # registration.
+    side_effects: Any = UNDECLARED
     reversible: bool = True
-    idempotent: bool = True
-    retry_safe: bool = True
+    idempotent: Any = UNDECLARED
+    retry_safe: Any = UNDECLARED
     resource_kind: str | None = None
     resource_param: str | None = None
     param_schema: dict[str, dict[str, Any]] | None = None
     default_verification: dict[str, Any] | None = None
     security_relevant_params: list[str] = field(default_factory=list)
     resources: list[ResourceRole] = field(default_factory=list)
+    # The verification policies this capability's AUTHOR explicitly declares
+    # authoritative evidence of this action's EFFECT. A mutation verified by
+    # anything else - a shape-only policy, or a self-report the author has not
+    # declared trusted - is UNVERIFIABLE, because a non-empty response is not
+    # proof that the effect happened. Capability metadata (trusted code),
+    # never something a plan or a model can set.
+    trusted_verification: tuple[str, ...] = ()
+    # Provenance of the three crash-relevant declarations. Not constructor
+    # arguments: they are derived from whether the author passed a value.
+    side_effects_declared: bool = field(init=False, default=False, compare=False, repr=False)
+    idempotent_declared: bool = field(init=False, default=False, compare=False, repr=False)
+    retry_safe_declared: bool = field(init=False, default=False, compare=False, repr=False)
 
     def __post_init__(self) -> None:
-        """Normalize the two spellings into exactly one representation.
+        """Resolve undeclared semantics, then normalize the resource spellings.
 
         ADR-061 D1/D9 (invariants 1, 21). Fail closed on ambiguity (D2).
         """
+        self.side_effects_declared = self.side_effects is not UNDECLARED
+        self.idempotent_declared = self.idempotent is not UNDECLARED
+        self.retry_safe_declared = self.retry_safe is not UNDECLARED
+        if self.side_effects is UNDECLARED:
+            self.side_effects = "read_only"
+        if self.idempotent is UNDECLARED:
+            self.idempotent = True
+        if self.retry_safe is UNDECLARED:
+            self.retry_safe = True
+
         singular = self.resource_kind is not None or self.resource_param is not None
 
         if singular and self.resources:
@@ -192,6 +276,26 @@ class ActionSpec:
                     f"({sorted(self.param_schema)})"
                 )
 
+    @property
+    def replay_declared(self) -> bool:
+        """True when an INTERRUPTED attempt of this action may be re-dispatched.
+
+        A process that died mid-invocation leaves the outcome unknown. Repeating
+        the invocation can duplicate an external effect unless the action is
+        provably effect-free and repeatable, so all three declarations must be
+        explicit and permissive: `retry_safe=True`, `idempotent=True` and
+        `side_effects` in {none, read_only}. A permissive value that came from
+        a default is not a declaration.
+        """
+        return bool(
+            self.retry_safe_declared
+            and self.idempotent_declared
+            and self.side_effects_declared
+            and self.retry_safe
+            and self.idempotent
+            and self.side_effects in ("none", "read_only")
+        )
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "name": self.name,
@@ -211,6 +315,7 @@ class ActionSpec:
             # Additive (ADR-061 D9): existing readers ignore the new key, and
             # the singular keys above still carry the primary role.
             "resources": [r.to_dict() for r in self.resources],
+            "trusted_verification": list(self.trusted_verification),
         }
 
 
@@ -224,6 +329,71 @@ class Capability(Protocol):
     def execute(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
         """Execute an action with the given params, returning a structured observation."""
         ...
+
+
+class ActionDeclarationError(CapabilityDeclarationError):
+    """Raised when an ActionSpec carries a value outside a CLOSED taxonomy.
+
+    ADR-062 D2: the policy vocabulary is closed. A risk or side-effect value
+    outside it is not a default and not a new level - it is a declaration the
+    authorization and containment readers cannot decide, so it is refused.
+    """
+
+
+def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+    """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+
+    The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+    by exact membership, and containment (mutation lock, durable mutation
+    intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+    ``is_mutating``. An unknown value therefore falls through every gate:
+    ``risk="critical"`` matches neither set and executes with no approval, and
+    ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+    no mutation lock. Both were reproduced (issue #22 F11).
+
+    Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+    with an unknown value never becomes visible to authorization, planning,
+    containment or the CLI. Use ``validate_action_declaration`` directly for
+    an ActionSpec that is constructed outside a registry.
+    """
+    if not isinstance(spec, ActionSpec):
+        return  # the caller's own isinstance check reports this
+
+    where = f"action {spec.name!r}"
+    if capability is not None:
+        where = f"capability {capability!r} {where}"
+
+    if spec.risk not in RISK_LEVELS:
+        raise ActionDeclarationError(
+            f"{where} declares risk={spec.risk!r}, which is outside the closed "
+            f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+            f"membership in risk_deny/risk_approve, so an unknown level would "
+            f"match neither and run with no decision (ADR-062 D2)."
+        )
+    if spec.side_effects not in SIDE_EFFECTS:
+        raise ActionDeclarationError(
+            f"{where} declares side_effects={spec.side_effects!r}, which is "
+            f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+            f"Containment reads this value through is_mutating(), so an unknown "
+            f"value would skip the mutation lock and the durable mutation "
+            f"intent (ADR-062 D2)."
+        )
+    if not isinstance(spec.reversible, bool):
+        raise ActionDeclarationError(
+            f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+            f"read as truthy by every gate that tests it (ADR-062 D2)."
+        )
+    if not isinstance(spec.idempotent, bool):
+        raise ActionDeclarationError(
+            f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+            f"read as truthy by every gate that tests it (ADR-062 D2)."
+        )
+    if not isinstance(spec.retry_safe, bool):
+        raise ActionDeclarationError(
+            f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+            f"read as truthy by every gate that tests it, so a partial effect "
+            f"could be retried (ADR-062 D2)."
+        )
 
 
 def validate_capability_declaration(capability: Any) -> None:
@@ -325,6 +495,9 @@ def validate_capability_declaration(capability: Any) -> None:
                 f"source of truth and an action without one cannot be decided "
                 f"(fail closed)"
             )
+        # ADR-062 D2: the policy vocabulary is closed - an unknown risk or
+        # side-effect value is refused before the capability becomes visible.
+        validate_action_declaration(action, capability=name)
 
 
 class CapabilityRegistry:
@@ -385,6 +558,18 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
     "schema_keys",
     "write_verified",
     "append_verified",
+    "http_status_ok",
+})
+
+# Policies that encode a SUCCESS CONDITION of the action's effect, not just
+# the shape of its result.  A registry default in this set outranks whatever a
+# plan proposed - for READ-ONLY actions too (issue #22 F04): shape-only
+# verification ("status" and "body" keys are present) would accept an HTTP 500
+# as a successful fetch.
+SEMANTIC_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "write_verified",
+    "append_verified",
+    "http_status_ok",
 })
 
 # The historical rehydration default (`PlanStep.from_dict`). Retained for
@@ -392,10 +577,44 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
 # actually omits verification, so this is defensive rather than load-bearing.
 HISTORICAL_DEFAULT_POLICY = "non_empty"
 
+# What a step with NO declared evidence resolves to (Round 2.2). It is NOT a
+# verification policy and deliberately NOT a member of
+# KNOWN_VERIFICATION_POLICIES: a plan can never request it for a mutating
+# action, and `_verify` reports UNVERIFIABLE - never success - for it. The
+# historical `non_empty` fallback made "the capability returned something"
+# indistinguishable from "the requested outcome was established".
+NO_EVIDENCE_POLICY = "unverifiable"
+
 
 def is_mutating(spec: ActionSpec) -> bool:
-    """Whether an action changes the world (ADR-006 side-effect taxonomy)."""
+    """Whether an action changes the world (ADR-006 side-effect taxonomy).
+
+    Fail closed: the registry only admits ``side_effects`` values from
+    ``SIDE_EFFECTS`` (ADR-062 D2), so the membership test below is exhaustive
+    for any registered action. An ActionSpec built OUTSIDE a registry is not
+    covered by that guarantee, so an unknown value is treated as mutating
+    rather than silently as read-only.
+    """
+    if spec.side_effects not in SIDE_EFFECTS:
+        return True
     return spec.side_effects in ("mutating", "irreversible")
+
+
+def policy_is_usable(policy: Any, args: Any) -> bool:
+    """Whether a declared verification policy actually states a requirement.
+
+    ``schema_keys`` with an empty or malformed ``keys`` list checks NOTHING:
+    the verifier would compute ``missing == []`` and pass every observation,
+    including an error-shaped one. Such a declaration is not a verification
+    policy and is never treated as one (Round 3, R21-C07).
+    """
+    if not isinstance(policy, str) or not policy:
+        return False
+    if policy == "schema_keys":
+        keys = args.get("keys") if isinstance(args, dict) else None
+        return (isinstance(keys, list) and bool(keys)
+                and all(isinstance(k, str) and k for k in keys))
+    return True
 
 
 class VerificationResolutionError(CapabilityError):
@@ -444,26 +663,44 @@ def resolve_verification_policy(
     req_args = dict(getattr(requested, "args", {}) or {}) if requested is not None else {}
     req_missing = not isinstance(req_policy, str) or not req_policy
 
+    if default_policy in SEMANTIC_VERIFICATION_POLICIES:
+        # F04: a semantic success condition declared by the registry cannot be
+        # weakened - or replaced - by a plan, for read-only actions as well.
+        # `schema_keys` on an HTTP result only proves the response was
+        # parsed, not that the fetch succeeded.
+        return default_policy, default_args, "registry"
+
     if not is_mutating(spec):
-        # Read-only: the historical model is untouched. An unknown policy is
-        # left in place so `_verify` fails it closed at execution time.
+        # Read-only. An unknown policy is left in place so `_verify` fails it
+        # closed at execution time. A step that declares NO evidence at all
+        # (neither the plan nor the registry) resolves to NO_EVIDENCE_POLICY:
+        # it may still execute, but its outcome can only be UNVERIFIABLE.
         if req_missing:
             if default_policy is not None:
                 return default_policy, default_args, "registry"
-            return HISTORICAL_DEFAULT_POLICY, {}, "historical_default"
+            return NO_EVIDENCE_POLICY, {}, "no_evidence"
         return req_policy, req_args, "explicit"
 
     # Mutating from here on (ADR-060 D4/D5).
     if default_policy is not None:
+        if not policy_is_usable(default_policy, default_args):
+            raise VerificationResolutionError(
+                f"mutating action {spec.name!r} declares an unusable "
+                f"default_verification ({default_policy!r} with no usable key); "
+                "refusing to execute a mutation under a requirement that checks "
+                "nothing (fail closed)"
+            )
         return default_policy, default_args, "registry"
-    if not req_missing and req_policy in KNOWN_VERIFICATION_POLICIES:
+    if (not req_missing and req_policy in KNOWN_VERIFICATION_POLICIES
+            and policy_is_usable(req_policy, req_args)):
         return req_policy, req_args, "explicit"
 
-    reason = (
-        "carries no verification policy"
-        if req_missing
-        else f"requests unknown verification policy {req_policy!r}"
-    )
+    if req_missing:
+        reason = "carries no verification policy"
+    elif req_policy in KNOWN_VERIFICATION_POLICIES:
+        reason = f"requests an unusable verification policy {req_policy!r}"
+    else:
+        reason = f"requests unknown verification policy {req_policy!r}"
     raise VerificationResolutionError(
         f"mutating action {spec.name!r} {reason} and its ActionSpec declares no "
         f"default_verification; refusing to execute a mutation under "

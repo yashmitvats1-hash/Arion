@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/attention-item-v1.json",
+  "title": "Arion attention item (v1)",
+  "description": "A durable record that something needs a human. It is a state, not a message: it can be listed, deduplicated, escalated, acknowledged and resolved, and an unacknowledged urgent item can pause its goal. Title, summary, facts and effect are system-generated from fixed templates and engine facts; they never contain model text, payload content or unsanitized error text. Creating an item is a required sink: if the row cannot be written, the step that produced it fails closed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "item_id",
+    "kind",
+    "severity",
+    "status",
+    "title",
+    "summary",
+    "facts",
+    "effect",
+    "required_action",
+    "evidence_event_ids",
+    "created_at",
+    "first_seen_at",
+    "last_seen_at",
+    "occurrences",
+    "dedupe_key",
+    "pauses_goal"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "item_id": { "type": "string", "pattern": "^att_[0-9a-f]{12}$" },
+    "kind": {
+      "enum": [
+        "approval_required",
+        "error",
+        "uncertainty",
+        "policy_violation",
+        "control",
+        "recovery",
+        "budget",
+        "oversight_quality",
+        "schedule",
+        "digest"
+      ]
+    },
+    "severity": {
+      "enum": ["info", "attention", "urgent"],
+      "description": "info: inbox and digest only. attention: one push plus one escalation. urgent: immediate push, escalation at the configured delay and twice that, and the goal is paused until acknowledged."
+    },
+    "status": { "enum": ["open", "acknowledged", "resolved"] },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "facts": {
+      "type": "array",
+      "maxItems": 20,
+      "items": { "type": "string", "maxLength": 300 },
+      "description": "Bounded statements of fact, each from an engine-observed value. Digests and sizes may appear; payload bytes may not."
+    },
+    "effect": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "What the system already did: 'grants suspended for this goal', 'goal paused', 'nothing executed'."
+    },
+    "required_action": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "What a human can do, stated neutrally, with the command or endpoint. May be 'none; informational'. An approval item shows the approve and deny commands with equal weight, or neither."
+    },
+    "evidence_event_ids": { "type": "array", "items": { "type": "string" } },
+    "goal_id": { "type": ["string", "null"] },
+    "task_id": { "type": ["string", "null"] },
+    "step_index": { "type": ["integer", "null"], "minimum": 0 },
+    "approval_id": { "type": ["string", "null"] },
+    "created_at": { "type": "string", "format": "date-time" },
+    "first_seen_at": { "type": "string", "format": "date-time" },
+    "last_seen_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "occurrences": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "A repeat of the same condition increments this and updates last_seen_at; it does not create a second item or a second notification."
+    },
+    "dedupe_key": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "sha256('arion-attention-v1\\0' + cpe([kind, goal_id, task_id, step_index, approval_id])), where cpe is the canonical parameter encoding of docs/oversight/04 section 3.3 and absent values are null."
+    },
+    "pauses_goal": { "type": "boolean" },
+    "acknowledged_by": { "type": ["string", "null"], "pattern": "^user:[A-Za-z0-9._-]{1,63}$" },
+    "acknowledged_at": { "type": ["string", "null"], "format": "date-time" },
+    "resolved_at": { "type": ["string", "null"], "format": "date-time" },
+    "resolution_reason": { "type": ["string", "null"], "maxLength": 200 },
+    "escalated_at": { "type": ["string", "null"], "format": "date-time" },
+    "escalation_level": { "type": "integer", "minimum": 0, "default": 0 },
+    "channel_deliveries": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channel", "status", "attempts"],
+        "properties": {
+          "channel": { "enum": ["inbox", "webhook"] },
+          "status": { "enum": ["pending", "delivered", "failed", "skipped"] },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "last_attempt_at": { "type": ["string", "null"], "format": "date-time" },
+          "delivered_at": { "type": ["string", "null"], "format": "date-time" },
+          "delivery_id": { "type": ["string", "null"] },
+          "error": { "type": ["string", "null"], "maxLength": 300, "description": "Sanitized error text only." }
+        }
+      }
+    },
+    "policy_version": { "type": ["integer", "null"], "minimum": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "acknowledged" } } },
+      "then": { "required": ["acknowledged_by", "acknowledged_at"] }
+    },
+    {
+      "if": { "properties": { "status": { "const": "resolved" } } },
+      "then": { "required": ["resolved_at"] }
+    },
+    {
+      "if": { "properties": { "severity": { "const": "urgent" } } },
+      "then": { "properties": { "pauses_goal": { "const": true } } }
+    }
+  ]
+}

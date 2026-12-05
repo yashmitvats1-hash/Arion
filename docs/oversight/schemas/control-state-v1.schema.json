@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/control-state-v1.json",
+  "title": "Arion control state (v1)",
+  "description": "The durable state a human's control commands produce, and the state every engine process reads at its control gate. It lives in arion_data/control.db, which engine processes open read-only. A process treats any of halt.active, sentinel.present or an unreadable store as halted. state_digest = sha256('arion-control-state-v1\\0' + canonical_json(state without state_digest)).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "generation",
+    "installation",
+    "goals",
+    "tasks",
+    "state_digest"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "generation": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Incremented on every accepted command. A command carries expected_generation; a mismatch is rejected with control_state_changed."
+    },
+    "installation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["state", "since", "halt", "sentinel", "lease"],
+      "properties": {
+        "state": { "enum": ["running", "paused", "stopped", "halted"] },
+        "since": { "type": "string", "format": "date-time" },
+        "by": { "type": ["string", "null"] },
+        "reason": { "type": ["string", "null"], "maxLength": 500 },
+        "command_id": { "type": ["string", "null"] },
+        "halt": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["active"],
+          "properties": {
+            "active": { "type": "boolean" },
+            "set_at": { "type": ["string", "null"], "format": "date-time" },
+            "set_by": { "type": ["string", "null"] },
+            "reason": { "type": ["string", "null"], "maxLength": 500 },
+            "command_id": { "type": ["string", "null"] },
+            "cleared_at": { "type": ["string", "null"], "format": "date-time" },
+            "cleared_by": { "type": ["string", "null"] },
+            "clear_reason": { "type": ["string", "null"], "maxLength": 500 }
+          }
+        },
+        "sentinel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "present"],
+          "properties": {
+            "path": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "present": {
+              "type": "boolean",
+              "description": "Presence of the file is the signal; its content is an optional note. The sentinel wins over the flag in both directions."
+            },
+            "observed_at": { "type": ["string", "null"], "format": "date-time" },
+            "note": { "type": ["string", "null"], "maxLength": 500 }
+          }
+        },
+        "lease": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "lease_seconds": { "type": ["integer", "null"], "minimum": 60, "maximum": 604800 },
+            "expires_at": { "type": ["string", "null"], "format": "date-time" },
+            "last_renewed_at": { "type": ["string", "null"], "format": "date-time" },
+            "last_renewed_by": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["goal_id", "state", "since"],
+        "properties": {
+          "goal_id": { "type": "string" },
+          "state": {
+            "enum": ["active", "paused", "stopped"],
+            "description": "A goal stop maps onto the existing terminal CANCELLED goal state; this field records the control-plane view and the reason."
+          },
+          "since": { "type": "string", "format": "date-time" },
+          "by": { "type": ["string", "null"] },
+          "reason": { "type": ["string", "null"], "maxLength": 500 },
+          "command_id": { "type": ["string", "null"] },
+          "pending_approvals": { "type": "integer", "minimum": 0 },
+          "suspended_approval_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Requests whose TTL and grace clocks are stopped because the scope is paused."
+          },
+          "paused_by_attention": { "type": ["string", "null"], "description": "item_id of the unacknowledged attention item that paused this goal." }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["task_id", "state", "since"],
+        "properties": {
+          "task_id": { "type": "string" },
+          "goal_id": { "type": ["string", "null"] },
+          "state": { "enum": ["running", "paused", "stopped"] },
+          "since": { "type": "string", "format": "date-time" },
+          "by": { "type": ["string", "null"] },
+          "reason": { "type": ["string", "null"], "maxLength": 500 },
+          "command_id": { "type": ["string", "null"] }
+        }
+      },
+      "description": "Task-level control state lives here rather than in TaskStatus: the task state machine is unchanged."
+    },
+    "policy_version": { "type": ["integer", "null"], "minimum": 1 },
+    "policy_digest": { "type": ["string", "null"], "pattern": "^sha256:[0-9a-f]{64}$" },
+    "state_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "installation": { "properties": { "state": { "const": "halted" } } } } },
+      "then": { "properties": { "installation": { "properties": { "halt": { "properties": { "active": { "const": true } } } } } } }
+    }
+  ]
+}
