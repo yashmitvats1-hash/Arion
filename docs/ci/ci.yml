@@ -40,6 +40,11 @@ on:
         required: false
         default: false
         type: boolean
+      strict_skips:
+        description: "Drop legacy [NOTSET] and test_escape_via_symlink_blocked allowlist entries (allow live-provider smoke test only)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -95,10 +100,25 @@ jobs:
           # Verify import from /tmp so subprocesses do not rely on repo-root cwd.
           (cd /tmp && python -c 'import arion; print("arion:", arion.__file__)')
 
-      - name: Enforce Linux / Python 3.11 platform & dependency contract
+      - name: Enforce Linux / Python 3.11 platform, import fingerprint & dependency contract
         run: |
           set -eu
-          python scripts/ci_platform_guard.py --lockfile requirements-dev.lock
+          python scripts/ci_platform_guard.py \
+            --lockfile requirements-dev.lock \
+            --json-out ci-import-fingerprint.json
+
+      - name: Verify F10 subprocess crash reachability (no false-green import error)
+        env:
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+        run: |
+          set -eu
+          fix_flag=""
+          if [ "$RELEASE_GATE" = "1" ]; then
+            fix_flag="--require-fixed"
+          fi
+          python scripts/ci_verify_subprocess_gates.py \
+            --json-out ci-f10-subprocess-probe.json \
+            $fix_flag
 
       - name: Hostile-input negative boundary controls
         run: |
@@ -117,13 +137,21 @@ jobs:
           python scripts/ci_run_focused_suites.py --junitxml=pytest-focused.xml $extra
 
       - name: Verify focused-suite skip allowlist & record defect summary
+        env:
+          STRICT_SKIPS: ${{ inputs.strict_skips == true && '1' || '0' }}
         run: |
           set -eu
-          python scripts/ci_check_junit_gates.py pytest-focused.xml \
-            --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
-            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
-            --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
-            --json-out ci-gate-report-focused.json
+          if [ "$STRICT_SKIPS" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-focused.xml \
+              --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+              --json-out ci-gate-report-focused.json
+          else
+            python scripts/ci_check_junit_gates.py pytest-focused.xml \
+              --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+              --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
+              --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+              --json-out ci-gate-report-focused.json
+          fi
 
       - name: Full test suite (pytest -ra)
         run: |
@@ -134,30 +162,40 @@ jobs:
         # Explicitly allows ONLY exact node IDs (zero wildcards so F05/F06 or
         # any other Issue #18 probe can NEVER silently skip):
         #   1. Live-provider smoke test (no external credentials on CI).
-        #   2. Empty UNFIXED_GATES harness placeholder (`[NOTSET]`) on branches
-        #      where all 12 Issue #18 defects have been promoted to FIXED_GATES.
-        #   3. Known baseline fixture-collision bug in test_capabilities.py:53
-        #      (remove this allow entry once test_capabilities.py is fixed;
-        #      symlink read containment is actively verified by
-        #      tests/test_ci_reproducibility_contract.py).
+        #   2. (Unless strict_skips=true) Empty UNFIXED_GATES harness placeholder
+        #      (`[NOTSET]`) on branches where all 12 Issue #18 defects have been
+        #      promoted to FIXED_GATES.
+        #   3. (Unless strict_skips=true) Known baseline fixture-collision bug in
+        #      test_capabilities.py:53 (symlink read containment is actively
+        #      verified by tests/test_ci_reproducibility_contract.py).
         env:
           RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+          STRICT_SKIPS: ${{ inputs.strict_skips == true && '1' || '0' }}
         run: |
           set -eu
           gate_flag=""
           if [ "$RELEASE_GATE" = "1" ]; then
             gate_flag="--fail-on-xfail"
           fi
-          python scripts/ci_check_junit_gates.py pytest-full.xml \
-            --label "Full Suite (ubuntu-24.04, Python 3.11)" \
-            --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
-            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
-            --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
-            --json-out ci-gate-report-full.json \
-            --github-annotations \
-            $gate_flag
+          if [ "$STRICT_SKIPS" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite (ubuntu-24.04, Python 3.11)" \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations \
+              $gate_flag
+          else
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite (ubuntu-24.04, Python 3.11)" \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
+              --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations \
+              $gate_flag
+          fi
 
-      - name: Upload JUnit XML and defect-gate reports
+      - name: Upload JUnit XML, import fingerprint, F10 probe & defect-gate reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -165,6 +203,8 @@ jobs:
           path: |
             pytest-focused.xml
             pytest-full.xml
+            ci-import-fingerprint.json
+            ci-f10-subprocess-probe.json
             ci-gate-report-focused.json
             ci-gate-report-full.json
           if-no-files-found: warn

@@ -13,6 +13,8 @@ venv/
 htmlcov/
 pytest-*.xml
 ci-gate-report*.json
+ci-import-fingerprint*.json
+ci-f10-subprocess-probe*.json
 
 # Runtime data (SQLite DB + event logs)
 arion_data/

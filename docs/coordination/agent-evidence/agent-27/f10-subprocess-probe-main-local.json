@@ -1,0 +1,21 @@
+{
+  "arion_file": "/home/user/Arion/arion/__init__.py",
+  "commit_sha": "7fb619f26d1682bd66f52f76160390e5638d44c9",
+  "crash_signal_present": true,
+  "errors": [],
+  "exit_code": 0,
+  "gate": "F10-crash-append-subprocess",
+  "probe_result": {
+    "after_crash": "BASEA",
+    "after_restart": "BASEAA",
+    "append_attempts_total": 2,
+    "child_returncode": 86,
+    "goal_status": "completed",
+    "recovery_records": 0,
+    "reproduced": true,
+    "resumed_task_status": "completed",
+    "task_status": "completed"
+  },
+  "require_fixed": false,
+  "status": "CHILD_CRASH_VERIFIED_DEFECT_REPRODUCED"
+}

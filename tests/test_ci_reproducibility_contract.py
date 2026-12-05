@@ -41,6 +41,7 @@ from arion.state.store import SQLiteStorage
 from scripts import ci_check_junit_gates as junit_gates
 from scripts import ci_platform_guard as platform_guard
 from scripts import ci_run_focused_suites as focused_suites
+from scripts import ci_verify_subprocess_gates as subprocess_gates
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 LOCKFILE = REPO_ROOT / "requirements-dev.lock"
@@ -136,6 +137,43 @@ def test_platform_guard_passes_on_supported_linux_311():
     assert facts["symlinks_supported"] is True
     assert facts["sqlite_journal_mode"] == "wal"
     assert int(facts["sqlite_synchronous"]) >= 2
+    fp = facts["import_fingerprint"]
+    assert isinstance(fp, dict)
+    assert "arion/__init__.py" in fp["anchor_sha256"]
+    assert len(fp["anchor_sha256"]["arion/__init__.py"]) == 64
+
+
+def test_f10_subprocess_evaluator_rejects_false_green_import_failure():
+    # Exact false-green shape: child crashed with rc=1 (ModuleNotFoundError)
+    # and probe returned {"reproduced": False}. Evaluator MUST exit 1.
+    rc, status, errs = subprocess_gates.evaluate_f10_result(
+        {"reproduced": False, "child_returncode": 1, "child_stderr": "ModuleNotFoundError: No module named 'arion'"},
+        crash_signal_present=False,
+        require_fixed=True,
+    )
+    assert rc == 1
+    assert status == "SETUP_OR_IMPORT_FAILURE"
+    assert len(errs) == 2
+
+    # Missing crash signal even with rc=86 must still fail closed (rc=1)
+    rc_nosig, status_nosig, _ = subprocess_gates.evaluate_f10_result(
+        {"reproduced": False, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEA"},
+        crash_signal_present=False,
+    )
+    assert rc_nosig == 1
+    assert status_nosig == "SETUP_OR_IMPORT_FAILURE"
+
+    # Genuine crash rc=86 with reproduced=True: 0 in audit mode, 2 in --require-fixed mode
+    repro = {"reproduced": True, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEAA"}
+    assert subprocess_gates.evaluate_f10_result(repro, crash_signal_present=True, require_fixed=False)[0] == 0
+    assert subprocess_gates.evaluate_f10_result(repro, crash_signal_present=True, require_fixed=True)[0] == 2
+
+    # Genuine crash rc=86 with reproduced=False and intact external state: 0 in both modes
+    fixed = {"reproduced": False, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEA"}
+    rc_ok, status_ok, errs_ok = subprocess_gates.evaluate_f10_result(
+        fixed, crash_signal_present=True, require_fixed=True
+    )
+    assert (rc_ok, status_ok, errs_ok) == (0, "CHILD_CRASH_VERIFIED_FIXED", [])
 
 
 @pytest.mark.parametrize(
@@ -366,6 +404,10 @@ def test_ci_workflow_security_and_reproducibility_invariants():
     assert "--no-build-isolation" in non_comment
     assert "requirements-dev.lock" in non_comment
     assert "ci_platform_guard.py" in non_comment
+    assert "ci_verify_subprocess_gates.py" in non_comment
+    assert "ci-import-fingerprint.json" in non_comment
+    assert "ci-f10-subprocess-probe.json" in non_comment
+    assert "strict_skips" in non_comment
     assert "ci_check_junit_gates.py" in non_comment
     assert "--fail-on-xfail" in non_comment
     assert 'python-version: "3.11"' in non_comment

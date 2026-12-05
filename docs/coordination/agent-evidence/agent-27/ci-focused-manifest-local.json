@@ -4,7 +4,7 @@
   "present_candidate_count": 1,
   "absent_candidate_count": 33,
   "present_optional_port_count": 0,
-  "absent_optional_port_count": 6,
+  "absent_optional_port_count": 8,
   "missing_required": [],
   "selected": [
     "tests/test_authz.py",
@@ -85,6 +85,8 @@
   "absent_optional_port": [
     "tests/test_r22_c08_interrupted_steps.py",
     "tests/test_memory_legacy_revalidation.py",
+    "tests/test_r3_g03_denial_provenance.py",
+    "tests/test_r3_g04_goal_terminal_on_refused_work.py",
     "tests/test_round2_outcome_truth.py",
     "tests/test_round2_retrieval_provenance.py",
     "tests/test_round2_strategy_outcome_achievement.py",

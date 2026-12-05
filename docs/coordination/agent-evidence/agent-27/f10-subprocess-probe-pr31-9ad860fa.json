@@ -1,0 +1,21 @@
+{
+  "arion_file": "/tmp/a27-pr31/arion/__init__.py",
+  "commit_sha": "9ad860fa1b02ddf68c517257c70806ffd1d8d8e7",
+  "crash_signal_present": true,
+  "errors": [],
+  "exit_code": 0,
+  "gate": "F10-crash-append-subprocess",
+  "probe_result": {
+    "after_crash": "BASEA",
+    "after_restart": "BASEA",
+    "append_attempts_total": 1,
+    "child_returncode": 86,
+    "goal_status": "blocked",
+    "recovery_records": 1,
+    "reproduced": false,
+    "resumed_task_status": "failed",
+    "task_status": "failed"
+  },
+  "require_fixed": false,
+  "status": "CHILD_CRASH_VERIFIED_FIXED"
+}

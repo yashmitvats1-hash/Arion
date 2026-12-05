@@ -2,6 +2,21 @@
   "facts": {
     "arion_cli": "/home/user/Arion/.venv/bin/arion",
     "arion_file": "/home/user/Arion/arion/__init__.py",
+    "import_fingerprint": {
+      "anchor_sha256": {
+        "arion/__init__.py": "cf01c67c209ebfce3b445985094c58078a223817b3f0845852d7d3a4739d2cc3",
+        "arion/bootstrap.py": "c676314cb19c47f41b7c6b20b52ca57e8b57268a24606c4195931d4144ad6040",
+        "arion/memory/guidance.py": "d2c4292ef13ea77b76d0714b985321209d23de68dc6044f91e7ba3227e472e90",
+        "arion/orchestration/engine.py": "90f32150b827c1501297ec5c58464a841daa4a74a146a0cf05872f469b4e5b4f",
+        "arion/state/store.py": "472416630e360c3b607f52f9a1451e82e7f9786ebb535b20d7e270cf98a56454",
+        "scripts/audit_issue18_repro.py": "d2d55f8279654bb655b98fada759ee7ca9050b73291b8f8aa43ce366e896a2b6"
+      },
+      "executable": "/usr/bin/python3.11",
+      "git_arion_tree": "86d8375181a48b37d31b2167cd1058ca0ef905b8",
+      "git_head": "7fb619f26d1682bd66f52f76160390e5638d44c9",
+      "git_tests_tree": "1b2b8dc1466c61c689fe4b8f446ea062893f411c",
+      "repo_root": "/home/user/Arion"
+    },
     "locked_packages": {
       "iniconfig": "2.3.1",
       "packaging": "26.3",
@@ -21,6 +36,8 @@
     "sqlite_journal_mode": "wal",
     "sqlite_synchronous": 2,
     "sqlite_version": "3.40.1",
+    "subprocess_arion_file": "/home/user/Arion/arion/__init__.py",
+    "subprocess_import_ok": true,
     "supports_dir_fd": true,
     "symlinks_supported": true
   },

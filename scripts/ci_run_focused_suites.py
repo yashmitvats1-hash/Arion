@@ -108,9 +108,11 @@ CANDIDATE_SUITES: tuple[str, ...] = (
 )
 
 OPTIONAL_PORT_SUITES: tuple[str, ...] = (
-    # Selective requirements from PR #31 (baa315b8) and Agent 3 (f10fda73)
+    # Selective requirements from PR #31 (baa315b8 / 4346f1fa) and Agent 3 (f10fda73)
     "tests/test_r22_c08_interrupted_steps.py",
     "tests/test_memory_legacy_revalidation.py",
+    "tests/test_r3_g03_denial_provenance.py",
+    "tests/test_r3_g04_goal_terminal_on_refused_work.py",
     "tests/test_round2_outcome_truth.py",
     "tests/test_round2_retrieval_provenance.py",
     "tests/test_round2_strategy_outcome_achievement.py",
