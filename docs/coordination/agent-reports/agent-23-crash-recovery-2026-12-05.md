@@ -44,3 +44,7 @@ Once the canonical branch and immutable SHA are designated, Agent 23 will record
 **BLOCKER:** Agent 1's canonical branch and exact SHA are not yet designated in Issue #45.
 **Next action:** upon designation, refresh the repository and run the acceptance matrix against that exact SHA; publish an incremental report and evidence in this Agent 23 PR and update Issue #32 directly.
 **Safety boundary:** no exactly-once claim, no production edit, no merge/release verdict.
+
+## Publication record
+
+The required comment to Issue #32 was attempted through GitHub but rejected with exact response `gh: Resource not accessible by integration (HTTP 403)` (`Resource not accessible by integration`, status 403). Following the registry fallback, the complete update was published in the [PR #35 conversation](https://github.com/yashmitvats1-hash/Arion/pull/35#issuecomment-7433789031). This report and its evidence index are committed in the same open report PR.
