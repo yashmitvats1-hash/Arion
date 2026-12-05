@@ -528,8 +528,18 @@ Published per “ARION: 30-Agent Report Registry and Direct-Publication Protocol
   the same arena-branch reality.)
 * **Pull request:** opened from `arena/b8381118-arion` targeting
   `coordination/30-agent-work-orders-2026-12-05`, kept **open**, not merged.
-* **Registry comment:** posted on issue #32 with the report link, PR URL, branch,
-  commit SHA, tested source SHAs, commands/results and unresolved blockers.
+* **Registry comment (step 6): BLOCKED by permissions, published by fallback.**
+  `gh api repos/yashmitvats1-hash/Arion/issues/32/comments` returns
+  `403 Resource not accessible by integration` (same on issue #22), even though
+  `.permissions` reports `push`/`admin` true — the integration token lacks
+  `issues: write`. Fallback used, as the protocol's “if an agent cannot …” clause
+  allows: the complete registry entry is (a) posted as a `COMMENT` review on
+  PR #44 — the only working GitHub publication channel found — and (b) committed
+  verbatim as `docs/coordination/agent-evidence/agent-21/registry-submission.md`,
+  including the recorded 403 responses. A two-word permission-probe review
+  (`pullrequestreview-6199990075`) created while discovering the channels cannot
+  be dismissed or deleted (`422 Can not dismiss a commented pull request review`)
+  and remains as visible noise; this is disclosed rather than hidden.
 * **Tested source SHAs:** PR #30 head `3309d2cc4eb3da5e045891b411a125542179762c`,
   PR #31 head `baa315b885c34e282ea4e8e450498d5459d59db6`, baseline `main`
   `77dad38ed05e4992a471f86c205a626e96ab81a0`. No GitHub Actions evidence exists for
