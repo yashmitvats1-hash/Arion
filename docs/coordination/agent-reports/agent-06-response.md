@@ -108,3 +108,27 @@ their authorization invariants unchanged.
 **PORT AS REQUIREMENT** — R3-G03, R3-G04, R22-C08/R3-G06, R21-C07, R21-C11/C12.
 **NEEDS MORE EVIDENCE** — the final canonical base SHA, which cannot be
 produced without Agent 1's integration decision and a real CI run.
+
+## 7. Round 2 on the canonical candidate (2026-12-05)
+
+A rebased candidate now exists: PR #30 (`97d94d2`, `CONFLICTING`) replayed onto
+main `77dad38` with `git rebase --onto 77dad38 8e490ef` → **49 commits, 1
+dropped, 0 conflicts**, commit `293b9b7`, tree `22121b0`. It is published on
+this branch as `0464924` / `37effda`; the branch name
+`candidate/reliability-2026-12-05` still does not exist on origin — see §1 of
+`agent-evidence/agent-06/candidate-validation-round2.md`.
+
+Validating it changed two of my earlier statements:
+
+* **R3-G03 is not reproduced on the candidate** (no denial event, no wording
+  heuristic) — the arena fix was needed, the candidate does not carry the
+  defect.
+* **R3-G04 IS reproduced on the candidate** and the fix is now in the tree, in
+  the candidate's own vocabulary (`work_skipped` + `goal.work_skipped`), with
+  bounded terminality (one retry, then the goal blocks). R3-G01's strict xfail
+  is now an ordinary passing gate.
+
+Suite: 2663 passed, 2 skipped, 13 xfailed, exit 0. Nine tests changed
+expectation; every change moves away from "success" (table in §5 of the
+evidence file). Still blocked on: the canonical branch name, CI, Agent 28, and
+a real `required` flag on `PlanStep` before optional work can be modelled.
