@@ -1,0 +1,42 @@
+# Agent 6 evidence: task / episode agreement probe (independent re-derivation)
+# sha: 5c87781bb1a13edc2779b701798136630bdbf388
+# date: 2026-12-05T07:02:04Z
+# command: PYTHONPATH=. python3 scripts/probe_task_episode_agreement.py
+# exit: 0 (no disagreement)
+
+[
+  {
+    "scenario": "success",
+    "task_status": "completed",
+    "episode_outcome": "completed",
+    "episode_verification_outcome": "succeeded",
+    "episode_denied_steps": [],
+    "agrees": true
+  },
+  {
+    "scenario": "denied",
+    "task_status": "failed",
+    "episode_outcome": "denied",
+    "episode_verification_outcome": "denied",
+    "episode_denied_steps": [
+      0
+    ],
+    "agrees": true
+  },
+  {
+    "scenario": "capability_failure",
+    "task_status": "failed",
+    "episode_outcome": "failed",
+    "episode_verification_outcome": "failed",
+    "episode_denied_steps": [],
+    "agrees": true
+  },
+  {
+    "scenario": "required_skipped",
+    "task_status": "failed",
+    "episode_outcome": "failed",
+    "episode_verification_outcome": "skipped",
+    "episode_denied_steps": [],
+    "agrees": true
+  }
+]
