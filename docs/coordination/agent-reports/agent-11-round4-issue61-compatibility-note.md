@@ -74,3 +74,14 @@ While auditing how `arion/resource/**` would read `ActionSpec` on the Round 4 ca
 
 - **Agent 11 Subsystem Verdict:** **`DEFER` — Keep `arion/resource/**` isolated and out of the Round 4 candidate (0 files in candidate `5c505a4`, 0 integration changes).**
 - **Cross-Review Escalation for Candidate `5c505a4` (`HOLD`):** Recommend **Agent 6 / Agent 1 / Agent 23** close `R4-RG-U1`..`R4-RG-U3` (`ActionSpec` in-place `UNDECLARED -> True` resolution causing in-process retries and skipped `IN_DOUBT` fencing on mutating actions with omitted `retry_safe`) and **Agent 19 / Agent 27** add `"resource"` to `EXCLUDED_PACKAGES` (`R4-RG-U4`).
+
+---
+
+## 6. Direct GitHub Publication Record (Issue #61 Rule 7)
+
+- **Attempted:** `gh issue comment 61 --body ...` → `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1`).
+- **Published Directly via Open PRs & Committed Registry:**
+  - Coordination Report / Registry PR (open, `base: coordination/30-agent-work-orders-2026-12-05`, **DO NOT MERGE**): https://github.com/yashmitvats1-hash/Arion/pull/56
+  - Deferred Subsystem PR (open, `base: main`, **DO NOT MERGE**): https://github.com/yashmitvats1-hash/Arion/pull/29
+  - Report Commit SHA: `25850b4b6ed9cbff9a8863187dfa1cd884f4ebf1` (+ this publication-record commit)
+  - Registry File: `docs/coordination/agent-evidence/agent-11/registry-entry-issue32.md`

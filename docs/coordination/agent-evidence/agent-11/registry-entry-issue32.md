@@ -61,3 +61,5 @@
        - `R4-RG-U4`: Agent 19's `check_agent19_autonomy_exclusion.py` (`cdfd498`) omits `"resource"` from `EXCLUDED_PACKAGES` (`0` violations when `arion/resource/` is overlaid vs `26` violations caught when `"resource"` is added).
   2. `.venv/bin/python -m pytest -o addopts= tests/test_resource_*.py` on `arena/9ec54f5d-arion` → **210 passed in 0.90s** (`exit 0`, `0` skipped, `0` xfailed).
 - **Verdict:** **`DEFER`** (`arion/resource/**` kept isolated and out of candidate); escalated `R4-RG-U1..U4` to Agents 1, 6, 19, 23, and 27.
+- **Round 4 Report Commit SHA:** `25850b4b6ed9cbff9a8863187dfa1cd884f4ebf1`
+- **Issue #61 Direct Comment Attempt (`gh issue comment 61`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — GitHub App token lacks write access to Issue #61). Per Issue #61 Rule 7, the complete Round 4 response is published in PR #56 (`coordination/30-agent-work-orders-2026-12-05`) and PR #29 conversations and committed here.
