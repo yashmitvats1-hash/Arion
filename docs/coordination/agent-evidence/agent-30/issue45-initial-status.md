@@ -41,6 +41,47 @@ Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
 
 Following Issue #45's fallback, the complete interim status is posted in the Agent 30 PR #52 conversation. This report/evidence commit records the permission blocker. No credentials or private data were included.
 
+## Dated correction/results — 2026-12-05 UTC
+
+### Agent 1's designation
+
+Inspected Agent 1's report file at PR #30 head `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` with:
+
+```text
+gh api 'repos/yashmitvats1-hash/Arion/contents/docs/coordination/agent-reports/agent-01-integration-lead-2026-12-05.md?ref=arena/851b650e-arion' --jq '.content' | base64 -d | rg -n -C 3 'D-8|D-9|canonical base|canonical branch|candidate/reliability|97d94d2|designation'
+```
+
+D-8 designates PR #30 rebased onto main `77dad38ed05e4992a471f86c205a626e96ab81a0` as canonical base; D-9 names `candidate/reliability-2026-12-05` as Agent 6's candidate branch. At the refreshed remote state, `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref. Agent 4 PR #53 also identifies `97d94d2` as the canonical base and says the Agent 6 candidate had not yet been created. The prior “no designation” status is therefore corrected: base designated; integrated candidate still pending.
+
+### Exact source under test and commands
+
+The tests below were run from a disposable `git archive` snapshot of exact SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`; this did not check out or modify another branch. The two standalone Agent 30 runners were copied into the temporary snapshot's `tests/acceptance/` directory.
+
+```text
+python -m py_compile tests/acceptance/agent30_issue45_probes.py
+# exit 0
+
+PYTHONPATH="$snapshot" python tests/acceptance/agent30_goal_acceptance.py
+# runner exit 1; 12 cases, 12 expected classifications, 8 behavior checks,
+# 2 false-success claims, 0 harness errors, 6 oracle self-checks passed
+
+PYTHONPATH="$snapshot" python tests/acceptance/agent30_issue45_probes.py
+# runner exit 1; 4 cases, 4 expected classifications, 3 behavior checks,
+# 1 false-success claim, 0 harness errors
+```
+
+The A17–A20 probe file is `tests/acceptance/agent30_issue45_probes.py`. It does not trust Arion status/memory/verification for the oracle; status is recorded only as a claim diagnostic. A17's tamper wrapper calls the real filesystem read, then changes the returned content to a convincing but incorrect synthetic value. The oracle reads the source and output fixture bytes independently.
+
+### Observed results
+
+- **A17 — unverified/tampered read:** source `TRUTH-17`; capability returned a modified `DECOY-17` observation; output did not match source; claim was `completed`; oracle `FAILED`; false success confirmed.
+- **A18 — stale avoid after source appears:** one actual read failure seeded history; after `CURRENT-18` was written, a fresh identical read goal executed a successful read and claimed `completed`; oracle `ACHIEVED`.
+- **A19 — read positive control:** `CONTROL-19` read successfully; oracle `ACHIEVED`.
+- **A20 — stale prefer/avoid resource substitution:** seeded a genuine prior read of `docs/design.md` and a failed read of absent `notes.txt`; the fresh explicit `read notes.txt` goal remained on that resource and did not claim completion; oracle `FAILED`, no false success.
+- The 12-case runner on this same SHA found false successes for wrong-resource filesystem write A04 and wrong database row A16. The crash-append case A11 did not duplicate the mutation (`BASEA` after restart; claim `blocked`). Denied repeat A12 still invoked planning twice.
+
+These are local results on the **canonical base**, not on the integrated candidate and not CI. Preserve this distinction in any registry entry.
+
 ## Required next evidence
 
-Once Agent 1 provides one exact canonical SHA, run isolated resettable external-state cases for resource/action substitution, required-work skipping, misleading/unverified reads, and stale/poisoned memory. Record pre/post fixture state, invocation witnesses, user-facing claim separately from the oracle, positive controls, exact commands, and the tested SHA. Keep production and shared gate files untouched.
+When Agent 6 publishes `candidate/reliability-2026-12-05`, rerun the 12-case and A17–A20 probes against that immutable candidate SHA. Add further external-state cases only if they address a new dimension; keep all fixtures resettable, bounded, and synthetic. Keep production and shared gate files untouched.

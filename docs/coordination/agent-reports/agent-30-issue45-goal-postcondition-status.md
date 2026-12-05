@@ -93,4 +93,42 @@ The principal risk is presenting baseline or PR-specific results as proof about 
 
 ## Verdict
 
-**NOT RUN for the Issue #45 canonical candidate; INCONCLUSIVE pending Agent 1's branch/SHA designation.** Existing baseline counterexamples remain confirmed only for their stated baseline SHA. No PASS/FAIL judgment is issued for the integrated candidate.
+**Status at this report's initial publication:** NOT RUN for the Issue #45 candidate; INCONCLUSIVE pending Agent 1's branch/SHA designation. Existing baseline counterexamples remained limited to their stated baseline SHA. The dated continuation below corrects the branch-designation status and records canonical-base probes. No PASS/FAIL judgment is issued for Agent 6's not-yet-published integrated candidate.
+
+### Continuation correction and results — 2026-12-05 UTC
+
+#### Branch pin correction
+
+After the initial status, I inspected Agent 1's report at PR #30 head `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`. Its binding D-8 designates PR #30 rebased onto main `77dad38ed05e4992a471f86c205a626e96ab81a0` as the **canonical base**. D-9 names `candidate/reliability-2026-12-05` as Agent 6's candidate branch. The candidate ref itself was still absent at this refresh; Agent 4's PR #53 also calls `97d94d2` the canonical base and says the candidate branch is not yet created. Thus the previous “no designation” statement is corrected: the canonical **base SHA is designated and tested below**, but the final integrated candidate is not yet available. PR #30 and PR #31 are still not treated as the final integrated candidate.
+
+#### Canonical-base execution
+
+The 12-case runner and a new four-case Issue #45 probe were run against a disposable source archive of **exact source SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`**. No branch was checked out and no source files were modified. The runner files came from this Agent 30 branch; their outputs are diagnostics for the pinned PR #30 canonical-base code only.
+
+Commands:
+
+```text
+python -m py_compile tests/acceptance/agent30_issue45_probes.py
+# exit 0
+
+# In a fresh temporary directory populated by `git archive 97d94d2...`:
+PYTHONPATH="$snapshot" python tests/acceptance/agent30_goal_acceptance.py
+PYTHONPATH="$snapshot" python tests/acceptance/agent30_issue45_probes.py
+```
+
+The existing 12-case runner returned 1 as expected on the canonical base: 12/12 expected oracle classifications matched, 8/12 behavior checks passed, two false-success claims, zero harness errors, and all six oracle self-checks passed. A04 wrote the wrong resource and claimed `completed`; A16 changed the wrong SQLite row and claimed `completed`. A08 made two fake HTTP requests and did not claim completion. A11's post-restart fixture remained `BASEA` (no duplicate append) and the claim was `blocked`; A12 still planned twice across two denied goal calls. The typed public report is still unavailable.
+
+The new four-case probe returned 1, as expected for its detected false-success counterexample:
+
+| Case | External oracle / claim | Result |
+|---|---|---|
+| A17 tampered/unverified read | Source was `TRUTH-17`; the wrapped real read returned a modified `DECOY-17` observation; summary differed from source; Arion claim was `completed`. | `FAILED`; **false success**. This is a confirmed black-box counterexample on the canonical base. |
+| A18 stale avoid after source arrival | First read failed while absent; after writing `CURRENT-18` into the fixture, a fresh identical goal produced a successful read witness and `completed` claim. | `ACHIEVED`; stale failure history did not prevent the later real read in this scenario. |
+| A19 read positive control | Existing `CONTROL-19` file was actually read; no errors. | `ACHIEVED`; control passed. |
+| A20 stale memory cannot substitute explicit resource | Seeded prior success reading `docs/design.md` and prior failed read of absent `notes.txt`; a fresh explicit `read notes.txt` goal made no successful wrong-resource read and did not claim completion. | `FAILED`; no false success. The final read attempts remained bound to `notes.txt`. |
+
+Summary for these four cases: 4/4 oracle classifications matched; 3/4 behavior checks passed; one false-success claim; zero harness errors; runner exit 1. A17 is the failure. A18/A19 are positive external-state outcomes; A20 safely refuses to turn stale guidance into success. Full JSON case output is preserved in `docs/coordination/agent-evidence/agent-30/issue45-canonical-base-run.txt`.
+
+#### Current verdict and next step
+
+**CONFIRMED on canonical base `97d94d2`:** a convincing but altered read observation can still lead to a `completed` claim while the resulting file does not match the real source. The existing wrong-resource file and DB cases also remain false successes on that base. This is **not** a result on Agent 6's integrated candidate. Re-run the same probes, plus any added controls, on the immutable `candidate/reliability-2026-12-05` SHA when Agent 6 publishes it; do not infer candidate status from the canonical base.
