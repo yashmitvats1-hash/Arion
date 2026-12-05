@@ -8,8 +8,8 @@
 | Date | 2026-12-05 (Round 4 addendum; the Round 3 text below is kept unchanged as the dated record) |
 | Branch | `arena/59278080-arion` (the only branch this session may push to — see "Branch-name blocker" in Limitations) |
 | Canonical base, Appendix E step 1 | `d03f4b02d8dc68efe589f5f86d23d4f84091a235` — PR #30 head `97d94d2` rebased onto `main` `77dad38` with `git rebase --onto origin/main 8e490ef` |
-| Candidate lineage | `main` `77dad38` → … → `d03f4b0` (base) → `e11dd19` (Agent 6 production + tests) → `c850715` (Agent 6 docs) → evidence/docs commits |
-| Tested source SHA | `c850715082d3618c7617669718ac785f4dec2401` (`arion/` `ad5e617d`, `tests/` `0beec2e`); later commits on the lineage change docs only |
+| Candidate lineage | `main` `77dad38` → … → `d03f4b0` (base) → `e11dd19` (Agent 6 production + tests) → `c850715` (Agent 6 docs) → `83f42ce` (F10 child-import attestation, test/harness only) → evidence/docs commits |
+| Tested source SHA | `83f42cec3f76dac966d966529ddc598dd2990fe1` (production `arion/` unchanged from `c850715`: `ad5e617d`); the earlier tested SHA `c850715082d3618c7617669718ac785f4dec2401` is the same production code without the attestation |
 | Pre-reset Agent 6 tree | `3f8957a2c66e5d0d438542149410292b950860ef` (first-parent lineage of this branch; tree `40ad776b`) |
 | Base | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` (first parent of this branch) and `main` `77dad38ed05e4992a471f86c205a626e96ab81a0` (candidate base) |
 | Report commit | the commit that adds this Round 4 addendum; docs only. Its SHA is recorded in the PR conversation and in the registry entry |
@@ -152,6 +152,46 @@ lineage is therefore published as the **second parent** of a merge commit on
 `arena/59278080-arion`; `d03f4b0` is reachable from the remote branch, and the named branch
 must be created by the maintainer or Agent 1 at that exact SHA (see Integration).
 
+**F-R4-06 — the F10 issue-18 gate was a false green on the canonical base and on the port
+tip; fixed in `83f42ce` (evidence level: reproduced pre-fix, regression pass post-fix, local
+suite pass).** Under a plain `pytest` run with `PYTHONPATH` unset, the crash child in
+`scripts/audit_issue18_repro.py` could not import `arion` at all (it runs the harness as a
+script, so `sys.path[0]` is `scripts/`), exited 1, and the probe returned
+`{"reproduced": false, "child_returncode": 1, … "ModuleNotFoundError: No module named 'arion'"}`.
+The ordinary gate `test_issue18_fixed_invariant[F10-crash-append]` asserts only
+`not reproduced`, so it passed. Measured on `d03f4b0` (12 passed, exit 0) and on `c850715`.
+The Round 3 statement that "all twelve issue-18 probes hold as ordinary regression tests" is
+therefore corrected: it was true for the standalone run with `PYTHONPATH=.`, but under
+pytest the F10 probe never executed the candidate's crash path.
+
+`83f42ce` (test/harness only, no production code) closes it: the child records its actual
+`arion.__file__`; the parent pins the child's import environment (repository root on
+`PYTHONPATH`, `cwd` = repository), compares the attestation with its own tree and with the
+harness tree, and raises when the attestation is missing, names another tree, or the child
+did not reach the injected crash point; the issue-18 gate turns a raising probe into a
+failure (Agent 29's round-2 hunk, adapted from `DEFECT_GATES` to `UNFIXED_GATES`); the W0–W9
+and hard-exit children of `tests/test_f10_crash_recovery_verification.py` attest too;
+`tests/test_f10_child_import_attestation.py` adds the intended-tree positive control with
+`PYTHONPATH` unset, a standalone-script control, a foreign-tree negative control at probe and
+gate level, and import-failure / missed-crash-point controls. Pre-fix: 5 of the 7 new
+controls fail on `d03f4b0`. Post-fix on `83f42ce`: 60 passed + 1 skipped across the three
+files; full suite 2794 passed, 3 skipped, 0 failed, 0 xfailed, exit 0. `pyproject.toml` now
+sets `--strict-markers --strict-config` (Agent 29).
+
+**F-R4-07 — dated correction.** `scripts/audit_issue18_repro.py` exits **1**, not 0, on the
+candidate: its `main()` returns 1 when a case no longer reproduces the baseline defect. The
+"exit 0" in the Round 4 evidence row belongs to `scripts/audit_issue18_controls.py`. Counts
+are unchanged (0 of 12 reproduced; 10 of 10 controls rejected).
+
+**F-R4-08 — attestation coverage is partial.** Only the F10 gates attest the child's tree.
+`tests/test_mutation_crash_integrity.py`, `tests/test_scheduler_restart.py` with
+`scripts/_scheduler_restart_worker.py`, `tests/test_multi_process_scheduler.py`,
+`tests/test_reservation_*.py`, `tests/test_telemetry_restart.py`,
+`tests/test_ceiling_cross_process.py` and `tests/test_cli_scheduler_watch.py` still pin the
+child's `sys.path` without attesting what it imported. Agent 29's remaining test-only fixes
+(SG-03 diagnostic messages, SG-04 stderr capture, vacuous `or True` assertions, specific
+exception types) are not ported.
+
 ### Per-gate status on `51d3e91` (evidence level: local test run; not CI, not independently reviewed)
 
 | gate | status | ordinary regression test(s) |
@@ -252,10 +292,14 @@ re-measured by an independent validator before it is relied on.
 | **Round 4** rebase of PR #30 head onto `main` | `git rebase --onto origin/main 8e490ef` in a detached worktree | exit 0, no conflict, 1 commit dropped as already upstream; result `d03f4b0` | `evidence/step1_rebase_d03f4b0.log` |
 | **Round 4** full suite, `d03f4b0` | `pytest -q -p no:cacheprovider -rxX tests` | 2651 passed, 3 skipped, 14 xfailed, **exit 0** | `evidence/step1_full_d03f4b0.log` |
 | **Round 4** focused gates, `c850715` | `pytest -q -p no:cacheprovider -rxX` on the three gate modules, issue-18 and the F-fix set | 7 + 32 + 24 + 23(+1 skipped) + 346 passed, exit 0 | `evidence/port_focused_gates_c850715.log` |
-| **Round 4** audit scripts, `c850715` | `PYTHONPATH=. python scripts/audit_issue18_{controls,repro}.py` | controls 10/10 rejected; repro 0/12 reproduced; exit 0 | `evidence/port_audit_issue18_controls_c850715.log`, `evidence/port_audit_issue18_repro_c850715.log` |
+| **Round 4** audit scripts, `c850715` | `PYTHONPATH=. python scripts/audit_issue18_{controls,repro}.py` | controls 10/10 rejected, exit 0; repro 0/12 reproduced, **exit 1** (the script returns 1 when a case no longer reproduces — see F-R4-07) | `evidence/port_audit_issue18_controls_c850715.log`, `evidence/port_audit_issue18_repro_c850715.log` |
 | **Round 4** full suite, `c850715` | `pytest -q -p no:cacheprovider -rxX tests` | 2787 passed, 3 skipped, 0 failed, 0 xfailed, **exit 0** | `evidence/port_full_c850715.log` |
 | **Round 4** skip accounting, `c850715` | `pytest -q -rs` on the three files that skip | live-provider env; symlink platform; empty `UNFIXED_GATES` | `evidence/port_skip_reasons_c850715.log` |
 | **Round 4** tree identity | `git diff --name-status 3f8957a c850715` | only Agent 1's 10 report/evidence files (kept) | `evidence/port_tree_identity_3f8957a_vs_c850715.txt` |
+| **Round 4** F10 gate on the canonical base (pre-fix) | `pytest tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant`, `PYTHONPATH` unset | 12 passed, exit 0 — while the child exits 1 with `ModuleNotFoundError` (false green) | `evidence/prefix_f10_base_d03f4b0_gate.log`, `evidence/prefix_f10_base_d03f4b0_probe.log` |
+| **Round 4** attestation controls on `d03f4b0` (pre-fix) | `pytest tests/test_f10_child_import_attestation.py` copied onto the base | 5 of 7 failed, exit 1 | `evidence/prefix_f10_controls_on_d03f4b0.log` |
+| **Round 4** attestation, `83f42ce` | `pytest tests/test_f10_child_import_attestation.py tests/test_issue18_audit_regressions.py tests/test_f10_crash_recovery_verification.py` | 60 passed, 1 skipped, exit 0 | `evidence/attestation_83f42ce_focused.log` |
+| **Round 4** full suite, `83f42ce` | `pytest -q -p no:cacheprovider -rxX tests` | 2794 passed, 3 skipped, 0 failed, 0 xfailed, **exit 0** | `evidence/attestation_83f42ce_full.log` |
 | full suite, `daf7ed1` | `pytest -q -p no:cacheprovider -rfE tests` | 2790 collected, **exit 0**, 3 skips | `evidence/full_daf7ed1.log` |
 | full suite, `daf7ed1` (repeat, `-rs`) | `pytest -q -p no:cacheprovider -rs tests` | **exit 0**, 3 skips | `evidence/full_daf7ed1_rs.log` |
 | full suite, `51d3e91` (run A, 3 other pytest processes on the same 2 cores) | `pytest -q -p no:cacheprovider -rs tests` | exit 1 — **one** failure: the flaky concurrency test below; the other 2789 passed | `evidence/full_51d3e91.log` |
@@ -332,7 +376,8 @@ shipped as a partial fix that trades durability for liveness. Neither `_lock_is_
 | R7 | no CI, no independent review | high (process) | all evidence is local |
 | R8 | the canonical branch name `candidate/reliability-2026-12-05` does not exist on the remote; the candidate lineage is published as the second parent of a merge on `arena/59278080-arion` | medium (process) | the SHA `d03f4b0` is published and reachable; the named branch must be created by the maintainer or Agent 1 at that SHA |
 | R9 | the ported classifier conflicts with Agent 3's normative contract on D-1 (persisted label is a cache) and D-9 (explicitly replay-safe mutations), and GOAL-9 / OBS-1 are not implemented | high (semantic) | the port came from Agent 3's Round 3 implementation `f10fda7`, not from the Round 4 contract `e8aefe4`; see F-R4-04 |
-| R10 | F10 child-import attestation (Agent 29 SG-01/SG-05) is absent, so the issue-18 crash gates are not release evidence | high (process) | Issue #61 forbids treating any F-gate as an ordinary pass before the attestation lands |
+| R10 | child-import attestation covers the F10 gates only (`83f42ce`); the other subprocess gates still pin `sys.path` without attesting what the child imported | medium (process) | F-R4-06, F-R4-08; Issue #61 exit criterion 4 names F10 |
+| R12 | `--strict-markers --strict-config` (Agent 29) will fail collection of any future test file that uses an unregistered marker | low | intended fail-closed behaviour; collection is clean on `83f42ce` |
 | R11 | the empty `UNFIXED_GATES` registry is reported by pytest as one skip | medium (accounting) | harness artefact, not a product skip, but Issue #61 rule 6 says a skip is not a pass |
 
 ## Recommended action
@@ -345,11 +390,9 @@ candidate SHA):
    `git fetch origin arena/59278080-arion && git push origin <candidate tip>:refs/heads/candidate/reliability-2026-12-05`
    (or creates it at `d03f4b0` and cherry-picks `e11dd19`, `c850715` and the docs commits).
    This session cannot create or push that branch (F-R4-05).
-2. **Port Agent 29's child-import attestation** (PR #59, test-only): the child records its
-   actual `arion.__file__`, the parent compares it with the expected tree, a foreign tree or
-   a setup/import failure fails the gate, and the crash marker, exit code and durable
-   external state still prove the target ran. Adapt the patch to this tree
-   (`DEFECT_GATES` → `UNFIXED_GATES`). Until then no F-gate counts as an ordinary pass.
+2. **DONE for F10 — `83f42ce`:** Agent 29's child-import attestation is ported (F-R4-06).
+   **Still open:** extend the attestation to the remaining subprocess gates (F-R4-08) and
+   port Agent 29's SG-03/SG-04 and vacuous-assertion fixes after Agent 1's D-13 sign-off.
 3. **Reconcile the classifier with Agent 3's normative contract** (`e8aefe4`): D-1, D-2,
    D-9, then D-7 and D-8; keep C-3 (V-AUTH-3b not adopted). Re-run R3-G06, R22-C08, R21-C07
    and the contract tests after each change.
@@ -439,14 +482,16 @@ arena/59278080-arion:  8e490ef ── 3f8957a ── merge ── …      (the 
 
 ## Verdict
 
-**HOLD — candidate base published, port transplanted, not release-ready.**
-Appendix E step 1 is complete and matches Agent 1's acceptance (`d03f4b0`; 2651 passed,
-3 skipped, 14 xfailed, exit 0). The Agent 6 round-3 work is transplanted onto it
-(`e11dd19`, `c850715`) and is green locally (2787 passed, 3 skipped, 0 failed, 0 xfailed,
-exit 0; 13 of 13 named gates ordinary passing). This is **not** a PASS verdict and **not** CI:
-the named canonical branch does not exist on the remote (F-R4-05), F10 child-import
-attestation is absent (R10), the classifier conflicts with Agent 3's normative contract on
-D-1 and D-9 and lacks GOAL-9 and OBS-1 (R9, F-R4-04), the empty-parameter skip is
-unresolved (R11), and no GitHub Actions run, independent validation or Agent 28 verdict
-exists. The Round 3 verdict for the pre-reset candidate remains **PORT PATCH** with the
-conditions listed under Recommended action.
+**HOLD — candidate base published, port transplanted, F10 attestation landed, not
+release-ready.** Appendix E step 1 is complete and matches Agent 1's acceptance (`d03f4b0`;
+2651 passed, 3 skipped, 14 xfailed, exit 0). The Agent 6 round-3 work is transplanted onto it
+(`e11dd19`, `c850715`; 2787 passed, 3 skipped, exit 0) and the F10 child-import attestation
+is in `83f42ce` (2794 passed, 3 skipped, 0 failed, 0 xfailed, exit 0; 13 of 13 named gates
+ordinary passing; the F10 gate now actually executes the crash child under pytest —
+F-R4-06). This is **not** a PASS verdict and **not** CI: the named canonical branch does not
+exist on the remote (F-R4-05), the classifier conflicts with Agent 3's normative contract on
+D-1 and D-9 and lacks GOAL-9 and OBS-1 (R9, F-R4-04), the attestation does not yet cover the
+other subprocess gates (R10, F-R4-08), the empty-parameter skip is unresolved (R11), and no
+GitHub Actions run, independent validation or Agent 28 verdict exists. The Round 3 verdict
+for the pre-reset candidate remains **PORT PATCH** with the conditions listed under
+Recommended action.
