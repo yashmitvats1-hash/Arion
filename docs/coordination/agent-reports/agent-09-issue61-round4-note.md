@@ -100,4 +100,4 @@ Design-only. Publish concrete dependencies and risks that bear on the Round-4 ca
 
 ## Deviations
 - **Branch:** the registry asks for `agent-09/*`. The session is fixed to `arena/39a8d010-arion` and forbids creating other branches. The report is published from the session branch via PR #47.
-- **Issue comments:** comments on Issue #32 failed with `Resource not accessible by integration` (exit 1, twice). The same error is expected on Issue #61; this round's summary is posted in PR #47's conversation.
+- **Issue comments:** comments on Issue #32 failed with `Resource not accessible by integration` (exit 1, twice). A comment on Issue #61 failed with the same error (exit 1). This round's summary is posted in PR #47's conversation (comment 7436171828).
