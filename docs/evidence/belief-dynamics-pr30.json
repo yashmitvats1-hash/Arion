@@ -1,0 +1,94 @@
+{
+  "Q1_error_class_vs_permission_belief": {
+    "genuine_denial": {
+      "beliefs": [
+        "This goal requires authorization the current policy does not grant.",
+        "filesystem.write/write on 'report.txt' is not permitted by current policy"
+      ],
+      "cause": "ResourcePolicy denied filesystem:write",
+      "correct": true,
+      "genuine_denial_event": {
+        "kind": "permission.denied",
+        "reason": "scope 'filesystem:write' not permitted by policy",
+        "resource": "report.txt",
+        "scope": "filesystem:write"
+      },
+      "permission_belief": true
+    },
+    "malformed_result": {
+      "beliefs": [
+        "Goal 'read empty.txt' is achievable with the current capability set.",
+        "filesystem.read/read on 'empty.txt' is achievable"
+      ],
+      "cause": "result fails schema verification",
+      "correct": true,
+      "genuine_denial_event": null,
+      "permission_belief": false
+    },
+    "missing_file": {
+      "beliefs": [
+        "Goal 'read absent.txt' failed and may need a different plan, capability, or authorization.",
+        "filesystem.read/read on 'absent.txt' is not permitted by current policy"
+      ],
+      "cause": "file does not exist",
+      "correct": false,
+      "genuine_denial_event": null,
+      "permission_belief": true
+    },
+    "network_timeout": {
+      "beliefs": [
+        "Goal 'fetch https://example.invalid/slow' failed and may need a different plan, capability, or authorization.",
+        "http.get/get on 'https://example.invalid/slow' is not permitted by current policy"
+      ],
+      "cause": "transport timeout",
+      "correct": false,
+      "genuine_denial_event": null,
+      "permission_belief": true
+    }
+  },
+  "Q2_confidence_ratchet": {
+    "correcting_confidence": 0.3,
+    "correction_inserted": false,
+    "false_belief_uncorrectable": true,
+    "false_confidence": 0.9,
+    "surviving_confidence": 0.9,
+    "surviving_version": 1
+  },
+  "Q2_contradiction": {
+    "active_belief_count": 4,
+    "after_failure": [
+      "Goal 'read late.txt' failed and may need a different plan, capability, or authorization.",
+      "filesystem.read/read on 'late.txt' is not permitted by current policy"
+    ],
+    "after_success": [
+      "Goal 'read late.txt' is achievable with the current capability set.",
+      "filesystem.read/read on 'late.txt' is achievable",
+      "Goal 'read late.txt' failed and may need a different plan, capability, or authorization.",
+      "filesystem.read/read on 'late.txt' is not permitted by current policy"
+    ],
+    "contradiction_persists": true,
+    "now_claims_achievable": true,
+    "still_claims_not_permitted": true
+  },
+  "Q3_decision_effect": {
+    "beliefs": [
+      "Goal 'read pending.txt' was not achieved: the task ended with skipped_work work.",
+      "Goal 'read pending.txt' failed and may need a different plan, capability, or authorization.",
+      "filesystem.read/read on 'pending.txt' is not permitted by current policy"
+    ],
+    "file_now_exists": true,
+    "first_goal_status": "active",
+    "second_goal_cycles": [
+      {
+        "executions": 0,
+        "skips": 1,
+        "status": "completed",
+        "steps": [
+          "skipped"
+        ]
+      }
+    ],
+    "second_goal_status": "blocked",
+    "stale_avoid_blocked_real_work": true
+  }
+}

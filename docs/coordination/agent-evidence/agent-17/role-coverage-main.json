@@ -1,0 +1,80 @@
+{
+  "approval_fingerprint": {
+    "destination_change_detected": false,
+    "fingerprint_keys": [
+      "action",
+      "capability",
+      "resource",
+      "resource_fingerprint",
+      "resource_kind",
+      "resource_redacted",
+      "risk",
+      "scope",
+      "security_relevant_params",
+      "side_effects"
+    ],
+    "roles_covered": 1
+  },
+  "arion_imported_from": "/home/user/Arion/arion/__init__.py",
+  "boundary": {
+    "out_of_boundary_dest_denied": true,
+    "out_of_boundary_source_denied": true,
+    "positive_control_allows_valid": true,
+    "roles_covered": 2
+  },
+  "lock_identity": {
+    "canonical": "a.txt",
+    "kind": "filesystem:path",
+    "returns_single_pair": true,
+    "roles_NOT_locked": [
+      "dest"
+    ],
+    "roles_covered": 1,
+    "roles_locked": [
+      "source"
+    ]
+  },
+  "probe": "agent17-role-coverage",
+  "python": "3.11.2",
+  "reachability": {
+    "live_today": false,
+    "production_multi_role_actions": []
+  },
+  "recovery_record": {
+    "fields": [
+      "acknowledged_at",
+      "acknowledged_by",
+      "action",
+      "capability",
+      "created_at",
+      "goal_id",
+      "reason",
+      "recovery_id",
+      "resource",
+      "status",
+      "step_index",
+      "task_id"
+    ],
+    "role_aware": false,
+    "roles_covered": 1,
+    "scalar_field": true
+  },
+  "summary": {
+    "coverage": {
+      "approval_fingerprint": 1,
+      "authorization_boundary": 2,
+      "mutation_lock": 1,
+      "recovery_record": 1
+    },
+    "declared_role_count": 2,
+    "declared_roles": [
+      "source",
+      "dest"
+    ],
+    "under_covering_primitives": [
+      "approval_fingerprint",
+      "mutation_lock",
+      "recovery_record"
+    ]
+  }
+}

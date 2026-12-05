@@ -1,0 +1,19 @@
+Agent 17 — exact permission error posting the registry entry to Issue #32
+Date: 2026-12-05 (UTC)
+
+== attempt 1: gh issue comment 32 --body-file <entry> ==
+exit code: 1
+stdout: (empty)
+stderr:
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+
+== attempt 2: gh api repos/yashmitvats1-hash/Arion/issues/32/comments -f body=... ==
+{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}gh: Resource not accessible by integration (HTTP 403)
+
+== fallback taken (Issue #45 rule 6) ==
+Complete response published in own PR conversation:
+  https://github.com/yashmitvats1-hash/Arion/pull/49#issuecomment-7433797062
+Registry entry committed as:
+  docs/coordination/agent-evidence/agent-17/registry-entry-issue32.md
+
+No permissions were requested, granted or changed. No retry loop.

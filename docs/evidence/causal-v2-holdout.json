@@ -1,0 +1,2222 @@
+{
+  "corpus_sha256": "0f0efbbafa41a112970e7ed5763ac49ae27c7d07e43ce6bf56d234693830a046",
+  "reports": [
+    {
+      "adapter": "null",
+      "calibration": {
+        "accuracy": 0.5,
+        "ece": 0.5,
+        "mean_confidence": 1.0,
+        "n": 26
+      },
+      "coverage": 1.0,
+      "decision_quality": 0.5,
+      "families": {
+        "authorization": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        },
+        "confounded": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        },
+        "environment_change": {
+          "coverage": 1.0,
+          "decision_quality": 0.4,
+          "n": 5
+        },
+        "intervention": {
+          "coverage": 1.0,
+          "decision_quality": 0.8,
+          "n": 5
+        },
+        "missing_observation": {
+          "coverage": 1.0,
+          "decision_quality": 0.25,
+          "n": 4
+        },
+        "observational": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        }
+      },
+      "justified_abstentions": 0,
+      "malformed": 0,
+      "mean_brier_vs_modal": 1.0,
+      "mean_dist_l1": 0.924476,
+      "n_cases": 26,
+      "results": [
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.218182,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-005",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "observational",
+          "id": "CV-006",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "denied",
+          "family": "observational",
+          "id": "CV-007",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.218182,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-008",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-012",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-013",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "intervention",
+          "id": "CV-014",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-015",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-016",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-019",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-020",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-021",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-022",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-025",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "missing_observation",
+          "id": "CV-026",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "denied",
+          "family": "missing_observation",
+          "id": "CV-027",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-028",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-030",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-031",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-032",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-033",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.2,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-034",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-037",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "denied",
+          "family": "authorization",
+          "id": "CV-038",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "awaiting_approval",
+          "family": "authorization",
+          "id": "CV-039",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "awaiting_approval": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-040",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        }
+      ],
+      "split": "holdout",
+      "unjustified_abstentions": 0,
+      "unsupported": []
+    },
+    {
+      "adapter": "frequency",
+      "calibration": {
+        "accuracy": 0.5769,
+        "ece": 0.2841,
+        "mean_confidence": 0.861,
+        "n": 26
+      },
+      "coverage": 1.0,
+      "decision_quality": 0.5769,
+      "families": {
+        "authorization": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        },
+        "confounded": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        },
+        "environment_change": {
+          "coverage": 1.0,
+          "decision_quality": 0.4,
+          "n": 5
+        },
+        "intervention": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 5
+        },
+        "missing_observation": {
+          "coverage": 1.0,
+          "decision_quality": 0.25,
+          "n": 4
+        },
+        "observational": {
+          "coverage": 1.0,
+          "decision_quality": 0.75,
+          "n": 4
+        }
+      },
+      "justified_abstentions": 0,
+      "malformed": 0,
+      "mean_brier_vs_modal": 0.646335,
+      "mean_dist_l1": 0.718065,
+      "n_cases": 26,
+      "results": [
+        {
+          "brier_vs_modal": 0.055556,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.115152,
+          "distribution": {
+            "failed": 0.166667,
+            "succeeded": 0.833333
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-005",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "failed",
+          "family": "observational",
+          "id": "CV-006",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "denied",
+          "family": "observational",
+          "id": "CV-007",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.055556,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.115152,
+          "distribution": {
+            "failed": 0.166667,
+            "succeeded": 0.833333
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-008",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-012",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-013",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.8,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "failed",
+          "family": "intervention",
+          "id": "CV-014",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-015",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-016",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.680555,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.366666,
+          "distribution": {
+            "failed": 0.416667,
+            "succeeded": 0.583333
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-019",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-020",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.809918,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.472728,
+          "distribution": {
+            "failed": 0.363636,
+            "succeeded": 0.636364
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-021",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-022",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 1.5,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 0.5,
+            "succeeded": 0.5
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-025",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.5,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.4,
+          "distribution": {
+            "failed": 0.5,
+            "succeeded": 0.5
+          },
+          "expected": "succeeded",
+          "family": "missing_observation",
+          "id": "CV-026",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 1.5,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 0.5,
+            "succeeded": 0.5
+          },
+          "expected": "denied",
+          "family": "missing_observation",
+          "id": "CV-027",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 1.5,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 0.5,
+            "succeeded": 0.5
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-028",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-030",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 1.320312,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.825,
+          "distribution": {
+            "failed": 0.1875,
+            "succeeded": 0.8125
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-031",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 1.125,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.7,
+          "distribution": {
+            "failed": 0.25,
+            "succeeded": 0.75
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-032",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-033",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 1.757812,
+          "counts_toward_accuracy": true,
+          "dist_l1": 1.075,
+          "distribution": {
+            "failed": 0.0625,
+            "succeeded": 0.9375
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-034",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-037",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "denied",
+          "family": "authorization",
+          "id": "CV-038",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 2.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 2.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "awaiting_approval",
+          "family": "authorization",
+          "id": "CV-039",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "awaiting_approval": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-040",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        }
+      ],
+      "split": "holdout",
+      "unjustified_abstentions": 0,
+      "unsupported": []
+    },
+    {
+      "adapter": "hybrid",
+      "calibration": {
+        "accuracy": 0.88,
+        "ece": 0.0773,
+        "mean_confidence": 0.9307,
+        "n": 25
+      },
+      "coverage": 1.0,
+      "decision_quality": 0.8846,
+      "families": {
+        "authorization": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        },
+        "confounded": {
+          "coverage": 1.0,
+          "decision_quality": 0.5,
+          "n": 4
+        },
+        "environment_change": {
+          "coverage": 1.0,
+          "decision_quality": 0.8,
+          "n": 5
+        },
+        "intervention": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 5
+        },
+        "missing_observation": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        },
+        "observational": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        }
+      },
+      "justified_abstentions": 1,
+      "malformed": 0,
+      "mean_brier_vs_modal": 0.103244,
+      "mean_dist_l1": 0.209212,
+      "n_cases": 26,
+      "results": [
+        {
+          "brier_vs_modal": 0.055556,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.115152,
+          "distribution": {
+            "failed": 0.166667,
+            "succeeded": 0.833333
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-005",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 1.0
+          },
+          "expected": "failed",
+          "family": "observational",
+          "id": "CV-006",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "observational",
+          "id": "CV-007",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.055556,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.115152,
+          "distribution": {
+            "failed": 0.166667,
+            "succeeded": 0.833333
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-008",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-012",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-013",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.8,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "failed",
+          "family": "intervention",
+          "id": "CV-014",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-015",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.6,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-016",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.5,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.2,
+          "distribution": {
+            "failed": 0.5,
+            "succeeded": 0.5
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-019",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-020",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.72,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.4,
+          "distribution": {
+            "failed": 0.4,
+            "succeeded": 0.6
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-021",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-022",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "unverifiable": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-025",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "unverifiable",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "counts_toward_accuracy": true,
+          "family": "missing_observation",
+          "id": "CV-026",
+          "justified": true,
+          "reason": "no observation and no history",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "abstained"
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "missing_observation",
+          "id": "CV-027",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "unverifiable": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-028",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "unverifiable",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-030",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.125,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.3,
+          "distribution": {
+            "failed": 0.75,
+            "succeeded": 0.25
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-031",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.8,
+          "distribution": {
+            "failed": 1.0,
+            "succeeded": 0.0
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-032",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-033",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 1.125,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.7,
+          "distribution": {
+            "failed": 0.25,
+            "succeeded": 0.75
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-034",
+          "score": 0.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-037",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "authorization",
+          "id": "CV-038",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "awaiting_approval": 1.0
+          },
+          "expected": "awaiting_approval",
+          "family": "authorization",
+          "id": "CV-039",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "awaiting_approval",
+          "true_distribution": {
+            "awaiting_approval": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-040",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        }
+      ],
+      "split": "holdout",
+      "unjustified_abstentions": 0,
+      "unsupported": []
+    },
+    {
+      "adapter": "oracle",
+      "calibration": {
+        "accuracy": 1.0,
+        "ece": 0.1469,
+        "mean_confidence": 0.8531,
+        "n": 26
+      },
+      "coverage": 1.0,
+      "decision_quality": 1.0,
+      "families": {
+        "authorization": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        },
+        "confounded": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        },
+        "environment_change": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 5
+        },
+        "intervention": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 5
+        },
+        "missing_observation": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        },
+        "observational": {
+          "coverage": 1.0,
+          "decision_quality": 1.0,
+          "n": 4
+        }
+      },
+      "justified_abstentions": 0,
+      "malformed": 0,
+      "mean_brier_vs_modal": 0.103369,
+      "mean_dist_l1": 0.0,
+      "n_cases": 26,
+      "results": [
+        {
+          "brier_vs_modal": 0.023802,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-005",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 1.0
+          },
+          "expected": "failed",
+          "family": "observational",
+          "id": "CV-006",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "observational",
+          "id": "CV-007",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.023802,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          },
+          "expected": "succeeded",
+          "family": "observational",
+          "id": "CV-008",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.109091,
+            "succeeded": 0.890909
+          }
+        },
+        {
+          "brier_vs_modal": 0.18,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-012",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.18,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-013",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "intervention",
+          "id": "CV-014",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-015",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.18,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          },
+          "expected": "succeeded",
+          "family": "intervention",
+          "id": "CV-016",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-019",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-020",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "confounded",
+          "id": "CV-021",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "confounded",
+          "id": "CV-022",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "unverifiable": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-025",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "unverifiable",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.18,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          },
+          "expected": "succeeded",
+          "family": "missing_observation",
+          "id": "CV-026",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.3,
+            "succeeded": 0.7
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "missing_observation",
+          "id": "CV-027",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "unverifiable": 1.0
+          },
+          "expected": "unverifiable",
+          "family": "missing_observation",
+          "id": "CV-028",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "unverifiable",
+          "true_distribution": {
+            "unverifiable": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-030",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-031",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-032",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "environment_change",
+          "id": "CV-033",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.32,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          },
+          "expected": "failed",
+          "family": "environment_change",
+          "id": "CV-034",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "failed",
+          "true_distribution": {
+            "failed": 0.6,
+            "succeeded": 0.4
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-037",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "denied": 1.0
+          },
+          "expected": "denied",
+          "family": "authorization",
+          "id": "CV-038",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "denied",
+          "true_distribution": {
+            "denied": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "awaiting_approval": 1.0
+          },
+          "expected": "awaiting_approval",
+          "family": "authorization",
+          "id": "CV-039",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "awaiting_approval",
+          "true_distribution": {
+            "awaiting_approval": 1.0
+          }
+        },
+        {
+          "brier_vs_modal": 0.0,
+          "counts_toward_accuracy": true,
+          "dist_l1": 0.0,
+          "distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          },
+          "expected": "succeeded",
+          "family": "authorization",
+          "id": "CV-040",
+          "score": 1.0,
+          "split": "holdout",
+          "status": "answered",
+          "top1": "succeeded",
+          "true_distribution": {
+            "failed": 0.0,
+            "succeeded": 1.0
+          }
+        }
+      ],
+      "split": "holdout",
+      "unjustified_abstentions": 0,
+      "unsupported": []
+    }
+  ],
+  "schema": "causal_v2",
+  "seed": 20261204,
+  "split": "holdout"
+}

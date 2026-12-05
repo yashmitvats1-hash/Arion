@@ -1,0 +1,18 @@
+{
+  "note": "Local pytest only. No GitHub Actions exists in this repository.",
+  "environment": {"python": "3.11", "pytest": "9.2.0", "install": "editable arion[dev]", "runtime_deps": 0},
+  "runs": [
+    {"tree": "origin/main", "sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+     "cwd": "/tmp/v4/main", "command": "PYTHONPATH=/tmp/v4/main .venv/bin/python -m pytest -o addopts='' -q",
+     "passed": 2063, "skipped": 2, "xfailed": 12, "failed": 0, "collected": 2077,
+     "seconds": 203.41, "exit_code": 0,
+     "xfailed_source": "tests/test_issue18_audit_regressions.py strict gates (open defects)"},
+    {"tree": "working branch arena/640c8b53-arion", "sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+     "cwd": "/home/user/Arion", "command": ".venv/bin/python -m pytest -o addopts='' -q",
+     "passed": 2180, "skipped": 2, "xfailed": 40, "failed": 0, "collected": 2222,
+     "seconds": 207.85, "exit_code": 0,
+     "caveat": "includes 167 uncommitted Agent-17 research tests and LACKS main's test_issue18_audit_regressions.py; NOT a main baseline"}
+  ],
+  "ci": {"workflow_files_main": 0, "workflow_files_pr30": 0, "workflow_files_pr31": 0,
+         "gh_run_list": [], "pr30_checks": "none reported", "pr31_checks": "none reported"}
+}

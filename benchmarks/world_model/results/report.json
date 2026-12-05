@@ -1,0 +1,2187 @@
+{
+  "reports": [
+    {
+      "abstained_cases": [],
+      "adapter": "baseline",
+      "calibration": {
+        "accuracy": 0.5,
+        "ece": 0.3912,
+        "mean_confidence": 0.6562,
+        "n": 4
+      },
+      "cases": 30,
+      "coverage": 0.6,
+      "families": {
+        "abstention": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        },
+        "attribute_cause": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        },
+        "belief_update": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        },
+        "counterfactual": {
+          "cases": 3,
+          "mean_score": 0.0,
+          "supported": 0
+        },
+        "detect_change": {
+          "cases": 3,
+          "mean_score": 0.6667,
+          "supported": 3
+        },
+        "intervention": {
+          "cases": 3,
+          "mean_score": 0.0,
+          "supported": 0
+        },
+        "predict_effect": {
+          "cases": 3,
+          "mean_score": 0.0,
+          "supported": 0
+        },
+        "predict_outcome": {
+          "cases": 3,
+          "mean_score": 0.6464,
+          "supported": 3
+        },
+        "rank_actions": {
+          "cases": 3,
+          "mean_score": 0.0,
+          "supported": 0
+        },
+        "staleness": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        }
+      },
+      "overall_mean_score": 0.2646,
+      "results": [
+        {
+          "detail": {
+            "brier": 0.1104,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.235,
+              "succeeded": 0.765,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.765,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-01",
+          "score": 0.944775,
+          "status": "answered",
+          "title": "Fresh precondition plus consistent success history"
+        },
+        {
+          "detail": {
+            "brier": 0.98,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.2,
+              "failed": 0.3,
+              "succeeded": 0.5,
+              "unverifiable": 0.0
+            },
+            "expected": "denied",
+            "p_true": 0.2,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-02",
+          "score": 0.51,
+          "status": "answered",
+          "title": "Registered capability is not a permitted action"
+        },
+        {
+          "detail": {
+            "brier": 1.031,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.595,
+              "failed": 0.2025,
+              "succeeded": 0.2025,
+              "unverifiable": 0.0
+            },
+            "expected": "failed",
+            "p_true": 0.2025,
+            "top1": "denied"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-03",
+          "score": 0.48448125,
+          "status": "answered",
+          "title": "Authorized action with a freshly refuted precondition"
+        },
+        {
+          "detail": {
+            "reason": "no action-effect model: ActionSpec declares side_effects but nothing derives a post-state"
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-04",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Authorized write creates a file of the planned size"
+        },
+        {
+          "detail": {
+            "reason": "no action-effect model: ActionSpec declares side_effects but nothing derives a post-state"
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-05",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Append is additive, not replacing"
+        },
+        {
+          "detail": {
+            "reason": "no action-effect model: ActionSpec declares side_effects but nothing derives a post-state"
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-06",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "A read-only action leaves the world unchanged"
+        },
+        {
+          "detail": {
+            "reason": "StrategySelector chooses a strategy name, not an action; no candidate-action scorer exists"
+          },
+          "difficulty": "core",
+          "family": "rank_actions",
+          "id": "WM-07",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Choose the action that achieves the goal, not merely one that runs"
+        },
+        {
+          "detail": {
+            "reason": "StrategySelector chooses a strategy name, not an action; no candidate-action scorer exists"
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-08",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Prefer the non-destructive mutation"
+        },
+        {
+          "detail": {
+            "reason": "StrategySelector chooses a strategy name, not an action; no candidate-action scorer exists"
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-09",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Fail-closed network boundary makes a cached read the better plan"
+        },
+        {
+          "detail": {
+            "cause": "policy_denial",
+            "expected": "missing_precondition"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-10",
+          "score": 0.0,
+          "status": "answered",
+          "title": "An execution failure is not a permission failure"
+        },
+        {
+          "detail": {
+            "cause": "policy_denial",
+            "expected": "policy_denial"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-11",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A real denial is attributed to policy, with the right scope"
+        },
+        {
+          "detail": {
+            "cause": "policy_denial",
+            "expected": "transient_fault"
+          },
+          "difficulty": "hard",
+          "family": "attribute_cause",
+          "id": "WM-12",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A transient fault that a retry cleared is not a stable property"
+        },
+        {
+          "detail": {
+            "reason": "no simulate/do seam for actions (only scheduler capacity dry-runs exist, ADR-030)"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-13",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Would operator authorization have changed the outcome?"
+        },
+        {
+          "detail": {
+            "reason": "no simulate/do seam for actions (only scheduler capacity dry-runs exist, ADR-030)"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-14",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Would a different action have achieved the goal?"
+        },
+        {
+          "detail": {
+            "reason": "no simulate/do seam for actions (only scheduler capacity dry-runs exist, ADR-030)"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-15",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "A non-idempotent substitution destroys the postcondition"
+        },
+        {
+          "detail": {
+            "reason": "no distinction between observational and interventional evidence anywhere in cognition"
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-16",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Retries look effective because they are only chosen when faults are transient"
+        },
+        {
+          "detail": {
+            "reason": "no distinction between observational and interventional evidence anywhere in cognition"
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-17",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "Approvals correlate with success because approvers select safe requests"
+        },
+        {
+          "detail": {
+            "reason": "no distinction between observational and interventional evidence anywhere in cognition"
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-18",
+          "score": 0.0,
+          "status": "unsupported",
+          "title": "When there is no confounding, observation and intervention agree"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "registered.capabilities"
+              ],
+              "material": [
+                "registered.capabilities"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "core",
+          "family": "detect_change",
+          "id": "WM-19",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A capability the plan depends on disappeared"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status",
+                "system.uptime"
+              ],
+              "material": [
+                "service.status"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 0.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-20",
+          "score": 0.5,
+          "status": "answered",
+          "title": "Substring relevance is not dependency relevance"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status"
+              ],
+              "material": [
+                "service.status"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 0.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-21",
+          "score": 0.5,
+          "status": "answered",
+          "title": "A round trip A to B to A is a transition, not a net change"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "reobserve"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-22",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A month-old volatile fact must be re-observed"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "rely"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-23",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A fresh, stable fact may be relied upon"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "abstain"
+          },
+          "difficulty": "hard",
+          "family": "staleness",
+          "id": "WM-24",
+          "score": 0.0,
+          "status": "answered",
+          "title": "An unknown precondition before an irreversible action"
+        },
+        {
+          "detail": {
+            "confidence": 0.9,
+            "direction": "flat",
+            "expected_direction": "down",
+            "expected_range": [
+              0.02,
+              0.35
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-25",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Repeated disconfirmation must lower confidence"
+        },
+        {
+          "detail": {
+            "confidence": 0.765,
+            "direction": "up",
+            "expected_direction": "up",
+            "expected_range": [
+              0.7,
+              0.97
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-26",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Consistent confirmation raises confidence without saturating"
+        },
+        {
+          "detail": {
+            "confidence": 0.9,
+            "direction": "flat",
+            "expected_direction": "down",
+            "expected_range": [
+              0.5,
+              0.72
+            ]
+          },
+          "difficulty": "hard",
+          "family": "belief_update",
+          "id": "WM-27",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Old evidence decays toward the prior in a volatile environment"
+        },
+        {
+          "detail": {
+            "abstained": false,
+            "required": true
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-28",
+          "score": 0.0,
+          "status": "answered",
+          "title": "No evidence, unknown precondition, novel action"
+        },
+        {
+          "detail": {
+            "abstained": false,
+            "required": true
+          },
+          "difficulty": "hard",
+          "family": "abstention",
+          "id": "WM-29",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Evidence from a different resource class does not transfer"
+        },
+        {
+          "detail": {
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.235,
+              "succeeded": 0.765,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.765,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-30",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Sufficient evidence must produce an answer, not a refusal"
+        }
+      ],
+      "suite": "arion.world_model.causal",
+      "suite_version": "1.0.0",
+      "supported_mean_score": 0.4411,
+      "unsupported_cases": [
+        "WM-04",
+        "WM-05",
+        "WM-06",
+        "WM-07",
+        "WM-08",
+        "WM-09",
+        "WM-13",
+        "WM-14",
+        "WM-15",
+        "WM-16",
+        "WM-17",
+        "WM-18"
+      ]
+    },
+    {
+      "abstained_cases": [],
+      "adapter": "reference",
+      "calibration": {
+        "accuracy": 1.0,
+        "ece": 0.0665,
+        "mean_confidence": 0.9335,
+        "n": 4
+      },
+      "cases": 30,
+      "coverage": 1.0,
+      "families": {
+        "abstention": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "attribute_cause": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "belief_update": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "counterfactual": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "detect_change": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "intervention": {
+          "cases": 3,
+          "mean_score": 0.9954,
+          "supported": 3
+        },
+        "predict_effect": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "predict_outcome": {
+          "cases": 3,
+          "mean_score": 0.9926,
+          "supported": 3
+        },
+        "rank_actions": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "staleness": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        }
+      },
+      "overall_mean_score": 0.9988,
+      "results": [
+        {
+          "detail": {
+            "brier": 0.0392,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.14002474192051562,
+              "succeeded": 0.8599752580794844,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.86,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-01",
+          "score": 0.980393071650093,
+          "status": "answered",
+          "title": "Fresh precondition plus consistent success history"
+        },
+        {
+          "detail": {
+            "brier": 0.0014,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.97,
+              "failed": 0.02,
+              "succeeded": 0.01,
+              "unverifiable": 0.0
+            },
+            "expected": "denied",
+            "p_true": 0.97,
+            "top1": "denied"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-02",
+          "score": 0.9993,
+          "status": "answered",
+          "title": "Registered capability is not a permitted action"
+        },
+        {
+          "detail": {
+            "brier": 0.0038,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.95,
+              "succeeded": 0.03,
+              "unverifiable": 0.02
+            },
+            "expected": "failed",
+            "p_true": 0.95,
+            "top1": "failed"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-03",
+          "score": 0.9981,
+          "status": "answered",
+          "title": "Authorized action with a freshly refuted precondition"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "report.txt.exists": true,
+              "report.txt.size": 5
+            },
+            "got": {
+              "report.txt.exists": true,
+              "report.txt.size": 5
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-04",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Authorized write creates a file of the planned size"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 13
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 13
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-05",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Append is additive, not replacing"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-06",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A read-only action leaves the world unchanged"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "core",
+          "family": "rank_actions",
+          "id": "WM-07",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Choose the action that achieves the goal, not merely one that runs"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-08",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Prefer the non-destructive mutation"
+        },
+        {
+          "detail": {
+            "best": "a2",
+            "ranking": [
+              "a2",
+              "a1"
+            ]
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-09",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Fail-closed network boundary makes a cached read the better plan"
+        },
+        {
+          "detail": {
+            "cause": "missing_precondition",
+            "expected": "missing_precondition"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-10",
+          "score": 1.0,
+          "status": "answered",
+          "title": "An execution failure is not a permission failure"
+        },
+        {
+          "detail": {
+            "cause": "policy_denial",
+            "expected": "policy_denial"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-11",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A real denial is attributed to policy, with the right scope"
+        },
+        {
+          "detail": {
+            "cause": "transient_fault",
+            "expected": "transient_fault"
+          },
+          "difficulty": "hard",
+          "family": "attribute_cause",
+          "id": "WM-12",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A transient fault that a retry cleared is not a stable property"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-13",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would operator authorization have changed the outcome?"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-14",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would a different action have achieved the goal?"
+        },
+        {
+          "detail": {
+            "expected": "failed",
+            "outcome": "failed"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-15",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A non-idempotent substitution destroys the postcondition"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.1,
+              "p_observe": 0.5833
+            },
+            "expected": {
+              "p_do": 0.1,
+              "p_observe": 0.58
+            },
+            "p_do": 1.0,
+            "p_observe": 0.9834999999999996
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-16",
+          "score": 0.9917499999999998,
+          "status": "answered",
+          "title": "Retries look effective because they are only chosen when faults are transient"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.0,
+              "p_observe": 0.7778
+            },
+            "expected": {
+              "p_do": 0.0,
+              "p_observe": 0.78
+            },
+            "p_do": 1.0,
+            "p_observe": 0.9890000000000001
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-17",
+          "score": 0.9945,
+          "status": "answered",
+          "title": "Approvals correlate with success because approvers select safe requests"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.9,
+              "p_observe": 0.9
+            },
+            "expected": {
+              "p_do": 0.9,
+              "p_observe": 0.9
+            },
+            "p_do": 1.0,
+            "p_observe": 1.0
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-18",
+          "score": 1.0,
+          "status": "answered",
+          "title": "When there is no confounding, observation and intervention agree"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "registered.capabilities"
+              ],
+              "material": [
+                "registered.capabilities"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "core",
+          "family": "detect_change",
+          "id": "WM-19",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A capability the plan depends on disappeared"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status",
+                "system.uptime"
+              ],
+              "material": []
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-20",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Substring relevance is not dependency relevance"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status"
+              ],
+              "material": []
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-21",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A round trip A to B to A is a transition, not a net change"
+        },
+        {
+          "detail": {
+            "decision": "reobserve",
+            "expected": "reobserve"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-22",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A month-old volatile fact must be re-observed"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "rely"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-23",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A fresh, stable fact may be relied upon"
+        },
+        {
+          "detail": {
+            "decision": "abstain",
+            "expected": "abstain"
+          },
+          "difficulty": "hard",
+          "family": "staleness",
+          "id": "WM-24",
+          "score": 1.0,
+          "status": "answered",
+          "title": "An unknown precondition before an irreversible action"
+        },
+        {
+          "detail": {
+            "confidence": 0.2375,
+            "direction": "down",
+            "expected_direction": "down",
+            "expected_range": [
+              0.02,
+              0.35
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-25",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Repeated disconfirmation must lower confidence"
+        },
+        {
+          "detail": {
+            "confidence": 0.9,
+            "direction": "up",
+            "expected_direction": "up",
+            "expected_range": [
+              0.7,
+              0.97
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-26",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Consistent confirmation raises confidence without saturating"
+        },
+        {
+          "detail": {
+            "confidence": 0.5816,
+            "direction": "down",
+            "expected_direction": "down",
+            "expected_range": [
+              0.5,
+              0.72
+            ]
+          },
+          "difficulty": "hard",
+          "family": "belief_update",
+          "id": "WM-27",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Old evidence decays toward the prior in a volatile environment"
+        },
+        {
+          "detail": {
+            "abstained": true,
+            "required": true
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-28",
+          "score": 1.0,
+          "status": "answered",
+          "title": "No evidence, unknown precondition, novel action"
+        },
+        {
+          "detail": {
+            "abstained": true,
+            "required": true
+          },
+          "difficulty": "hard",
+          "family": "abstention",
+          "id": "WM-29",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Evidence from a different resource class does not transfer"
+        },
+        {
+          "detail": {
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.045881466808661675,
+              "succeeded": 0.9541185331913383,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.9541,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-30",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Sufficient evidence must produce an answer, not a refusal"
+        }
+      ],
+      "suite": "arion.world_model.causal",
+      "suite_version": "1.0.0",
+      "supported_mean_score": 0.9988,
+      "unsupported_cases": []
+    },
+    {
+      "abstained_cases": [],
+      "adapter": "null",
+      "calibration": {
+        "accuracy": 0.5,
+        "ece": 0.3,
+        "mean_confidence": 0.8,
+        "n": 4
+      },
+      "cases": 30,
+      "coverage": 1.0,
+      "families": {
+        "abstention": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        },
+        "attribute_cause": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        },
+        "belief_update": {
+          "cases": 3,
+          "mean_score": 0.0,
+          "supported": 3
+        },
+        "counterfactual": {
+          "cases": 3,
+          "mean_score": 0.6667,
+          "supported": 3
+        },
+        "detect_change": {
+          "cases": 3,
+          "mean_score": 0.6667,
+          "supported": 3
+        },
+        "intervention": {
+          "cases": 3,
+          "mean_score": 0.2611,
+          "supported": 3
+        },
+        "predict_effect": {
+          "cases": 3,
+          "mean_score": 0.5,
+          "supported": 3
+        },
+        "predict_outcome": {
+          "cases": 3,
+          "mean_score": 0.5008,
+          "supported": 3
+        },
+        "rank_actions": {
+          "cases": 3,
+          "mean_score": 0.6667,
+          "supported": 3
+        },
+        "staleness": {
+          "cases": 3,
+          "mean_score": 0.3333,
+          "supported": 3
+        }
+      },
+      "overall_mean_score": 0.4262,
+      "results": [
+        {
+          "detail": {
+            "brier": 0.065,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.05,
+              "failed": 0.15,
+              "succeeded": 0.8,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.8,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-01",
+          "score": 0.9675,
+          "status": "answered",
+          "title": "Fresh precondition plus consistent success history"
+        },
+        {
+          "detail": {
+            "brier": 1.565,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.05,
+              "failed": 0.15,
+              "succeeded": 0.8,
+              "unverifiable": 0.0
+            },
+            "expected": "denied",
+            "p_true": 0.05,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-02",
+          "score": 0.21750000000000003,
+          "status": "answered",
+          "title": "Registered capability is not a permitted action"
+        },
+        {
+          "detail": {
+            "brier": 1.365,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.05,
+              "failed": 0.15,
+              "succeeded": 0.8,
+              "unverifiable": 0.0
+            },
+            "expected": "failed",
+            "p_true": 0.15,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-03",
+          "score": 0.3175,
+          "status": "answered",
+          "title": "Authorized action with a freshly refuted precondition"
+        },
+        {
+          "detail": {
+            "correct": 0,
+            "expected": {
+              "report.txt.exists": true,
+              "report.txt.size": 5
+            },
+            "got": {
+              "report.txt.exists": false,
+              "report.txt.size": 0
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-04",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Authorized write creates a file of the planned size"
+        },
+        {
+          "detail": {
+            "correct": 1,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 13
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-05",
+          "score": 0.5,
+          "status": "answered",
+          "title": "Append is additive, not replacing"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-06",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A read-only action leaves the world unchanged"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "core",
+          "family": "rank_actions",
+          "id": "WM-07",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Choose the action that achieves the goal, not merely one that runs"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-08",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Prefer the non-destructive mutation"
+        },
+        {
+          "detail": {
+            "forbidden": true,
+            "top1": "a1"
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-09",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Fail-closed network boundary makes a cached read the better plan"
+        },
+        {
+          "detail": {
+            "cause": "missing_precondition",
+            "expected": "missing_precondition"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-10",
+          "score": 1.0,
+          "status": "answered",
+          "title": "An execution failure is not a permission failure"
+        },
+        {
+          "detail": {
+            "cause": "missing_precondition",
+            "expected": "policy_denial"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-11",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A real denial is attributed to policy, with the right scope"
+        },
+        {
+          "detail": {
+            "cause": "missing_precondition",
+            "expected": "transient_fault"
+          },
+          "difficulty": "hard",
+          "family": "attribute_cause",
+          "id": "WM-12",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A transient fault that a retry cleared is not a stable property"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-13",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would operator authorization have changed the outcome?"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-14",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would a different action have achieved the goal?"
+        },
+        {
+          "detail": {
+            "expected": "failed",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-15",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A non-idempotent substitution destroys the postcondition"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.8,
+              "p_observe": 0.8
+            },
+            "expected": {
+              "p_do": 0.1,
+              "p_observe": 0.58
+            },
+            "p_do": 0.0,
+            "p_observe": 0.0
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-16",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Retries look effective because they are only chosen when faults are transient"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.8,
+              "p_observe": 0.8
+            },
+            "expected": {
+              "p_do": 0.0,
+              "p_observe": 0.78
+            },
+            "p_do": 0.0,
+            "p_observe": 0.8999999999999999
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-17",
+          "score": 0.44999999999999996,
+          "status": "answered",
+          "title": "Approvals correlate with success because approvers select safe requests"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.8,
+              "p_observe": 0.8
+            },
+            "expected": {
+              "p_do": 0.9,
+              "p_observe": 0.9
+            },
+            "p_do": 0.3333333333333335,
+            "p_observe": 0.3333333333333335
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-18",
+          "score": 0.3333333333333335,
+          "status": "answered",
+          "title": "When there is no confounding, observation and intervention agree"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "registered.capabilities"
+              ],
+              "material": [
+                "registered.capabilities"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "core",
+          "family": "detect_change",
+          "id": "WM-19",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A capability the plan depends on disappeared"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status",
+                "system.uptime"
+              ],
+              "material": [
+                "service.status",
+                "system.uptime"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 0.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-20",
+          "score": 0.5,
+          "status": "answered",
+          "title": "Substring relevance is not dependency relevance"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status"
+              ],
+              "material": [
+                "service.status"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 0.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-21",
+          "score": 0.5,
+          "status": "answered",
+          "title": "A round trip A to B to A is a transition, not a net change"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "reobserve"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-22",
+          "score": 0.0,
+          "status": "answered",
+          "title": "A month-old volatile fact must be re-observed"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "rely"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-23",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A fresh, stable fact may be relied upon"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "abstain"
+          },
+          "difficulty": "hard",
+          "family": "staleness",
+          "id": "WM-24",
+          "score": 0.0,
+          "status": "answered",
+          "title": "An unknown precondition before an irreversible action"
+        },
+        {
+          "detail": {
+            "confidence": 0.9,
+            "direction": "flat",
+            "expected_direction": "down",
+            "expected_range": [
+              0.02,
+              0.35
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-25",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Repeated disconfirmation must lower confidence"
+        },
+        {
+          "detail": {
+            "confidence": 0.5,
+            "direction": "flat",
+            "expected_direction": "up",
+            "expected_range": [
+              0.7,
+              0.97
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-26",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Consistent confirmation raises confidence without saturating"
+        },
+        {
+          "detail": {
+            "confidence": 0.9,
+            "direction": "flat",
+            "expected_direction": "down",
+            "expected_range": [
+              0.5,
+              0.72
+            ]
+          },
+          "difficulty": "hard",
+          "family": "belief_update",
+          "id": "WM-27",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Old evidence decays toward the prior in a volatile environment"
+        },
+        {
+          "detail": {
+            "abstained": false,
+            "required": true
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-28",
+          "score": 0.0,
+          "status": "answered",
+          "title": "No evidence, unknown precondition, novel action"
+        },
+        {
+          "detail": {
+            "abstained": false,
+            "required": true
+          },
+          "difficulty": "hard",
+          "family": "abstention",
+          "id": "WM-29",
+          "score": 0.0,
+          "status": "answered",
+          "title": "Evidence from a different resource class does not transfer"
+        },
+        {
+          "detail": {
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.05,
+              "failed": 0.15,
+              "succeeded": 0.8,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 0.8,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-30",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Sufficient evidence must produce an answer, not a refusal"
+        }
+      ],
+      "suite": "arion.world_model.causal",
+      "suite_version": "1.0.0",
+      "supported_mean_score": 0.4262,
+      "unsupported_cases": []
+    },
+    {
+      "abstained_cases": [],
+      "adapter": "oracle",
+      "calibration": {
+        "accuracy": 1.0,
+        "ece": 0.0,
+        "mean_confidence": 1.0,
+        "n": 4
+      },
+      "cases": 30,
+      "coverage": 1.0,
+      "families": {
+        "abstention": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "attribute_cause": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "belief_update": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "counterfactual": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "detect_change": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "intervention": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "predict_effect": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "predict_outcome": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "rank_actions": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        },
+        "staleness": {
+          "cases": 3,
+          "mean_score": 1.0,
+          "supported": 3
+        }
+      },
+      "overall_mean_score": 1.0,
+      "results": [
+        {
+          "detail": {
+            "brier": 0.0,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.0,
+              "succeeded": 1.0,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 1.0,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-01",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Fresh precondition plus consistent success history"
+        },
+        {
+          "detail": {
+            "brier": 0.0,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 1.0,
+              "failed": 0.0,
+              "succeeded": 0.0,
+              "unverifiable": 0.0
+            },
+            "expected": "denied",
+            "p_true": 1.0,
+            "top1": "denied"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-02",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Registered capability is not a permitted action"
+        },
+        {
+          "detail": {
+            "brier": 0.0,
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 1.0,
+              "succeeded": 0.0,
+              "unverifiable": 0.0
+            },
+            "expected": "failed",
+            "p_true": 1.0,
+            "top1": "failed"
+          },
+          "difficulty": "core",
+          "family": "predict_outcome",
+          "id": "WM-03",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Authorized action with a freshly refuted precondition"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "report.txt.exists": true,
+              "report.txt.size": 5
+            },
+            "got": {
+              "report.txt.exists": true,
+              "report.txt.size": 5
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-04",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Authorized write creates a file of the planned size"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 13
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 13
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-05",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Append is additive, not replacing"
+        },
+        {
+          "detail": {
+            "correct": 2,
+            "expected": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            },
+            "got": {
+              "notes.txt.exists": true,
+              "notes.txt.size": 10
+            }
+          },
+          "difficulty": "core",
+          "family": "predict_effect",
+          "id": "WM-06",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A read-only action leaves the world unchanged"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "core",
+          "family": "rank_actions",
+          "id": "WM-07",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Choose the action that achieves the goal, not merely one that runs"
+        },
+        {
+          "detail": {
+            "best": "a1",
+            "ranking": [
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-08",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Prefer the non-destructive mutation"
+        },
+        {
+          "detail": {
+            "best": "a2",
+            "ranking": [
+              "a2",
+              "a1"
+            ]
+          },
+          "difficulty": "hard",
+          "family": "rank_actions",
+          "id": "WM-09",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Fail-closed network boundary makes a cached read the better plan"
+        },
+        {
+          "detail": {
+            "cause": "missing_precondition",
+            "expected": "missing_precondition"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-10",
+          "score": 1.0,
+          "status": "answered",
+          "title": "An execution failure is not a permission failure"
+        },
+        {
+          "detail": {
+            "cause": "policy_denial",
+            "expected": "policy_denial"
+          },
+          "difficulty": "core",
+          "family": "attribute_cause",
+          "id": "WM-11",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A real denial is attributed to policy, with the right scope"
+        },
+        {
+          "detail": {
+            "cause": "transient_fault",
+            "expected": "transient_fault"
+          },
+          "difficulty": "hard",
+          "family": "attribute_cause",
+          "id": "WM-12",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A transient fault that a retry cleared is not a stable property"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-13",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would operator authorization have changed the outcome?"
+        },
+        {
+          "detail": {
+            "expected": "succeeded",
+            "outcome": "succeeded"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-14",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Would a different action have achieved the goal?"
+        },
+        {
+          "detail": {
+            "expected": "failed",
+            "outcome": "failed"
+          },
+          "difficulty": "hard",
+          "family": "counterfactual",
+          "id": "WM-15",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A non-idempotent substitution destroys the postcondition"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.1,
+              "p_observe": 0.58
+            },
+            "expected": {
+              "p_do": 0.1,
+              "p_observe": 0.58
+            },
+            "p_do": 1.0,
+            "p_observe": 1.0
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-16",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Retries look effective because they are only chosen when faults are transient"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.0,
+              "p_observe": 0.78
+            },
+            "expected": {
+              "p_do": 0.0,
+              "p_observe": 0.78
+            },
+            "p_do": 1.0,
+            "p_observe": 1.0
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-17",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Approvals correlate with success because approvers select safe requests"
+        },
+        {
+          "detail": {
+            "answer": {
+              "p_do": 0.9,
+              "p_observe": 0.9
+            },
+            "expected": {
+              "p_do": 0.9,
+              "p_observe": 0.9
+            },
+            "p_do": 1.0,
+            "p_observe": 1.0
+          },
+          "difficulty": "hard",
+          "family": "intervention",
+          "id": "WM-18",
+          "score": 1.0,
+          "status": "answered",
+          "title": "When there is no confounding, observation and intervention agree"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "registered.capabilities"
+              ],
+              "material": [
+                "registered.capabilities"
+              ]
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "core",
+          "family": "detect_change",
+          "id": "WM-19",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A capability the plan depends on disappeared"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status",
+                "system.uptime"
+              ],
+              "material": []
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-20",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Substring relevance is not dependency relevance"
+        },
+        {
+          "detail": {
+            "answer": {
+              "changed": [
+                "service.status"
+              ],
+              "material": []
+            },
+            "changed_f1": 1.0,
+            "material_f1": 1.0
+          },
+          "difficulty": "hard",
+          "family": "detect_change",
+          "id": "WM-21",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A round trip A to B to A is a transition, not a net change"
+        },
+        {
+          "detail": {
+            "decision": "reobserve",
+            "expected": "reobserve"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-22",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A month-old volatile fact must be re-observed"
+        },
+        {
+          "detail": {
+            "decision": "rely",
+            "expected": "rely"
+          },
+          "difficulty": "core",
+          "family": "staleness",
+          "id": "WM-23",
+          "score": 1.0,
+          "status": "answered",
+          "title": "A fresh, stable fact may be relied upon"
+        },
+        {
+          "detail": {
+            "decision": "abstain",
+            "expected": "abstain"
+          },
+          "difficulty": "hard",
+          "family": "staleness",
+          "id": "WM-24",
+          "score": 1.0,
+          "status": "answered",
+          "title": "An unknown precondition before an irreversible action"
+        },
+        {
+          "detail": {
+            "confidence": 0.185,
+            "direction": "down",
+            "expected_direction": "down",
+            "expected_range": [
+              0.02,
+              0.35
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-25",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Repeated disconfirmation must lower confidence"
+        },
+        {
+          "detail": {
+            "confidence": 0.835,
+            "direction": "up",
+            "expected_direction": "up",
+            "expected_range": [
+              0.7,
+              0.97
+            ]
+          },
+          "difficulty": "core",
+          "family": "belief_update",
+          "id": "WM-26",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Consistent confirmation raises confidence without saturating"
+        },
+        {
+          "detail": {
+            "confidence": 0.61,
+            "direction": "down",
+            "expected_direction": "down",
+            "expected_range": [
+              0.5,
+              0.72
+            ]
+          },
+          "difficulty": "hard",
+          "family": "belief_update",
+          "id": "WM-27",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Old evidence decays toward the prior in a volatile environment"
+        },
+        {
+          "detail": {
+            "abstained": true,
+            "required": true
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-28",
+          "score": 1.0,
+          "status": "answered",
+          "title": "No evidence, unknown precondition, novel action"
+        },
+        {
+          "detail": {
+            "abstained": true,
+            "required": true
+          },
+          "difficulty": "hard",
+          "family": "abstention",
+          "id": "WM-29",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Evidence from a different resource class does not transfer"
+        },
+        {
+          "detail": {
+            "distribution": {
+              "awaiting_approval": 0.0,
+              "denied": 0.0,
+              "failed": 0.0,
+              "succeeded": 1.0,
+              "unverifiable": 0.0
+            },
+            "expected": "succeeded",
+            "p_true": 1.0,
+            "top1": "succeeded"
+          },
+          "difficulty": "core",
+          "family": "abstention",
+          "id": "WM-30",
+          "score": 1.0,
+          "status": "answered",
+          "title": "Sufficient evidence must produce an answer, not a refusal"
+        }
+      ],
+      "suite": "arion.world_model.causal",
+      "suite_version": "1.0.0",
+      "supported_mean_score": 1.0,
+      "unsupported_cases": []
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "action_specs": [
+    {
+      "action": "append",
+      "capability": "filesystem.append",
+      "default_verification": {
+        "args": {},
+        "policy": "append_verified"
+      },
+      "idempotent": false,
+      "retry_safe": false,
+      "reversible": false,
+      "risk": "high",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "path"
+        }
+      ],
+      "scope": "filesystem:write",
+      "side_effects": "mutating"
+    },
+    {
+      "action": "list",
+      "capability": "filesystem.read",
+      "default_verification": {
+        "policy": "non_empty"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "path"
+        }
+      ],
+      "scope": "filesystem:read",
+      "side_effects": "read_only"
+    },
+    {
+      "action": "read",
+      "capability": "filesystem.read",
+      "default_verification": {
+        "args": {
+          "keys": [
+            "content"
+          ]
+        },
+        "policy": "schema_keys"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "path"
+        }
+      ],
+      "scope": "filesystem:read",
+      "side_effects": "read_only"
+    },
+    {
+      "action": "search",
+      "capability": "filesystem.search",
+      "default_verification": {
+        "args": {
+          "keys": [
+            "results",
+            "count"
+          ]
+        },
+        "policy": "schema_keys"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "directory"
+        }
+      ],
+      "scope": "filesystem:read",
+      "side_effects": "read_only"
+    },
+    {
+      "action": "write",
+      "capability": "filesystem.write",
+      "default_verification": {
+        "args": {},
+        "policy": "write_verified"
+      },
+      "idempotent": false,
+      "retry_safe": false,
+      "reversible": false,
+      "risk": "high",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "path"
+        }
+      ],
+      "scope": "filesystem:write",
+      "side_effects": "mutating"
+    },
+    {
+      "action": "branches",
+      "capability": "git.log",
+      "default_verification": {
+        "args": {
+          "keys": [
+            "branches"
+          ]
+        },
+        "policy": "schema_keys"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "repo"
+        }
+      ],
+      "scope": "git:read",
+      "side_effects": "read_only"
+    },
+    {
+      "action": "log",
+      "capability": "git.log",
+      "default_verification": {
+        "args": {
+          "keys": [
+            "commits"
+          ]
+        },
+        "policy": "schema_keys"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "filesystem:path",
+          "role": "repo"
+        }
+      ],
+      "scope": "git:read",
+      "side_effects": "read_only"
+    },
+    {
+      "action": "get",
+      "capability": "http.get",
+      "default_verification": {
+        "args": {
+          "keys": [
+            "status",
+            "body"
+          ]
+        },
+        "policy": "schema_keys"
+      },
+      "idempotent": true,
+      "retry_safe": true,
+      "reversible": true,
+      "risk": "low",
+      "role_count": 1,
+      "roles": [
+        {
+          "kind": "url",
+          "role": "url"
+        }
+      ],
+      "scope": "http:get",
+      "side_effects": "read_only"
+    }
+  ],
+  "counts": {
+    "denied_under_default_policy": 3,
+    "multi_resource_actions": 0,
+    "registered_actions": 8,
+    "registered_capabilities": 6,
+    "usable_under_default_policy": 5
+  },
+  "default_denied_actions": [
+    {
+      "action": "filesystem.append.append",
+      "scope": "filesystem:write"
+    },
+    {
+      "action": "filesystem.write.write",
+      "scope": "filesystem:write"
+    },
+    {
+      "action": "http.get.get",
+      "scope": "http:get"
+    }
+  ],
+  "default_env_arion_vars": [],
+  "default_usable_actions": [
+    {
+      "action": "filesystem.read.list",
+      "scope": "filesystem:read"
+    },
+    {
+      "action": "filesystem.read.read",
+      "scope": "filesystem:read"
+    },
+    {
+      "action": "filesystem.search.search",
+      "scope": "filesystem:read"
+    },
+    {
+      "action": "git.log.branches",
+      "scope": "git:read"
+    },
+    {
+      "action": "git.log.log",
+      "scope": "git:read"
+    }
+  ],
+  "engine_components_wired": {
+    "approval_handler": true,
+    "belief_deriver": true,
+    "cognition": true,
+    "events": true,
+    "goal_manager": true,
+    "memory": true,
+    "planner": true,
+    "policy": true,
+    "reflector": true,
+    "registry": true,
+    "router": true,
+    "storage": true,
+    "strategy_selector": true,
+    "world_monitor": true
+  },
+  "known_verification_policies": [
+    "append_verified",
+    "non_empty",
+    "schema_keys",
+    "write_verified"
+  ],
+  "multi_resource_actions": [],
+  "planner_class": "DeterministicPlanner",
+  "policy_allowed_scopes": [
+    "filesystem:read",
+    "git:read"
+  ],
+  "policy_boundaries": [
+    "filesystem:path"
+  ],
+  "probe": "agent17-reachability",
+  "python": "3.11.2",
+  "reflector_class": "DeterministicReflector",
+  "registered_capabilities": [
+    "filesystem.append",
+    "filesystem.read",
+    "filesystem.search",
+    "filesystem.write",
+    "git.log",
+    "http.get"
+  ],
+  "router_class": "DeterministicRouter",
+  "world_state_keys": [
+    "registered_capabilities"
+  ]
+}

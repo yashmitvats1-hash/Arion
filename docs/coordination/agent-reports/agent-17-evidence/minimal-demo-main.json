@@ -1,0 +1,55 @@
+{
+  "approved": {
+    "approval_requests_seen": [
+      {
+        "action": "write",
+        "capability": "filesystem.write",
+        "policy_outcome": "require_approval",
+        "resource": "report.txt"
+      }
+    ],
+    "file_content": "SUMMARY: 2 lines\n",
+    "file_exists": true,
+    "label": "approve",
+    "steps": [
+      {
+        "index": 0,
+        "status": "succeeded",
+        "verification": "VerificationPolicy(policy='write_verified', args={})"
+      }
+    ],
+    "task_status": "completed"
+  },
+  "arion_imported_from": "/home/user/Arion/arion/__init__.py",
+  "denied": {
+    "approval_requests_seen": [
+      {
+        "action": "write",
+        "capability": "filesystem.write",
+        "policy_outcome": "require_approval",
+        "resource": "report.txt"
+      }
+    ],
+    "file_content": null,
+    "file_exists": false,
+    "label": "deny",
+    "steps": [
+      {
+        "index": 0,
+        "status": "failed",
+        "verification": "VerificationPolicy(policy='write_verified', args={})"
+      }
+    ],
+    "task_status": "failed"
+  },
+  "probe": "agent17-minimal-demo",
+  "python": "3.11.2",
+  "verdict": {
+    "approval_seam_reached_on_approve": true,
+    "approved_content_correct": true,
+    "approved_file_written": true,
+    "demo_feasible_without_new_capability": true,
+    "denied_file_absent": true,
+    "denied_not_reported_success": true
+  }
+}

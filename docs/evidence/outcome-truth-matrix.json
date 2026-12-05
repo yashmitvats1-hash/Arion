@@ -1,0 +1,1608 @@
+{
+  "01_all_required_skipped": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "skipped"
+            ],
+            [
+              1,
+              "skipped"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 2
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "skipped",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "files_exist": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "skipped",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "skipped"
+            ],
+            [
+              1,
+              "skipped"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 2
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "skipped",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "files_exist": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read a.txt and b.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'a.txt' is achievable"
+        ],
+        "capability_executions": 0,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "skipped",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "a.txt"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "02_some_required_skipped": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "partial",
+          "blockers": [
+            [
+              1,
+              "skipped"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 2
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (partial)"
+          ]
+        },
+        "step_outcomes": {
+          "0": "succeeded",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "b_exists": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "partial",
+          "blockers": [
+            [
+              1,
+              "skipped"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 2
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (partial)"
+          ]
+        },
+        "step_outcomes": {
+          "0": "succeeded",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "b_exists": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read a.txt and b.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'a.txt' is achievable"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "a.txt"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "03_optional_skipped_required_ok": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 1,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "a_exists": true
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 1,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded",
+          "1": "skipped"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "a_exists": true
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read a.txt (optional: notes.txt)' is achievable with the current capability set.",
+          "filesystem.read/read on 'a.txt' is achievable"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "a.txt"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "04_authorization_denied": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "denied"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": true,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "denied"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "report_exists": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 1,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "denied"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": true,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "denied"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "report_exists": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "This goal requires authorization the current policy does not grant.",
+          "filesystem.write/write on 'report.txt' is not permitted by current policy"
+        ],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": true,
+        "denial_events": 1,
+        "episode_outcomes": [
+          "denied"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "write",
+            "capability": "filesystem.write",
+            "category": "avoid",
+            "resource": "report.txt"
+          }
+        ],
+        "next_strategy": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [
+            "ep_c5f4b3b61ea1"
+          ],
+          "guidance_ids": [
+            "guide_3614f02d25f7"
+          ]
+        }
+      }
+    }
+  },
+  "05_capability_fails": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "missing_exists": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "missing_exists": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read missing.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'missing.txt' is not permitted by current policy"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": true,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "failed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "avoid",
+            "resource": "missing.txt"
+          }
+        ],
+        "next_strategy": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [
+            "ep_a56fcc179a8b"
+          ],
+          "guidance_ids": [
+            "guide_9eb7a5a9065a"
+          ]
+        }
+      }
+    }
+  },
+  "06_http_shape_ok_status_bad": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "http_status": 500
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "http_status": 500
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'fetch https://example.invalid/status' is achievable with the current capability set.",
+          "http.get/get on 'https://example.invalid/status' is achievable"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "get",
+            "capability": "http.get",
+            "category": "prefer",
+            "resource": "https://example.invalid/status"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "07_unverifiable": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "unverifiable"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "unverifiable"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "constructed": true,
+        "file_exists": true
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "unverifiable"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "unverifiable"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "constructed": true,
+        "file_exists": true
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read README.md' is achievable with the current capability set.",
+          "filesystem.read/read on 'README.md' is achievable"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          [
+            0
+          ]
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "README.md"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "08_interrupted_before_execution": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "not_run"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "not_run"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "executed": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "pending"
+        ],
+        "task_status": "created",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "not_run"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "not_run"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "executed": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "pending"
+        ],
+        "task_status": "created",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "09_in_doubt_mutation": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unknown",
+          "blockers": [
+            [
+              0,
+              "in_doubt"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.2,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "in-doubt mutation: outcome unknown",
+            "goal not completed (unknown)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "in_doubt"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "journal": "BASE"
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 0,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 1,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unknown",
+          "blockers": [
+            [
+              0,
+              "in_doubt"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.2,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "in-doubt mutation: outcome unknown",
+            "goal not completed (unknown)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "in_doubt"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": true,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "journal": "BASE"
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'append to journal' is achievable with the current capability set.",
+          "filesystem.append/append on 'journal.txt' is achievable"
+        ],
+        "capability_executions": 0,
+        "claims_achievable": true,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 1,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "append",
+            "capability": "filesystem.append",
+            "category": "prefer",
+            "resource": "journal.txt"
+          }
+        ],
+        "next_strategy": "direct",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": []
+        }
+      }
+    }
+  },
+  "10_conflicting_observations": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": false,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "final_exists": true,
+        "first_task": "task_fd059c754ed9"
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": false,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "final_exists": true,
+        "first_task": "task_68fa9b6b47ee"
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read flaky.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'flaky.txt' is achievable",
+          "Goal 'read flaky.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'flaky.txt' is not permitted by current policy"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": true,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "avoid",
+            "resource": "flaky.txt"
+          },
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "flaky.txt"
+          }
+        ],
+        "next_strategy": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [
+            "ep_bdf1b9a67b5b"
+          ],
+          "guidance_ids": [
+            "guide_c6c76539cb1e"
+          ]
+        }
+      }
+    }
+  },
+  "11_false_guidance_preexists": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "phantom_exists": false
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "unachieved",
+          "blockers": [
+            [
+              0,
+              "failed"
+            ]
+          ],
+          "completed": false,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 0,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.4,
+          "negative_guidance": true,
+          "permission_belief": false,
+          "positive_achievement": false,
+          "reasons": [
+            "goal not completed (unachieved)",
+            "no required step was executed and verified"
+          ]
+        },
+        "step_outcomes": {
+          "0": "failed"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": true
+      },
+      "ground_truth": {
+        "phantom_exists": false
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read phantom.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'phantom.txt' is not permitted by current policy",
+          "Goal 'read phantom.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'phantom.txt' is achievable"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": true,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "failed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "verification_passed": 0
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "avoid",
+            "resource": "phantom.txt"
+          },
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "phantom.txt"
+          }
+        ],
+        "next_strategy": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [
+            "ep_00dc5c8d84f8"
+          ],
+          "guidance_ids": [
+            "guide_1e05ed958e44"
+          ]
+        }
+      }
+    }
+  },
+  "12_later_success_validates": {
+    "memory_off": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": false,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "first_task": "task_03ef5b62fc3b",
+        "late_exists": true
+      },
+      "memory_enabled": false,
+      "production": {
+        "belief_statements": [],
+        "capability_executions": 1,
+        "claims_achievable": false,
+        "claims_not_permitted": false,
+        "denial_events": 0,
+        "episode_outcomes": [],
+        "episode_unverifiable": [],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      }
+    },
+    "memory_on": {
+      "contract": {
+        "completion": {
+          "achievement": "achieved",
+          "blockers": [],
+          "completed": true,
+          "optional_total": 0,
+          "reasons": [],
+          "required_succeeded": 1,
+          "required_total": 1
+        },
+        "promotion": {
+          "confidence_cap": 0.9,
+          "negative_guidance": false,
+          "permission_belief": false,
+          "positive_achievement": true,
+          "reasons": []
+        },
+        "step_outcomes": {
+          "0": "succeeded"
+        }
+      },
+      "divergence": {
+        "completion_disagrees": false,
+        "positive_knowledge_disagrees": false
+      },
+      "ground_truth": {
+        "first_task": "task_255aa90e9ec8",
+        "late_exists": true
+      },
+      "memory_enabled": true,
+      "production": {
+        "belief_statements": [
+          "Goal 'read late.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'late.txt' is achievable",
+          "Goal 'read late.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'late.txt' is not permitted by current policy"
+        ],
+        "capability_executions": 1,
+        "claims_achievable": true,
+        "claims_not_permitted": true,
+        "denial_events": 0,
+        "episode_outcomes": [
+          "completed"
+        ],
+        "episode_unverifiable": [
+          []
+        ],
+        "open_recoveries": 0,
+        "step_statuses": [
+          "succeeded"
+        ],
+        "task_status": "completed",
+        "verification_passed": 1
+      },
+      "subsequent_planning": {
+        "guidance": [
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "avoid",
+            "resource": "late.txt"
+          },
+          {
+            "action": "read",
+            "capability": "filesystem.read",
+            "category": "prefer",
+            "resource": "late.txt"
+          }
+        ],
+        "next_strategy": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [
+            "ep_eea3c73d38e2"
+          ],
+          "guidance_ids": [
+            "guide_95306495b24e"
+          ]
+        }
+      }
+    }
+  }
+}

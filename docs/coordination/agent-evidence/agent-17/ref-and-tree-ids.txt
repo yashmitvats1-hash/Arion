@@ -1,0 +1,28 @@
+Agent 17 — live refs and tree IDs, 2026-12-05
+
+== exact SHAs ==
+main                                             77dad38ed05e4992a471f86c205a626e96ab81a0
+arena/851b650e-arion                             97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+arena/37d122c8-arion                             4346f1fa5223dbbed5c26e135fb01a17b38148c4
+coordination/30-agent-work-orders-2026-12-05     a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+
+== PR30 tree-ID identity (3309d2cc vs 97d94d2c) ==
+3309d2cc4eb3:arion  906776843295cac07afa3b498dbe8af851086911
+3309d2cc4eb3:tests  6108f81647cbaa8aee0e4e7901d03a2510893056
+97d94d2cc78e:arion  906776843295cac07afa3b498dbe8af851086911
+97d94d2cc78e:tests  6108f81647cbaa8aee0e4e7901d03a2510893056
+
+== PR31 trees CHANGED (baa315b8 vs 4346f1fa) ==
+baa315b885c3:arion  3ac71990399dcc0cb8db3bad9cee05e17752fac9
+baa315b885c3:tests  a9f2940e3bbbd376a336c3367777af0ec799f387
+4346f1fa5223:arion  3806060e4905583d486795f3baddd07c6051a28f
+4346f1fa5223:tests  fdb3153c1f56ec579612fef90371e59b0d931216
+
+== CI absence ==
+main workflows=0
+97d94d2cc78e workflows=0
+4346f1fa5223 workflows=0
+gh run list --limit 5 -> (empty)
+
+== canonical branch published? ==
+candidate/ branches: 0
