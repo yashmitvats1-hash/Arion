@@ -1,0 +1,105 @@
+diff --git a/arion/capabilities/registry.py b/arion/capabilities/registry.py
+index fcd0229..0cbd19e 100644
+--- a/arion/capabilities/registry.py
++++ b/arion/capabilities/registry.py
+@@ -611,9 +611,24 @@ def policy_is_usable(policy: Any, args: Any) -> bool:
+     if not isinstance(policy, str) or not policy:
+         return False
+     if policy == "schema_keys":
+-        keys = args.get("keys") if isinstance(args, dict) else None
+-        return (isinstance(keys, list) and bool(keys)
+-                and all(isinstance(k, str) and k for k in keys))
++        if not isinstance(args, dict) or set(args.keys()) != {"keys"}:
++            return False
++        keys = args.get("keys")
++        return (
++            isinstance(keys, list)
++            and bool(keys)
++            and all(isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys)
++        )
++    if policy == "http_status_ok":
++        if not isinstance(args, dict) or not (set(args.keys()) <= {"min", "max"}):
++            return False
++        low = args.get("min", 200)
++        high = args.get("max", 299)
++        return (
++            isinstance(low, int) and not isinstance(low, bool)
++            and isinstance(high, int) and not isinstance(high, bool)
++            and 200 <= low <= high <= 299
++        )
+     return True
+ 
+ 
+diff --git a/arion/intelligence/plan_schema.py b/arion/intelligence/plan_schema.py
+index 7a91a33..7884fe1 100644
+--- a/arion/intelligence/plan_schema.py
++++ b/arion/intelligence/plan_schema.py
+@@ -93,16 +93,33 @@ def validate_verification_spec(policy: Any, args: Any, where: str = "verificatio
+     if not isinstance(args, dict):
+         raise PlanSchemaValidationError(f"{where}: verification args must be an object")
+     if policy == "schema_keys":
++        if set(args.keys()) != {"keys"}:
++            raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' accepts only 'keys'")
+         keys = args.get("keys")
+-        if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
+-            raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' requires args.keys as a list of strings")
++        if not isinstance(keys, list) or not all(
++            isinstance(k, str) and bool(k.strip()) and k == k.strip() for k in keys
++        ):
++            raise PlanSchemaValidationError(
++                f"{where}: policy 'schema_keys' requires args.keys as a list of non-empty normalized strings"
++            )
+         if not keys:
+-            # An empty key list verifies nothing; accepting it would let a
+-            # structurally perfect error response pass as success.
+             raise PlanSchemaValidationError(
+                 f"{where}: policy 'schema_keys' requires a non-empty args.keys "
+                 "(a requirement that checks nothing is not a requirement)"
+             )
++    elif policy == "http_status_ok":
++        if not (set(args.keys()) <= {"min", "max"}):
++            raise PlanSchemaValidationError(f"{where}: policy 'http_status_ok' accepts only 'min' and 'max'")
++        low = args.get("min", 200)
++        high = args.get("max", 299)
++        if (
++            not isinstance(low, int) or isinstance(low, bool)
++            or not isinstance(high, int) or isinstance(high, bool)
++            or not (200 <= low <= high <= 299)
++        ):
++            raise PlanSchemaValidationError(
++                f"{where}: policy 'http_status_ok' requires integer bounds satisfying 200 <= min <= max <= 299"
++            )
+     return VerificationPolicy(policy=policy, args=dict(args))
+ 
+ 
+diff --git a/arion/state/outcomes.py b/arion/state/outcomes.py
+index a2bf98a..05b851b 100644
+--- a/arion/state/outcomes.py
++++ b/arion/state/outcomes.py
+@@ -111,15 +111,18 @@ def step_is_accomplished(step: Any) -> bool:
+ 
+ 
+ def upstream_error(step: PlanStep) -> bool:
+-    """True when an HTTP fetch returned an unsuccessful status.
+-
+-    A well-shaped response with a 4xx/5xx status is not a successful fetch,
+-    whatever shape policy passed (R21-C07).
+-    """
+-    if step.capability != "http.get":
++    """True when a step observation reports an error envelope or non-2xx HTTP status."""
++    result = step.result
++    if not isinstance(result, dict):
+         return False
+-    status = (step.result or {}).get("status")
+-    return isinstance(status, int) and not isinstance(status, bool) and not (200 <= status < 300)
++    if result.get("ok") is False or result.get("success") is False:
++        return True
++    if result.get("error"):
++        return True
++    status = result.get("status")
++    if step.capability == "http.get":
++        return not isinstance(status, int) or isinstance(status, bool) or not (200 <= status < 300)
++    return isinstance(status, int) and not isinstance(status, bool) and status >= 400
+ 
+ 
+ def classify_verification(
