@@ -344,9 +344,14 @@ Artifacts: `round4-table.json` (machine), `round4-table.md` (same table),
 
 ## 12. Publication record
 
-* commit: `PENDING`
-* pushed to `arena/b976ac2b-arion`: `PENDING`
-* PR #48 conversation: `PENDING`
+* evidence + report commit: `3a9ff79928628fc553b606b2d17a8cba00e73557`
+  ("Agent 10 (round 4): 27-row challenge vs normative contract e8aefe4")
+* pushed to `arena/b976ac2b-arion`: yes (`bdf47f1..3a9ff79`)
+* PR #48 (open, unmerged): <https://github.com/yashmitvats1-hash/Arion/pull/48>
+* PR #48 conversation: comment `7436198539` (round-4 return, posted after the
+  commit above)
 * Issue #61 comment: blocked for this token (`Resource not accessible by
-  integration`); fallback is the PR conversation plus
-  `docs/coordination/agent-evidence/agent-10/registry-round4-2026-12-05.md`.
+  integration`, graphql column 49); fallback is the PR conversation plus
+  `docs/coordination/agent-evidence/agent-10/registry-round4-2026-12-05.md`
+* this publication-record edit is a follow-up commit on the same branch; the
+  report body it records is the one committed in `3a9ff79`.
