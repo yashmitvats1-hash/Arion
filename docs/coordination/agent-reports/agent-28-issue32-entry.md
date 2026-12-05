@@ -4,7 +4,8 @@ Issue #32 comments are not writable with this session's GitHub App token. The co
 entry is therefore published here, in the Agent 28 report PR conversation
 (https://github.com/yashmitvats1-hash/Arion/pull/55), and in this committed file, as Issue #45
 rule 6 requires. The exact permission error is recorded in
-`docs/coordination/agent-evidence/agent-28/issue32-comment-attempt.txt`.
+`docs/coordination/agent-evidence/agent-28/issue32-comment-attempt.txt`. A comment on Issue #45
+was rejected with the same error; pull request conversation comments are writable.
 
 ## Entry
 
