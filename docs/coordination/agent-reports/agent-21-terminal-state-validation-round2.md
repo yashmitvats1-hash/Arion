@@ -508,5 +508,10 @@ Round-1 evidence remains untouched one level up in `docs/coordination/agent-evid
 * Evidence + probe + script commit: `9efddebe79d0c237c7e0814e8ed497926c1ad433`
 * Report commit: `68ef159735fcbe7f69f19a9a37ff9b392d4baf22` (this file was
   amended in place to carry its own commit id; the amended commit supersedes it)
-* Per-SHA review comments: PR #30 (`97d94d2c`), PR #31 (`4346f1fa`), PR #54 (`95bc87f5`) — see
-  `registry-submission-round2.md` for the review URLs.
+* Per-SHA review comments posted this round (all `COMMENT` reviews — nothing approved, merged,
+  dismissed or force-pushed):
+  * PR #54 `95bc87f5` — https://github.com/yashmitvats1-hash/Arion/pull/54#pullrequestreview-6201397067
+  * PR #30 `97d94d2c` — https://github.com/yashmitvats1-hash/Arion/pull/30#pullrequestreview-6201398516
+  * PR #31 `9ad860fa1b` (measured via code-identical `4346f1fa`) — https://github.com/yashmitvats1-hash/Arion/pull/31#pullrequestreview-6201400226
+* PR #44 description carries the full round-2 summary above the round-1 record
+  (`gh api -X PATCH repos/yashmitvats1-hash/Arion/pulls/44`, 2026-12-05T07:34:41Z, body 17297 bytes).

@@ -27,6 +27,24 @@ description + per-SHA review comments on the candidate PRs, with the exact error
 Round-1 registry file (unchanged, still authoritative for round 1):
 `docs/coordination/agent-evidence/agent-21/registry-submission.md`.
 
+**Channels that do work, and were used for round 2** (all URLs live at the time of writing):
+
+* `git push` to `arena/b8381118-arion` → `9efddebe` (evidence/probes/scripts), `4342450` (report +
+  this registry file). No force-push; the branch only ever moved forward.
+* `gh api -X PATCH repos/yashmitvats1-hash/Arion/pulls/44` → PR #44 description now carries the
+  round-2 summary above the round-1 record (2026-12-05T07:34:41Z, body 17297 bytes). PR #44 stays
+  **open and unmerged**.
+* `gh api repos/yashmitvats1-hash/Arion/pulls/<n>/reviews -f event=COMMENT` → per-SHA verdicts
+  posted where the candidates live:
+  * **PR #54 `95bc87f5`** — https://github.com/yashmitvats1-hash/Arion/pull/54#pullrequestreview-6201397067
+  * **PR #30 `97d94d2c`** — https://github.com/yashmitvats1-hash/Arion/pull/30#pullrequestreview-6201398516
+  * **PR #31 `9ad860fa1b`** (measured through code-identical `4346f1fa`) — https://github.com/yashmitvats1-hash/Arion/pull/31#pullrequestreview-6201400226
+
+Round-1 reviews remain on record: PR #44 #pullrequestreview-6199993070 and
+#pullrequestreview-6199995531, PR #30 #pullrequestreview-6199998905 (head `3309d2c`), PR #31
+#pullrequestreview-6200000047 (head `baa315b`). Submitted `COMMENT` reviews cannot be dismissed or
+deleted (`422`), so no probe or placeholder review was posted this round.
+
 ---
 
 ## Registry entry
