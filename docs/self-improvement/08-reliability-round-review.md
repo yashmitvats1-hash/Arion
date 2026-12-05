@@ -1,3 +1,10 @@
+> **DATED CORRECTION — 2026-12-05 (Issue #45 refresh; supersedes §1, §3.2 and §5.2 where they conflict).**
+> - **Heads moved:** PR #30 `97d94d2` (production trees `arion/`, `tests/`, `scripts/`, `pyproject.toml` are tree-identical to `3309d2c`; the delta is `docs/coordination/` only); PR #31 `4346f1f` (was `baa315b`; 3 `arion/` files changed); PR #29 `fd3af58` (was `39ade73`); Agent 27 `7fb619f` (was `5d0067f`); Agent 3 `f10fda7` and `main` `77dad38` unchanged.
+> - **§5.2 denial loop is NOT reproduced on PR #31 `4346f1f`:** repeated denied `run_goal` gives 1 task (`failed`) and goal `blocked`. The loop still reproduces on `main`, PR #30 `97d94d2`, PR #29 `fd3af58`, Agent 3 `f10fda7` and Agent 27 `7fb619f` (4 failed tasks, goal `active`). Scenario D and G on #31 now end `blocked`, with 0 approvals requested.
+> - **§3.2 write-authority is unchanged on every head**, including #31 `4346f1f`: under scenario X, `authz.py`, `.github/workflows/a9_probe.yml` and `.git/hooks/post-checkout` are still written. The `.git` refusal remains only on #30.
+> - **Current evidence:** `docs/coordination/agent-evidence/agent-09/matrix-2026-12-05-current-heads.txt` (`run_all.sh` exit 0, zero tracebacks, heads named in each block). The 2026-12-05 results file under `docs/self-improvement/repro/` is superseded for head identity but still records the earlier run.
+> - **Canonical SHA:** not yet published (Issue #45, Agent 1). These results are per-head observations, not a candidate verdict.
+
 # 08 — Reliability-round review of the self-improvement design (Round 30)
 
 - **Agent:** 9 (Safe self-improvement design reviewer), 30-agent reliability operation, issued 2026-12-05.
