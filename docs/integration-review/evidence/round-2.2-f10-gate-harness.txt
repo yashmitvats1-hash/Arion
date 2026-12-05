@@ -1,0 +1,33 @@
+# The F10 gate merged into main by PR #21 is environment-sensitive (Agent 19, 2026-12-04).
+# 1) bare venv (pytest only, arion not installed), exactly as pytest launches the child:
+$ .venv/bin/python -m pytest tests/test_issue18_audit_regressions.py -q -p no:cacheprovider -o addopts= -rX
+xxxxxxxxxFxx..........                                                   [100%]
+=================================== FAILURES ===================================
+_______________ test_issue18_desired_invariant[F10-crash-append] _______________
+[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 failed, 10 passed, 11 xfailed in 1.58s
+exit=1
+
+# 2) same command with PYTHONPATH=/home/user/Arion so the child process can import arion:
+$ PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest tests/test_issue18_audit_regressions.py -q -p no:cacheprovider -o addopts= -rX
+xxxxxxxxxxxx..........                                                   [100%]
+10 passed, 12 xfailed in 1.73s
+exit=0
+
+# 3) the child as pytest launches it (no PYTHONPATH):
+  File "/home/user/Arion/scripts/audit_issue18_repro.py", line 29, in <module>
+    from arion.bootstrap import build_engine
+ModuleNotFoundError: No module named 'arion'
+
+# 4) the probe called directly with PYTHONPATH set (the defect on main@77dad38):
+{
+ "reproduced": true,
+ "child_returncode": 86,
+ "after_crash": "BASEA",
+ "after_restart": "BASEAA",
+ "goal_status": "completed",
+ "resumed_task_status": "completed",
+ "task_status": "completed",
+ "append_attempts_total": 2,
+ "recovery_records": 0
+}

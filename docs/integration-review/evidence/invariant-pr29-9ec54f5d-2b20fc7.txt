@@ -1,0 +1,8 @@
+........xxxxFFFxxx.x                                                     [100%]
+=================================== FAILURES ===================================
+_______________ test_skipped_work_does_not_yield_prefer_guidance _______________
+[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource
+____________ test_skipped_work_does_not_yield_achievable_knowledge _____________
+[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson
+__________ test_skipped_work_is_not_retained_or_reused_after_restart ___________
+[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context

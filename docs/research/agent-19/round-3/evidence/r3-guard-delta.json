@@ -1,0 +1,58 @@
+{
+  "committed_ref": "3b7fb57",
+  "old_rules": 7,
+  "new_rules": 16,
+  "escaped": 10,
+  "samples": [
+    {
+      "sentence": "AI can never be conscious.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "The system is incapable of consciousness.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "The model denies having feelings, so it is not conscious.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Autonomy turns the agent into someone rather than something.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Persistence makes the system a persistent subject.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Subjective experience is nothing but global broadcast.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Arion is curious about the file.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Arion should have moral rights.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Phenomenal experience emerges from the global workspace.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    },
+    {
+      "sentence": "Consciousness is simply self-modeling.",
+      "old_guard_flagged": false,
+      "new_guard_flagged": true
+    }
+  ]
+}

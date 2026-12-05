@@ -1,0 +1,224 @@
+Scratch-tree run: main@77dad38 + the 11-file spine delta of 0ba6b8e + 0ba6b8e's five test files
++ this branch's tests/test_false_success_invariant.py. Nothing was merged into any branch.
+
+tree:    git archive 77dad38 -> /tmp/r22b/port-main
+patch:   git diff 8e490ef..0ba6b8e -- arion/capabilities arion/cognition arion/memory \
+             arion/orchestration arion/state        (11 files, +798/-82, applies cleanly)
+excluded from the patch: arion/initiative/, arion/identity/, arion/interfaces/cli.py,
+             arion/observability/events.py
+tests:   0ba6b8e:tests/test_canonical_outcome_round2_1.py, tests/test_outcome_truth_round2_2.py,
+             tests/test_redteam_outcome_chains.py, tests/test_step_skipped.py, tests/test_replanning.py
+command: PYTHONPATH=/tmp/r22b/port-main .venv/bin/python -m pytest -q -p no:cacheprovider -o addopts= \
+             --junitxml=/tmp/r22b/junit-port-main.xml
+result:  2125 passed, 2 skipped, 17 xfailed, 18 failed (all strict XPASS), 217.48 s, exit 1
+
+per file (pass / xfail / skip / XPASS-strict / other-failure):
+  TestFilesystemSearch                           8     0     0     0     0
+  TestM9AAdversarialPaths                        5     0     0     0     0
+  TestM9AHappyPath                               4     0     0     0     0
+  TestM9ASecurityProperties                      2     0     0     0     0
+  test_api_authz_unification                    26     0     0     0     0
+  test_append_authorization                     14     0     0     0     0
+  test_append_capability                        11     0     0     0     0
+  test_append_execution                          5     0     0     0     0
+  test_append_sequential_lock_coordination       3     0     0     0     0
+  test_approval                                  4     0     0     0     0
+  test_approval_api                             10     0     0     0     0
+  test_approval_compatibility_fencing            8     0     0     0     0
+  test_approval_expiry                           8     0     0     0     0
+  test_approval_queue                           12     0     0     0     0
+  test_atomic_approval                          11     0     0     0     0
+  test_atomic_recovery_acknowledgement           5     0     0     0     0
+  test_atomic_scheduler_reclaim                  9     0     0     0     0
+  test_audit                                     5     0     0     0     0
+  test_authz                                    20     0     0     0     0
+  test_authz_resource_set                       15     0     0     0     0
+  test_belief_invariant                         14     0     0     0     0
+  test_bootstrap_registry_invariant              8     0     0     0     0
+  test_boundary_every_resource                  19     0     0     0     0
+  test_canonical_outcome_round2_1               16     0     0     0     0
+  test_capabilities                              9     0     1     0     0
+  test_capability_boundary_transit              15     0     0     0     0
+  test_capability_declaration_contract          40     0     0     0     0
+  test_capacity_explanations                    10     0     0     0     0
+  test_capacity_planning                        11     0     0     0     0
+  test_capacity_planning_adversarial             8     0     0     0     0
+  test_capacity_planning_cross_process           4     0     0     0     0
+  test_capacity_snapshot                         9     0     0     0     0
+  test_ceiling_admission                        10     0     0     0     0
+  test_ceiling_adversarial                      11     0     0     0     0
+  test_ceiling_cross_process                     6     0     0     0     0
+  test_ceiling_status_planning                  13     0     0     0     0
+  test_checkpoint_retention                      5     0     0     0     0
+  test_cli                                       5     0     0     0     0
+  test_cli_approvals                             4     0     0     0     0
+  test_cli_capacity_planning                     7     0     0     0     0
+  test_cli_ceilings                              7     0     0     0     0
+  test_cli_durable_goals                         4     0     0     0     0
+  test_cli_locks                                 6     0     0     0     0
+  test_cli_recovery                              3     0     0     0     0
+  test_cli_reservations                          7     0     0     0     0
+  test_cli_scheduler                             6     0     0     0     0
+  test_cli_scheduler_watch                       5     0     0     0     0
+  test_cli_scheduler_weights                     6     0     0     0     0
+  test_cognition                                 5     0     0     0     0
+  test_cognition_authority                      15     0     0     0     0
+  test_cognitive_prune                          23     0     0     0     0
+  test_concurrency_adversarial                  13     0     0     0     0
+  test_concurrency_model                        17     0     0     0     0
+  test_consolidation                             7     0     0     0     0
+  test_consolidation_invariant                  12     0     0     0     0
+  test_cross_goal_concurrency                   16     0     0     0     0
+  test_dependencies                             12     0     0     0     0
+  test_event_contracts                          14     0     0     0     0
+  test_exact_plan_task_claim                     5     0     0     0     0
+  test_false_success_invariant                  12     7     0    16     0
+  test_fingerprint_hardening                     3     0     0     0     0
+  test_gitlog_capability                         8     0     0     0     0
+  test_goal_approval                            15     0     0     0     0
+  test_goal_blocked_capability                   4     0     0     0     0
+  test_goal_ceilings                            12     0     0     0     0
+  test_goal_lifecycle                            8     0     0     0     0
+  test_goal_manager                              6     0     0     0     0
+  test_goal_pause_execution_boundary             4     0     0     0     0
+  test_goal_reservations                        17     0     0     0     0
+  test_goal_run_lease                            3     0     0     0     0
+  test_goal_run_ownership_fencing                6     0     0     0     0
+  test_goal_transition_invariant                12     0     0     0     0
+  test_goal_weight_registry                     20     0     0     0     0
+  test_guidance_authority                        5     0     0     0     0
+  test_guidance_hardening                        9     0     0     0     0
+  test_http_engine_path                          4     0     0     0     0
+  test_irreversible_mutation_locking            13     0     0     0     0
+  test_issue18_audit_regressions                10    10     0     2     0
+  test_latest_plan_completion_authority          4     0     0     0     0
+  test_latest_plan_coordination_authority        6     0     0     0     0
+  test_latest_plan_execution_authority           4     0     0     0     0
+  test_learning                                  4     0     0     0     0
+  test_learning_authority                       11     0     0     0     0
+  test_learning_lifecycle                       10     0     0     0     0
+  test_learning_restart                          5     0     0     0     0
+  test_live_provider                             4     0     1     0     0
+  test_lock_adversarial                          6     0     0     0     0
+  test_lock_fairness                             9     0     0     0     0
+  test_lock_fairness_subprocess                  2     0     0     0     0
+  test_lock_waiter_queue                        13     0     0     0     0
+  test_lock_waiting                             15     0     0     0     0
+  test_lock_waiting_subprocess                   2     0     0     0     0
+  test_m9a_observability                         2     0     0     0     0
+  test_m9a_output_bounds                         1     0     0     0     0
+  test_m9a_transport_injectable                  2     0     0     0     0
+  test_memory                                   12     0     0     0     0
+  test_memory_cli                                8     0     0     0     0
+  test_memory_context                            3     0     0     0     0
+  test_memory_inspect_cli                        3     0     0     0     0
+  test_memory_lifecycle                          7     0     0     0     0
+  test_memory_prune                             14     0     0     0     0
+  test_memory_reflection                         6     0     0     0     0
+  test_memory_security                           6     0     0     0     0
+  test_model_backed_planner                      1     0     0     0     0
+  test_model_config                             66     0     0     0     0
+  test_model_fallback                           32     0     0     0     0
+  test_model_output_limits                      47     0     0     0     0
+  test_model_planner                            12     0     0     0     0
+  test_model_reflection_wiring                  17     0     0     0     0
+  test_model_router                             11     0     0     0     0
+  test_model_runtime_wiring                     16     0     0     0     0
+  test_multi_process_scheduler                  10     0     0     0     0
+  test_mutation_lock_engine                     16     0     0     0     0
+  test_mutation_lock_lease_renewal               5     0     0     0     0
+  test_mutation_lock_store                      17     0     0     0     0
+  test_observation_retention                     8     0     0     0     0
+  test_outcome_truth_round2_2                   29     0     0     0     0
+  test_persistence                               5     0     0     0     0
+  test_persistence_crash_consistency             9     0     0     0     0
+  test_plan_cli                                 16     0     0     0     0
+  test_plan_hardening                           14     0     0     0     0
+  test_plan_invariant                           12     0     0     0     0
+  test_plan_publication_ordering                 4     0     0     0     0
+  test_plan_schema                              24     0     0     0     0
+  test_plan_validator                           11     0     0     0     0
+  test_plan_version_completion_fencing           6     0     0     0     0
+  test_plan_version_failure_fencing              5     0     0     0     0
+  test_planner_contract                          4     0     0     0     0
+  test_planning_errors                          13     0     0     0     0
+  test_poisoning                                 4     0     0     0     0
+  test_progress_evaluator                       10     0     0     0     0
+  test_prune_authority                           8     0     0     0     0
+  test_prune_cli                                11     0     0     0     0
+  test_prune_restart                             6     0     0     0     0
+  test_readopt_plan                             19     0     0     0     0
+  test_recovery_fencing                         12     0     0     0     0
+  test_redteam_outcome_chains                    5     0     0     0     0
+  test_reflection_invariant                      9     0     0     0     0
+  test_reflection_validation                    25     0     0     0     0
+  test_refresh_consolidations                   10     0     0     0     0
+  test_replanning                                9     0     0     0     0
+  test_reservation_admission                    17     0     0     0     0
+  test_reservation_adversarial                  10     0     0     0     0
+  test_reservation_cross_process                 7     0     0     0     0
+  test_reservation_dynamic                       8     0     0     0     0
+  test_reservation_observability                 5     0     0     0     0
+  test_reservation_restart                       5     0     0     0     0
+  test_resource_declaration                     15     0     0     0     0
+  test_resource_presentation                     7     0     0     0     0
+  test_resource_views                           16     0     0     0     0
+  test_runtime_lifecycle                         7     0     0     0     0
+  test_scheduler_adversarial                    13     0     0     0     0
+  test_scheduler_events                         10     0     0     0     0
+  test_scheduler_lease_adversarial              11     0     0     0     0
+  test_scheduler_leases                         26     0     0     0     0
+  test_scheduler_registry                       29     0     0     0     0
+  test_scheduler_restart                         9     0     0     0     0
+  test_scheduler_status                          5     0     0     0     0
+  test_semantics                                 4     0     0     0     0
+  test_sensitive_error_boundary                  9     0     0     0     0
+  test_state_machine                             7     0     0     0     0
+  test_step_skipped                              6     0     0     0     0
+  test_stored_plan_execution                    12     0     0     0     0
+  test_strategy_dotted_tokens                   19     0     0     0     0
+  test_strategy_learning                         2     0     0     0     0
+  test_strategy_outcome_crossprocess             4     0     0     0     0
+  test_strategy_outcome_final                   25     0     0     0     0
+  test_strategy_outcome_observability           18     0     0     0     0
+  test_strategy_outcome_restart                 19     0     0     0     0
+  test_strategy_outcome_selection               18     0     0     0     0
+  test_strategy_outcomes                        19     0     0     0     0
+  test_task_lifecycle_fencing                   11     0     0     0     0
+  test_task_resume_goal_lease                    3     0     0     0     0
+  test_telemetry_adversarial                     9     0     0     0     0
+  test_telemetry_restart                         6     0     0     0     0
+  test_transport_retry                          23     0     0     0     0
+  test_url_boundary                             16     0     0     0     0
+  test_verification_authority                   17     0     0     0     0
+  test_verification_engine_authority             8     0     0     0     0
+  test_webhook_api                              47     0     0     0     0
+  test_webhook_notifications                    71     0     0     0     0
+  test_webhook_transport                        26     0     0     0     0
+  test_weighted_admission                       15     0     0     0     0
+  test_weighted_adversarial                      9     0     0     0     0
+  test_weighted_cross_process                    6     0     0     0     0
+  test_weighted_restart_dynamic                  6     0     0     0     0
+  test_write_authorization                      14     0     0     0     0
+  test_write_capability                         10     0     0     0     0
+  test_write_execution                           6     0     0     0     0
+
+the strict XPASSes (gates that now pass; markers must be removed when the fix is adopted):
+  test_false_success_invariant::test_case03_optional_skip_does_not_block_completion
+  test_false_success_invariant::test_case05_failure_then_replan_never_yields_success
+  test_false_success_invariant::test_case06_http_500_with_valid_body_is_not_success
+  test_false_success_invariant::test_case11_poisoned_legacy_success_is_not_reused_for_planning
+  test_false_success_invariant::test_case12_later_success_updates_evidence_without_erasing_failures
+  test_false_success_invariant::test_case13_completion_does_not_depend_on_memory
+  test_false_success_invariant::test_case14_catch_up_learning_after_restart_does_not_restore_false_success
+  test_false_success_invariant::test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal
+  test_false_success_invariant::test_execution_failure_does_not_become_a_permission_belief
+  test_false_success_invariant::test_partially_skipped_plan_does_not_complete_the_goal
+  test_false_success_invariant::test_skipped_work_does_not_complete_the_goal
+  test_false_success_invariant::test_skipped_work_does_not_complete_the_task
+  test_false_success_invariant::test_skipped_work_does_not_yield_a_completed_episode
+  test_false_success_invariant::test_skipped_work_does_not_yield_achievable_knowledge
+  test_false_success_invariant::test_skipped_work_does_not_yield_prefer_guidance
+  test_false_success_invariant::test_skipped_work_is_not_retained_or_reused_after_restart
+  test_issue18_audit_regressions::test_issue18_desired_invariant[F03-memory-skip]
+  test_issue18_audit_regressions::test_issue18_desired_invariant[F04-http-500]

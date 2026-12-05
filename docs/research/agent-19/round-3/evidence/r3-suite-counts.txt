@@ -1,0 +1,60 @@
+Round 3 test runs (Agent 19)
+============================
+
+Environment: Python 3.11.2, pytest 9.2.0, .venv
+Tree:        /home/user/Arion @ 3b7fb57 + the Round 3 working-tree changes
+
+R3-1. Claim-hygiene guard alone
+--------------------------------
+command: .venv/bin/python -m pytest tests/test_consciousness_claim_hygiene.py -p no:cacheprovider
+collected: 45 items
+result:    45 passed
+exit:      0
+note:      the committed guard at 3b7fb57 collected 23 items and passed. Round 3
+           adds 22: 16 positive-sample + 16 negative-sample tests cover R1-R16
+           (the R1-R7 pairs existed), plus 3 semantic tests and the 4 structural
+           tests that already existed are counted in the 45.
+
+R3-2. Whole-working-tree scan (same detector, in-process)
+----------------------------------------------------------
+output:    0 violations in 196 prose files
+note:      before the Round 3 allow-markers the scan reported 6 violations, all in
+           Agent 19's own research package and all inside a "wording to avoid" or
+           "what it does not establish" cell.
+
+R3-3. Full suite, bare venv (default environment)
+--------------------------------------------------
+command: .venv/bin/python -m pytest -q -p no:cacheprovider
+result:  1 failed, 2120 passed, 2 skipped, 35 xfailed
+exit:    1
+failure: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]
+         [XPASS(strict)]
+note:    this is the known harness artefact recorded as R2.2-3 in
+         docs/integration-review/evidence/test-suite-counts.txt. The child process
+         the F10 gate spawns cannot import `arion` without PYTHONPATH, so the gate
+         xpasses and the strict marker fails the run.
+
+R3-4. Full suite with PYTHONPATH set
+-------------------------------------
+command: PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest -q -p no:cacheprovider
+result:  2120 passed, 2 skipped, 35 xfailed
+exit:    0
+
+R3-5. Full suite, JUnit record (authoritative counts)
+------------------------------------------------------
+command: PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest -p no:cacheprovider \
+           --junitxml=/tmp/r3_final.xml
+junit:   tests=2157 failures=0 errors=0 skipped=37
+console: 2120 passed, 2 skipped, 35 xfailed
+exit:    0
+runs:    two independent full-suite runs after the last source change, both with
+         junit tests=2157 failures=0 errors=0 skipped=37 and exit 0.
+note:    junit "skipped" counts 2 skips + 35 xfails = 37. 2157 - 37 = 2120 passed.
+         The Round 2.2 baseline on 3b7fb57 was 2098 passed, 2 skipped, 35 xfailed;
+         +22 is exactly the guard's new tests.
+
+R3-6. Issue-18 gate in isolation
+---------------------------------
+command: PYTHONPATH=/home/user/Arion .venv/bin/python -m pytest tests/test_issue18_audit_regressions.py -q
+result:  10 passed, 12 xfailed
+exit:    0

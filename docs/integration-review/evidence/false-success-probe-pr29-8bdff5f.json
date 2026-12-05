@@ -1,0 +1,238 @@
+{
+ "runs": [
+  {
+   "cycle": 1,
+   "goal_status": "active",
+   "goal_progress": null,
+   "goal_strategy": "direct",
+   "task_status": "failed",
+   "task_plan_version": 1,
+   "steps": [
+    [
+     "filesystem.read",
+     "read",
+     "failed"
+    ]
+   ]
+  },
+  {
+   "cycle": 2,
+   "goal_status": "completed",
+   "goal_progress": null,
+   "goal_strategy": "avoid_known_failures",
+   "task_status": "completed",
+   "task_plan_version": 2,
+   "steps": [
+    [
+     "filesystem.read",
+     "read",
+     "skipped"
+    ]
+   ]
+  }
+ ],
+ "strategy_outcomes": [
+  {
+   "goal_id": "goal_c58e6954cbbe",
+   "plan_version": 1,
+   "strategy": "direct",
+   "outcome": "superseded",
+   "reason": "replan_task_failed"
+  },
+  {
+   "goal_id": "goal_c58e6954cbbe",
+   "plan_version": 2,
+   "strategy": "avoid_known_failures",
+   "outcome": "succeeded",
+   "reason": "all_work_complete"
+  }
+ ],
+ "episode": {
+  "outcome": "completed",
+  "tags": [
+   "filesystem.read",
+   "outcome:completed"
+  ],
+  "verification": {
+   "passed": [],
+   "failed": [],
+   "policies": {
+    "0": "schema_keys"
+   },
+   "unverifiable": []
+  },
+  "resources": [
+   {
+    "step": 0,
+    "capability": "filesystem.read",
+    "action": "read",
+    "resource_kind": "filesystem:path",
+    "resource": "README.md",
+    "resource_fingerprint": "add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615",
+    "resource_redacted": false,
+    "status": "skipped"
+   }
+  ]
+ },
+ "reflection": {
+  "confidence": "low",
+  "lesson": "Goal 'read README.md' produced no executed, verified work.",
+  "recommendation": "Do not treat this as evidence of success; confirm the goal's postconditions before reusing any plan for comparable goals."
+ },
+ "beliefs": [
+  [
+   "procedural",
+   "Goal 'read README.md' produced no executed, verified work.",
+   0.4
+  ],
+  [
+   "procedural",
+   "This goal requires authorization the current policy does not grant.",
+   0.9
+  ],
+  [
+   "semantic",
+   "filesystem.read/read on 'README.md' is not permitted by current policy",
+   0.742
+  ]
+ ],
+ "next_planning_guidance": [
+  [
+   "avoid",
+   "filesystem.read",
+   "read",
+   "README.md",
+   "resource 'README.md' outside boundary for kind 'filesystem:path' for role 'path'"
+  ]
+ ],
+ "events": [
+  [
+   "goal.created",
+   null
+  ],
+  [
+   "goal.submitted",
+   null
+  ],
+  [
+   "goal.run.claimed",
+   null
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_c58e6954cbbe",
+    "next_action": "continue",
+    "status": "active",
+    "progress": 0.0,
+    "evidence_reason": "initial_plan"
+   }
+  ],
+  [
+   "task.created",
+   null
+  ],
+  [
+   "task.planning",
+   null
+  ],
+  [
+   "strategy.selected",
+   null
+  ],
+  [
+   "task.resumed",
+   null
+  ],
+  [
+   "step.started",
+   null
+  ],
+  [
+   "task.failed",
+   null
+  ],
+  [
+   "goal.run.released",
+   null
+  ],
+  [
+   "goal.run.claimed",
+   null
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_c58e6954cbbe",
+    "next_action": "replan",
+    "status": "active",
+    "progress": 0.0,
+    "evidence_reason": "task_failed"
+   }
+  ],
+  [
+   "task.created",
+   null
+  ],
+  [
+   "task.planning",
+   null
+  ],
+  [
+   "strategy.selected",
+   null
+  ],
+  [
+   "strategy.outcome",
+   null
+  ],
+  [
+   "goal.replanned",
+   null
+  ],
+  [
+   "task.resumed",
+   null
+  ],
+  [
+   "step.skipped",
+   null
+  ],
+  [
+   "task.completed",
+   {
+    "steps": 1,
+    "skipped_steps": 1
+   }
+  ],
+  [
+   "goal.evaluated",
+   {
+    "goal_id": "goal_c58e6954cbbe",
+    "next_action": "complete",
+    "status": "completed",
+    "progress": 1.0,
+    "evidence_reason": "all_work_complete"
+   }
+  ],
+  [
+   "goal.state.changed",
+   {
+    "goal_id": "goal_c58e6954cbbe",
+    "from": "active",
+    "to": "completed",
+    "reason": "all_work_complete",
+    "goal_version": 2,
+    "actor": "system"
+   }
+  ],
+  [
+   "strategy.outcome",
+   null
+  ],
+  [
+   "goal.run.released",
+   null
+  ]
+ ]
+}
