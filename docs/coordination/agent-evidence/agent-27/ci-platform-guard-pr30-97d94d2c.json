@@ -1,0 +1,46 @@
+{
+  "facts": {
+    "arion_cli": "/tmp/a27-pr30/.venv/bin/arion",
+    "arion_file": "/tmp/a27-pr30/arion/__init__.py",
+    "import_fingerprint": {
+      "anchor_sha256": {
+        "arion/__init__.py": "cf01c67c209ebfce3b445985094c58078a223817b3f0845852d7d3a4739d2cc3",
+        "arion/bootstrap.py": "c676314cb19c47f41b7c6b20b52ca57e8b57268a24606c4195931d4144ad6040",
+        "arion/memory/guidance.py": "0e70163a0c9bdba8cabd2d285477b287e23439510ce64681cf28370c915d0660",
+        "arion/orchestration/engine.py": "189f9a471d8b4841945c74b67e0441ab9fae6cfb7fcd6601e9aa90aee4974b4a",
+        "arion/state/store.py": "b8094b3873c43fe519a90e56043877afb897f30aa21f5487c482c9030c8cdebd",
+        "scripts/audit_issue18_repro.py": "dca397c0e1c8f7db505e8a99976bd352af32e5db9eebfdfa28df9dd014c8bc48"
+      },
+      "executable": "/usr/bin/python3.11",
+      "git_arion_tree": "906776843295cac07afa3b498dbe8af851086911",
+      "git_head": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+      "git_tests_tree": "6108f81647cbaa8aee0e4e7901d03a2510893056",
+      "repo_root": "/tmp/a27-pr30"
+    },
+    "locked_packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.3",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "setuptools": "84.2.1"
+    },
+    "o_directory": true,
+    "o_nofollow": true,
+    "platform": "linux",
+    "platform_detail": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "proc_self_fd": true,
+    "python_minor": "3.11",
+    "python_version": "3.11.2",
+    "sqlite_journal_mode": "wal",
+    "sqlite_synchronous": 2,
+    "sqlite_version": "3.40.1",
+    "subprocess_arion_file": "/tmp/a27-pr30/arion/__init__.py",
+    "subprocess_import_ok": true,
+    "supports_dir_fd": true,
+    "symlinks_supported": true
+  },
+  "failures": [],
+  "ok": true
+}
