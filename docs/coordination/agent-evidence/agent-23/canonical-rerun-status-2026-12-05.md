@@ -37,4 +37,4 @@ Exact invocations and interpretation are in the main report. These are archived 
 
 ## GitHub publication fallback
 
-Posting the required registry update to Issue #32 failed with exact response `gh: Resource not accessible by integration (HTTP 403)` (`Resource not accessible by integration`, status 403). The complete update was published instead in the [PR #35 conversation](https://github.com/yashmitvats1-hash/Arion/pull/35#issuecomment-7433789031), per the Issue #32 fallback protocol.
+Posting the required registry update to Issue #32 was attempted twice. Both attempts failed with exact response `gh: Resource not accessible by integration (HTTP 403)` (`Resource not accessible by integration`, status 403). Following the fallback protocol, the latest complete update was published in the [PR #35 conversation](https://github.com/yashmitvats1-hash/Arion/pull/35#issuecomment-7433858579); the earlier status is in [comment 7433789031](https://github.com/yashmitvats1-hash/Arion/pull/35#issuecomment-7433789031).
