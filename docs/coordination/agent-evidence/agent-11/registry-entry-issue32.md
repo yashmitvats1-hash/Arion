@@ -35,3 +35,29 @@
 - **Subsystem PR:** https://github.com/yashmitvats1-hash/Arion/pull/29 (open, deferred, do not merge)
 - **Compatibility Note Commit SHA:** `d58d4cf58abc4dd89225241a7b1cec28043f5e55`
 - **Issue #32 Direct Comment Attempt (`gh issue comment 32`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — GitHub App token lacks write access to Issue #32). Per Issue #45 Rule 6, the complete registry entry and compatibility response are published directly in PR #56 and PR #29 conversations and committed in this file.
+
+---
+
+## Round 4 Addendum — Issue #61 Same-SHA Compatibility & Retry `UNKNOWN`/Default Audit (`2026-12-05T10:15Z`)
+
+- **Directive:** Issue #61 (*"Agent 11: Keep `resource/**` isolated; publish compatibility notes only. In particular, document retry UNKNOWN/default behavior and do not integrate."*)
+- **Report:** `docs/coordination/agent-reports/agent-11-round4-issue61-compatibility-note.md`
+- **Evidence:**
+  - `docs/coordination/agent-evidence/agent-11/verify_round4_candidate_compatibility.py`
+  - `docs/coordination/agent-evidence/agent-11/round4-candidate-compatibility-2026-12-05.json`
+- **Tested Candidate SHAs (PR #62, `arena/59278080-arion`):**
+  - Appendix E Step 1 canonical base: `d03f4b02d8dc68efe589f5f86d23d4f84091a235` (`arion/` `906776843295cac07afa3b498dbe8af851086911`)
+  - Candidate port source SHA: `c850715082d3618c7617669718ac785f4dec2401` (`arion/` `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`)
+  - Candidate F10 attestation / PR #62 latest HEAD: `83f42cec3f76dac966d966529ddc598dd2990fe1` / `5c505a413de867d485a53ad8d66da5bd097cb9c2` (`arion/` `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`, `tests/` `bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335`)
+- **Write-Boundary Compliance:** `0` production/memory/test/gate edits, `0` rebases/merges, `0` force-pushes.
+- **Measured Results (`CPython 3.11.2`, `pytest 9.2.0` — LOCAL SANDBOX, NOT CI):**
+  1. `.venv/bin/python docs/coordination/agent-evidence/agent-11/verify_round4_candidate_compatibility.py` → `exit 0`:
+     - `0` `arion/resource/` files in `d03f4b0`, `c850715`, and `5c505a4`; `0` path overlaps; child `arion.__file__` import attestation verified; **172/172 PASS** across all 3 target trees (`0.42s`, `0.43s`, `0.44s`, `0` skipped, `0` xfailed).
+     - Isolated `arion/resource/**` retry-`UNKNOWN` audit (`@ fd3af58`): `RetryGovernor.request()` & `ResourceGovernor.allow_retry()` default `retry_safe=True` on omission and raise `ValueError` on `None`/`"unknown"`/`object()`; documented fail-closed post-gate `D11` contract (`unknown_retry_semantics`, explicit 4-tuple check).
+     - Candidate `5c505a4` (`c850715`) retry-`UNKNOWN` & exclusion findings reproduced with positive controls:
+       - `R4-RG-U1`: All-omitted `ActionSpec` resolves `spec.retry_safe = True` in-place, causing `2` in-process attempts (`retrying_events=1`) in `_execute_attempts` despite `retry_safe_declared=False` / `replay_declared=False`.
+       - `R4-RG-U2`: `ActionSpec(side_effects="mutating")` with omitted `retry_safe` (`retry_safe_declared=False`) resolves `spec.retry_safe = True`, running `2` mutating attempts (`mutation_attempted_events=2`, `retrying_events=1`), skipping `_persist_mutation_intent`, and ending in `step_outcome="failed"` (`mutation_requires_recovery_events=0`) vs explicit `retry_safe=False` control (`invocations_count=1`, `step_outcome="in_doubt"`, `mutation_requires_recovery_events=1`).
+       - `R4-RG-U3`: `ActionSpec.reversible` lacks `UNDECLARED` tracking (`has_reversible_declared_attr=False`), and `ActionSpec.to_dict()` omits `*_declared` / `replay_declared`.
+       - `R4-RG-U4`: Agent 19's `check_agent19_autonomy_exclusion.py` (`cdfd498`) omits `"resource"` from `EXCLUDED_PACKAGES` (`0` violations when `arion/resource/` is overlaid vs `26` violations caught when `"resource"` is added).
+  2. `.venv/bin/python -m pytest -o addopts= tests/test_resource_*.py` on `arena/9ec54f5d-arion` → **210 passed in 0.90s** (`exit 0`, `0` skipped, `0` xfailed).
+- **Verdict:** **`DEFER`** (`arion/resource/**` kept isolated and out of candidate); escalated `R4-RG-U1..U4` to Agents 1, 6, 19, 23, and 27.
