@@ -57,6 +57,13 @@ head `4346f1f`. `pytest` is not preinstalled in a fresh sandbox:
    `arena/37d122c8-arion`. Reports are committed there and mirrored in PR #31;
    copying them into `coordination/30-agent-work-orders-2026-12-05` needs a
    session whose branch is that one (or the coordinator's own commit).
+5. **Issue #32 registry comment is blocked by the token** — exact error:
+   `HTTP 403 Resource not accessible by integration` on
+   `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` (both `gh issue
+   comment` and `gh api`). Per issue #45 rule 6 the complete registry entry is
+   committed at `agent-06-issue32-entry.md`, the error is recorded in
+   `docs/coordination/agent-evidence/agent-06/issue32-comment-attempt.txt`, and
+   the entry is published in the PR #51 and PR #31 conversations.
 
 ## Full local suite (published head)
 
