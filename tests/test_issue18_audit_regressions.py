@@ -31,6 +31,19 @@ def _root(tmp_path):
     return tmp_path
 
 
+def _run_probe(probe, finding, root):
+    """Harness breakage is NOT an expected failure (Agent 29 round 2).
+
+    A probe that raises (for example because a crash child imported a
+    foreign tree or failed to start) must fail the gate, never be absorbed
+    by a strict xfail or reported as "not reproduced".
+    """
+    try:
+        return probe(root)
+    except Exception as exc:  # noqa: BLE001 - deliberate: any breakage fails the gate
+        pytest.fail(f"{finding}: probe did not execute to completion: {type(exc).__name__}: {exc}")
+
+
 # (probe function, finding id, desired invariant)
 #
 # FIXED_GATES: defects remediated on this branch.  These run as ORDINARY
@@ -65,7 +78,7 @@ UNFIXED_GATES = [
 
 @pytest.mark.parametrize("probe,finding,invariant", FIXED_GATES)
 def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
-    result = probe(_root(tmp_path))
+    result = _run_probe(probe, finding, _root(tmp_path))
     if result.get("skipped"):
         pytest.skip(result["skipped"])
     assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
@@ -74,7 +87,7 @@ def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
 @pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
 @pytest.mark.parametrize("probe,finding,invariant", UNFIXED_GATES)
 def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
-    result = probe(_root(tmp_path))
+    result = _run_probe(probe, finding, _root(tmp_path))
     if result.get("skipped"):
         pytest.skip(result["skipped"])
     assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
