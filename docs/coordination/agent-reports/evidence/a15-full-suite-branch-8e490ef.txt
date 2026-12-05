@@ -1,0 +1,116 @@
+....sF...FF..F.......F.................................................. [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+..................s..................................................... [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 18%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+....FFFFFFFFFFFFF..FF.FF....FFF.FFFF.................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+....................................F.FsF.FF.......FFFFFFF.......FFFFFF. [ 53%]
+FFF.F................................................................... [ 56%]
+........................................................................ [ 60%]
+........................................................xxxxxxxxxxxxxxxx [ 63%]
+xxxxxxxx..xxxxxxxx.........................x......FFFFFFF...F.FF...FFFF. [ 66%]
+F.FFFFFF.FF....F.F.F.F....F..F....F..................................... [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+..........................................                               [100%]
+=========================== short test summary info ============================
+FAILED tests/test_agent15_required_optional_proposal.py::test_c1_all_required_skipped_is_not_success
+FAILED tests/test_agent15_required_optional_proposal.py::test_c4_optional_failure_must_not_erase_required_success
+FAILED tests/test_agent15_required_optional_proposal.py::test_c5_verified_success_plus_guidance_skip_is_not_full_success
+FAILED tests/test_agent15_required_optional_proposal.py::test_c7_legacy_skipped_row_still_blocks
+FAILED tests/test_agent15_required_optional_proposal.py::test_c9_skipped_required_work_reaches_a_durable_terminal_state
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch01-CH-01]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch02-CH-02]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch03-CH-03]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch04-CH-04]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch10-CH-10]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch01-CH-01]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch02-CH-02]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch04-CH-04]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch10-CH-10]
+FAILED tests/test_false_success_chains_round22.py::test_ch11_goal_resource_must_be_bound_not_just_the_effect_family
+FAILED tests/test_false_success_chains_round22.py::test_ch11_wrong_resource_write_mints_no_positive_knowledge
+FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_is_not_success
+FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_mints_no_positive_knowledge
+FAILED tests/test_false_success_chains_round22.py::test_ch07_poisoned_positive_guidance_cannot_complete_a_ghost_objective
+FAILED tests/test_false_success_chains_round22.py::test_ch07_poisoned_positive_knowledge_must_be_quarantined
+FAILED tests/test_false_success_chains_round22.py::test_ch08_restart_must_not_preserve_a_laundered_success
+FAILED tests/test_false_success_chains_round22.py::test_ch09_completion_defect_is_independent_of_memory
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[FAILED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[FAILED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_false_success_end_to_end_release_gate
+FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_mints_no_positive_knowledge[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case02_partially_skipped_required_work_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_steps_must_be_expressible
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_marker_must_be_admitted_by_the_plan_schema
+FAILED tests/test_outcome_truth_round21.py::test_case05_execution_failure_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_missing_file_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_is_not_success[memory-detached]
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_mints_no_positive_knowledge
+FAILED tests/test_outcome_truth_round21.py::test_case07_unverifiable_is_not_a_completed_episode
+FAILED tests/test_outcome_truth_round21.py::test_case07_unverifiable_mints_no_achievable_belief
+FAILED tests/test_outcome_truth_round21.py::test_case10b_transient_failure_must_be_re_attemptable
+FAILED tests/test_outcome_truth_round21.py::test_case10_conflicting_evidence_does_not_mint_unqualified_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case11_false_guidance_cannot_manufacture_an_achieved_objective
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_is_reported_as_success
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_may_become_positive_knowledge
+FAILED tests/test_outcome_truth_round21.py::test_case12_correction_changes_the_retained_record
+FAILED tests/test_outcome_truth_round21.py::test_case12b_goal_loop_can_recover_after_the_world_changes
+FAILED tests/test_outcome_truth_round21.py::test_restart_does_not_turn_skipped_work_into_success
+FAILED tests/test_outcome_truth_round21.py::test_subsequent_planning_is_not_steered_by_unexecuted_work
+FAILED tests/test_outcome_truth_round21.py::test_deriver_documents_a_rule_it_does_not_implement
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_01_self_attested_write_that_writes_nothing
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_02_self_attested_write_to_a_different_file
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_03_same_length_different_bytes
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_04_forged_append_arithmetic
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_05_mutating_spec_declares_a_shape_only_default
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_06_schema_keys_with_an_empty_key_list
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_07_schema_keys_present_but_error_valued
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_11_observation_from_a_different_target
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_13_read_goal_satisfied_by_a_different_file
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_14_resource_param_confusion_bypasses_the_boundary
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_18_dot_prefixed_alias_is_a_distinct_approval
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_19_unicode_normalization_alias
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_20_traversal_alias_normalizes_to_a_distinct_digest
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_21_empty_resource_is_refused
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_23_two_goals_on_similar_resources_do_not_cross_complete
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_25_read_only_declaration_that_actually_mutates
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_26_scope_declaration_does_not_match_the_effect
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_27_non_serializable_params_fail_closed
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_28_nan_params_fail_closed
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_29_param_order_does_not_change_the_digest
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_30_content_change_forces_a_new_digest
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_32_action_without_a_resource_declaration
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_33_unknown_side_effects_value_is_refused
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_38_recovery_ack_default_actor_is_operator
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_40_ordinary_error_is_not_a_permission_belief
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_42_approval_cannot_be_replayed_for_a_different_resource
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_44_durable_running_step_is_not_terminal
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_49_injected_verified_flag_does_not_become_verified_knowledge
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_52_memory_disabled_control_on_the_same_chain
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_57_skipped_required_step_never_completes_the_task
+81 failed, 2157 passed, 3 skipped, 33 xfailed in 220.91s (0:03:40)
+EXIT=1

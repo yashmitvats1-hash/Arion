@@ -1,0 +1,9 @@
+workload                             ung$    gov$   saved$  refused  tiers
+W1 read-only exploration           19.347   0.000   19.347     0/200  {'local': 200}
+W2 mixed mutation                  13.196   0.821   12.375     0/120  {'medium': 40, 'small': 80}
+W3 web-fetch heavy                 12.316   0.809   11.507     0/100  {'medium': 36, 'small': 64}
+W4 learning loop (repeated)         4.620   0.000    4.620    58/60   {'local': 2, None: 58}
+W5 retry storm (flaky provider)     9.633   0.316    9.317     0/100  {'medium': 17, 'small': 83}
+
+TOTAL unguarded $59.112  governed $1.946  headline reduction 96.7%
+W1 (free local tier) + W4 (refusal) contribute $23.967 of $57.166 = 41.9% of the headline saving

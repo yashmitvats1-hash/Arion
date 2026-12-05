@@ -1,0 +1,63 @@
+....s................................................................... [  3%]
+........................................................................ [  6%]
+........................................................................ [  9%]
+.s...................................................................... [ 13%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 23%]
+............................................................FFF.FFFF.... [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+....................................................................F.Fs [ 52%]
+F.FF.......FFFFFFF.......FFFFFF.FFF.F................................... [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+................xxxxxxxxxxxxxxxxxxxxxxxx..xxxxxxxx...................... [ 66%]
+...x.................................................................... [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 99%]
+................                                                         [100%]
+=========================== short test summary info ============================
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[FAILED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[FAILED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_false_success_end_to_end_release_gate
+FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_mints_no_positive_knowledge[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case02_partially_skipped_required_work_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_steps_must_be_expressible
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_marker_must_be_admitted_by_the_plan_schema
+FAILED tests/test_outcome_truth_round21.py::test_case05_execution_failure_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_missing_file_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_is_not_success[memory-detached]
+FAILED tests/test_outcome_truth_round21.py::test_case06_http_error_status_mints_no_positive_knowledge
+FAILED tests/test_outcome_truth_round21.py::test_case07_unverifiable_is_not_a_completed_episode
+FAILED tests/test_outcome_truth_round21.py::test_case07_unverifiable_mints_no_achievable_belief
+FAILED tests/test_outcome_truth_round21.py::test_case10b_transient_failure_must_be_re_attemptable
+FAILED tests/test_outcome_truth_round21.py::test_case10_conflicting_evidence_does_not_mint_unqualified_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case11_false_guidance_cannot_manufacture_an_achieved_objective
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_is_reported_as_success
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_may_become_positive_knowledge
+FAILED tests/test_outcome_truth_round21.py::test_case12_correction_changes_the_retained_record
+FAILED tests/test_outcome_truth_round21.py::test_case12b_goal_loop_can_recover_after_the_world_changes
+FAILED tests/test_outcome_truth_round21.py::test_restart_does_not_turn_skipped_work_into_success
+FAILED tests/test_outcome_truth_round21.py::test_subsequent_planning_is_not_steered_by_unexecuted_work
+FAILED tests/test_outcome_truth_round21.py::test_deriver_documents_a_rule_it_does_not_implement
+29 failed, 2111 passed, 3 skipped, 33 xfailed in 217.17s (0:03:37)
+EXIT=1
