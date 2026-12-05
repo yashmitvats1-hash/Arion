@@ -1,0 +1,15 @@
+..FF..FFF...                                                             [100%]
+=============================== warnings summary ===============================
+tests/test_redteam_agent15.py:52
+  /tmp/pr851/tests/test_redteam_agent15.py:52: PytestUnknownMarkWarning: Unknown pytest.mark.redteam - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.redteam
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[SKIPPED]
+FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[UNVERIFIED]
+FAILED tests/test_false_success_end_to_end.py::test_false_success_end_to_end_release_gate
+5 failed, 7 passed, 2645 deselected, 1 warning in 2.88s
+GATE_EXIT=1

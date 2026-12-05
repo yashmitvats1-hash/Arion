@@ -1,0 +1,83 @@
+| Case | Task | Goal | Prog | Achievement | Episodes |
+|---|---|---|---|---|---|
+| C1 all required skipped | completed | blocked | 0.00 | TASK_GOAL_DISAGREE | failed |
+| C2 optional skipped + required verified | completed | blocked | 0.50 | TASK_GOAL_DISAGREE | failed |
+| C3 required verified + required failed | failed | active | 0.50 | NOT_ACHIEVED | failed |
+| C4 required ok + optional failed | failed | active | 0.50 | NOT_ACHIEVED | failed |
+| C5 verified + guidance skip | completed | blocked | 0.50 | TASK_GOAL_DISAGREE | failed |
+| C6 empty plan | created | active | 0.00 | NOT_ACHIEVED | - |
+| C7 legacy skipped row | completed | blocked | 0.00 | TASK_GOAL_DISAGREE | failed |
+| C8a fail then genuine success | completed | completed | 1.00 | ACHIEVED | completed |
+| C8b unverified then failed retry | failed | active | 0.00 | NOT_ACHIEVED | failed |
+| CONTROL all required verified | completed | completed | 1.00 | ACHIEVED | completed |
+
+[C1 all required skipped] task=completed goal=blocked progress=0.00 achievement=TASK_GOAL_DISAGREE
+  steps=[('read', 'skipped'), ('read', 'skipped')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+  path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': False, 'calls': None, 'skipped_only': 2, 'refused': None}
+
+[C2 optional skipped + required verified] task=completed goal=blocked progress=0.50 achievement=TASK_GOAL_DISAGREE
+  steps=[('read', 'succeeded'), ('read', 'skipped')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+  path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': True, 'calls': None, 'skipped_only': 1, 'refused': None}
+
+[C3 required verified + required failed] task=failed goal=active progress=0.50 achievement=NOT_ACHIEVED
+  steps=[('read', 'succeeded'), ('read', 'failed')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' failed and may need a different plan, capability, or authorization.", "a15.failing/read on 'b.txt' is not permitted by current policy"]
+  path_executed=True extra={'blockers': [], 'objective_met': False, 'calls': 1, 'skipped_only': 0, 'refused': None}
+
+[C4 required ok + optional failed] task=failed goal=active progress=0.50 achievement=NOT_ACHIEVED
+  steps=[('read', 'succeeded'), ('read', 'failed')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' failed and may need a different plan, capability, or authorization.", "a15.failing/read on 'b.txt' is not permitted by current policy"]
+  path_executed=True extra={'blockers': [], 'objective_met': True, 'calls': 1, 'skipped_only': 0, 'refused': None}
+
+[C5 verified + guidance skip] task=completed goal=blocked progress=0.50 achievement=TASK_GOAL_DISAGREE
+  steps=[('read', 'succeeded'), ('read', 'skipped')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+  path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': False, 'calls': None, 'skipped_only': 1, 'refused': None}
+
+[C6 empty plan] task=created goal=active progress=0.00 achievement=NOT_ACHIEVED
+  steps=[]
+  episodes=[]
+  guidance=[]
+  beliefs=[]
+  path_executed=True extra={'blockers': [], 'objective_met': False, 'calls': None, 'skipped_only': 0, 'refused': 'TaskStateError: canonical task task_d0253ebcbc71 diverges from plan v1 (fail closed)'}
+
+[C7 legacy skipped row] task=completed goal=blocked progress=0.00 achievement=TASK_GOAL_DISAGREE
+  steps=[('read', 'skipped')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' was not achieved: the task ended with skipped_work work."]
+  path_executed=True extra={'blockers': ['work_skipped'], 'objective_met': False, 'calls': None, 'skipped_only': 1, 'refused': None}
+
+[C8a fail then genuine success] task=completed goal=completed progress=1.00 achievement=ACHIEVED
+  steps=[('read', 'succeeded')]
+  episodes=['completed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' is achievable with the current capability set.", "a15.flaky/read on 'a.txt' is achievable"]
+  path_executed=True extra={'blockers': [], 'objective_met': True, 'calls': 2, 'skipped_only': 0, 'refused': None}
+
+[C8b unverified then failed retry] task=failed goal=active progress=0.00 achievement=NOT_ACHIEVED
+  steps=[('read', 'failed')]
+  episodes=['failed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' failed and may need a different plan, capability, or authorization.", "a15.flakybad/read on 'a.txt' is not permitted by current policy"]
+  path_executed=True extra={'blockers': [], 'objective_met': False, 'calls': 2, 'skipped_only': 0, 'refused': None}
+
+[CONTROL all required verified] task=completed goal=completed progress=1.00 achievement=ACHIEVED
+  steps=[('read', 'succeeded'), ('read', 'succeeded')]
+  episodes=['completed']
+  guidance=[]
+  beliefs=["Goal 'read a.txt' is achievable with the current capability set.", "filesystem.read/read on 'a.txt' is achievable"]
+  path_executed=True extra={'blockers': [], 'objective_met': True, 'calls': None, 'skipped_only': 0, 'refused': None}
+

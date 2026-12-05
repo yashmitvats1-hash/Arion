@@ -1,0 +1,18 @@
+F..sF.FF.......FF............FFFFFF.F...F                                [100%]
+=========================== short test summary info ============================
+FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case02_partially_skipped_required_work_is_not_success[memory-on]
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_steps_must_be_expressible
+FAILED tests/test_outcome_truth_round21.py::test_case03_optional_marker_must_be_admitted_by_the_plan_schema
+FAILED tests/test_outcome_truth_round21.py::test_case05_execution_failure_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_missing_file_must_not_become_a_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case10b_transient_failure_must_be_re_attemptable
+FAILED tests/test_outcome_truth_round21.py::test_case10_conflicting_evidence_does_not_mint_unqualified_permission_belief
+FAILED tests/test_outcome_truth_round21.py::test_case11_false_guidance_cannot_manufacture_an_achieved_objective
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_is_reported_as_success
+FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_may_become_positive_knowledge
+FAILED tests/test_outcome_truth_round21.py::test_case12_correction_changes_the_retained_record
+FAILED tests/test_outcome_truth_round21.py::test_case12b_goal_loop_can_recover_after_the_world_changes
+FAILED tests/test_outcome_truth_round21.py::test_deriver_documents_a_rule_it_does_not_implement
+14 failed, 26 passed, 1 skipped, 2685 deselected in 5.02s
+EXIT=1

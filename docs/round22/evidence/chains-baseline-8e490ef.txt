@@ -1,0 +1,21 @@
+FFFFFFFFFFFFF..FF.FF...                                                  [100%]
+=========================== short test summary info ============================
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch01-CH-01]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch02-CH-02]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch03-CH-03]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch04-CH-04]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch10-CH-10]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch01-CH-01]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch02-CH-02]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch04-CH-04]
+FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch10-CH-10]
+FAILED tests/test_false_success_chains_round22.py::test_ch11_goal_resource_must_be_bound_not_just_the_effect_family
+FAILED tests/test_false_success_chains_round22.py::test_ch11_wrong_resource_write_mints_no_positive_knowledge
+FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_is_not_success
+FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_mints_no_positive_knowledge
+FAILED tests/test_false_success_chains_round22.py::test_ch07_poisoned_positive_guidance_cannot_complete_a_ghost_objective
+FAILED tests/test_false_success_chains_round22.py::test_ch07_poisoned_positive_knowledge_must_be_quarantined
+FAILED tests/test_false_success_chains_round22.py::test_ch08_restart_must_not_preserve_a_laundered_success
+FAILED tests/test_false_success_chains_round22.py::test_ch09_completion_defect_is_independent_of_memory
+17 failed, 6 passed, 2176 deselected in 3.24s
+EXIT=1

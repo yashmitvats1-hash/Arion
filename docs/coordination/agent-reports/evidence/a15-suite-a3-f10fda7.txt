@@ -1,0 +1,5 @@
+....F...........s                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_agent15_required_optional_proposal.py:695: C9 not exercised: no guidance skip occurred ({'statuses': ['completed'], 'tasks': 1, 'planner_calls': 1, 'skipped': False, 'succeeded': True, 'blockers': []})
+1 failed, 15 passed, 1 skipped, 2129 deselected in 1.81s
+EXIT=1
