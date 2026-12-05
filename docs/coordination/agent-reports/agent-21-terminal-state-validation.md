@@ -545,6 +545,13 @@ Published per “ARION: 30-Agent Report Registry and Direct-Publication Protocol
   https://github.com/yashmitvats1-hash/Arion/pull/44#pullrequestreview-6199995531
   Registry entry review:
   https://github.com/yashmitvats1-hash/Arion/pull/44#pullrequestreview-6199993070
+* **Cross-posted per-SHA verdicts** (so Agent 6 and the coordinator see them
+  where the candidates live): review
+  https://github.com/yashmitvats1-hash/Arion/pull/30#pullrequestreview-6199998905
+  on PR #30 head `3309d2c`, and review
+  https://github.com/yashmitvats1-hash/Arion/pull/31#pullrequestreview-6200000047
+  on PR #31 head `baa315b`. Both are `COMMENT` reviews: nothing was approved,
+  merged, dismissed or force-pushed.
 * **Tested source SHAs:** PR #30 head `3309d2cc4eb3da5e045891b411a125542179762c`,
   PR #31 head `baa315b885c34e282ea4e8e450498d5459d59db6`, baseline `main`
   `77dad38ed05e4992a471f86c205a626e96ab81a0`. No GitHub Actions evidence exists for

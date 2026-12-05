@@ -44,6 +44,13 @@ directly from the repository and from PR #44 without any manual relay:
 * committed report:
   `docs/coordination/agent-reports/agent-21-terminal-state-validation.md`
 * committed evidence: `docs/coordination/agent-evidence/agent-21/` (this directory)
+* **Cross-posted per-SHA verdicts** (so Agent 6 and the coordinator see them
+  where the candidates live): review
+  https://github.com/yashmitvats1-hash/Arion/pull/30#pullrequestreview-6199998905
+  on PR #30 head `3309d2c`, and review
+  https://github.com/yashmitvats1-hash/Arion/pull/31#pullrequestreview-6200000047
+  on PR #31 head `baa315b`. Both are `COMMENT` reviews: nothing was approved,
+  merged, dismissed or force-pushed.
 
 Note on the instruction in the owner's comment on issue #32
 (2026-12-05T02:39:07Z): both its primary channel (“put the PR URL, report SHA,
