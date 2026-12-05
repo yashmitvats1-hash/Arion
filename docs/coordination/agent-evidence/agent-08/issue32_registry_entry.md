@@ -1,4 +1,4 @@
-# Agent 8 — Issue #32 & Issue #45 Direct-Publication Registry Entry
+# Agent 8 — Issue #32 / #45 / #61 Direct-Publication Registry Entry
 
 *Committed to repository and published on [PR #43](https://github.com/yashmitvats1-hash/Arion/pull/43) per Issue #45 Rule 6 because `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` returns `HTTP 403: Resource not accessible by integration` (`issues: write` not granted to the sandbox GitHub App installation token).*
 
@@ -6,6 +6,11 @@
 - **Report PR**: https://github.com/yashmitvats1-hash/Arion/pull/43 (targeting `coordination/30-agent-work-orders-2026-12-05`, open, unmerged)
 - **Branch**: `arena/0078b87a-arion` (Arena session branch name is fixed by the platform)
 - **Tested Maintenance Source SHA**: `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`)
+- **Issue #61 (Round 4) Validated Candidate Refs** (see §"Issue #61 (Round 4)" below):
+  - Canonical base `d03f4b02d8dc68efe589f5f86d23d4f84091a235`
+  - Canonical candidate `c850715082d3618c7617669718ac785f4dec2401`
+  - PR #62 head `8959ba233e3599e70ecf3f85a27967a2dc8a36ce`, candidate lineage tip `e0905fdc2b150a281cc38bd8b23dd1671e330061`
+  - Agent 3 contract ref (PR #60) `85ac43aa51b0c7ebdb06c231f6455580b858a141`
 - **Refreshed Remote SHAs Inspected (Issue #45)**:
   - `origin/main`: `77dad38ed05e4992a471f86c205a626e96ab81a0`
   - PR #30 (`origin/arena/851b650e-arion`): `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (Agent 1 canonical integration plan; `arion/` tree `906776843295cac07afa3b498dbe8af851086911` byte-identical to `3309d2cc4eb3da5e045891b411a125542179762c`)
@@ -20,6 +25,7 @@
   - `pytest_results.txt`
   - `merge_tree_hooks.txt`
   - `post_reliability_backlog_patches.diff`
+  - `round4_same_sha_validation.txt` (Issue #61 same-SHA evidence: commands + captured output)
   - `issue32_registry_entry.md`
 
 ## Issue #45 Deliverables Completed (No Production Changes)
@@ -34,6 +40,14 @@
    - `MB-03` (`M-F5`, `arion/maintenance/store.py:1091-1116`): Preserve existing `window_start` on within-window charges (`used < limit`) and record `(scope, now, 1)` instead of `(scope, 0)` on expired-window rollover in `consume_budgets()`.
    - `MB-04` (`M-F4`, `arion/maintenance/playbooks.py:613-664`): Gate `PB-LEARNING-CATCHUP` on `arion.memory.promotion` post-gate acceptance.
    - `MB-05` (`M-F6`, `arion/interfaces/cli.py`, `docs/agent-8-self-maintenance-and-diagnostics.md`): Extract `arion/maintenance/cli.py` (`register_maintenance_cli` / `run_maintenance_cli`), omit `arion/state/store.py` diff, and assign **`ADR-073`** (first free number in Agent 1's Appendix C register on `97d94d2`).
+
+## Issue #61 (Round 4) Same-SHA Deliverables (No Production Changes)
+
+1. **Exclusion re-verified on the exact candidate SHA, not on a snapshot**: `arion/maintenance/**` → `0` files on both `d03f4b02d8dc68efe589f5f86d23d4f84091a235` and `c850715082d3618c7617669718ac785f4dec2401`; same for `arion/identity/`, `arion/initiative/`, `arion/resource/`, `arion/collaboration/`. `arion/` on both refs is exactly the 10 core packages.
+2. **Same-SHA merge compatibility measured**: `git merge-tree 8e490ef cbd98b0 c850715` → exit `0`, `0` conflict markers, three "changed in both" files (`arion/interfaces/cli.py`, `arion/observability/events.py`, `arion/state/store.py`).
+3. **New finding — whole-file hook application is unsafe (constrains `MB-05`)**: candidate→Agent 8 diff on `events.py` is `+27 / -2` (would delete `goal.work_skipped` and `belief.retired`); `_STEP_MARKS` is absent on `cbd98b0` (would regress the candidate's total CLI status-mark map); `arion/state/store.py` on `cbd98b0` is `5325` lines vs candidate `5487` (162 lines behind). Only the `+27` additive event kinds are ever eligible, as a patch on the gated candidate.
+4. **`PB-LEARNING-CATCHUP` disabled confirmed at both ends**: on `cbd98b0` via `MaintenancePolicy.enabled=False` + empty `conditional_playbooks` (`policy.py:154,156,255-270`); on `c850715` because `arion/maintenance/**` does not exist there and `learn_from_terminal_tasks` has exactly one caller, `scripts/demo_adr013_learning_loop.py:334` — no autonomous invocation in `engine.py`, scheduler, or CLI.
+5. **Backlog unchanged**: `MB-01`..`MB-05` remain proposals; this round only adds the `MB-05` whole-file hazard and the `MB-04` both-ends confirmation. **`DEFER` verdict stands.**
 
 ## Local Test Commands & Results (Not GitHub Actions CI)
 

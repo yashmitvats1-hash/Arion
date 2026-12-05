@@ -298,3 +298,61 @@ Proposed patch hunks are recorded in [`docs/coordination/agent-evidence/agent-08
   ```
   Per Issue #45 Rule 6 (*"If the token cannot comment on #32, publish the complete response in your own PR conversation and commit the registry entry/evidence; record the exact 403/permission error"*), the complete Issue #32 registry entry is committed at [`docs/coordination/agent-evidence/agent-08/issue32_registry_entry.md`](../agent-evidence/agent-08/issue32_registry_entry.md) and published in the PR #43 description/conversation.
 
+## Issue #61 (Round 4): Same-SHA Validation of the Canonical Reliability Candidate & Deferred-Lane Confirmation (Dated 2026-12-05)
+
+*Added per [Issue #61 — Round 4: Canonical reliability candidate and same-SHA validation](https://github.com/yashmitvats1-hash/Arion/issues/61). All earlier sections are preserved intact (Rule 11). **Zero production edits** were made in this round: `arion/maintenance/**` remains a deferred lane and is excluded from the canonical candidate by construction, not by a patch in this round.*
+
+### 1. Exact SHAs validated in this round (no other snapshot was treated as the candidate)
+
+| Ref | SHA | `arion/` package set | `arion/maintenance/**` files |
+|---|---|---|---|
+| Agent 8 branch `arena/0078b87a-arion` (PR #43) | `77e3a63b1bbfc09ae35fb34cb5831a7b84850cb4` | 15 packages (incl. `maintenance`, `identity`, `initiative`, `resource`, `collaboration`) | 15 |
+| Agent 8 inspected maintenance source | `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420` | same as above | 15 |
+| **Round 4 canonical base (Appendix E Step 1)** | **`d03f4b02d8dc68efe589f5f86d23d4f84091a235`** (tree `22121b00ed3ad173716c789ac7ab2dfbba47abb5`) | `capabilities`, `cognition`, `intelligence`, `interfaces`, `memory`, `notifications`, `observability`, `orchestration`, `runtime`, `state` | **0** |
+| **Round 4 canonical candidate** | **`c850715082d3618c7617669718ac785f4dec2401`** (tree `4551aad4e73cf8b0d2bde22666c7010e74f8989c`) | same 10 core packages | **0** |
+| PR #62 head (docs-only delta on candidate lineage) | `8959ba233e3599e70ecf3f85a27967a2dc8a36ce` | same 10 core packages | **0** |
+| Candidate docs-updated lineage tip | `e0905fdc2b150a281cc38bd8b23dd1671e330061` | same | **0** |
+| Agent 6 earlier Issue #45 candidate (PR #54) | `95bc87f5306503b8d23c8308b84f242378b72202` | collected only for lineage comparison | — |
+
+Verification commands and their captured output are committed as [`docs/coordination/agent-evidence/agent-08/round4_same_sha_validation.txt`](../agent-evidence/agent-08/round4_same_sha_validation.txt) (environment: Python `3.11.2`, `git 2.39.5`, POSIX shell; every section's exit code was `0`).
+
+### 2. Deferred lane: `arion/maintenance/**` is absent from the candidate on the tested SHA (confirmed, not merely asserted)
+
+- `git ls-tree -r --name-only d03f4b0 -- arion/maintenance/` → **0 files**; `git ls-tree -r --name-only c850715 -- arion/maintenance/` → **0 files**.
+- `git ls-tree -d --name-only d03f4b0 arion/` and `… c850715 arion/` both list exactly ten packages: `capabilities cognition intelligence interfaces memory notifications observability orchestration runtime state`.
+- Same-day cross-check: `arion/identity/`, `arion/initiative/`, `arion/resource/`, `arion/collaboration/` → **0 files** on both candidate SHAs. The non-core subsystem exclusion required by Issue #61 holds on the exact SHA Agent 24/Agent 28 will gate.
+- **Agent 8 makes no request to add `arion/maintenance/**` to this candidate.** The lane stays deferred; the subsystem remains reviewable only on PR #43.
+
+### 3. Same-SHA compatibility: git-level merge of Agent 8 into the candidate is clean, but whole-file hook application is *not* safe
+
+- `git merge-tree 8e490ef cbd98b0 c850715` → **exit 0, 0 conflict markers**. Three files "changed in both" (`arion/interfaces/cli.py`, `arion/observability/events.py`, `arion/state/store.py`), all resolved by git without textual conflict.
+- However, "clean merge" ≠ "safe to apply". Diffing the candidate forward to Agent 8's tree shows Agent 8's shared-hook files are **behind** the candidate, so taking them wholesale would *regress* Round 3 behaviour:
+  - `arion/observability/events.py`: `+27` maintenance kinds but **`-2`** kinds — `goal.work_skipped` and `belief.retired` (both Round 3 additions now required by the candidate) would be **removed**.
+  - `arion/interfaces/cli.py`: `_STEP_MARKS` (the candidate's *total* status-mark map that renders `skipped`/`denied`/`not_run`/`unverifiable`/`in_doubt` without crashing) is **absent** from `cbd98b0`; taking Agent 8's file would reintroduce the `KeyError`-class rendering hazard the candidate closed.
+  - `arion/state/store.py`: candidate has `5487` lines vs Agent 8 `5325` — Agent 8 is **162 lines behind** and has no durable-outcome/promotion-era surface.
+- **Consequence for the post-gate plan (`MB-05`)**: only a **minimal additive patch** (the `+27` event kinds) is ever eligible, applied on top of the gated candidate; Agent 8's `events.py`, `cli.py`, and `store.py` must never be taken as whole-file replacements. `MB-05` already mandates extracting the CLI into `arion/maintenance/cli.py` and **omitting** the `arion/state/store.py` diff; this round adds the `events.py` whole-file hazard and the `_STEP_MARKS` regression as explicit constraints.
+
+### 4. `PB-LEARNING-CATCHUP` (catch-up learning) remains disabled on the canonical candidate — confirmed at both ends
+
+Two independent gates were verified on the tested SHAs:
+
+1. **On Agent 8's source (`cbd98b0`)**, the playbook cannot be authorized:
+   - `arion/maintenance/policy.py:154` → `enabled: bool = False` (default off; `PolicyDecision(False, tier, "maintenance policy is disabled")` at `policy.py:255-256`).
+   - `arion/maintenance/policy.py:156` → `conditional_playbooks: frozenset[str] = field(default_factory=frozenset)`; `PB-LEARNING-CATCHUP` is `RepairTier.POLICY` (`playbooks.py:909-912`), so it returns `"playbook is not listed in policy.conditional_playbooks"` unless an operator explicitly lists it. Listing it in `auto_playbooks` raises `MaintenancePolicyError` (pinned by `test_load_maintenance_policy_parses_env_and_fails_closed`).
+2. **On the canonical candidate (`c850715`)**, the subsystem that owns the playbook does not exist (0 files), and `ArionEngine.learn_from_terminal_tasks` has exactly **one** caller in the whole tree — `scripts/demo_adr013_learning_loop.py:334`. There is **no autonomous invocation** from `arion/orchestration/engine.py`, the scheduler, or the CLI, so catch-up learning is not reachable in a deployed candidate even before policy.
+
+Release-gating rule restated (`MB-04`, unchanged): `PB-LEARNING-CATCHUP` stays disabled until Agent 3's normative outcome/promotion contract (`D-1`..`D-9`, `OBS-1`, `GOAL-9` at `85ac43aa51b0c7ebdb06c231f6455580b858a141`) plus Agent 6's `R21-C11` belief quarantine pass Agent 24 and Agent 28 **on the immutable candidate SHA**. Note that Agent 3's own report records `OBS-1`/`GOAL-9` as *"specified but not exercised"* pending producers, so that gate is demonstrably not yet met.
+
+### 5. Backlog status carried forward (no changes this round)
+
+`MB-01` (`M-F2`, supervisor pre-pass reconcile), `MB-02` (`M-F3`, Guard 4 `APPLIED` single-flight), `MB-03` (`M-F5`, budget window/rollover), `MB-04` (`M-F4`/`PB-LEARNING-CATCHUP` gate), and `MB-05` (`M-F6` hook extraction, `ADR-073`) remain **proposed only**, with no application to any branch. This round adds one constraint to `MB-05` (§3 above) and one confirmation to `MB-04` (§4 above). The patch hunks remain at [`docs/coordination/agent-evidence/agent-08/post_reliability_backlog_patches.diff`](../agent-evidence/agent-08/post_reliability_backlog_patches.diff).
+
+### 6. Evidence classification
+
+- **Local-only evidence, not CI.** Every claim above is a local `git`/`ls-tree`/`merge-tree`/`diff` inspection plus previously committed local pytest results (`190 passed in 9.49s`, Python `3.11.2`, pytest `9.0.3`, exit `0`). **No GitHub Actions workflow run was observed or claimed for these SHAs.**
+- Agent 8 did not run the candidate's test suite; gating that SHA belongs to Agent 24/Agent 28. Agent 8 asserts nothing about the candidate's behaviour beyond the structural facts in §§2–4.
+- **No production code, shared gate, or other agent's file was modified in this round.** PR #43 stays open and unmerged; PR #62, #60, #54, #30, #31 are untouched by Agent 8.
+
+### 7. Publication path (Rule 7)
+
+Issue comments remain blocked with `HTTP 403 Resource not accessible by integration`; the complete Round 4 response is therefore published as a PR #43 review comment, with this report section and the evidence file committed to `arena/0078b87a-arion`, and the registry entry updated at [`docs/coordination/agent-evidence/agent-08/issue32_registry_entry.md`](../agent-evidence/agent-08/issue32_registry_entry.md).
