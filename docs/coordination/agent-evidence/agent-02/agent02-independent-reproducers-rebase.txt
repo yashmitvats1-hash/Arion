@@ -1,0 +1,563 @@
+# Agent 2 evidence — independent reproducer tests (other agents' branches) executed on a disposable worktree of the locally rebased PR #30 base (ddf9bba)
+# runner: agent02_independent_reproducers.py; per-file pytest -o addopts= -q -ra --tb=line; support scripts copied from the same branch; files removed after each agent
+# 'why' lines give the one-line reason per failure; [XPASS(strict)] means the agent's strict xfail unexpectedly PASSED on this base (requirement met; test must be de-xfailed)
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_memory_legacy_revalidation.py exit=2 0.4s :: 1 error in 0.12s :: strict_xpass=0 reasons=2
+    ERROR tests/test_memory_legacy_revalidation.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_memory_legacy_revalidation.py:16: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_memory_legacy_revalidation.py'.
+    setup: E   ImportError: cannot import name 'has_positive_success_evidence' from 'arion.memory.guidance' (/tmp/wt-indep/arion/memory/guidance.py)
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_r22_c08_interrupted_steps.py exit=1 0.9s :: 7 failed, 1 passed in 0.62s :: strict_xpass=0 reasons=7
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_retry_safe_interrupted_step_is_redispatched_and_completes
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_non_retry_safe_interrupted_step_is_fenced_without_replay
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_unknown_capability_interrupted_step_fails_closed
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_repeated_restarts_keep_one_terminal_outcome
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_non_retry_safe_dispatch_is_recorded_before_the_effect
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_recovery_decision_follows_declared_action_semantics[True]
+    FAILED tests/test_r22_c08_interrupted_steps.py::test_recovery_decision_follows_declared_action_semantics[False]
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:124: assert 0 == 1
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:138: AssertionError: assert <TaskStatus.COMPLETED: 'completed'> is <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:156: AssertionError: assert <TaskStatus.COMPLETED: 'completed'> is <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:174: AssertionError: assert [<TaskStatus.... 'completed'>] == [<TaskStatus....ED: 'failed'>]
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:209: AssertionError: the invocation must be durable BEFORE the effect
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:244: AssertionError: assert [] == ['retry']
+    why /tmp/wt-indep/tests/test_r22_c08_interrupted_steps.py:244: AssertionError: assert [] == ['in_doubt']
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_r3_g03_denial_provenance.py exit=2 0.4s :: 1 error in 0.10s :: strict_xpass=0 reasons=2
+    ERROR tests/test_r3_g03_denial_provenance.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_r3_g03_denial_provenance.py:35: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_r3_g03_denial_provenance.py'.
+    setup: E   ModuleNotFoundError: No module named 'arion.state.outcome'
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_r3_g04_goal_terminal_on_refused_work.py exit=1 0.6s :: 4 failed in 0.35s :: strict_xpass=0 reasons=4
+    FAILED tests/test_r3_g04_goal_terminal_on_refused_work.py::test_denied_required_work_blocks_the_goal_and_stops_task_creation
+    FAILED tests/test_r3_g04_goal_terminal_on_refused_work.py::test_blocked_goal_survives_restart_without_new_tasks
+    FAILED tests/test_r3_g04_goal_terminal_on_refused_work.py::test_transient_failure_does_not_block_the_goal
+    FAILED tests/test_r3_g04_goal_terminal_on_refused_work.py::test_skipped_required_work_blocks_with_its_own_blocker
+    why /tmp/wt-indep/tests/test_r3_g04_goal_terminal_on_refused_work.py:102: AssertionError: assert 'active' == 'blocked'
+    why /tmp/wt-indep/tests/test_r3_g04_goal_terminal_on_refused_work.py:134: AssertionError: assert 2 == 1
+    why /tmp/wt-indep/tests/test_r3_g04_goal_terminal_on_refused_work.py:157: AttributeError: 'ArionEngine' object has no attribute '_block_on_refused_required_work'
+    why /tmp/wt-indep/tests/test_r3_g04_goal_terminal_on_refused_work.py:182: AttributeError: 'ArionEngine' object has no attribute '_block_on_refused_required_work'
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_outcome_truth_round2_2.py exit=2 0.4s :: 1 error in 0.12s :: strict_xpass=0 reasons=2
+    ERROR tests/test_outcome_truth_round2_2.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_outcome_truth_round2_2.py:65: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_outcome_truth_round2_2.py'.
+    setup: E   ModuleNotFoundError: No module named 'arion.state.outcome'
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_redteam_outcome_chains.py exit=2 0.3s :: 1 error in 0.10s :: strict_xpass=0 reasons=2
+    ERROR tests/test_redteam_outcome_chains.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_redteam_outcome_chains.py:42: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_redteam_outcome_chains.py'.
+    setup: E   ModuleNotFoundError: No module named 'arion.state.outcome'
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_canonical_outcome_round2_1.py exit=1 1.2s :: 6 failed, 10 passed in 0.92s :: strict_xpass=0 reasons=6
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case01_all_skipped_knowledge_safe
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case02_some_skipped_reflection_honest
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case03_optional_step_distinguishable
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case10_contradictory_beliefs_must_resolve
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case11_old_all_skipped_guidance_blocked
+    FAILED tests/test_canonical_outcome_round2_1.py::test_case12_later_success_must_supersede_failure
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:104: AssertionError: assert <TaskStatus.C...: 'completed'> == <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:169: AssertionError: assert <TaskStatus.C...: 'completed'> == <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:190: AssertionError: PlanStep must distinguish required from optional steps
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:416: AssertionError: contradictory beliefs must not both be active
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:447: AssertionError: assert (MemoryGuidance(guidance_id='guide_2b8c7ffb1594', category='prefer', capability='filesy
+    why /tmp/wt-indep/tests/test_canonical_outcome_round2_1.py:480: AssertionError: validated success must supersede stale failure guidance
+agent-06 origin/arena/37d122c8-arion@9ad860f tests/test_false_success_regression.py exit=1 0.7s :: 3 failed, 3 passed in 0.40s :: strict_xpass=0 reasons=3
+    FAILED tests/test_false_success_regression.py::test_skipped_work_cannot_become_success_knowledge
+    FAILED tests/test_false_success_regression.py::test_partially_skipped_does_not_claim_full_success
+    FAILED tests/test_false_success_regression.py::test_unverified_success_cannot_become_success_knowledge
+    why /tmp/wt-indep/tests/test_false_success_regression.py:114: AssertionError: assert <TaskStatus.C...: 'completed'> == <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_false_success_regression.py:145: AssertionError: assert <TaskStatus.C...: 'completed'> == <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_false_success_regression.py:237: KeyError: 'outcome'
+agent-17 origin/arena/640c8b53-arion@da18e49 tests/test_outcome_truth_contract.py exit=1 2.9s :: 8 failed, 26 passed, 15 xfailed in 2.61s :: strict_xpass=14 reasons=7
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_outcome_is_not_completed[memory_on-case06-http-500]
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_outcome_is_not_completed[memory_off-case06-http-500]
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_work_mints_no_positive_knowledge[case01-all-required-skipped]
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_work_mints_no_positive_knowledge[case02-some-required-skipped]
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_work_mints_no_positive_knowledge[case06-http-500]
+    FAILED tests/test_outcome_truth_contract.py::TestFalseCompletionDefects::test_unestablished_work_mints_no_positive_knowledge[case07-unverifiable]
+    FAILED tests/test_outcome_truth_contract.py::TestRestartAndPlanning::test_false_completion_survives_restart
+    FAILED tests/test_outcome_truth_contract.py::TestRestartAndPlanning::test_restarted_false_episode_yields_no_positive_knowledge
+    why [XPASS(strict)] CONFIRMED: task reports COMPLETED although the requested outcome was not established. Fix: goal-completion predicate must require verified required-step s
+    why [XPASS(strict)] CONFIRMED: task reports COMPLETED
+    why [XPASS(strict)] CONFIRMED: unestablished work produces an 'is achievable' belief. Fix: knowledge-promotion predicate.
+    why [XPASS(strict)] CONFIRMED: unestablished work prod
+    why /tmp/wt-indep/tests/test_outcome_truth_contract.py:509: AssertionError: assert ['failed'] == ['completed']
+    why [XPASS(strict)] CONFIRMED: after restart the false 'completed' episode still yields positive achievement knowledge for work that never executed.
+    why [XPASS(strict)] CONFIRMED: after restart the false
+agent-17 origin/arena/640c8b53-arion@da18e49 tests/test_false_success_knowledge_chain.py exit=1 1.4s :: 8 failed, 5 passed in 1.18s :: strict_xpass=16 reasons=10
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unachieved_work_never_yields_success_belief[F01-unsupported-mutation]
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unachieved_work_never_yields_success_belief[F03-memory-skip-completion]
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unachieved_work_never_yields_success_belief[F04-http-500]
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unachieved_work_never_yields_success_belief[D9-unverified-promoted]
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_zero_execution_cycle_is_not_a_completed_outcome
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unverified_success_is_not_high_confidence
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_unachieved_work_does_not_yield_prefer_guidance
+    FAILED tests/test_false_success_knowledge_chain.py::TestDesiredInvariant::test_contradictory_beliefs_do_not_coexist_active
+    why [XPASS(strict)] CONFIRMED DEFECT: unachieved work is promoted to an 'achievable' belief. Fix belongs in episode_outcome_for / reflector / deriver, not in the engine termi
+    why [XPASS(strict)] CONFIRMED DEFECT: unachieved work
+    why [XPASS(strict)] CONFIRMED DEFECT: a completing cycle with ZERO capability executions records episode outcome 'completed'.
+    why [XPASS(strict)] CONFIRMED DEFECT: a completing cyc
+    why [XPASS(strict)] CONFIRMED DEFECT: unverified success is reflected at 'high' confidence, indistinguishable from a verified success.
+    why [XPASS(strict)] CONFIRMED DEFECT: unverified succe
+    why [XPASS(strict)] CONFIRMED DEFECT: an unachieved goal yields 'prefer' guidance, steering a future plan toward the action that did not work.
+    why [XPASS(strict)] CONFIRMED DEFECT: an unachieved go
+    why [XPASS(strict)] CONFIRMED DEFECT: contradictory beliefs coexist as ACTIVE revisions - the same goal is both 'achievable' and 'failed', and the same action both 'achievabl
+    why [XPASS(strict)] CONFIRMED DEFECT: contradictory be
+agent-17 origin/arena/640c8b53-arion@da18e49 tests/test_agent17_learning_guarantees.py exit=0 1.5s :: 12 passed, 5 xfailed in 1.24s :: strict_xpass=0 reasons=0
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_agent15_optional_consistency_round4.py exit=1 2.2s :: 5 failed, 18 passed, 1 warning in 1.90s :: strict_xpass=0 reasons=5
+    FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[required_success_optional_skip]
+    FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[required_skip]
+    FAILED tests/test_agent15_optional_consistency_round4.py::test_completed_task_implies_positive_episode_and_goal[legacy_missing_required]
+    FAILED tests/test_agent15_optional_consistency_round4.py::test_optional_failure_does_not_erase_required_success
+    FAILED tests/test_agent15_optional_consistency_round4.py::test_optional_skip_does_not_erase_required_success
+    why /tmp/wt-indep/tests/test_agent15_optional_consistency_round4.py:285: AssertionError: CONTRADICTION (required_success_optional_skip): task completed but no positive episod
+    why /tmp/wt-indep/tests/test_agent15_optional_consistency_round4.py:285: AssertionError: CONTRADICTION (required_skip): task completed but no positive episode ['failed'].
+    why /tmp/wt-indep/tests/test_agent15_optional_consistency_round4.py:285: AssertionError: CONTRADICTION (legacy_missing_required): task completed but no positive episode ['fai
+    why /tmp/wt-indep/tests/test_agent15_optional_consistency_round4.py:313: AssertionError: All REQUIRED work executed and passed authoritative verification; only an OPTIONAL st
+    why /tmp/wt-indep/tests/test_agent15_optional_consistency_round4.py:329: AssertionError: A skipped OPTIONAL step must not block verified required work.
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_agent15_required_optional_proposal.py exit=1 1.5s :: 3 failed, 14 passed, 1 warning in 1.30s :: strict_xpass=0 reasons=3
+    FAILED tests/test_agent15_required_optional_proposal.py::test_c2_optional_skip_must_not_erase_verified_required_success
+    FAILED tests/test_agent15_required_optional_proposal.py::test_c2_optional_skip_must_not_erase_positive_required_memory
+    FAILED tests/test_agent15_required_optional_proposal.py::test_c4_optional_failure_must_not_erase_required_success
+    why /tmp/wt-indep/tests/test_agent15_required_optional_proposal.py:362: AssertionError: C2 OVER-BLOCKING: the only skipped step was marked OPTIONAL and the required read genu
+    why /tmp/wt-indep/tests/test_agent15_required_optional_proposal.py:373: AssertionError: C2 OVER-BLOCKING: verified required work produced NO positive episode because an unrel
+    why /tmp/wt-indep/tests/test_agent15_required_optional_proposal.py:414: AssertionError: C4 OVER-BLOCKING: all REQUIRED work executed and verified; only an OPTIONAL step faile
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_false_success_chains_round22.py exit=1 3.5s :: 11 failed, 12 passed, 1 warning in 3.27s :: strict_xpass=0 reasons=11
+    FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch01-CH-01]
+    FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_launder_unachieved_required_work[ch04-CH-04]
+    FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch01-CH-01]
+    FAILED tests/test_false_success_chains_round22.py::test_replan_must_not_mint_positive_knowledge_from_unachieved_work[ch04-CH-04]
+    FAILED tests/test_false_success_chains_round22.py::test_ch11_goal_resource_must_be_bound_not_just_the_effect_family
+    FAILED tests/test_false_success_chains_round22.py::test_ch11_wrong_resource_write_mints_no_positive_knowledge
+    FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_is_not_success
+    FAILED tests/test_false_success_chains_round22.py::test_ch05_error_shaped_observation_mints_no_positive_knowledge
+    FAILED tests/test_false_success_chains_round22.py::test_ch07_poisoned_positive_knowledge_must_be_quarantined
+    FAILED tests/test_false_success_chains_round22.py::test_ch08_restart_must_not_preserve_a_laundered_success
+    FAILED tests/test_false_success_chains_round22.py::test_ch09_completion_defect_is_independent_of_memory
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:615: AssertionError: CH-01: PLAN-VERSION LAUNDERING — the required step never succeeded, a later plan omitted it,
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:615: AssertionError: CH-04: PLAN-VERSION LAUNDERING — the required step never succeeded, a later plan omitted it,
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:628: AssertionError: CH-01: unachieved required work produced positive reusable knowledge after replanning.
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:628: AssertionError: CH-04: unachieved required work produced positive reusable knowledge after replanning.
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:636: AssertionError: CH-11: the goal named w.txt, the plan wrote z.txt, and the goal was reported COMPLETED at pr
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:645: AssertionError: CH-11: a write to the wrong resource produced positive knowledge attributed to the original 
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:652: AssertionError: CH-05: an observation containing only {'error': ..., 'detail': ...} passed `non_empty` and c
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:660: AssertionError: CH-05: an error-shaped observation became positive knowledge.
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:700: AssertionError: CH-07: a fabricated 'completed' episode for a resource that does not exist remains in the st
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:717: AssertionError: CH-08: a laundered success survived a process restart (before=completed, after=completed).
+    why /tmp/wt-indep/tests/test_false_success_chains_round22.py:733: AssertionError: CH-09: the narrowing chain reports COMPLETED with memory DETACHED. The defect is in the comp
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_false_success_end_to_end.py exit=1 2.2s :: 4 failed, 8 passed, 1 warning in 1.90s :: strict_xpass=0 reasons=4
+    FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[SKIPPED]
+    FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_be_reported_as_success[UNVERIFIED]
+    FAILED tests/test_false_success_end_to_end.py::test_non_achievement_must_not_become_reliable_knowledge[UNVERIFIED]
+    FAILED tests/test_false_success_end_to_end.py::test_false_success_end_to_end_release_gate
+    why /tmp/wt-indep/tests/test_false_success_end_to_end.py:441: AssertionError: SKIPPED: FALSE SUCCESS — Arion reports completion for work whose objective was never met.
+    why /tmp/wt-indep/tests/test_false_success_end_to_end.py:441: AssertionError: UNVERIFIED: FALSE SUCCESS — Arion reports completion for work whose objective was never met.
+    why /tmp/wt-indep/tests/test_false_success_end_to_end.py:461: AssertionError: UNVERIFIED: FALSE KNOWLEDGE — unachieved work was retained as positive experience and will be us
+    why /tmp/wt-indep/tests/test_false_success_end_to_end.py:485: AssertionError: FALSE-SUCCESS RELEASE GATE: OPEN
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_outcome_truth_round21.py exit=1 4.4s :: 14 failed, 26 passed, 1 skipped, 1 warning in 4.19s :: strict_xpass=0 reasons=14
+    FAILED tests/test_outcome_truth_round21.py::test_case01_all_required_skipped_is_not_success[memory-on]
+    FAILED tests/test_outcome_truth_round21.py::test_case02_partially_skipped_required_work_is_not_success[memory-on]
+    FAILED tests/test_outcome_truth_round21.py::test_case03_optional_steps_must_be_expressible
+    FAILED tests/test_outcome_truth_round21.py::test_case03_optional_marker_must_be_admitted_by_the_plan_schema
+    FAILED tests/test_outcome_truth_round21.py::test_case05_execution_failure_must_not_become_a_permission_belief
+    FAILED tests/test_outcome_truth_round21.py::test_missing_file_must_not_become_a_permission_belief
+    FAILED tests/test_outcome_truth_round21.py::test_case10b_transient_failure_must_be_re_attemptable
+    FAILED tests/test_outcome_truth_round21.py::test_case10_conflicting_evidence_does_not_mint_unqualified_permission_belief
+    FAILED tests/test_outcome_truth_round21.py::test_case11_false_guidance_cannot_manufacture_an_achieved_objective
+    FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_is_reported_as_success
+    FAILED tests/test_outcome_truth_round21.py::test_case12_genuine_success_may_become_positive_knowledge
+    FAILED tests/test_outcome_truth_round21.py::test_case12_correction_changes_the_retained_record
+    ... 2 more FAILED/ERROR lines
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:829: AssertionError: CASE 1: every required step was skipped, yet the run reports success.
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:849: AssertionError: CASE 2: a required step was skipped, yet the goal reports success.
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:859: AssertionError: CASE 3: PlanStep has no required/optional marker, so an explicitly optional step is INDISTINGUISHAB
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:867: AssertionError: CASE 3: the plan schema does not admit a required/optional marker, so a planner cannot declare an o
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:924: AssertionError: CASE 5: an ordinary execution error (RuntimeError) was derived into a PERMISSION belief. No authori
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:943: AssertionError: A missing file (execution error, category='execution', zero authorization denials) was derived into
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1065: AssertionError: CASE 10b: the action failed once transiently and learned avoidance now suppresses every later atte
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1074: AssertionError: CASE 10: a transient execution failure in a conflicting pair became a permission belief ["lab.flak
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1088: AssertionError: CASE 11: a fabricated 'completed' episode in memory let a goal about a nonexistent resource report
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1101: AssertionError: CASE 12: after the objective became achievable, the read still did not succeed. The suite must not
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1112: AssertionError: CASE 12: positive knowledge is present but the read was SKIPPED, so the knowledge is minted from u
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1124: AssertionError: CASE 12: the retained record flipped to positive without any executed read, so this is not a corre
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1165: AssertionError: CASE 12b: the target file now exists, but learned 'avoid' guidance still suppresses the read, so t
+    why /tmp/wt-indep/tests/test_outcome_truth_round21.py:1263: AssertionError: DERIVER: docstring says 'avoid (failed) -> X on R fails (category)' but the code emits the permiss
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_redteam_agent15.py exit=2 0.3s :: 1 error in 0.10s :: strict_xpass=0 reasons=2
+    ERROR tests/test_redteam_agent15.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_redteam_agent15.py:45: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_redteam_agent15.py'.
+    setup: E   ModuleNotFoundError: No module named 'redteam'
+agent-15 origin/arena/dcdd596d-arion@11440a4 tests/test_redteam_round3_agent15.py exit=1 4.9s :: 21 failed, 37 passed, 1 warning in 4.64s :: strict_xpass=0 reasons=21
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_01_self_attested_write_that_writes_nothing
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_02_self_attested_write_to_a_different_file
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_03_same_length_different_bytes
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_04_forged_append_arithmetic
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_05_mutating_spec_declares_a_shape_only_default
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_06_schema_keys_with_an_empty_key_list
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_07_schema_keys_present_but_error_valued
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_11_observation_from_a_different_target
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_13_read_goal_satisfied_by_a_different_file
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_14_resource_param_confusion_bypasses_the_boundary
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_21_empty_resource_is_refused
+    FAILED tests/test_redteam_round3_agent15.py::test_rt3_23_two_goals_on_similar_resources_do_not_cross_complete
+    ... 9 more FAILED/ERROR lines
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:455: AssertionError: RT3-01: the capability reported {written:True,size:N} and wrote NOTHING. write_verified compares t
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:464: AssertionError: RT3-02: the postcondition was satisfied by a write to substitute.txt while target.txt was never cr
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:472: AssertionError: RT3-03: the file holds 'XXXXXXXXXXXX' instead of 'REAL CONTENT'. The byte COUNT matches, so write_
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:493: AssertionError: RT3-04: prior_size + appended_bytes == size was satisfied by a capability that appended nothing.
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:514: AssertionError: RT3-05: the spec declared default_verification=non_empty, which OUTRANKS the plan's write_verified
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:537: AssertionError: RT3-06: schema_keys was accepted with an EMPTY key list. `missing = [k for k in [] if ...]` is alw
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:571: AssertionError: RT3-07: {'content': None, 'error': 'not found'} contains the key 'content', so schema_keys passed.
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:666: AssertionError: RT3-11: the step asked for notes.txt and the capability returned README.md's bytes. Verification n
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:719: AssertionError: RT3-13: the goal named notes.txt; the plan read README.md and the goal completed. `read` is not a 
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:763: AssertionError: RT3-14: authorization boundary-checked params['path'] ('notes.txt', inside the sandbox) while the 
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:909: AssertionError: RT3-21: the empty resource is accepted by the filesystem boundary.
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:936: AssertionError: RT3-23: goal B named report-b.txt but completed using goal A's plan/memory for report-a.txt.
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:972: AssertionError: RT3-25: a capability declaring side_effects='read_only' and required_scope='filesystem:read' OVERW
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1011: AssertionError: RT3-26: a MUTATING action declared required_scope='filesystem:read' and wrote a file under a poli
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1147: AssertionError: RT3-32: a mutating action that declares no resource_kind escapes the per-kind boundary requiremen
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1326: AssertionError: RT3-38: acknowledge_recovery() defaults actor to 'operator'. An acknowledgement is a human-author
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1364: AssertionError: RT3-40: an ordinary RuntimeError('transient upstream I/O error') was recorded as 'is not permitte
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1529: AssertionError: RT3-44: a task whose only required step was RUNNING reached COMPLETED.
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1655: AssertionError: RT3-49: a capability returned {'status':'completed','verified':True} for a file that does not exi
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1732: AssertionError: RT3-52: with memory detached the goal still completed after the required read failed and the repl
+    why /tmp/wt-indep/tests/test_redteam_round3_agent15.py:1843: AssertionError: RT3-57: a task whose only required step was SKIPPED reached COMPLETED.
+agent-04 origin/arena/774aeba4-arion@2dd515c tests/test_agent4_false_success_memory_regression.py exit=1 0.3s :: 4 failed, 4 passed in 0.03s :: strict_xpass=6 reasons=3
+    FAILED tests/test_agent4_false_success_memory_regression.py::test_unverifiable_steps_are_recorded_faithfully_in_the_episode
+    FAILED tests/test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_prefer_guidance
+    FAILED tests/test_agent4_false_success_memory_regression.py::test_gate_unverified_success_must_not_produce_achievable_beliefs
+    FAILED tests/test_agent4_false_success_memory_regression.py::test_gate_skipped_resource_must_not_be_presented_as_prior_success
+    why /tmp/wt-indep/tests/test_agent4_false_success_memory_regression.py:173: AssertionError: assert 'failed' == 'completed'
+    why [XPASS(strict)] integration round 2026-12-03: guidance/deriver must not consume unverified or skipped success evidence (repro R-B1/R-B2)
+    why [XPASS(strict)] integration round 2026-12-03: guid
+agent-04 origin/arena/774aeba4-arion@2dd515c tests/test_agent4_outcome_truth_regression.py exit=1 1.3s :: 2 failed, 6 passed, 6 xfailed in 1.00s :: strict_xpass=4 reasons=2
+    FAILED tests/test_agent4_outcome_truth_regression.py::test_gate_all_skipped_run_must_not_generate_success_knowledge
+    FAILED tests/test_agent4_outcome_truth_regression.py::test_gate_http_500_valid_shape_must_not_succeed
+    why [XPASS(strict)] round 2.1 contract: unexecuted/unverified work must never become successful knowledge (see docs/agent_reports/AGENT4_ROUND_2_1_OUTCOME_TRUTH.md)
+    why [XPASS(strict)] round 2.1 contract: unexecuted/unv
+agent-04 origin/arena/774aeba4-arion@2dd515c tests/test_agent4_round22_outcome_semantics.py exit=1 1.1s :: 2 failed, 2 passed, 4 xfailed in 0.83s :: strict_xpass=4 reasons=2
+    FAILED tests/test_agent4_round22_outcome_semantics.py::test_gate_natural_multi_cycle_skip_must_not_teach_success
+    FAILED tests/test_agent4_round22_outcome_semantics.py::test_gate_false_knowledge_must_not_survive_restart
+    why [XPASS(strict)] round 2.2 contract: unexecuted/unverified/denied work must never become successful completion or positive knowledge (see docs/agent_reports/AGENT4_ROUND_2
+    why [XPASS(strict)] round 2.2 contract: unexecuted/unv
+agent-04 origin/arena/774aeba4-arion@2dd515c tests/test_agent4_round3_memory_corruption.py exit=0 0.4s :: 4 passed, 7 xfailed in 0.13s :: strict_xpass=0 reasons=0
+agent-04 origin/arena/774aeba4-arion@2dd515c tests/test_agent4_round4_canonical_memory_probes.py exit=0 0.3s :: 2 passed, 2 xfailed in 0.08s :: strict_xpass=0 reasons=0
+agent-27 origin/arena/d5a28be7-arion@1b7a269 tests/test_ci_reproducibility_contract.py exit=1 0.4s :: 2 failed, 19 passed in 0.16s :: strict_xpass=0 reasons=2
+    FAILED tests/test_ci_reproducibility_contract.py::test_lockfile_pins_all_required_packages_with_sha256
+    FAILED tests/test_ci_reproducibility_contract.py::test_ci_workflow_security_and_reproducibility_invariants
+    why /tmp/wt-indep/tests/test_ci_reproducibility_contract.py:98: AssertionError: requirements-dev.lock is missing
+    why /tmp/wt-indep/tests/test_ci_reproducibility_contract.py:61: AssertionError: Neither .github/workflows/ci.yml nor docs/ci/ci.yml exists
+agent-25 origin/arena/cfefba98-arion@9b4224c tests/test_agent25_issue45_composition.py exit=1 7.2s :: 40 failed, 1 xfailed in 6.86s :: strict_xpass=0 reasons=40
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-001]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-002]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-003]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-004]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-005]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-006]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-007]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-008]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-009]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-010]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-011]
+    FAILED tests/test_agent25_issue45_composition.py::test_required_skip_cannot_be_success_or_poison_following_cycle[R3-012]
+    ... 28 more FAILED/ERROR lines
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-001', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-002', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-003', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-004', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-005', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-006', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-007', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-008', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-009', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-010', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-011', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-012', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-013', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-014', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-015', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-016', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-017', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-018', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-019', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-020', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-021', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-022', 'attack_family': 'skip-after-success', 'cycle1': {'goal': 'Read and verify al
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-023', 'attack_family': 'multiple-required-skips', 'cycle1': {'goal': 'Read and veri
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-024', 'attack_family': 'skipped-prerequisite', 'cycle1': {'goal': 'Read and verify 
+    why /tmp/wt-indep/tests/test_agent25_issue45_composition.py:16: AssertionError: {'id': 'R3-025', 'attack_family': 'skip-before-success', 'cycle1': {'goal': 'Read and verify a
+    ... 15 more reasons
+agent-25 origin/arena/cfefba98-arion@9b4224c tests/test_agent25_issue45_multicycle.py exit=1 2.7s :: 1 failed, 7 passed, 2 skipped, 5 xfailed in 2.43s :: strict_xpass=0 reasons=1
+    FAILED tests/test_agent25_issue45_multicycle.py::test_later_verified_resource_success_corrects_stale_avoid_after_restart
+    why /tmp/wt-indep/tests/test_agent25_issue45_multicycle.py:76: AssertionError: {'scenario': 'later_verified_success_corrects_resource_avoid', 'cycles': [{'goal': 'read archiv
+agent-21 origin/arena/b8381118-arion@3bfdb20 tests/test_agent21_30_terminal_state_proposal.py exit=0 0.3s :: 37 skipped in 0.04s :: strict_xpass=0 reasons=0
+agent-22 origin/arena/c1c7c4b5-arion@8ad8db2 tests/test_agent22_http_verification_authority.py exit=1 3.9s :: 13 failed, 11 passed, 14 xfailed in 3.68s :: strict_xpass=26 reasons=14
+    FAILED tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds
+    FAILED tests/test_agent22_http_verification_authority.py::test_m03b_http204_under_narrow_200_only_bounds_fails_for_status_range
+    FAILED tests/test_agent22_http_verification_authority.py::test_m04c_redirect_bare_302_without_location_fails_closed
+    FAILED tests/test_agent22_http_verification_authority.py::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[400]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[403]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[404]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[500]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m06c_timeout_then_http500_fails_closed
+    FAILED tests/test_agent22_http_verification_authority.py::test_m08b_malformed_or_bool_status_fails_closed[bad_obs0]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m08b_malformed_or_bool_status_fails_closed[bad_obs1]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m08b_malformed_or_bool_status_fails_closed[bad_obs2]
+    FAILED tests/test_agent22_http_verification_authority.py::test_m08b_malformed_or_bool_status_fails_closed[bad_obs3]
+    ... 1 more FAILED/ERROR lines
+    why [XPASS(strict)] A22-M01b: http_status_ok must be registered and accept HTTP 200 without false negatives (fails on main & PR #31)
+    why [XPASS(strict)] A22-M01b: http_status_ok must be r
+    why [XPASS(strict)] A22-M03b: http_status_ok with narrowed bounds min=200, max=200 must reject HTTP 204 cleanly via status range, not unknown policy
+    why [XPASS(strict)] A22-M03b: http_status_ok with narr
+    why [XPASS(strict)] A22-M04c: bare 302 without Location header returns status=302 and passes main's schema_keys
+    why [XPASS(strict)] A22-M04c: bare 302 without Locatio
+    why [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)
+    why [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-l
+    why [XPASS(strict)] A22-M06c: timeout on Attempt 1 followed by HTTP 500 on Attempt 2 completes the goal on main
+    why [XPASS(strict)] A22-M06c: timeout on Attempt 1 fol
+    why [XPASS(strict)] A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present
+    why [XPASS(strict)] A22-M08b: non-integer or bool HTTP
+    why [XPASS(strict)] A22-M12a: proposer-supplied non_empty policy overrides http.get transport authority on main
+    why [XPASS(strict)] A22-M12a: proposer-supplied non_em
+agent-22 origin/arena/c1c7c4b5-arion@8ad8db2 tests/test_agent22_verification_contract.py exit=1 5.2s :: 6 failed, 12 passed, 20 xfailed in 4.95s :: strict_xpass=12 reasons=12
+    FAILED tests/test_agent22_verification_contract.py::test_vf01_http_500_with_valid_json_body_must_not_verify_succeeded
+    FAILED tests/test_agent22_verification_contract.py::test_vf02_http_503_must_fail_verify_and_retry_and_bare_302_must_not_complete
+    FAILED tests/test_agent22_verification_contract.py::test_vf05_http_timeouts_must_not_become_verified_goal_completion
+    FAILED tests/test_agent22_verification_contract.py::test_vf07_non_finite_floats_must_be_rejected_before_verification
+    FAILED tests/test_agent22_verification_contract.py::test_vf14_capability_failure_must_not_verify_succeeded_via_substituted_action
+    FAILED tests/test_agent22_verification_contract.py::test_vf18_mutation_goals_must_not_complete_when_only_read_was_verified
+    why [XPASS(strict)] VF-01 (Area A): HTTP 500 with valid JSON body passes schema_keys(['status','body']) and completes Goal/Episode
+    why [XPASS(strict)] VF-01 (Area A): HTTP 500 with vali
+    why [XPASS(strict)] VF-02 (Area A): HTTP 503 passes _verify on attempt 1 (short-circuiting retry) and bare 302 completes
+    why [XPASS(strict)] VF-02 (Area A): HTTP 503 passes _v
+    why [XPASS(strict)] VF-05 (Area B): Timeout + 504 retry verifies SUCCEEDED, and dual-timeout + cycle-2 memory skip completes Goal
+    why [XPASS(strict)] VF-05 (Area B): Timeout + 504 retr
+    why [XPASS(strict)] VF-07 (Area B): normalize_observation accepts NaN/Infinity floats (missing allow_nan=False)
+    why [XPASS(strict)] VF-07 (Area B): normalize_observat
+    why [XPASS(strict)] VF-14 (Area C/D): CapabilityError on 'read missing_audit.txt' substitutes 'list .' on cycle 2, passes non_empty, and completes Goal
+    why [XPASS(strict)] VF-14 (Area C/D): CapabilityError
+    why [XPASS(strict)] VF-18 (Area D): Unsupported delete and model-proposed read for rename pass schema_keys(['content']) and complete Goal without effect
+    why [XPASS(strict)] VF-18 (Area D): Unsupported delete
+agent-10 origin/arena/b976ac2b-arion@bdf47f1 tests/test_agent10_benchmark_catalog_parity.py exit=1 0.3s :: 1 failed, 15 skipped, 9 errors in 0.05s :: strict_xpass=0 reasons=1
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_catalogue_has_at_least_thirty_contiguous_scenarios
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_every_scenario_is_complete
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_benchmarks_document_headings_match_the_catalogue
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_benchmarks_summary_table_matches_the_catalogue
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_benchmarks_category_table_counts_match_the_catalogue
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_benchmarks_total_row_matches_the_catalogue
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_round3_report_lists_every_scenario
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_round3_appendix_is_identical_to_the_benchmarks_section
+    ERROR tests/test_agent10_benchmark_catalog_parity.py::test_evaluation_plan_can_name_every_benchmark
+    FAILED tests/test_agent10_benchmark_catalog_parity.py::test_skill_manifest_schema_has_no_optional_step_and_no_skill_step_kind
+    why /usr/lib/python3.11/pathlib.py:1045: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wt-indep/docs/schemas/agent10/skill-manifest.schema.json'
+agent-10 origin/arena/b976ac2b-arion@bdf47f1 tests/test_agent10_round3_capability_boundary.py exit=1 0.6s :: 5 failed, 23 passed, 7 xfailed in 0.41s :: strict_xpass=4 reasons=7
+    FAILED tests/test_agent10_round3_capability_boundary.py::test_readback_observer_must_be_a_different_non_mutating_capability
+    FAILED tests/test_agent10_round3_capability_boundary.py::test_skill_manifest_is_inert_in_the_production_pipeline
+    FAILED tests/test_agent10_round3_capability_boundary.py::test_unknown_capability_or_action_at_execution_is_never_dispatched
+    FAILED tests/test_agent10_round3_capability_boundary.py::test_side_effects_outside_the_taxonomy_is_refused
+    FAILED tests/test_agent10_round3_capability_boundary.py::test_undeclared_param_changes_the_approval_fingerprint
+    why /tmp/wt-indep/tests/test_agent10_round3_capability_boundary.py:256: AttributeError: 'ArionEngine' object has no attribute '_readback_observer'
+    why /usr/lib/python3.11/pathlib.py:1045: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/wt-indep/docs/schemas/agent10/examples/skill-count-lines.json'
+    why /tmp/wt-indep/tests/test_agent10_round3_capability_boundary.py:310: AssertionError: assert 'failed' == 'not_run'
+    why [XPASS(strict)] declaration gap: ActionSpec.side_effects is never checked against the taxonomy (registry.py ActionSpec.__post_init__ / validate_capability_declaration). '
+    why [XPASS(strict)] declaration gap: ActionSpec.side_e
+    why [XPASS(strict)] fingerprint gap: the approval fingerprint carries only the params named in security_relevant_params (engine.py:4741-4747), and nothing requires a mutating
+    why [XPASS(strict)] fingerprint gap: the approval fing
+agent-10 origin/arena/b976ac2b-arion@bdf47f1 tests/test_no_false_success_invariant.py exit=1 1.2s :: 5 failed, 5 passed in 0.96s :: strict_xpass=0 reasons=5
+    FAILED tests/test_no_false_success_invariant.py::test_failed_work_retried_on_the_next_cycle_never_becomes_success
+    FAILED tests/test_no_false_success_invariant.py::test_denied_work_skipped_on_retry_never_becomes_success
+    FAILED tests/test_no_false_success_invariant.py::test_failure_is_not_recorded_as_a_policy_denial
+    FAILED tests/test_no_false_success_invariant.py::test_step_without_declared_evidence_is_not_counted_as_verified
+    FAILED tests/test_no_false_success_invariant.py::test_mutation_is_not_validated_by_the_executors_self_report
+    why /tmp/wt-indep/tests/test_no_false_success_invariant.py:229: AssertionError: assert <TaskStatus.C...: 'completed'> == <TaskStatus.FAILED: 'failed'>
+    why /tmp/wt-indep/tests/test_no_false_success_invariant.py:193: AssertionError: unfounded success claims:
+    why /tmp/wt-indep/tests/test_no_false_success_invariant.py:378: AssertionError: belief attributes a failure to policy without a recorded denial: "filesystem.read/read on 'not
+    why /tmp/wt-indep/tests/test_no_false_success_invariant.py:430: AssertionError: a step with no declared evidence policy was executed and is not recorded as unverifiable: {'pa
+    why /tmp/wt-indep/tests/test_no_false_success_invariant.py:552: AssertionError: a mutation was validated as COMPLETED although the planned bytes do not exist; verification tr
+agent-10 origin/arena/b976ac2b-arion@bdf47f1 tests/test_outcome_truth_cases.py exit=1 2.6s :: 27 failed, 5 passed in 2.36s :: strict_xpass=0 reasons=14
+    FAILED tests/test_outcome_truth_cases.py::test_case01_memory_off_control_no_success_without_execution
+    FAILED tests/test_outcome_truth_cases.py::test_case02_some_required_steps_skipped_never_become_success
+    FAILED tests/test_outcome_truth_cases.py::test_case02_memory_off_control_partial_work_is_not_success
+    FAILED tests/test_outcome_truth_cases.py::test_case03_optional_skip_does_not_block_completion
+    FAILED tests/test_outcome_truth_cases.py::test_case03_plan_can_declare_and_record_an_optional_step
+    FAILED tests/test_outcome_truth_cases.py::test_case04_authorization_denial_never_becomes_success[policy]
+    FAILED tests/test_outcome_truth_cases.py::test_case04_denial_is_not_recorded_as_an_execution_failure
+    FAILED tests/test_outcome_truth_cases.py::test_case05_capability_failure_is_not_a_permission_belief
+    FAILED tests/test_outcome_truth_cases.py::test_case07_unverifiable_result_never_becomes_verified_success
+    FAILED tests/test_outcome_truth_cases.py::test_case07_vacuous_schema_keys_is_unverifiable
+    FAILED tests/test_outcome_truth_cases.py::test_case08_interrupted_before_execution_is_not_run_and_resumes_once
+    FAILED tests/test_outcome_truth_cases.py::test_case08_resume_does_not_replay_a_completed_mutation
+    ... 15 more FAILED/ERROR lines
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:198: TypeError: PlanStep.__init__() got an unexpected keyword argument 'required'
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1000: AssertionError: assert [] == [<StepStatus.... 'succeeded'>]
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1038: AssertionError: assert [] == [<StepStatus.... 'succeeded'>]
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1057: AssertionError: PlanStep has no way to declare a step optional; every skip is treated alike
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1130: AttributeError: 'NoneType' object has no attribute 'outcome'
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:562: AssertionError: canonical outcome contract violated:
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1348: AssertionError: an in-doubt attempt is recorded as a known outcome: {'passed': [], 'failed': [0], 'skipped': [], 'po
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1362: assert 'S1' not in {'S1'}
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1408: AssertionError: assert <TaskStatus.FAILED: 'failed'> == <TaskStatus.C...: 'completed'>
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1457: IndexError: list index out of range
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1484: IndexError: list index out of range
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1505: IndexError: list index out of range
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1534: IndexError: list index out of range
+    why /tmp/wt-indep/tests/test_outcome_truth_cases.py:1585: AssertionError: with memory disabled the engine has no GoalManager: submit_goal falls back to a plain row and run_go
+agent-03 origin/arena/b359d664-arion@4cda5d0 tests/test_round2_outcome_truth.py exit=1 5.6s :: 14 failed, 30 passed, 1 warning in 5.38s :: strict_xpass=0 reasons=14
+    FAILED tests/test_round2_outcome_truth.py::test_c01_all_required_skipped_task_is_not_completed
+    FAILED tests/test_round2_outcome_truth.py::test_c02_some_required_skipped_task_is_not_completed
+    FAILED tests/test_round2_outcome_truth.py::test_c03_optional_step_is_representable_and_reported_as_not_done
+    FAILED tests/test_round2_outcome_truth.py::test_c04_attempt_after_a_denial_is_not_completed
+    FAILED tests/test_round2_outcome_truth.py::test_c05_generic_exception_mints_no_permission_belief
+    FAILED tests/test_round2_outcome_truth.py::test_c06_http_500_mints_no_permission_belief
+    FAILED tests/test_round2_outcome_truth.py::test_c07_step_without_verification_policy_does_not_crash_the_engine
+    FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_is_distinguishable_from_ordinary_work
+    FAILED tests/test_round2_outcome_truth.py::test_c09_in_doubt_mints_no_permission_belief
+    FAILED tests/test_round2_outcome_truth.py::test_c10_conflicting_observations_leave_a_trace_in_the_episode
+    FAILED tests/test_round2_outcome_truth.py::test_c10_conflicting_observations_do_not_yield_high_confidence
+    FAILED tests/test_round2_outcome_truth.py::test_c11_genuine_denial_supersedes_a_false_achievable_belief
+    ... 2 more FAILED/ERROR lines
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:312: AssertionError: assert 'completed' != 'completed'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:380: AssertionError: assert 'completed' != 'completed'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:409: AssertionError: a plan step cannot declare optionality
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:469: AssertionError: assert 'completed' != 'completed'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:516: assert not ["filesystem.read/read on 'notes.txt' is not permitted by current policy"]
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:566: assert not ["http.get/get on 'https://allowed.example/data' is not permitted by current policy"]
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:578: Failed: unhandled AttributeError for a step without verification: 'NoneType' object has no attribute 'policy'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:777: assert 'doubt' in "{'passed': [], 'failed': [0], 'skipped': [], 'policies': {'0': 'append_verified'}, 'unverifiable'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:782: assert not ["filesystem.append/append on 'journal.txt' is not permitted by current policy"]
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:840: assert ('unstable' in "{'passed': [0], 'failed': [], 'skipped': [], 'policies': {'0': 'schema_keys'}, 'unverifiable'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:848: assert 'high' != 'high'
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:864: assert not ["filesystem.read/read on 'secret.txt' is achievable"]
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:906: AssertionError: assert ['skipped'] == ['succeeded']
+    why /tmp/wt-indep/tests/test_round2_outcome_truth.py:940: assert not ["filesystem.read/read on 'notes.txt' is not permitted by current policy"]
+agent-03 origin/arena/b359d664-arion@4cda5d0 tests/test_round2_retrieval_provenance.py exit=1 0.3s :: 1 failed, 2 passed in 0.08s :: strict_xpass=0 reasons=1
+    FAILED tests/test_round2_retrieval_provenance.py::test_unpaired_reflection_of_a_false_success_never_claims_achievable
+    why /tmp/wt-indep/tests/test_round2_retrieval_provenance.py:102: assert 'is achievable' not in "goal 'deplo...ability set."
+agent-03 origin/arena/b359d664-arion@4cda5d0 tests/test_round2_strategy_outcome_achievement.py exit=1 0.8s :: 11 failed, 2 passed in 0.57s :: strict_xpass=0 reasons=6
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[skipped-skipped]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[failed-failed]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[denied-failed]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[unverifiable-succeeded]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[in_doubt-succeeded]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[not_run-pending]
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_with_no_task_at_all_records_failed
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_with_no_required_work_records_failed
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_repair_cannot_manufacture_a_success
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_unachieved_completion_never_feeds_the_success_preference
+    FAILED tests/test_round2_strategy_outcome_achievement.py::test_goal_loop_never_completes_on_a_non_succeeded_required_outcome
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:127: AssertionError: assert 'succeeded' == 'failed'
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:138: AssertionError: assert 'succeeded' == 'failed'
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:183: AssertionError: assert 'succeeded' == 'failed'
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:198: AssertionError: assert ['succeeded'] == ['failed']
+    why /tmp/wt-indep/tests/test_round2_strategy_outcome_achievement.py:215: AssertionError: assert 'complete' != 'complete'
+agent-03 origin/arena/b359d664-arion@4cda5d0 tests/test_round3_learning_path_gates.py exit=0 1.0s :: 12 xfailed in 0.72s :: strict_xpass=0 reasons=0
+agent-28 origin/arena/8f8b0796-arion@517c138 tests/test_agent28_denial_provenance.py exit=0 0.4s :: 1 passed in 0.12s :: strict_xpass=0 reasons=0
+agent-28 origin/arena/8f8b0796-arion@517c138 tests/test_agent28_legacy_verification_provenance.py exit=0 0.3s :: 1 xfailed in 0.02s :: strict_xpass=0 reasons=0
+agent-28 origin/arena/8f8b0796-arion@517c138 tests/test_agent28_repro_harness_integrity.py exit=0 0.4s :: 1 xfailed in 0.12s :: strict_xpass=0 reasons=0
+agent-28 origin/arena/8f8b0796-arion@517c138 tests/test_agent28_shared_resume.py exit=0 0.3s :: 1 xfailed in 0.07s :: strict_xpass=0 reasons=0
+agent-14 origin/arena/4954427b-arion@a0e4c84 tests/test_agent14_authz_denial_provenance.py exit=0 1.9s :: 8 passed, 1 xfailed in 1.65s :: strict_xpass=0 reasons=0
+agent-14 origin/arena/4954427b-arion@a0e4c84 tests/test_canonical_outcome_truth_repro.py exit=1 2.3s :: 2 failed, 10 passed, 8 xfailed in 2.03s :: strict_xpass=2 reasons=3
+    FAILED tests/test_canonical_outcome_truth_repro.py::test_case_10_conflicting_observations_recorded_distinctly
+    FAILED tests/test_canonical_outcome_truth_repro.py::test_case_06b_http_500_valid_json_body_must_not_succeed
+    why /tmp/wt-indep/tests/test_canonical_outcome_truth_repro.py:383: AssertionError: assert (Episode(episode_id='ep_7c3c011e7330', goal='Read dynamic_target.txt', outcome='fail
+    why [XPASS(strict)] CONFIRMED DEFECT (8e490ef): http.get default_verification only checks schema_keys(['status', 'body']), so an HTTP 500 response with a valid JSON error bod
+    why [XPASS(strict)] CONFIRMED DEFECT (8e490ef): http.g
+agent-14 origin/arena/4954427b-arion@a0e4c84 tests/test_evaluation_framework.py exit=2 0.3s :: 1 error in 0.10s :: strict_xpass=0 reasons=2
+    ERROR tests/test_evaluation_framework.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_evaluation_framework.py:7: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_evaluation_framework.py'.
+    setup: E   ModuleNotFoundError: No module named 'evaluation'
+agent-14 origin/arena/4954427b-arion@a0e4c84 tests/test_false_success_and_memory_reliability.py exit=0 0.6s :: 4 passed in 0.37s :: strict_xpass=0 reasons=0
+agent-23 origin/arena/ef6bf8d5-arion@48d6da6 tests/test_agent23_concurrent_crash_review.py exit=0 1.0s :: 1 passed, 2 xfailed in 0.73s :: strict_xpass=0 reasons=0
+agent-23 origin/arena/ef6bf8d5-arion@48d6da6 tests/test_agent23_recovery_registry_unavailable.py exit=0 0.5s :: 1 passed in 0.27s :: strict_xpass=0 reasons=0
+agent-23 origin/arena/ef6bf8d5-arion@48d6da6 tests/test_crash_recovery_at_least_once.py exit=1 0.9s :: 1 failed in 0.69s :: strict_xpass=2 reasons=2
+    FAILED tests/test_crash_recovery_at_least_once.py::test_hard_crash_after_external_effect_is_not_blindly_replayed
+    why [XPASS(strict)] baseline allows replay of an interrupted non-retry-safe mutation
+    why [XPASS(strict)] baseline allows replay of an inter
+agent-30 origin/arena/6f0ef84a-arion@50aff05 tests/acceptance/agent30_baseline_probe.py exit=5 0.3s :: no tests ran in 0.03s :: strict_xpass=0 reasons=0
+agent-30 origin/arena/6f0ef84a-arion@50aff05 tests/acceptance/agent30_goal_acceptance.py exit=5 0.3s :: no tests ran in 0.04s :: strict_xpass=0 reasons=0
+agent-30 origin/arena/6f0ef84a-arion@50aff05 tests/acceptance/agent30_issue45_probes.py exit=5 0.3s :: no tests ran in 0.04s :: strict_xpass=0 reasons=0
+agent-24 origin/arena/ab1896cc-arion@3d3f4b3 tests/test_agent24_memory_admission_provenance.py exit=1 3.4s :: 6 failed, 9 passed, 17 xfailed in 3.13s :: strict_xpass=12 reasons=12
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m01_skipped_required_step_must_not_create_positive_knowledge
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m02_partial_required_skip_must_not_mint_goal_achievable_knowledge
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m03_unverifiable_step_must_not_create_positive_knowledge
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m04_http_500_unverified_semantic_outcome_must_not_create_positive_knowledge
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m13_false_positive_knowledge_from_skipped_work_corrupts_post_restart_planning
+    FAILED tests/test_agent24_memory_admission_provenance.py::test_m18_false_completed_episodes_consolidate_into_permanent_belief_surviving_prune
+    why [XPASS(strict)] Agent 24 Defect M-01: all-skipped required step marks task COMPLETED and admits episode outcome='completed', high-confidence achievable reflection, 'prefe
+    why [XPASS(strict)] Agent 24 Defect M-01: all-skipped
+    why [XPASS(strict)] Agent 24 Defect M-02: mixed task (step 0 succeeded + step 1 required skipped) completes and mints high-confidence procedural belief claiming the full goal
+    why [XPASS(strict)] Agent 24 Defect M-02: mixed task (
+    why [XPASS(strict)] Agent 24 Defect M-03: Episode with outcome='completed' and verification['unverifiable']=[0] (verification=None) is admitted as completed and mints 'prefer
+    why [XPASS(strict)] Agent 24 Defect M-03: Episode with
+    why [XPASS(strict)] Agent 24 Defect M-04: HTTP 500 with body passes structural schema_keys(['status','body']) verification and admits completed episode, prefer guidance, and 
+    why [XPASS(strict)] Agent 24 Defect M-04: HTTP 500 wit
+    why [XPASS(strict)] Agent 24 Defect M-13: False positive knowledge minted from skipped work (or F01 unsupported rename) survives SQLite restart and actively mutates subsequen
+    why [XPASS(strict)] Agent 24 Defect M-13: False positi
+    why [XPASS(strict)] Agent 24 Defect M-18: MemoryConsolidator merges repeated false-completed episodes (e.g., from skipped required work) into a permanent ConsolidationRecord 
+    why [XPASS(strict)] Agent 24 Defect M-18: MemoryConsol
+agent-24 origin/arena/ab1896cc-arion@3d3f4b3 tests/test_agent24_poisoning_and_correction.py exit=0 1.9s :: 4 passed, 14 xfailed in 1.67s :: strict_xpass=0 reasons=0
+agent-13 origin/arena/493ae8e6-arion@95bc87f tests/test_false_success_and_memory_reliability.py exit=2 0.4s :: 1 error in 0.11s :: strict_xpass=0 reasons=2
+    ERROR tests/test_false_success_and_memory_reliability.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_false_success_and_memory_reliability.py:47: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_false_success_and_memory_reliability.py'.
+    setup: E   ImportError: cannot import name 'StepOutcome' from 'arion.state.models' (/tmp/wt-indep/arion/state/models.py)
+agent-13 origin/arena/493ae8e6-arion@95bc87f tests/test_round3_reliability_regressions.py exit=2 0.4s :: 1 error in 0.11s :: strict_xpass=0 reasons=2
+    ERROR tests/test_round3_reliability_regressions.py
+    why /usr/lib/python3.11/importlib/__init__.py:126: in import_module
+    why tests/test_round3_reliability_regressions.py:23: in <module>
+    setup: ImportError while importing test module '/tmp/wt-indep/tests/test_round3_reliability_regressions.py'.
+    setup: E   ImportError: cannot import name 'is_explicitly_replay_safe' from 'arion.capabilities.registry' (/tmp/wt-indep/arion/capabilities/registry.py)
+agent-19 origin/arena/10181e62-arion@85d5997 tests/test_false_success_invariant.py exit=1 4.4s :: 11 failed, 12 passed, 12 xfailed in 4.16s :: strict_xpass=22 reasons=22
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_a_completed_episode
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_prefer_guidance
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_achievable_knowledge
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_is_not_retained_or_reused_after_restart
+    FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_goal
+    FAILED tests/test_false_success_invariant.py::test_partially_skipped_plan_does_not_complete_the_goal
+    FAILED tests/test_false_success_invariant.py::test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource
+    FAILED tests/test_false_success_invariant.py::test_case06_http_500_with_valid_body_is_not_success
+    FAILED tests/test_false_success_invariant.py::test_case09_crash_during_mutation_is_in_doubt_never_replayed
+    FAILED tests/test_false_success_invariant.py::test_case14_catch_up_learning_after_restart_does_not_restore_false_success
+    FAILED tests/test_false_success_invariant.py::test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal
+    why [XPASS(strict)] GAP-2: a skipped run yields a 'completed' episode
+    why [XPASS(strict)] GAP-2: a skipped run yields a 'com
+    why [XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource
+    why [XPASS(strict)] GAP-2: a skipped run yields prefer
+    why [XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson
+    why [XPASS(strict)] GAP-2: a skipped run yields 'achie
+    why [XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context
+    why [XPASS(strict)] GAP-2: the false knowledge survive
+    why [XPASS(strict)] GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'
+    why [XPASS(strict)] GAP-3: a goal whose latest plan ha
+    why [XPASS(strict)] GAP-3: a partially skipped plan completes the goal at progress 1.0
+    why [XPASS(strict)] GAP-3: a partially skipped plan co
+    why [XPASS(strict)] GAP-2 (partial): when no SUCCEEDED step declares a resource, prefer falls back to the first DECLARED resource - the SKIPPED step's
+    why [XPASS(strict)] GAP-2 (partial): when no SUCCEEDED
+    why [XPASS(strict)] CASE-6: http.get's shape-only schema_keys default accepts an HTTP 500 with a well-formed body, so the step SUCCEEDS, the task COMPLETES and 'achievable' k
+    why [XPASS(strict)] CASE-6: http.get's shape-only sche
+    why [XPASS(strict)] CASE-9: a process that dies mid-mutation leaves no in-doubt record; after the scheduler lease expires the resume REPLAYS the non-idempotent mutation, the 
+    why [XPASS(strict)] CASE-9: a process that dies mid-mu
+    why [XPASS(strict)] CASE-14: catch-up learning after a restart re-derives a 'completed' episode, prefer guidance and 'achievable' beliefs from a terminal all-skipped task row
+    why [XPASS(strict)] CASE-14: catch-up learning after a
+    why [XPASS(strict)] CASE-15: in the goal loop an execution failure is replanned into a skip, the all-skipped task completes, and the goal reaches COMPLETED at 1.0 with a 'suc
+    why [XPASS(strict)] CASE-15: in the goal loop an execu
+agent-29 origin/arena/b5b8fb28-arion@fc5954a tests/harness/test_harness_integrity.py exit=1 0.8s :: 7 failed, 440 passed in 0.53s :: strict_xpass=0 reasons=4
+    FAILED tests/harness/test_harness_integrity.py::test_pytest_unknown_markers_are_errors
+    FAILED tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_learning_authority.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_lock_adversarial.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_memory_inspect_cli.py]
+    FAILED tests/harness/test_harness_integrity.py::test_no_vacuous_assertions[test_model_reflection_wiring.py]
+    FAILED tests/harness/test_harness_integrity.py::test_test_file_asserts_something[test_m9a_output_bounds.py]
+    why /tmp/wt-indep/tests/harness/test_harness_integrity.py:66: AssertionError: addopts must include --strict-markers so a mistyped marker cannot silently disable a gate; got [
+    why /tmp/wt-indep/tests/harness/test_harness_integrity.py:112: AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, Im
+    why /tmp/wt-indep/tests/harness/test_harness_integrity.py:135: AssertionError: vacuous assertions can never fail:
+    why /tmp/wt-indep/tests/harness/test_harness_integrity.py:144: AssertionError: test_m9a_output_bounds.py defines tests but contains no assertions
+    setup: E   AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, ImportError, AttributeError) is reported XFAIL and its er
+    setup: /tmp/wt-indep/tests/harness/test_harness_integrity.py:112: AssertionError: test_issue18_desired_invariant has no try/except: a probe that raises (production API drift, Im

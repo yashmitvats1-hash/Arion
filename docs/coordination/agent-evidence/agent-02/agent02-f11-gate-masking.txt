@@ -1,0 +1,14 @@
+# Agent 2 evidence — F11 gate masking / silent-pass demo, run on the locally rebased PR #30 base (ddf9bba), unmodified tree
+agent02_f11_gate_masking_demo.py::test_as_shipped_both_unknown_declarations_are_refused PASSED [ 20%]
+agent02_f11_gate_masking_demo.py::test_broken_registration_is_reported_as_not_reproduced PASSED [ 40%]
+agent02_f11_gate_masking_demo.py::test_fix_absent_unknown_risk_fails_open_but_gate_still_passes PASSED [ 60%]
+agent02_f11_gate_masking_demo.py::test_per_predicate_assertions_hold_as_shipped PASSED [ 80%]
+agent02_f11_gate_masking_demo.py::test_per_predicate_assertions_fail_when_the_fix_is_absent PASSED [100%]
+============================== 5 passed in 0.64s ===============================
+# same demo on PR #31 (4346f1f; production and tests unchanged at 9ad860f)
+agent02_f11_gate_masking_demo.py::test_as_shipped_both_unknown_declarations_are_refused PASSED [ 20%]
+agent02_f11_gate_masking_demo.py::test_broken_registration_is_reported_as_not_reproduced PASSED [ 40%]
+agent02_f11_gate_masking_demo.py::test_fix_absent_unknown_risk_fails_open_but_gate_still_passes PASSED [ 60%]
+agent02_f11_gate_masking_demo.py::test_per_predicate_assertions_hold_as_shipped PASSED [ 80%]
+agent02_f11_gate_masking_demo.py::test_per_predicate_assertions_fail_when_the_fix_is_absent PASSED [100%]
+============================== 5 passed in 0.63s ===============================

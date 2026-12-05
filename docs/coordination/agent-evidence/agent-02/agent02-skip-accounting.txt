@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 2 items
+
+../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_vacuous_skip_demo.py s [ 50%]
+.                                                                        [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] ../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_vacuous_skip_demo.py:46: symlinks not supported on this platform (actual exception: FileExistsError: [Errno 17] File exists: '/tmp/pytest-of-user/pytest-8/test_as_shipped0/outside.txt' -> '/tmp/pytest-of-user/pytest-8/test_as_shipped0/repo/escape.txt')
+========================= 1 passed, 1 skipped in 0.03s =========================
+# shipped test on the same tree: tests/test_capabilities.py::test_escape_via_symlink_blocked
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+============================== 1 skipped in 0.04s ==============================
+# symlink support in this environment:
+os.symlink works: t

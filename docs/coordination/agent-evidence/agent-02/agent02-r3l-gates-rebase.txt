@@ -1,0 +1,15 @@
+# Agent 2 evidence — Agent 3's tests/test_round3_learning_path_gates.py injected into the locally rebased PR #30 base (ddf9bba), --runxfail --tb=line
+# this file is NOT a designated gate suite for PR #30; its fixtures target Agent 3's models
+E   TypeError: Episode.__init__() got an unexpected keyword argument 'achievement'
+E   TypeError: Episode.__init__() got an unexpected keyword argument 'achievement'
+E   AssertionError: the terminal task was never learned: learn_from_terminal_tasks has no production caller, so the experience is lost after a crash in the save_task -> _record_memory window
+E   TypeError: Episode.__init__() got an unexpected keyword argument 'achievement'
+E   AssertionError: an ACTIVE validated belief is invisible to planning once 100 newer active beliefs exist
+E   AssertionError: selected 'defer_retry': the 5 newest successes are outside the 20-row evidence window (rows are ordered by goal_id, not by time)
+E   TypeError: Episode.__init__() got an unexpected keyword argument 'achievement'
+E   TypeError: Episode.__init__() got an unexpected keyword argument 'achievement'
+E   AssertionError: the restored file was never read again
+E   AssertionError: the task reports COMPLETED although its 'read key files' step was replaced by 'list .': [('list root', 'list', 'succeeded'), ('read key files', 'list', 'succeeded')]
+E   AssertionError: the episode lost the guidance provenance of its steps, so the system cannot tell whether a memory-driven decision helped or hurt
+E   AssertionError: an unscreened forged achievability belief selected 'capability_verified' through the fallback strategy-selection path
+FAILED tests/test_round3_learning_path_gates.py::test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode

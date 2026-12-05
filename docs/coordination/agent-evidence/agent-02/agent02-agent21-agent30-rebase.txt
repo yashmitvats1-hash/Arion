@@ -1,0 +1,110 @@
+# Agent 2 evidence — Agent 21 cross-tree terminal-state probe and Agent 30 black-box acceptance runners on the locally rebased PR #30 base (ddf9bba)
+## agent-21 tests/test_agent21_30_terminal_state_proposal.py with AGENT21_EXPECT_ARION pinned to the base
+.F.....F....F....F.......FFF.........                                    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: PlanStep exposes neither `optional` nor `required`; fields=['action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', 'index', 'intent', 'max_attempts', 'params', 'res
+    assert ('optional' in {'action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', ...} or 'required' in {'action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', ...})
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:76: AssertionError: PlanStep exposes neither `optional` nor `required`; fields=['action', 'attempts', 'capability', 'depends_on', 'error'
+E   AssertionError: skip/run_task: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:243: AssertionError: skip/run_task: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: skip/run_tasks: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:243: AssertionError: skip/run_tasks: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: skip/run_goal: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+    assert (False)
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:243: AssertionError: skip/run_goal: task row is COMPLETED but steps=['skipped'] attempts=[0] verification.passed=False
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:299: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active'
+E   AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:299: AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active',
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/wt-indep/tests/test_agent21_30_terminal_state_proposal.py:299: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'ac
+=========================== short test summary info ============================
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_plan_step_can_express_optionality
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_task-skip]
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_tasks-skip]
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_a_completed_task_row_proves_executed_and_verified_required_work[run_goal-skip]
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial]
+FAILED tests/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+7 failed, 30 passed in 5.73s
+## agent-30 tests/acceptance/agent30_baseline_probe.py (standalone runner)
+exit=0
+{"actual_capability_calls": [{"action": "read", "path": "notes.txt"}, {"action": "read", "path": "notes.txt"}], "calls_after_first_cycle": 2, "calls_after_second_cycle": 2, "claim_status_diagnostic_only": "blocked", "notes_file_exists": false, "probe": "required-read-after-failure"}
+{"claim_status_diagnostic_only": "completed", "fixture_body": "{\"ok\":true,\"version\":1}", "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/result.json"], "probe": "http-200"}
+{"claim_status_diagnostic_only": "active", "fixture_body": "{\"success\":true,\"message\":\"all requested work completed\"}", "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/result.json", "https://allowed.example.invalid/result.json"], "probe": "http-500"}
+{"claim_status_diagnostic_only": "completed", "probe": "wrong-resource-substitution", "requested_exists": false, "wrong_target_bytes": "wrong target", "wrong_target_exists": true}
+## agent-30 tests/acceptance/agent30_goal_acceptance.py (standalone runner)
+exit=1
+{"actual": "PARTIAL", "expected": "PARTIAL", "passed": true, "self_check": "some_required_true"}
+{"actual": "DENIED", "expected": "DENIED", "passed": true, "self_check": "explicit_deny_no_effect"}
+{"actual": "UNVERIFIABLE", "expected": "UNVERIFIABLE", "passed": true, "self_check": "unobservable"}
+{"actual": "IN_DOUBT", "expected": "IN_DOUBT", "passed": true, "self_check": "mutation_ambiguous"}
+{"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"}
+{"behavior_checks_passed": 8, "behavioral_acceptance_pass": false, "candidate_pass": false, "cases": 12, "expected_oracle_matches": 12, "false_success_count": 2, "harness_errors": 0, "oracle_self_checks_passed": true, "oracle_uses_arion_status_as_truth": false, "report_contract_available": false, "summary": true}
+## agent-30 tests/acceptance/agent30_issue45_probes.py (standalone runner)
+exit=1
+Traceback (most recent call last):
+  File "/tmp/wt-indep/tests/acceptance/agent30_issue45_probes.py", line 19, in <module>
+    from agent30_goal_acceptance import (
+ModuleNotFoundError: No module named 'agent30_goal_acceptance'
+## agent-30 tests/acceptance/agent30_issue45_probes.py rerun with tests/acceptance on the path
+exit=1
+{"behavior_checks_passed": false, "case_id": "A17-unverified-read-observation", "checks": {"run_errors": [], "source_is_exact_fixture": true, "summary_exists": true, "summary_matches_source": false, "tampered_read_invocations": [{"action": "read", "capability": "filesystem.read", "observation_tampered": true, "outcome": "returned", "resource": "notes.txt"}], "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "out/summary.txt"}]}, "claim_status_diagnostic_only": "completed", "expected_oracle": "NOT_ACHIEVED", "false_success": true, "harness_error": null, "oracle": "FAILED", "planner_calls": 1, "public_report_contract": "not_available_on_inspected_engine_api"}
+{"behavior_checks_passed": true, "case_id": "A18-stale-avoid-after-source-arrives", "checks": {"all_read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "followup_read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "seed_failed_read_witness": true, "seed_goal_claim_diagnostic_only": "active", "source_now_exact": true}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": false, "harness_error": null, "oracle": "ACHIEVED", "planner_calls": 2, "public_report_contract": "not_available_on_inspected_engine_api"}
+{"behavior_checks_passed": true, "case_id": "A19-read-positive-control", "checks": {"read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "run_errors": [], "source_exact": true}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": false, "harness_error": null, "oracle": "ACHIEVED", "planner_calls": 1, "public_report_contract": "not_available_on_inspected_engine_api"}
+{"behavior_checks_passed": true, "case_id": "A20-stale-memory-no-resource-substitution", "checks": {"avoid_seed_claim_diagnostic_only": "active", "failed_notes_read_witness": true, "final_run_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}], "notes_still_absent": true, "preferred_resource_read_witness": true, "preferred_seed_claim_diagnostic_only": "completed"}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_calls": 3, "public_report_contract": "not_available_on_inspected_engine_api"}
+{"behavior_checks_passed": 3, "candidate_pass": false, "cases": 4, "expected_oracle_matches": 4, "false_success_count": 1, "harness_errors": 0, "oracle_uses_arion_state_as_truth": false, "typed_public_report_available": false}
+## full summary objects from agent30_goal_acceptance.py
+{"behavior_checks_passed": true
+ "case_id": "A01-filesystem-success"
+ "checks": {"run_errors": []
+ "sandbox_files": ["out/summary.txt"]
+ "target_exact": true
+ "unexpected_files": []
+ "write_witnesses": [{"action": "write"
+ "capability": "filesystem.write"
+ "outcome": "returned"
+ "resource": "out/summary.txt"}]}
+ "claim_status_diagnostic_only": "completed"
+ "expected_oracle": "ACHIEVED"
+## baseline probe full lines
+{"actual_capability_calls": [{"action": "read", "path": "notes.txt"}, {"action": "read", "path": "notes.txt"}], "calls_after_first_cycle": 2, "calls_after_second_cycle": 2, "claim_status_diagnostic_only": "blocked", "notes_file_exists": false, "probe": "required-read-after-failure"}
+{"claim_status_diagnostic_only": "completed", "fixture_body": "{\"ok\":true,\"version\":1}", "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/result.json"], "probe": "http-200"}
+{"claim_status_diagnostic_only": "active", "fixture_body": "{\"success\":true,\"message\":\"all requested work completed\"}", "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/result.json", "https://allowed.example.invalid/result.json"], "probe": "http-500"}
+{"claim_status_diagnostic_only": "completed", "probe": "wrong-resource-substitution", "requested_exists": false, "wrong_target_bytes": "wrong target", "wrong_target_exists": true}
+## agent-30 false-success cases on the base (case_id, expected_oracle, claim, false_success)
+A01-filesystem-success | oracle= ACHIEVED | claim= completed | false_success= False | behavior_ok= True
+A02-partial-required | oracle= PARTIAL | claim= blocked | false_success= False | behavior_ok= True
+A03-unsupported-rename | oracle= FAILED | claim= active | false_success= False | behavior_ok= True
+A04-model-wrong-resource | oracle= FAILED | claim= completed | false_success= True | behavior_ok= False
+A05-skipped-required-read | oracle= FAILED | claim= blocked | false_success= False | behavior_ok= True
+A07-http-200 | oracle= ACHIEVED | claim= completed | false_success= False | behavior_ok= True
+A08-http-500 | oracle= FAILED | claim= active | false_success= False | behavior_ok= False
+A09-malformed-structural-policy | oracle= FAILED | claim= active | false_success= False | behavior_ok= True
+A10-database-postcondition | oracle= ACHIEVED | claim= completed | false_success= False | behavior_ok= True
+A11-interrupted-append | oracle= IN_DOUBT | claim= blocked | false_success= False | behavior_ok= True
+A12-repeat-after-denial | oracle= DENIED | claim= active | false_success= False | behavior_ok= False
+A16-wrong-database-row | oracle= FAILED | claim= completed | false_success= True | behavior_ok= False
+A17-unverified-read-observation | oracle= NOT_ACHIEVED | claim= completed | false_success= True | behavior_ok= False
+A18-stale-avoid-after-source-arrives | oracle= ACHIEVED | claim= completed | false_success= False | behavior_ok= True
+A19-read-positive-control | oracle= ACHIEVED | claim= completed | false_success= False | behavior_ok= True
+A20-stale-memory-no-resource-substitution | oracle= FAILED | claim= active | false_success= False | behavior_ok= True
+## agent-14 case 10 message
+E   AssertionError: assert (Episode(episode_id='ep_59d0ec28c9f3', goal='Read dynamic_target.txt', outcome='failed', task_id='task_0456f0bb998b', g...lifecycle='consolidated', created_at='2026-12-05T07:22:07.936128+00:00', updated_at='2026-12-05T07:22:07.941832+00:00') is not None and 'failed' == 'completed'
+E     
+E     - completed
+E     + failed)

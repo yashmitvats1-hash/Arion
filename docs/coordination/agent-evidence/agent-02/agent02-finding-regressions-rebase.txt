@@ -1,0 +1,13 @@
+test_f01_unsupported_intents                 39 passed in 0.14s
+test_f02_goal_plan_coverage                  32 passed in 0.25s
+test_f03_skipped_work                        18 passed in 0.96s
+test_f04_http_status_verification            31 passed in 1.57s
+test_git_metadata_containment                12 passed in 0.15s
+test_write_tempfile_safety                   12 passed in 0.16s
+test_f07_approval_payload_binding            31 passed in 1.31s
+test_f08_redirect_policy_boundary            14 passed in 0.63s
+test_f09_provider_bounded_read               18 passed in 0.04s
+test_mutation_crash_integrity                8 passed in 1.14s
+test_f10_crash_recovery_verification         30 passed in 3.80s
+test_f11_closed_declaration_taxonomy         70 passed in 0.17s
+test_f12_finite_observation_contract         25 passed in 0.27s

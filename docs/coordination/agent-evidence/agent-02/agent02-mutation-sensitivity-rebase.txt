@@ -1,0 +1,17 @@
+# Agent 2 evidence — single-point mutation sensitivity on the locally rebased PR #30 base (ddf9bba)
+# command: python agent02_mutation_sensitivity.py /tmp/wt-rebase-mut --json /tmp/agent02_mut_rebase.json
+MUT F01: exit=1 timed_out=False n_failed=22 gate_failed=True 
+MUT F02: exit=1 timed_out=False n_failed=12 gate_failed=True 
+MUT F03: exit=None timed_out=True n_failed=0 gate_failed=False 
+MUT F04a: exit=1 timed_out=False n_failed=17 gate_failed=True 
+MUT F04b: exit=1 timed_out=False n_failed=4 gate_failed=False 
+MUT F05: exit=0 timed_out=False n_failed=0 gate_failed=False 
+MUT F05b: exit=1 timed_out=False n_failed=2 gate_failed=False 
+MUT F07: exit=1 timed_out=False n_failed=6 gate_failed=True 
+MUT F08: exit=1 timed_out=False n_failed=5 gate_failed=True 
+MUT F09: exit=1 timed_out=False n_failed=7 gate_failed=True 
+MUT F10: exit=1 timed_out=False n_failed=15 gate_failed=True 
+MUT F11: exit=1 timed_out=False n_failed=47 gate_failed=False 
+MUT F12a: exit=1 timed_out=False n_failed=16 gate_failed=False 
+MUT F12b: exit=1 timed_out=False n_failed=20 gate_failed=True 
+runner_exit=0

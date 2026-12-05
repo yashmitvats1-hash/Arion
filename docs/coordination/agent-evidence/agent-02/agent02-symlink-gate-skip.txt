@@ -1,0 +1,11 @@
+# Agent 2 evidence — F05/F06 gate skip-path demo on the locally rebased PR #30 base (ddf9bba)
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_symlink_gate_skip_demo.py::test_control_symlinks_work_here_so_the_gate_runs PASSED [ 33%]
+../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_symlink_gate_skip_demo.py::test_f05_gate_skips_on_a_non_symlink_oserror PASSED [ 66%]
+../../home/user/Arion/docs/coordination/agent-evidence/agent-02/agent02_symlink_gate_skip_demo.py::test_f06_gate_skips_on_a_non_symlink_oserror PASSED [100%]
+
+============================== 3 passed in 0.16s ===============================

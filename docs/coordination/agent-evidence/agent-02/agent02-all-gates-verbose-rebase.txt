@@ -1,0 +1,111 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/wt-rebase
+configfile: pyproject.toml
+collecting ... collected 87 items
+
+tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on PASSED [  1%]
+tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart PASSED [  2%]
+tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off PASSED [  3%]
+tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True] PASSED [  4%]
+tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False] PASSED [  5%]
+tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing XFAIL [  6%]
+tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True] PASSED [  8%]
+tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False] PASSED [  9%]
+tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt PASSED [ 10%]
+tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True] PASSED [ 11%]
+tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False] PASSED [ 12%]
+tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision XFAIL [ 13%]
+tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True] PASSED [ 14%]
+tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False] PASSED [ 16%]
+tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success PASSED [ 17%]
+tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy PASSED [ 18%]
+tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on XFAIL [ 19%]
+tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success XFAIL [ 20%]
+tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off XFAIL [ 21%]
+tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True] PASSED [ 22%]
+tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False] PASSED [ 24%]
+tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True] PASSED [ 25%]
+tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False] PASSED [ 26%]
+tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable PASSED [ 27%]
+tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True] PASSED [ 28%]
+tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False] PASSED [ 29%]
+tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance XFAIL [ 31%]
+tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy XFAIL [ 32%]
+tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge PASSED [ 33%]
+tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid XFAIL [ 34%]
+tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes PASSED [ 35%]
+tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test PASSED [ 36%]
+tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True] PASSED [ 37%]
+tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False] PASSED [ 39%]
+tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True] PASSED [ 40%]
+tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False] PASSED [ 41%]
+tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True] PASSED [ 42%]
+tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False] PASSED [ 43%]
+tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True] PASSED [ 44%]
+tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False] PASSED [ 45%]
+tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True] PASSED [ 47%]
+tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False] PASSED [ 48%]
+tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy PASSED [ 49%]
+tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes PASSED [ 50%]
+tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal PASSED [ 51%]
+tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] XFAIL [ 52%]
+tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks] XFAIL [ 54%]
+tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True] PASSED [ 55%]
+tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False] PASSED [ 56%]
+tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained PASSED [ 57%]
+tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure PASSED [ 58%]
+tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work PASSED [ 59%]
+tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge PASSED [ 60%]
+tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked PASSED [ 62%]
+tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test PASSED [ 63%]
+tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test PASSED [ 64%]
+tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task XFAIL [ 65%]
+tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim XFAIL [ 66%]
+tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence XFAIL [ 67%]
+tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state PASSED [ 68%]
+tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event PASSED [ 70%]
+tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration XFAIL [ 71%]
+tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test PASSED [ 72%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink] PASSED [ 73%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink] PASSED [ 74%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append] PASSED [ 75%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename] PASSED [ 77%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename] PASSED [ 78%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip] PASSED [ 79%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500] PASSED [ 80%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload] PASSED [ 81%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary] PASSED [ 82%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound] PASSED [ 83%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy] PASSED [ 85%]
+tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation] PASSED [ 86%]
+tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] SKIPPED [ 87%]
+tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes PASSED [ 88%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting] PASSED [ 89%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param] PASSED [ 90%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field] PASSED [ 91%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource] PASSED [ 93%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param] PASSED [ 94%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic] PASSED [ 95%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite] PASSED [ 96%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping] PASSED [ 97%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key] PASSED [ 98%]
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize] PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+XFAIL tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing - R21-C03-optional-step
+XFAIL tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision - R21-C05-permission-belief-from-non-authorization-failure
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance - R21-C11-legacy-poisoned-episode
+XFAIL tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy - R21-C11-poisoned-belief
+XFAIL tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid - R21-C12-stale-avoid-not-corrected
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] - R22-C08-durable-in-flight-step-completes-task
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks] - R22-C08-durable-in-flight-step-completes-task
+XFAIL tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task - R3-G01-skipped-required-step-is-not-a-completed-task
+XFAIL tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim - R3-G02-not-run-step-yields-no-capability-claim
+XFAIL tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence - R3-G03-error-text-is-not-authorization-evidence
+XFAIL tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration - R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration
+================== 72 passed, 1 skipped, 14 xfailed in 9.18s ===================

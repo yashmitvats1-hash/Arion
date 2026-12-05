@@ -1,0 +1,6 @@
+# Agent 2 evidence — skipped required work on the locally rebased PR #30 base (ddf9bba)
+# direct reproduction of Agent 14's independent case 10 (attempt 1 fails: file missing; attempt 2 succeeds: file created)
+t1 failed ep1 failed
+t2 completed ep2 failed same_task True steps [('filesystem.read', 'skipped', VerificationPolicy(policy='schema_keys', args={'keys': ['content']}))]
+ep2 fields {'outcome': 'failed', 'task_id': 'task_5428880b4bcc', 'goal': 'Read dynamic_target.txt', 'lifecycle': 'consolidated'}
+# reading: the second task row is COMPLETED while its only step is 'skipped' (R3-G01) and the episode outcome is 'failed' (task/episode contradiction)

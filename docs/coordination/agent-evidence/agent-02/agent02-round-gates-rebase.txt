@@ -1,0 +1,36 @@
+# gate modules: the tree's own (identical to PR #30 @3309d2c); command: python -m pytest <4 gate files> -o addopts= -q -ra -p no:cacheprovider
+## default
+72 passed, 1 skipped, 14 xfailed in 9.39s
+exit=0
+XFAIL tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing - R21-C03-optional-step
+XFAIL tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision - R21-C05-permission-belief-from-non-authoriz
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on - R21-C07-structural-verification-is-not
+XFAIL tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success - R21-C07-structural-verification-is-not-outc
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off - R21-C07-structural-verification-is-no
+XFAIL tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance - R21-C11-legacy-poisoned-episode
+XFAIL tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy - R21-C11-poisoned-belief
+XFAIL tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid - R21-C12-stale-avoid-not-corrected
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task] - R22-C08-durable-in-flight-step-com
+XFAIL tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks] - R22-C08-durable-in-flight-step-co
+XFAIL tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task - R3-G01-skipped-required-step-is-not-a-complete
+XFAIL tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim - R3-G02-not-run-step-yields-no-capability-claim
+XFAIL tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence - R3-G03-error-text-is-not-authorization-evidence
+XFAIL tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration - R3-G06-interrupted-st
+## --runxfail
+14 failed, 72 passed, 1 skipped in 10.70s
+exit=1
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+FAILED tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+## collected cases

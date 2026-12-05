@@ -1,0 +1,18 @@
+# Agent 2 evidence — F10 child import / setup-error demo on the locally rebased PR #30 base (ddf9bba)
+## pytest demo (PYTHONPATH=<tree>)
+agent02_f10_child_setup_demo.py::test_control_child_imports_and_crashes_at_the_intended_point PASSED [ 16%]
+agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[1-ModuleNotFoundError: No module named 'arion'\n] PASSED [ 33%]
+agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[1-AssertionError: child should have exited inside capability\n] PASSED [ 50%]
+agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[0-] PASSED [ 66%]
+agent02_f10_child_setup_demo.py::test_child_setup_failure_is_reported_as_a_gate_pass[2-SyntaxError: invalid syntax\n] PASSED [ 83%]
+agent02_f10_child_setup_demo.py::test_gate_would_fail_only_if_the_duplicate_append_actually_happened PASSED [100%]
+============================== 6 passed in 0.70s ===============================
+## real probe, child inherits PYTHONPATH=<tree>
+{"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+## real probe, parent imports the worktree in-process, child has no PYTHONPATH (an editable install of another checkout is present)
+{"child_returncode": 1, "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/wt-rebase/scripts/audit_issue18_repro.py\", line 559, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/wt-rebase/scripts/audit_issue18_repro.py\", line 539, in main\n    _crash_child(args.workdir)\n  File \"/tmp/wt-rebase/scripts/audit_issue18_repro.py\", line 342, in _crash_child\n    raise AssertionError(\"child should have exited inside capability\")\nAssertionError: child should have exited inside capability\n", "child_stdout": "", "reproduced": false}
+## which tree a child imports without PYTHONPATH (sys.path[0]=<tree>/scripts)
+/home/user/Arion/arion/__init__.py
+## main's own F10 probe (origin/main scripts, PYTHONPATH=/tmp/wt-main)
+module: /tmp/wt-main/scripts/audit_issue18_repro.py
+{"after_crash": "BASEA", "after_restart": "BASEAA", "append_attempts_total": 2, "child_returncode": 86, "goal_status": "completed", "recovery_records": 0, "reproduced": true, "resumed_task_status": "completed", "task_status": "completed"}
