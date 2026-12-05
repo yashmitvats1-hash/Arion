@@ -25,7 +25,11 @@ from arion.state.models import new_id, utcnow
 BELIEF_CATEGORIES = ("semantic", "procedural", "preference", "environment")
 BELIEF_SOURCES = ("deterministic", "model")
 PROVENANCE_KEYS = frozenset({"episode_ids", "reflection_ids", "guidance_ids",
-                             "consolidation_ids"})
+                             "consolidation_ids",
+                             # Round 2.2: when the evidence was observed, what
+                             # this claim superseded, and why (correction
+                             # history). Every value stays a list of strings.
+                             "episode_created_at", "supersedes", "correction"})
 STATEMENT_MAX = 600
 
 

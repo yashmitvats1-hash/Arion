@@ -1,0 +1,25 @@
+{
+ "legacy_episode_without_verification_evidence": {
+  "achievement": "achieved",
+  "allow_positive": true,
+  "expected": "unverified: nothing establishes the postcondition"
+ },
+ "poisoned_stored_achievement": {
+  "achievement": "achieved",
+  "allow_positive": true,
+  "expected": "allow_positive False"
+ },
+ "stale_success_on_failed_row": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "not achieved: verification failed",
+  "step_outcome": "succeeded"
+ },
+ "stale_success_on_skipped_required_row": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "not achieved: the step was never executed",
+  "step_is_accomplished": true,
+  "step_outcome": "succeeded"
+ }
+}

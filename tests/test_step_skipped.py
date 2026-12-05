@@ -52,7 +52,11 @@ def _step(index, capability="filesystem.read", action="read", params=None, depen
 
 
 def _skip_step(step, reason="no safe alternative per memory guidance"):
-    """Manually apply an explicit skip (same semantics as guidance)."""
+    """Manually apply an explicit skip of an OPTIONAL step (same semantics as
+    guidance). Under the canonical completion predicate a skip is legitimate
+    only for work the plan does not require; a skipped REQUIRED step leaves
+    the task FAILED (see tests/test_outcome_truth_cases.py)."""
+    step.required = False
     step.status = StepStatus.SKIPPED
     step.skipped_reason = reason
     step.guidance.append({
@@ -71,22 +75,43 @@ def _make_task(engine, steps):
     return task
 
 
-def test_all_steps_skipped_completes_with_audit(tmp_path, sandbox):
+def test_all_steps_skipped_fails_with_audit(tmp_path, sandbox):
+    """A plan that skipped EVERYTHING did none of its work: it can never be
+    reported as completed (canonical completion predicate)."""
     engine, storage = _engine(tmp_path / "skip.db", sandbox)
     steps = [_skip_step(_step(0)), _skip_step(_step(1, action="list", params={"path": "."}))]
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
     # terminal state reached - never a dangling 'planned' or RuntimeError
-    assert result.status == TaskStatus.COMPLETED
+    assert result.status == TaskStatus.FAILED
     assert all(s.status == StepStatus.SKIPPED for s in result.steps)
-    # audit: step.skipped per skipped step + task.completed with skipped count
+    assert "no required work" in (result.error or "")
+    # audit: step.skipped per skipped step + task.failed; no task.completed
     kinds = [e.kind for e in storage.list_events(task.id)]
     assert kinds.count("step.skipped") == 2
-    completed = [e for e in storage.list_events(task.id) if e.kind == "task.completed"][0]
-    assert completed.detail["skipped_steps"] == 2
+    assert "task.failed" in kinds and "task.completed" not in kinds
     # nothing was executed
     assert not [e for e in storage.list_events(task.id) if e.kind == "capability.executed"]
+    storage.close()
+
+
+def test_required_step_skipped_is_not_success(tmp_path, sandbox):
+    """A skipped REQUIRED step beside a succeeded one still fails the task."""
+    engine, storage = _engine(tmp_path / "skip.db", sandbox)
+    required = _step(0, params={"path": "README.md"})
+    _skip_step(required)
+    required.required = True            # the plan DOES require this work
+    steps = [required, _step(1, action="list", params={"path": "."})]
+    task = _make_task(engine, steps)
+    result = engine.run_task(task.id)
+
+    assert result.status == TaskStatus.FAILED
+    assert result.steps[0].status == StepStatus.SKIPPED
+    assert result.steps[1].status == StepStatus.SUCCEEDED
+    assert "required work did not succeed" in (result.error or "")
+    kinds = [e.kind for e in storage.list_events(task.id)]
+    assert "task.completed" not in kinds
     storage.close()
 
 

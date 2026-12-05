@@ -18,14 +18,49 @@ INFORMATIONAL ONLY: beliefs can never authorize anything.
 
 from __future__ import annotations
 
+import re
 from typing import Protocol
 
 from arion.cognition.models import Belief
 from arion.memory.guidance import MemoryGuidance
-from arion.memory.models import Episode, Reflection
+from arion.memory.models import Episode, Reflection, attempted_failure_steps
 from arion.state.models import new_id, utcnow
 
 _CONFIDENCE_MAP = {"low": 0.4, "medium": 0.7, "high": 0.9}
+
+# Every semantic claim the deterministic deriver can mint about one target
+# (capability, action, resource). A permission claim is one of them - and it is
+# reserved for a real authorization decision.
+_BELIEF_RE = re.compile(
+    r"^(?P<cap>[^/]+)/(?P<act>\S+) on (?P<res>.+?)"
+    r"(?: is (?P<is_pred>achievable|not permitted by current policy)"
+    r"| (?P<fails_pred>fails \([^)]*\)))$"
+)
+
+
+def belief_target(statement: str) -> tuple[str, str, str] | None:
+    """The (capability, action, resource) a semantic claim is about."""
+    match = _BELIEF_RE.match(statement or "")
+    if match is None:
+        return None
+    return (match["cap"], match["act"], match["res"].strip("'\""))
+
+
+def belief_predicate(statement: str) -> str | None:
+    match = _BELIEF_RE.match(statement or "")
+    if match is None:
+        return None
+    return match["is_pred"] or match["fails_pred"]
+
+
+def _denial_for(episode: Episode, resource: str | None) -> dict | None:
+    """The authorization decision that denies this resource, if the episode has one."""
+    for denial in (episode.authorization or {}).get("denials", []) or []:
+        if not isinstance(denial, dict):
+            continue
+        if resource is None or denial.get("resource") == resource:
+            return denial
+    return None
 
 
 class BeliefDeriver(Protocol):
@@ -39,6 +74,8 @@ def _provenance_for(episode: Episode, reflection: Reflection | None, guidance: M
         "episode_ids": [episode.episode_id],
         "reflection_ids": [reflection.reflection_id] if reflection else [],
         "guidance_ids": [guidance.guidance_id] if guidance else [],
+        # When the evidence was observed - used to order contradicting claims.
+        "episode_created_at": [episode.created_at],
     }
 
 
@@ -70,7 +107,20 @@ class DeterministicBeliefDeriver:
             prov = _provenance_for(ep, ref, g)
             conf = _confidence(ref, g.importance)
             if g.category == "avoid":
-                statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                # A PERMISSION claim exists only for a real authorization
+                # decision (K-f). An execution failure is not a policy
+                # statement: it is recorded as what it is - a failure.
+                if _denial_for(ep, g.resource) is not None:
+                    statement = (f"{g.capability}/{g.action} on {g.resource!r} "
+                                 "is not permitted by current policy")
+                else:
+                    attempted = attempted_failure_steps(ep)
+                    category = next(
+                        (f.get("category") for f in attempted.values() if f.get("category")),
+                        "execution",
+                    )
+                    statement = (f"{g.capability}/{g.action} on {g.resource!r} "
+                                 f"fails ({category})")
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
                     confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
@@ -83,7 +133,11 @@ class DeterministicBeliefDeriver:
                 ))
         # procedural beliefs from reflections (bounded statements)
         for ref in reflections:
-            prov = {"episode_ids": [ref.episode_id], "reflection_ids": [ref.reflection_id], "guidance_ids": []}
+            prov = {"episode_ids": [ref.episode_id], "reflection_ids": [ref.reflection_id],
+                    "guidance_ids": [],
+                    "episode_created_at": [
+                        e.created_at for e in episodes if e.episode_id == ref.episode_id
+                    ][:1]}
             conf = _CONFIDENCE_MAP.get(ref.confidence, 0.5)
             if ref.lesson:
                 beliefs.append(Belief(

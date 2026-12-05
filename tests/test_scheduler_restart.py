@@ -319,7 +319,7 @@ def test_abandoned_work_requires_fresh_authorization(tmp_path):
 # --------------------------------------------------------------------------- #
 
 
-def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
+def test_subprocess_crash_running_reclaims_and_fences_in_doubt_attempt(tmp_path):
     # the parent engine's sandbox lives at tmp_path/"wsandbox" (see _env);
     # the child uses the SAME directory so the rerun mutates the same file
     sb = tmp_path / "wsandbox"
@@ -344,7 +344,8 @@ def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
     assert st.reclaim_stale(now=_iso_future(60)) == [running[0].work_id]
     st.close()
 
-    # fresh engine: run the goal to completion - exactly one mutation
+    # fresh engine: the dead process's lock and work row are reclaimed, and
+    # the attempt it never finished is recognized as IN DOUBT
     from tests.test_cross_goal_concurrency import _env as _env2
     from tests.test_cross_goal_concurrency import _write_step as _ws
 
@@ -355,10 +356,14 @@ def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
     goals = env.gm.list_goals() if hasattr(env.gm, "list_goals") else []
     assert len(goals) == 1
     results = env.engine.run_goals([goals[0].id])
-    assert results[goals[0].id].status == GoalStatus.COMPLETED
-    assert (sb / "a.txt").read_text(encoding="utf-8") == "x"
-    # the child died mid-attempt (its attempt never succeeded); the rerun is
-    # the only SUCCEEDED mutation - no duplicate, no blind replay
-    succeeded = [e for e in env.storage.list_events() if e.kind == "mutation.succeeded"]
-    assert len(succeeded) == 1
+    # The child died inside a NON-IDEMPOTENT mutation: whether it applied is
+    # unknown, so the attempt is neither replayed nor reported as an outcome.
+    # The goal waits on the open recovery record instead.
+    assert results[goals[0].id].status == GoalStatus.BLOCKED
+    assert (sb / "a.txt").read_text(encoding="utf-8") == "a"
+    events = env.storage.list_events()
+    assert len([e for e in events if e.kind == "mutation.attempted"]) == 1
+    assert [e for e in events if e.kind == "mutation.succeeded"] == []
+    recoveries = env.engine.recovery_store.list_recoveries()
+    assert [record.status.value for record in recoveries] == ["required"]
     env.engine.storage.close()

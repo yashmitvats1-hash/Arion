@@ -284,6 +284,7 @@ def test_checkpoint_cannot_mint_revision_or_regress_completed_step(
     task.status = TaskStatus.RUNNING
     task.current_step = 1
     task.steps[0].status = StepStatus.SUCCEEDED
+    task.steps[0].attempts = 1          # a real completed step has an attempt
     task.steps[0].result = {"ok": True, "seeded": True}
     engine.storage.save_task(task)
     stale.revision = task.revision + 100  # checkpoint cannot mint authority
@@ -525,12 +526,19 @@ def test_required_recovery_fences_task_after_split_crash(
         raise _Crash("recovery committed before task snapshot")
 
     def crash_failed_snapshot(candidate: Task) -> None:
-        if (candidate.steps
-                and candidate.steps[0].status is StepStatus.FAILED):
+        # The snapshot that would mirror the committed recovery never lands.
+        if recovery_committed:
             raise _Crash("recovery committed before task snapshot")
         original_save(candidate)
 
-    first.storage.commit_recovery_requirement = split_after_recovery
+    recovery_committed = False
+
+    def commit_then_crash(recovery, candidate, expected_revision):
+        nonlocal recovery_committed
+        recovery_committed = True
+        split_after_recovery(recovery, candidate, expected_revision)
+
+    first.storage.commit_recovery_requirement = commit_then_crash
     first.storage.save_task = crash_failed_snapshot
     with pytest.raises(_Crash):
         first.run_task(task.id)
@@ -546,7 +554,7 @@ def test_required_recovery_fences_task_after_split_crash(
     resumed = _engine(db, capability, "lifecycle:write")
     result = resumed.run_task(task.id)
     assert result.status is TaskStatus.FAILED
-    assert result.steps[0].status is StepStatus.FAILED
+    assert result.steps[0].status is StepStatus.NOT_RUN   # fenced, never dispatched
     assert "recovery required" in (result.error or "")
     assert capability.calls == 1
     resumed.shutdown(); resumed.storage.close()

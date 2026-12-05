@@ -1,0 +1,109 @@
+{
+  "schema": "arion.skill/1",
+  "id": "filesystem.archive_copy",
+  "version": "0.1.0",
+  "title": "Archive a copy of a text file",
+  "description": "Reads a text file inside the sandbox and writes a copy to a second sandbox path. It never overwrites an existing destination, never moves or deletes the source, and never leaves the sandbox root. The write is a high-risk mutation: the engine requires approval, takes the mutation lock, and creates a recovery record if the write cannot be verified.",
+  "status": "candidate",
+  "provenance": {
+    "source": "operator",
+    "author": "agent-10-design",
+    "created_at": "2026-12-03T00:00:00Z"
+  },
+  "inputs": {
+    "source": { "type": "string", "required": true, "format": "path", "maxLength": 1024 },
+    "dest": { "type": "string", "required": true, "format": "path", "maxLength": 1024 }
+  },
+  "outputs": {
+    "dest": { "type": "string", "required": true },
+    "size": { "type": "integer", "required": true }
+  },
+  "requires": [
+    { "tool": "filesystem.read", "version": ">=1.0.0,<2.0.0", "actions": ["read"] },
+    { "tool": "filesystem.write", "version": ">=1.0.0,<2.0.0", "actions": ["write"] }
+  ],
+  "envelope": {
+    "scopes": ["filesystem:read", "filesystem:write"],
+    "resource_kinds": ["filesystem:path"],
+    "max_risk": "high",
+    "side_effects": "mutating",
+    "mutating": true
+  },
+  "steps": [
+    {
+      "id": "read",
+      "kind": "tool",
+      "description": "Read the source file.",
+      "depends_on": [],
+      "tool": "filesystem.read",
+      "action": "read",
+      "tool_version": ">=1.0.0,<2.0.0",
+      "with": { "path": { "$ref": "input.source" } },
+      "verification": { "policy": "schema_keys", "args": { "keys": ["content"] } },
+      "timeout_ms": 5000,
+      "on_error": {
+        "transient": { "response": "retry" },
+        "not_found": { "response": "abort" },
+        "boundary_violation": { "response": "abort" }
+      }
+    },
+    {
+      "id": "copy",
+      "kind": "tool",
+      "description": "Write the copy. 'overwrite' is a security-relevant parameter and is a literal false: an observation-derived value may never decide it.",
+      "depends_on": ["read"],
+      "tool": "filesystem.write",
+      "action": "write",
+      "tool_version": ">=1.0.0,<2.0.0",
+      "with": {
+        "path": { "$ref": "input.dest" },
+        "content": { "$ref": "steps.read.result.content" },
+        "overwrite": false
+      },
+      "verification": { "policy": "write_verified", "args": {} },
+      "timeout_ms": 5000,
+      "retry": { "max_attempts": 1, "backoff_ms": 0 },
+      "approval": { "required": true, "reason": "writes a new file inside the sandbox" },
+      "on_error": {
+        "partial_mutation": { "response": "recover" },
+        "permission_denied": { "response": "abort" },
+        "approval_denied": { "response": "abort" },
+        "contract_violation": { "response": "abort" },
+        "transient": { "response": "abort" }
+      }
+    },
+    {
+      "id": "check",
+      "kind": "assert",
+      "description": "The write reported success and a size. The registry-authoritative write_verified policy has already run; this assertion adds nothing to it and can only fail the skill sooner.",
+      "depends_on": ["copy"],
+      "assertions": [
+        { "path": "steps.copy.result.written", "op": "eq", "value": true },
+        { "path": "steps.copy.result.size", "op": "gte", "value": 0 }
+      ]
+    },
+    {
+      "id": "done",
+      "kind": "return",
+      "description": "Bind the skill outputs.",
+      "depends_on": ["check"],
+      "returns": {
+        "dest": { "$ref": "steps.copy.result.path" },
+        "size": { "$ref": "steps.copy.result.size" }
+      }
+    }
+  ],
+  "failure_policy": {
+    "default": { "response": "abort" },
+    "max_fallback_depth": 0,
+    "circuit_breaker": { "consecutive_failures": 2, "window": 10 }
+  },
+  "taint_policy": "forbid",
+  "compatibility": {
+    "arion": ">=0.1.0,<0.2.0",
+    "skill_schema": "arion.skill/1",
+    "plan_schema": "1.0"
+  },
+  "qualification": null,
+  "tags": ["filesystem", "mutating", "archive"]
+}

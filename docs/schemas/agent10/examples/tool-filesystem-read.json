@@ -1,0 +1,182 @@
+{
+  "schema": "arion.tool/1",
+  "id": "filesystem.read",
+  "version": "1.0.0",
+  "kind": "effectful",
+  "title": "Sandboxed filesystem read",
+  "description": "Read-only access to one sandbox directory tree: read a UTF-8 text file (1 MB cap) or list a directory. It cannot write, cannot leave the sandbox root, cannot follow a symlink out of it, cannot read binary files, and spawns no process.",
+  "status": "active",
+  "provenance": {
+    "source": "builtin",
+    "author": "arion",
+    "created_at": "2026-08-09T00:00:00Z",
+    "source_ref": "arion/capabilities/filesystem.py"
+  },
+  "implementation": {
+    "module": "arion.capabilities.filesystem",
+    "class": "FilesystemReadCapability",
+    "source_digest": "sha256:200f8247527834af58b9723b5ba983aec2ff70184b987a89ad81f9941d3d24dc",
+    "constructor_params": {
+      "sandbox_root": {
+        "type": "string",
+        "required": true,
+        "format": "path",
+        "maxLength": 1024
+      }
+    },
+    "dependencies": [
+      "os",
+      "pathlib",
+      "typing"
+    ]
+  },
+  "bounds": {
+    "max_input_bytes": 4096,
+    "max_output_bytes": 1000000,
+    "timeout_ms": 5000,
+    "max_concurrency": 4,
+    "max_calls_per_minute": 600,
+    "filesystem": "sandbox_root",
+    "network": "none",
+    "subprocess": "forbidden",
+    "env_read": "forbidden",
+    "clock": "system",
+    "randomness": "forbidden"
+  },
+  "actions": [
+    {
+      "name": "read",
+      "description": "Read a UTF-8 text file from the sandbox. Fails on a missing file, a non-text file, a file larger than 1 MB, or a path that resolves outside the sandbox root.",
+      "required_scope": "filesystem:read",
+      "risk": "low",
+      "side_effects": "read_only",
+      "reversible": true,
+      "idempotent": true,
+      "retry_safe": true,
+      "resources": [
+        {
+          "role": "path",
+          "kind": "filesystem:path"
+        }
+      ],
+      "param_schema": {
+        "path": {
+          "type": "string",
+          "required": true,
+          "format": "path",
+          "maxLength": 1024
+        }
+      },
+      "security_relevant_params": [],
+      "default_verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "content"
+          ]
+        }
+      },
+      "observation_contract": {
+        "required_keys": [
+          "action",
+          "capability",
+          "path",
+          "size",
+          "truncated",
+          "content"
+        ],
+        "max_bytes": 1000000,
+        "outcome_vocabulary": [
+          "ok"
+        ]
+      },
+      "failure_modes": [
+        "not_found",
+        "resource_exhausted",
+        "contract_violation",
+        "boundary_violation"
+      ]
+    },
+    {
+      "name": "list",
+      "description": "List the entries of a directory inside the sandbox. Unreadable entries are skipped rather than failing the listing.",
+      "required_scope": "filesystem:read",
+      "risk": "low",
+      "side_effects": "read_only",
+      "reversible": true,
+      "idempotent": true,
+      "retry_safe": true,
+      "resources": [
+        {
+          "role": "path",
+          "kind": "filesystem:path"
+        }
+      ],
+      "param_schema": {
+        "path": {
+          "type": "string",
+          "required": true,
+          "format": "path",
+          "maxLength": 1024
+        }
+      },
+      "security_relevant_params": [],
+      "default_verification": {
+        "policy": "non_empty",
+        "args": {}
+      },
+      "observation_contract": {
+        "required_keys": [
+          "action",
+          "capability",
+          "path",
+          "entries"
+        ],
+        "max_bytes": 1000000,
+        "outcome_vocabulary": [
+          "ok"
+        ]
+      },
+      "failure_modes": [
+        "not_found",
+        "contract_violation",
+        "boundary_violation"
+      ]
+    }
+  ],
+  "envelope": {
+    "scopes": [
+      "filesystem:read"
+    ],
+    "resource_kinds": [
+      "filesystem:path"
+    ],
+    "max_risk": "low",
+    "side_effects": "read_only",
+    "mutating": false
+  },
+  "compatibility": {
+    "arion": ">=0.1.0,<0.2.0",
+    "registry_contract": 1,
+    "plan_schema": "1.0",
+    "verification_vocabulary": 1,
+    "python": ">=3.11.0,<3.14.0"
+  },
+  "sandbox_profile": {
+    "fixture_root": true,
+    "required_fixtures": [
+      "text_file",
+      "nested_directory",
+      "binary_file",
+      "symlink_escape",
+      "oversize_file"
+    ],
+    "fake_transports": []
+  },
+  "qualification": null,
+  "deprecation": null,
+  "tags": [
+    "filesystem",
+    "read"
+  ]
+}

@@ -21,7 +21,10 @@ def _episode(outcome, failures=None, denials=None, task_id="task_1", importance=
         actions=[{"capability": "filesystem.read", "action": "read",
                   "status": "succeeded" if outcome == "completed" else "failed", "attempts": 1}],
         outcome=outcome,
-        verification={"passed": [0] if outcome == "completed" else [], "failed": [] if outcome == "completed" else [0]},
+        verification={"passed": [0] if outcome == "completed" else [],
+                      "failed": [] if outcome == "completed" else [0],
+                      # the step ran under a DECLARED policy (engine-recorded)
+                      "policies": {"0": "schema_keys"}, "unverifiable": []},
         failures=failures or [],
         authorization={"denials": denials or [], "approvals_required": False},
         recovery={"resumed": outcome == "recovered"},

@@ -1,0 +1,14 @@
+# Agent 3 conformance_reference.py re-executed by Agent 10 (round 4)
+# worktree: /tmp/a3run at f10fda73f2b99812beb7847f8ba3ff577a4b96c6 (round-2 implementation snapshot)
+# command: python docs/coordination/agent-evidence/agent-03/conformance_reference.py
+
+Agent 3 - contract model (rev 2) vs Agent 3's reference implementation
+import fingerprint: arion from /tmp/a3run/arion
+repository: /tmp/a3run
+HEAD: f10fda7
+outcomes.py blob: 16ff6457a38ff291fa07372e6e9eb77d90c4db0c
+promotion.py blob: 9909b9ffee7ade9c4ad13583d8f2891d62259099
+
+## Step outcome
+step 14/32 agree, 18 gaps, 2 n/a | task 99/112 | fence 3/4 | memory 2/6 agree, 4 gaps, 1 n/a
+conformance_exit=0

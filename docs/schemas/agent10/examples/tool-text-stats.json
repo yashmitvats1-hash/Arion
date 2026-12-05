@@ -1,0 +1,119 @@
+{
+  "schema": "arion.tool/1",
+  "id": "text.stats",
+  "version": "1.0.0",
+  "kind": "pure",
+  "title": "Local text statistics",
+  "description": "Deterministic statistics over a string held in memory: line, word, byte and character counts. It performs no I/O, opens no file, reaches no network, reads no clock and uses no randomness, so it is safe to run on observation-derived (tainted) content. It cannot summarise, translate or interpret text.",
+  "status": "draft",
+  "provenance": {
+    "source": "operator",
+    "author": "agent-10-design",
+    "created_at": "2026-12-03T00:00:00Z",
+    "source_ref": "docs/agent10-capability-system-design.md#52"
+  },
+  "implementation": {
+    "module": "arion.capabilities.text_stats",
+    "class": "TextStatsCapability",
+    "source_digest": "sha256:cfaa2835664e9d32f5f3200d5fed57e845003c808b6a77f9edda7c0ecaea6c08",
+    "dependencies": [
+      "typing"
+    ]
+  },
+  "bounds": {
+    "max_input_bytes": 1000000,
+    "max_output_bytes": 4096,
+    "timeout_ms": 1000,
+    "max_concurrency": 8,
+    "max_calls_per_minute": 6000,
+    "filesystem": "none",
+    "network": "none",
+    "subprocess": "forbidden",
+    "env_read": "forbidden",
+    "clock": "injected",
+    "randomness": "forbidden"
+  },
+  "actions": [
+    {
+      "name": "lines",
+      "description": "Count newline-delimited lines, words, bytes and characters in a string. An empty string is a legitimate result (lines=0), not a failure.",
+      "required_scope": "transform:local",
+      "risk": "none",
+      "side_effects": "none",
+      "reversible": true,
+      "idempotent": true,
+      "retry_safe": true,
+      "resources": [],
+      "param_schema": {
+        "content": {
+          "type": "string",
+          "required": true,
+          "maxLength": 1000000,
+          "taint": "allowed"
+        }
+      },
+      "security_relevant_params": [],
+      "default_verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "lines",
+            "words",
+            "bytes",
+            "chars"
+          ]
+        }
+      },
+      "observation_contract": {
+        "required_keys": [
+          "lines",
+          "words",
+          "bytes",
+          "chars"
+        ],
+        "max_bytes": 4096,
+        "outcome_vocabulary": [
+          "ok",
+          "empty"
+        ]
+      },
+      "failure_modes": [
+        "contract_violation",
+        "resource_exhausted"
+      ]
+    }
+  ],
+  "envelope": {
+    "scopes": [
+      "transform:local"
+    ],
+    "resource_kinds": [],
+    "max_risk": "none",
+    "side_effects": "none",
+    "mutating": false
+  },
+  "compatibility": {
+    "arion": ">=0.1.0,<0.2.0",
+    "registry_contract": 1,
+    "plan_schema": "1.0",
+    "verification_vocabulary": 1,
+    "python": ">=3.11.0,<3.14.0"
+  },
+  "sandbox_profile": {
+    "fixture_root": false,
+    "required_fixtures": [
+      "ascii_text",
+      "empty_text",
+      "unicode_text",
+      "oversize_text"
+    ],
+    "fake_transports": []
+  },
+  "qualification": null,
+  "deprecation": null,
+  "tags": [
+    "text",
+    "pure",
+    "transform"
+  ]
+}

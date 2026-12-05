@@ -1,0 +1,40 @@
+{
+  "schema": "arion.authority-grant/1",
+  "grant_id": "grant_00000001",
+  "subject": {
+    "actor_chain": [
+      "user:alice",
+      "agent:arion"
+    ]
+  },
+  "tool": {
+    "id": "filesystem.read",
+    "version": ">=1.0.0,<2.0.0"
+  },
+  "actions": [
+    "read",
+    "list"
+  ],
+  "scopes": [
+    "filesystem:read"
+  ],
+  "boundaries": {
+    "filesystem:path": {
+      "type": "relative_path"
+    }
+  },
+  "risk_ceiling": "low",
+  "side_effects_ceiling": "read_only",
+  "conditions": {
+    "expires_at": "2027-03-01T00:00:00Z",
+    "max_calls_per_hour": 600,
+    "max_bytes_per_call": 1000000,
+    "require_approval_at_or_above_risk": "medium",
+    "probationary_skill_approval": true
+  },
+  "approver": "operator:alice",
+  "approval_id": "apr_00000002",
+  "created_at": "2026-12-03T00:00:00Z",
+  "status": "active",
+  "digest": "sha256:0faa3ff6d543f88e21d97901b80c9daf9c397e8268787567f23e1db5e9679747"
+}

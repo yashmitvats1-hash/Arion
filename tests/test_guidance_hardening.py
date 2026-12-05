@@ -21,11 +21,13 @@ from arion.memory.guidance import (
 from arion.state.models import PlanStep, VerificationPolicy
 
 
-def _step(index, capability="filesystem.read", action="read", params=None):
+def _step(index, capability="filesystem.read", action="read", params=None, required=False):
+    # Substitution is limited to OPTIONAL work, so the substitution tests
+    # below build optional steps; the required-step tests pass required=True.
     return PlanStep(
         index=index, intent=f"s{index}", capability=capability, action=action,
         scope="filesystem:read", params=params or {"path": "README.md"},
-        verification=VerificationPolicy("non_empty"),
+        verification=VerificationPolicy("non_empty"), required=required,
     )
 
 
@@ -36,11 +38,14 @@ def _registry(sandbox):
 
 
 def _guidance(category="avoid", capability="filesystem.read", action="read",
-              resource="README.md", episode="ep_1", reflection="refl_1", gid="g_1"):
+              resource="README.md", episode="ep_1", reflection="refl_1", gid="g_1",
+              strategy="defer"):
+    # strategy="defer" is the DENIAL-driven avoid (what build_guidance_for_episode
+    # emits for a denied episode); "alternative_action" is failure-driven.
     return MemoryGuidance(
         guidance_id=gid, category=category, capability=capability, action=action,
         resource=resource, episode_id=episode, reflection_id=reflection,
-        confidence="high", importance=0.9,
+        confidence="high", importance=0.9, strategy=strategy,
     )
 
 
@@ -101,7 +106,7 @@ def test_custom_capability_uses_its_own_resource_param(sandbox):
     reg = _registry(sandbox)
     reg.register(CustomCap())
     steps = [PlanStep(index=0, intent="q", capability="db.query", action="select",
-                      scope="db:read", params={"target": "users"})]
+                      scope="db:read", params={"target": "users"}, required=False)]
     guidance = [
         _guidance(capability="db.query", action="select", resource="users", gid="ga"),
         _guidance(category="prefer", capability="db.query", action="select",
@@ -137,12 +142,69 @@ def test_action_substitution_strategy(sandbox):
     assert tr.transformed[0].guidance[0]["new_action"] == "list"
 
 
+def test_required_step_is_never_retargeted_by_a_prefer(sandbox):
+    """A REQUIRED step names the work the goal asked for: a 'prefer' for
+    another resource must not re-target it (that would let "read beta.txt" be
+    reported complete after reading alpha.txt)."""
+    reg = _registry(sandbox)
+    steps = [_step(0, required=True)]  # read README.md
+    guidance = [
+        _guidance(resource="README.md", gid="g_avoid", strategy="alternative_action"),
+        _guidance(category="prefer", resource="notes.txt", gid="g_prefer"),
+    ]
+    tr = apply_guidance_to_steps(
+        steps, guidance,
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    out = tr.transformed[0]
+    assert out.params == {"path": "README.md"}   # NOT redirected
+    assert out.action == "read"
+    assert out.status.value == "pending"          # attempted again, not skipped
+    assert tr.decisions[0]["category"] == "retry_required"
+    assert tr.decisions[0]["resource"] == "README.md"
+
+
+def test_required_step_is_never_retargeted_by_an_action_substitution(sandbox):
+    reg = _registry(sandbox)
+    steps = [_step(0, required=True)]  # read README.md
+    guidance = [
+        _guidance(resource="README.md", gid="ga", strategy="alternative_action"),
+        _guidance(category="prefer", action="list", resource="docs",
+                  gid="gp", episode="ep_2", reflection="refl_2"),
+    ]
+    tr = apply_guidance_to_steps(
+        steps, guidance,
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    out = tr.transformed[0]
+    assert out.action == "read"                   # NOT switched to list
+    assert out.params == {"path": "README.md"}
+    assert tr.decisions[0]["category"] == "retry_required"
+
+
+def test_required_step_with_denial_avoid_is_skipped_not_retargeted(sandbox):
+    reg = _registry(sandbox)
+    steps = [_step(0, required=True)]  # read README.md
+    guidance = [
+        _guidance(resource="README.md", gid="ga", strategy="defer"),
+        _guidance(category="prefer", resource="notes.txt", gid="gp"),
+    ]
+    tr = apply_guidance_to_steps(
+        steps, guidance,
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    out = tr.transformed[0]
+    assert out.params == {"path": "README.md"}   # NOT redirected
+    assert out.status.value == "skipped"          # denial-derived: explicit skip
+    assert tr.decisions[0]["category"] == "step_skipped"
+
+
 def test_prefer_never_substitutes_onto_an_avoided_resource(sandbox):
     """Race hardening (ADR-016): a 'prefer' from an old episode must not
     re-target work onto a resource that has SINCE failed. Substitution falls
     through to an explicit SKIPPED step (never silently executed)."""
     reg = _registry(sandbox)
-    steps = [_step(0)]  # read README.md
+    steps = [_step(0, required=True)]  # read README.md (required work)
     guidance = [
         _guidance(category="avoid", resource="README.md", gid="g_avoid1", episode="ep_fail1"),
         _guidance(category="avoid", resource="docs/design.md", gid="g_avoid2", episode="ep_fail2"),
@@ -165,7 +227,7 @@ def test_action_substitution_refuses_avoided_preferred_resource(sandbox):
     """Same race guard for action substitution: an alternative action whose
     resource is also known-failing must not be chosen."""
     reg = _registry(sandbox)
-    steps = [_step(0)]  # read README.md
+    steps = [_step(0, required=True)]  # read README.md (required work)
     guidance = [
         _guidance(category="avoid", resource="README.md", gid="g_avoid1"),
         _guidance(category="avoid", action="list", resource="docs/design.md", gid="g_avoid2"),
@@ -188,7 +250,7 @@ def test_apply_guidance_skips_step_when_no_safe_alternative(sandbox):
     from arion.state.models import StepStatus
 
     reg = _registry(sandbox)
-    steps = [_step(0)]
+    steps = [_step(0, required=True)]
     tr = apply_guidance_to_steps(
         steps, [_guidance(resource="README.md")],
         resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
@@ -226,3 +288,34 @@ def test_plan_transformation_retains_original_and_decisions(sandbox):
     # provenance ids present in every decision
     for d in tr.decisions:
         assert d.get("guidance_id") and d.get("episode_id") and d.get("reflection_id") is not None
+
+
+def test_failure_derived_avoid_never_skips_required_work(sandbox):
+    """An execution failure is evidence about the world at the time, not a
+    prohibition: with no safe alternative a REQUIRED step is attempted again
+    (provenance retry_required), never silently skipped. Only a denial-driven
+    avoid or an OPTIONAL step is skipped."""
+    reg = _registry(sandbox)
+    required = _step(0, required=True)
+    tr = apply_guidance_to_steps(
+        [required], [_guidance(resource="README.md", strategy="alternative_action")],
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    out = tr.transformed[0]
+    assert out.status.value == "pending"            # attempted, not skipped
+    assert tr.decisions[0]["category"] == "retry_required"
+    assert any(g.get("category") == "retry_required" for g in out.guidance)
+
+    optional = _step(0)
+    optional.required = False
+    tr = apply_guidance_to_steps(
+        [optional], [_guidance(resource="README.md", strategy="alternative_action")],
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    assert tr.transformed[0].status.value == "skipped"   # optional work may be dropped
+
+    tr = apply_guidance_to_steps(
+        [_step(0, required=True)], [_guidance(resource="README.md", strategy="defer")],
+        resource_param_resolver=lambda cap, act: registry_resource_param(reg, cap, act),
+    )
+    assert tr.transformed[0].status.value == "skipped"   # denial-driven: do not attempt

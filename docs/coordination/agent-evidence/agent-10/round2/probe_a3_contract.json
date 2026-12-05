@@ -1,0 +1,119 @@
+{
+ "C10_no_required_work": {
+  "achievement": "not_achieved",
+  "expected": "not achieved (fail closed)"
+ },
+ "C11_legacy_missing_required_flag": {
+  "achievement": "not_achieved",
+  "expected": "required (fail closed) => not achieved"
+ },
+ "C12_success_without_policy": {
+  "achievement": "unverified",
+  "expected": "unverified",
+  "step_outcome": "unverifiable"
+ },
+ "C13a_http_500_shape_policy": {
+  "achievement": "not_achieved",
+  "expected": "non-success",
+  "step_outcome": "failed"
+ },
+ "C13b_http_200_semantic_policy": {
+  "achievement": "achieved",
+  "expected": "success",
+  "step_outcome": "succeeded"
+ },
+ "C13c_http_500_error_body_semantic": {
+  "achievement": "not_achieved",
+  "expected": "non-success",
+  "step_outcome": "failed"
+ },
+ "C14_failed_unsettled_mutation": {
+  "achievement": "in_doubt",
+  "expected": "in_doubt",
+  "step_outcome": "in_doubt"
+ },
+ "C1_stale_outcome_on_failed_row": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "not_achieved (a FAILED row is not success)",
+  "step_outcome": "succeeded"
+ },
+ "C1b_succeeded_zero_attempts": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "not_achieved (no execution record)",
+  "step_outcome": "succeeded"
+ },
+ "C2_poisoned_stored_achievement": {
+  "achievement": "achieved",
+  "allow_positive": true,
+  "expected": "allow_positive False (outcome failed, failure recorded, step unverifiable)"
+ },
+ "C2b_unverifiable_evidence_stored_achieved": {
+  "allow_positive": true,
+  "expected": "allow_positive False (verification.unverifiable non-empty)"
+ },
+ "C3_substituted_resource_vs_goal": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "not achieved / unverified for the requested target",
+  "goal": "read notes.txt",
+  "signature_has_goal": false,
+  "step_target": "other.txt"
+ },
+ "C4_conflicting_observations": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "unverified for the target; no positive guidance"
+ },
+ "C5_interrupted_before_effect": {
+  "achievement": "not_achieved",
+  "expected": "in_doubt",
+  "step_outcome": "not_run"
+ },
+ "C5b_interrupted_after_effect": {
+  "achievement": "not_achieved",
+  "expected": "in_doubt / at least not not_run",
+  "step_outcome": "not_run"
+ },
+ "C6_unknown_capability_at_recovery": {
+  "expected": "fenced (unknown retry safety is not safe)",
+  "fenced_steps": []
+ },
+ "C7_optional_failure": {
+  "achieved": true,
+  "achievement": "achieved",
+  "episode": {
+   "allow_negative": true,
+   "allow_positive": true,
+   "episode_achievement": "achieved",
+   "episode_outcome": "completed",
+   "failures": 1,
+   "lesson": "Goal 'do work' is achievable with the current capability set.",
+   "step_outcomes": [
+    "0:succeeded",
+    "1:failed"
+   ]
+  },
+  "expected": "achieved task; optional failure recorded; no claim the optional step succeeded"
+ },
+ "C8a_failure_then_success": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "achieved"
+ },
+ "C8b_success_then_failure": {
+  "achieved": false,
+  "achievement": "not_achieved",
+  "expected": "not_achieved"
+ },
+ "C8c_failure_then_success_same_value": {
+  "achieved": true,
+  "achievement": "achieved",
+  "expected": "achieved"
+ },
+ "C9_partial_required_skip": {
+  "achievement": "partial",
+  "expected": "non-success, partial"
+ }
+}

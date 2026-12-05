@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/authority-grant.schema.json",
+  "title": "Arion authority grant (arion.authority-grant/1)",
+  "description": "An explicit, version-scoped, revocable permission record. A grant is the ONLY way an operator widens what a tool may do; the tool manifest never grants anything. Grants are compiled into a ResourcePolicy at composition time, so the existing policy code and its fail-closed resource semantics are unchanged. A grant names a tool VERSION RANGE: a new tool version never inherits an old version's grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "grant_id",
+    "subject",
+    "tool",
+    "actions",
+    "scopes",
+    "boundaries",
+    "risk_ceiling",
+    "side_effects_ceiling",
+    "conditions",
+    "approver",
+    "approval_id",
+    "created_at",
+    "status"
+  ],
+  "properties": {
+    "schema": { "const": "arion.authority-grant/1" },
+    "grant_id": { "type": "string", "pattern": "^grant_[a-z0-9]{8,32}$" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_chain"],
+      "properties": {
+        "actor_chain": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^(user|agent|service):[A-Za-z0-9_.-]+$", "maxLength": 64 },
+          "minItems": 1,
+          "maxItems": 8,
+          "description": "Delegation chain, outermost first (ADR-009 identity). A grant matches an AuthorizationRequest when any element of the request's actor chain appears here."
+        }
+      }
+    },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/tool_id" },
+        "version": { "$ref": "common.schema.json#/$defs/version_range" }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/identifier" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 16
+    },
+    "scopes": {
+      "type": "array",
+      "items": { "$ref": "common.schema.json#/$defs/scope" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "maxItems": 16,
+      "description": "Scopes this grant permits. An action whose required_scope is not listed is DENIED regardless of the tool grant."
+    },
+    "boundaries": {
+      "type": "object",
+      "propertyNames": { "$ref": "common.schema.json#/$defs/resource_kind" },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type"],
+        "properties": {
+          "type": { "type": "string", "enum": ["relative_path", "path_prefix", "url_allowlist"] },
+          "prefixes": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 200 },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 32
+          },
+          "origins": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?$" },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 32
+          }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "path_prefix" } }, "required": ["type"] },
+            "then": { "required": ["prefixes"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "url_allowlist" } }, "required": ["type"] },
+            "then": { "required": ["origins"] }
+          }
+        ]
+      },
+      "maxProperties": 8,
+      "description": "One explicit boundary per resource kind. A resource kind used by the granted actions but absent here stays DENIED (ADR-009 fail-closed): absence is never permission."
+    },
+    "risk_ceiling": { "$ref": "common.schema.json#/$defs/risk" },
+    "side_effects_ceiling": { "$ref": "common.schema.json#/$defs/side_effects" },
+    "conditions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expires_at"],
+      "properties": {
+        "expires_at": {
+          "$ref": "common.schema.json#/$defs/iso8601",
+          "description": "Mandatory. A grant without an expiry is refused: unbounded authority is not a grant, it is a policy change."
+        },
+        "max_calls_per_hour": { "type": "integer", "minimum": 1, "maximum": 6000 },
+        "max_bytes_per_call": { "type": "integer", "minimum": 1, "maximum": 8000000 },
+        "require_approval_at_or_above_risk": { "$ref": "common.schema.json#/$defs/risk" },
+        "probationary_skill_approval": { "type": "boolean" }
+      }
+    },
+    "approver": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "approval_id": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+    "status": { "type": "string", "enum": ["active", "revoked", "expired"] },
+    "revoked_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+    "revocation_reason": { "type": "string", "maxLength": 300 },
+    "digest": { "$ref": "common.schema.json#/$defs/digest" }
+  }
+}

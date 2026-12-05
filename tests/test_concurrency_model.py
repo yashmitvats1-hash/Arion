@@ -57,13 +57,17 @@ class SlowReadCapability:
                   param_schema={"path": {"type": "string", "required": True}},
                   default_verification={"policy": "schema_keys", "args": {"keys": ["content"]}})]
 
-    def __init__(self, sleep=0.3, barrier=None):
+    def __init__(self, sleep=0.3, barrier=None, sandbox=None):
         self.sleep = sleep
         self.barrier = barrier
         self.active = 0
         self.max_active = 0
         self.lock = threading.Lock()
         self.started = []
+        # A slow reader still READS: the engine uses a read-only capability as
+        # the independent observer of a mutation's postcondition, and a double
+        # that fabricates content would make every real write unverifiable.
+        self.inner = FilesystemReadCapability(sandbox) if sandbox is not None else None
 
     def execute(self, action, params):
         with self.lock:
@@ -77,6 +81,8 @@ class SlowReadCapability:
         finally:
             with self.lock:
                 self.active -= 1
+        if self.inner is not None:
+            return self.inner.execute(action, dict(params))
         return {"content": f"read {params.get('path')}", "size": 1}
 
 
@@ -138,6 +144,9 @@ def _engine(db_path, sandbox, planner, read_cap=None, write_cap=None,
             max_concurrency=2, clock=None, sleeper=None, approve_required=True):
     storage = SQLiteStorage(db_path)
     registry = CapabilityRegistry()
+    if read_cap is not None and getattr(read_cap, "inner", None) is None:
+        # a slow reader still reads the real file (independent observer)
+        read_cap.inner = FilesystemReadCapability(sandbox)
     registry.register(read_cap or FilesystemReadCapability(sandbox))
     registry.register(write_cap or FilesystemWriteCapability(sandbox))
     events = EventLogger(sinks=[storage])

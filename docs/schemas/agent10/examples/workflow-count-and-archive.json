@@ -1,0 +1,65 @@
+{
+  "schema": "arion.workflow/1",
+  "id": "filesystem.count_and_archive",
+  "version": "0.1.0",
+  "title": "Count a file and archive a copy",
+  "description": "Counts the lines of one text file, then writes an archive copy of it to a second sandbox path behind a human checkpoint. It never overwrites an existing destination and never leaves the sandbox root.",
+  "status": "draft",
+  "provenance": {
+    "source": "operator",
+    "author": "agent-10-design",
+    "created_at": "2026-12-03T00:00:00Z"
+  },
+  "trigger": { "kind": "manual" },
+  "inputs": {
+    "source": { "type": "string", "required": true, "format": "path", "maxLength": 1024 },
+    "dest": { "type": "string", "required": true, "format": "path", "maxLength": 1024 }
+  },
+  "phases": [
+    {
+      "id": "count",
+      "description": "Count the source file.",
+      "skill": "text.count_lines",
+      "skill_version": ">=0.1.0,<0.2.0",
+      "with": { "path": { "$ref": "input.source" } },
+      "depends_on": [],
+      "on_failure": { "response": "abort" }
+    },
+    {
+      "id": "archive",
+      "description": "Write the archive copy. The phase demands approval; the skill's own write step would require it anyway.",
+      "skill": "filesystem.archive_copy",
+      "skill_version": ">=0.1.0,<0.2.0",
+      "with": {
+        "source": { "$ref": "input.source" },
+        "dest": { "$ref": "input.dest" }
+      },
+      "depends_on": ["count"],
+      "approval": { "required": true, "reason": "creates a file inside the sandbox" },
+      "on_failure": { "response": "recover" }
+    }
+  ],
+  "envelope": {
+    "scopes": ["filesystem:read", "filesystem:write", "transform:local"],
+    "resource_kinds": ["filesystem:path"],
+    "max_risk": "high",
+    "side_effects": "mutating",
+    "mutating": true
+  },
+  "completion": {
+    "require_all_phases": true,
+    "evidence": [
+      { "path": "steps.count.result.lines", "op": "gte", "value": 0 },
+      { "path": "steps.archive.result.written", "op": "eq", "value": true }
+    ]
+  },
+  "durability": {
+    "checkpoint": "per_phase",
+    "resume": true,
+    "max_wall_clock_ms": 600000
+  },
+  "compatibility": {
+    "arion": ">=0.1.0,<0.2.0",
+    "workflow_schema": "arion.workflow/1"
+  }
+}
