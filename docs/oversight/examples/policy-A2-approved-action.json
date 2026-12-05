@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "policy_id": "owner-writing",
+  "description": "Reads inside three directories are automatic. Every mutation and every network request waits for an approval bound to its exact payload. Sensitive paths always require typed confirmation and can never be covered by a grant.",
+  "principal": {
+    "owner": "user:owner",
+    "agents": ["agent:arion"],
+    "require_human_principal_for_consequences": true
+  },
+  "autonomy": {
+    "level": "A2",
+    "execution_mode": "execute"
+  },
+  "ceiling": {
+    "classes": {
+      "side_effects_allow": ["none", "read_only", "mutating", "irreversible"],
+      "risk_allow": ["none", "low", "medium", "high"],
+      "egress_allow": ["none", "metadata", "content"]
+    },
+    "scopes": {
+      "allow": ["filesystem:read", "git:read", "filesystem:write", "http:get"],
+      "deny": []
+    },
+    "risk": {
+      "approve": ["medium", "high"],
+      "deny": []
+    },
+    "side_effects": {
+      "approve": ["mutating", "irreversible"],
+      "deny": []
+    },
+    "egress": {
+      "approve": ["metadata", "content"],
+      "first_use_approval": true
+    },
+    "boundaries": {
+      "filesystem:path": {
+        "kind": "path_prefix",
+        "allowed_prefixes": ["drafts/", "notes/", "reports/"]
+      },
+      "url": {
+        "kind": "url_origin",
+        "allowed_origins": ["https://api.example.com"]
+      }
+    },
+    "sensitive": {
+      "filesystem:path": [
+        ".env",
+        ".env.*",
+        "**/.ssh/**",
+        "**/secrets/**",
+        "**/*.pem",
+        "**/*.key",
+        "**/.git/**"
+      ]
+    }
+  },
+  "approvals": {
+    "ttl_seconds": 900,
+    "approved_grace_seconds": 3600,
+    "max_pending": 25,
+    "max_requests_per_goal_per_hour": 20,
+    "decision_actor_kinds": ["user"],
+    "forbid_self_approval": true,
+    "require_fingerprint_echo": true,
+    "reason_required_on": ["deny"]
+  },
+  "grants": {
+    "enabled": false,
+    "max_ttl_seconds": 3600,
+    "max_uses": 1,
+    "allow_irreversible": false,
+    "suspend_on_uncertainty": true
+  },
+  "budgets": {
+    "mutations_per_hour": { "soft": 10, "hard": 30 },
+    "bytes_written_per_day": { "soft": 1048576, "hard": 10485760 },
+    "network_requests_per_hour": { "soft": 30, "hard": 120 }
+  },
+  "controls": {
+    "emergency_sentinel_path": "arion_data/HALT",
+    "control_poll_interval_ms": 1000,
+    "fail_closed_on_control_read_error": true,
+    "human_liveness_lease_seconds": null
+  },
+  "uncertainty": {
+    "suspend_grants": true,
+    "force_approval_for_mutations": true,
+    "block_completion_on_shape_only": true,
+    "world_staleness_seconds": 3600
+  },
+  "denial_memory": {
+    "scope": "goal",
+    "cooldown_seconds": 86400
+  },
+  "notifications": {
+    "read_only_severity": "digest",
+    "mutating_severity": "attention",
+    "irreversible_severity": "urgent",
+    "attention_escalation_seconds": 1800,
+    "unacknowledged_attention_pauses_goal": true,
+    "digest_interval_seconds": 3600
+  }
+}

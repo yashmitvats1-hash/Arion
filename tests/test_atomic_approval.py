@@ -52,6 +52,12 @@ class _MediumCapability:
         self.calls += 1
         return {"approved": True}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"approved": True}
+
 
 class _Planner:
     def required_capabilities(self, goal_description):
@@ -242,7 +248,9 @@ def test_pending_creation_failure_fails_closed_without_orphan_wait(
     task = engine.execute_goal("approval persistence fails")
 
     assert task.status is TaskStatus.FAILED
-    assert task.steps[0].status.value == "failed"
+    # Canonical outcome (Round 2.2): nothing was decided and nothing ran, so
+    # the step is NOT_RUN - never an execution failure, never a denial.
+    assert task.steps[0].status.value == "not_run"
     assert "approval persistence failed" in (task.error or "")
     assert storage.list_requests() == []
     assert capability.calls == 0

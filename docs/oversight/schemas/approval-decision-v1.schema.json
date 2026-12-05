@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/approval-decision-v1.json",
+  "title": "Arion approval decision (v1)",
+  "description": "The payload a human submits to approve, deny or revoke one approval request. The fingerprint digest of the brief the human saw is mandatory: a decision that does not echo it is rejected. There is no field for modifying the request, extending it, or approving a class of future actions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["outcome", "fingerprint_digest"],
+  "properties": {
+    "outcome": {
+      "enum": ["approved", "denied", "revoked"],
+      "description": "'revoked' is valid only for an APPROVED, unconsumed request."
+    },
+    "fingerprint_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Digest printed in the brief. The server recomputes the live digest and rejects a mismatch with 409 brief_stale."
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Optional bounded free text, stored verbatim as decision_reason and never interpreted. Required when the policy lists this outcome in approvals.reason_required_on."
+    },
+    "channel": {
+      "enum": ["cli", "api", "ui"],
+      "description": "Recorded for provenance. The authenticated principal always comes from the credential, never from this field."
+    }
+  }
+}

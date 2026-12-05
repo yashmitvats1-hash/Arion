@@ -88,6 +88,12 @@ def test_crash_mid_execution_recovers(db_path, sandbox, fresh_engine):
                 raise SimulatedProcessCrash()  # simulates process death mid-step
             return {"content": "recovered", "path": params.get("path")}
 
+        def observe_read(self, action, params, reported):
+            """Separate, read-only re-observation (Round 2.2): the engine never
+            accepts a read's own report as evidence; this re-derives the
+            observation for the requested resource and compares it."""
+            return reported == {"content": "recovered", "path": params.get("path")}
+
     storage_a = SQLiteStorage(db_path)
     reg = CapabilityRegistry()
     reg.register(CrashOnceCapability())

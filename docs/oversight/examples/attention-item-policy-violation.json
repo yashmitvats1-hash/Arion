@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "item_id": "att_0f1e2d3c4b5a",
+  "kind": "policy_violation",
+  "severity": "attention",
+  "status": "open",
+  "title": "An action outside the boundary was refused",
+  "summary": "filesystem.write/write on archive/old.md was denied by the filesystem:path boundary. The plan asked for a path outside drafts/, notes/ and reports/.",
+  "facts": [
+    "rule 6 (boundary), policy owner-writing v1",
+    "resource archive/old.md, fingerprint 8b25ed6f9f7fda8d191149e681da18e22c58f017ecd076f7d3f95d02115f0b89",
+    "occurrence 1 of this request in this goal"
+  ],
+  "effect": "Nothing executed. The step failed; the goal replans without it.",
+  "required_action": "None is required. If the path should be writable, change the policy: arion policy diff <file>.",
+  "evidence_event_ids": [
+    "evt_1d2e3f4a5b6c"
+  ],
+  "goal_id": "goal_07640f04f471",
+  "task_id": "task_dbce6327f5d4",
+  "step_index": 1,
+  "approval_id": null,
+  "created_at": "2026-12-03T16:58:02.450000+00:00",
+  "first_seen_at": "2026-12-03T16:58:02.450000+00:00",
+  "last_seen_at": "2026-12-03T16:58:02.450000+00:00",
+  "expires_at": null,
+  "occurrences": 1,
+  "dedupe_key": "sha256:c31abfc89d629734f742949477f1636a02cce0f0412b399f03a1b4ec14ac6626",
+  "pauses_goal": false,
+  "acknowledged_by": null,
+  "acknowledged_at": null,
+  "resolved_at": null,
+  "resolution_reason": null,
+  "escalated_at": null,
+  "escalation_level": 0,
+  "channel_deliveries": [
+    {
+      "channel": "inbox",
+      "status": "delivered",
+      "attempts": 1,
+      "last_attempt_at": "2026-12-03T16:58:02.460000+00:00",
+      "delivered_at": "2026-12-03T16:58:02.460000+00:00",
+      "delivery_id": null,
+      "error": null
+    }
+  ],
+  "policy_version": 1
+}

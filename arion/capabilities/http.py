@@ -9,6 +9,9 @@ Security model (network access is NOT arbitrary):
   It enforces its own containment: only http(s), no credentials, bounded
   response size, bounded timeout, and REDIRECTS can never escape the
   configured origin (or the initial request's origin when no allowlist is set).
+- A redirect hop is a NEW resource the policy never saw, so the orchestrator
+  binds a per-hop authorizer for the invocation (F08); a hop the policy's
+  'url' boundary rejects is never fetched.
 
 No POST/PUT/DELETE, no shell, no arbitrary networking: the transport is
 injected (tests use a fake; the stdlib transport is the production default).
@@ -22,6 +25,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol
 from urllib.parse import urljoin, urlsplit
 
+from arion.capabilities.redirects import current_redirect_authorizer
 from arion.capabilities.registry import ActionSpec, CapabilityError
 from arion.resource_identifiers import present_resource
 
@@ -205,7 +209,11 @@ class HttpGetCapability:
             resource_kind="url",
             resource_param="url",
             param_schema={"url": {"type": "string", "required": True}},
-            default_verification={"policy": "schema_keys", "args": {"keys": ["status", "body"]}},
+            # F04: a GET is successful only when the server answered with a
+            # 2xx status.  This is a SEMANTIC default, so the registry rule in
+            # resolve_verification_policy keeps a plan from weakening it to a
+            # shape-only policy.
+            default_verification={"policy": "http_status_ok", "args": {"min": 200, "max": 299}},
         ),
     ]
 
@@ -242,6 +250,15 @@ class HttpGetCapability:
                     raise CapabilityError(
                         f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"
                     )
+                # F08: the capability's own containment is NOT the policy.
+                # Every hop must also satisfy the authorization layer's 'url'
+                # boundary, or it is never fetched.
+                authorizer = current_redirect_authorizer()
+                if authorizer is not None and not authorizer(url, target):
+                    raise CapabilityError(
+                        "redirect target rejected by the policy url boundary: "
+                        f"{target!r} (initial {initial_origin!r})"
+                    )
                 current = target
                 continue
             break
@@ -257,6 +274,11 @@ class HttpGetCapability:
             "url": url_presentation.display,
             "url_fingerprint": url_presentation.fingerprint,
             "url_redacted": url_presentation.redacted,
+            # The URL this call was ASKED for, as a correlation fingerprint
+            # only (never the exact value, which may carry a query string).
+            # `url` above is the FINAL URL after redirects; the engine binds
+            # verification evidence to the REQUESTED target through this.
+            "requested_url_fingerprint": present_resource("url", url).fingerprint,
             "status": resp.status,
             "headers": _retained_response_headers(resp.headers),
             "body": resp.body,

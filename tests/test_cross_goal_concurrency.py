@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import threading
 import time
+from pathlib import Path
 
 import pytest
 
@@ -49,7 +50,13 @@ FS = "filesystem:path"
 
 
 class SlowReadCapability:
-    """Read-only capability with sleep + concurrency tracking."""
+    """Read-only capability with sleep + concurrency tracking.
+
+    It really reads the requested file from its sandbox root (Round 2.2):
+    the engine verifies a read by tying the observation to the resource it
+    reads back itself, so a capability that reports content it never read is
+    UNVERIFIABLE, never a success.
+    """
 
     name = "filesystem.read"
     description = "slow read"
@@ -60,7 +67,8 @@ class SlowReadCapability:
                   param_schema={"path": {"type": "string", "required": True}},
                   default_verification={"policy": "schema_keys", "args": {"keys": ["content"]}})]
 
-    def __init__(self, sleep=0.2, barrier=None):
+    def __init__(self, sandbox_root, sleep=0.2, barrier=None):
+        self.sandbox_root = Path(sandbox_root).resolve()
         self.sleep = sleep
         self.barrier = barrier
         self.active = 0
@@ -80,7 +88,10 @@ class SlowReadCapability:
         finally:
             with self.lock:
                 self.active -= 1
-        return {"content": f"read {params.get('path')}", "size": 1}
+        rel = params["path"]
+        data = (self.sandbox_root / rel).read_bytes()
+        return {"path": rel, "size": len(data), "truncated": False,
+                "content": data.decode("utf-8")}
 
 
 class SlowWriteCapability(FilesystemWriteCapability):
@@ -153,6 +164,8 @@ def _sandbox(tmp_path):
     sb.mkdir(parents=True, exist_ok=True)
     (sb / "a.txt").write_text("a", encoding="utf-8")
     (sb / "b.txt").write_text("b", encoding="utf-8")
+    for i in range(8):  # the "many reads" tests read f0.txt .. f7.txt
+        (sb / f"f{i}.txt").write_text(f"f{i}", encoding="utf-8")
     return sb
 
 
@@ -218,24 +231,28 @@ def _task_for(env, goal_id):
 
 def test_two_goals_execute_concurrently(tmp_path):
     barrier = threading.Barrier(2)
-    read_cap = SlowReadCapability(sleep=0.2, barrier=barrier)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.2, barrier=barrier)
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                max_concurrency=2, read_cap=read_cap)
     g1 = _submit(env, "goal one")
     g2 = _submit(env, "goal two")
-    t0 = time.monotonic()
     results = env.engine.run_goals([g1, g2])
-    elapsed = time.monotonic() - t0
     assert results[g1].status == GoalStatus.COMPLETED
     assert results[g2].status == GoalStatus.COMPLETED
+    # Concurrency is proven by EVIDENCE, not by a stopwatch (issue #22, item 6).
+    # The 2-party barrier releases only when both reads are inside execute()
+    # at the same moment; a serialized run breaks it (5 s timeout) and the step
+    # fails, so the COMPLETED assertions above already require real overlap.
+    # max_active records the observed overlap directly.  The previous
+    # `elapsed < 0.45` wall-clock threshold was redundant and flaked under
+    # load (observed 0.528 s with overlap still proven).
     assert read_cap.max_active >= 2  # both read steps overlapped
-    assert elapsed < 0.45, f"elapsed {elapsed} not materially below serial"
     env.engine.storage.close()
 
 
 def test_global_max_concurrency_never_exceeded(tmp_path):
     """3 goals x 2 reads with max_concurrency=2: at most 2 in execute() ever."""
-    read_cap = SlowReadCapability(sleep=0.15)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.15)
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt"), _read_step("b.txt")]),
                max_concurrency=2, read_cap=read_cap)
     gids = [_submit(env, f"goal {i}") for i in range(3)]
@@ -248,7 +265,7 @@ def test_global_max_concurrency_never_exceeded(tmp_path):
 def test_goal_cannot_consume_unlimited_capacity(tmp_path):
     """Goal A has 6 runnable reads, goal B has 1; with fair round-robin
     admission, B's step starts within the first two starts (no starvation)."""
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.05)
     env = _env(tmp_path, TwoStepPlanner(
         lambda d: ([_read_step(f"f{i}.txt") for i in range(6)]
                    if "many" in d else [_read_step("b.txt")])),
@@ -319,7 +336,7 @@ def test_single_task_through_shared_scheduler_matches_adr024(tmp_path):
     assert env1.storage.load_task(task1.id).status == TaskStatus.COMPLETED
     env1.engine.storage.close()
 
-    read_cap = SlowReadCapability(sleep=0.15)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.15)
     env2 = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt"), _read_step("b.txt")]),
                 max_concurrency=2, read_cap=read_cap, db_name="x2.db")
     g2 = _submit(env2, "parallel")
@@ -333,7 +350,7 @@ def test_single_task_through_shared_scheduler_matches_adr024(tmp_path):
 def test_worker_count_is_bounded_under_shared_scheduler(tmp_path):
     """The shared scheduler never spawns more worker threads than
     max_concurrency regardless of how many tasks are active."""
-    read_cap = SlowReadCapability(sleep=0.1)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.1)
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                max_concurrency=2, read_cap=read_cap)
     gids = [_submit(env, f"goal {i}") for i in range(4)]
@@ -520,7 +537,7 @@ def test_scheduler_availability_never_bypasses_lock_queue(tmp_path):
 def test_registry_rows_reflect_shared_worker_lifecycle(tmp_path):
     """While two goals run concurrently, the durable registry shows terminal
     rows afterwards - one COMPLETED row per dispatched step, no RUNNING."""
-    read_cap = SlowReadCapability(sleep=0.15)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.15)
     env = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                max_concurrency=2, read_cap=read_cap)
     g1 = _submit(env, "goal one")
@@ -540,7 +557,7 @@ def test_registry_rows_reflect_shared_worker_lifecycle(tmp_path):
 def test_fair_round_robin_bounded_window(tmp_path):
     """Goal A submits many runnable steps; goal B submits one. B receives a
     worker within the first round (bounded scheduling window)."""
-    read_cap = SlowReadCapability(sleep=0.03)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.03)
     env = _env(tmp_path, TwoStepPlanner(
         lambda d: ([_read_step(f"f{i}.txt") for i in range(8)]
                    if "many" in d else [_read_step("b.txt")])),

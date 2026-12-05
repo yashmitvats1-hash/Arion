@@ -8,6 +8,7 @@ a detached, canonical, finite JSON object rather than capability-owned state.
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Mapping
 from typing import Any
 
@@ -23,17 +24,33 @@ class ObservationContractError(CapabilityError):
     """A successful capability returned an invalid durable observation."""
 
 
-def _validate_mapping_keys(value: Any, path: str = "observation") -> None:
+def _validate_structure(value: Any, path: str = "observation") -> None:
+    """Reject structure the durable contract cannot represent (ADR-035).
+
+    Two refusals, one traversal:
+
+    - a non-string mapping key at any level;
+    - a NON-FINITE float at any level (issue #22 F12).  ``json.dumps`` accepts
+      NaN/Infinity by default and emits the non-standard tokens ``NaN`` /
+      ``Infinity`` / ``-Infinity``, which ``json.loads`` reads straight back:
+      an observation the contract calls "finite JSON" persisted a NaN that
+      every ``==`` comparison then reports as unequal to itself.
+    """
     if isinstance(value, Mapping):
         for key, nested in value.items():
             if not isinstance(key, str):
                 raise ObservationContractError(
                     f"{path} must use string keys at every mapping level"
                 )
-            _validate_mapping_keys(nested, f"{path}.{key}")
+            _validate_structure(nested, f"{path}.{key}")
     elif isinstance(value, (list, tuple)):
         for index, nested in enumerate(value):
-            _validate_mapping_keys(nested, f"{path}[{index}]")
+            _validate_structure(nested, f"{path}[{index}]")
+    elif isinstance(value, float) and not math.isfinite(value):
+        raise ObservationContractError(
+            f"{path} must be a finite number: NaN and Infinity are not "
+            f"representable in the durable observation contract"
+        )
 
 
 def normalize_observation(
@@ -46,13 +63,16 @@ def normalize_observation(
     JSON encoding followed by decoding provides the same canonical container
     types that a SQLite restart would return (for example tuples become lists)
     and detaches all nested mutable values from the capability implementation.
+
+    The result is FINITE JSON: a non-finite float anywhere in the observation
+    is refused, never coerced and never persisted (issue #22 F12).
     """
     if not isinstance(value, Mapping):
         raise ObservationContractError(
             "capability observation must be a mapping/JSON object"
         )
     try:
-        _validate_mapping_keys(value)
+        _validate_structure(value)
     except RecursionError as exc:
         raise ObservationContractError(
             "capability observation must be acyclic and JSON serializable"
@@ -61,10 +81,13 @@ def normalize_observation(
     if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
         raise ValueError("max_bytes must be a positive integer")
     try:
-        encoded = json.dumps(dict(value))
+        # allow_nan=False is the second layer behind _validate_structure: even
+        # if a non-finite float reached the encoder by a path the traversal
+        # does not see, it is refused rather than emitted as NaN/Infinity.
+        encoded = json.dumps(dict(value), allow_nan=False)
     except (TypeError, ValueError, OverflowError, RecursionError) as exc:
         raise ObservationContractError(
-            f"capability observation must be JSON serializable: {exc}"
+            f"capability observation must be finite JSON serializable: {exc}"
         ) from exc
     size = len(encoded.encode("utf-8"))
     if size > limit:

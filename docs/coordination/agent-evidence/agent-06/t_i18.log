@@ -1,0 +1,3 @@
+............s...........                                                 [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)

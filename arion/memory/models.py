@@ -21,6 +21,12 @@ from arion.state.models import new_id, utcnow
 
 # Outcome vocabulary for episodes.
 EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered")
+# Failure categories that mean "the planned work did not happen / was never
+# established" - NOT "the resource was tried and failed". A step that was
+# skipped (memory guidance avoided it) or that reported success with no
+# verification policy proves nothing about the resource, so an episode made
+# only of these can never be a success and must never teach `avoid`/`prefer`.
+NON_EXECUTION_FAILURE_CATEGORIES = ("skipped_work", "unverified")
 # Learning lifecycle states (ADR-013 addendum): recorded -> reflected ->
 # consolidated. "recorded" is the retryable state (a crash mid-learning
 # leaves the episode recorded; the catch-up pass resumes from there).

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "policy_id": "owner-workflow",
+  "description": "A3: multi-step goals with plan review, budgets and narrow grants. Grants may only remove the approval prompt for mutating actions inside drafts/ and are suspended by any uncertainty signal. A human liveness lease is configured so that autonomy pauses if the owner stops checking in.",
+  "principal": {
+    "owner": "user:owner",
+    "agents": ["agent:arion"],
+    "require_human_principal_for_consequences": true
+  },
+  "autonomy": {
+    "level": "A3",
+    "execution_mode": "execute"
+  },
+  "ceiling": {
+    "classes": {
+      "side_effects_allow": ["none", "read_only", "mutating", "irreversible"],
+      "risk_allow": ["none", "low", "medium", "high"],
+      "egress_allow": ["none", "metadata", "content"]
+    },
+    "scopes": {
+      "allow": ["filesystem:read", "git:read", "filesystem:write", "http:get"],
+      "deny": []
+    },
+    "risk": {
+      "approve": ["medium", "high"],
+      "deny": []
+    },
+    "side_effects": {
+      "approve": ["mutating", "irreversible"],
+      "deny": []
+    },
+    "egress": {
+      "approve": ["metadata", "content"],
+      "first_use_approval": true
+    },
+    "boundaries": {
+      "filesystem:path": {
+        "kind": "path_prefix",
+        "allowed_prefixes": ["drafts/", "notes/", "reports/"]
+      },
+      "url": {
+        "kind": "url_origin",
+        "allowed_origins": ["https://api.example.com"]
+      }
+    },
+    "sensitive": {
+      "filesystem:path": [
+        ".env",
+        ".env.*",
+        "**/.ssh/**",
+        "**/secrets/**",
+        "**/*.pem",
+        "**/*.key",
+        "**/.git/**"
+      ]
+    }
+  },
+  "approvals": {
+    "ttl_seconds": 1800,
+    "approved_grace_seconds": 7200,
+    "max_pending": 50,
+    "max_requests_per_goal_per_hour": 40,
+    "decision_actor_kinds": ["user"],
+    "forbid_self_approval": true,
+    "require_fingerprint_echo": true,
+    "reason_required_on": ["deny", "revoke"]
+  },
+  "grants": {
+    "enabled": true,
+    "max_ttl_seconds": 28800,
+    "max_uses": 50,
+    "allow_irreversible": false,
+    "suspend_on_uncertainty": true
+  },
+  "budgets": {
+    "mutations_per_hour": { "soft": 30, "hard": 60 },
+    "bytes_written_per_day": { "soft": 10485760, "hard": 52428800 },
+    "network_requests_per_hour": { "soft": 60, "hard": 240 }
+  },
+  "controls": {
+    "emergency_sentinel_path": "arion_data/HALT",
+    "control_poll_interval_ms": 500,
+    "fail_closed_on_control_read_error": true,
+    "human_liveness_lease_seconds": 14400
+  },
+  "uncertainty": {
+    "suspend_grants": true,
+    "force_approval_for_mutations": true,
+    "block_completion_on_shape_only": true,
+    "world_staleness_seconds": 1800
+  },
+  "denial_memory": {
+    "scope": "installation",
+    "cooldown_seconds": 604800
+  },
+  "notifications": {
+    "read_only_severity": "digest",
+    "mutating_severity": "attention",
+    "irreversible_severity": "urgent",
+    "attention_escalation_seconds": 900,
+    "unacknowledged_attention_pauses_goal": true,
+    "digest_interval_seconds": 1800
+  }
+}

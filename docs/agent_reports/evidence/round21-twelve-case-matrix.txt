@@ -1,0 +1,50 @@
+Round 2.1 (Agent 1) - twelve-case outcome matrix: verbatim output
+Branch arena/851b650e-arion; Python: Python 3.11.2; pytest: pytest 9.2.0
+Command: .venv/bin/python -m pytest tests/test_round21_outcome_truth.py -ra -p no:cacheprovider
+
+=== 1. default run (strict xfail gates = confirmed defects) ===
+.....x.....x....xxx.......xx.x..                                         [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing - R21-C03-optional-step
+XFAIL tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision - R21-C05-permission-belief-from-non-authorization-failure
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off - R21-C07-structural-verification-is-not-outcome-verification
+XFAIL tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance - R21-C11-legacy-poisoned-episode
+XFAIL tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy - R21-C11-poisoned-belief
+XFAIL tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid - R21-C12-stale-avoid-not-corrected
+24 passed, 8 xfailed in 3.45s
+
+=== 2. same file with --runxfail: why each gate fails today ===
+E       TypeError: PlanStep.__init__() got an unexpected keyword argument 'optional'
+E           AssertionError: assert not [Belief(belief_id='belief_e3399f57ed37', category='semantic', statement='probe.raising/get on None is not permitted by...n=1, superseded_at=None, created_at='2026-12-04T03:53:48.829895+00:00', updated_at='2026-12-04T03:53:48.831221+00:00')]
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_c1f6e6f1799c', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-04T03:53:49.277553+00:00', updated_at='2026-12-04T03:53:49.335654+00:00').status
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_60c24f7797c4', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-04T03:53:49.410271+00:00', updated_at='2026-12-04T03:53:49.472492+00:00').status
+E           AssertionError: assert 'completed' != 'completed'
+E            +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E            +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_b341eede0ebb', description='probe the upstream tool', source='cli', status=<GoalStatus.COMPLETED: 'compl... last_replan_reason=None, created_at='2026-12-04T03:53:49.538448+00:00', updated_at='2026-12-04T03:53:49.582676+00:00').status
+E           AssertionError: assert not [MemoryGuidance(guidance_id='guide_79c1a7689847', category='prefer', capability='filesystem.read', action='read', reso...or success', recommendation='', episode_id='ep_a7fe79d58ea1', reflection_id=None, confidence='medium', importance=0.5)]
+E           assert not [Belief(belief_id='belief_6d6104e29bbd', category='semantic', statement="filesystem.read/read on 'notes.txt' is achiev...n=1, superseded_at=None, created_at='2026-12-04T03:53:50.801603+00:00', updated_at='2026-12-04T03:53:50.801754+00:00')]
+E           AssertionError: assert 'blocked' == 'completed'
+E             
+E             - completed
+E             + blocked
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+FAILED tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+FAILED tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+FAILED tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+FAILED tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+FAILED tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+FAILED tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+
+=== 3. case 12 detail: the stale avoid outranks the newer verified prefer ===
+direct task: completed
+episodes in context: [('failed', '03:53:51'), ('completed', '03:53:51')]
+guidance: [('avoid', 'read', 'notes.txt', 0.7, 'b236'), ('prefer', 'read', 'notes.txt', 0.5, '49ca')]
+third goal: blocked [('skipped', "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resource, so substituting other work is not allowed")] [{'type': 'work_skipped', 'plan_version': 1, 'steps': [{'step_index': 0, 'capability': 'filesystem.read', 'action': 'read', 'reason': "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resource, so substituting other work is not allowed"}], 'detail': "1 required step(s) of plan v1 were skipped (memory guidance) and never succeeded; the goal's work was not performed", 'key': 'work_skipped', 'added_at': '2026-12-04T03:53:51.631662+00:00'}]
+events: [('planning.memory.transformation', {'transformed_steps': 1, 'original_steps': 1, 'decisions': [{'step_index': 0, 'category': 'step_skipped', 'capability': 'filesystem.read', 'action': 'read', 'resource': 'notes.txt', 'guidance_id': 'guide_32e4ae15480b', 'episode_id': 'ep_ba5b0e56b236', 'reflection_id': 'refl_634727ce73fd', 'reason': "prior failure (execution): not a file: 'notes.txt'", 'substitution_refused': True}], 'decision_count': 1}), ('step.skipped', {'reason': "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resource, so substituting other work is not allowed", 'guidance': [{'category': 'step_skipped', 'capability': 'filesystem.read', 'action': 'read', 'resource': 'notes.txt', 'guidance_id': 'guide_32e4ae15480b', 'episode_id': 'ep_ba5b0e56b236', 'reflection_id': 'refl_634727ce73fd', 'reason': "prior failure (execution): not a file: 'note

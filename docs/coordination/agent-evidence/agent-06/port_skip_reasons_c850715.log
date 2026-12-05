@@ -1,0 +1,6 @@
+....s.....s................s...........                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+EXIT=0

@@ -1,0 +1,280 @@
+{
+  "approval_id": "approval_ef6ab926b21b",
+  "task_id": "task_dbce6327f5d4",
+  "step_index": 0,
+  "goal_id": "goal_07640f04f471",
+  "capability": "filesystem.write",
+  "action": "write",
+  "scope": "filesystem:write",
+  "risk": "high",
+  "side_effects": "mutating",
+  "resource_kind": "filesystem:path",
+  "resource": "notes/todo.md",
+  "summary": "filesystem.write/write on notes/todo.md (scope=filesystem:write, risk=high)",
+  "status": "pending",
+  "requester_actor": "agent:arion",
+  "actor_chain": [
+    "user:owner",
+    "agent:arion"
+  ],
+  "params_keys": [
+    "content",
+    "overwrite",
+    "path"
+  ],
+  "fingerprint": {
+    "fingerprint_version": 2,
+    "capability": "filesystem.write",
+    "action": "write",
+    "scope": "filesystem:write",
+    "risk": "high",
+    "side_effects": "mutating",
+    "egress": "none",
+    "resource_kind": "filesystem:path",
+    "resource": "notes/todo.md",
+    "resource_fingerprint": "92a2e2fd512128273aa86389e6ab9e06e803cfaba2dfb5f97c6c2d011a182905",
+    "resource_redacted": false,
+    "resources": [
+      {
+        "role": "path",
+        "resource_kind": "filesystem:path",
+        "resource": "notes/todo.md",
+        "resource_fingerprint": "92a2e2fd512128273aa86389e6ab9e06e803cfaba2dfb5f97c6c2d011a182905",
+        "resource_redacted": false
+      }
+    ],
+    "params": {
+      "path": {
+        "type": "string",
+        "digest": "sha256:7ca5c6bfdbf55f0a3487db091c2738b1982b3eca4a20e4328155bff96c1c6c1f"
+      },
+      "content": {
+        "type": "string",
+        "digest": "sha256:226da38bad983a76323d16b0502756b916dbb0a32cd677e2dee1dd14f03c07cd"
+      },
+      "overwrite": {
+        "type": "boolean",
+        "digest": "sha256:d445addeb31e5b6acd5b29589f248603270b45bf236194e4f1a95edc41295aad"
+      }
+    },
+    "unbound_params": [],
+    "payload_digest": "sha256:188237004eeeae4a4e274c4cf97f5ef47a8a7a32c4ad90fb7b2c794943c2912e",
+    "policy_digest": "sha256:9a523266e3177fcb629463b8a0f63bf87938f253b80e8d6899609b258f93ec3d"
+  },
+  "decision_actor": null,
+  "decided_at": null,
+  "expired_at": null,
+  "created_at": "2026-12-03T16:57:24.350062+00:00",
+  "updated_at": "2026-12-03T16:57:24.350068+00:00",
+  "fingerprint_version": 2,
+  "fingerprint_digest": "sha256:e2b6db2678773f7a2c5b581fb5054836db764795515a641ddc58a357d98e25cf",
+  "payload_digest": "sha256:188237004eeeae4a4e274c4cf97f5ef47a8a7a32c4ad90fb7b2c794943c2912e",
+  "payload_manifest": [
+    {
+      "name": "content",
+      "type": "string",
+      "bytes": 16,
+      "digest": "sha256:226da38bad983a76323d16b0502756b916dbb0a32cd677e2dee1dd14f03c07cd",
+      "bound": true,
+      "preview_mode": "prefix",
+      "preview": "ORIGINAL-PAYLOAD"
+    },
+    {
+      "name": "overwrite",
+      "type": "boolean",
+      "bytes": 2,
+      "digest": "sha256:d445addeb31e5b6acd5b29589f248603270b45bf236194e4f1a95edc41295aad",
+      "bound": true,
+      "preview_mode": "full",
+      "preview": "false"
+    },
+    {
+      "name": "path",
+      "type": "string",
+      "bytes": 13,
+      "digest": "sha256:7ca5c6bfdbf55f0a3487db091c2738b1982b3eca4a20e4328155bff96c1c6c1f",
+      "bound": true,
+      "preview_mode": "full",
+      "preview": "notes/todo.md"
+    }
+  ],
+  "resources": [
+    {
+      "role": "path",
+      "resource_kind": "filesystem:path",
+      "resource": "notes/todo.md",
+      "resource_fingerprint": "92a2e2fd512128273aa86389e6ab9e06e803cfaba2dfb5f97c6c2d011a182905",
+      "resource_redacted": false
+    }
+  ],
+  "brief": {
+    "brief_version": 1,
+    "approval_id": "approval_ef6ab926b21b",
+    "generated_at": "2026-12-03T16:57:24+00:00",
+    "expires_at": "2026-12-03T17:12:24.350062+00:00",
+    "fingerprint_version": 2,
+    "fingerprint_digest": "sha256:e2b6db2678773f7a2c5b581fb5054836db764795515a641ddc58a357d98e25cf",
+    "decision": {
+      "options": [
+        "approve",
+        "deny"
+      ],
+      "default_on_timeout": "deny",
+      "echo_required": "fingerprint_digest",
+      "confirm": "none"
+    },
+    "what": {
+      "capability": "filesystem.write",
+      "action": "write",
+      "summary": "Write a file inside the sandbox. One file is created or replaced. Nothing is deleted.",
+      "scope": "filesystem:write",
+      "risk": "high",
+      "side_effects": "mutating",
+      "egress": "none",
+      "reversible": false,
+      "idempotent": false,
+      "retry_safe": false
+    },
+    "resources": [
+      {
+        "role": "path",
+        "resource_kind": "filesystem:path",
+        "display": "notes/todo.md",
+        "fingerprint": "92a2e2fd512128273aa86389e6ab9e06e803cfaba2dfb5f97c6c2d011a182905",
+        "redacted": false,
+        "canonical": "notes/todo.md",
+        "inside_boundary": true,
+        "boundary": "path_prefix drafts/, notes/, reports/",
+        "sensitive": false
+      }
+    ],
+    "payload": {
+      "payload_digest": "sha256:188237004eeeae4a4e274c4cf97f5ef47a8a7a32c4ad90fb7b2c794943c2912e",
+      "params": [
+        {
+          "name": "content",
+          "type": "string",
+          "bytes": 16,
+          "digest": "sha256:226da38bad983a76323d16b0502756b916dbb0a32cd677e2dee1dd14f03c07cd",
+          "bound": true,
+          "security_relevant": false,
+          "preview": {
+            "mode": "prefix",
+            "max_bytes": 256,
+            "text": "ORIGINAL-PAYLOAD"
+          }
+        },
+        {
+          "name": "overwrite",
+          "type": "boolean",
+          "bytes": 2,
+          "digest": "sha256:d445addeb31e5b6acd5b29589f248603270b45bf236194e4f1a95edc41295aad",
+          "bound": true,
+          "security_relevant": true,
+          "preview": {
+            "mode": "full",
+            "max_bytes": 4096,
+            "text": "false"
+          }
+        },
+        {
+          "name": "path",
+          "type": "string",
+          "bytes": 13,
+          "digest": "sha256:7ca5c6bfdbf55f0a3487db091c2738b1982b3eca4a20e4328155bff96c1c6c1f",
+          "bound": true,
+          "security_relevant": false,
+          "preview": {
+            "mode": "full",
+            "max_bytes": 4096,
+            "text": "notes/todo.md"
+          }
+        }
+      ],
+      "unbound_params": []
+    },
+    "why_approval": {
+      "rules": [
+        "rule 11: side_effects \"mutating\" is in ceiling.side_effects.approve",
+        "rule 11: risk \"high\" is in ceiling.risk.approve"
+      ],
+      "policy_id": "owner-writing",
+      "policy_version": 1,
+      "policy_digest": "sha256:9a523266e3177fcb629463b8a0f63bf87938f253b80e8d6899609b258f93ec3d",
+      "budget": {
+        "metric": "mutations_per_hour",
+        "soft": 10,
+        "hard": 30,
+        "current": 0
+      },
+      "sensitive": false,
+      "grant_ineligible": true
+    },
+    "effects": {
+      "on_approve": "Exactly one execution of this action with this exact payload, then verification.",
+      "on_deny": "The step fails durably; the goal replans without it; the denial is remembered for this goal.",
+      "on_timeout": "The request expires; nothing executes; a new request is required.",
+      "on_failure": "No automatic retry; a recovery record blocks the goal until you acknowledge it."
+    },
+    "verification": {
+      "policy": "write_verified",
+      "authority": "registry",
+      "evidence": [
+        "reported size equals the UTF-8 length of the payload"
+      ],
+      "assurance": "outcome"
+    },
+    "context": {
+      "goal": {
+        "goal_id": "goal_07640f04f471",
+        "description": "write notes",
+        "source": "cli"
+      },
+      "task_id": "task_dbce6327f5d4",
+      "step_index": 0,
+      "plan_version": 1,
+      "plan_source": "deterministic",
+      "plan_steps": [
+        {
+          "index": 0,
+          "capability": "filesystem.write",
+          "action": "write",
+          "status": "pending",
+          "requires_approval": true,
+          "is_this_step": true
+        }
+      ],
+      "stated_intent": {
+        "text": "write notes",
+        "author": "planner",
+        "verified": false
+      }
+    },
+    "history": {
+      "prior_decisions": [],
+      "diff_vs_previous": null
+    },
+    "uncertainty": [],
+    "warnings": [
+      "This action is not reversible: Arion cannot restore the previous content of the file.",
+      "If this action fails it is not retried automatically, because it may have partially applied."
+    ]
+  },
+  "brief_digest": "sha256:62c4c1e6ad71764d10a18fc6a5c4bbfbb3a644f13751f0cee2a57bc2b3c76ac5",
+  "expires_at": "2026-12-03T17:12:24.350062+00:00",
+  "policy_version": 1,
+  "policy_digest": "sha256:9a523266e3177fcb629463b8a0f63bf87938f253b80e8d6899609b258f93ec3d",
+  "grant_ineligible": true,
+  "confirm": "none",
+  "decision_channel": null,
+  "decision_reason": null,
+  "decision_fingerprint_digest": null,
+  "consumed_at": null,
+  "consumed_fingerprint_digest": null,
+  "revoked_at": null,
+  "revoked_by": null,
+  "revoke_reason": null,
+  "superseded_by": null,
+  "suspended_by_control": null,
+  "close_reason": null
+}

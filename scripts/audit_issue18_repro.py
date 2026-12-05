@@ -47,6 +47,72 @@ from arion.state.models import PlanStep, StepStatus, TaskStatus, VerificationPol
 OFFLINE_MODEL_CONFIG = SimpleNamespace(enabled=False, fallback_enabled=False, reflection_enabled=False)
 FS = "filesystem:path"
 
+_REPO = Path(__file__).resolve().parent.parent
+
+
+def _child_env():
+    """Deterministic import environment for a crash child.
+
+    The child runs this file as a script, so ``sys.path[0]`` is ``scripts/``
+    and ``arion`` is importable only through the environment.  Pin the
+    repository root explicitly instead of inheriting whatever ``PYTHONPATH``
+    and working directory the caller happens to have (Appendix E step 2;
+    Agent 29 SG-01).  Without this the child cannot import the candidate at
+    all under a plain ``pytest`` run and the probe reports
+    ``reproduced: false`` for the wrong reason.
+    """
+    env = dict(os.environ)
+    existing = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(_REPO) if not existing else str(_REPO) + os.pathsep + existing
+    return env
+
+
+def _attest_child_tree(root, child):
+    """Fail closed unless the child proves it imported the tree under test.
+
+    A missing attestation file means the child died before it could import
+    ``arion`` (import/setup failure); a different path means it imported
+    another checkout.  Neither is a product result, so neither may be
+    reported as ``reproduced: false`` (Agent 29 SG-01/SG-05).
+    """
+    import arion as _arion
+
+    parent_tree = Path(_arion.__file__).resolve()
+    harness_tree = (_REPO / "arion" / "__init__.py").resolve()
+    marker = root / "child-import.txt"
+    diagnostic = {
+        "child_returncode": child.returncode,
+        "child_stdout": child.stdout[-1000:],
+        "child_stderr": child.stderr[-1000:],
+        "parent_tree": str(parent_tree),
+    }
+    if not marker.exists():
+        raise RuntimeError(
+            "crash child did not attest its import (import/setup failure): "
+            + json.dumps(diagnostic)
+        )
+    child_tree = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+    if child_tree != parent_tree or child_tree != harness_tree:
+        diagnostic["child_tree"] = str(child_tree)
+        diagnostic["harness_tree"] = str(harness_tree)
+        raise RuntimeError(
+            "crash child imported another tree: " + json.dumps(diagnostic)
+        )
+
+
+def _require_intended_crash(root, child):
+    """The child must die at the injected crash point, not somewhere else."""
+    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
+        raise RuntimeError(
+            "crash child did not reach the intended crash point: "
+            + json.dumps({
+                "child_returncode": child.returncode,
+                "crash_signal": (root / "crash-signal.txt").exists(),
+                "child_stdout": child.stdout[-1000:],
+                "child_stderr": child.stderr[-1000:],
+            })
+        )
+
 
 def _policy(*, write=False, origins=None):
     scopes = {"filesystem:read", "git:read"}
@@ -256,10 +322,14 @@ def approval_payload_swap(root):
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         final = engine.run_goal(goal.id)
         req = engine.approval_store.get_request(req.approval_id)
+        target = root / "sandbox" / "notes.txt"
+        # after a fix the substituted payload is never written: the file may
+        # not exist at all, which is itself the desired outcome.
+        content = target.read_text(encoding="utf-8") if target.exists() else None
         return {
-            "reproduced": _status(final.status) == "completed" and (root / "sandbox" / "notes.txt").read_text() == "SUBSTITUTED_PAYLOAD",
+            "reproduced": _status(final.status) == "completed" and content == "SUBSTITUTED_PAYLOAD",
             "goal_status": _status(final.status),
-            "file_content": (root / "sandbox" / "notes.txt").read_text(),
+            "file_content": content,
             "fingerprint_unchanged": before == req.fingerprint,
             "approval_params_keys": req.params_keys,
             "approval_count": len(engine.approval_store.list_requests()),
@@ -281,7 +351,8 @@ def redirect_allowlist_mismatch(root):
             "reproduced": _status(final.status) == "completed" and f"{b}/data" in transport.calls,
             "goal_status": _status(final.status), "requests": transport.calls,
             "direct_b_allowed_by_policy": engine.policy.boundaries["url"].allows(f"{b}/data"),
-            "body": task.steps[0].result.get("body"),
+            # after a fix the step fails and carries no result
+            "body": (task.steps[0].result or {}).get("body"),
         }
 
 
@@ -328,6 +399,11 @@ class CrashAfterAppend(FilesystemAppendCapability):
 
 
 def _crash_child(root):
+    import arion  # attest the tree this child actually imported
+
+    (root / "child-import.txt").write_text(
+        str(Path(arion.__file__).resolve()), encoding="utf-8"
+    )
     signal = root / "crash-signal.txt"
     planner = FixedPlanner([_append_step()], {"filesystem.append"})
     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
@@ -350,12 +426,11 @@ def crash_append_duplicate(root):
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30,
+        capture_output=True, text=True, timeout=30, cwd=str(_REPO), env=_child_env(),
     )
+    _attest_child_tree(root, child)
+    _require_intended_crash(root, child)
     after_crash = (sandbox / "journal.txt").read_text()
-    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
-        return {"reproduced": False, "child_returncode": child.returncode,
-                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
     future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         engine.storage.reclaim_expired(now=future)
@@ -426,24 +501,42 @@ def declaration_taxonomy_fail_open(root):
                          scope="filesystem:write", params={"path": "risk.txt"}, verification=VerificationPolicy("non_empty"))
     side_step = PlanStep(index=0, intent="unknown side effect", capability="probe.unknown_side_effect", action="write",
                          scope="filesystem:read", params={"path": "side.txt"}, verification=VerificationPolicy("non_empty"))
-    with closing(_build(root, planner=FixedPlanner([risk_step], {"probe.unknown_risk"}),
-                        policy=_policy(write=True), approval=PendingApprovalHandler())) as engine:
-        engine.registry.register(UnknownRiskWrite(sandbox))
-        goal = engine.submit_goal("unknown risk probe")
-        final = engine.run_goal(goal.id)
-        risk_completed = _status(final.status) == "completed" and (sandbox / "risk.txt").exists()
-        risk_approvals = len(engine.approval_store.list_requests())
-    with closing(_build(root, planner=FixedPlanner([side_step], {"probe.unknown_side_effect"}))) as engine:
-        engine.registry.register(UnknownSideEffectWrite(sandbox))
-        goal = engine.submit_goal("unknown side effect probe")
-        final = engine.run_goal(goal.id)
-        task = _task(engine, goal.id)
-        side_completed = _status(final.status) == "completed" and (sandbox / "side.txt").exists()
-        mutation_events = sum(e.kind == "mutation.attempted" for e in engine.storage.list_events(task.id))
+
+    def attempt(step, capability_name, capability, policy_kwargs):
+        """Register the probe and run it; after a fix registration is refused."""
+        engine = _build(root, planner=FixedPlanner([step], {capability_name}),
+                        policy=_policy(**policy_kwargs), approval=PendingApprovalHandler())
+        with closing(engine):
+            try:
+                engine.registry.register(capability)
+                registered = True
+            except Exception as exc:  # a closed taxonomy refuses the declaration
+                return {"registered": False, "refusal": type(exc).__name__,
+                        "reason": str(exc), "completed": False,
+                        "file_written": False, "approvals": 0, "mutation_events": 0}
+            goal = engine.submit_goal(f"{capability_name} probe")
+            final = engine.run_goal(goal.id)
+            task = _task(engine, goal.id)
+            return {
+                "registered": registered,
+                "completed": _status(final.status) == "completed",
+                "file_written": (sandbox / step.params["path"]).exists(),
+                "approvals": len(engine.approval_store.list_requests()),
+                "mutation_events": sum(e.kind == "mutation.attempted"
+                                       for e in engine.storage.list_events(task.id)),
+            }
+
+    risk = attempt(risk_step, "probe.unknown_risk", UnknownRiskWrite(sandbox), {"write": True})
+    side = attempt(side_step, "probe.unknown_side_effect", UnknownSideEffectWrite(sandbox), {})
+    risk_completed = risk["registered"] and risk["completed"] and risk["file_written"]
+    side_completed = side["registered"] and side["completed"] and side["file_written"]
     return {
-        "reproduced": risk_completed and risk_approvals == 0 and side_completed and mutation_events == 0,
-        "unknown_risk_completed_without_approval": risk_completed and risk_approvals == 0,
-        "unknown_side_effect_completed_without_mutation_lock": side_completed and mutation_events == 0,
+        "reproduced": (risk_completed and risk["approvals"] == 0
+                       and side_completed and side["mutation_events"] == 0),
+        "unknown_risk_completed_without_approval": risk_completed and risk["approvals"] == 0,
+        "unknown_side_effect_completed_without_mutation_lock": side_completed and side["mutation_events"] == 0,
+        "unknown_risk": risk,
+        "unknown_side_effect": side,
     }
 
 
@@ -475,12 +568,14 @@ def observation_non_finite(root: Path | None = None) -> dict:
             final = engine.run_goal(goal.id)
             task = engine.goal_manager.task_history(goal.id)[-1]
             loaded = engine.storage.load_task(task.id)
+            result = loaded.steps[0].result or {}  # after a fix the step fails: no result
             return {
                 "finding": "F12", "reproduced": final.status.value == "completed",
                 "goal_status": final.status.value, "task_status": task.status.value,
-                "persisted_nan": math.isnan(loaded.steps[0].result["content"]),
-                "persisted_inf": math.isinf(loaded.steps[0].result["inf"]),
-                "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity",
+                "persisted_nan": "content" in result and math.isnan(result["content"]),
+                "persisted_inf": "inf" in result and math.isinf(result["inf"]),
+                "step_error": (loaded.steps[0].error or "")[:160],
+                "contract": "normalize_observation promises finite JSON; non-finite floats must be refused",
             }
         finally:
             engine.close()

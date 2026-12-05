@@ -16,6 +16,7 @@
 
 import threading
 import time
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -46,7 +47,13 @@ FS = "filesystem:path"
 
 
 class SlowReadCapability:
-    """Read-only capability whose execute sleeps (deterministic barrier)."""
+    """Read-only capability whose execute sleeps (deterministic barrier).
+
+    It really reads the requested file from its sandbox root. Under the
+    canonical outcome contract (Round 2.2) a read is verified by tying the
+    observation to the resource the engine reads back itself; a capability
+    that reports content it never read is UNVERIFIABLE, never a success.
+    """
 
     name = "filesystem.read"
     description = "slow read"
@@ -57,7 +64,8 @@ class SlowReadCapability:
                   param_schema={"path": {"type": "string", "required": True}},
                   default_verification={"policy": "schema_keys", "args": {"keys": ["content"]}})]
 
-    def __init__(self, sleep=0.3, barrier=None):
+    def __init__(self, sandbox_root, sleep=0.3, barrier=None):
+        self.sandbox_root = Path(sandbox_root).resolve()
         self.sleep = sleep
         self.barrier = barrier
         self.active = 0
@@ -77,7 +85,10 @@ class SlowReadCapability:
         finally:
             with self.lock:
                 self.active -= 1
-        return {"content": f"read {params.get('path')}", "size": 1}
+        rel = params["path"]
+        data = (self.sandbox_root / rel).read_bytes()
+        return {"path": rel, "size": len(data), "truncated": False,
+                "content": data.decode("utf-8")}
 
 
 class SlowWriteCapability(FilesystemWriteCapability):
@@ -173,6 +184,8 @@ def _sandbox(tmp_path):
     sb.mkdir(parents=True, exist_ok=True)
     (sb / "a.txt").write_text("a", encoding="utf-8")
     (sb / "b.txt").write_text("b", encoding="utf-8")
+    (sb / "c.txt").write_text("c", encoding="utf-8")
+    (sb / "d.txt").write_text("d", encoding="utf-8")
     return sb
 
 
@@ -196,7 +209,7 @@ def _approve_all(engine, gid):
 def test_two_independent_reads_execute_concurrently(tmp_path):
     sb = _sandbox(tmp_path)
     barrier = threading.Barrier(2)
-    read_cap = SlowReadCapability(sleep=0.2, barrier=barrier)
+    read_cap = SlowReadCapability(sb, sleep=0.2, barrier=barrier)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -224,7 +237,7 @@ def test_two_independent_reads_execute_concurrently(tmp_path):
 def test_reads_each_authorize_independently(tmp_path):
     """Concurrent reads each run their own permission.checked (no reuse)."""
     sb = _sandbox(tmp_path)
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(sb, sleep=0.05)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -310,7 +323,7 @@ def test_read_write_interaction_same_resource(tmp_path):
     observe pre/post state; correctness is the mutation's (lock-held)."""
     sb = _sandbox(tmp_path)
     write_cap = SlowWriteCapability(sb, sleep=0.1)
-    read_cap = SlowReadCapability(sleep=0.1)
+    read_cap = SlowReadCapability(sb, sleep=0.1)
     planner = TwoStepPlanner([
         ("write a", "filesystem.write", "write", "filesystem:write",
          {"path": "a.txt", "content": "x", "overwrite": True},
@@ -340,7 +353,7 @@ def test_read_write_interaction_same_resource(tmp_path):
 def test_dependency_constraints_authoritative(tmp_path):
     """A step with depends_on=[0] runs only after step 0 succeeded."""
     sb = _sandbox(tmp_path)
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(sb, sleep=0.05)
     order = []
 
     class RecordingRead(SlowReadCapability):
@@ -348,7 +361,7 @@ def test_dependency_constraints_authoritative(tmp_path):
             order.append(params["path"])
             return super().execute(action, params)
 
-    rec = RecordingRead(sleep=0.05)
+    rec = RecordingRead(sb, sleep=0.05)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -374,7 +387,7 @@ def test_blocked_mutation_does_not_stall_ready_read(tmp_path):
     holder.acquire(FS, canonical_resource(FS, "a.txt"), "filesystem.write", "write",
                    "proc-holder", 3600.0, now=None)
     write_cap = SlowWriteCapability(sb, sleep=0.05)
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(sb, sleep=0.05)
     started = []
 
     class MarkerRead(SlowReadCapability):
@@ -382,7 +395,7 @@ def test_blocked_mutation_does_not_stall_ready_read(tmp_path):
             started.append(params["path"])
             return super().execute(action, params)
 
-    mr = MarkerRead(sleep=0.05)
+    mr = MarkerRead(sb, sleep=0.05)
     planner = TwoStepPlanner([
         ("write a", "filesystem.write", "write", "filesystem:write",
          {"path": "a.txt", "content": "x", "overwrite": True},
@@ -412,7 +425,7 @@ def test_blocked_mutation_does_not_stall_ready_read(tmp_path):
 
 def test_max_concurrency_one_sequential(tmp_path):
     sb = _sandbox(tmp_path)
-    read_cap = SlowReadCapability(sleep=0.1)
+    read_cap = SlowReadCapability(sb, sleep=0.1)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -441,7 +454,7 @@ def test_bounded_worker_shutdown_waits_for_active(tmp_path):
     no-op; no worker survives engine shutdown."""
     sb = _sandbox(tmp_path)
     barrier = threading.Barrier(2)
-    read_cap = SlowReadCapability(sleep=0.4, barrier=barrier)
+    read_cap = SlowReadCapability(sb, sleep=0.4, barrier=barrier)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -466,7 +479,7 @@ def test_cancel_queued_work(tmp_path):
     """Work queued but not yet dispatched can be cancelled; cancelled work
     never executes its capability."""
     sb = _sandbox(tmp_path)
-    read_cap = SlowReadCapability(sleep=0.2)
+    read_cap = SlowReadCapability(sb, sleep=0.2)
     planner = TwoStepPlanner([
         ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
          VerificationPolicy("schema_keys", {"keys": ["content"]})),
@@ -534,7 +547,7 @@ def test_restart_while_in_flight_no_duplicate_mutation(tmp_path):
 
 def test_approval_pending_does_not_consume_worker(tmp_path):
     sb = _sandbox(tmp_path)
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(sb, sleep=0.05)
     write_cap = SlowWriteCapability(sb, sleep=0.05)
     planner = TwoStepPlanner([
         ("write a", "filesystem.write", "write", "filesystem:write",

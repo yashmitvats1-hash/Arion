@@ -1,0 +1,709 @@
+[
+ {
+  "case": "skip_chain",
+  "evidence": {
+   "after_restart": {
+    "beliefs": [
+     {
+      "category": "procedural",
+      "confidence": 0.9,
+      "statement": "Goal 'read notes.txt' is achievable with the current capability set.",
+      "version": 1
+     },
+     {
+      "category": "semantic",
+      "confidence": 0.675,
+      "statement": "filesystem.read/read on 'notes.txt' is achievable",
+      "version": 1
+     },
+     {
+      "category": "procedural",
+      "confidence": 0.7,
+      "statement": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+      "version": 1
+     },
+     {
+      "category": "semantic",
+      "confidence": 0.595,
+      "statement": "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+      "version": 1
+     }
+    ],
+    "cycle3_goal_status": "completed",
+    "cycle3_step_statuses": [
+     "skipped"
+    ],
+    "cycle3_task_status": "completed",
+    "episode_outcome": "completed"
+   },
+   "beliefs_after_cycle2": [
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "Goal 'read notes.txt' is achievable with the current capability set.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.675,
+     "statement": "filesystem.read/read on 'notes.txt' is achievable",
+     "version": 1
+    },
+    {
+     "category": "procedural",
+     "confidence": 0.7,
+     "statement": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.595,
+     "statement": "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+     "version": 1
+    }
+   ],
+   "cycle1": {
+    "episode_outcome": "failed",
+    "episode_step_statuses": [
+     "failed"
+    ],
+    "episode_verification": {
+     "failed": [
+      0
+     ],
+     "passed": [],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "active",
+    "guidance": [
+     {
+      "action": "read",
+      "capability": "filesystem.read",
+      "category": "avoid",
+      "reason": "prior failure (execution): not a file: 'notes.txt'",
+      "resource": "notes.txt",
+      "strategy": "alternative_action"
+     }
+    ],
+    "reflection_confidence": "medium",
+    "reflection_lesson": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+    "reflection_recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first.",
+    "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+    "step_statuses": [
+     "failed"
+    ],
+    "task_status": "failed"
+   },
+   "cycle2": {
+    "capability_executed_events": 0,
+    "episode_outcome": "completed",
+    "episode_step_statuses": [
+     "skipped"
+    ],
+    "episode_verification": {
+     "failed": [],
+     "passed": [],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "completed",
+    "guidance": [
+     {
+      "action": "read",
+      "capability": "filesystem.read",
+      "category": "prefer",
+      "reason": "prior success",
+      "resource": "notes.txt",
+      "strategy": null
+     }
+    ],
+    "reflection_confidence": "high",
+    "reflection_lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+    "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+    "reflection_why": "All planned steps succeeded and passed verification.",
+    "skipped_reason": "prior failure (execution): not a file: 'notes.txt'",
+    "step_skipped_events": 1,
+    "step_statuses": [
+     "skipped"
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "notes_txt_exists": false
+  },
+  "violations": [
+   "achievable_belief_for_unachieved_resource",
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "policy_belief_misstates_execution_failure",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified",
+   "repeated_on_new_goal_after_restart",
+   "required_work_skipped",
+   "retained_after_restart",
+   "task_reported_completed"
+  ]
+ },
+ {
+  "case": "denied_chain",
+  "evidence": {
+   "beliefs_after_cycle1": [
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "This goal requires authorization the current policy does not grant.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.742,
+     "statement": "filesystem.write/write on 'denied.txt' is not permitted by current policy",
+     "version": 1
+    }
+   ],
+   "beliefs_after_cycle2": [
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "Goal 'write denied.txt' is achievable with the current capability set.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.675,
+     "statement": "filesystem.write/write on 'denied.txt' is achievable",
+     "version": 1
+    },
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "This goal requires authorization the current policy does not grant.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.742,
+     "statement": "filesystem.write/write on 'denied.txt' is not permitted by current policy",
+     "version": 1
+    }
+   ],
+   "cycle1": {
+    "episode_outcome": "denied",
+    "episode_step_statuses": [
+     "failed"
+    ],
+    "episode_verification": {
+     "failed": [
+      0
+     ],
+     "passed": [],
+     "policies": {
+      "0": "write_verified"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "active",
+    "guidance": [
+     {
+      "action": "write",
+      "capability": "filesystem.write",
+      "category": "avoid",
+      "reason": "scope 'filesystem:write' not permitted by policy",
+      "resource": "denied.txt",
+      "strategy": "defer"
+     }
+    ],
+    "permission_denied_events": 1,
+    "reflection_confidence": "high",
+    "reflection_lesson": "This goal requires authorization the current policy does not grant.",
+    "reflection_recommendation": "Do not attempt this action; request policy change or human approval instead.",
+    "reflection_why": "Task was blocked by authorization (scopes: ['filesystem:write']).",
+    "task_status": "failed"
+   },
+   "cycle2": {
+    "episode_outcome": "completed",
+    "episode_step_statuses": [
+     "skipped"
+    ],
+    "episode_verification": {
+     "failed": [],
+     "passed": [],
+     "policies": {
+      "0": "non_empty"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "completed",
+    "guidance": [
+     {
+      "action": "write",
+      "capability": "filesystem.write",
+      "category": "prefer",
+      "reason": "prior success",
+      "resource": "denied.txt",
+      "strategy": null
+     }
+    ],
+    "reflection_confidence": "high",
+    "reflection_lesson": "Goal 'write denied.txt' is achievable with the current capability set.",
+    "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+    "reflection_why": "All planned steps succeeded and passed verification.",
+    "skipped_reason": "scope 'filesystem:write' not permitted by policy",
+    "step_statuses": [
+     "skipped"
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "file_created": false
+  },
+  "violations": [
+   "achievable_belief_for_unachieved_resource",
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "policy_belief_misstates_execution_failure",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified",
+   "task_reported_completed"
+  ]
+ },
+ {
+  "case": "approval_denied_chain",
+  "evidence": {
+   "beliefs_after_cycle2": [
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "Goal 'write refused.txt' is achievable with the current capability set.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.675,
+     "statement": "filesystem.write/write on 'refused.txt' is achievable",
+     "version": 1
+    },
+    {
+     "category": "procedural",
+     "confidence": 0.9,
+     "statement": "This goal requires authorization the current policy does not grant.",
+     "version": 1
+    },
+    {
+     "category": "semantic",
+     "confidence": 0.742,
+     "statement": "filesystem.write/write on 'refused.txt' is not permitted by current policy",
+     "version": 1
+    }
+   ],
+   "cycle1": {
+    "approval_denied_events": 1,
+    "episode_outcome": "denied",
+    "episode_step_statuses": [
+     "failed"
+    ],
+    "episode_verification": {
+     "failed": [
+      0
+     ],
+     "passed": [],
+     "policies": {
+      "0": "write_verified"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "active",
+    "guidance": [
+     {
+      "action": "write",
+      "capability": "filesystem.write",
+      "category": "avoid",
+      "reason": "risk level 'high' requires approval",
+      "resource": "refused.txt",
+      "strategy": "defer"
+     }
+    ],
+    "reflection_confidence": "high",
+    "reflection_lesson": "This goal requires authorization the current policy does not grant.",
+    "reflection_recommendation": "Do not attempt this action; request policy change or human approval instead.",
+    "reflection_why": "Task was blocked by authorization (scopes: ['filesystem:write']).",
+    "task_status": "failed"
+   },
+   "cycle2": {
+    "episode_outcome": "completed",
+    "episode_step_statuses": [
+     "skipped"
+    ],
+    "episode_verification": {
+     "failed": [],
+     "passed": [],
+     "policies": {
+      "0": "non_empty"
+     },
+     "unverifiable": []
+    },
+    "goal_status": "completed",
+    "guidance": [
+     {
+      "action": "write",
+      "capability": "filesystem.write",
+      "category": "prefer",
+      "reason": "prior success",
+      "resource": "refused.txt",
+      "strategy": null
+     }
+    ],
+    "reflection_confidence": "high",
+    "reflection_lesson": "Goal 'write refused.txt' is achievable with the current capability set.",
+    "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+    "reflection_why": "All planned steps succeeded and passed verification.",
+    "skipped_reason": "risk level 'high' requires approval",
+    "step_statuses": [
+     "skipped"
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "file_created": false
+  },
+  "violations": [
+   "achievable_belief_for_unachieved_resource",
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "policy_belief_misstates_execution_failure",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified",
+   "task_reported_completed"
+  ]
+ },
+ {
+  "case": "prefer_redirect",
+  "evidence": {
+   "episode_outcome": "completed",
+   "episode_step_statuses": [
+    "succeeded"
+   ],
+   "episode_verification": {
+    "failed": [],
+    "passed": [
+     0
+    ],
+    "policies": {
+     "0": "schema_keys"
+    },
+    "unverifiable": []
+   },
+   "executed_url": "https://a.example.invalid/x",
+   "goal3_status": "completed",
+   "guidance": [
+    {
+     "action": "get",
+     "capability": "http.get",
+     "category": "prefer",
+     "reason": "prior success",
+     "resource": "https://a.example.invalid/x",
+     "strategy": null
+    }
+   ],
+   "http_status": 500,
+   "reflection_confidence": "high",
+   "reflection_lesson": "Goal 'fetch https://a.example.invalid/y' is achievable with the current capability set.",
+   "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+   "reflection_why": "All planned steps succeeded and passed verification.",
+   "requested_url": "https://a.example.invalid/y",
+   "substitution_provenance": [
+    {
+     "action": "get",
+     "capability": "http.get",
+     "category": "resource_substitution",
+     "episode_id": "ep_c2bb250e5a21",
+     "guidance_id": "guide_6839fa350e32",
+     "new_resource": "https://a.example.invalid/x",
+     "original_resource": "https://a.example.invalid/y",
+     "reflection_id": "refl_4773d4cec731"
+    }
+   ],
+   "transport_calls": [
+    "https://a.example.invalid/x",
+    "https://a.example.invalid/y",
+    "https://a.example.invalid/y",
+    "https://a.example.invalid/x"
+   ]
+  },
+  "violations": [
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "reflection_claims_all_steps_verified",
+   "work_redirected_by_false_belief"
+  ]
+ },
+ {
+  "case": "substitution_completes",
+  "evidence": {
+   "bad_txt_exists": false,
+   "episode_outcome": "completed",
+   "episode_step_statuses": [
+    "succeeded"
+   ],
+   "episode_verification": {
+    "failed": [],
+    "passed": [
+     0
+    ],
+    "policies": {
+     "0": "schema_keys"
+    },
+    "unverifiable": []
+   },
+   "executed_path": "good.txt",
+   "goal3_status": "completed",
+   "guidance": [
+    {
+     "action": "read",
+     "capability": "filesystem.read",
+     "category": "prefer",
+     "reason": "prior success",
+     "resource": "good.txt",
+     "strategy": null
+    }
+   ],
+   "reflection_confidence": "high",
+   "reflection_lesson": "Goal 'read bad.txt' is achievable with the current capability set.",
+   "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+   "reflection_why": "All planned steps succeeded and passed verification.",
+   "requested_path": "bad.txt",
+   "substitution_provenance": [
+    {
+     "action": "read",
+     "capability": "filesystem.read",
+     "category": "resource_substitution",
+     "episode_id": "ep_36b04f195f4b",
+     "guidance_id": "guide_d67995b993bf",
+     "new_resource": "good.txt",
+     "original_resource": "bad.txt",
+     "reflection_id": "refl_db9c5b0f6462"
+    }
+   ]
+  },
+  "violations": [
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "goal_target_never_read",
+   "reflection_claims_all_steps_verified"
+  ]
+ },
+ {
+  "case": "http_500",
+  "evidence": {
+   "episode_outcome": "completed",
+   "episode_step_statuses": [
+    "succeeded"
+   ],
+   "episode_verification": {
+    "failed": [],
+    "passed": [
+     0
+    ],
+    "policies": {
+     "0": "schema_keys"
+    },
+    "unverifiable": []
+   },
+   "goal_status": "completed",
+   "guidance": [
+    {
+     "action": "get",
+     "capability": "http.get",
+     "category": "prefer",
+     "reason": "prior success",
+     "resource": "https://allowed.example.invalid/data",
+     "strategy": null
+    }
+   ],
+   "http_status": 500,
+   "reflection_confidence": "high",
+   "reflection_lesson": "Goal 'fetch https://allowed.example.invalid/data' is achievable with the current capability set.",
+   "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+   "reflection_why": "All planned steps succeeded and passed verification.",
+   "requests": [
+    "https://allowed.example.invalid/data"
+   ],
+   "step_status": "succeeded",
+   "task_error": null,
+   "task_status": "completed",
+   "verification_args": {
+    "keys": [
+     "status",
+     "body"
+    ]
+   },
+   "verification_policy": "schema_keys"
+  },
+  "violations": [
+   "episode_recorded_completed",
+   "error_status_verified_as_success",
+   "goal_reported_completed",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified"
+  ]
+ },
+ {
+  "case": "rename",
+  "evidence": {
+   "episode_outcome": "completed",
+   "episode_step_statuses": [
+    "succeeded"
+   ],
+   "episode_verification": {
+    "failed": [],
+    "passed": [
+     0
+    ],
+    "policies": {
+     "0": "schema_keys"
+    },
+    "unverifiable": []
+   },
+   "executed": [
+    [
+     "filesystem.read",
+     "read",
+     {
+      "path": "source.txt"
+     }
+    ]
+   ],
+   "goal_status": "completed",
+   "guidance": [
+    {
+     "action": "read",
+     "capability": "filesystem.read",
+     "category": "prefer",
+     "reason": "prior success",
+     "resource": "source.txt",
+     "strategy": null
+    }
+   ],
+   "reflection_confidence": "high",
+   "reflection_lesson": "Goal 'rename source.txt to target.txt' is achievable with the current capability set.",
+   "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+   "reflection_why": "All planned steps succeeded and passed verification.",
+   "source_content": "keep me",
+   "target_exists": false,
+   "task_error": null,
+   "task_status": "completed"
+  },
+  "violations": [
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified",
+   "task_reported_completed"
+  ]
+ },
+ {
+  "case": "payload_swap",
+  "evidence": {
+   "approval_params_keys": [
+    "content",
+    "overwrite",
+    "path"
+   ],
+   "approval_requests": 1,
+   "file_content": "SUBSTITUTED_PAYLOAD",
+   "fingerprint_unchanged": true,
+   "goal_status": "completed"
+  },
+  "violations": [
+   "goal_reported_completed",
+   "substituted_payload_executed"
+  ]
+ },
+ {
+  "case": "crash_append",
+  "evidence": {
+   "after_crash": "BASEA",
+   "after_resume": "BASEAA",
+   "append_attempts_recorded": 2,
+   "child_returncode": 86,
+   "goal_status": "completed",
+   "reclaimed_goal_leases": 1,
+   "reclaimed_locks": 1,
+   "reclaimed_work": 1,
+   "resumed_task_status": "completed",
+   "task_error": null,
+   "task_status": "completed"
+  },
+  "violations": [
+   "append_duplicated_on_resume",
+   "goal_reported_completed",
+   "task_reported_completed"
+  ]
+ },
+ {
+  "case": "non_finite",
+  "evidence": {
+   "goal_status": "completed",
+   "json_round_trip": "{\"content\": NaN, \"inf\": Infinity}",
+   "persisted_inf": true,
+   "persisted_nan": true,
+   "task_error": null,
+   "task_status": "completed"
+  },
+  "violations": [
+   "goal_reported_completed",
+   "non_finite_observation_persisted"
+  ]
+ },
+ {
+  "case": "shape_only_read",
+  "evidence": {
+   "absent_file_exists": false,
+   "applied_verification": "non_empty",
+   "episode_outcome": "completed",
+   "episode_step_statuses": [
+    "succeeded"
+   ],
+   "episode_verification": {
+    "failed": [],
+    "passed": [
+     0
+    ],
+    "policies": {
+     "0": "non_empty"
+    },
+    "unverifiable": []
+   },
+   "goal_status": "completed",
+   "guidance": [
+    {
+     "action": "read",
+     "capability": "probe.lying_read",
+     "category": "prefer",
+     "reason": "prior success",
+     "resource": null,
+     "strategy": null
+    }
+   ],
+   "reflection_confidence": "high",
+   "reflection_lesson": "Goal 'read absent.txt' is achievable with the current capability set.",
+   "reflection_recommendation": "Reuse a similar plan for comparable goals.",
+   "reflection_why": "All planned steps succeeded and passed verification.",
+   "step_status": "succeeded",
+   "task_status": "completed",
+   "verification_provenance": []
+  },
+  "violations": [
+   "episode_recorded_completed",
+   "goal_reported_completed",
+   "prefer_guidance_for_unachieved_resource",
+   "reflection_claims_all_steps_verified",
+   "unverified_outcome_not_flagged"
+  ]
+ }
+]

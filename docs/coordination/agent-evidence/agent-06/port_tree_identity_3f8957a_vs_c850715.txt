@@ -1,0 +1,10 @@
+A	docs/coordination/agent-reports/agent-01-integration-lead-2026-12-05.md
+A	docs/coordination/agent-reports/evidence/agent-01-a3r3-gate-diagnostics-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-audit-asset-deltas-2026-12-05.diff
+A	docs/coordination/agent-reports/evidence/agent-01-branch-dag-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-conflict-matrix-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-f10-false-green-repro-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-generate-dag.py
+A	docs/coordination/agent-reports/evidence/agent-01-pr30-gate-control-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-probe-f10-crash-append.py
+A	docs/coordination/agent-reports/evidence/agent-01-rebase-simulation-2026-12-05.txt

@@ -214,4 +214,4 @@ def test_http_get_action_spec_metadata():
     assert spec.resource_kind == "url" and spec.resource_param == "url"
     assert spec.side_effects == "read_only" and spec.risk == "low"
     assert spec.param_schema["url"]["required"] is True
-    assert spec.default_verification == {"policy": "schema_keys", "args": {"keys": ["status", "body"]}}
+    assert spec.default_verification == {"policy": "http_status_ok", "args": {"min": 200, "max": 299}}

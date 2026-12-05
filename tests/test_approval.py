@@ -6,6 +6,8 @@ any GUI. The ApprovalHandler protocol is the seam a future approval interface
 implements.
 """
 
+from pathlib import Path
+
 from arion.capabilities.registry import ActionSpec, CapabilityRegistry
 from arion.intelligence.planner import DeterministicPlanner
 from arion.intelligence.router import DeterministicRouter
@@ -23,7 +25,12 @@ from arion.state.store import SQLiteStorage
 
 
 class MediumRiskCapability:
-    """An action that requires approval under the default policy (risk=medium)."""
+    """An action that requires approval under the default policy (risk=medium).
+
+    It really writes the planned bytes to a file in its sandbox root, so the
+    engine can read the resource back and verify the mutation independently
+    (Round 2.2): the executor's own report is never evidence for a mutation.
+    """
 
     name = "medium.tool"
     description = "a medium-risk action"
@@ -33,14 +40,33 @@ class MediumRiskCapability:
                    idempotent=False, retry_safe=False)
     ]
 
+    def __init__(self, sandbox_root):
+        self.sandbox_root = Path(sandbox_root).resolve()
+        self.sandbox_root.mkdir(parents=True, exist_ok=True)
+
     def execute(self, action, params):
+        (self.sandbox_root / "applied.txt").write_text(
+            params.get("content", ""), encoding="utf-8")
         return {"content": "medium done", "path": params.get("path")}
+
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The action declares no resource, so its effect is not "bytes at a
+        path" the engine could read back itself; it asks for this observation
+        instead. The executor's own return value is never evidence.
+        """
+        try:
+            applied = (self.sandbox_root / "applied.txt").read_text(encoding="utf-8")
+        except OSError:
+            return None
+        return applied == params.get("content", "")
 
 
 def _build_engine(db_path, approval_handler=None):
     storage = SQLiteStorage(db_path)
     registry = CapabilityRegistry()
-    registry.register(MediumRiskCapability())
+    registry.register(MediumRiskCapability(Path(db_path).parent / "medium-sandbox"))
     policy = ResourcePolicy(allowed_scopes={"medium:run"})  # default: medium -> REQUIRE_APPROVAL
     return ArionEngine(
         storage=storage,
@@ -55,7 +81,7 @@ def _build_engine(db_path, approval_handler=None):
 
 def _step():
     return PlanStep(index=0, intent="run medium", capability="medium.tool", action="run",
-                    scope="medium:run", params={"path": "x"},
+                    scope="medium:run", params={"path": "x", "content": "medium done"},
                     verification=VerificationPolicy("non_empty"))
 
 

@@ -1,0 +1,363 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/autonomy-policy-v1.json",
+  "title": "Arion autonomy policy (v1)",
+  "description": "Human-owned ceiling for what Arion may ever do, which classes need approval, what is sensitive, and what obligations attach. Loaded fail-closed; unknown properties are errors. The autonomy level is a preset: every explicit ceiling list must be a subset of the preset ceiling.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "policy_id",
+    "principal",
+    "autonomy",
+    "ceiling",
+    "approvals",
+    "grants",
+    "budgets",
+    "controls",
+    "uncertainty",
+    "denial_memory",
+    "notifications"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Format version of this document. A loader that does not know the version must refuse the file."
+    },
+    "policy_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$",
+      "description": "Stable name of this policy. The monotonic policy_version and the policy_digest are assigned by the control store on apply and are never authored here."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Human note. Comments live here because JSON has none."
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "agents", "require_human_principal_for_consequences"],
+      "properties": {
+        "owner": {
+          "type": "string",
+          "pattern": "^user:[A-Za-z0-9._-]{1,63}$",
+          "description": "The human who owns this installation. Must be a user principal."
+        },
+        "agents": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^agent:[A-Za-z0-9._-]{1,63}$" },
+          "description": "Agent identities allowed to act on the owner's behalf."
+        },
+        "require_human_principal_for_consequences": {
+          "const": true,
+          "description": "Invariant P3: mutating, irreversible and egress actions are denied unless a user principal is in the actor chain."
+        }
+      }
+    },
+    "autonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "execution_mode"],
+      "properties": {
+        "level": {
+          "enum": ["A0", "A1", "A2", "A3", "A4"],
+          "description": "Preset. A0 Explain, A1 Read, A2 Approved action, A3 Verified workflow, A4 Scheduled assistance."
+        },
+        "execution_mode": {
+          "enum": ["explain", "execute"],
+          "description": "Must be 'explain' at A0 and 'execute' at A1-A4."
+        }
+      }
+    },
+    "ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classes", "scopes", "risk", "side_effects", "egress", "boundaries", "sensitive"],
+      "properties": {
+        "classes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["side_effects_allow", "risk_allow", "egress_allow"],
+          "properties": {
+            "side_effects_allow": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["none", "read_only", "mutating", "irreversible"] }
+            },
+            "risk_allow": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["none", "low", "medium", "high"] }
+            },
+            "egress_allow": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "enum": ["none", "metadata", "content"] }
+            }
+          },
+          "description": "Class ceiling, evaluated before any scope list. A capability whose class is not admitted is denied without consulting its scope."
+        },
+        "scopes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["allow", "deny"],
+          "properties": {
+            "allow": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$" },
+              "description": "Optional narrowing of the class ceiling. Empty array means 'no scope is permitted'."
+            },
+            "deny": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*:[a-z][a-z0-9_]*$" }
+            }
+          }
+        },
+        "risk": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approve", "deny"],
+          "properties": {
+            "approve": { "type": "array", "uniqueItems": true, "items": { "enum": ["none", "low", "medium", "high"] } },
+            "deny": { "type": "array", "uniqueItems": true, "items": { "enum": ["none", "low", "medium", "high"] } }
+          }
+        },
+        "side_effects": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approve", "deny"],
+          "properties": {
+            "approve": { "type": "array", "uniqueItems": true, "items": { "enum": ["none", "read_only", "mutating", "irreversible"] } },
+            "deny": { "type": "array", "uniqueItems": true, "items": { "enum": ["none", "read_only", "mutating", "irreversible"] } }
+          }
+        },
+        "egress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["approve", "first_use_approval"],
+          "properties": {
+            "approve": { "type": "array", "uniqueItems": true, "items": { "enum": ["metadata", "content"] } },
+            "first_use_approval": {
+              "type": "boolean",
+              "description": "When true, the first request to an origin not seen in the current policy version requires approval even if a grant would otherwise cover it."
+            }
+          }
+        },
+        "boundaries": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)?$",
+            "description": "Resource kind as declared by ActionSpec.resources[].kind: 'filesystem:path' for the five filesystem/git actions, 'url' for http.get."
+          },
+          "minProperties": 1,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind"],
+                "properties": { "kind": { "const": "relative_path" } }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "allowed_prefixes"],
+                "properties": {
+                  "kind": { "const": "path_prefix" },
+                  "allowed_prefixes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["kind", "allowed_origins"],
+                "properties": {
+                  "kind": { "const": "url_origin" },
+                  "allowed_origins": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": { "type": "string", "pattern": "^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$" }
+                  }
+                }
+              }
+            ]
+          },
+          "description": "One boundary per resource kind. A resource kind with no boundary is denied (fail closed). A new resource kind needs an explicit boundary before any action targeting it can run."
+        },
+        "sensitive": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][a-z0-9_]*(:[a-z][a-z0-9_]*)?$" },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$" }
+          },
+          "description": "Glob patterns per resource kind. A resource matching any pattern always requires approval, is never grant-eligible, and requires typed confirmation. '*' matches within a path segment, '**' across segments, '?' one character. Matching runs against both the as-declared and the canonical value."
+        }
+      }
+    },
+    "approvals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ttl_seconds",
+        "approved_grace_seconds",
+        "max_pending",
+        "max_requests_per_goal_per_hour",
+        "decision_actor_kinds",
+        "forbid_self_approval",
+        "require_fingerprint_echo",
+        "reason_required_on"
+      ],
+      "properties": {
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 86400,
+          "description": "How long a PENDING request may wait. On expiry nothing executes and a new request is required."
+        },
+        "approved_grace_seconds": {
+          "type": "integer",
+          "minimum": 60,
+          "maximum": 604800,
+          "description": "How long an APPROVED but unconsumed request remains valid. An approval that is never consumed must not live forever."
+        },
+        "max_pending": { "type": "integer", "minimum": 1, "maximum": 1000 },
+        "max_requests_per_goal_per_hour": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "description": "Anti-loop limit. Beyond it the goal pauses with reason 'approval rate limit'."
+        },
+        "decision_actor_kinds": {
+          "const": ["user"],
+          "description": "Only a user principal may decide."
+        },
+        "forbid_self_approval": { "const": true },
+        "require_fingerprint_echo": {
+          "const": true,
+          "description": "A decision must carry the fingerprint digest of the brief the human saw."
+        },
+        "reason_required_on": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["deny", "revoke"] },
+          "description": "Decisions that require a bounded free-text reason. The reason is stored, never interpreted."
+        }
+      }
+    },
+    "grants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "max_ttl_seconds", "max_uses", "allow_irreversible", "suspend_on_uncertainty"],
+      "properties": {
+        "enabled": { "type": "boolean", "description": "Permitted only at A3 and A4." },
+        "max_ttl_seconds": { "type": "integer", "minimum": 60, "maximum": 604800 },
+        "max_uses": { "type": "integer", "minimum": 1, "maximum": 100000 },
+        "allow_irreversible": { "const": false },
+        "suspend_on_uncertainty": { "const": true }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mutations_per_hour", "bytes_written_per_day", "network_requests_per_hour"],
+      "properties": {
+        "mutations_per_hour": { "$ref": "#/$defs/budget" },
+        "bytes_written_per_day": { "$ref": "#/$defs/budget" },
+        "network_requests_per_hour": { "$ref": "#/$defs/budget" }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "emergency_sentinel_path",
+        "control_poll_interval_ms",
+        "fail_closed_on_control_read_error",
+        "human_liveness_lease_seconds"
+      ],
+      "properties": {
+        "emergency_sentinel_path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+$",
+          "description": "Relative path of the file sentinel that every process checks in addition to the durable halt flag."
+        },
+        "control_poll_interval_ms": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000,
+          "description": "How often a running process re-reads durable control state between boundaries. The gate is also read immediately before every capability invocation."
+        },
+        "fail_closed_on_control_read_error": { "const": true },
+        "human_liveness_lease_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 60,
+          "maximum": 604800,
+          "description": "When non-null, autonomy drops to paused if the owner has not renewed the lease within this window. Required at A4."
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["suspend_grants", "force_approval_for_mutations", "block_completion_on_shape_only", "world_staleness_seconds"],
+      "properties": {
+        "suspend_grants": { "const": true },
+        "force_approval_for_mutations": { "const": true },
+        "block_completion_on_shape_only": {
+          "type": "boolean",
+          "description": "When true, a goal whose required steps were verified only by a shape policy cannot be reported as achieved."
+        },
+        "world_staleness_seconds": { "type": "integer", "minimum": 1, "maximum": 604800 }
+      }
+    },
+    "denial_memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "cooldown_seconds"],
+      "properties": {
+        "scope": { "enum": ["goal", "installation"] },
+        "cooldown_seconds": { "type": "integer", "minimum": 60, "maximum": 604800 }
+      }
+    },
+    "notifications": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["read_only_severity", "mutating_severity", "irreversible_severity", "attention_escalation_seconds", "unacknowledged_attention_pauses_goal", "digest_interval_seconds"],
+      "properties": {
+        "read_only_severity": { "enum": ["none", "digest"] },
+        "mutating_severity": { "enum": ["attention", "urgent"] },
+        "irreversible_severity": { "enum": ["attention", "urgent"] },
+        "attention_escalation_seconds": { "type": "integer", "minimum": 60, "maximum": 604800 },
+        "unacknowledged_attention_pauses_goal": { "type": "boolean" },
+        "digest_interval_seconds": { "type": "integer", "minimum": 60, "maximum": 604800 }
+      }
+    }
+  },
+  "$defs": {
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["soft", "hard"],
+      "properties": {
+        "soft": { "type": "integer", "minimum": 0, "description": "At or above this count the next charge requires approval. 0 means 'always require approval'." },
+        "hard": { "type": "integer", "minimum": 0, "description": "At or above this count the action is denied. Must be >= soft." }
+      }
+    }
+  }
+}

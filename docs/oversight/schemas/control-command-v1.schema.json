@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/control-command-v1.json",
+  "title": "Arion control command (v1)",
+  "description": "One human command to pause, resume, stop, halt, clear a halt or renew the liveness lease. Only a user principal may issue one; there is no path from an agent, a plan, a capability or a scheduler row to this record. A command is committed and audited before it changes behaviour; a command that cannot be committed changes nothing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "command_id",
+    "kind",
+    "scope",
+    "issued_at",
+    "issued_by",
+    "issued_by_kind",
+    "channel",
+    "reason",
+    "accepted"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "command_id": { "type": "string", "pattern": "^ctl_[0-9a-f]{12}$" },
+    "kind": {
+      "enum": ["pause", "resume", "stop", "halt", "clear_halt", "renew_lease"],
+      "description": "pause: reversible, stops new capability calls in scope, stops approval clocks. resume: re-authorizes under the current policy; never restores a superseded policy, grant or approval. stop: terminal for a task or goal; reversible only at installation scope. halt: sticky emergency stop of the whole installation. clear_halt: the only way to lift a halt. renew_lease: renews the human liveness lease."
+    },
+    "scope": { "enum": ["installation", "goal", "task"] },
+    "goal_id": { "type": ["string", "null"] },
+    "task_id": { "type": ["string", "null"] },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "issued_by": {
+      "type": "string",
+      "pattern": "^user:[A-Za-z0-9._-]{1,63}$",
+      "description": "The authenticated principal. Never taken from a request body."
+    },
+    "issued_by_kind": { "const": "user", "description": "Invariant C1." },
+    "channel": {
+      "enum": ["cli", "api", "ui", "sentinel_file"],
+      "description": "sentinel_file means the halt was raised by creating the sentinel file rather than through a command; issued_by is then the owner recorded by the control plane when it observes the sentinel."
+    },
+    "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+    "confirm": {
+      "type": ["string", "null"],
+      "description": "Typed confirmation phrase. Required for clear_halt, where it must equal 'HALT'."
+    },
+    "expected_generation": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "Optimistic concurrency on the control state. A mismatch is rejected with control_state_changed rather than overwriting a newer command."
+    },
+    "accepted": { "type": "boolean" },
+    "rejection_reason": {
+      "type": ["string", "null"],
+      "enum": [
+        null,
+        "unauthorized",
+        "non_user_principal",
+        "unknown_scope",
+        "illegal_transition",
+        "confirmation_mismatch",
+        "control_state_changed",
+        "halted",
+        "control_store_unavailable",
+        "validation_failed"
+      ]
+    },
+    "state_before": { "type": ["string", "null"], "enum": [null, "running", "active", "paused", "stopped", "halted"], "description": "State of the addressed scope before the command. Installation scope uses running/paused/stopped/halted; goal scope uses active/paused/stopped; task scope uses running/paused/stopped." },
+    "state_after": { "type": ["string", "null"], "enum": [null, "running", "active", "paused", "stopped", "halted"] },
+    "affected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "approvals_cancelled": { "type": "integer", "minimum": 0 },
+        "grants_suspended": { "type": "integer", "minimum": 0 },
+        "grants_revoked": { "type": "integer", "minimum": 0 },
+        "processes_observed": { "type": "integer", "minimum": 0 },
+        "in_flight_steps": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Counts known when the command was committed. Processes report their own observation separately through control.observed events, so processes_observed is 0 in the command record itself."
+    },
+    "audit_event_id": { "type": ["string", "null"] },
+    "policy_version": { "type": ["integer", "null"], "minimum": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "clear_halt" } } },
+      "then": {
+        "required": ["confirm"],
+        "properties": { "confirm": { "const": "HALT" }, "scope": { "const": "installation" } }
+      }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "halt" } } },
+      "then": { "properties": { "scope": { "const": "installation" } } }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "renew_lease" } } },
+      "then": { "properties": { "scope": { "const": "installation" } } }
+    },
+    {
+      "if": { "properties": { "scope": { "const": "goal" } } },
+      "then": { "required": ["goal_id"], "properties": { "goal_id": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "scope": { "const": "task" } } },
+      "then": { "required": ["task_id"], "properties": { "task_id": { "type": "string" } } }
+    },
+    {
+      "if": { "properties": { "accepted": { "const": false } } },
+      "then": {
+        "required": ["rejection_reason"],
+        "properties": { "rejection_reason": { "type": "string" }, "state_after": { "type": "null" } }
+      }
+    }
+  ]
+}

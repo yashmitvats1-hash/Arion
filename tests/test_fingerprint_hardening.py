@@ -56,6 +56,12 @@ class TransformCapability:
         self.calls.append(dict(params))
         return {"output": "ok", "path": params.get("path")}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"output": "ok", "path": params.get("path")}
+
 
 class TransformPlanner:
     def plan(self, goal_description, task_id, registry, context=None):
@@ -124,9 +130,10 @@ def test_security_relevant_param_change_forces_fresh_authz(tmp_path, sandbox):
     engine.storage.close()
 
 
-def test_operational_param_change_does_not_invalidate_approval(tmp_path, sandbox):
-    """Operational params (not declared security-relevant) do NOT invalidate
-    the approval - avoiding unnecessary incompatibility."""
+def test_undeclared_param_change_also_forces_fresh_authz(tmp_path, sandbox):
+    """F07: an approval is bound to the COMPLETE payload, not only to the
+    params the ActionSpec happens to declare security-relevant.  Adding an
+    undeclared `pretty` param before resume must not reuse the approval."""
     db = tmp_path / "op.db"
     engine, gm, storage, registry = _engine(db, sandbox)
     cap = registry.get("repo.transform")
@@ -143,8 +150,10 @@ def test_operational_param_change_does_not_invalidate_approval(tmp_path, sandbox
     engine.storage.save_task(task)
 
     final = engine.run_goal(gid)
-    assert final.status == GoalStatus.COMPLETED
-    assert len(cap.calls) == 1
+    assert final.status == GoalStatus.BLOCKED  # fresh approval needed
+    assert cap.calls == []                    # never executed
+    kinds = [e.kind for e in storage.list_events()]
+    assert kinds.count("approval.requested") == 2
     engine.storage.close()
 
 
@@ -163,4 +172,8 @@ def test_fingerprint_does_not_include_undeclared_param_values(tmp_path, sandbox)
     assert fp["resource_kind"] == FS
     assert fp["resource"] == "README.md"
     assert set(fp["security_relevant_params"]) == {"target", "mode"}
+    # F07: the complete payload is bound by digest - no undeclared param
+    # VALUE is persisted, and any change to any param changes the digest.
+    assert len(fp["params_digest"]) == 64
+    assert "out.txt" not in fp["params_digest"]
     engine.storage.close()

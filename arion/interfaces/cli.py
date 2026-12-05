@@ -15,6 +15,22 @@ from arion.bootstrap import build_engine
 from arion.orchestration.engine import ArionEngine
 
 
+# One mark per canonical step status. The lookup is TOTAL on purpose: a new
+# status must never crash the interface (it prints "?" instead), and the
+# regression test below pins that every current status has a mark.
+_STEP_MARKS = {
+    "pending": "-",
+    "running": ">",
+    "succeeded": "ok",
+    "failed": "x",
+    "skipped": "~",        # deliberately not executed - never success
+    "denied": "!",         # authorization refused - a decision, not an error
+    "not_run": ".",        # never executed
+    "unverifiable": "?",   # executed, nothing established the outcome
+    "in_doubt": "?",       # executed, outcome unknown - recovery required
+}
+
+
 def _print_task(engine: ArionEngine, task_id: str) -> None:
     task = engine.storage.load_task(task_id)
     if task is None:
@@ -23,7 +39,7 @@ def _print_task(engine: ArionEngine, task_id: str) -> None:
     print(f"task {task.id}: {task.status.value.upper()}")
     print(f"  goal: {task.description}")
     for step in task.steps:
-        mark = {"pending": "-", "running": ">", "succeeded": "ok", "failed": "x"}[step.status.value]
+        mark = _STEP_MARKS.get(step.status.value, "?")
         if task.status.value == "awaiting_approval" and step.status.value == "pending":
             mark = "A"
         print(f"  [{mark}] step {step.index}: {step.intent} ({step.capability}/{step.action})")

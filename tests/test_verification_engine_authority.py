@@ -73,8 +73,23 @@ class _UndeclaredMutation:
         )
     ]
 
+    def __init__(self):
+        self.calls = 0
+        self.applied = False
+
     def execute(self, action, params):
+        self.calls += 1
+        self.applied = True
         return {"did_something": True}
+
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The action declares no resource, so its effect is not bytes at a path
+        the engine could read back itself; it asks for this observation. The
+        executor's own return value is never evidence for a mutation.
+        """
+        return self.applied
 
 
 class _UndeclaredPlanner:
@@ -231,7 +246,9 @@ def test_mutation_with_no_usable_policy_is_refused_before_executing(tmp_path, sa
     engine.run_goal(gid)
     task = gm.task_history(gid)[-1]
 
-    assert task.steps[0].status == StepStatus.FAILED
+    # Canonical outcome (Round 2.2): refused before dispatch, so the step is
+    # NOT_RUN - never an execution failure and never a denial.
+    assert task.steps[0].status == StepStatus.NOT_RUN
     assert task.status == TaskStatus.FAILED
     kinds = _events(storage, task.id)
     assert "verification.refused" in kinds

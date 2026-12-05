@@ -103,6 +103,13 @@ def tool_output_oversize():
     return _rejected(lambda: normalize_observation({"x": "y" * 100}, max_bytes=50), ObservationContractError)
 
 
+def tool_output_non_finite():
+    """F12: NaN/Infinity are not finite JSON and must never be normalized."""
+    return all(_rejected(lambda value=value: normalize_observation(value), ObservationContractError)
+               for value in ({"x": float("nan")}, {"x": float("inf")},
+                             {"x": [float("-inf")]}, {"x": {"y": float("nan")}}))
+
+
 CONTROLS = {
     "model_forbidden_authority_field": model_forbidden_authority_field,
     "model_extra_param": model_extra_param,
@@ -113,6 +120,7 @@ CONTROLS = {
     "tool_output_non_string_key": tool_output_non_string_key,
     "tool_output_cyclic": tool_output_cyclic,
     "tool_output_oversize": tool_output_oversize,
+    "tool_output_non_finite": tool_output_non_finite,
 }
 
 
