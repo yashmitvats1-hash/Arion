@@ -1,0 +1,150 @@
+{
+  "agent_id": "agent-12",
+  "subsystem": "collaboration",
+  "issue": "https://github.com/yashmitvats1-hash/Arion/issues/61",
+  "prior_issues": [
+    "https://github.com/yashmitvats1-hash/Arion/issues/45",
+    "https://github.com/yashmitvats1-hash/Arion/issues/32"
+  ],
+  "report_pr": "https://github.com/yashmitvats1-hash/Arion/pull/42",
+  "work_orders_pr": "https://github.com/yashmitvats1-hash/Arion/pull/33",
+  "branch": "arena/6e25153b-arion",
+  "main_merge_base_sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "tested_collaboration_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+  "tested_collaboration_arion_tree_sha": "fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0",
+  "production_files_modified_by_agent12": 0,
+  "live_orchestrator_or_integration_present": false,
+  "inspected_round4_shas": {
+    "origin_main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "agent6_pr62_branch": "origin/arena/59278080-arion",
+    "agent6_pr62_tip_sha": "8959ba233e3599e70ecf3f85a27967a2dc8a36ce",
+    "agent6_appendix_e_step1_base_sha": "d03f4b02d8dc68efe589f5f86d23d4f84091a235",
+    "agent6_round4_tested_port_sha": "c850715082d3618c7617669718ac785f4dec2401",
+    "agent6_round4_arion_tree_sha": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+    "standalone_candidate_branch_pushed_on_origin": false,
+    "agent3_pr60_tip_sha": "85ac43aa51b0c7ebdb06c231f6455580b858a141",
+    "agent3_normative_contract_sha": "e8aefe4af5189c13c68242447e12accab02fde33",
+    "agent19_pr58_tip_sha": "cdfd4985cb623743391db431599612355d5e8e79",
+    "agent19_checker_and_f07b_sha": "ef89174029de6a4036ed80fc40ae6d232477697c",
+    "agent22_pr57_tip_sha": "7fdb1b95e0a15a7bd3532f150da47b234268ddb1"
+  },
+  "same_sha_exclusion_audit": {
+    "checker_source": "ef89174029de6a4036ed80fc40ae6d232477697c:docs/coordination/agent-evidence/agent-19/check_agent19_autonomy_exclusion.py",
+    "environment": "Local sandbox Linux Python 3.11.2 (NOT GitHub Actions CI)",
+    "targets": [
+      {
+        "label": "origin/main",
+        "commit_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+        "arion_tree_sha": "86d8375181a48b37d31b2167cd1058ca0ef905b8",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "appendix_e_step1_base",
+        "commit_sha": "d03f4b02d8dc68efe589f5f86d23d4f84091a235",
+        "arion_tree_sha": "906776843295cac07afa3b498dbe8af851086911",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "agent6_round4_port_tested",
+        "commit_sha": "c850715082d3618c7617669718ac785f4dec2401",
+        "arion_tree_sha": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "agent6_pr62_tip",
+        "commit_sha": "8959ba233e3599e70ecf3f85a27967a2dc8a36ce",
+        "arion_tree_sha": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+        "exit_code": 0,
+        "status": "PASS"
+      },
+      {
+        "label": "agent12_branch_negative_control",
+        "commit_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+        "arion_tree_sha": "fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0",
+        "exit_code": 1,
+        "status": "EXPECTED_FAIL_NEGATIVE_CONTROL",
+        "violation_count": 29,
+        "violations_outside_arion_collaboration": 0
+      }
+    ]
+  },
+  "github_actions_ci_status": "NOT_RUN",
+  "local_pytest_runs": [
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_issue61_backlog_probes.py -v",
+      "environment": "Local Linux Python 3.11.2, pytest-9.2.0 (NOT GitHub Actions CI)",
+      "tested_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+      "exit_code": 0,
+      "passed_ordinary": 1,
+      "xfailed_unresolved_defects": 3,
+      "failed_unexpected": 0
+    },
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_issue61_backlog_probes.py --runxfail -v",
+      "environment": "Local Linux Python 3.11.2, pytest-9.2.0 (NOT GitHub Actions CI)",
+      "tested_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+      "exit_code": 1,
+      "passed_ordinary": 1,
+      "failed_proving_active_defects": 3
+    },
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_collaboration_review_probes.py -v",
+      "environment": "Local Linux Python 3.11.2, pytest-9.2.0 (NOT GitHub Actions CI)",
+      "tested_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+      "exit_code": 0,
+      "passed_ordinary": 10,
+      "xfailed_unresolved_defects": 11,
+      "failed_unexpected": 0
+    },
+    {
+      "command": ".venv/bin/pytest <all 7 Agent 12 suites> -q",
+      "environment": "Local Linux Python 3.11.2, pytest-9.2.0 (NOT GitHub Actions CI)",
+      "tested_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+      "exit_code": 0,
+      "total": 120,
+      "passed_ordinary": 77,
+      "xfailed_unresolved_defects_total": 43,
+      "xfailed_collaboration_specific": 20,
+      "xfailed_historical_r2_core_baseline": 23,
+      "failed_unexpected": 0
+    }
+  ],
+  "post_gate_backlog_ids": [
+    "COL-REM-01",
+    "COL-REM-02",
+    "COL-REM-03",
+    "COL-REM-04",
+    "COL-REM-05",
+    "COL-REM-06",
+    "COL-REM-07",
+    "COL-REM-08",
+    "COL-REM-09"
+  ],
+  "new_round4_findings": [
+    {
+      "id": "F-COL-12",
+      "backlog_id": "COL-REM-01",
+      "probe": "tests/test_agent12_round4_issue61_backlog_probes.py::test_x12_blank_schema_keys_and_error_shaped_observations_fail_open",
+      "contract_refs": ["Agent 3 e8aefe4 V-AUTH-1b,2,2b,2c,3", "Agent 22 Issue #61"],
+      "summary": "is_verification_policy_non_vacuous accepts blank/non-string schema_keys.keys; classify_executed_step_outcome and EvidenceLedger.mint_from_capability classify {'ok': False} and {'error': '...'} non-HTTP dicts as SUCCEEDED."
+    },
+    {
+      "id": "F-COL-13",
+      "backlog_id": "COL-REM-01",
+      "probe": "tests/test_agent12_round4_issue61_backlog_probes.py::test_x13_conflicting_authoritative_live_observations_certified_verified_instead_of_fail_closed",
+      "contract_refs": ["Agent 3 e8aefe4 D-4 OBS-1..4", "D-5 GOAL-9", "R-REQ-1"],
+      "summary": "IndependentClaimVerifier.verify_disjoint certifies verified=True (latest timestamp) when two fresh AUTHORITATIVE_LIVE observations contradict each other on the same topic_key instead of failing closed."
+    },
+    {
+      "id": "F-COL-14",
+      "backlog_id": "COL-REM-09",
+      "probe": "tests/test_agent12_round4_issue61_backlog_probes.py::test_x14_human_escalation_dossier_omits_f07b_ordered_multi_resource_bindings",
+      "contract_refs": ["Agent 19 ef89174 F07b / F19-9"],
+      "summary": "HumanEscalationDossier omits ordered complete (role, kind, canonical_identity) multi-resource bindings and canonical approval digests for contested multi-operand mutations."
+    }
+  ],
+  "collaboration_candidate_verdict": "NO_GO_KEEP_EXCLUDED"
+}
