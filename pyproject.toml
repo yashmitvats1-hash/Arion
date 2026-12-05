@@ -25,6 +25,7 @@ testpaths = ["tests"]
 addopts = "-q"
 markers = [
     "smoke: live-provider smoke test (requires ARION_LLM_BASE_URL or ARION_LLM_API_KEY)",
+    "a15opt: Agent 15 round-4 optionality/authorization addendum (never xfail)",
     "a15cons: Agent 15 issue-45 task/goal/episode consistency and optionality (never xfail)",
     "a15req: Agent 15 required/optional work and partial-achievement test proposal (never xfail)",
     "rt3: Round-3 Agent-15 independent adversarial red team (new attacks, never xfail)",
