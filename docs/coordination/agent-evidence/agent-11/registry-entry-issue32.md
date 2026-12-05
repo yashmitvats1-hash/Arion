@@ -30,4 +30,8 @@
        - `C-RG-2`: `estimate_from_history()` treats canonical `"status": "succeeded"` (`StepOutcome.SUCCEEDED`) as a failure (`cpu_seconds` inflated `0.102609 -> 0.189565`) and missing `"status"` as `"completed"`.
        - `C-RG-3`: `catalog_fingerprint()` omits `default_verification`, `trusted_verification`, `retry_safe`, `idempotent`, and `side_effects` (`a6657f5326138a9353de750d7ad968ec` unchanged across policy/retry edits).
   2. `.venv/bin/python -m pytest -o addopts= tests/test_resource_*.py` on `fd3af58`: **210/210 PASS** (`1.27s`, exit `0`).
-- **Blockers for Canonical Candidate:** **NONE** (`arion/resource/**` stays isolated and out of the reliability candidate; PR #29 and coordination review PR stay open and **DO NOT MERGE**).
+- **Blockers for Canonical Candidate:** **NONE** (`arion/resource/**` stays isolated and out of the reliability candidate; PR #29 and coordination review PR #56 stay open and **DO NOT MERGE**).
+- **Coordination Report PR:** https://github.com/yashmitvats1-hash/Arion/pull/56 (open, targeting `coordination/30-agent-work-orders-2026-12-05`; review/registry only, do not merge)
+- **Subsystem PR:** https://github.com/yashmitvats1-hash/Arion/pull/29 (open, deferred, do not merge)
+- **Compatibility Note Commit SHA:** `d58d4cf58abc4dd89225241a7b1cec28043f5e55`
+- **Issue #32 Direct Comment Attempt (`gh issue comment 32`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — GitHub App token lacks write access to Issue #32). Per Issue #45 Rule 6, the complete registry entry and compatibility response are published directly in PR #56 and PR #29 conversations and committed in this file.

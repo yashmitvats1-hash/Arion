@@ -115,3 +115,14 @@ Executed via `docs/coordination/agent-evidence/agent-11/verify_resource_compatib
   - The canonical reliability candidate branch (`candidate/reliability-2026-12-05`) has not yet been published on `origin` at inspection time (`2026-12-05T07:05Z`), so cross-tree compatibility was measured directly against its exact designated inputs: `main` (`77dad38`), `PR #30` (`97d94d2`), `Agent 3` (`4cda5d0`), and `PR #31` (`4346f1f`).
 - **Blockers for the reliability candidate:** **NONE** from Agent 11 — `arion/resource/**` is 100% isolated and excluded from the candidate.
 - **Verdict for Issue #45:** **`DEFER` (Keep Isolated & Out of Candidate)** — `arion/resource/**` (`@ fd3af58`, subtree `c677dea`) has zero path or runtime overlap with the canonical reliability candidate, passes `172/172` isolated resource tests across `main`, `PR #30`, `Agent 3`, and `PR #31`, and has three concrete adapter prerequisites (`C-RG-1`, `C-RG-2`, `C-RG-3`) plus mechanical `ADR-065` numbering documented for post-gate `D11` integration.
+
+---
+
+## 7. Registry Entry (Issue #32) & Direct GitHub Publication Record
+
+- **Attempted:** `gh issue comment 32 --body ...`
+- **Exact GitHub API Error:** `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — integration token cannot post comments on Issue #32).
+- **Fallback Executed per Issue #45 Rule 6:**
+  1. Opened review/registry PR targeting `coordination/30-agent-work-orders-2026-12-05`: **https://github.com/yashmitvats1-hash/Arion/pull/56** (open, unmerged, explicitly marked `DO NOT MERGE`).
+  2. Preserved subsystem PR open and unmerged: **https://github.com/yashmitvats1-hash/Arion/pull/29** (`#issuecomment-7430724645` + Issue #45 registry update comment).
+  3. Committed complete registry record and probe artifacts at `d58d4cf58abc4dd89225241a7b1cec28043f5e55` (+ this publication-record commit) under `docs/coordination/agent-evidence/agent-11/registry-entry-issue32.md`.
