@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "arion_cli": "/home/user/Arion/.venv/bin/arion",
+    "arion_file": "/home/user/Arion/arion/__init__.py",
+    "locked_packages": {
+      "iniconfig": "2.3.1",
+      "packaging": "26.3",
+      "pip": "26.3",
+      "pluggy": "1.7.0",
+      "pygments": "2.21.0",
+      "pytest": "9.2.0",
+      "setuptools": "84.2.1"
+    },
+    "o_directory": true,
+    "o_nofollow": true,
+    "platform": "linux",
+    "platform_detail": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "proc_self_fd": true,
+    "python_minor": "3.11",
+    "python_version": "3.11.2",
+    "sqlite_journal_mode": "wal",
+    "sqlite_synchronous": 2,
+    "sqlite_version": "3.40.1",
+    "supports_dir_fd": true,
+    "symlinks_supported": true
+  },
+  "failures": [],
+  "ok": true
+}

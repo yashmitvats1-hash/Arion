@@ -1,0 +1,17 @@
+{
+  "allowed_skips": [],
+  "branch": "arena/d5a28be7-arion",
+  "commit_sha": "38da73ee98c18ecdee4c31db087e26408be2d777",
+  "error_entries": [],
+  "errors": 0,
+  "failed": 0,
+  "failures": [],
+  "passed": 20,
+  "python_version": "3.11.2",
+  "release_ready": true,
+  "skipped": 0,
+  "total": 20,
+  "unexpected_skips": [],
+  "xfailed": 0,
+  "xfails": []
+}
