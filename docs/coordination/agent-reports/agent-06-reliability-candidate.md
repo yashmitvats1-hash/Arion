@@ -5,24 +5,31 @@
 | field | value |
 |---|---|
 | Agent | 6 — sole reliability implementation owner (Arena Agent Mode) |
-| Date | 2026-12-05 |
-| Branch | `arena/59278080-arion` |
-| Candidate HEAD | `51d3e9153833322b0af32dc153b536b04b5dec6d` |
-| Base | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` |
-| Report commit | adds only this report, the evidence under `docs/coordination/agent-evidence/agent-06/` and a dated correction in `docs/canonical-outcome-truth.md`; no production or test code |
-| Publication | **not published**: this session may not push, create a branch or open a PR (see Limitations) |
+| Date | 2026-12-05 (Round 4 addendum; the Round 3 text below is kept unchanged as the dated record) |
+| Branch | `arena/59278080-arion` (the only branch this session may push to — see "Branch-name blocker" in Limitations) |
+| Canonical base, Appendix E step 1 | `d03f4b02d8dc68efe589f5f86d23d4f84091a235` — PR #30 head `97d94d2` rebased onto `main` `77dad38` with `git rebase --onto origin/main 8e490ef` |
+| Candidate lineage | `main` `77dad38` → … → `d03f4b0` (base) → `e11dd19` (Agent 6 production + tests) → `c850715` (Agent 6 docs) → evidence/docs commits |
+| Tested source SHA | `c850715082d3618c7617669718ac785f4dec2401` (`arion/` `ad5e617d`, `tests/` `0beec2e`); later commits on the lineage change docs only |
+| Pre-reset Agent 6 tree | `3f8957a2c66e5d0d438542149410292b950860ef` (first-parent lineage of this branch; tree `40ad776b`) |
+| Base | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` (first parent of this branch) and `main` `77dad38ed05e4992a471f86c205a626e96ab81a0` (candidate base) |
+| Report commit | the commit that adds this Round 4 addendum; docs only. Its SHA is recorded in the PR conversation and in the registry entry |
+| Publication | Round 3: not published. Round 4: published on `arena/59278080-arion` with a PR into `coordination/30-agent-work-orders-2026-12-05` (kept open, unmerged) |
 
-**History note (evidence level: observed).** A sandbox reset on 2026-12-05 destroyed the
-earlier local commits `adf2686`, `797b6a9`, `4bdfcbe`, `0cbf684`, `b60b9b8`, `3e4ca32` and
-the crash-recovery commit; `git cat-file -t` reports "not a valid object name" for each. The
-surviving working tree was committed as `68a0320`; the candidate is
-`68a0320` → `8870e84` (gate conversion) → `d55084e` (FS-2) → `daf7ed1` (issue-18 deltas) →
-`51d3e91` (event-kind de-duplication).
+**History note (evidence level: observed).** Three sandbox resets on 2026-12-05 destroyed
+local commit objects; the working tree survived each time. The last reset (after the Issue
+#45 intake) removed `68a0320`, `8870e84`, `d55084e`, `daf7ed1`, `51d3e91` and `6293faf`
+(`git cat-file -t 6293faf` → "not a valid object name") and returned the branch to
+`8e490ef`. The surviving tree was re-committed as `3f8957a`; the Round 3 results below were
+measured on that tree, which is byte-identical to the port tip for `arion/`, `scripts/` and
+`tests/` (proof in Evidence). The earlier resets removed `adf2686`, `797b6a9`, `4bdfcbe`,
+`0cbf684`, `b60b9b8`, `3e4ca32`.
 
-**Remote state (observed).** `origin/main` is the orphan `77dad38`; the base `8e490ef` is not
-its ancestor, so only two-dot diffs are meaningful. `origin/pr30` = `3309d2cc4e` (CONFLICTING,
-0 checks), `origin/pr31` = `baa315b885` (draft, CONFLICTING). Nothing was pushed, merged or
-closed.
+**Remote state (observed, 2026-12-05).** `origin/main` is the orphan `77dad38`; the base
+`8e490ef` is not its ancestor, so only two-dot diffs are meaningful. PR #30 = `97d94d2`
+(CONFLICTING), PR #31 = `9ad860f` (draft, CONFLICTING; registry cites `4346f1f`), PR #54 =
+`95bc87f` (draft, CONFLICTING), Agent 3 PR #60 = `85ac43a`, coordination = `a4e3fa4`. No
+remote `candidate/*` branch existed before this session (`git ls-remote --heads origin`:
+48 heads). Nothing was merged or closed.
 
 ## Mission and scope
 
@@ -33,6 +40,14 @@ regression tests; keep the F05–F12 protections and audit controls intact; deli
 report, focused and full local test logs, the exact list of carried/discarded PR #31 changes
 and a residual-risk statement. Write ownership: canonical production reliability files and
 their dedicated regression tests only.
+
+**Round 4 (Issue #61, 2026-12-05).** Execute Appendix E step 1 (canonical base creation and
+rebase) and publish the exact candidate SHA and tree hashes; port the Agent 3 normative
+contract, only the compatible PR #31 dispatch/recovery changes and the independently
+justified Agent 22/29/19 hardening; implement the missing GOAL-9 postcondition producer and
+OBS-1 conflict handling; close Agent 21's residual first-call terminality and denial-blocker
+defects; publish incremental implementation commits with focused evidence. No merge, no
+release, no F-gate treated as an ordinary pass before Agent 29's child-import attestation.
 
 ## Files inspected and changed
 
@@ -78,6 +93,64 @@ the work-order packet and Agent 1's Round 3 plan.
   (`docs/coordination/agent-evidence/agent-06/repro_cli_status_keyerror.py`).
 
 ## Findings
+
+### Round 4 (Issue #61, 2026-12-05) — canonical base published, Agent 6 port transplanted
+
+**F-R4-01 — Appendix E step 1 is DONE and matches Agent 1's acceptance exactly (evidence
+level: observed + local suite run).** `git rebase --onto origin/main 8e490ef` of PR #30 head
+`97d94d2` finished with exit 0 and no conflict. The candidate base is
+**`d03f4b02d8dc68efe589f5f86d23d4f84091a235`** (tree `22121b00ed3ad173716c789ac7ab2dfbba47abb5`,
+`arion/` `906776843295cac07afa3b498dbe8af851086911` — the value Appendix E predicts),
+`git diff --stat 3309d2c..HEAD -- . ':(exclude)docs/coordination'` is empty, and the full
+suite on that SHA is **2651 passed, 3 skipped, 14 xfailed, exit 0** with the 14 xfails exactly
+in the three gate modules. The only deviation from Appendix E is the commit count: **48**
+commits on top of `main`, not 47, because the coordinator's instruction is to start from
+`97d94d2` (which is `3309d2c` plus one Agent 1 coordination-docs commit) rather than from
+`3309d2c`.
+
+**F-R4-02 — the Agent 6 round-3 work is transplanted onto the canonical base as `e11dd19`
+(production + tests) and `c850715` (docs).** The round-3 commit history no longer exists as
+objects, so the port is a tree-level transplant of the tested tree `3f8957a` restricted to
+`arion/`, `scripts/`, `tests/` and `docs/`, **excluding** the deletion of Agent 1's ten
+report/evidence files. `git diff --name-status 3f8957a c850715` lists exactly those ten
+files, unchanged. Nothing from PR #31 is ported: no `arion/state/outcome.py`, no
+text-derived classifiers, no permissive `ActionSpec` defaults, no `identity/**`, no
+`initiative/**`.
+
+**F-R4-03 — the port tip is green locally (evidence level: local test run; not CI).** On
+`c850715`: R3 gates 7 passed, R21 gates 32 passed, R22 gates 24 passed, issue-18 23 passed +
+1 skipped, PR #30's F-fix regression set 346 passed, audit controls 10/10 rejected, audit
+repro 0/12 reproduced, full suite **2787 passed, 3 skipped, 0 failed, 0 xfailed, exit 0**.
+The pre-existing flaky concurrency test passed in this run; its root cause (R3) is unchanged
+and still reproduces deterministically on base and candidate.
+
+**F-R4-04 — the candidate is NOT release-ready; the Round 4 queue is open.** Measured against
+Issue #61 and Agent 3's normative contract (`e8aefe4`, PR #60):
+
+| item | state on the port tip | required action |
+|---|---|---|
+| Agent 3 D-1 (persisted `PlanStep.outcome` is a cache that may only take away) | **conflicts**: `step_is_accomplished` treats the persisted outcome as authoritative | re-derive from the row's facts; label may only remove a positive claim |
+| Agent 3 D-2 / EXEC-1…4 (SUCCEEDED needs attempt + result + step- and attempt-correlated verdict) | partially present (engine persists verification per attempt); the pure classifier does not read a correlated verdict | add the execution record to the classifier and its tests |
+| Agent 3 D-3 / C-3 (mutation policy must be in `trusted_verification`) | implemented (`write_verified`, `append_verified`) | none; V-AUTH-3b stays not adopted |
+| Agent 3 D-4 / OBS-1…4 (conflicting verified observations of one subject) | **not implemented** | implement the per-subject producer or state "OBS-1 NOT IMPLEMENTED" |
+| Agent 3 D-5 / GOAL-9 (goal needs an independent postcondition verdict; default `unknown`) | **not implemented**: goal completion derives from task completion | implement the postcondition producer (Issue #61 assigns this to Agent 6) |
+| Agent 3 D-6 / MEM-5a…e (two slots per subject; inconclusive newest evidence suspends the claim) | not implemented as specified (C12 correction and quarantine exist) | reconcile with Agent 4 / Agent 24 probes |
+| Agent 3 D-7 / DISPATCH-3…4 (absent spec is unknown, never safe) | to verify in `_recover_interrupted_steps` | fail closed when the capability is unregistered |
+| Agent 3 D-8 / GOAL-6, GOAL-10 (no new task after a non-achieved verdict; persisted in-loop replan budget) | to verify; overlaps Agent 21's first-call terminality defect | close with Agent 21's probes |
+| Agent 3 D-9 / IN-DOUBT-3 (an unsettled mutation cannot make an explicitly replay-safe action in doubt) | **conflicts**: this tree fences every mutation with a recorded attempt | narrow to non-explicitly-replay-safe work (Agent 1's C-7 is binding) and re-run R3-G06 / R22-C08 |
+| Agent 22 (PR #57): error-shaped observations for any capability; `schema_keys.keys` non-empty list of non-empty strings; bounded 2xx `http_status_ok` rejecting bool-as-int; verification-failure audit events | error-shaped and empty-`schema_keys` fail closed; strict type validation and bool-as-int rejection not measured | port the isolated patch and run the 38-case matrix |
+| Agent 29 (PR #59): child-import attestation, harness breakage is not an expected failure | **not present** | port the attestation (test-only) before any F-gate is treated as an ordinary pass |
+| Agent 19 F07b: approval binds the complete ordered resource-role set; retarget rejected; every role shown | **not present** | implement after Agent 1's legacy-approval ruling |
+| Agent 21: first-call terminality, authorization-denied goal blocker, cross-store consistency | not measured on the port tip | run the 64-probe matrix |
+| Agent 30: external-state false successes A04/A16/A17, A08 replan bound, A12 planner after denial | not measured on the port tip | run after GOAL-9 |
+| empty `UNFIXED_GATES` parameter set (issue-18 skip) | present: pytest reports one skip for an empty registry | make the empty registry an executed assertion (Agent 2 accounting; D-13 approval) |
+
+**F-R4-05 — branch-name blocker (evidence level: observed).** Issue #61 and the coordinator's
+PR #30 comment ask for a branch named `candidate/reliability-2026-12-05`. This session is
+pinned to `arena/59278080-arion` and may not create or push any other branch. The candidate
+lineage is therefore published as the **second parent** of a merge commit on
+`arena/59278080-arion`; `d03f4b0` is reachable from the remote branch, and the named branch
+must be created by the maintainer or Agent 1 at that exact SHA (see Integration).
 
 ### Per-gate status on `51d3e91` (evidence level: local test run; not CI, not independently reviewed)
 
@@ -176,6 +249,13 @@ re-measured by an independent validator before it is relied on.
 
 | run | command | result | log |
 |---|---|---|---|
+| **Round 4** rebase of PR #30 head onto `main` | `git rebase --onto origin/main 8e490ef` in a detached worktree | exit 0, no conflict, 1 commit dropped as already upstream; result `d03f4b0` | `evidence/step1_rebase_d03f4b0.log` |
+| **Round 4** full suite, `d03f4b0` | `pytest -q -p no:cacheprovider -rxX tests` | 2651 passed, 3 skipped, 14 xfailed, **exit 0** | `evidence/step1_full_d03f4b0.log` |
+| **Round 4** focused gates, `c850715` | `pytest -q -p no:cacheprovider -rxX` on the three gate modules, issue-18 and the F-fix set | 7 + 32 + 24 + 23(+1 skipped) + 346 passed, exit 0 | `evidence/port_focused_gates_c850715.log` |
+| **Round 4** audit scripts, `c850715` | `PYTHONPATH=. python scripts/audit_issue18_{controls,repro}.py` | controls 10/10 rejected; repro 0/12 reproduced; exit 0 | `evidence/port_audit_issue18_controls_c850715.log`, `evidence/port_audit_issue18_repro_c850715.log` |
+| **Round 4** full suite, `c850715` | `pytest -q -p no:cacheprovider -rxX tests` | 2787 passed, 3 skipped, 0 failed, 0 xfailed, **exit 0** | `evidence/port_full_c850715.log` |
+| **Round 4** skip accounting, `c850715` | `pytest -q -rs` on the three files that skip | live-provider env; symlink platform; empty `UNFIXED_GATES` | `evidence/port_skip_reasons_c850715.log` |
+| **Round 4** tree identity | `git diff --name-status 3f8957a c850715` | only Agent 1's 10 report/evidence files (kept) | `evidence/port_tree_identity_3f8957a_vs_c850715.txt` |
 | full suite, `daf7ed1` | `pytest -q -p no:cacheprovider -rfE tests` | 2790 collected, **exit 0**, 3 skips | `evidence/full_daf7ed1.log` |
 | full suite, `daf7ed1` (repeat, `-rs`) | `pytest -q -p no:cacheprovider -rs tests` | **exit 0**, 3 skips | `evidence/full_daf7ed1_rs.log` |
 | full suite, `51d3e91` (run A, 3 other pytest processes on the same 2 cores) | `pytest -q -p no:cacheprovider -rs tests` | exit 1 — **one** failure: the flaky concurrency test below; the other 2789 passed | `evidence/full_51d3e91.log` |
@@ -195,6 +275,14 @@ re-measured by an independent validator before it is relied on.
 
 Skips in the full suite: live-provider smoke test (no `ARION_LLM_BASE_URL`), symlink test
 (platform), empty `UNFIXED_GATES` parameter set.
+
+**How the Round 3 rows relate to the port tip.** The Round 3 rows name commits that no longer
+exist as objects. They were measured on the working tree that is now `3f8957a`, and
+`git diff --name-status 3f8957a c850715` shows that the port tip differs from that tree only
+by Agent 1's ten report/evidence files, so the same `arion/`, `scripts/` and `tests/` bytes
+were exercised. The Round 4 rows are fresh runs on the port tip. Environment for the Round 4
+runs: git 2.39.5, CPython 3.11.2, pytest 9.2.0 in a throw-away venv, Linux 6.1, 2 CPUs; no
+GitHub Actions run exists on any SHA.
 
 ### Flaky test — root cause CONFIRMED, pre-existing, not a false-success risk
 
@@ -242,22 +330,79 @@ shipped as a partial fix that trades durability for liveness. Neither `_lock_is_
 | R5 | Agent 3's P4 (a lower-confidence correction vs the store's "strictly higher confidence supersedes") | medium | to verify with Agent 3 |
 | R6 | decisions still open: denial/unverifiable labels, registry default vs proposer, goal `active` after success, re-executed read `UNVERIFIABLE` vs `succeeded`, second COMPLETED task, partial completion FAILED, open `mutation.requires_recovery` blocks completion | medium | behaviour is deterministic and tested, but not owner-approved |
 | R7 | no CI, no independent review | high (process) | all evidence is local |
+| R8 | the canonical branch name `candidate/reliability-2026-12-05` does not exist on the remote; the candidate lineage is published as the second parent of a merge on `arena/59278080-arion` | medium (process) | the SHA `d03f4b0` is published and reachable; the named branch must be created by the maintainer or Agent 1 at that SHA |
+| R9 | the ported classifier conflicts with Agent 3's normative contract on D-1 (persisted label is a cache) and D-9 (explicitly replay-safe mutations), and GOAL-9 / OBS-1 are not implemented | high (semantic) | the port came from Agent 3's Round 3 implementation `f10fda7`, not from the Round 4 contract `e8aefe4`; see F-R4-04 |
+| R10 | F10 child-import attestation (Agent 29 SG-01/SG-05) is absent, so the issue-18 crash gates are not release evidence | high (process) | Issue #61 forbids treating any F-gate as an ordinary pass before the attestation lands |
+| R11 | the empty `UNFIXED_GATES` registry is reported by pytest as one skip | medium (accounting) | harness artefact, not a product skip, but Issue #61 rule 6 says a skip is not a pass |
 
 ## Recommended action
 
-1. Treat `51d3e91` as the reliability candidate; do not merge it with PR #30 or #31
-   wholesale — the candidate already contains the reviewed security foundation of #30 plus
-   the canonical outcome contract.
-2. Answer D2 (and D1/D4/D5). If the stricter K5 wording is chosen, `c01b`/`c11`/`c12` and
+Round 4 queue, in this order (each item is one or more commits on the candidate lineage, each
+with its own ordinary regression test; no item may be reported as PASS before it runs on the
+candidate SHA):
+
+1. **Create the named branch at the published SHA.** A maintainer or Agent 1 runs
+   `git fetch origin arena/59278080-arion && git push origin <candidate tip>:refs/heads/candidate/reliability-2026-12-05`
+   (or creates it at `d03f4b0` and cherry-picks `e11dd19`, `c850715` and the docs commits).
+   This session cannot create or push that branch (F-R4-05).
+2. **Port Agent 29's child-import attestation** (PR #59, test-only): the child records its
+   actual `arion.__file__`, the parent compares it with the expected tree, a foreign tree or
+   a setup/import failure fails the gate, and the crash marker, exit code and durable
+   external state still prove the target ran. Adapt the patch to this tree
+   (`DEFECT_GATES` → `UNFIXED_GATES`). Until then no F-gate counts as an ordinary pass.
+3. **Reconcile the classifier with Agent 3's normative contract** (`e8aefe4`): D-1, D-2,
+   D-9, then D-7 and D-8; keep C-3 (V-AUTH-3b not adopted). Re-run R3-G06, R22-C08, R21-C07
+   and the contract tests after each change.
+4. **Implement GOAL-9 and OBS-1** (Issue #61 assigns both to Agent 6): an independent
+   goal-postcondition producer whose default is `unknown`, and per-subject conflict
+   detection that demotes only the steps taking part in the conflict.
+5. **Port Agent 22's verification hardening** (PR #57) and run the 38-case matrix on the
+   candidate.
+6. **Implement F07b** (approval binds the complete ordered resource-role set; retarget
+   rejected for required and optional steps; every role shown to the operator) once Agent 1
+   rules on legacy primary-only approvals.
+7. **Close Agent 21's first-call terminality / denial-blocker defects** and run the 64-probe
+   matrix; then Agent 30's external-state probes.
+8. **Empty-parameter accounting**: make an empty `UNFIXED_GATES` registry an executed
+   assertion instead of a skip (Agent 2 owns the accounting; D-13 approval required before
+   the shared gate module is edited).
+9. **Answer D2 (and D1/D4/D5).** If the stricter K5 wording is chosen, `c01b`/`c11`/`c12` and
    `arion/memory/guidance.py` must change together; the current tests pin the alternative.
-3. Have an independent validator re-measure `R21-C11-poisoned` (the plan predicted it open).
-4. Open a separate, small work item for the lock-wait slot: make `task.lock_wait` and the
-   goal's `lock_contention` blocker step-aware **together** on the success, timeout and
-   cancel paths, with `evidence/probe_lockwait_slot_race.py` as its regression test. Do not
-   ship the one-line guard alone (it dead-ends `await_lock`), and do not relax the
-   fail-closed `_lock_is_active` branch.
+10. **Lock-wait slot (R3)** as its own work item: make `task.lock_wait` and the goal's
+    `lock_contention` blocker step-aware **together** on the success, timeout and cancel
+    paths, with `evidence/probe_lockwait_slot_race.py` as its regression test. Do not ship
+    the one-line guard alone (it dead-ends `await_lock`), and do not relax the fail-closed
+    `_lock_is_active` branch.
+11. Only then: Agent 27's CI lane, the maintainer's `.github/workflows/ci.yml`, a real
+    Actions run on the exact SHA, independent validation and Agent 28's verdict. No merge,
+    no release.
 
 ## Integration (overlap list for Agent 1)
+
+### Candidate lineage as published (2026-12-05)
+
+```
+main 77dad38 ── … ── d03f4b0   canonical base: PR #30 head 97d94d2 rebased onto main (Appendix E step 1)
+                        │
+                        ├── e11dd19   Agent 6 round-3 production + tests (tree-level transplant)
+                        ├── c850715   Agent 6 report, evidence, dated corrections
+                        └── docs/evidence commits (this addendum)
+arena/59278080-arion:  8e490ef ── 3f8957a ── merge ── …      (the candidate lineage is the merge's second parent)
+```
+
+- Exact canonical base SHA: `d03f4b02d8dc68efe589f5f86d23d4f84091a235`
+  (tree `22121b00ed3ad173716c789ac7ab2dfbba47abb5`, `arion/` `906776843295cac07afa3b498dbe8af851086911`).
+- Port tip: `c850715082d3618c7617669718ac785f4dec2401` plus docs-only commits
+  (tree `4551aad4e73cf8b0d2bde22666c7010e74f8989c`, `arion/` `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`,
+  `tests/` `0beec2e541e033db6f017fdeac4df0209ce34954`).
+- **Branch-name blocker.** The session may push only `arena/59278080-arion`. The candidate
+  lineage is therefore recorded as the second parent of a merge commit on that branch; the
+  merge tree equals the candidate tip tree. Creating
+  `candidate/reliability-2026-12-05` at these SHAs is a maintainer/Agent 1 action.
+- Agent 1's report and evidence files that live on the canonical base are carried
+  unchanged; none of them was edited or deleted.
+
+### Overlap list
 
 | path | other owner / rule | my change | risk |
 |---|---|---|---|
@@ -272,24 +417,36 @@ shipped as a partial fix that trades durability for liveness. Neither `_lock_is_
 
 ## Limitations
 
-- **Not published.** This session is restricted to the current branch and push is not
-  authorized, so no `agent-06/…` branch, no PR against
-  `coordination/30-agent-work-orders-2026-12-05` and no comment on Issue #32 were made.
+- **Branch-name blocker.** This session may push only `arena/59278080-arion`; it may not
+  create or push `candidate/reliability-2026-12-05`. The candidate lineage is published as
+  the second parent of a merge on the session branch, so the exact SHA exists on the remote
+  but the named branch does not. No force-push, no history rewrite, no merge into `main` or
+  into the coordination branch, no branch-protection or permission change.
 - No CI run; no independent review; all results are local test runs on a 2-core sandbox.
-- The full suite on `51d3e91` is green in 1 of 3 runs; the other 2 failed only on the
-  pre-existing flaky concurrency test (root cause confirmed above, reproduced on the base).
-  The candidate differs from `daf7ed1` (green twice) only by the event-kind de-duplication.
+  Issue #32 commenting is attempted and the exact permission error, if any, is recorded in
+  the PR conversation and in the registry entry.
+- The Round 3 full suite on the pre-reset candidate was green in 1 of 3 runs; the other 2
+  failed only on the pre-existing flaky concurrency test (root cause confirmed above,
+  reproduced on the base). The Round 4 run on the port tip was green.
+- The round-3 commit history is lost; the port is a tree-level transplant in two commits
+  instead of one commit per gate id (Appendix E step 7's granularity cannot be
+  reconstructed from the surviving tree).
 - The partial lock-wait guard was implemented, tested and reverted; it is not in the
   candidate.
 - `origin/main` is an orphan; the base and `main` cannot be compared with a merge-base.
-- D1/D2/D4/D5 and the R6 list remain unanswered.
+- D1/D2/D4/D5 and the R6 list remain unanswered; the Agent 3 Round 4 contract items in
+  F-R4-04 are open.
 
 ## Verdict
 
-**PORT PATCH** — `51d3e91` is a complete reliability candidate: 13 of 13 gates and all
-twelve issue-18 probes hold as ordinary regression tests, and every full-suite run passes
-every test except one pre-existing flaky concurrency test whose root cause is confirmed on
-the base (2 of 3 runs on `51d3e91`, 0 of 2 on `daf7ed1`). Conditions: the owner answers D2
-(the implemented branch is the alternative, not the recommended one), Agent 3 reviews the
-promotion/outcome port, an independent validator re-measures `R21-C11-poisoned`, and the
-lock-wait slot is fixed as its own work item rather than as a partial guard.
+**HOLD — candidate base published, port transplanted, not release-ready.**
+Appendix E step 1 is complete and matches Agent 1's acceptance (`d03f4b0`; 2651 passed,
+3 skipped, 14 xfailed, exit 0). The Agent 6 round-3 work is transplanted onto it
+(`e11dd19`, `c850715`) and is green locally (2787 passed, 3 skipped, 0 failed, 0 xfailed,
+exit 0; 13 of 13 named gates ordinary passing). This is **not** a PASS verdict and **not** CI:
+the named canonical branch does not exist on the remote (F-R4-05), F10 child-import
+attestation is absent (R10), the classifier conflicts with Agent 3's normative contract on
+D-1 and D-9 and lacks GOAL-9 and OBS-1 (R9, F-R4-04), the empty-parameter skip is
+unresolved (R11), and no GitHub Actions run, independent validation or Agent 28 verdict
+exists. The Round 3 verdict for the pre-reset candidate remains **PORT PATCH** with the
+conditions listed under Recommended action.
