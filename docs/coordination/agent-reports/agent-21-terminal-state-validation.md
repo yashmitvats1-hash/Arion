@@ -419,14 +419,23 @@ Unpinned in the working tree: `37 skipped in 0.06s` (shared suite stays green).
 
 **Whole candidate suites, ordinary run (no `--runxfail`), inside each tree:**
 
-* PR #30: `2651 passed, 3 skipped, 14 xfailed in 259.72s` (exit 0). Pinned
+* PR #30: `2651 passed, 3 skipped, 14 xfailed` — exit 0, first run `259.72s`,
+  logged re-run `223.51s` (`agent-evidence/agent-21/suite-pr30.log`). Pinned
   strict-xfail reasons: `R3-G01`, `R3-G02`, `R3-G03`, `R3-G06`, `R21-C03`,
   `R21-C05`, `R21-C07`, `R21-C11` (×2), `R21-C12`, `R22-C08`, Issue #18.
-* PR #31: `2259 passed, 2 skipped, 9 xfailed in 242.23s` (exit 0). Only the
+* PR #31: `2259 passed, 2 skipped, 9 xfailed` — exit 0, first run `242.23s`,
+  logged re-run `208.96s` (`agent-evidence/agent-21/suite-pr31.log`). Only the
   Issue #18 baseline defect is pinned — PR #31's suite contains **no** G01/G04/
   C03/C08 gate, so its green suite is not evidence for those contracts.
 * GitHub Actions: `check-runs.total_count = 0` for both heads; combined status
   `pending`, zero statuses. Local results only.
+
+**Machine-readable evidence** for every row above is committed under
+`docs/coordination/agent-evidence/agent-21/` (gate matrices per tree, probe pytest
+logs per tree, restart-separated `run_goal` series, default-planner flow dumps,
+full-suite logs, a `command-manifest.txt` with each command's cwd/exit code, an
+`environment.md` with toolchain versions and the pinned SHAs, plus copies of the
+probe module and the four diagnostics).
 
 ## Risk
 
@@ -499,6 +508,35 @@ Unpinned in the working tree: `37 skipped in 0.06s` (shared suite stays green).
 * **Compatibility note for the integrator:** the two trees' episode verification
   dicts differ (PR #31 adds keys). Gates that assert exact dicts will need the
   semantic form used by C03/C08 rather than key-for-key equality.
+
+## Publication (issue #32 direct-publication protocol)
+
+Published per “ARION: 30-Agent Report Registry and Direct-Publication Protocol”
+(issue **#32**, created 2026-12-05T02:38:38Z; work-order packet on
+`coordination/30-agent-work-orders-2026-12-05`, PR **#33**):
+
+* **Report path:** `docs/coordination/agent-reports/agent-21-terminal-state-validation.md`
+  (uniquely Agent 21's file; no other agent's report touched).
+* **Evidence path:** `docs/coordination/agent-evidence/agent-21/` (see Evidence).
+* **Branch:** `arena/b8381118-arion`, based on `main` @ `77dad38`. Report commit
+  `236896ec2eec448e0bbbd3aef83868f5e18f3beb`; evidence commit recorded in the PR.
+  **Deviation, stated explicitly:** step 2 of the protocol asks for a branch named
+  `agent-21/<short-topic>-2026-12-05`. This agent session is pinned to the single
+  branch `arena/b8381118-arion` and is not permitted to create, rename, switch to
+  or push any other branch, so the required name could not be used. The content and
+  paths follow the protocol; only the branch name differs. (Agent 4's PR #34 shows
+  the same arena-branch reality.)
+* **Pull request:** opened from `arena/b8381118-arion` targeting
+  `coordination/30-agent-work-orders-2026-12-05`, kept **open**, not merged.
+* **Registry comment:** posted on issue #32 with the report link, PR URL, branch,
+  commit SHA, tested source SHAs, commands/results and unresolved blockers.
+* **Tested source SHAs:** PR #30 head `3309d2cc4eb3da5e045891b411a125542179762c`,
+  PR #31 head `baa315b885c34e282ea4e8e450498d5459d59db6`, baseline `main`
+  `77dad38ed05e4992a471f86c205a626e96ab81a0`. No GitHub Actions evidence exists for
+  any of them.
+* **Unresolved blocker:** the canonical integrated candidate SHA has not been
+  published to this agent, so no verdict is given for “the exact candidate” —
+  only per-SHA verdicts.
 
 ## Limitations
 

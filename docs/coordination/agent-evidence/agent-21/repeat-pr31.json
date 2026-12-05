@@ -1,0 +1,244 @@
+{
+  "pinned_tree": "/tmp/agent21-pr31",
+  "arion_file": "/tmp/agent21-pr31/arion/__init__.py",
+  "first_call_returned_status": "active",
+  "first_call_task_count": 1,
+  "fresh_engine_calls": [
+    {
+      "call": 1,
+      "returned_goal_status": "active",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "next_action": "replan",
+      "evidence_reason": "task_failed",
+      "required_skipped_steps": [
+        0
+      ],
+      "latest_verified_required_steps": 0,
+      "task_count": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed",
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 2,
+      "returned_goal_status": "active",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "next_action": "replan",
+      "evidence_reason": "task_failed",
+      "required_skipped_steps": [
+        0
+      ],
+      "latest_verified_required_steps": 0,
+      "task_count": 3,
+      "task_statuses": [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 3,
+      "returned_goal_status": "active",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "next_action": "replan",
+      "evidence_reason": "task_failed",
+      "required_skipped_steps": [
+        0
+      ],
+      "latest_verified_required_steps": 0,
+      "task_count": 4,
+      "task_statuses": [
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "task_completed_events": 0
+    },
+    {
+      "call": 4,
+      "returned_goal_status": "active",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "next_action": "replan",
+      "evidence_reason": "task_failed",
+      "required_skipped_steps": [
+        0
+      ],
+      "latest_verified_required_steps": 0,
+      "task_count": 5,
+      "task_statuses": [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ]
+      ],
+      "step_attempts": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "episode_outcomes": [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "task_completed_events": 0
+    }
+  ],
+  "task_count_series": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "returned_status_series": [
+    "active",
+    "active",
+    "active",
+    "active"
+  ],
+  "episode_outcome_series": [
+    [
+      "failed",
+      "failed"
+    ],
+    [
+      "failed",
+      "failed",
+      "failed"
+    ],
+    [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+    ],
+    [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+    ]
+  ]
+}

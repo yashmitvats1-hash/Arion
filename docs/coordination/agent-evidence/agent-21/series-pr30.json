@@ -1,0 +1,705 @@
+{
+ "tree": "/tmp/agent21-pr30",
+ "arion": "/tmp/agent21-pr30/arion/__init__.py",
+ "scenarios": {
+  "skip": {
+   "after_drive": {
+    "task_status": "completed",
+    "step_statuses": [
+     "skipped"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.skipped",
+     "strategy.selected",
+     "task.completed",
+     "task.created",
+     "task.planning",
+     "task.resumed"
+    ],
+    "goal_status": "blocked",
+    "goal_blockers": [
+     "work_skipped"
+    ],
+    "episode_outcomes": [
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 2,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 3,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 4,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 5,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 6,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 7,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 8,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    },
+    {
+     "call": 9,
+     "returned": "blocked",
+     "next_action": "resolve_blocker",
+     "reason": "blocked",
+     "task_count": 1,
+     "task_statuses": [
+      "completed"
+     ],
+     "goal_blockers": [
+      "work_skipped"
+     ]
+    }
+   ]
+  },
+  "failure": {
+   "after_drive": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  },
+  "denial": {
+   "after_drive": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "step_results": [
+     false
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "permission.denied",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.normalized"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "denied",
+     "denied",
+     "denied",
+     "denied",
+     "denied",
+     "denied"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  },
+  "unverifiable": {
+   "after_drive": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "step_results": [
+     true
+    ],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "observation.recorded",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.failed"
+    ],
+    "goal_status": "failed",
+    "goal_blockers": [],
+    "episode_outcomes": [
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed",
+     "failed"
+    ]
+   },
+   "series": [
+    {
+     "call": 1,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 2,
+     "task_statuses": [
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 2,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 3,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 3,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 4,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 4,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 5,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 5,
+     "returned": "active",
+     "next_action": "replan",
+     "reason": "task_failed",
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 6,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 7,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 8,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    },
+    {
+     "call": 9,
+     "returned": "failed",
+     "next_action": "none",
+     "reason": null,
+     "task_count": 6,
+     "task_statuses": [
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed",
+      "failed"
+     ],
+     "goal_blockers": []
+    }
+   ]
+  }
+ }
+}
