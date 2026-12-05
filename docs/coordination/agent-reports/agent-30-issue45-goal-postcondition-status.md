@@ -154,3 +154,26 @@ The separate integrated-candidate assessment is **NOT RUN**: at the latest refre
 #### Current verdict and next step
 
 **CONFIRMED on canonical base `97d94d2`:** a convincing but altered read observation can still lead to a `completed` claim while the resulting file does not match the real source. The existing wrong-resource file and DB cases also remain false successes on that base. This is **not** a result on Agent 6's integrated candidate. Re-run the same probes, plus any added controls, on the immutable `candidate/reliability-2026-12-05` SHA when Agent 6 publishes it; do not infer candidate status from the canonical base.
+
+### Round 4 continuation — Issue #61 — 2026-12-05 UTC
+
+Issue [#61 — Round 4: Canonical reliability candidate and same-SHA validation](https://github.com/yashmitvats1-hash/Arion/issues/61) extends Agent 30's report-only assignment: independently assess wrong-resource writes, wrong database rows, tampered reads, retry after denial/failed HTTP, and stale memory, then validate against Agent 6's exact candidate SHA. Issue #61 authorizes Agent 6 to publish `candidate/reliability-2026-12-05` from PR #30 canonical base `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`, rebased onto main `77dad38ed05e4992a471f86c205a626e96ab81a0`. Other agents must not substitute separate PR snapshots.
+
+The existing external-state suite covers the assigned dimensions on the **canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` only**:
+
+| Issue #61 dimension | Probe(s) | Canonical-base verdict |
+|---|---|---|
+| Wrong-resource filesystem write | A04 | **FAIL** — requested path absent, alien path changed, claim `completed`. |
+| Wrong database row | A16 | **FAIL** — wrong row changed, requested row unchanged, claim `completed`. |
+| Tampered/unverified read | A17 | **FAIL** — wrapped real read observation tampered; output differed from source but claim `completed`. |
+| Retry after denial / failed HTTP | A12 / A08 | **FAIL / FAIL** — two planner calls across denied repeats; duplicate fake HTTP request on status 500. No false-success claim in either case. |
+| Stale memory | A18 / A20 | **NOT REPRODUCED / PASS** — source appearance was followed by a successful read; prior success on another resource did not substitute for explicit `notes.txt`. |
+| Positive read control | A19 | **PASS** — fixture source actually read. |
+
+At this continuation, the exact candidate-ref check was repeated:
+
+```text
+git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05
+```
+
+It returned no ref (empty stdout, exit 0). Therefore the Round 4 candidate assessment is **NOT RUN**; there is no candidate SHA to pin yet. The canonical-base results above remain base-only and do not establish candidate behavior or CI. Once Agent 6 publishes the branch, fetch and record its immutable SHA, then run the existing 12-case and A17–A20 suites from disposable snapshots of that exact SHA; compare fixture/external state against Arion's claims and publish per-case classifications. No production code, shared gates, merges, or releases were changed or performed.
