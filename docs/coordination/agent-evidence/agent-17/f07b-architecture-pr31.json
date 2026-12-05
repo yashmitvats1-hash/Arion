@@ -1,0 +1,94 @@
+{
+  "a_retarget": {
+    "explicit_ordered_role_field_present": false,
+    "fingerprint_fields": [
+      "action",
+      "capability",
+      "params_digest",
+      "resource",
+      "resource_fingerprint",
+      "resource_kind",
+      "resource_redacted",
+      "risk",
+      "scope",
+      "security_relevant_params",
+      "side_effects"
+    ],
+    "fingerprints_differ": true,
+    "positive_control_same_payload_matches": true,
+    "stored_ab_matches_ac": false
+  },
+  "arion_imported_from": "/tmp/v6/pr31/arion/__init__.py",
+  "b_operator_surface": {
+    "ApprovalRequest_fields": [
+      "action",
+      "actor_chain",
+      "approval_id",
+      "capability",
+      "created_at",
+      "decided_at",
+      "decision_actor",
+      "expired_at",
+      "fingerprint",
+      "goal_id",
+      "params_keys",
+      "requester_actor",
+      "resource",
+      "resource_kind",
+      "risk",
+      "scope",
+      "side_effects",
+      "status",
+      "step_index",
+      "summary",
+      "task_id",
+      "updated_at"
+    ],
+    "ApprovalRequest_role_bearing_fields": [],
+    "note": "task-side approval record and operator queue object are different projections; F07b names the operator-facing summary",
+    "queue_object_carries_roles": false,
+    "task_record_carries_roles": true,
+    "task_record_role_entries": [
+      "source",
+      "dest"
+    ]
+  },
+  "c_optionality": {
+    "PlanStep_fields": [
+      "action",
+      "attempts",
+      "capability",
+      "depends_on",
+      "error",
+      "guidance",
+      "index",
+      "intent",
+      "max_attempts",
+      "params",
+      "result",
+      "scope",
+      "skipped_reason",
+      "status",
+      "verification",
+      "verification_absent"
+    ],
+    "has_optional_flag": false,
+    "has_required_flag": false,
+    "optional_step_testable": false
+  },
+  "d_legacy": {
+    "current_legacy_helper_includes_digest": true,
+    "legacy_primary_only_reused_for_ab": false,
+    "legacy_primary_only_reused_for_ac": false,
+    "legacy_shape_has_params_digest": false
+  },
+  "f07b_assessment": {
+    "a_retarget_rejected": true,
+    "b_operator_summary_complete": false,
+    "c_optional_steps_testable": false,
+    "d_legacy_fails_closed": true,
+    "f07_alone_satisfies_f07b": false
+  },
+  "probe": "agent17-f07b-architecture",
+  "python": "3.11.2"
+}

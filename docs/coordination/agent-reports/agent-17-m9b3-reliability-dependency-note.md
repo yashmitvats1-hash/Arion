@@ -313,3 +313,179 @@ same class of blocker as the missing `workflows` scope reported for CI.
   (content and withdrawal notice preserved; all relative links repaired and
   verified). `docs/adr/` is back to **63** files, so Agent 1 owns 064 allocation
   without an on-disk collision from me.
+
+---
+
+# ROUND 4 ADDENDUM — Issue #61, 2026-12-05
+
+**Assignment:** *"Keep M9-B.3 deferred; update only if the candidate changes its
+prerequisite measurements."*
+
+**Outcome: deferral STANDS. Two corrections are required — one to my own prior
+recommendation, one to the integration picture.** The prior sections above are
+retained unaltered as the historical record.
+
+## R4.1 Identity and what actually moved
+
+| field | value |
+|---|---|
+| Branch | `arena/640c8b53-arion` (status `pr_open`, PR #49) |
+| Base SHA | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` |
+| HEAD at start of round | `da18e49d2f405028bfeae3218f93a44654bbb528` |
+| Production edits | none |
+
+| ref | exact SHA | vs Issue #61 snapshot |
+|---|---|---|
+| `main` | `77dad38ed05e4992a471f86c205a626e96ab81a0` | unchanged |
+| PR #30 | `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` | unchanged |
+| PR #31 | **`0464924eb1425f5621c9afae4c63a1375aec3abe`** | **MOVED** from `4346f1fa…` |
+| coordination | `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb` | unchanged |
+| **canonical candidate** | **DOES NOT EXIST** | `git ls-remote` → no `candidate/` ref |
+
+**Sandbox note.** The workspace was refreshed and my local branch had been reset
+to the base commit while my commit remained safe on `origin`. I verified every
+working-tree file was byte-identical to the published commit
+(`git hash-object` vs `git rev-parse <sha>:<path>`, **0 mismatches**) before
+realigning local to `origin/arena/640c8b53-arion`. Nothing was lost, nothing was
+force-pushed, and the published branch was not rewritten.
+
+**Issue #61 citation defect (minor, for Agent 1).** The issue cites PR #31 as
+`4346f1fa5223dbbed5c26e135fb01a17b38148c` — **39 hex characters**, one short of a
+valid SHA-1. The real prior head was `4346f1fa5223dbbed5c26e135fb01a17b38148c4`.
+It is also now stale; the current head is `0464924e…`.
+
+## R4.2 CORRECTION to the integration picture — PR #31 production is now identical to PR #30
+
+My §3 above said PR #31's production tree had changed and must be re-derived. It
+has changed **again**, and this time it resolves the conflict rather than
+complicating it:
+
+```
+PR30@97d94d2c  arion=906776843295cac07afa3b498dbe8af851086911  tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+PR31@0464924e  arion=906776843295cac07afa3b498dbe8af851086911  tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+git diff --name-only 97d94d2c 0464924e -- arion/   →  0 files
+```
+
+**PR #31's `arion/` and `tests/` trees are now byte-identical to PR #30's.** The
+entire remaining delta is **12 files, all under `docs/coordination/`** (Agent 6's
+reports and evidence).
+
+The subsystems the packet excludes are **gone** from PR #31 at this head:
+
+| path | `4346f1fa` (prior) | `0464924e` (current) |
+|---|---|---|
+| `arion/state/outcome.py` | PRESENT | **ABSENT** |
+| `arion/identity` | PRESENT | **ABSENT** |
+| `arion/initiative` | PRESENT | **ABSENT** |
+| `arion/state/outcomes.py` (Agent 3) | — | ABSENT |
+| `arion/memory/promotion.py` (Agent 3) | — | ABSENT |
+
+**Consequences for Agent 1 / Agent 6 / Agent 26:**
+
+1. The Issue #61 conflict matrix ("20 common files, 11 conflicting files / 30
+   hunks at PR #31@4346f1f") is **stale**. At the current head there are **zero
+   production conflicts** because the production trees are identical.
+2. There is **nothing left to selectively port from PR #31's production tree** —
+   it *is* PR #30's tree. The dispatch-record / `step.recovered` / legacy-
+   revalidation work must already be inside PR #30's tree, or it is not present
+   anywhere. **Agent 6 should confirm which**, rather than planning a port.
+3. Agent 3's `outcomes.py` / `promotion.py` are in **neither** tree and still need
+   porting. That remains the real semantic work.
+
+I am reporting the tree facts, not re-deriving Agent 1's plan or Agent 26's
+matrix — those are their ownership.
+
+## R4.3 CORRECTION to my own A1 amendment — F07b supersedes it
+
+My §8 recommended: *"A1 may be satisfied by documenting F07 `params_digest` as the
+binding mechanism plus a permanent regression test."* That was correct against
+the **older, weaker** requirement. Issue #61 now makes **F07b** a release blocker
+with strictly stronger wording: bind the **ordered complete resource-role set**
+into the fingerprint **and the operator-facing approval summary**, reject
+retargeting **including for optional steps**, and define **safe legacy handling**.
+
+Probe: `probe_f07b_architecture.py` → `f07b-architecture-{pr30,pr31}.json`.
+Identical results on both trees (as expected — identical production trees).
+
+| F07b sub-requirement | measured | verdict |
+|---|---|---|
+| (a) approving `dest=A` then retargeting `dest=B` is rejected | fingerprints differ; stored `ab` does **not** match `ac`; positive control (same payload) **does** match | **MET** by F07 |
+| (b) operator-facing approval summary carries every resource role | `ApprovalRequest` role-bearing fields = **`[]`**; the *task-side* record carries `['source','dest']` but that is a **different projection** | **NOT MET** |
+| (c) retargeting rejected **for optional steps** | `PlanStep` has **no** `required` and **no** `optional` field — optionality is **not expressible** | **NOT TESTABLE** |
+| (d) safe legacy handling for primary-only approvals | a pre-F07 primary-only stored shape is **not** reused for `ab` or `ac`; the current legacy helper includes `params_digest` | **MET** (fails closed) |
+| explicit ordered role field in the fingerprint | absent (`resources` / `resource_roles` / `role_set` all missing) | **NOT MET** |
+
+**`f07_alone_satisfies_f07b = false`.**
+
+**Therefore I withdraw the §8 A1 amendment.** A1's objective is **partially** met
+on the PR #30 base: the security-critical retarget rejection and legacy
+fail-closed behaviour are already achieved by F07, but the **operator-facing
+role display** and the **ordered role-set binding** are not, and the
+**optional-step** clause cannot even be expressed yet.
+
+### New dependency edge this establishes
+
+**F07b depends on Agent 3's optionality contract landing first.** `PlanStep` has
+no `required`/`optional` field on the candidate base, so the "including for
+optional steps" clause of F07b is **not implementable or testable** until
+optionality exists. Ordering:
+
+```
+Agent 3 optionality (PlanStep.required, legacy defaults to required)
+        └─> F07b optional-step retarget rejection
+                └─> A1 (ordered role-set binding + operator role display)
+                        └─> R1, L1
+                                └─> V2, C1, T1   (M9-B.3)
+```
+
+This **strengthens** the deferral argument: M9-B.3's A1 gate now sits behind a
+release blocker that itself sits behind unfinished contract work.
+
+## R4.4 Prerequisite measurements re-taken — unchanged
+
+`probe_role_coverage.py` re-run at the current heads
+(`role-coverage-round4-{pr30,pr31}.json`):
+
+| primitive | PR30 `97d94d2c` | PR31 `0464924e` |
+|---|---|---|
+| authorization boundary | 2/2 | 2/2 |
+| approval fingerprint | 2/2 | 2/2 |
+| mutation lock (L1) | **1/2** | **1/2** |
+| recovery record (R1) | **1/2** | **1/2** |
+
+`roles_locked = ["source"]`, `roles_NOT_locked = ["dest"]`,
+`live_today = false` (0 production multi-role actions) on both.
+
+Memory gates re-run at PR30 `97d94d2c`: **12 passed, 5 xfailed** — R21-C05 and
+R21-C11 still open (`round4-pr30-memory-gates.txt`).
+
+**No prerequisite improved. M9-B.3 deferral stands unchanged.**
+
+## R4.5 Updated verdict
+
+| subject | Round-3 verdict | Round-4 verdict |
+|---|---|---|
+| M9-B.3 overall | DEFER | **DEFER — unchanged, re-measured** |
+| A1 satisfied by F07 alone | recommended | **WITHDRAWN — F07b is stronger; 2 of 4 clauses unmet** |
+| A1 as designed | DEFER | **REQUIRED, but gated behind F07b + optionality** |
+| R1, L1 | PORT AS REQUIREMENT | **unchanged** |
+| PR #31 selective port | re-derive at new head | **production trees now identical to PR #30 — nothing to port** |
+| candidate readiness | NOT ELIGIBLE | **NOT ELIGIBLE — no candidate SHA exists, no CI** |
+
+## R4.6 Limitations this round
+
+1. **No canonical candidate exists.** Everything is measured on PR #30
+   `97d94d2c` and PR #31 `0464924e`, **not** on a rebased candidate. All numbers
+   must be re-taken on Agent 1's published SHA.
+2. **F07b clauses (b) and (c) are structural findings**, measured from dataclass
+   fields and the two projections, not from a live operator UI session. I did not
+   run the approval API server.
+3. **Agent 19 owns the F07b adversarial test** and Agent 14 the approval tests. My
+   probe is an architecture-dependency measurement, not a substitute for their
+   gates, and must not be counted as one.
+4. **T1 still NOT RUN**; no concurrency experiment. Lock coverage is measured from
+   the identity function.
+5. **CI absent** on main, `97d94d2c`, `0464924e`. No PASS verdict issued.
+6. Fixture-based; the two-role capability is disposable and never executed. All
+   gaps remain **latent**.
+7. Shallow clone; no ancestry/rebase claims.
