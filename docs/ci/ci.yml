@@ -1,6 +1,6 @@
 name: CI
 
-# Independent Linux / Python 3.11 verification lane for Arion (Round 3, Agent 27).
+# Independent Linux / Python 3.11 verification lane for Arion (Agent 27, 2026-12-05).
 #
 # SUPPORTED PLATFORM: Linux x86_64 + CPython 3.11 ONLY.
 # Identity-bound mutation publication (PR #25 / PR #30 `dirfs.py`) requires
@@ -46,7 +46,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PYTHONUNBUFFERED: "1"
@@ -92,7 +92,8 @@ jobs:
         run: |
           set -eu
           python -m pip install --editable . --no-deps --no-build-isolation
-          python -c 'import arion; print("arion:", arion.__file__)'
+          # Verify import from /tmp so subprocesses do not rely on repo-root cwd.
+          (cd /tmp && python -c 'import arion; print("arion:", arion.__file__)')
 
       - name: Enforce Linux / Python 3.11 platform & dependency contract
         run: |
@@ -115,16 +116,26 @@ jobs:
           fi
           python scripts/ci_run_focused_suites.py --junitxml=pytest-focused.xml $extra
 
+      - name: Verify focused-suite skip allowlist & record defect summary
+        run: |
+          set -eu
+          python scripts/ci_check_junit_gates.py pytest-focused.xml \
+            --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
+            --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+            --json-out ci-gate-report-focused.json
+
       - name: Full test suite (pytest -ra)
         run: |
           set -eu
           python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
 
       - name: Verify skip allowlist & publish unresolved strict-xfail defect report
-        # Explicitly allows ONLY:
+        # Explicitly allows ONLY exact node IDs (zero wildcards so F05/F06 or
+        # any other Issue #18 probe can NEVER silently skip):
         #   1. Live-provider smoke test (no external credentials on CI).
-        #   2. Empty UNFIXED_GATES harness artefact on branches where all 12
-        #      Issue #18 defects have been promoted to FIXED_GATES.
+        #   2. Empty UNFIXED_GATES harness placeholder (`[NOTSET]`) on branches
+        #      where all 12 Issue #18 defects have been promoted to FIXED_GATES.
         #   3. Known baseline fixture-collision bug in test_capabilities.py:53
         #      (remove this allow entry once test_capabilities.py is fixed;
         #      symlink read containment is actively verified by
@@ -140,7 +151,7 @@ jobs:
           python scripts/ci_check_junit_gates.py pytest-full.xml \
             --label "Full Suite (ubuntu-24.04, Python 3.11)" \
             --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
-            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant*" \
+            --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
             --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
             --json-out ci-gate-report-full.json \
             --github-annotations \
@@ -154,6 +165,7 @@ jobs:
           path: |
             pytest-focused.xml
             pytest-full.xml
+            ci-gate-report-focused.json
             ci-gate-report-full.json
           if-no-files-found: warn
           retention-days: 14

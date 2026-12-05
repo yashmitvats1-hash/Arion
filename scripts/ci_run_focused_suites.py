@@ -5,11 +5,15 @@ Unlike PR #27's hardcoded 23-file list (where 16 files do not exist on `main`
 77dad38e and abort pytest with exit code 4), this runner separates:
   * CORE_REQUIRED: baseline safety/recovery/verification/audit suites that MUST
     exist on every branch. Missing any file here fails closed (exit 2).
-  * CANDIDATE_SUITES: remediation and Round 2.1/2.2 suites introduced on
-    candidate branches (e.g. PR #25, PR #30). Every file present in the current
-    checkout is executed automatically; absent files are reported explicitly.
-    Pass `--require-candidate-suites` to fail closed if any candidate suite is
-    missing.
+  * CANDIDATE_SUITES: remediation and Round 2.1/2.2/3 suites introduced on
+    the canonical reliability base (PR #25 / PR #30) plus the CI contract test.
+    Every file present in the current checkout is executed automatically;
+    absent files are reported explicitly. Pass `--require-candidate-suites` to
+    fail closed if any candidate suite is missing.
+  * OPTIONAL_PORT_SUITES: selective test suites from sibling candidates (e.g.
+    PR #31 interrupted-step/revalidation and Agent 3 contract suites) that run
+    automatically whenever present without blocking `--require-candidate-suites`
+    if renamed during Agent 6's canonical port.
 """
 from __future__ import annotations
 
@@ -29,6 +33,7 @@ CORE_REQUIRED: tuple[str, ...] = (
     "tests/test_approval.py",
     "tests/test_approval_compatibility_fencing.py",
     "tests/test_atomic_approval.py",
+    "tests/test_fingerprint_hardening.py",
     # Capability containment & declarations
     "tests/test_capabilities.py",
     "tests/test_capability_boundary_transit.py",
@@ -41,10 +46,15 @@ CORE_REQUIRED: tuple[str, ...] = (
     "tests/test_append_capability.py",
     "tests/test_append_execution.py",
     "tests/test_irreversible_mutation_locking.py",
-    # Recovery, crash consistency, fencing
+    # Recovery, crash consistency, fencing, scheduling, skipping
     "tests/test_recovery_fencing.py",
     "tests/test_atomic_recovery_acknowledgement.py",
     "tests/test_persistence_crash_consistency.py",
+    "tests/test_checkpoint_retention.py",
+    "tests/test_scheduler_restart.py",
+    "tests/test_cross_goal_concurrency.py",
+    "tests/test_step_skipped.py",
+    "tests/test_replanning.py",
     "tests/test_task_lifecycle_fencing.py",
     "tests/test_plan_version_completion_fencing.py",
     "tests/test_plan_version_failure_fencing.py",
@@ -59,12 +69,15 @@ CORE_REQUIRED: tuple[str, ...] = (
 
 CANDIDATE_SUITES: tuple[str, ...] = (
     # PR #25 / F05 / F06 / F10 containment & crash integrity
+    "tests/test_cleanup_isolation.py",
+    "tests/test_git_metadata_aliases.py",
     "tests/test_git_metadata_containment.py",
     "tests/test_git_metadata_read_substitution.py",
     "tests/test_git_worktree_indirection.py",
     "tests/test_generic_git_metadata_boundary.py",
     "tests/test_git_meta_robustness.py",
     "tests/test_path_component_substitution.py",
+    "tests/test_read_list_descriptor_containment.py",
     "tests/test_root_anchoring.py",
     "tests/test_write_tempfile_safety.py",
     "tests/test_staging_publish_interposition.py",
@@ -75,7 +88,7 @@ CANDIDATE_SUITES: tuple[str, ...] = (
     "tests/test_journal_interface_adapters.py",
     "tests/test_recovery_ack_fresh_authorization.py",
     "tests/test_sqlite_durability_contract.py",
-    # PR #30 / Issue #22 / Round 2.1 / Round 2.2 suites
+    # PR #30 / Issue #22 / Round 2.1 / Round 2.2 / Round 3 suites
     "tests/test_f01_unsupported_intents.py",
     "tests/test_f02_goal_plan_coverage.py",
     "tests/test_f03_skipped_work.py",
@@ -89,8 +102,19 @@ CANDIDATE_SUITES: tuple[str, ...] = (
     "tests/test_false_success_memory_invariant.py",
     "tests/test_round21_outcome_truth.py",
     "tests/test_round22_false_success_loop.py",
+    "tests/test_round3_coordination_gates.py",
     # CI lane contract suite (Agent 27)
     "tests/test_ci_reproducibility_contract.py",
+)
+
+OPTIONAL_PORT_SUITES: tuple[str, ...] = (
+    # Selective requirements from PR #31 (baa315b8) and Agent 3 (f10fda73)
+    "tests/test_r22_c08_interrupted_steps.py",
+    "tests/test_memory_legacy_revalidation.py",
+    "tests/test_round2_outcome_truth.py",
+    "tests/test_round2_retrieval_provenance.py",
+    "tests/test_round2_strategy_outcome_achievement.py",
+    "tests/test_round3_learning_path_gates.py",
 )
 
 
@@ -99,12 +123,13 @@ def resolve_suites(
     *,
     require_candidate_suites: bool = False,
 ) -> tuple[list[str], list[str], list[str], list[str]]:
-    """Return (selected, missing_core, present_candidate, absent_candidate)."""
+    """Return (selected, missing_required, present_candidate, absent_candidate)."""
     missing_core = [p for p in CORE_REQUIRED if not (repo_root / p).is_file()]
     present_core = [p for p in CORE_REQUIRED if (repo_root / p).is_file()]
     present_candidate = [p for p in CANDIDATE_SUITES if (repo_root / p).is_file()]
     absent_candidate = [p for p in CANDIDATE_SUITES if not (repo_root / p).is_file()]
-    selected = present_core + present_candidate
+    present_optional = [p for p in OPTIONAL_PORT_SUITES if (repo_root / p).is_file()]
+    selected = present_core + present_candidate + present_optional
     if require_candidate_suites and absent_candidate:
         missing_core = missing_core + absent_candidate
     return selected, missing_core, present_candidate, absent_candidate
@@ -130,14 +155,20 @@ def main(argv: list[str] | None = None) -> int:
         args.repo_root,
         require_candidate_suites=args.require_candidate_suites,
     )
+    present_opt = [p for p in OPTIONAL_PORT_SUITES if (args.repo_root / p).is_file()]
+    absent_opt = [p for p in OPTIONAL_PORT_SUITES if not (args.repo_root / p).is_file()]
     summary = {
         "core_count": len(CORE_REQUIRED),
         "selected_count": len(selected),
         "present_candidate_count": len(present_cand),
         "absent_candidate_count": len(absent_cand),
+        "present_optional_port_count": len(present_opt),
+        "absent_optional_port_count": len(absent_opt),
         "missing_required": missing,
         "selected": selected,
         "absent_candidate": absent_cand,
+        "present_optional_port": present_opt,
+        "absent_optional_port": absent_opt,
     }
     if args.list_only:
         print(json.dumps(summary, indent=2))
@@ -152,7 +183,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Running {len(selected)} focused suites "
         f"(core={len(CORE_REQUIRED)}, candidate_present={len(present_cand)}, "
-        f"candidate_absent={len(absent_cand)})."
+        f"candidate_absent={len(absent_cand)}, optional_port_present={len(present_opt)})."
     )
     cmd = [sys.executable, "-m", "pytest", "-ra", "-p", "no:cacheprovider"]
     if args.junitxml:

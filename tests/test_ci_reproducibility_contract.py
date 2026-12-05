@@ -279,6 +279,38 @@ def test_junit_gate_release_mode_passes_only_with_zero_xfails_and_zero_failures(
     assert json.loads(out.read_text(encoding="utf-8"))["release_ready"] is True
 
 
+def test_junit_gate_analyze_direct_wildcard_and_rejects_f05_skip_under_exact_notset(tmp_path):
+    xml = tmp_path / "i18.xml"
+    xml.write_text(
+        '<?xml version="1.0"?><testsuite name="pytest" tests="2" failures="0" errors="0" skipped="2">'
+        '<testcase classname="tests.test_issue18_audit_regressions" name="test_issue18_desired_invariant[NOTSET]" time="0.0">'
+        '<skipped type="pytest.skip" message="got empty parameter set" /></testcase>'
+        '<testcase classname="tests.test_issue18_audit_regressions" name="test_issue18_desired_invariant[F05-git-dotgit-symlink]" time="0.0">'
+        '<skipped type="pytest.skip" message="symlink skipped" /></testcase>'
+        "</testsuite>",
+        encoding="utf-8",
+    )
+    # Exact [NOTSET] allow-list MUST allow [NOTSET] and REJECT [F05-git-dotgit-symlink]
+    exact = junit_gates.analyze_junit_xml(
+        xml,
+        allow_skips={"tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]"},
+    )
+    assert [e.node_id for e in exact.allowed_skips] == [
+        "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]"
+    ]
+    assert [e.node_id for e in exact.unexpected_skips] == [
+        "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[F05-git-dotgit-symlink]"
+    ]
+
+    # Direct analyze_junit_xml() call with trailing wildcard '*' must strip '*' properly
+    wild = junit_gates.analyze_junit_xml(
+        xml,
+        allow_skips={"tests.test_issue18_audit_regressions::test_issue18_desired_invariant*"},
+    )
+    assert len(wild.allowed_skips) == 2
+    assert wild.unexpected_skips == []
+
+
 # --------------------------------------------------------------------------- #
 # 4. Focused suite runner fails closed on missing core files
 # --------------------------------------------------------------------------- #
@@ -288,6 +320,13 @@ def test_focused_suite_manifest_resolves_all_core_suites_on_repo():
     selected, missing, _, _ = focused_suites.resolve_suites(REPO_ROOT)
     assert missing == [], f"missing CORE_REQUIRED suites: {missing}"
     assert len(selected) >= len(focused_suites.CORE_REQUIRED)
+    # Manifest tuples must be disjoint and free of duplicates
+    all_entries = (
+        list(focused_suites.CORE_REQUIRED)
+        + list(focused_suites.CANDIDATE_SUITES)
+        + list(focused_suites.OPTIONAL_PORT_SUITES)
+    )
+    assert len(all_entries) == len(set(all_entries)), "duplicate suite entry across manifest tuples"
 
 
 def test_focused_suite_runner_fails_closed_on_empty_tree(tmp_path):
@@ -331,6 +370,13 @@ def test_ci_workflow_security_and_reproducibility_invariants():
     assert "--fail-on-xfail" in non_comment
     assert 'python-version: "3.11"' in non_comment
     assert "runs-on: ubuntu-24.04" in non_comment
+    # Exact [NOTSET] skip allowlist only — never a wildcard that could hide F05/F06 skips
+    assert "test_issue18_desired_invariant*" not in non_comment
+    assert "test_issue18_desired_invariant[NOTSET]" in non_comment
+    # Editable install must be verified outside the repo root cwd
+    assert "cd /tmp" in non_comment
+    # Never cancel push-to-main or workflow_dispatch release-gate runs
+    assert "cancel-in-progress: ${{ github.event_name == 'pull_request' }}" in non_comment
 
     # Every third-party action pinned to a 40-char commit SHA
     uses_refs = [m.group(1) for ln in text.splitlines() if (m := USES_RE.match(ln))]

@@ -77,6 +77,15 @@ def _git_info(repo_root: pathlib.Path | None) -> tuple[str, str]:
     return sha, branch
 
 
+def _matches_allow(node_id: str, allow: set[str]) -> bool:
+    for pattern in allow:
+        if pattern.endswith("*") and node_id.startswith(pattern[:-1]):
+            return True
+        if node_id == pattern:
+            return True
+    return False
+
+
 def analyze_junit_xml(
     xml_path: pathlib.Path,
     *,
@@ -115,7 +124,7 @@ def analyze_junit_xml(
                 xfails.append(GateEntry(nid, "xfail", msg))
             else:
                 entry = GateEntry(nid, "skip", msg)
-                if nid in allow or any(nid.startswith(p) for p in allow if p.endswith("*")):
+                if _matches_allow(nid, allow):
                     allowed_skips.append(entry)
                 else:
                     unexpected_skips.append(entry)
@@ -186,15 +195,6 @@ def render_markdown(report: GateReport, label: str = "pytest") -> str:
     return "\n".join(lines)
 
 
-def _matches_allow(node_id: str, allow: set[str]) -> bool:
-    for pattern in allow:
-        if pattern.endswith("*") and node_id.startswith(pattern[:-1]):
-            return True
-        if node_id == pattern:
-            return True
-    return False
-
-
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Analyze pytest JUnit XML for skips and unresolved strict xfails.")
     parser.add_argument("junit_xml", type=pathlib.Path, help="Path to pytest JUnit XML file")
@@ -228,29 +228,7 @@ def main(argv: list[str] | None = None) -> int:
     sha, branch = _git_info(args.repo_root)
     try:
         raw_allow = set(args.allow_skip)
-        # Normalize wildcard handling consistently
         report = analyze_junit_xml(args.junit_xml, allow_skips=raw_allow, commit_sha=sha, branch=branch)
-        # Re-evaluate prefix wildcards cleanly if any end with '*'
-        if any(p.endswith("*") for p in raw_allow):
-            allowed = [e for e in (report.allowed_skips + report.unexpected_skips) if _matches_allow(e.node_id, raw_allow)]
-            unexpected = [e for e in (report.allowed_skips + report.unexpected_skips) if not _matches_allow(e.node_id, raw_allow)]
-            report = GateReport(
-                total=report.total,
-                passed=report.passed,
-                failed=report.failed,
-                errors=report.errors,
-                skipped=report.skipped,
-                xfailed=report.xfailed,
-                unexpected_skips=unexpected,
-                allowed_skips=allowed,
-                xfails=report.xfails,
-                failures=report.failures,
-                error_entries=report.error_entries,
-                release_ready=(report.failed == 0 and report.errors == 0 and len(unexpected) == 0 and report.xfailed == 0),
-                commit_sha=report.commit_sha,
-                branch=report.branch,
-                python_version=report.python_version,
-            )
     except Exception as exc:  # noqa: BLE001
         print(f"ERROR: failed to read JUnit XML {args.junit_xml}: {exc}", file=sys.stderr)
         return 1
