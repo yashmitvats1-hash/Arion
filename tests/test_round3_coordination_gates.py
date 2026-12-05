@@ -93,8 +93,9 @@ from tests.test_round22_false_success_loop import (  # noqa: E402
     _resume_after_concurrent_crash,
 )
 
+# G01 was converted to an ordinary passing gate when the candidate began
+# terminalising required-skipped work (issue #61); it is no longer a defect.
 ROUND3_UNFIXED_GATES = (
-    "R3-G01-skipped-required-step-is-not-a-completed-task",
     "R3-G02-not-run-step-yields-no-capability-claim",
     "R3-G03-error-text-is-not-authorization-evidence",
     "R3-G06-interrupted-step-is-not-replayed-without-an-explicit-retry-declaration",
@@ -121,7 +122,8 @@ _DURABLE_NON_SUCCESS = frozenset({
 # --------------------------------------------------------------------------
 
 
-@pytest.mark.xfail(strict=True, reason="R3-G01-skipped-required-step-is-not-a-completed-task")
+# Converted from strict xfail to an ordinary gate: the candidate now
+# terminalises a task whose required step was skipped and blocks the goal.
 def test_g01_skipped_required_step_is_not_a_completed_task(tmp_path):
     """The milestone rule is "a skipped required operation cannot become a
     successful task or goal". The knowledge layer is already protected on

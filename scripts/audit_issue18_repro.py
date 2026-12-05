@@ -333,6 +333,20 @@ class CrashAfterAppend(FilesystemAppendCapability):
 
 
 def _crash_child(root):
+    """Run the crash scenario and attest WHICH arion package executed.
+
+    Agent 29 (F10 harness integrity): a child that imports a foreign tree, or
+    that fails to start at all, must not be reported as "the defect did not
+    reproduce". The child therefore prints a machine-readable attestation
+    before doing anything else; the parent compares it to the expected
+    candidate tree and fails the gate on a mismatch.
+    """
+    import arion  # imported here so the attestation is about the REAL module
+    print("ARION_ATTEST " + json.dumps({
+        "arion_file": str(Path(arion.__file__).resolve()),
+        "python": sys.executable,
+        "cwd": str(Path.cwd()),
+    }), flush=True)
     signal = root / "crash-signal.txt"
     planner = FixedPlanner([_append_step()], {"filesystem.append"})
     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
@@ -340,6 +354,32 @@ def _crash_child(root):
     goal_id = (root / "goal-id.txt").read_text(encoding="utf-8")
     engine.run_goal(goal_id)
     raise AssertionError("child should have exited inside capability")
+
+
+def _child_attestation(child, expected_root: Path):
+    """Parse the child's self-attestation; return (attestation, harness_error).
+
+    The gate fails when the child imported no arion, imported one outside the
+    expected candidate tree, or never printed an attestation at all.
+    """
+    marker = "ARION_ATTEST "
+    line = next((row for row in child.stdout.splitlines() if row.startswith(marker)), None)
+    if line is None:
+        return None, (
+            "child printed no import attestation (returncode=%s); "
+            "stderr tail: %s" % (child.returncode, child.stderr[-400:]))
+    try:
+        attestation = json.loads(line[len(marker):])
+    except json.JSONDecodeError as exc:
+        return None, f"child attestation was not valid JSON: {exc}"
+    arion_file = Path(attestation.get("arion_file", "")).resolve()
+    try:
+        arion_file.relative_to(expected_root.resolve())
+    except ValueError:
+        return attestation, (
+            f"child imported arion from a foreign tree: {arion_file} "
+            f"(expected under {expected_root.resolve()})")
+    return attestation, None
 
 
 def crash_append_duplicate(root):
@@ -353,13 +393,30 @@ def crash_append_duplicate(root):
         engine.run_goal(goal.id)
         req = engine.approval_store.list_requests()[0]
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
+    # F10 harness integrity (Agent 29): the child must import THIS candidate
+    # tree. Without an explicit PYTHONPATH a plain `python3 script.py` child
+    # resolves no `arion` at all, dies with ModuleNotFoundError, and the old
+    # harness read that as "did not reproduce" - a silent false green.
+    repo_root = Path(__file__).resolve().parents[1]
+    child_env = dict(os.environ)
+    child_env["PYTHONPATH"] = os.pathsep.join(
+        [str(repo_root), child_env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30,
+        capture_output=True, text=True, timeout=30, env=child_env,
     )
     after_crash = (sandbox / "journal.txt").read_text()
+    attestation, harness_error = _child_attestation(child, repo_root)
+    if harness_error is not None:
+        # A setup failure is NOT evidence about the product: report it as a
+        # harness error so the gate fails loudly instead of passing.
+        return {"reproduced": False, "harness_error": harness_error,
+                "child_returncode": child.returncode,
+                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
     if child.returncode != 86 or not (root / "crash-signal.txt").exists():
-        return {"reproduced": False, "child_returncode": child.returncode,
+        return {"reproduced": False, "harness_error": "child did not reach the crash point",
+                "attestation": attestation,
+                "child_returncode": child.returncode,
                 "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
     future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
@@ -383,6 +440,8 @@ def crash_append_duplicate(root):
             "task_status": _status(task.status),
             "append_attempts_total": attempts,
             "recovery_records": len(recoveries),
+            "attestation": attestation,
+            "crash_marker": (root / "crash-signal.txt").exists(),
         }
 
 

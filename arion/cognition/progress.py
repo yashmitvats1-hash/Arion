@@ -420,6 +420,17 @@ class DeterministicProgressEvaluator:
             if task.status == TaskStatus.FAILED
         ]
         evidence["latest_plan_failed"] = len(latest_failed)
+        # A task terminalised because its REQUIRED steps were skipped (issue
+        # #61) is failed administratively - no step of it ever failed. Only a
+        # genuine step failure outranks the skipped-work rule below; otherwise
+        # "replan" would repeatedly re-skip the same work.
+        unexplained_failures = [
+            task for task in latest_failed
+            if not getattr(task, "steps", [])
+            or any(step.status != StepStatus.SKIPPED
+                   for step in getattr(task, "steps", []))
+        ]
+        evidence["latest_plan_unexplained_failures"] = len(unexplained_failures)
 
         # Rule 8: every distinct expected step of the LATEST version has
         # SUCCEEDED in its authoritative task set, with no unresolved latest
@@ -437,21 +448,19 @@ class DeterministicProgressEvaluator:
                 evidence={**evidence, "reason": "all_work_complete"},
             )
 
-        # Rule 9: unresolved failed work on the latest plan -> replan
-        if latest_failed:
-            return ProgressResult(
-                goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
-                blockers=[], next_action="replan",
-                evidence={**evidence, "reason": "task_failed"},
-            )
-
         # Rule 9b (F03): required steps of the latest plan were SKIPPED and
         # never succeeded.  Skipping is a memory-driven avoidance, not
         # completion: the goal is durably BLOCKED with an explainable
         # work_skipped blocker instead of being reported complete.  The
         # blocker clears when a newer plan version exists, when no such step
         # remains, or when an operator clears it explicitly.
-        if skipped_only and not latest_failed:
+        # Rule 9b outranks Rule 9 only when skipped work is the WHOLE story:
+        # the latest plan's required steps were skipped and nothing else
+        # failed. Replanning then only skips them again - the evidence is the
+        # same whether the task was labelled failed (issue #61 terminalises
+        # such tasks) or left open. A failure with an executed step keeps the
+        # replan contract below.
+        if skipped_only and not unexplained_failures:
             details: list[dict[str, Any]] = []
             for task in authoritative_tasks:
                 for step in getattr(task, "steps", []):
@@ -478,6 +487,14 @@ class DeterministicProgressEvaluator:
                 next_action="skipped_work",
                 evidence={**evidence, "reason": "work_skipped",
                           "skipped_steps": details[:10]},
+            )
+
+        # Rule 9: unresolved failed work on the latest plan -> replan
+        if unexplained_failures:
+            return ProgressResult(
+                goal_id=goal.id, progress=progress, status=GoalStatus.ACTIVE.value,
+                blockers=[], next_action="replan",
+                evidence={**evidence, "reason": "task_failed"},
             )
 
         # Rule 10: outstanding work remains -> continue

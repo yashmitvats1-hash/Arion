@@ -109,10 +109,11 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # plan v1 remains immutable (unchanged from what was recorded)
     assert history[0]["plan_summary"] == gm.plan_history(gid)[0]["plan_summary"]
 
-    # failure persisted; a later task succeeded
+    # failure persisted; the replanned task is NOT a success - its required
+    # read was skipped, so it too is terminal FAILED (issue #61).
     tasks = gm.task_history(gid)
     assert any(t.status == TaskStatus.FAILED for t in tasks)
-    assert any(t.status == TaskStatus.COMPLETED for t in tasks)
+    assert not any(t.status == TaskStatus.COMPLETED for t in tasks)
 
     # audit: goal.replanned emitted with the new version
     replans = [e for e in storage.list_events() if e.kind == "goal.replanned"]

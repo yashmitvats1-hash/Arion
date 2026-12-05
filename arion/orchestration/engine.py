@@ -29,6 +29,7 @@ import json
 import os
 import threading as _threading
 from dataclasses import dataclass
+from types import SimpleNamespace
 from typing import Any
 
 from arion.capabilities.observations import normalize_observation
@@ -2317,9 +2318,11 @@ class ArionEngine:
                     task = self._run_task_owned(
                         task.id, goal_run_claim=goal_run_claim
                     )
-                    if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
+                    if task.status is TaskStatus.FAILED:
+                        self._block_on_refused_required_work(goal_id, gm, task)
+                        return gm.get_goal(goal_id)  # caller decides next step
+                    if task.status in (TaskStatus.AWAITING_APPROVAL,
+                                       TaskStatus.RUNNING):  # clean stop
                         return gm.get_goal(goal_id)  # caller decides next step
                 continue
 
@@ -2330,8 +2333,10 @@ class ArionEngine:
                 pending = self._run_task_owned(
                     pending.id, goal_run_claim=goal_run_claim
                 )
+                if pending.status is TaskStatus.FAILED:
+                    self._block_on_refused_required_work(goal_id, gm, pending)
+                    return gm.get_goal(goal_id)
                 if pending.status in (
-                        TaskStatus.FAILED,
                         TaskStatus.AWAITING_APPROVAL,
                         TaskStatus.RUNNING,
                 ):
@@ -2350,9 +2355,11 @@ class ArionEngine:
                 task = self._run_task_owned(
                     task.id, goal_run_claim=goal_run_claim
                 )
-                if task.status in (TaskStatus.FAILED, TaskStatus.AWAITING_APPROVAL,
-                           TaskStatus.RUNNING):  # RUNNING = clean stop
-                           # (cross-process capacity exhausted)
+                if task.status is TaskStatus.FAILED:
+                    self._block_on_refused_required_work(goal_id, gm, task)
+                    return gm.get_goal(goal_id)
+                if task.status in (TaskStatus.AWAITING_APPROVAL,
+                                   TaskStatus.RUNNING):  # clean stop
                     return gm.get_goal(goal_id)
 
     def _clear_stale_blockers(self, goal_id: str, gm, result) -> bool:
@@ -2392,6 +2399,131 @@ class ArionEngine:
             "goal_id": goal_id,
             "plan_version": blocker.get("plan_version"),
             "steps": (blocker.get("steps") or [])[:10],
+        })
+        return True
+
+    def _refusal_cause(self, gm, task) -> str | None:
+        """Classify why a failed task cannot progress: refusal or skipped work.
+
+        Durable and evidence-based: a DENIED cause needs a step-correlated
+        authorization event; a SKIPPED cause needs a REQUIRED step that was
+        never executed. Anything else returns None (ordinary failures keep
+        today's replan semantics).
+        """
+        try:
+            events = self.storage.list_events(task.id)
+        except Exception:
+            return None
+        for step in task.steps:
+            if step.status is StepStatus.FAILED and any(
+                    event.kind in ("permission.denied", "approval.denied",
+                                   "goal.approval.denied")
+                    and ((getattr(event, "step_id", None) == f"step_{step.index}")
+                         or (((getattr(event, "detail", None) or {}).get("step_index"))
+                             == step.index))
+                    for event in events):
+                return "authorization_denied"
+        if any(getattr(step, "required", True)
+               and step.status is StepStatus.SKIPPED for step in task.steps):
+            return "work_skipped"
+        return None
+
+    def _block_on_refused_required_work(self, goal_id: str, gm, task) -> bool:
+        """Durably BLOCK a goal whose required work was refused or never ran.
+
+        Issue #61, goal terminality: a task that fails because authorization
+        refused a REQUIRED step - or because a required step was skipped by
+        memory guidance - cannot make progress by replanning. Left ACTIVE, the
+        loop mints another failed task on every call (reproduced on this
+        candidate: five calls, five failed tasks, goal stuck active).
+
+        Denial evidence is authoritative and step-correlated: a
+        `permission.denied`/`approval.denied` event for that step. Error
+        wording is never consulted, so an upstream 403/500 or a capability
+        message cannot manufacture a refusal.
+        """
+        goal = gm.get_goal(goal_id)
+        if goal is None:
+            return False
+        if getattr(goal.status, "value", goal.status) != "active":
+            return False  # never rewrite an existing decision
+        try:
+            events = self.storage.list_events(task.id)
+        except Exception:
+            return False
+        denied = sorted({
+            step.index for step in task.steps
+            if step.status is StepStatus.FAILED
+            and any(
+                event.kind in ("permission.denied", "approval.denied",
+                               "goal.approval.denied")
+                and ((getattr(event, "step_id", None) == f"step_{step.index}")
+                     or ((getattr(event, "detail", None) or {}).get("step_index")
+                         == step.index))
+                for event in events
+            )
+        })
+        skipped = sorted(
+            step.index for step in task.steps
+            if getattr(step, "required", True)
+            and step.status is StepStatus.SKIPPED
+        )
+        if denied:
+            # One refusal is not necessarily final: a stale approval can be
+            # re-requested and a changed policy can grant what was refused a
+            # moment ago (the approval/metadata-change flows rely on that).
+            # What must NOT happen is an unbounded series of failed tasks, so
+            # the goal blocks on the SECOND consecutive authorization refusal.
+            try:
+                history = [t for t in gm.task_history(goal_id) if t.id != task.id]
+            except Exception:
+                history = []
+            if not any(self._refusal_cause(gm, prior) == "authorization_denied"
+                       for prior in history[-2:]):
+                return False
+            blocker_type = "authorization_denied"
+            detail = "required work was refused by authorization"
+            steps = denied
+        elif skipped:
+            blocker_type = "work_skipped"
+            detail = "required plan steps were skipped and never succeeded"
+            steps = skipped
+        else:
+            return False
+        step_summaries = [
+            {
+                "index": step.index,
+                "capability": step.capability,
+                "action": step.action,
+                "status": step.status.value,
+                "reason": (step.skipped_reason or step.error or "")[:200],
+            }
+            for step in task.steps if step.index in steps
+        ]
+        blocker_payload = {
+            "type": blocker_type,
+            "key": blocker_type,
+            "detail": detail,
+            "task_id": task.id,
+            "steps": step_summaries,
+            # Readers of the blocker (evaluator, tests, operators) expect the
+            # plan lineage it was derived from.
+            "plan_version": getattr(task, "plan_version", None),
+        }
+        if blocker_type == "work_skipped":
+            # Reuse the candidate's EXISTING skipped-work mechanism rather than
+            # racing it: same blocker key, same `goal.work_skipped` event.
+            self._block_on_skipped_work(
+                goal_id, gm, SimpleNamespace(blockers=[blocker_payload]))
+            return True
+        try:
+            gm.set_blocked(goal_id, blocker_payload, reason=blocker_type)
+        except Exception:
+            return False
+        self._emit("goal.blocked", task_id=task.id, success=False, detail={
+            "goal_id": goal_id,
+            "blocker": blocker_type,
+            "steps": steps,
         })
         return True
 
@@ -3485,7 +3617,11 @@ class ArionEngine:
                 if not self._goal_run_allows_task(
                         task, goal_run_claim, "task completion"):
                     return self.storage.load_task(task.id) or task
-                # every step handled -> terminal COMPLETED (existing semantics)
+                # every step handled is NOT the same as every required step
+                # accomplished: a skipped required step must never complete.
+                if self._fail_task_on_skipped_required(
+                        task, phase="execution dispatch"):
+                    return task
                 skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
                 task.status = TaskStatus.COMPLETED
                 task.completed_at = utcnow()
@@ -4125,6 +4261,69 @@ class ArionEngine:
         except Exception:
             pass
 
+    def _required_work_blocker(self, task: Task) -> str | None:
+        """Reason a task may NOT be reported COMPLETED, or None.
+
+        Release contract (issue #61): a task is successful only when every
+        REQUIRED step actually executed and passed verification. "Every step
+        reached a terminal state" is coordination, not accomplishment - a
+        required step that memory guidance SKIPPED ran nothing at all, so
+        treating it as completion manufactures a false success (reproduced on
+        this candidate: second run_goal completed a refused goal whose only
+        required step was skipped).
+
+        Scoped to the defect this gate closes: REQUIRED steps that never ran.
+        Verification-depth rules for executed steps belong to the normative
+        contract and are layered on top, not silently assumed here.
+        """
+        skipped_required = [
+            step for step in task.steps
+            if getattr(step, "required", True)
+            and step.status is StepStatus.SKIPPED
+        ]
+        if not skipped_required:
+            return None
+        indexes = ", ".join(str(step.index) for step in skipped_required[:4])
+        if len(skipped_required) > 4:
+            indexes += ", ..."
+        return f"required work not executed (skipped steps: {indexes})"
+
+    def _fail_task_on_skipped_required(
+        self, task: Task, *, phase: str
+    ) -> bool:
+        """Terminalise a task whose REQUIRED work was skipped. True if it did.
+
+        The task becomes durably FAILED with a bounded explanation and a
+        `task.failed` event carrying the canonical reason, so the audit trail,
+        the memory episode and the goal blocker all read the same non-success.
+        """
+        reason = self._required_work_blocker(task)
+        if reason is None:
+            return False
+        skipped = [step.index for step in task.steps
+                   if getattr(step, "required", True)
+                   and step.status is StepStatus.SKIPPED]
+        task.status = TaskStatus.FAILED
+        task.completed_at = utcnow()
+        task.error = task.error or reason
+        self.storage.save_task(task)
+        self._checkpoint(task, reason="task outcome skipped_required")
+        self._emit(
+            "task.failed",
+            task_id=task.id,
+            success=False,
+            detail={
+                "outcome": "skipped_required",
+                "phase": phase,
+                "reason": reason,
+                "skipped_required_steps": skipped,
+                "steps": len(task.steps),
+            },
+        )
+        self._record_memory(task)
+        self._cancel_waiters_for_task(task)
+        return True
+
     def _complete_task_shared(
         self, task: Task, goal_run_claim=None
     ) -> None:
@@ -4138,6 +4337,8 @@ class ArionEngine:
         if self._observe_goal_pause(task):
             return
         if self._fence_task_on_open_recovery(task):
+            return
+        if self._fail_task_on_skipped_required(task, phase="shared completion"):
             return
         skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
         task.status = TaskStatus.COMPLETED
@@ -4362,6 +4563,19 @@ class ArionEngine:
             self._run_tasks_owned(
                 tasks_to_run, goal_run_claims=goal_run_claims
             )
+            # A batch task that failed because required work was REFUSED or
+            # SKIPPED blocks its goal now (issue #61): the evaluator would
+            # otherwise keep replanning and mint a fresh failed task on every
+            # cycle, which is how "no progress" was being reported as work.
+            for task_id in tasks_to_run:
+                try:
+                    finished = self.storage.load_task(task_id)
+                except Exception:
+                    continue
+                if finished is None or finished.status is not TaskStatus.FAILED:
+                    continue
+                self._block_on_refused_required_work(
+                    finished.goal_id, gm, finished)
             if not self._last_run_progress and not (set(results) - before):
                 # a full cycle claimed nothing and no goal reached a
                 # decision point (e.g. cross-process capacity exhausted):

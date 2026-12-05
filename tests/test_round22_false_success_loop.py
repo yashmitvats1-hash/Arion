@@ -221,7 +221,10 @@ def test_c04_denial_then_replanning_never_completes(tmp_path, memory):
         assert DeniedWrite.calls == 0
         assert not (sandbox / "out.txt").exists()
         tasks = engine.goal_manager.task_history(goal.id)
-        assert len(tasks) == 3
+        # Bounded terminality (issue #61): the first refusal leaves one failed
+        # task, the second consecutive refusal blocks the goal, and the third
+        # call creates nothing. Previously this was 3 tasks for 3 calls.
+        assert len(tasks) == 2
         for task in tasks:
             assert task.status == TaskStatus.FAILED
             assert [s.status for s in task.steps] == [StepStatus.FAILED]

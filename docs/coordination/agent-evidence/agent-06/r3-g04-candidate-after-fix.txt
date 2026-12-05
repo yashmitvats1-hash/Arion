@@ -1,0 +1,56 @@
+
+RESULT: tasks_created=2 terminal_goal=True unbounded_task_growth=False repeated_task_defect=False
+{
+  "gate": "R3-G04",
+  "calls": [
+    {
+      "call": 0,
+      "goal_status": "active",
+      "durable_goal_status": "active",
+      "tasks_created": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "call": 1,
+      "goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "call": 2,
+      "goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "call": 3,
+      "goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "call": 4,
+      "goal_status": "blocked",
+      "durable_goal_status": "blocked",
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    }
+  ]
+}

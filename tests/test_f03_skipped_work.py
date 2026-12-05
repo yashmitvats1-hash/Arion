@@ -119,11 +119,26 @@ def test_noncanonical_duplicate_cannot_rescue_a_skipped_canonical_step():
     assert r.evidence["latest_skipped_only_steps"] == 2
 
 
-def test_failed_authoritative_task_takes_precedence_over_skipped_work():
+def test_failed_task_with_no_executed_failure_blocks_on_skipped_work():
+    """Issue #61: a task labelled FAILED because its REQUIRED step was skipped
+    never ran anything, so replanning would only skip it again. Only a genuine
+    step failure outranks the skipped-work rule (see the executed-failure test
+    below)."""
     tasks = [
         _task(task_id="t_a", status="failed", steps=[_step(0, "skipped")]),
     ]
     r = _evaluate(_goal(), tasks, _plan(1))
+    assert r.next_action == "skipped_work"
+    assert r.evidence["reason"] == "work_skipped"
+    assert r.evidence["latest_plan_unexplained_failures"] == 0
+
+
+def test_executed_step_failure_takes_precedence_over_skipped_work():
+    tasks = [
+        _task(task_id="t_a", status="failed",
+              steps=[_step(0, "failed"), _step(1, "skipped")]),
+    ]
+    r = _evaluate(_goal(), tasks, _plan(2))
     assert r.next_action == "replan"
     assert r.evidence["reason"] == "task_failed"
 
@@ -241,7 +256,9 @@ def test_memory_skip_blocks_the_goal_instead_of_completing_it(tmp_path):
         assert "prior failure" in blocker["steps"][0]["reason"]
 
         tasks = engine.goal_manager.task_history(goal.id)
-        assert [t.status.value for t in tasks] == ["failed", "completed"]
+        # Candidate fix (issue #61): the skipped-required task is no longer
+        # reported COMPLETED - nothing ran, so both cycles are failures.
+        assert [t.status.value for t in tasks] == ["failed", "failed"]
         skipped = tasks[-1].steps[0]
         assert skipped.status == StepStatus.SKIPPED
         assert skipped.guidance and skipped.guidance[0]["category"] == "step_skipped"
