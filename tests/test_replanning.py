@@ -70,7 +70,12 @@ def _engine(db_path, sandbox):
 def test_replan_after_failure_cycle(tmp_path, sandbox):
     """Cycle 1: plan v1 fails on the binary read. Cycle 2: goal reevaluated,
     memory guidance re-targets the read (explicit SKIPPED with provenance),
-    plan v2 generated; task succeeds; goal completes. Plan v1 immutable."""
+    plan v2 generated. Plan v1 immutable.
+
+    Round 2.2: a plan whose REQUIRED read is skipped is NOT a success - the
+    cycle-2 task fails and the goal stays active. Skipping work the goal
+    depends on never completes it.
+    """
     _binary_sandbox(sandbox)
     db = tmp_path / "replan.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -82,9 +87,10 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # (one long-horizon cycle per call; the failure is persisted, not hidden).
     after_c1 = engine.run_goal(gid)
     assert after_c1.status_value == "active"
-    # Cycle 2: reevaluation replans (avoid known failure) and completes.
+    # Cycle 2: reevaluation replans (avoid known failure); the required read
+    # is skipped, so the task FAILS and the goal does not complete.
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value == "active"
 
     history = gm.plan_history(gid)
     versions = [h["plan_version"] for h in history]
@@ -103,10 +109,14 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # plan v1 remains immutable (unchanged from what was recorded)
     assert history[0]["plan_summary"] == gm.plan_history(gid)[0]["plan_summary"]
 
-    # failure persisted; a later task succeeded
+    # both cycles failed: the first on execution, the second because required
+    # work was skipped. No task is ever reported COMPLETED.
     tasks = gm.task_history(gid)
-    assert any(t.status == TaskStatus.FAILED for t in tasks)
-    assert any(t.status == TaskStatus.COMPLETED for t in tasks)
+    assert [t.status for t in tasks] == [TaskStatus.FAILED, TaskStatus.FAILED]
+    assert not [e for e in storage.list_events() if e.kind == "task.completed"]
+    v2_task = tasks[-1]
+    assert v2_task.steps[1].status == StepStatus.SKIPPED
+    assert "skipped" in (v2_task.error or "")
 
     # audit: goal.replanned emitted with the new version
     replans = [e for e in storage.list_events() if e.kind == "goal.replanned"]
@@ -290,8 +300,9 @@ def test_max_replans_fails_goal(tmp_path, sandbox):
 
 
 def test_step_skipped_within_goal_plan(tmp_path, sandbox):
-    """A plan whose steps are all skipped (no safe alternative) completes the
-    goal task; goal evaluation treats skipped as handled."""
+    """A plan whose steps are all skipped (no safe alternative) FAILS the task
+    and never completes the goal (Round 2.2: skipped required work is not
+    accomplishment, so goal evaluation reports unresolved work)."""
     _binary_sandbox(sandbox)
     db = tmp_path / "skip.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -308,12 +319,14 @@ def test_step_skipped_within_goal_plan(tmp_path, sandbox):
     task.steps = [s0, s1]
     engine.storage.save_task(task)
     gm.record_plan_version(gid, "direct", [s0.to_dict(), s1.to_dict()], reason="initial_plan")
-    engine.run_task(task.id)
-    # goal evaluation: handled steps (2 skipped) >= plan steps (2) -> complete
+    out = engine.run_task(task.id)
+    assert out.status == TaskStatus.FAILED
+    # goal evaluation: the required steps were skipped, not accomplished
     result, _ = gm.evaluate(gid)
-    assert result.next_action == "complete"
+    assert result.next_action == "replan"
+    assert result.evidence["latest_required_unmet_steps"] == 2
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value != "completed"
     engine.storage.close()
 
 
@@ -372,7 +385,9 @@ def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     assert gm.latest_plan(gid)["strategy"] == "avoid_known_failures"
 
     # Cycle 3: material world change -> replan; strategy ESCALATES to
-    # defer_retry instead of repeating avoid_known_failures
+    # defer_retry instead of repeating avoid_known_failures. The plan skips
+    # both known-bad reads, so the task FAILS and the goal stays active -
+    # deferring is not achieving (Round 2.2).
     class ClockCap:
         name = "clock.now"
         description = "clock"
@@ -384,7 +399,8 @@ def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     engine.registry.register(ClockCap())
     world_monitor.observe("registered_capabilities", sorted(engine.registry.list()), source="system")
     final = engine.run_goal(gid)
-    assert final.status_value == "completed"
+    assert final.status_value == "active"
+    assert not [t for t in gm.task_history(gid) if t.status == TaskStatus.COMPLETED]
 
     history = gm.plan_history(gid)
     assert [h["plan_version"] for h in history] == [1, 2, 3]

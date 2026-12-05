@@ -19,6 +19,7 @@ from arion.orchestration.authz import ApprovalOutcome
 from arion.state.models import PlanStep, TaskStatus, VerificationPolicy
 from arion.state.store import SQLiteStorage
 from tests.test_lock_waiting import _engine, _sandbox
+from conftest import complete_goal_achieved
 
 
 def _write_step(path: str) -> PlanStep:
@@ -224,7 +225,7 @@ def test_transition_retry_rechecks_plan_lineage(tmp_path: Path) -> None:
     storage.cas_goal_terminal_fenced = fenced_cas_with_forced_retry
     try:
         with pytest.raises(GoalPlanLineageError):
-            manager.complete_goal(goal.id, reason="all_work_complete",
+            complete_goal_achieved(manager, goal.id, reason="all_work_complete",
                                   expect_plan_version=1)
     finally:
         storage.cas_goal_terminal_fenced = real_fenced_cas
@@ -262,7 +263,7 @@ def test_mismatch_fails_closed_without_side_effects(tmp_path: Path) -> None:
     task_before = storage.load_task(task.id)
 
     with pytest.raises(GoalPlanLineageError):
-        manager.complete_goal(goal.id, reason="all_work_complete",
+        complete_goal_achieved(manager, goal.id, reason="all_work_complete",
                               expect_plan_version=plan["plan_version"] + 5)
 
     after = manager.get_goal(goal.id)
@@ -377,7 +378,7 @@ def test_adr056_outcome_plan_version_attribution_survives_concurrent_readopt(
 
     manager.latest_plan = _latest_plan_with_injection
     try:
-        manager.complete_goal(
+        complete_goal_achieved(manager, 
             goal.id,
             reason="all_work_complete",
             expect_plan_version=v1,

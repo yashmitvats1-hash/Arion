@@ -22,6 +22,7 @@ from arion.orchestration.authz import RelativePathBoundary, ResourcePolicy
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import Goal, GoalStateError, GoalStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved
 
 
 def _build_goal_manager(db_path, storage=None):
@@ -109,7 +110,7 @@ def test_invalid_transition_fails_closed(tmp_path, sandbox):
     goal = gm.create_goal("inspect")
     gid = goal.id
     # active -> completed is valid, but then completed is terminal
-    gm.complete_goal(gid)
+    complete_goal_achieved(gm, gid)
     with pytest.raises(GoalStateError, match="invalid goal transition"):
         gm.pause(gid)
     with pytest.raises(GoalStateError, match="invalid goal transition"):

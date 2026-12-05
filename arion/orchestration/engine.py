@@ -17,6 +17,14 @@ within a step are permitted only for actions whose metadata marks them
 retry-safe; non-retry-safe actions fail immediately so a partially applied
 side effect is never blindly re-run.
 
+Outcome truth (Round 2.2): every terminal step carries a canonical
+`StepOutcome`, and a task may be reported COMPLETED only when every REQUIRED
+step is SUCCEEDED - executed AND authoritatively verified. A skipped,
+denied, failed, unverifiable, in-doubt or unexecuted required step makes the
+task FAILED with an explicit reason; it never becomes a completion. A
+non-retry-safe mutation whose durable ledger entry is not reflected by the
+task row is IN_DOUBT and is never replayed. See `arion.state.outcomes`.
+
 Conceptual flow per task:
   Goal -> Task -> Plan -> Authorization -> Capability -> Observation
         -> Verification -> Checkpoint -> Complete/Recover
@@ -80,12 +88,22 @@ from arion.orchestration.authz import (
     PolicyOutcome,
     ResourcePolicy,
 )
+from arion.memory.lifecycle import mark_observation_instability, observation_digest
+from arion.state.outcomes import (
+    classify_verification,
+    evaluate_completion,
+    step_is_required,
+    unsettled_mutations,
+    upstream_error,
+)
 from arion.state.models import (
+    Achievement,
     Checkpoint,
     Goal,
     GoalStateError,
     GoalStatus,
     PlanStep,
+    StepOutcome,
     StepStatus,
     VerificationPolicy,
     TASK_TERMINAL_STATUSES,
@@ -1341,6 +1359,7 @@ class ArionEngine:
         )
         if decision.outcome == PolicyOutcome.DENY:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = present_resource_reason(
                 decision.reason, request.resource_kind, request.resource
             )
@@ -2090,14 +2109,21 @@ class ArionEngine:
             "action": candidate.action,
             "scope": candidate.scope,
             "params": candidate.params,
-            "verification": {
-                "policy": candidate.verification.policy,
-                "args": candidate.verification.args,
-            },
+            "verification": (
+                {
+                    "policy": candidate.verification.policy,
+                    "args": candidate.verification.args,
+                }
+                if candidate.verification is not None else None
+            ),
             "depends_on": list(candidate.depends_on),
             "guidance": list(candidate.guidance),
             "skipped_reason": candidate.skipped_reason,
             "max_attempts": candidate.max_attempts,
+            # Round 2.2: optionality is part of the execution definition - a
+            # task that silently turns a required step into an optional one is
+            # not the canonical implementation of the plan.
+            "required": bool(candidate.required),
             "planned_status": (
                 StepStatus.SKIPPED.value
                 if candidate.status == StepStatus.SKIPPED
@@ -2968,6 +2994,9 @@ class ArionEngine:
         # -> durable mutation lock -> FIFO queue -> capability -> verify),
         # so concurrency never grants authorization. max_concurrency=1
         # reproduces the historical sequential behavior exactly.
+        if self._fence_in_doubt_mutations(task):
+            return self.storage.load_task(task.id) or task
+
         self._skipped_emitted = getattr(self, "_skipped_emitted", set())
         while True:
             if not self._goal_run_allows_task(
@@ -2995,20 +3024,10 @@ class ArionEngine:
             if not pending:
                 if self._observe_goal_pause(task):
                     return self.storage.load_task(task.id) or task
-                if not self._goal_run_allows_task(
-                        task, goal_run_claim, "task completion"):
-                    return self.storage.load_task(task.id) or task
-                # every step handled -> terminal COMPLETED (existing semantics)
-                skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-                task.status = TaskStatus.COMPLETED
-                task.completed_at = utcnow()
-                self.storage.save_task(task)
-                self._checkpoint(task, reason="task completed")
-                self._emit("task.completed", task_id=task.id,
-                           detail={"steps": len(task.steps), "skipped_steps": skipped})
-                self._record_memory(task)
-                self._cancel_waiters_for_task(task)
-                return task
+                # Round 2.2: "every step handled" is NOT completion. The
+                # authoritative predicate runs here.
+                self._finalize_task(task, goal_run_claim=goal_run_claim)
+                return self.storage.load_task(task.id) or task
 
             cursor = min(pending)
             task.current_step = cursor
@@ -3236,6 +3255,9 @@ class ArionEngine:
                     continue
                 if self._fence_task_on_open_recovery(task):
                     results[tid] = task
+                    continue
+                if self._fence_in_doubt_mutations(task):
+                    results[tid] = self.storage.load_task(task.id) or task
                     continue
                 if not task.steps:
                     task = self._plan(
@@ -3594,6 +3616,7 @@ class ArionEngine:
                                  scheduler_id=self.scheduler_id, now=now)
             except Exception as exc:
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.NOT_RUN.value
                 step.error = f"scheduler registry failed closed: {exc}"
                 return False
         try:
@@ -3617,6 +3640,118 @@ class ArionEngine:
              self._run_step_worker(
                  task, s, w, wk, goal_run_claim=g
              )))
+        return True
+
+    def _task_events(self, task_id: str) -> list:
+        """Durable audit events for one task (best effort, never raises)."""
+        try:
+            return self.storage.list_events(task_id)
+        except Exception:
+            return []
+
+    def _finalize_task(self, task: Task, goal_run_claim=None) -> None:
+        """The ONE authoritative terminal transition once no step is PENDING.
+
+        A task may be reported COMPLETED only when every REQUIRED step is
+        SUCCEEDED - it executed and an authoritative verification established
+        the requested outcome. Anything else (a skipped, denied, failed,
+        unverifiable, in-doubt or unexecuted required step) is a durable
+        FAILED task with an explicit reason. Optional steps never block
+        completion but are reported as not done.
+        """
+        if not self._goal_run_allows_task(
+                task, goal_run_claim, "task completion"):
+            return
+        verdict = evaluate_completion(task, self._task_events(task.id), self.registry)
+        # The durable row must say what became of EVERY step, including steps
+        # that never ran (skipped before dispatch, or left behind by an older
+        # build). The canonical predicate is the single source of truth, so
+        # backfill rather than re-derive anything here.
+        for st in task.steps:
+            if st.outcome is None and st.index in verdict.outcomes:
+                st.outcome = verdict.outcomes[st.index]
+        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
+        detail = verdict.to_detail()
+        detail["steps"] = len(task.steps)
+        detail["skipped_steps"] = skipped
+        if verdict.achieved:
+            task.status = TaskStatus.COMPLETED
+            task.error = None
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            self._checkpoint(task, reason="task completed")
+            self._emit("task.completed", task_id=task.id, detail=detail)
+        else:
+            task.status = TaskStatus.FAILED
+            task.error = sanitize_error_text(
+                f"task not achieved: {verdict.reason}", max_length=500)
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            self._emit("task.outcome", task_id=task.id, success=False, detail=detail)
+            # `task.failed` carries the SAME verdict detail as `task.completed`
+            # plus the error, so an audit reading either event sees what was
+            # required, what became of each step, and what blocked the task.
+            self._emit("task.failed", task_id=task.id, detail={
+                **detail,
+                "error": task.error,
+                "step_index": (verdict.blocking[0]["index"] if verdict.blocking else None),
+            })
+        self._record_memory(task)
+        self._cancel_waiters_for_task(task)
+
+    def _fence_in_doubt_mutations(self, task: Task) -> bool:
+        """Never replay a non-retry-safe mutation the ledger already attempted.
+
+        `mutation.attempted` is durable BEFORE the capability is invoked. If
+        the durable task row still shows that step non-terminal, the process
+        ended inside the mutation window (or between the settling event and
+        the task save): the side effect may already exist, so the step is
+        IN_DOUBT, the task fails, and the EXISTING ADR-020 recovery obligation
+        is recorded. No new subsystem: this reuses the recovery gate.
+        """
+        candidates = unsettled_mutations(
+            task, self._task_events(task.id), self.registry)
+        if not candidates:
+            return False
+        for step, spec in candidates:
+            step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.IN_DOUBT.value
+            step.error = (
+                "mutation outcome in doubt: the mutation was attempted and the "
+                "process ended before its outcome was recorded; it is never "
+                "replayed automatically and needs explicit reconciliation"
+            )
+            self._emit(
+                "mutation.in_doubt", task_id=task.id, step_id=_step_id(step),
+                success=False, detail={
+                    "capability": step.capability,
+                    "action": step.action,
+                    "resource": (step.params.get(spec.resource_param)
+                                 if getattr(spec, "resource_param", None) else None),
+                    "attempt": step.attempts,
+                },
+            )
+            try:
+                self._record_recovery_required(task, step, spec, step.error)
+            except Exception:
+                pass  # the fallback inside already terminalized the task
+            if task.status not in TASK_TERMINAL_STATUSES:
+                # No usable recovery registry: still fail closed, never replay.
+                task.status = TaskStatus.FAILED
+                task.error = step.error
+                task.completed_at = task.completed_at or utcnow()
+                try:
+                    self.storage.save_task(task)
+                except TaskStateError:
+                    canonical = self.storage.load_task(task.id)
+                    if canonical is not None:
+                        task.__dict__.update(canonical.__dict__)
+                self._emit("task.failed", task_id=task.id, detail={
+                    "step_index": step.index, "error": task.error,
+                    "in_doubt": True,
+                })
+                self._record_memory(task)
+        self._cancel_waiters_for_task(task)
         return True
 
     def _heartbeat_registration(self) -> None:
@@ -3649,15 +3784,7 @@ class ArionEngine:
             return
         if self._fence_task_on_open_recovery(task):
             return
-        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
-        task.status = TaskStatus.COMPLETED
-        task.completed_at = utcnow()
-        self.storage.save_task(task)
-        self._checkpoint(task, reason="task completed")
-        self._emit("task.completed", task_id=task.id,
-                   detail={"steps": len(task.steps), "skipped_steps": skipped})
-        self._record_memory(task)
-        self._cancel_waiters_for_task(task)
+        self._finalize_task(task, goal_run_claim=goal_run_claim)
 
     def run_goals(self, goal_ids: list[str], max_replans: int = 5) -> dict[str, Goal]:
         """Drive only goals whose durable run lease this engine owns."""
@@ -3888,10 +4015,17 @@ class ArionEngine:
                 "scope": step.scope,
                 "status": step.status.value,
                 "param_keys": sorted(step.params),
-                "verification": {
-                    "policy": step.verification.policy,
-                    "args": step.verification.args,
-                },
+                # A plan step may carry NO verification at all; the engine
+                # resolves the authoritative policy (or refuses the step)
+                # before execution. Audit records that faithfully.
+                "verification": (
+                    {
+                        "policy": step.verification.policy,
+                        "args": step.verification.args,
+                    }
+                    if step.verification is not None else None
+                ),
+                "required": step_is_required(step),
                 "depends_on": list(step.depends_on),
             }
             spec = self.registry.action_spec(step.capability, step.action)
@@ -3979,6 +4113,13 @@ class ArionEngine:
                 s.status = StepStatus.PENDING
                 s.result = None
                 s.error = None
+            # Round 2.2: a step the planner explicitly skipped is SKIPPED;
+            # everything else starts with no outcome at all.
+            s.outcome = (StepOutcome.SKIPPED.value
+                         if s.status == StepStatus.SKIPPED else None)
+            # Canonicalize optionality once, at the boundary: an external
+            # planner may say `optional=True`; the engine stores `required`.
+            s.required = step_is_required(s)
         task.steps = steps
         task.status = TaskStatus.PLANNED
         plan_reason: str | None = None
@@ -4221,6 +4362,7 @@ class ArionEngine:
                 )
             except Exception as exc:
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.NOT_RUN.value
                 step.error = f"scheduler lease failed closed: {exc}"
                 self.storage.save_task(task)
                 self._emit("error", task_id=task.id, step_id=_step_id(step), success=False,
@@ -4329,12 +4471,14 @@ class ArionEngine:
         capability = self.registry.get(step.capability)
         if capability is None:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.FAILED.value
             step.error = f"capability not found: {step.capability}"
             self._emit("error", task_id=task.id, step_id=_step_id(step), success=False, detail={"error": step.error})
             return
         spec = self.registry.action_spec(step.capability, step.action)
         if spec is None:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.FAILED.value
             step.error = f"unknown action {step.action!r} for capability {step.capability!r}"
             self._emit("error", task_id=task.id, step_id=_step_id(step), success=False, detail={"error": step.error})
             return
@@ -4377,6 +4521,7 @@ class ArionEngine:
 
         if decision.outcome == PolicyOutcome.DENY:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = present_resource_reason(
                 decision.reason, request.resource_kind, request.resource
             )
@@ -4484,6 +4629,7 @@ class ArionEngine:
             return True
         if outcome == ApprovalOutcome.DENIED:
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.DENIED.value
             step.error = "approval denied"
             self._append_approval_record(task, step, request, decision, "denied", actor="system")
             self._emit(
@@ -4508,6 +4654,7 @@ class ArionEngine:
                 # creating an unresolvable AWAITING task (ADR-038).
                 task.status = TaskStatus.FAILED
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.NOT_RUN.value
                 step.error = "approval persistence failed; execution denied"
                 task.error = step.error
                 task.completed_at = utcnow()
@@ -4757,6 +4904,7 @@ class ArionEngine:
                 # waiting disabled: immediate, durable contention failure
                 # (ADR-021 semantics preserved)
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.NOT_RUN.value
                 step.error = sanitize_error_text(
                     f"mutation lock contention: {exc}",
                     max_length=500,
@@ -4871,6 +5019,7 @@ class ArionEngine:
                 # no longer valid. Never retry without reacquiring; fence it as
                 # explicit recovery even when action metadata said retry-safe.
                 step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.IN_DOUBT.value
                 step.result = None
                 step.error = sanitize_error_text(
                     f"mutation lock ownership lost after execution: {exc}",
@@ -4910,6 +5059,13 @@ class ArionEngine:
                 continue
             except Exception as exc:  # unexpected capability/extension failure
                 step.status = StepStatus.FAILED
+                # A non-retry-safe mutation that raised may have partially
+                # applied: its outcome is unknown, never "cleanly failed".
+                step.outcome = (
+                    StepOutcome.IN_DOUBT.value
+                    if (mutating and not spec.retry_safe)
+                    else StepOutcome.FAILED.value
+                )
                 step.error = sanitize_error_text(
                     f"capability raised unexpected error: {exc!r}",
                     max_length=500,
@@ -4930,18 +5086,47 @@ class ArionEngine:
                 "capability.executed",
                 task_id=task.id,
                 step_id=_step_id(step),
-                detail={"observation_keys": sorted(observation.keys())},
+                detail={
+                    "observation_keys": sorted(observation.keys()),
+                    # Round 2.2: a content-free fingerprint of what this
+                    # attempt returned, so conflicting observations across
+                    # attempts/runs are detectable without storing the content.
+                    "observation_digest": observation_digest(observation),
+                    "attempt": step.attempts,
+                },
             )
             self._emit("observation.recorded", task_id=task.id, step_id=_step_id(step), detail={"action": step.action})
 
             if self._verify(task, step):
                 step.status = StepStatus.SUCCEEDED
+                step.outcome = StepOutcome.SUCCEEDED.value
                 step.error = None
                 if mutating:
                     self._emit("mutation.succeeded", task_id=task.id, step_id=_step_id(step), detail={
                         "resource": step.params.get(spec.resource_param) if spec.resource_param else None,
                         "size": observation.get("size"),
                     })
+                return
+            verdict = getattr(step, "_verification_outcome", StepOutcome.FAILED)
+            if verdict is StepOutcome.UNVERIFIABLE:
+                # Nothing established the outcome either way. No retry can
+                # make an absent/unknown/shape-only policy authoritative, so
+                # the step stops here; a mutation's effect is NOT settled.
+                step.status = StepStatus.FAILED
+                step.outcome = StepOutcome.UNVERIFIABLE.value
+                step.error = (
+                    "outcome unverifiable: verification policy "
+                    f"{step.verification.policy if step.verification is not None else None!r} "
+                    "does not authoritatively establish the requested outcome"
+                )
+                if mutating:
+                    self._emit(
+                        "mutation.requires_recovery", task_id=task.id,
+                        step_id=_step_id(step), success=False,
+                        detail={"error": step.error, "attempt": step.attempts},
+                    )
+                    if not spec.retry_safe:
+                        self._record_recovery_required(task, step, spec, step.error)
                 return
             verify_failed = True
             step.error = "verification failed"
@@ -4957,6 +5142,13 @@ class ArionEngine:
             break
 
         step.status = StepStatus.FAILED
+        uncertain_mutation = mutating and not spec.retry_safe and (
+            exec_error is not None or verify_failed
+        )
+        step.outcome = (
+            StepOutcome.IN_DOUBT.value if uncertain_mutation
+            else StepOutcome.FAILED.value
+        )
         if mutating and not spec.retry_safe and exec_error is not None:
             # Non-retry-safe mutation failed: the operation may have partially
             # applied. NEVER infer safe-to-repeat from the failure itself; the
@@ -5023,6 +5215,7 @@ class ArionEngine:
             # A mutating action with no usable verification policy is refused
             # BEFORE authorization and execution - the mutation never happens.
             step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.NOT_RUN.value
             step.error = sanitize_error_text(str(exc), max_length=500)
             self._emit(
                 "verification.refused",
@@ -5045,6 +5238,11 @@ class ArionEngine:
             )
             return False
 
+        # Round 2.2: the resolution AUTHORITY decides whether a later pass is
+        # authoritative. "historical_default" means the plan asked for no
+        # verification at all and the registry declares none: it establishes
+        # nothing, so a pass under it is UNVERIFIABLE, not SUCCEEDED.
+        setattr(step, "_verification_authority", authority)
         if policy == requested_policy and args == requested_args:
             return True
 
@@ -5068,13 +5266,21 @@ class ArionEngine:
         return True
 
     def _verify(self, task: Task, step: PlanStep) -> bool:
-        policy = step.verification.policy
+        """Evaluate the step's verification policy on the current result.
+
+        Returns True ONLY for an authoritative pass. The derived canonical
+        outcome is left on the step as `_verification_outcome` so the caller
+        can distinguish FAILED (the evidence contradicts the outcome) from
+        UNVERIFIABLE (nothing established the outcome either way).
+        """
+        verification = step.verification
+        policy = verification.policy if verification is not None else None
         result = step.result or {}
         if policy == "non_empty":
             ok = bool(result)
             detail = {"policy": policy, "result": result is not None}
         elif policy == "schema_keys":
-            keys = step.verification.args.get("keys", [])
+            keys = (verification.args or {}).get("keys", []) if verification is not None else []
             missing = [k for k in keys if k not in result]
             ok = not missing
             detail = {"policy": policy, "missing": missing}
@@ -5113,17 +5319,48 @@ class ArionEngine:
             detail = {"policy": policy, "expected_appended": expected,
                       "reported_appended": appended, "prior_size": prior,
                       "reported_size": result.get("size")}
+        elif policy == "http_status_ok":
+            # Round 2.2: a fetch succeeded only when the response status says
+            # so. A parsed error page (500 with a well-shaped body) is a
+            # response, not a successful fetch.
+            status = result.get("status")
+            ok = (
+                isinstance(status, int) and not isinstance(status, bool)
+                and 200 <= status < 300
+            )
+            detail = {"policy": policy, "status": status if isinstance(status, int) else None}
         else:
             ok = False
             detail = {"policy": policy, "error": "unknown verification policy"}
+        if ok and upstream_error(step):
+            # Round 2.2 (C06): a parsed response with an unsuccessful status is
+            # not a successful fetch, whatever shape policy passed.
+            ok = False
+            detail = {**detail, "upstream_status": (step.result or {}).get("status")}
+        spec = self.registry.action_spec(step.capability, step.action)
+        outcome = classify_verification(
+            policy, ok,
+            mutating=bool(spec is not None and is_mutating(spec)),
+            authority=getattr(step, "_verification_authority", None),
+            trusted=tuple(getattr(spec, "trusted_verification", ()) or ()) if spec is not None else (),
+        )
+        setattr(step, "_verification_outcome", outcome)
+        detail = dict(detail)
+        detail["outcome"] = outcome.value
+        if outcome is StepOutcome.SUCCEEDED:
+            kind = "verification.passed"
+        elif outcome is StepOutcome.UNVERIFIABLE:
+            kind = "verification.unverifiable"
+        else:
+            kind = "verification.failed"
         self._emit(
-            "verification.passed" if ok else "verification.failed",
+            kind,
             task_id=task.id,
             step_id=_step_id(step),
-            success=ok,
+            success=outcome is StepOutcome.SUCCEEDED,
             detail=detail,
         )
-        return ok
+        return outcome is StepOutcome.SUCCEEDED
 
     def _checkpoint(self, task: Task, reason: str) -> None:
         ckpt = Checkpoint(
@@ -5246,6 +5483,14 @@ class ArionEngine:
                 except Exception:
                     pass
 
+            # Round 2.2: memory may PROPOSE a target, never smuggle one past
+            # the live policy. A `prefer` whose target the CURRENT policy
+            # denies is not offered to the planner at all, so a contaminated
+            # memory cannot re-target work onto a forbidden resource. This is
+            # a read-only screen: it grants nothing, and every step that does
+            # run is authorized again at execution time.
+            self._screen_guidance_for_policy(task, ctx)
+
             # Strategy selection (ADR-015/016): deterministic, informational.
             # previous_strategies (from the goal's immutable plan history) lets
             # the selector escalate instead of blindly repeating a strategy
@@ -5254,7 +5499,10 @@ class ArionEngine:
             # layer (ADR-015 addendum Phase B). It can never authorize.
             if self.strategy_selector is not None:
                 try:
-                    beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else []
+                    beliefs = self._promotable_beliefs(
+                        self.cognition.cognition.list_beliefs(limit=100)
+                        if self.cognition else []
+                    )
                     env_state = self.world_monitor.current_state() if self.world_monitor else {}
                     previous_strategies: list[str] = []
                     if self.goal_manager is not None and task.goal_id:
@@ -5290,6 +5538,95 @@ class ArionEngine:
         except Exception:
             # Memory must never break planning.
             return None
+
+    def _screen_guidance_for_policy(self, task: Task, ctx) -> None:
+        guidance = list(getattr(ctx, "guidance", None) or [])
+        if not guidance:
+            return
+        kept: list = []
+        refused: list[dict[str, Any]] = []
+        for g in guidance:
+            if getattr(g, "category", None) != "prefer" or not g.capability or not g.resource:
+                kept.append(g)
+                continue
+            spec = self.registry.action_spec(g.capability, g.action)
+            if spec is None:
+                kept.append(g)  # unknown action: execution-time authorization decides
+                continue
+            params = {spec.resource_param: g.resource} if spec.resource_param else {}
+            probe = PlanStep(
+                index=-1, intent="memory guidance screen",
+                capability=g.capability, action=g.action,
+                scope=spec.required_scope, params=params, verification=None,
+            )
+            try:
+                decision = self.policy.decide(self._build_authz_request(task, probe, spec))
+            except Exception:
+                kept.append(g)  # never let the screen itself break planning
+                continue
+            if decision.outcome != PolicyOutcome.DENY:
+                kept.append(g)
+                continue
+            refused.append({
+                "guidance_id": g.guidance_id,
+                "episode_id": g.episode_id,
+                "capability": g.capability,
+                "action": g.action,
+                "resource": g.resource,
+                "reason": str(decision.reason)[:200],
+            })
+        if refused:
+            ctx.guidance = kept
+            provenance = getattr(ctx, "provenance", None)
+            if isinstance(provenance, dict):
+                provenance["guidance_ids"] = [g.guidance_id for g in kept]
+                provenance["guidance_refused"] = [r["guidance_id"] for r in refused]
+            self._emit(
+                "planning.guidance.refused", task_id=task.id, success=False,
+                detail={"refused": refused[:20], "reason": "target denied by current policy"},
+            )
+
+    def _promotable_beliefs(self, beliefs: list) -> list:
+        """Planning-time screen: a positive belief needs its evidence (P1/P4).
+
+        An ACTIVE "is achievable" belief influences strategy selection, so it
+        must still be backed by an episode that ACHIEVED the claim and must
+        not be contradicted by an active correction. Legacy poisoned beliefs
+        (written before Round 2.2 from false-success episodes) fail this
+        screen and stop influencing planning. Read-only: nothing is deleted,
+        and beliefs are informational only - they never authorize.
+        """
+        from arion.memory.promotion import (
+            episode_achievement,
+            is_positive_achievability,
+            parse_subject,
+            resolve_episodes,
+        )
+        from arion.state.models import Achievement
+
+        contradicted: set[tuple[str, str, str]] = set()
+        for b in beliefs:
+            if "failed in the latest attempt" in (b.statement or "").lower():
+                subject = parse_subject(b.statement)
+                if subject[0]:
+                    contradicted.add(subject)
+        kept: list = []
+        for b in beliefs:
+            statement = b.statement or ""
+            if not is_positive_achievability(statement):
+                kept.append(b)
+                continue
+            if parse_subject(statement) in contradicted:
+                continue
+            if self.memory is None:
+                continue  # no evidence available: fail closed
+            sources = resolve_episodes(
+                self.memory, (b.provenance or {}).get("episode_ids") or [])
+            if not sources or not all(
+                    episode_achievement(ep) is Achievement.ACHIEVED for ep in sources):
+                continue
+            kept.append(b)
+        return kept
 
     def _record_memory(self, task: Task) -> None:
         """Record a structured episode + reflection for a terminal task.
@@ -5329,6 +5666,15 @@ class ArionEngine:
             except Exception:
                 events = []
             episode = build_episode_from_task(task, events, registry=self.registry)
+            # Round 2.2: compare what this run observed with what the most
+            # recent prior runs observed for the same capability/action/
+            # resource. Differing observations mark the episode UNSTABLE, so
+            # positive knowledge about it is never high-confidence.
+            try:
+                prior = self.memory.list_recent(limit=20) or []
+            except Exception:
+                prior = []
+            mark_observation_instability(episode, prior)
             if existing is not None:
                 # same task, same episode id: refresh content in place
                 # (outcome/tags may have been finalized after the first
@@ -5546,6 +5892,19 @@ class ArionEngine:
                         "version": b.version,
                         "provenance": b.provenance,
                         "source": b.source,
+                    },
+                )
+            # Round 2.2 P4: a non-achieving episode CORRECTS any active
+            # achievability belief it contradicts (history preserved).
+            corrected = self.cognition.apply_corrections([episode])
+            if corrected:
+                self._emit(
+                    "belief.superseded",
+                    task_id=episode.task_id,
+                    detail={
+                        "episode_id": episode.episode_id,
+                        "corrected_beliefs": corrected,
+                        "reason": "contradicted by a non-achieving episode",
                     },
                 )
         except Exception:

@@ -47,6 +47,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus, Task, TaskStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved
 
 T0 = "2026-01-01T00:00:00+00:00"
 FS = "filesystem:path"
@@ -336,7 +337,7 @@ def test_readopt_terminal_goals_fail_closed_failed_allowed(tmp_path):
     gm.record_plan_version(done, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(done, "capability_verified", [{"index": 0}],
                            reason="replan_x")
-    gm.complete_goal(done, reason="all_work_complete")
+    complete_goal_achieved(gm, done, reason="all_work_complete")
     with pytest.raises(ValueError):
         gm.readopt_plan(done, 1)                 # terminal COMPLETED
 
@@ -579,7 +580,7 @@ def test_readopt_authority_tables_byte_identical(tmp_path):
 
     gm.readopt_plan(gid, 1)
     gm.readopt_plan(gid, 2)                    # second re-adoption too
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
 
     conn = sqlite3.connect(db)
     after = {t: conn.execute(f"SELECT * FROM {t} ORDER BY rowid").fetchall()

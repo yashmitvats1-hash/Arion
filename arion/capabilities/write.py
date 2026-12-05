@@ -53,6 +53,12 @@ class FilesystemWriteCapability:
                 "overwrite": {"type": "boolean", "required": False},
             },
             default_verification={"policy": "write_verified", "args": {}},
+            # Round 2.2: `write_verified` compares numbers this capability
+            # returned, so it is authoritative ONLY because the capability
+            # declares it trusted. This preserves the existing behaviour
+            # explicitly; an independent post-write read-back does not exist
+            # yet (Round 2.1 open question Q2/A1) and remains a limitation.
+            trusted_verification=("write_verified",),
             security_relevant_params=["overwrite"],
         ),
     ]

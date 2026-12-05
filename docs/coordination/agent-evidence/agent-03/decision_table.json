@@ -1,0 +1,2595 @@
+{
+  "bounded_rows": [
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "blocking_outcome": "failed",
+      "new_task_on_repeat": false,
+      "next_action": "replan",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 0,
+      "replan_allowed": true,
+      "state": "active"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "required_work_failed",
+      "blocking_outcome": "failed",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "required_work_failed",
+      "blocking_outcome": "failed",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 2,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "blocking_outcome": "unverifiable",
+      "new_task_on_repeat": false,
+      "next_action": "replan",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 0,
+      "replan_allowed": true,
+      "state": "active"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "required_work_unverified",
+      "blocking_outcome": "unverifiable",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "required_work_unverified",
+      "blocking_outcome": "unverifiable",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 2,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "blocking_outcome": "not_run",
+      "new_task_on_repeat": false,
+      "next_action": "replan",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 0,
+      "replan_allowed": true,
+      "state": "active"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "required_work_not_executed",
+      "blocking_outcome": "not_run",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "required_work_not_executed",
+      "blocking_outcome": "not_run",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 2,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "blocking_outcome": "postcondition_unsatisfied",
+      "new_task_on_repeat": false,
+      "next_action": "replan",
+      "postcondition": "unsatisfied",
+      "prior_unsuccessful": 0,
+      "replan_allowed": true,
+      "state": "active"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": "postcondition_unsatisfied",
+      "blocking_outcome": "postcondition_unsatisfied",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unsatisfied",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "blocked"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": "postcondition_unsatisfied",
+      "blocking_outcome": "postcondition_unsatisfied",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unsatisfied",
+      "prior_unsuccessful": 2,
+      "replan_allowed": false,
+      "state": "blocked"
+    }
+  ],
+  "correction_rows": [
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "prefer",
+          "episode_id": "e2",
+          "permission": null
+        }
+      },
+      "case": "older failure, newer verified success",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "avoid",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "avoid",
+          "episode_id": "e2",
+          "permission": null
+        }
+      },
+      "case": "older success, newer failure",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "avoid",
+          "created_at": "2026-02-05T00:00:00+00:00",
+          "effective": "avoid",
+          "episode_id": "f5",
+          "permission": null
+        }
+      },
+      "case": "five newer failures after a success",
+      "history": 6
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "prefer",
+          "episode_id": "e6",
+          "permission": null
+        }
+      },
+      "case": "five older failures before a success",
+      "history": 6
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-01-01T00:00:00+00:00",
+          "effective": "prefer",
+          "episode_id": "b",
+          "permission": null
+        }
+      },
+      "case": "equal timestamps",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "none",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": null,
+          "episode_id": "e2",
+          "permission": null
+        }
+      },
+      "case": "newest evidence inconclusive",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "denied",
+          "episode_id": "e2",
+          "permission": "denied"
+        }
+      },
+      "case": "denial after a success (permission slot governs)",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|notes.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "prefer",
+          "episode_id": "e2",
+          "permission": null
+        }
+      },
+      "case": "verified success after a denial clears it",
+      "history": 2
+    },
+    {
+      "active": {
+        "filesystem.read/read|a.txt": {
+          "achievability": "avoid",
+          "created_at": "2026-01-01T00:00:00+00:00",
+          "effective": "avoid",
+          "episode_id": "e1",
+          "permission": null
+        },
+        "filesystem.read/read|b.txt": {
+          "achievability": "prefer",
+          "created_at": "2026-02-01T00:00:00+00:00",
+          "effective": "prefer",
+          "episode_id": "e2",
+          "permission": null
+        }
+      },
+      "case": "different subjects do not interact",
+      "history": 2
+    }
+  ],
+  "decision_rows": [
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "succeeded"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "episode": "completed",
+      "event": "task.completed",
+      "goal_action": "complete",
+      "goal_state": "completed",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [
+        "cap0/act|res0"
+      ],
+      "required": "R1 all required succeeded",
+      "task_status": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": "recovery_required",
+      "episode": null,
+      "event": null,
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R1 all required succeeded",
+      "task_status": "fenced"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": "recovery_required",
+      "episode": null,
+      "event": null,
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "succeeded",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R1 all required succeeded",
+      "task_status": "fenced"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1",
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap1/act|res1"
+      ],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "failed",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R2 required succeeded + failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "partial",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "skipped",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R3 required succeeded + skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "failed",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "failed",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0",
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "failed",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "failed",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "failed",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "failed",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "failed",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R4 required failed",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "skipped",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "skipped",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "skipped",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "skipped",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "work_skipped",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "skipped_work",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "skipped",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "skipped",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "skipped",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R5 required skipped",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "denied"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "denied",
+        "100": "succeeded"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "denied",
+        "100": "skipped"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "denied",
+        "100": "failed"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "denied",
+        "100": "denied"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "authorization_denied",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "authorization_denied",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "denied",
+        "100": "unverifiable"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "denied",
+        "100": "in_doubt"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "denied",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "denied",
+        "100": "in_doubt"
+      },
+      "permission": [
+        "cap0/act|res0"
+      ],
+      "positive": [],
+      "required": "R6 required denied",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "unverifiable",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R7 required succeeded + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "not_run"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "not_run",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "not_run",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "not_run",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "not_run",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "not_run",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "not_run",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "not_run",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R8 required not run",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R9 required in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R10 required running (undeclared)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "not_run"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "not_run",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "not_run",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "not_run",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "not_run",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "not_run",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "not_run",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "not_run",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R11 required running (declared replay-safe)",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {},
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "not_achieved",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R12 no required step",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0",
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": null,
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "replan",
+      "goal_state": "active",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "unverified",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap0/act|res0"
+      ],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "failed",
+        "1": "unverifiable",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R13 required failed + unverifiable",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O0 no optional step",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O1 optional succeeded",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "succeeded"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O2 optional skipped",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "skipped"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [
+        "cap100/act|res100"
+      ],
+      "optional": "O3 optional failed",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "failed"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O4 optional denied",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "denied"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O5 optional unverifiable",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "unverifiable"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O6 optional in doubt",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    },
+    {
+      "achievement": "in_doubt",
+      "blocker": "recovery_required",
+      "episode": "failed",
+      "event": "task.failed",
+      "goal_action": "recovery_required",
+      "goal_state": "blocked",
+      "negative": [],
+      "optional": "O7 optional running (undeclared)",
+      "outcomes": {
+        "0": "succeeded",
+        "1": "in_doubt",
+        "100": "in_doubt"
+      },
+      "permission": [],
+      "positive": [],
+      "required": "R14 required succeeded + in doubt",
+      "task_status": "failed"
+    }
+  ],
+  "postcondition_rows": [
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "new_task_on_repeat": false,
+      "next_action": "complete",
+      "postcondition": "satisfied",
+      "prior_unsuccessful": 0,
+      "replan_allowed": false,
+      "state": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "new_task_on_repeat": false,
+      "next_action": "complete",
+      "postcondition": "satisfied",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "completed"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "new_task_on_repeat": false,
+      "next_action": "verify_postcondition",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 0,
+      "replan_allowed": false,
+      "state": "active"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "new_task_on_repeat": false,
+      "next_action": "verify_postcondition",
+      "postcondition": "unknown",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "active"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": null,
+      "new_task_on_repeat": false,
+      "next_action": "replan",
+      "postcondition": "unsatisfied",
+      "prior_unsuccessful": 0,
+      "replan_allowed": true,
+      "state": "active"
+    },
+    {
+      "achievement": "achieved",
+      "blocker": "postcondition_unsatisfied",
+      "new_task_on_repeat": false,
+      "next_action": "blocked",
+      "postcondition": "unsatisfied",
+      "prior_unsuccessful": 1,
+      "replan_allowed": false,
+      "state": "blocked"
+    }
+  ],
+  "required_work_budget": 2,
+  "step_rows": [
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": true,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "succeeded",
+      "result_present": true,
+      "shape": "succeeded",
+      "status": "succeeded",
+      "verification_passed": true
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": true,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "failed",
+      "result_present": false,
+      "shape": "failed",
+      "status": "failed",
+      "verification_passed": null
+    },
+    {
+      "attempts": 0,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "skipped",
+      "result_present": false,
+      "shape": "skipped",
+      "status": "skipped",
+      "verification_passed": null
+    },
+    {
+      "attempts": 0,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "not_run",
+      "result_present": false,
+      "shape": "not_run",
+      "status": "failed",
+      "verification_passed": null
+    },
+    {
+      "attempts": 0,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "denied",
+      "result_present": false,
+      "shape": "denied",
+      "status": "failed",
+      "verification_passed": null
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": true,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "unverifiable",
+      "result_present": true,
+      "shape": "unverifiable",
+      "status": "succeeded",
+      "verification_passed": true
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": true,
+      "explicitly_replay_safe": null,
+      "last_mutation": "attempted",
+      "outcome": "in_doubt",
+      "result_present": false,
+      "shape": "in_doubt",
+      "status": "failed",
+      "verification_passed": null
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "in_doubt",
+      "result_present": false,
+      "shape": "running_undeclared",
+      "status": "running",
+      "verification_passed": null
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": true,
+      "last_mutation": null,
+      "outcome": "not_run",
+      "result_present": false,
+      "shape": "running_declared",
+      "status": "running",
+      "verification_passed": null
+    },
+    {
+      "attempts": 0,
+      "conflicting_observation": false,
+      "execution_evidence": false,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "not_run",
+      "result_present": false,
+      "shape": "running_undispatched",
+      "status": "running",
+      "verification_passed": null
+    },
+    {
+      "attempts": 1,
+      "conflicting_observation": true,
+      "execution_evidence": true,
+      "explicitly_replay_safe": null,
+      "last_mutation": null,
+      "outcome": "unverifiable",
+      "result_present": true,
+      "shape": "conflict",
+      "status": "succeeded",
+      "verification_passed": true
+    }
+  ]
+}

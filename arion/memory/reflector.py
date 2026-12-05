@@ -14,7 +14,8 @@ from __future__ import annotations
 from typing import Protocol
 
 from arion.memory.models import Episode, Reflection
-from arion.state.models import new_id, utcnow
+from arion.memory.promotion import episode_achievement
+from arion.state.models import Achievement, new_id, utcnow
 
 CONFIDENCES = ("low", "medium", "high")
 
@@ -65,10 +66,35 @@ class DeterministicReflector:
             what_failed = "No step failures."
 
         if episode.outcome == "completed":
-            why = "All planned steps succeeded and passed verification."
-            lesson = f"Goal {goal!r} is achievable with the current capability set."
-            recommendation = "Reuse a similar plan for comparable goals."
-            confidence = "high" if not failed else "medium"
+            # Round 2.2: the lifecycle label is not evidence. Only an ACHIEVED
+            # episode (every required step executed + authoritatively verified)
+            # may produce the positive lesson.
+            if episode_achievement(episode) is Achievement.ACHIEVED:
+                why = "All required steps executed and passed authoritative verification."
+                lesson = f"Goal {goal!r} is achievable with the current capability set."
+                recommendation = "Reuse a similar plan for comparable goals."
+                confidence = "high" if not failed else "medium"
+            else:
+                blockers = sorted({
+                    str(row.get("status"))
+                    for row in episode.plan_summary
+                    if isinstance(row, dict) and row.get("status") not in (None, "succeeded")
+                })
+                why = (
+                    "The task was labelled completed, but its required work was "
+                    "not established as achieved"
+                    + (f" (step statuses: {', '.join(blockers)})" if blockers else "")
+                    + "."
+                )
+                lesson = (
+                    f"Goal {goal!r} is NOT established as achievable: required work was "
+                    "skipped, failed, or unverifiable."
+                )
+                recommendation = (
+                    "Do not treat this run as evidence of success; re-plan the "
+                    "required work and verify it before relying on it."
+                )
+                confidence = "medium"
         elif episode.outcome == "denied":
             scopes = {d.get("scope") for d in episode.authorization.get("denials", [])}
             why = f"Task was blocked by authorization (scopes: {sorted(scopes) or 'unknown'})."
@@ -86,6 +112,20 @@ class DeterministicReflector:
             lesson = f"Goal {goal!r} failed and may need a different plan, capability, or authorization."
             recommendation = "Retry with adjusted parameters or a different approach; verify prerequisites first."
             confidence = "medium"
+
+        # Round 2.2: conflicting observations across attempts/runs are never
+        # high-confidence evidence, whatever the lifecycle label says.
+        unstable = bool((episode.verification or {}).get("unstable_steps"))
+        if unstable:
+            confidence = "low"
+            lesson = (
+                f"Goal {goal!r} ran, but observations for its target conflicted "
+                "across attempts/runs; treat any success as unconfirmed."
+            )
+            recommendation = (
+                "Re-run and compare observations before relying on this target; "
+                "do not treat it as a stable prior success."
+            )
 
         # ADR-057 M4 (additive provenance): reaffirmed on every reflection.
         self.last_source = "deterministic"

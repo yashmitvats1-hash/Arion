@@ -84,11 +84,56 @@ class StepStatus(str, Enum):
     SKIPPED = "skipped"  # deliberately not executed (e.g. memory-driven guidance)
 
 
+class StepOutcome(str, Enum):
+    """What actually became of one step attempt (Round 2.2 outcome truth).
+
+    ``StepStatus`` is the persisted lifecycle label and stays unchanged; this
+    is the canonical, evidence-derived classification that consumers must use
+    to decide what was accomplished, what was verified and what may be
+    learned. A step is SUCCEEDED only when it executed AND an authoritative
+    verification established the requested outcome on the current attempt.
+
+    NOT_RUN       execution never started (pending, refused before invocation,
+                  interrupted, lock never acquired)
+    SKIPPED       deliberately not executed (guidance), with provenance
+    DENIED        a genuine authorization decision refused it (policy/approval)
+    FAILED        the capability was invoked and raised, or verification
+                  contradicted the requested outcome
+    UNVERIFIABLE  the capability returned but nothing authoritative established
+                  the outcome (absent/unknown policy, shape-only evidence for
+                  an effect, or a substituted default the plan never asked for)
+    IN_DOUBT      a non-idempotent mutation was attempted and its outcome is
+                  unknown; never automatically repeated
+    SUCCEEDED     executed, and authoritative verification passed
+    """
+
+    NOT_RUN = "not_run"
+    SKIPPED = "skipped"
+    DENIED = "denied"
+    FAILED = "failed"
+    UNVERIFIABLE = "unverifiable"
+    IN_DOUBT = "in_doubt"
+    SUCCEEDED = "succeeded"
+
+
+STEP_OUTCOMES: tuple[str, ...] = tuple(o.value for o in StepOutcome)
+
+
+class Achievement(str, Enum):
+    """Task-level verdict derived from the outcomes of the REQUIRED steps."""
+
+    ACHIEVED = "achieved"            # every required step SUCCEEDED
+    PARTIAL = "partial"              # some required work succeeded, some did not
+    NOT_ACHIEVED = "not_achieved"    # no required work succeeded
+    UNVERIFIED = "unverified"        # required work ran but was not established
+    IN_DOUBT = "in_doubt"            # a required mutation's outcome is unknown
+
+
 @dataclass
 class VerificationPolicy:
     """How the orchestrator decides a step's observation is acceptable."""
 
-    policy: str  # one of: non_empty | exists | schema_keys
+    policy: str  # non_empty | schema_keys | write_verified | append_verified | http_status_ok
     args: dict[str, Any] = field(default_factory=dict)
 
 
@@ -117,6 +162,21 @@ class PlanStep:
     # is honoured. Deliberately NOT serialized by `to_dict` - it is a property
     # of one rehydration, not of the plan, so no schema change is implied.
     verification_absent: bool = False
+    # Round 2.2 outcome truth.
+    #
+    # required: the plan author's EXPLICIT declaration. True (the default)
+    #   means the requested outcome depends on this step; only then does a
+    #   non-SUCCEEDED outcome prevent the task from being completed. False
+    #   means "explicitly optional": the task may still be achieved without
+    #   it, but the step must be reported as not done. The model planner's
+    #   schema has no such field, so a model can never declare a step
+    #   optional; only a deterministic/hand-built plan can.
+    # outcome: the canonical StepOutcome, written by the engine when the step
+    #   reaches a terminal state. Absent on rows written before Round 2.2;
+    #   `state.outcomes.step_outcome` derives it from durable
+    #   evidence in that case.
+    required: bool = True
+    outcome: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -126,12 +186,19 @@ class PlanStep:
             "action": self.action,
             "scope": self.scope,
             "params": self.params,
-            "verification": {"policy": self.verification.policy, "args": self.verification.args},
+            # A step may carry NO verification at all (None). It used to crash
+            # here on `self.verification.policy`; the engine resolves the
+            # authoritative policy (or refuses the step) before execution.
+            "verification": (
+                {"policy": self.verification.policy, "args": self.verification.args}
+                if self.verification is not None else None
+            ),
             "status": self.status.value,
             "attempts": self.attempts,
             "max_attempts": self.max_attempts,
             "result": self.result,
             "error": self.error,
+            "required": bool(self.required),
         }
         if self.depends_on:
             d["depends_on"] = self.depends_on
@@ -139,11 +206,15 @@ class PlanStep:
             d["guidance"] = self.guidance
         if self.skipped_reason:
             d["skipped_reason"] = self.skipped_reason
+        if self.outcome:
+            d["outcome"] = self.outcome
         return d
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "PlanStep":
         v = d.get("verification", {}) or {}
+        required = d.get("required", True)
+        outcome = d.get("outcome")
         return cls(
             index=d["index"],
             intent=d.get("intent", ""),
@@ -166,6 +237,10 @@ class PlanStep:
             depends_on=list(d.get("depends_on", []) or []),
             guidance=list(d.get("guidance", []) or []),
             skipped_reason=d.get("skipped_reason"),
+            # Fail closed: anything that is not an explicit boolean is
+            # REQUIRED, and an unknown outcome label is dropped (derived).
+            required=required if isinstance(required, bool) else True,
+            outcome=outcome if outcome in STEP_OUTCOMES else None,
         )
 
 

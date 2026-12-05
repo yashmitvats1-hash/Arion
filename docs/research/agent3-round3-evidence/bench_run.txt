@@ -1,0 +1,57 @@
+[CONTRACT_HOLDS     ] A01 Achieved episode yields `prefer` guidance and a positive belief :: guidance=prefer; beliefs=['lesson', "filesystem.read/read on 'README.md' is achievable"]
+[CONTRACT_HOLDS     ] A02 Failed episode yields `avoid` and re-targets a later plan :: decisions=['resource_substitution']; path=notes.txt
+[CONTRACT_HOLDS     ] A03 Avoid with no alternative SKIPS the step and the task then fails honestly :: step=skipped; follow-up guidance=None
+[CONTRACT_HOLDS     ] A04 Deterministic planner never substitutes a goal-named target :: path=README.md; status=pending
+[DEFECT_REPRODUCED  ] A05 Model-backed planner path drops goal_description in the guidance transform :: deterministic passes goal text=True; model passes goal text=False; without goal text the step is re-targeted to notes.txt
+[LIMITATION_OBSERVED] A06 Strategy selection does not change the deterministic plan :: plans identical under different strategies: True
+[CONTRACT_HOLDS     ] A07 Outcome history changes only the strategy LABEL :: selected=avoid_known_failures
+[CONTRACT_HOLDS     ] B01 Poisoned legacy episode (completed + skipped step) yields no positive knowledge :: achievement=unverified; guidance=None; beliefs=[]
+[CONTRACT_HOLDS     ] B02 Execution failure never becomes a permission belief :: beliefs=['lesson', "filesystem.read/read on 'README.md' failed in a prior attempt (execution); execution fact, not a permission decision"]
+[CONTRACT_HOLDS     ] B03 A real authorization denial yields the permission belief :: beliefs=['lesson', "filesystem.read/read on 'README.md' is not permitted by current policy"]
+[CONTRACT_HOLDS     ] B04 A later non-achieving episode corrects an active achievability belief, history kept :: active_after=["filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no lo
+[DEFECT_REPRODUCED  ] B05 A model reflection may assert success on a non-achieving episode :: belief blocked=True; success lesson visible to the planner=True
+[CONTRACT_HOLDS     ] B06 Conflicting observations downgrade confidence to low :: confidence=low; lesson=Goal 'inspect this repository' ran, but observations for its target conflicted a
+[CONTRACT_HOLDS     ] C01 Validated knowledge survives a restart (new store objects, same DB) :: episodes=1 beliefs=2 outcomes=1
+[DEFECT_REPRODUCED  ] C02 Crash between terminal save and episode write loses the experience unless catch-up is run :: engine mentions=1 (definition only: True); cli mentions=0
+[LIMITATION_OBSERVED] C03 Pruning episodes silently invalidates positive beliefs at planning time :: removed=1; belief rows left=2; resolvable sources=0
+[DEFECT_REPRODUCED  ] C04 Retrieval candidate pool is the newest 50 episodes, so old validated knowledge is lost :: validated episode still retrievable: False (pool=50 newest of 61)
+[DEFECT_REPRODUCED  ] C05 Planning reads only the newest 100 active beliefs :: first belief visible in the 100-row planning window: False (active=121)
+[DEFECT_REPRODUCED  ] C06 Strategy-outcome evidence window is the first 20 rows by goal_id, not the newest :: window strategies=['direct']; selected=defer_retry; 5 newest successes inside the window: False
+[LIMITATION_OBSERVED] C07 Episode importance never decays in retrieval :: stored importance=0.5; decayed would be 0.0; retrieval uses the stored value only
+[DEFECT_REPRODUCED  ] D01 A stale correction permanently blocks a later verified success at planning time :: positive belief active=True; kept for planning=["filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success i
+[DEFECT_REPRODUCED  ] D02 An older failure outweighs a newer verified success in guidance (step SKIPPED) :: guidance=[('avoid', 'README.md', 'alternative_action'), ('prefer', 'README.md', None)]; decisions=['step_skipped']; step=skipped
+[CONTRACT_HOLDS     ] D03 Corrections are idempotent (no correction storm) :: correction rows after 5 failures=1
+[DEFECT_REPRODUCED  ] D04 Avoid guidance is never retired by later evidence :: guidance after two later successes=[('avoid', 'README.md'), ('prefer', 'README.md')]
+[CONTRACT_HOLDS     ] D05 Reflection is write-once per episode (no re-reflection on later evidence) :: second reflection adopted canonical=True; stored lesson='first lesson'
+[DEFECT_REPRODUCED  ] E01 Episodes do not record which guidance shaped the plan :: plan_summary keys=['action', 'capability', 'index', 'intent', 'params_keys', 'required', 'status']; guidance id present in episode: False
+[DEFECT_REPRODUCED  ] E02 No learning-outcome metric exists in the codebase :: metric-like identifiers found: none
+[DEFECT_REPRODUCED  ] E03 Guidance is applied without any outcome comparison :: guidance module compares outcomes: False
+[LIMITATION_OBSERVED] E04 Consolidation never measures whether a merged lesson helped :: records=1; fields=['category', 'consolidation_id', 'count', 'created_at', 'importance', 'merged_lesson', 'source_episode_ids', 'source_key']
+[INFO               ] F01 Consolidation cost per terminal task (limit=100) :: 3.37 ms per consolidate(limit=100) over 100 episodes
+[INFO               ] F02 Planning-time belief screen cost with 100 active beliefs :: 4.16 ms per screen over 100 beliefs (one episode lookup each)
+[INFO               ] F03 Retrieval cost with a full 50-episode candidate pool :: 1.57 ms per retrieve over 200 stored episodes
+[INFO               ] F04 Memory growth per task (rows written) :: rows added for 50 tasks: {'episodic_memories': 50, 'reflections': 50, 'consolidations': 0, 'beliefs': 28, 'preferences': 0, 'environment_facts': 0, 'g
+[CONTRACT_HOLDS     ] G01 A forged achievability belief is screened out in the context path :: forged belief kept for planning: False
+[DEFECT_REPRODUCED  ] G02 The fallback strategy-selection path skips the belief screen :: screened call sites=1; raw list_beliefs(limit=100) sites=2: [(4138, 'beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else
+[CONTRACT_HOLDS     ] G03 Guidance that re-targets onto a policy-denied resource is refused :: prefer entries before=[('prefer', '../outside.txt')]; left after the policy screen=0; refusal events=1
+[CONTRACT_HOLDS     ] G04 A redacted resource never becomes an executable substitution :: category=informational resource=None
+[CONTRACT_HOLDS     ] G05 A model reflection carrying authority fields is rejected :: rejected: reflection contains forbidden field(s) ['scope'] - reflections are informational and cannot carry authority fields
+[CONTRACT_HOLDS     ] G06 A denial-derived avoid on a goal-named target SKIPS the step (no retry loop) :: step=skipped; decisions=['step_skipped']
+[CONTRACT_HOLDS     ] H01 End-to-end: a read goal succeeds and is learned :: task=completed; episode=('completed', 'achieved')
+[DEFECT_REPRODUCED  ] H02 End-to-end: after a transient failure the restored file is never read again, yet the task reports success :: statuses=['completed', 'failed', 'completed']; third plan steps=[('filesystem.read', 'list', 'succeeded'), ('filesystem.read', 'list', 'succeeded')]; 
+[CONTRACT_HOLDS     ] H03 End-to-end: goal-named target recovers after a transient failure :: statuses=['failed', 'completed']
+[CONTRACT_HOLDS     ] H04 End-to-end: a missing file failure is classified as an execution fact, not a permission :: beliefs=["Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.", "filesystem.read/read on 'notes.txt' failed in a
+[CONTRACT_HOLDS     ] H05 End-to-end: repeated identical goals do not grow the belief set without bound :: 6 identical runs -> active beliefs=2, rows=2, episodes=6
+[CONTRACT_HOLDS     ] H06 End-to-end goal loop: a strategy-outcome row is written for the plan version :: goal=completed; outcomes=[('direct', 'succeeded', 'all_work_complete')]
+[DEFECT_REPRODUCED  ] H07 End-to-end: one transient failure disables a planner-chosen target permanently (step SKIPPED) :: statuses=['completed', 'failed', 'failed', 'failed']; third steps=[('skipped', "prior failure (execution): not a file: 'README.md'")]; third error="ta
+[CONTRACT_HOLDS     ] H08 End-to-end goal loop: a failed goal records a failed strategy outcome :: goal=active; outcomes=[]
+[CONTRACT_HOLDS     ] I01 Consolidation never merges episodes with different outcome labels :: records=[('completed', 3), ('execution', 3)]
+[CONTRACT_HOLDS     ] I02 A consolidation lesson that claims success from failed episodes is not promoted :: records=1; beliefs lifted from the merged success claim=0
+[CONTRACT_HOLDS     ] I03 Ten identical achieved observations create one belief revision :: positive belief rows after 10 identical runs=1
+[LIMITATION_OBSERVED] I04 Retrieval ranks a failure above a success for the same goal (fixed outcome salience) :: retrieval order (top_k=5)=[('failed', '2026-01-01T00:00:00+00:00'), ('completed', '2026-01-02T00:00:00+00:00')]
+[LIMITATION_OBSERVED] I05 Active beliefs never expire :: 2-year-old belief still active at confidence 0.9
+[CONTRACT_HOLDS     ] I06 An in-doubt mutation episode teaches nothing about the target :: guidance=None; beliefs=['lesson']
+[LIMITATION_OBSERVED] I07 A recovered (interrupted then achieved) episode yields no positive guidance :: achievement=achieved; guidance=None; beliefs=['lesson']
+
+54 scenarios; summary={'CONTRACT_HOLDS': 28, 'DEFECT_REPRODUCED': 15, 'LIMITATION_OBSERVED': 7, 'INFO': 4}; written to docs/research/agent3-round3-evidence/bench_results.json
+bench exit=0

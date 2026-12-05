@@ -1,0 +1,12 @@
+# Branch heads reviewed (2026-12-03/04, fetched with explicit refspecs)
+851b650e 5c77a23 2026-12-04T02:59:54+00:00 docs: consolidated central integration review (2026-12-04)
+9ec54f5d 8bdff5f 2026-12-04T02:38:13+00:00 Central integration review: close the false-success chain + consolidated report
+39a8d010 32c945d 2026-12-04T03:06:57+00:00 Update integration report: absorb PR #29 mid-round head move (8bdff5f)
+774aeba4 6e56856 2026-12-04T02:39:47+00:00 docs(agent-4)+test: integration round review, R-01 false-success regression gates
+b976ac2b 198f356 2026-12-04T02:45:21+00:00 test+docs: false-success invariant gate and Agent 10 integration review
+54b03334 563f7f4 2026-11-13T12:24:00+00:00 ci: pin test dependencies by hash for the CI lane
+8f47cc1a 7c3bce9 2026-11-13T10:49:44+00:00 F05 fix: iterative refs walk pops the processed frame, bounded descriptors
+82c68d7f 1bbad35 2026-11-01T03:30:26+00:00 audit: issue #18 hostile-input controls and non-finite observation finding
+6e25153b b86f960 2026-12-04T03:24:19+00:00 test+docs(integration): add E2E false-success memory regression gates and consolidat
+main 8e490ef
+arena/b359d664-arion e7b78bb

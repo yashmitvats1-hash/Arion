@@ -1,0 +1,640 @@
+FFF.FFFF.F..FF..F.FF.FF...FFFF..FFFFFF..F...                             [100%]
+=================================== FAILURES ===================================
+_____________ test_c01_all_required_skipped_task_is_not_completed ______________
+
+make = <function make.<locals>._make at 0x7f656d006700>
+
+    @defect("R2-01a")
+    def test_c01_all_required_skipped_task_is_not_completed(make):
+        e = make()
+        e.execute_goal(f"read {DENIED}", source="r2")          # cycle 1: genuine denial
+        t = e.execute_goal(f"read {DENIED}", source="r2")      # cycle 2: memory skips the step
+        assert [s.status.value for s in t.steps] == ["skipped"]
+>       assert t.status.value != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+E        +  where 'completed' = <TaskStatus.COMPLETED: 'completed'>.value
+E        +    where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_8e1450bb9b1e', goal_id='goal_aa58ce32b748', description='read secret.txt', status=<TaskStatus.COMPLETED:...04:19:40.192795+00:00', updated_at='2026-12-04T04:19:40.210900+00:00', completed_at='2026-12-04T04:19:40.210868+00:00').status
+
+tests/test_zzgate_G3.py:309: AssertionError
+__________ test_c01_all_required_skipped_mints_no_positive_knowledge ___________
+
+make = <function make.<locals>._make at 0x7f656d006980>
+
+    @defect("R2-01b")
+    def test_c01_all_required_skipped_mints_no_positive_knowledge(make):
+        e = make()
+        e.execute_goal(f"read {DENIED}", source="r2")
+        t = e.execute_goal(f"read {DENIED}", source="r2")
+        ep = episode(e, t.id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_fa6967ef1865', goal='read secret.txt', outcome='completed', task_id='task_c6622c4c9e1b', goal_i...lifecycle='consolidated', created_at='2026-12-04T04:19:40.368044+00:00', updated_at='2026-12-04T04:19:40.374843+00:00').outcome
+
+tests/test_zzgate_G3.py:318: AssertionError
+______ test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row _______
+
+make = <function make.<locals>._make at 0x7f656d006a20>
+
+    @defect("R2-01c")
+    def test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row(make):
+        e = make()
+        for _ in range(2):
+            g = e.submit_goal(f"read {DENIED}", source="r2")
+            g = e.run_goal(g.id, max_replans=2)
+>       assert g.status.value != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+E        +  where 'completed' = <GoalStatus.COMPLETED: 'completed'>.value
+E        +    where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_afb720255db4', description='read secret.txt', source='r2', status=<GoalStatus.COMPLETED: 'completed'>, v... last_replan_reason=None, created_at='2026-12-04T04:19:40.505560+00:00', updated_at='2026-12-04T04:19:40.547629+00:00').status
+
+tests/test_zzgate_G3.py:331: AssertionError
+____________ test_c01_false_achievement_does_not_survive_a_restart _____________
+
+make = <function make.<locals>._make at 0x7f656d0067a0>
+
+    @defect("R2-01e")
+    def test_c01_false_achievement_does_not_survive_a_restart(make):
+        e = make()
+        e.execute_goal(f"read {DENIED}", source="r2")
+        e.execute_goal(f"read {DENIED}", source="r2")
+        e.close()
+        e2 = make()                                            # same DB: a restart
+>       assert not [s for s, _ in beliefs(e2) if "achievable" in s]
+E       assert not ["filesystem.read/read on 'secret.txt' is achievable"]
+
+tests/test_zzgate_G3.py:350: AssertionError
+_______ test_c01_subsequent_planning_retrieves_no_contradictory_guidance _______
+
+make = <function make.<locals>._make at 0x7f656d0623e0>
+
+    @defect("R2-01f")
+    def test_c01_subsequent_planning_retrieves_no_contradictory_guidance(make):
+        e = make()
+        e.execute_goal(f"read {DENIED}", source="r2")
+        e.execute_goal(f"read {DENIED}", source="r2")
+        ctx = build_planning_context(MemoryRetriever(e.memory), f"read {DENIED}", ContextBudget())
+        for resource in {g.resource for g in ctx.guidance}:
+            categories = {g.category for g in ctx.guidance if g.resource == resource}
+>           assert not {"avoid", "prefer"} <= categories, f"contradictory guidance for {resource}"
+E           AssertionError: contradictory guidance for secret.txt
+E           assert not {'avoid', 'prefer'} <= {'avoid', 'prefer'}
+
+tests/test_zzgate_G3.py:361: AssertionError
+_____________ test_c02_some_required_skipped_task_is_not_completed _____________
+
+make = <function make.<locals>._make at 0x7f656d061120>
+
+    @defect("R2-02a")
+    def test_c02_some_required_skipped_task_is_not_completed(make):
+        e = _mixed_engine(make)
+        e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
+        t = e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
+        assert [s.status.value for s in t.steps] == ["skipped", "succeeded"]
+>       assert t.status.value != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+E        +  where 'completed' = <TaskStatus.COMPLETED: 'completed'>.value
+E        +    where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_4206063b64d7', goal_id='goal_a0b24ed591d0', description='read secret.txt and notes.txt', status=<TaskSta...04:19:41.064432+00:00', updated_at='2026-12-04T04:19:41.103060+00:00', completed_at='2026-12-04T04:19:41.103026+00:00').status
+
+tests/test_zzgate_G3.py:377: AssertionError
+__________ test_c02_some_required_skipped_claims_no_goal_achievement ___________
+
+make = <function make.<locals>._make at 0x7f656d062200>
+
+    @defect("R2-02b")
+    def test_c02_some_required_skipped_claims_no_goal_achievement(make):
+        e = _mixed_engine(make)
+        e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
+        t = e.execute_goal(f"read {DENIED} and {NOTES}", source="r2")
+        ep = episode(e, t.id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_4e44045935ce', goal='read secret.txt and notes.txt', outcome='completed', task_id='task_00d76a5...lifecycle='consolidated', created_at='2026-12-04T04:19:41.279077+00:00', updated_at='2026-12-04T04:19:41.285894+00:00').outcome
+
+tests/test_zzgate_G3.py:386: AssertionError
+_______ test_c03_optional_step_is_representable_and_reported_as_not_done _______
+
+make = <function make.<locals>._make at 0x7f656d062ca0>
+
+    @defect("R2-03")
+    def test_c03_optional_step_is_representable_and_reported_as_not_done(make):
+        fields = PlanStep.__dataclass_fields__
+>       assert "required" in fields or "optional" in fields, "a plan step cannot declare optionality"
+E       AssertionError: a plan step cannot declare optionality
+E       assert ('required' in {'index': Field(name='index',type='int',default=<dataclasses._MISSING_TYPE object at 0x7f656e822390>,default_factory=<...56e822390>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD), ...} or 'optional' in {'index': Field(name='index',type='int',default=<dataclasses._MISSING_TYPE object at 0x7f656e822390>,default_factory=<...56e822390>,init=True,repr=True,hash=None,compare=True,metadata=mappingproxy({}),kw_only=False,_field_type=_FIELD), ...})
+
+tests/test_zzgate_G3.py:406: AssertionError
+_______________ test_c04_attempt_after_a_denial_is_not_completed _______________
+
+make = <function make.<locals>._make at 0x7f656d063380>
+
+    @defect("R2-04c")
+    def test_c04_attempt_after_a_denial_is_not_completed(make):
+        e = _approval_engine(make, "approval")
+        _deny_approval(e)
+        t2 = e.execute_goal("append A to journal", source="r2")
+        assert [s.status.value for s in t2.steps] == ["skipped"]
+>       assert t2.status.value != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+E        +  where 'completed' = <TaskStatus.COMPLETED: 'completed'>.value
+E        +    where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_dfd86b81b79b', goal_id='goal_f2aa1c4a281d', description='append A to journal', status=<TaskStatus.COMPLE...04:19:41.698340+00:00', updated_at='2026-12-04T04:19:41.717677+00:00', completed_at='2026-12-04T04:19:41.717652+00:00').status
+
+tests/test_zzgate_G3.py:466: AssertionError
+_________________ test_c04_denial_mints_no_positive_knowledge __________________
+
+make = <function make.<locals>._make at 0x7f656d063560>
+
+    @defect("R2-04d")
+    def test_c04_denial_mints_no_positive_knowledge(make):
+        e = _approval_engine(make, "approval")
+        _deny_approval(e)
+        t2 = e.execute_goal("append A to journal", source="r2")
+        ep = episode(e, t2.id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_5c5617fdfaf9', goal='append A to journal', outcome='completed', task_id='task_0e55e59f362d', go...lifecycle='consolidated', created_at='2026-12-04T04:19:41.865220+00:00', updated_at='2026-12-04T04:19:41.871312+00:00').outcome
+
+tests/test_zzgate_G3.py:476: AssertionError
+____________ test_c05_generic_exception_mints_no_permission_belief _____________
+
+make = <function make.<locals>._make at 0x7f656d005e40>
+
+    @defect("R2-05b")
+    def test_c05_generic_exception_mints_no_permission_belief(make):
+        e = make()
+        (e.test_sandbox / NOTES).unlink()
+        t = e.execute_goal(f"read {NOTES}", source="r2")
+        assert t.status.value == "failed"
+>       assert not [s for s, _ in beliefs(e) if "not permitted by current policy" in s]
+E       assert not ["filesystem.read/read on 'notes.txt' is not permitted by current policy"]
+
+tests/test_zzgate_G3.py:513: AssertionError
+__________________ test_c06_http_500_is_not_a_succeeded_step ___________________
+
+make = <function make.<locals>._make at 0x7f656d062160>
+
+    @defect("R2-06a")
+    def test_c06_http_500_is_not_a_succeeded_step(make):
+        e = make(http=True, caps=[http_500])
+        t = run_task_with_steps(e, "t_http", [http_step()], "fetch the data")
+        assert t.steps[0].result["status"] == 500
+>       assert t.steps[0].status.value != "succeeded"
+E       assert 'succeeded' != 'succeeded'
+E        +  where 'succeeded' = <StepStatus.SUCCEEDED: 'succeeded'>.value
+E        +    where <StepStatus.SUCCEEDED: 'succeeded'> = PlanStep(index=0, intent='fetch', capability='http.get', action='get', scope='http:get', params={'url': 'https://allow...}, 'body': '{"error":"boom"}'}, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False).status
+
+tests/test_zzgate_G3.py:542: AssertionError
+________________ test_c06_http_500_mints_no_positive_knowledge _________________
+
+make = <function make.<locals>._make at 0x7f656d062700>
+
+    @defect("R2-06b")
+    def test_c06_http_500_mints_no_positive_knowledge(make):
+        e = make(http=True, caps=[http_500])
+        t = run_task_with_steps(e, "t_http", [http_step()], "fetch the data")
+        ep = episode(e, t.id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_58144399fb88', goal='fetch the data', outcome='completed', task_id='t_http', goal_id='g_t_http'...lifecycle='consolidated', created_at='2026-12-04T04:19:42.517193+00:00', updated_at='2026-12-04T04:19:42.524463+00:00').outcome
+
+tests/test_zzgate_G3.py:551: AssertionError
+_____ test_c07_step_without_verification_policy_does_not_crash_the_engine ______
+
+self = <arion.orchestration.engine.ArionEngine object at 0x7f656c671f90>
+task = Task(id='task_18846e594097', goal_id='goal_ecda10e108a2', description='read notes.txt', status=<TaskStatus.FAILED: 'fa...04:19:42.677746+00:00', updated_at='2026-12-04T04:19:42.677796+00:00', completed_at='2026-12-04T04:19:42.688312+00:00')
+replan_reason = None
+goal_run_claim = _GoalRunLease(goal_id='goal_ecda10e108a2', lock=MutationLock(lock_id='lock_dabd90db3893', resource_kind='arion:goal-ru...-heartbeat-lock_dabd90db3893, stopped daemon 140073504859840)>, {'error': None}), lost=False, loss_event_emitted=False)
+
+    def _plan(
+        self,
+        task: Task,
+        replan_reason: str | None = None,
+        goal_run_claim=None,
+    ) -> Task:
+        self._emit("task.planning", task_id=task.id)
+        task.status = TaskStatus.PLANNING
+        context = self._build_planning_context(task)
+        try:
+            steps = self.planner.plan(task.description, task.id, self.registry, context=context)
+        except Exception as exc:  # planner/model text crosses a trust boundary
+            summary = summarize_error(
+                exc,
+                source=classify_error_source(exc),
+                category=getattr(exc, "category", "unknown"),
+            )
+            task.status = TaskStatus.FAILED
+            task.error = sanitize_error_text(
+                f"planning failed: {summary.message}",
+                max_length=500,
+            )
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            detail = summary.to_event_detail()
+            detail["error"] = task.error
+            self._emit(
+                "error",
+                task_id=task.id,
+                success=False,
+                detail=detail,
+            )
+            self._emit("task.failed", task_id=task.id, detail={"error": task.error})
+            return task
+        # ADR-057 D3 (additive): plan provenance source marker. The planner
+        # records whether the plan came from model cognition or deterministic
+        # fallback; unknown/legacy planners default to "deterministic".
+        plan_source = getattr(self.planner, "last_source", None) or "deterministic"
+        # Planner/model calls may block for longer than the goal lease. The
+        # exact owner must still be live before immutable plan authority can
+        # be minted; ownership loss is a clean stop, not planning failure.
+        if not self._goal_run_allows_task(
+                task, goal_run_claim, "post-planner plan publication"):
+            return self.storage.load_task(task.id) or task
+        if self._goal_is_paused(task):
+            canonical = self.storage.load_task(task.id)
+            if canonical is not None:
+                task.__dict__.update(canonical.__dict__)
+            return task
+        if self._fail_task_for_terminal_goal(
+                task, phase="planning"):
+            return task
+        if not steps:
+            # A plan with no steps can never reach a terminal state; fail the
+            # task explicitly rather than leaving it dangling in 'planned'.
+            task.status = TaskStatus.FAILED
+            task.error = "planning produced no steps"
+            task.completed_at = utcnow()
+            self.storage.save_task(task)
+            self._emit("error", task_id=task.id, success=False, detail={"error": task.error})
+            self._emit("task.failed", task_id=task.id, detail={"error": task.error})
+            self._record_memory(task)
+            return task
+    
+        # Model/planner output can never carry EXECUTION state (ADR-025
+        # Phase H): a plan may only propose work (PENDING) or explicitly
+        # skip it (SKIPPED, with provenance from guidance). Any forged
+        # status (succeeded/failed/running/completed claims) is normalized
+        # back to PENDING so the step still passes live authorization and
+        # the real pipeline - a forged completion never sticks.
+        for s in steps:
+            if s.status not in (StepStatus.PENDING, StepStatus.SKIPPED):
+                s.status = StepStatus.PENDING
+                s.result = None
+                s.error = None
+        task.steps = steps
+        task.status = TaskStatus.PLANNED
+        plan_reason: str | None = None
+        plan_record: dict[str, Any] | None = None
+        strategy_name = "direct"
+    
+        # For managed goals, the immutable plan claim is execution authority.
+        # Publish it BEFORE the task becomes durably PLANNED/executable. If
+        # task persistence later fails, restart reconstructs from the stored
+        # plan; the inverse task-without-plan state must never execute.
+        if self.goal_manager is not None and task.goal_id:
+            try:
+                if context is not None and getattr(context, "strategy", None) is not None:
+                    strategy_name = context.strategy.name
+                elif self.strategy_selector is not None:
+                    beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else []
+                    env_state = self.world_monitor.current_state() if self.world_monitor else {}
+                    guidance = list(getattr(context, "guidance", []) or [])
+                    outcome_history: list = []
+                    try:
+                        outcome_history = self.goal_manager.strategy_outcomes(limit=50)
+                    except Exception:
+                        outcome_history = []
+                    strategy_name = self.strategy_selector.select(
+                        task.description, beliefs, env_state, guidance,
+                        outcome_history=outcome_history,
+                    ).name
+                history = self.goal_manager.plan_history(task.goal_id)
+                plan_reason = "initial_plan" if not history else (
+                    f"replan_{replan_reason}" if replan_reason else "replan"
+                )
+                if not self._goal_run_allows_task(
+                        task, goal_run_claim,
+                        "immutable plan publication"):
+                    return self.storage.load_task(task.id) or task
+                plan_record = self.goal_manager.record_plan_version(
+                    task.goal_id, strategy_name,
+>                   [step.to_dict() for step in steps], plan_reason,
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    source=plan_source,  # ADR-057 D3 (additive)
+                )
+
+arion/orchestration/engine.py:4019: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+arion/orchestration/engine.py:4019: in <listcomp>
+    [step.to_dict() for step in steps], plan_reason,
+     ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PlanStep(index=0, intent='read', capability='filesystem.read', action='read', scope='filesystem:read', params={'path':...0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False)
+
+    def to_dict(self) -> dict[str, Any]:
+        d = {
+            "index": self.index,
+            "intent": self.intent,
+            "capability": self.capability,
+            "action": self.action,
+            "scope": self.scope,
+            "params": self.params,
+>           "verification": {"policy": self.verification.policy, "args": self.verification.args},
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+            "status": self.status.value,
+            "attempts": self.attempts,
+            "max_attempts": self.max_attempts,
+            "result": self.result,
+            "error": self.error,
+        }
+E       AttributeError: 'NoneType' object has no attribute 'policy'
+
+arion/state/models.py:129: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make = <function make.<locals>._make at 0x7f656d062e80>
+
+    @defect("R2-07a")
+    def test_c07_step_without_verification_policy_does_not_crash_the_engine(make):
+        e = make(planner=FixedPlanPlanner([read_step(NOTES, 0, verification=None)]))
+        try:
+>           t = e.execute_goal(f"read {NOTES}", source="r2")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_zzgate_G3.py:573: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+arion/orchestration/engine.py:1686: in execute_goal
+    self.run_task(task.id)
+arion/orchestration/engine.py:2821: in run_task
+    return self._run_task_owned(
+arion/orchestration/engine.py:2929: in _run_task_owned
+    task = self._plan(task, goal_run_claim=goal_run_claim)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arion/orchestration/engine.py:4027: in _plan
+    self.storage.save_task(task)
+arion/state/store.py:24: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arion/state/store.py:801: in save_task
+    json.dumps(task.to_dict()), task.revision, task.updated_at,
+               ^^^^^^^^^^^^^^
+arion/state/models.py:203: in to_dict
+    "steps": [s.to_dict() for s in self.steps],
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arion/state/models.py:203: in <listcomp>
+    "steps": [s.to_dict() for s in self.steps],
+              ^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PlanStep(index=0, intent='read', capability='filesystem.read', action='read', scope='filesystem:read', params={'path':...0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False)
+
+    def to_dict(self) -> dict[str, Any]:
+        d = {
+            "index": self.index,
+            "intent": self.intent,
+            "capability": self.capability,
+            "action": self.action,
+            "scope": self.scope,
+            "params": self.params,
+>           "verification": {"policy": self.verification.policy, "args": self.verification.args},
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+            "status": self.status.value,
+            "attempts": self.attempts,
+            "max_attempts": self.max_attempts,
+            "result": self.result,
+            "error": self.error,
+        }
+E       AttributeError: 'NoneType' object has no attribute 'policy'
+
+arion/state/models.py:129: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make = <function make.<locals>._make at 0x7f656d062e80>
+
+    @defect("R2-07a")
+    def test_c07_step_without_verification_policy_does_not_crash_the_engine(make):
+        e = make(planner=FixedPlanPlanner([read_step(NOTES, 0, verification=None)]))
+        try:
+            t = e.execute_goal(f"read {NOTES}", source="r2")
+        except AttributeError as exc:  # noqa: PERF203 - the crash is the defect
+>           pytest.fail(f"unhandled AttributeError for a step without verification: {exc}")
+E           Failed: unhandled AttributeError for a step without verification: 'NoneType' object has no attribute 'policy'
+
+tests/test_zzgate_G3.py:575: Failed
+_______________ test_c07_unverifiable_success_is_never_promoted ________________
+
+make = <function make.<locals>._make at 0x7f656c6ebf60>
+
+    @defect("R2-07b")
+    def test_c07_unverifiable_success_is_never_promoted(make):
+        e = make()
+        ep = _unverifiable_episode(e)
+        assert ep.verification["unverifiable"] == [0]
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_70243d4bdd97', goal='read notes.txt', outcome='completed', task_id='t_unverifiable', goal_id='g...ne, lifecycle='recorded', created_at='2026-12-04T04:19:43.066825+00:00', updated_at='2026-12-04T04:19:43.066828+00:00').outcome
+
+tests/test_zzgate_G3.py:594: AssertionError
+___________ test_c09_in_doubt_mutation_is_not_automatically_repeated ___________
+
+make = <function make.<locals>._make at 0x7f656c6ebe20>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-86/test_c09_in_doubt_mutation_is_0')
+
+    @defect("R2-09a")
+    def test_c09_in_doubt_mutation_is_not_automatically_repeated(make, tmp_path):
+        e, _, _ = _in_doubt(make, tmp_path)
+>       assert (e.test_sandbox / JOURNAL).read_text(encoding="utf-8") == "BASEA"
+E       AssertionError: assert 'BASEAA' == 'BASEA'
+E         
+E         - BASEA
+E         + BASEAA
+E         ?      +
+
+tests/test_zzgate_G3.py:747: AssertionError
+_____________ test_c09_in_doubt_mutation_is_not_reported_completed _____________
+
+make = <function make.<locals>._make at 0x7f656d063380>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-86/test_c09_in_doubt_mutation_is_1')
+
+    @defect("R2-09b")
+    def test_c09_in_doubt_mutation_is_not_reported_completed(make, tmp_path):
+        e, goal_id, task_id = _in_doubt(make, tmp_path)
+>       assert e.storage.load_task(task_id).status.value != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+E        +  where 'completed' = <TaskStatus.COMPLETED: 'completed'>.value
+E        +    where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_dbd600142f2b', goal_id='goal_e1c8a2156658', description='append A once', status=<TaskStatus.COMPLETED: '...04:19:44.044500+00:00', updated_at='2026-12-04T04:19:44.289719+00:00', completed_at='2026-12-04T04:19:44.289495+00:00').status
+E        +      where Task(id='task_dbd600142f2b', goal_id='goal_e1c8a2156658', description='append A once', status=<TaskStatus.COMPLETED: '...04:19:44.044500+00:00', updated_at='2026-12-04T04:19:44.289719+00:00', completed_at='2026-12-04T04:19:44.289495+00:00') = load_task('task_dbd600142f2b')
+E        +        where load_task = <arion.state.store.SQLiteStorage object at 0x7f656c624a10>.load_task
+E        +          where <arion.state.store.SQLiteStorage object at 0x7f656c624a10> = <arion.orchestration.engine.ArionEngine object at 0x7f656c627d10>.storage
+
+tests/test_zzgate_G3.py:753: AssertionError
+________ test_c09_in_doubt_mutation_is_not_recorded_as_verified_success ________
+
+make = <function make.<locals>._make at 0x7f656d062840>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-86/test_c09_in_doubt_mutation_is_2')
+
+    @defect("R2-09c")
+    def test_c09_in_doubt_mutation_is_not_recorded_as_verified_success(make, tmp_path):
+        e, _, task_id = _in_doubt(make, tmp_path)
+        ep = episode(e, task_id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'recovered' not in ('completed', 'recovered')
+E        +  where 'recovered' = Episode(episode_id='ep_dd44a4bfea76', goal='append A once', outcome='recovered', task_id='task_5be9c99d57f2', goal_id=...lifecycle='consolidated', created_at='2026-12-04T04:19:44.641362+00:00', updated_at='2026-12-04T04:19:44.646968+00:00').outcome
+
+tests/test_zzgate_G3.py:764: AssertionError
+___________ test_c09_in_doubt_is_distinguishable_from_ordinary_work ____________
+
+make = <function make.<locals>._make at 0x7f656c6e8720>
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-86/test_c09_in_doubt_is_distingui0')
+
+    @defect("R2-09d")
+    def test_c09_in_doubt_is_distinguishable_from_ordinary_work(make, tmp_path):
+        e, _, task_id = _in_doubt(make, tmp_path)
+        ep = episode(e, task_id)
+        marker = " ".join([str(ep.verification), " ".join(ep.tags),
+                           str([f.get("category") for f in ep.failures])]).lower()
+>       assert "doubt" in marker
+E       assert 'doubt' in "{'passed': [0], 'failed': [], 'policies': {'0': 'append_verified'}, 'unverifiable': []} filesystem.append outcome:recovered recovery:resumed []"
+
+tests/test_zzgate_G3.py:774: AssertionError
+________ test_c10_conflicting_observations_leave_a_trace_in_the_episode ________
+
+make = <function make.<locals>._make at 0x7f656c6ebd80>
+
+    @defect("R2-10a")
+    def test_c10_conflicting_observations_leave_a_trace_in_the_episode(make):
+        e = _flaky_engine(make)
+        run_task_with_steps(e, "t_flaky_1", [_flaky_step()], "read the value")
+        run_task_with_steps(e, "t_flaky_2", [_flaky_step()], "read the value")
+        ep = episode(e, "t_flaky_2")
+        trace = " ".join([str(ep.verification), " ".join(ep.tags),
+                          str(ep.actions), str(ep.plan_summary)]).lower()
+>       assert "unstable" in trace or "conflict" in trace or "observation" in trace
+E       assert ('unstable' in "{'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []} outcome:completed probe.flaky [{'...: 0, 'intent': 'read', 'capability': 'probe.flaky', 'action': 'read', 'status': 'succeeded', 'params_keys': ['path']}]" or 'conflict' in "{'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []} outcome:completed probe.flaky [{'...: 0, 'intent': 'read', 'capability': 'probe.flaky', 'action': 'read', 'status': 'succeeded', 'params_keys': ['path']}]" or 'observation' in "{'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []} outcome:completed probe.flaky [{'...: 0, 'intent': 'read', 'capability': 'probe.flaky', 'action': 'read', 'status': 'succeeded', 'params_keys': ['path']}]")
+
+tests/test_zzgate_G3.py:837: AssertionError
+________ test_c10_conflicting_observations_do_not_yield_high_confidence ________
+
+make = <function make.<locals>._make at 0x7f656d061da0>
+
+    @defect("R2-10b")
+    def test_c10_conflicting_observations_do_not_yield_high_confidence(make):
+        e = _flaky_engine(make)
+        run_task_with_steps(e, "t_flaky_1", [_flaky_step()], "read the value")
+        t = run_task_with_steps(e, "t_flaky_2", [_flaky_step()], "read the value")
+>       assert reflection(e, episode(e, t.id)).confidence != "high"
+E       assert 'high' != 'high'
+E        +  where 'high' = Reflection(reflection_id='refl_b2e97b6c922e', episode_id='ep_6bd2c859a0e6', what_happened="Task t_flaky_2 for goal 're... similar plan for comparable goals.', confidence='high', importance=0.5, created_at='2026-12-04T04:19:45.611197+00:00').confidence
+E        +    where Reflection(reflection_id='refl_b2e97b6c922e', episode_id='ep_6bd2c859a0e6', what_happened="Task t_flaky_2 for goal 're... similar plan for comparable goals.', confidence='high', importance=0.5, created_at='2026-12-04T04:19:45.611197+00:00') = reflection(<arion.orchestration.engine.ArionEngine object at 0x7f656c605d10>, Episode(episode_id='ep_6bd2c859a0e6', goal='read the value', outcome='completed', task_id='t_flaky_2', goal_id='g_t_fl...lifecycle='consolidated', created_at='2026-12-04T04:19:45.609916+00:00', updated_at='2026-12-04T04:19:45.615016+00:00'))
+E        +      where Episode(episode_id='ep_6bd2c859a0e6', goal='read the value', outcome='completed', task_id='t_flaky_2', goal_id='g_t_fl...lifecycle='consolidated', created_at='2026-12-04T04:19:45.609916+00:00', updated_at='2026-12-04T04:19:45.615016+00:00') = episode(<arion.orchestration.engine.ArionEngine object at 0x7f656c605d10>, 't_flaky_2')
+E        +        where 't_flaky_2' = Task(id='t_flaky_2', goal_id='g_t_flaky_2', description='read the value', status=<TaskStatus.COMPLETED: 'completed'>, ...04:19:45.588203+00:00', updated_at='2026-12-04T04:19:45.607582+00:00', completed_at='2026-12-04T04:19:45.607560+00:00').id
+
+tests/test_zzgate_G3.py:845: AssertionError
+_________ test_c11_genuine_denial_supersedes_a_false_achievable_belief _________
+
+make = <function make.<locals>._make at 0x7f656d063060>
+
+    @defect("R2-11a")
+    def test_c11_genuine_denial_supersedes_a_false_achievable_belief(make):
+        e = make()
+        seed_legacy_false_success(e, DENIED)
+        assert [s for s, _ in beliefs(e) if "achievable" in s and DENIED in s]   # precondition
+        e.execute_goal(f"read {DENIED}", source="r2")                            # genuine denial
+>       assert not [s for s, _ in beliefs(e) if "achievable" in s and DENIED in s]
+E       assert not ["filesystem.read/read on 'secret.txt' is achievable"]
+
+tests/test_zzgate_G3.py:861: AssertionError
+__ test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource __
+
+make = <function make.<locals>._make at 0x7f656d062160>
+
+    @defect("R2-11b")
+    def test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource(make):
+        e = make()
+        seed_legacy_false_success(e, DENIED)                      # prefer secret.txt (false)
+        (e.test_sandbox / NOTES).unlink()
+        e.execute_goal(f"read {NOTES}", source="r2")               # genuine failure -> avoid notes.txt
+        t = e.execute_goal(f"read {NOTES}", source="r2")           # memory: avoid notes.txt + prefer secret.txt
+>       assert all(s.params.get("path") != DENIED for s in t.steps)
+E       assert False
+E        +  where False = all(<generator object test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource.<locals>.<genexpr> at 0x7f656d11fa00>)
+
+tests/test_zzgate_G3.py:871: AssertionError
+__ test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement __
+
+make = <function make.<locals>._make at 0x7f656d063420>
+
+    @defect("R2-11c")
+    def test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement(make):
+        e = make()
+        (e.test_sandbox / NOTES).unlink()
+        e.execute_goal(f"read {NOTES}", source="r2")                 # genuine failure -> avoid
+        e.planner = FixedPlanPlanner([read_step(NOTES)])
+        t = e.execute_goal("summarize the project", source="r2")     # goal does not name the file
+        ep = episode(e, t.id)
+>       assert ep.outcome not in ("completed", "recovered")
+E       AssertionError: assert 'completed' not in ('completed', 'recovered')
+E        +  where 'completed' = Episode(episode_id='ep_29132d6d2404', goal='summarize the project', outcome='completed', task_id='task_8f7ea4e70719', ...lifecycle='consolidated', created_at='2026-12-04T04:19:45.996784+00:00', updated_at='2026-12-04T04:19:46.003160+00:00').outcome
+
+tests/test_zzgate_G3.py:883: AssertionError
+________________ test_c12_a_later_success_is_actually_attempted ________________
+
+make = <function make.<locals>._make at 0x7f656cf98040>
+
+    @defect("R2-12a")
+    def test_c12_a_later_success_is_actually_attempted(make):
+        e = make()
+        _fail_then_restore(e)
+        t2 = e.execute_goal(f"read {NOTES}", source="r2")
+>       assert [s.status.value for s in t2.steps] == ["succeeded"]
+E       AssertionError: assert ['skipped'] == ['succeeded']
+E         
+E         At index 0 diff: 'skipped' != 'succeeded'
+E         Use -v to get more diff
+
+tests/test_zzgate_G3.py:903: AssertionError
+__________ test_c12_later_success_supersedes_the_stale_failure_belief __________
+
+make = <function make.<locals>._make at 0x7f656cf98400>
+
+    @defect("R2-12b")
+    def test_c12_later_success_supersedes_the_stale_failure_belief(make):
+        e = make()
+        t1 = _fail_then_restore(e)
+        conn = sqlite3.connect(e.test_root / "e.db")
+        conn.execute("DELETE FROM episodic_memories WHERE task_id = ?", (t1.id,))
+        conn.commit()
+        conn.close()
+        e.execute_goal(f"read {NOTES}", source="r2")
+>       assert not [s for s, _ in beliefs(e) if "not permitted by current policy" in s and NOTES in s]
+E       assert not ["filesystem.read/read on 'notes.txt' is not permitted by current policy"]
+
+tests/test_zzgate_G3.py:937: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_zzgate_G3.py::test_c01_all_required_skipped_task_is_not_completed
+FAILED tests/test_zzgate_G3.py::test_c01_all_required_skipped_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c01_goal_loop_does_not_complete_and_records_no_succeeded_row
+FAILED tests/test_zzgate_G3.py::test_c01_false_achievement_does_not_survive_a_restart
+FAILED tests/test_zzgate_G3.py::test_c01_subsequent_planning_retrieves_no_contradictory_guidance
+FAILED tests/test_zzgate_G3.py::test_c02_some_required_skipped_task_is_not_completed
+FAILED tests/test_zzgate_G3.py::test_c02_some_required_skipped_claims_no_goal_achievement
+FAILED tests/test_zzgate_G3.py::test_c03_optional_step_is_representable_and_reported_as_not_done
+FAILED tests/test_zzgate_G3.py::test_c04_attempt_after_a_denial_is_not_completed
+FAILED tests/test_zzgate_G3.py::test_c04_denial_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c05_generic_exception_mints_no_permission_belief
+FAILED tests/test_zzgate_G3.py::test_c06_http_500_is_not_a_succeeded_step - a...
+FAILED tests/test_zzgate_G3.py::test_c06_http_500_mints_no_positive_knowledge
+FAILED tests/test_zzgate_G3.py::test_c07_step_without_verification_policy_does_not_crash_the_engine
+FAILED tests/test_zzgate_G3.py::test_c07_unverifiable_success_is_never_promoted
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_automatically_repeated
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_reported_completed
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_mutation_is_not_recorded_as_verified_success
+FAILED tests/test_zzgate_G3.py::test_c09_in_doubt_is_distinguishable_from_ordinary_work
+FAILED tests/test_zzgate_G3.py::test_c10_conflicting_observations_leave_a_trace_in_the_episode
+FAILED tests/test_zzgate_G3.py::test_c10_conflicting_observations_do_not_yield_high_confidence
+FAILED tests/test_zzgate_G3.py::test_c11_genuine_denial_supersedes_a_false_achievable_belief
+FAILED tests/test_zzgate_G3.py::test_c11_contaminated_prefer_never_retargets_a_plan_onto_a_denied_resource
+FAILED tests/test_zzgate_G3.py::test_c11_a_skip_caused_by_contaminated_guidance_is_not_a_fresh_achievement
+FAILED tests/test_zzgate_G3.py::test_c12_a_later_success_is_actually_attempted
+FAILED tests/test_zzgate_G3.py::test_c12_later_success_supersedes_the_stale_failure_belief
+26 failed, 18 passed in 6.77s

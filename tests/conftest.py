@@ -27,6 +27,62 @@ from arion.state.store import SQLiteStorage  # noqa: E402
 FILESYSTEM_KIND = "filesystem:path"
 
 
+def seed_achieved_task(storage, goal_id: str, plan_version: int, *, step_count: int = 1):
+    """Persist a canonically ACHIEVED task implementing one plan version.
+
+    Round 2.2 (outcome truth): a strategy-outcome row may say ``succeeded``
+    only when the authoritative task of that plan version achieved every
+    REQUIRED step (`arion.state.outcomes.evaluate_completion`). Lifecycle tests
+    that complete a goal directly through the GoalManager therefore have to
+    provide the achieved work they claim; this is the smallest honest record.
+    """
+    from arion.state.models import (
+        PlanStep,
+        StepStatus,
+        Task,
+        TaskStatus,
+        VerificationPolicy,
+        new_id,
+        utcnow,
+    )
+
+    steps = [
+        PlanStep(
+            index=i, intent=f"seeded step {i}", capability="filesystem.read",
+            action="read", scope="filesystem:read", params={"path": "README.md"},
+            verification=VerificationPolicy("non_empty"),
+            status=StepStatus.SUCCEEDED, attempts=1,
+            result={"content": "seeded"}, outcome="succeeded",
+        )
+        for i in range(step_count)
+    ]
+    task = Task(
+        id=new_id("task"), goal_id=goal_id, description="seeded achieved task",
+        status=TaskStatus.COMPLETED, steps=steps, plan_version=plan_version,
+        completed_at=utcnow(),
+    )
+    storage.save_task(task)
+    return task
+
+
+def complete_goal_achieved(gm, goal_id: str, reason: str = "all_work_complete",
+                           *, expect_plan_version: int | None = None, **kwargs):
+    """Seed achieved work for the plan version, then complete the goal.
+
+    Use in tests that drive the goal state machine directly. The engine path
+    never needs it: it completes a goal only after the progress evaluator saw
+    an achieved authoritative task.
+    """
+    plan_version = expect_plan_version
+    if plan_version is None:
+        latest = gm.latest_plan(goal_id)
+        plan_version = latest["plan_version"] if latest else None
+    if plan_version is not None:
+        seed_achieved_task(gm.storage, goal_id, plan_version)
+    return gm.complete_goal(goal_id, reason=reason,
+                            expect_plan_version=expect_plan_version, **kwargs)
+
+
 def fs_policy() -> ResourcePolicy:
     """Default policy used across tests: filesystem reads allowed inside the
     sandbox-relative namespace (fail-closed for any other resource kind)."""

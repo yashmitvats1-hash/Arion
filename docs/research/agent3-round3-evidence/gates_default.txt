@@ -1,0 +1,16 @@
+xxxxxxxxxxxx                                                             [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l01_model_planner_never_substitutes_a_goal_named_target - R3-L01 model planner substitutes a goal-named target (arion/intelligence/model_planner.py omits goal_description)
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l02_model_reflection_cannot_assert_success_for_a_failed_episode - R3-L02 a model reflection may assert success on a non-achieving episode and reach the planner digest
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l03_terminal_task_without_episode_is_learned_after_restart - R3-L03 catch-up learning is not wired to any startup path
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l04_validated_episode_survives_history_growth - R3-L04 retrieval candidate pool is the newest 50 episodes
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l05_active_belief_survives_belief_growth - R3-L05 planning reads only the newest 100 active beliefs
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l06_preference_layer_uses_the_most_recent_outcomes - R3-L06 strategy-outcome window is ordered by goal_id, not recency
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l07_later_success_reestablishes_a_corrected_belief - R3-L07 a stale correction permanently blocks a later verified success
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l08_newer_success_cancels_an_older_avoid - R3-L08 an older failure outweighs a newer verified success (guidance level)
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l09_end_to_end_target_recovers_after_transient_failure - R3-L09 an older failure permanently disables a planner-chosen target (end to end)
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l10_substituted_action_must_not_report_success_for_an_unmet_intent - R3-L10 action substitution can report success without doing the requested work
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l11_episode_records_guidance_provenance - R3-L11 episodes do not record the guidance that shaped the plan
+XFAIL tests/test_round3_learning_path_gates.py::test_r3_l12_every_strategy_selection_path_screens_beliefs - R3-L12 the fallback strategy-selection path skips the promotion screen
+12 xfailed in 0.92s
+EXIT=0

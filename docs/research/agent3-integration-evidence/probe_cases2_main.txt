@@ -1,0 +1,3 @@
+non_empty  -> completed succeeded result= {'action': 'read', 'capability': 'filesystem.read', 'path': 'empty.txt', 'size': 0, 'truncated': False, 'content': ''} | ep: completed {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}
+schema_keys-> failed failed | ep: failed {'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+exists     -> failed failed err= verification failed | ep: failed {'passed': [], 'failed': [0], 'policies': {'0': 'exists'}, 'unverifiable': []}

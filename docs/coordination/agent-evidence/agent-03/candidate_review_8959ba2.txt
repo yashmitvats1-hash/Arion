@@ -1,0 +1,124 @@
+# Agent 3 - review probe of the published candidate lineage (Issue #61)
+# subject: PR #62 head 8959ba233e3599e70ecf3f85a27967a2dc8a36ce (arena/59278080-arion)
+# tree 78baf86b3c9dce8babc505cf2551326fcdeb3bdf | arion/ ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 | tests/ 0beec2e541e033db6f017fdeac4df0209ce34954
+# blobs: arion/state/outcomes.py a2bf98a25a4c8791cd4bbe646ea9028df166b6ec | arion/memory/promotion.py d39afbfdc8df088b80c92a680063f0c9025f242d | arion/orchestration/engine.py cf14d09775b2ce7f26672a5e7f3f35495e54a9bc
+# sha256: outcomes.py 2b5e4f4ffd0bc9c49063aefc972fc1e2e109d7c9c7916fe5509ba706c5231d50 | promotion.py d4b9b318c2bf005b74065e334b422f8b26fd6c75bf4ec1b74d5818f80b070428 | engine.py 7d60c253aa7f2583505afb9c82acab9b012704a2271391d13b8d6df7f7b782b1
+# named branch candidate/reliability-2026-12-05: ABSENT on origin (git ls-remote, 2026-12-05)
+# tree under test: git archive origin/arena/59278080-arion | tar -x -C /tmp/cand   (scratch; nothing in the repository was modified)
+# command: /home/user/Arion/.venv/bin/python docs/coordination/agent-evidence/agent-03/candidate_review.py /tmp/cand
+# environment: CPython 3.11.2, Linux, local sandbox; no GitHub Actions run exists for any branch
+# exit code: 0
+
+# Agent 3 candidate review probe
+tree under test                                                            /tmp/cand
+arion.__file__                                                             /tmp/cand/arion/__init__.py
+python                                                                     3.11.2
+
+## A. step classifier (arion.state.outcomes)
+StepOutcome values                                                         ['not_run', 'skipped', 'denied', 'failed', 'unverifiable', 'in_doubt', 'succeeded']
+Achievement values                                                         ['achieved', 'partial', 'not_achieved', 'unverified', 'in_doubt']
+StepStatus values                                                          ['pending', 'running', 'succeeded', 'failed', 'skipped', 'denied', 'unverifiable', 'in_doubt', 'not_run']
+TaskStatus has AWAITING_APPROVAL                                           awaiting_approval
+A1 D-1 step_is_accomplished(outcome='succeeded', status=SUCCEEDED)         True
+A2 D-1 step_is_accomplished(outcome=None, status=SUCCEEDED, attempts=0)    True
+A3 D-1 step_outcome(persisted 'succeeded', mutating, non_empty, untrusted) succeeded
+A4 D-1 step_outcome(persisted 'in_doubt', ledger settled)                  in_doubt
+A5 D-2 step_outcome(status=SUCCEEDED, attempts=0, result=None, no events)  succeeded
+A6 D-2 step_outcome(status=SUCCEEDED, no verification event, non_empty, read-only) succeeded
+A7 D-3 mutating + write_verified, trusted_verification=()                  unverifiable
+A8 D-3 mutating + non_empty, trusted_verification=()                       unverifiable
+A9 D-7 step_outcome(spec=None) mutating row, non_empty                     succeeded
+A10 D-9 fence: PENDING row + attempted + settled ledger                    [0]
+A11 D-9 fence: PENDING row + attempted only                                [0]
+A12 D-7 fence: registry=None, PENDING row + attempted only                 []
+A13 D-7 fence: spec lookup raises -> no fence                              []
+A14 DENY-1 step_was_denied(approval.denied)                                True
+A15 DENY-1 step_was_denied(goal.approval.denied)                           False
+A16 DENY-1 step_was_denied(permission.denied, other step)                  False
+A17 V-AUTH-4 classify_verification(authority=None)                         succeeded
+A18 V-AUTH-4 classify_verification(authority='historical_default')         unverifiable
+A19 R-REQ step_is_required(required=None)                                  True
+A20 R-REQ step_is_required(required='false')                               True
+A21 R-REQ step_is_required(required=False)                                 False
+A22 R-REQ step_is_required(optional=True)                                  False
+A23 TASK-4 optional success does not lift NOT_ACHIEVED (req failed + opt succeeded) partial
+A24 TASK-9 achieved + optional in_doubt                                    achieved
+
+## B. memory promotion (arion.memory.promotion)
+B0 module exports                                                          []
+B0 guard_beliefs present                                                   False
+B0 active_view present                                                     False
+B0 Episode fields                                                          ['episode_id', 'goal', 'outcome', 'task_id', 'goal_id', 'plan_summary', 'actions', 'resources', 'verification', 'failures', 'authorization', 'recovery', 'tags', 'importance', 'reflection_id', 'lifecycle', 'created_at', 'updated_at']
+B1 MEM-1 canonical: completed, required [0], passed [0]                    True
+B2 MEM-1 label 'failed' with passed [0] (label may only take away)         False
+B3 MEM-1 label 'completed', passed [0], required [0], failures has step 0  True
+B4 MEM-1 label 'completed', passed [0], required [0], authorization.denials names step 0 scope True
+B5 MEM-1 label 'completed', passed [0] but recorded status failed (K3)     False
+B6 MEM-2 legacy: no required list, passed [0], status succeeded            True
+B7 MEM-2 legacy: no verification block at all                              False
+B10 MEM-1 passed [0] while verification.outcomes says step 0 failed        True
+B11 MEM-1 passed [0] while verification.outcomes says step 0 unverifiable  True
+B12 MEM-1 passed [0], required [0], skipped_work failure record for step 0 True
+B8 MEM-4 has_denial_for(notes.txt) with a scoped denial                    True
+B9 MEM-4 denial_for_action without a resource                              True
+
+## C. approval binding (F07b) - engine fingerprint functions
+C1 fingerprint keys                                                        ['action', 'capability', 'params_digest', 'resource', 'resource_fingerprint', 'resource_kind', 'resource_redacted', 'risk', 'scope', 'security_relevant_params', 'side_effects']
+C2 fingerprint binds every param (params_digest present)                   True
+C3 approve dest=A vs retarget dest=B: fingerprints equal                   False
+C4 fingerprint names the ordered resource-role set                         False
+C5 same params, role order swapped: fingerprints equal                     True
+C6 same params, dest role value changed in the role view only: fingerprints equal True
+C7 legacy shape keys                                                       ['action', 'capability', 'params_digest', 'resource', 'resource_kind', 'risk', 'scope', 'security_relevant_params', 'side_effects']
+C8 legacy shape accepted for its own request                               True
+C9 legacy shape accepted after retarget to B                               False
+C10 pre-F07 record (no params_digest) accepted                             False
+C11 primary-only record (no dest anywhere) accepted for a two-role request False
+C12 durable ApprovalRequest fields                                         ['approval_id', 'task_id', 'step_index', 'goal_id', 'capability', 'action', 'scope', 'risk', 'side_effects', 'resource_kind', 'resource', 'summary', 'status', 'requester_actor', 'actor_chain', 'params_keys', 'fingerprint', 'decision_actor', 'decided_at', 'expired_at', 'created_at', 'updated_at']
+C13 ApprovalRequest carries the resource-role set                          False
+C14 operator-facing summary                                                'demo.copy/copy on a.txt (scope=filesystem:write, risk=medium)'
+C15 summary names the destination role                                     False
+C16 queue fingerprint equals the canonical fingerprint                     True
+C17 task-mirror record request keys                                        ['action', 'capability', 'params_keys', 'resource', 'resource_fingerprint', 'resource_kind', 'resource_redacted', 'resources', 'risk', 'scope', 'side_effects']
+C18 task-mirror record carries the ordered role set                        [('source', '65b55ee7bd489ed96310a81b4abd69c58e8af7db04e4f6105e424c4bb64d1266'), ('dest', 'abb816cb74d005d18139363affc40c99ba8be60377f06e0be4c7f81e67caf119')]
+C19 fingerprint has no required/optional key                               True
+C20 resolved role view for the two-role request                            [('source', 'a.txt'), ('dest', 'A.txt')]
+
+## D. static facts (source text and call sites)
+D1 evaluate_completion( call sites in engine                               0
+D2 step_is_accomplished( call sites in engine                              0
+D3 step_outcome( call sites in engine                                      0
+D4 unsettled_mutations( call sites in engine                               0
+D5 'postcondition' appears in engine source                                1
+D6 'conflicting' appears in engine source                                  0
+D7 verification detail carries an attempt number                           False
+D8 _verify handles ok is False only (source has 'is False')                True
+D9 _verify handles a 'success' envelope                                    False
+D10 http_status_ok bounds restricted to 200..299 in _verify                False
+D11 schema_keys requires a stripped non-blank key in _verify               False
+D12 verification.unverifiable emitted                                      0
+D13 verification.failed emitted                                            3
+D14 step.outcome persisted at terminal sites (count of 'step.outcome =')   17
+D15 Engine has a goal-postcondition evaluator attribute                    False
+D16 promotion has a two-slot active view                                   False
+D17 promotion has guard_beliefs (C-14)                                     False
+
+## E. engine recovery paths (stubs; no storage, no registry)
+E1 PENDING + mutation.attempted + registered mutation -> status/outcome    ('in_doubt', 'in_doubt')
+E2 D-7 PENDING + mutation.attempted + UNREGISTERED -> status/outcome       ('pending', None)
+E3 D-7 RUNNING + mutation.attempted + UNREGISTERED -> status/outcome       ('in_doubt', 'in_doubt')
+E4 RUNNING + no attempt + UNREGISTERED -> status/outcome                   ('in_doubt', 'in_doubt')
+E5 RUNNING + replay-declared read -> status/outcome/attempts               ('pending', None, 0)
+E6 RUNNING + UNDECLARED spec (permissive defaults) -> status/outcome       ('in_doubt', 'in_doubt')
+E6 undeclared spec: retry_safe / idempotent / side_effects / replay_declared (True, True, 'read_only', False)
+E6 declared read spec: replay_declared                                     True
+
+## F. engine completion predicate vs the contract module
+F1 required succeeded: engine task_achieved / contract achieved / achievement True / True / achieved
+F2 label SUCCEEDED, outcome 'unverifiable': engine task_achieved / contract achieved / achievement True / False / unverified
+F3 label SUCCEEDED, attempts=0, no result: engine task_achieved / contract achieved / achievement True / True / achieved
+F4 only step has required=False: engine task_achieved / contract achieved / achievement True / False / not_achieved
+F5 required succeeded + required=False failed: engine task_achieved / contract achieved / achievement False / True / achieved
+F6 required succeeded + optional=True in_doubt: engine task_achieved / contract achieved / achievement False / True / achieved
+F7 engine required set for a required=False step                           [0]
+F8 contract required set for a required=False step                         []

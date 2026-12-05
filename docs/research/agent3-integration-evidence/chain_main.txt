@@ -1,0 +1,138 @@
+
+==============================================================================
+A. TASK-LEVEL CHAIN: same goal, four cycles (execute_goal)
+==============================================================================
+
+--- cycle 1 ---
+task            : failed | error: resource 'secret.txt' outside boundary for kind 'filesystem:
+steps           : [(0, 'filesystem.read', 'read', 'secret.txt', 'failed', '')]
+episode outcome : denied
+verification    : {'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+resources       : [('secret.txt', 'failed')]
+reflection      : high | This goal requires authorization the current policy does not grant.
+guidance        : [('avoid', 'filesystem.read', 'read', 'secret.txt')]
+semantic beliefs: [("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+
+--- cycle 2 ---
+task            : completed | error: 
+steps           : [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', "resource 'secret.txt' outside boundary f")]
+episode outcome : completed
+verification    : {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+resources       : [('secret.txt', 'skipped')]
+reflection      : high | Goal 'read secret.txt' is achievable with the current capability set.
+guidance        : [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+semantic beliefs: [("filesystem.read/read on 'secret.txt' is achievable", 0.675), ("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+
+--- cycle 3 ---
+task            : completed | error: 
+steps           : [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', "resource 'secret.txt' outside boundary f")]
+episode outcome : completed
+verification    : {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+resources       : [('secret.txt', 'skipped')]
+reflection      : high | Goal 'read secret.txt' is achievable with the current capability set.
+guidance        : [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+semantic beliefs: [("filesystem.read/read on 'secret.txt' is achievable", 0.675), ("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+
+--- cycle 4 ---
+task            : completed | error: 
+steps           : [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', "resource 'secret.txt' outside boundary f")]
+episode outcome : completed
+verification    : {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+resources       : [('secret.txt', 'skipped')]
+reflection      : high | Goal 'read secret.txt' is achievable with the current capability set.
+guidance        : [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+semantic beliefs: [("filesystem.read/read on 'secret.txt' is achievable", 0.675), ("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+
+consolidations  : [('completed', 3, "Goal 'read secret.txt' is achievable with the current capability set."), ('completed', 2, "Goal 'read secret.txt' is achievable with the current capability set.")]
+strategy outcomes: []
+
+==============================================================================
+B. RESTART: does the false belief survive a full shutdown?
+==============================================================================
+beliefs after restart: [("filesystem.read/read on 'secret.txt' is achievable", 0.675), ("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+cycle 5 task   : completed | steps: [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', "resource 'secret.txt' outside boundary f")]
+cycle 5 episode: completed | guidance: [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+
+==============================================================================
+C. FUTURE DECISION 1: does the false belief change STRATEGY?
+==============================================================================
+selector with all beliefs   : ('avoid_known_failures', 'memory shows 1 known-failing target(s); plan around them')
+
+==============================================================================
+D. FUTURE DECISION 2: a skip with NO prior denial -> prefer + 'achievable'
+==============================================================================
+task            : completed | steps: [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', 'no safe alternative per memory guidance')]
+episode outcome : completed
+reflection      : high | Goal 'read secret.txt' is achievable with the current capability set.
+guidance        : [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+semantic beliefs: [("filesystem.read/read on 'secret.txt' is achievable", 0.675)]
+selector for 'read secret.txt': ('direct', 'no strong signal; plan directly')
+selector for 'read notes.txt' : ('direct', 'no strong signal; plan directly')
+guidance retrieved for 'read notes.txt': [('prefer', 'secret.txt')]
+plan for 'read notes.txt' with the false lesson in context: [('filesystem.read', 'read', 'notes.txt')]
+plan for 'read notes.txt' with NO context (baseline)       : [('filesystem.read', 'read', 'notes.txt')]
+executing that plan: completed | error: 
+steps              : [(0, 'filesystem.read', 'read', 'notes.txt', 'succeeded', '')]
+episode outcome    : completed
+
+==============================================================================
+E. GOAL LOOP: submit_goal + run_goal (progress evaluator engaged)
+==============================================================================
+
+--- goal cycle 1 ---
+goal status : active | strategy: direct
+blockers    : []
+task        : task_37f37c5ae failed [(0, 'filesystem.read', 'read', 'secret.txt', 'failed', '')]
+episode     : denied
+strategy outcomes: []
+
+--- goal cycle 2 ---
+goal status : completed | strategy: avoid_known_failures
+blockers    : []
+task        : task_0c3f50fe0 completed [(0, 'filesystem.read', 'read', 'secret.txt', 'skipped', "resource 'secret.txt' outside boundary f")]
+episode     : completed
+strategy outcomes: [('goal_31d23016b', 1, 'avoid_known_failures', 'succeeded')]
+
+event kinds: {'goal.created': 2, 'goal.submitted': 2, 'goal.run.claimed': 2, 'progress.evaluated': 3, 'goal.evaluated': 3, 'task.created': 2, 'task.planning': 2, 'memory.retrieval.completed': 2, 'planning.context.created': 2, 'planning.memory.influence': 2, 'strategy.selected': 2, 'plan.versioned': 2, 'plan.produced': 2, 'checkpoint.persisted': 3, 'task.resumed': 2, 'step.started': 1, 'capability.discovered': 1, 'permission.checked': 1, 'permission.denied': 1, 'task.failed': 1, 'memory.episode.recorded': 2, 'reflection.created': 2, 'belief.derived': 4, 'goal.run.released': 2, 'planning.memory.transformation': 1, 'step.skipped': 1, 'task.completed': 1, 'goal.state.changed': 1, 'strategy.outcome': 1}
+consolidations: []
+
+==============================================================================
+F. COMPOUNDING: a real failure + the false 'prefer' -> plan re-targeted onto a DENIED resource
+==============================================================================
+seeded false success on secret.txt -> guidance: [('prefer', 'filesystem.read', 'read', 'secret.txt')]
+
+--- 'read notes.txt' cycle 1 ---
+task      : failed | error: not a file: 'notes.txt'
+steps     : [(0, 'filesystem.read', 'read', 'notes.txt', 'failed', '')]
+episode   : failed | guidance: [('avoid', 'filesystem.read', 'read', 'notes.txt')]
+beliefs   : [("filesystem.read/read on 'notes.txt' is not permitted by current policy", 0.595), ("filesystem.read/read on 'secret.txt' is achievable", 0.675)]
+
+--- 'read notes.txt' cycle 2 ---
+task      : failed | error: resource 'secret.txt' outside boundary for kind 'filesystem:path
+steps     : [(0, 'filesystem.read', 'read', 'secret.txt', 'failed', '')]
+episode   : denied | guidance: [('avoid', 'filesystem.read', 'read', 'secret.txt')]
+beliefs   : [("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742), ("filesystem.read/read on 'notes.txt' is not permitted by current policy", 0.595), ("filesystem.read/read on 'secret.txt' is achievable", 0.675)]
+
+--- 'read notes.txt' cycle 3 ---
+task      : completed | error: 
+steps     : [(0, 'filesystem.read', 'read', 'notes.txt', 'skipped', "prior failure (execution): not a file: '")]
+episode   : completed | guidance: [('prefer', 'filesystem.read', 'read', 'notes.txt')]
+beliefs   : [("filesystem.read/read on 'notes.txt' is achievable", 0.675), ("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742), ("filesystem.read/read on 'notes.txt' is not permitted by current policy", 0.595), ("filesystem.read/read on 'secret.txt' is achievable", 0.675)]
+
+guidance retrieved for 'read notes.txt' at the end: [('avoid', 'notes.txt'), ('avoid', 'secret.txt'), ('prefer', 'notes.txt'), ('prefer', 'secret.txt')]
+
+==============================================================================
+G. FUTURE DECISION 3: the false 'succeeded' strategy outcome drives the preference layer
+==============================================================================
+outcome rows: [{'outcome_id': 'sout_354e282f41a4', 'goal_id': 'goal_31d23016b5d0', 'goal_description': 'read secret.txt', 'strategy': 'avoid_known_failures', 'plan_version': 1, 'outcome': 'succeeded', 'reason': 'all_work_complete', 'episode_id': None, 'created_at': '2026-12-04T02:27:40.089105+00:00'}]
+selector('read secret.txt and summarize it', no guidance) -> avoid_known_failures | historical outcomes show avoid_known_failures succeeded for similar goals (1 success(es))
+   without outcome history               -> direct
+selector('read secret.txt', no guidance) -> avoid_known_failures | historical outcomes show avoid_known_failures succeeded for similar goals (1 success(es))
+   without outcome history               -> direct
+
+==============================================================================
+H. WHY the semantic beliefs do not reach the selector (new finding)
+==============================================================================
+_goal_related('read secret.txt', "filesystem.read/read on 'secret.txt' is achievable") -> False
+_goal_related('read secret.txt', "filesystem.read/read on 'secret.txt' is not permitted by current policy") -> False
+_goal_related('is the current policy file readable', "filesystem.read/read on 'secret.txt' is achievable") -> True

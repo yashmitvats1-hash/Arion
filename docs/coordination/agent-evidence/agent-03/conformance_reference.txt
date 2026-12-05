@@ -1,0 +1,213 @@
+Agent 3 - contract model (rev 2) vs Agent 3's reference implementation
+import fingerprint: arion from /home/user/Arion/arion
+repository: /home/user/Arion
+HEAD: 4cda5d0
+outcomes.py blob: 16ff6457a38ff291fa07372e6e9eb77d90c4db0c
+promotion.py blob: 9909b9ffee7ade9c4ad13583d8f2891d62259099
+
+## Step outcome
+
+case                                           contract      reference     match
+succeeded, read-only, explicit                 succeeded     succeeded     yes
+succeeded, mutation, trusted_verification      succeeded     succeeded     yes
+succeeded, mutation, registry default only (C-3) unverifiable  unverifiable  yes
+succeeded, mutation, plan-proposed only        unverifiable  unverifiable  yes
+unknown policy                                 unverifiable  unverifiable  yes
+schema_keys with empty keys                    unverifiable  succeeded     NO
+historical_default authority                   unverifiable  succeeded     n/a
+declared ok is False (non-http)                failed        succeeded     NO
+declared ok is not a boolean                   unverifiable  succeeded     NO
+status 404 (non-http capability)               failed        succeeded     NO
+status 404 (http.get)                          failed        failed        yes
+error-shaped observation                       failed        succeeded     NO
+denied by event                                denied        denied        yes
+failed after execution                         failed        failed        yes
+refused before execution                       not_run       failed        NO
+skipped                                        skipped       skipped       yes
+pending                                        not_run       not_run       yes
+running, undeclared                            in_doubt      not_run       NO
+running, never dispatched                      not_run       not_run       yes
+running, declared replay-safe                  not_run       not_run       yes
+mutation attempted, unsettled                  in_doubt      in_doubt      yes
+mutation requires_recovery                     in_doubt      failed        NO
+step.recovered in_doubt                        in_doubt      failed        NO
+persisted in_doubt on a succeeded row          in_doubt      in_doubt      yes
+persisted failed on a succeeded row            unverifiable  failed        NO
+stale label succeeded on a skipped row         skipped       succeeded     NO
+stale label succeeded on a failed row          failed        succeeded     NO
+stale label succeeded, no attempt              not_run       succeeded     NO
+succeeded, no attempt, no result               not_run       succeeded     NO
+succeeded, result, no attempt record           unverifiable  succeeded     NO
+succeeded, attempt, no result                  unverifiable  succeeded     NO
+succeeded, no verification event               unverifiable  succeeded     NO
+succeeded, verification failed event           failed        succeeded     NO
+conflicting observations                       unverifiable  succeeded     n/a
+
+## Task verdict (112 required x optional combinations)
+
+required                                       optional                           contract      reference     model(ref outcomes)  match
+R1 all required succeeded                      O0 no optional step                achieved      achieved      achieved             yes
+R1 all required succeeded                      O1 optional succeeded              achieved      achieved      achieved             yes
+R1 all required succeeded                      O2 optional skipped                achieved      achieved      achieved             yes
+R1 all required succeeded                      O3 optional failed                 achieved      achieved      achieved             yes
+R1 all required succeeded                      O4 optional denied                 achieved      achieved      achieved             yes
+R1 all required succeeded                      O5 optional unverifiable           achieved      achieved      achieved             yes
+R1 all required succeeded                      O6 optional in doubt               achieved      achieved      achieved             yes
+R1 all required succeeded                      O7 optional running (undeclared)   achieved      achieved      achieved             yes
+R2 required succeeded + failed                 O0 no optional step                partial       partial       partial              yes
+R2 required succeeded + failed                 O1 optional succeeded              partial       partial       partial              yes
+R2 required succeeded + failed                 O2 optional skipped                partial       partial       partial              yes
+R2 required succeeded + failed                 O3 optional failed                 partial       partial       partial              yes
+R2 required succeeded + failed                 O4 optional denied                 partial       partial       partial              yes
+R2 required succeeded + failed                 O5 optional unverifiable           partial       partial       partial              yes
+R2 required succeeded + failed                 O6 optional in doubt               partial       partial       partial              yes
+R2 required succeeded + failed                 O7 optional running (undeclared)   partial       partial       partial              yes
+R3 required succeeded + skipped                O0 no optional step                partial       partial       partial              yes
+R3 required succeeded + skipped                O1 optional succeeded              partial       partial       partial              yes
+R3 required succeeded + skipped                O2 optional skipped                partial       partial       partial              yes
+R3 required succeeded + skipped                O3 optional failed                 partial       partial       partial              yes
+R3 required succeeded + skipped                O4 optional denied                 partial       partial       partial              yes
+R3 required succeeded + skipped                O5 optional unverifiable           partial       partial       partial              yes
+R3 required succeeded + skipped                O6 optional in doubt               partial       partial       partial              yes
+R3 required succeeded + skipped                O7 optional running (undeclared)   partial       partial       partial              yes
+R4 required failed                             O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O1 optional succeeded              not_achieved  partial       not_achieved         NO
+R4 required failed                             O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R4 required failed                             O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O1 optional succeeded              not_achieved  partial       not_achieved         NO
+R5 required skipped                            O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R5 required skipped                            O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O1 optional succeeded              not_achieved  partial       not_achieved         NO
+R6 required denied                             O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R6 required denied                             O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R7 required succeeded + unverifiable           O0 no optional step                unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O1 optional succeeded              unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O2 optional skipped                unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O3 optional failed                 unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O4 optional denied                 unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O5 optional unverifiable           unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O6 optional in doubt               unverified    unverified    unverified           yes
+R7 required succeeded + unverifiable           O7 optional running (undeclared)   unverified    unverified    unverified           yes
+R8 required not run                            O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O1 optional succeeded              not_achieved  partial       not_achieved         NO
+R8 required not run                            O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R8 required not run                            O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R9 required in doubt                           O0 no optional step                in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O1 optional succeeded              in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O2 optional skipped                in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O3 optional failed                 in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O4 optional denied                 in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O5 optional unverifiable           in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O6 optional in doubt               in_doubt      in_doubt      in_doubt             yes
+R9 required in doubt                           O7 optional running (undeclared)   in_doubt      in_doubt      in_doubt             yes
+R10 required running (undeclared)              O0 no optional step                in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O1 optional succeeded              in_doubt      partial       not_achieved         NO
+R10 required running (undeclared)              O2 optional skipped                in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O3 optional failed                 in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O4 optional denied                 in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O5 optional unverifiable           in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O6 optional in doubt               in_doubt      not_achieved  not_achieved         NO
+R10 required running (undeclared)              O7 optional running (undeclared)   in_doubt      not_achieved  not_achieved         NO
+R11 required running (declared replay-safe)    O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O1 optional succeeded              not_achieved  partial       not_achieved         NO
+R11 required running (declared replay-safe)    O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R11 required running (declared replay-safe)    O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O0 no optional step                not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O1 optional succeeded              not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O2 optional skipped                not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O3 optional failed                 not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O4 optional denied                 not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O5 optional unverifiable           not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O6 optional in doubt               not_achieved  not_achieved  not_achieved         yes
+R12 no required step                           O7 optional running (undeclared)   not_achieved  not_achieved  not_achieved         yes
+R13 required failed + unverifiable             O0 no optional step                unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O1 optional succeeded              unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O2 optional skipped                unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O3 optional failed                 unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O4 optional denied                 unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O5 optional unverifiable           unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O6 optional in doubt               unverified    unverified    unverified           yes
+R13 required failed + unverifiable             O7 optional running (undeclared)   unverified    unverified    unverified           yes
+R14 required succeeded + in doubt              O0 no optional step                in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O1 optional succeeded              in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O2 optional skipped                in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O3 optional failed                 in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O4 optional denied                 in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O5 optional unverifiable           in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O6 optional in doubt               in_doubt      in_doubt      in_doubt             yes
+R14 required succeeded + in doubt              O7 optional running (undeclared)   in_doubt      in_doubt      in_doubt             yes
+
+## Recovery fence (steps a resume must never dispatch again)
+
+case                                           contract      reference     match
+unsettled mutation, capability registered      [0]           [0]           yes
+unsettled mutation, capability unregistered    [0]           []            NO
+settled mutation, row still RUNNING            [0]           [0]           yes
+unsettled mutation, declared replay-safe       []            []            yes
+
+## Memory promotion (positive guidance from one episode)
+
+case                                           contract      reference     match
+achieved episode, verified                     True          True          yes
+stored achieved, outcome failed, one failure   False         True          NO
+legacy episode, no verification data           False         True          NO
+stored achieved, required step skipped         False         True          NO
+stored achieved, step not established          False         True          NO
+denied episode                                 False         False         yes
+conflicting observations                       False         True          n/a
+
+step level : 14/32 agree, 18 gaps, 2 not expressible
+task level : 99/112 agree, 13 rows differ
+verdict logic isolated (model over the reference's own step outcomes): 106/112 agree
+fence      : 3/4 agree, 1 gaps
+memory     : 2/6 agree, 4 gaps, 1 not expressible
+
+Gaps and unexpressible cases (the port must close them):
+  step  schema_keys with empty keys: contract=unverifiable reference=succeeded
+  step  historical_default authority: NOT EXPRESSIBLE - the reference has no input (contract=unverifiable, reference=succeeded)
+  step  declared ok is False (non-http): contract=failed reference=succeeded
+  step  declared ok is not a boolean: contract=unverifiable reference=succeeded
+  step  status 404 (non-http capability): contract=failed reference=succeeded
+  step  error-shaped observation: contract=failed reference=succeeded
+  step  refused before execution: contract=not_run reference=failed
+  step  running, undeclared: contract=in_doubt reference=not_run
+  step  mutation requires_recovery: contract=in_doubt reference=failed
+  step  step.recovered in_doubt: contract=in_doubt reference=failed
+  step  persisted failed on a succeeded row: contract=unverifiable reference=failed
+  step  stale label succeeded on a skipped row: contract=skipped reference=succeeded
+  step  stale label succeeded on a failed row: contract=failed reference=succeeded
+  step  stale label succeeded, no attempt: contract=not_run reference=succeeded
+  step  succeeded, no attempt, no result: contract=not_run reference=succeeded
+  step  succeeded, result, no attempt record: contract=unverifiable reference=succeeded
+  step  succeeded, attempt, no result: contract=unverifiable reference=succeeded
+  step  succeeded, no verification event: contract=unverifiable reference=succeeded
+  step  succeeded, verification failed event: contract=failed reference=succeeded
+  step  conflicting observations: NOT EXPRESSIBLE - the reference has no input (contract=unverifiable, reference=succeeded)
+  fence unsettled mutation, capability unregistered: contract=[0] reference=[]
+  mem   stored achieved, outcome failed, one failure: contract=False reference=True
+  mem   legacy episode, no verification data: contract=False reference=True
+  mem   stored achieved, required step skipped: contract=False reference=True
+  mem   stored achieved, step not established: contract=False reference=True
+  mem   conflicting observations: NOT EXPRESSIBLE - the reference has no input (contract=False, reference=True)
