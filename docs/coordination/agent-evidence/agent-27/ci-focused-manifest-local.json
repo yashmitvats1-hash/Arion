@@ -4,7 +4,7 @@
   "present_candidate_count": 1,
   "absent_candidate_count": 33,
   "present_optional_port_count": 0,
-  "absent_optional_port_count": 8,
+  "absent_optional_port_count": 16,
   "missing_required": [],
   "selected": [
     "tests/test_authz.py",
@@ -83,6 +83,9 @@
   ],
   "present_optional_port": [],
   "absent_optional_port": [
+    "tests/test_canonical_outcome_contract.py",
+    "tests/test_false_success_end_to_end.py",
+    "tests/test_round3_release_gates.py",
     "tests/test_r22_c08_interrupted_steps.py",
     "tests/test_memory_legacy_revalidation.py",
     "tests/test_r3_g03_denial_provenance.py",
@@ -90,6 +93,11 @@
     "tests/test_round2_outcome_truth.py",
     "tests/test_round2_retrieval_provenance.py",
     "tests/test_round2_strategy_outcome_achievement.py",
-    "tests/test_round3_learning_path_gates.py"
+    "tests/test_round3_learning_path_gates.py",
+    "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+    "tests/test_agent22_http_verification_authority.py",
+    "tests/independent/agent-22/test_issue45_http_verification_validator.py",
+    "tests/harness/test_subprocess_gate_integrity.py",
+    "tests/harness/test_harness_integrity.py"
   ]
 }

@@ -1,9 +1,13 @@
 {
   "arion_file": "/home/user/Arion/arion/__init__.py",
-  "commit_sha": "7fb619f26d1682bd66f52f76160390e5638d44c9",
+  "child_arion_file": "/home/user/Arion/arion/__init__.py",
+  "child_tree_matches_expected": true,
+  "commit_sha": "1b7a2697eda055dc24865f903f55919f1e662afc",
   "crash_signal_present": true,
   "errors": [],
   "exit_code": 0,
+  "expected_repo_root": "/home/user/Arion",
+  "foreign_tree_negative_control_caught": true,
   "gate": "F10-crash-append-subprocess",
   "probe_result": {
     "after_crash": "BASEA",
@@ -16,6 +20,7 @@
     "resumed_task_status": "completed",
     "task_status": "completed"
   },
+  "probe_self_attests_child_tree": false,
   "require_fixed": false,
   "status": "CHILD_CRASH_VERIFIED_DEFECT_REPRODUCED"
 }

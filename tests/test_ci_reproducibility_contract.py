@@ -176,6 +176,122 @@ def test_f10_subprocess_evaluator_rejects_false_green_import_failure():
     assert (rc_ok, status_ok, errs_ok) == (0, "CHILD_CRASH_VERIFIED_FIXED", [])
 
 
+def test_f10_evaluator_rejects_foreign_tree_child_import(tmp_path):
+    expected_root = tmp_path / "canonical"
+    foreign_root = tmp_path / "foreign"
+    (expected_root / "arion").mkdir(parents=True)
+    (foreign_root / "arion").mkdir(parents=True)
+    foreign_init = foreign_root / "arion" / "__init__.py"
+    foreign_init.write_text("", encoding="utf-8")
+    expected_init = expected_root / "arion" / "__init__.py"
+    expected_init.write_text("", encoding="utf-8")
+
+    fixed = {"reproduced": False, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEA"}
+    rc_bad, status_bad, errs_bad = subprocess_gates.evaluate_f10_result(
+        fixed,
+        crash_signal_present=True,
+        require_fixed=True,
+        expected_repo_root=expected_root,
+        child_arion_file=str(foreign_init),
+    )
+    assert rc_bad == 1
+    assert status_bad == "FOREIGN_TREE_CHILD_IMPORT"
+    assert any("FOREIGN_TREE_CHILD_IMPORT" in e for e in errs_bad)
+
+    rc_good, status_good, _ = subprocess_gates.evaluate_f10_result(
+        fixed,
+        crash_signal_present=True,
+        require_fixed=True,
+        expected_repo_root=expected_root,
+        child_arion_file=str(expected_init),
+    )
+    assert (rc_good, status_good) == (0, "CHILD_CRASH_VERIFIED_FIXED")
+
+
+def test_autonomy_excluded_subsystems_absent_from_arion():
+    """Ordinary required gate: deferred/autonomy-expansion packages stay out of arion/."""
+    excluded = {
+        "identity",
+        "initiative",
+        "resource",
+        "maintenance",
+        "collaboration",
+        "self_improvement",
+        "self_modification",
+        "replication",
+    }
+    arion_dir = REPO_ROOT / "arion"
+    found = sorted(
+        entry.stem
+        for entry in arion_dir.iterdir()
+        if entry.stem in excluded and (entry.is_dir() or entry.suffix == ".py")
+    )
+    assert found == [], f"Excluded subsystem(s) present in arion/: {found}"
+
+
+def test_gate_manifest_json_is_valid_and_has_unique_gate_ids():
+    manifest_path = REPO_ROOT / "docs" / "ci" / "gate-manifest.json"
+    assert manifest_path.is_file(), "docs/ci/gate-manifest.json is missing"
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    gates = data["gates"]
+    assert len(gates) >= 40
+    ids = [g["gate_id"] for g in gates]
+    assert len(ids) == len(set(ids)), "duplicate gate_id in gate-manifest.json"
+    assert data["sole_release_allowed_skip"] == junit_gates.SOLE_RELEASE_ALLOWED_SKIP
+
+
+def test_release_gate_rejects_lenient_allow_skips_and_missing_manifest_gates(tmp_path):
+    xml = tmp_path / "clean.xml"
+    xml.write_text(
+        '<?xml version="1.0"?><testsuite name="pytest" tests="2" failures="0" errors="0" skipped="0">'
+        '<testcase classname="tests.a" name="t1" time="0.1"/>'
+        '<testcase classname="tests.a" name="t2" time="0.1"/>'
+        "</testsuite>",
+        encoding="utf-8",
+    )
+    # Attempting to pass [NOTSET], symlink skip, or wildcard under --release-gate MUST exit 1
+    for forbidden in (
+        "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "tests.smoke.*",
+    ):
+        assert junit_gates.main([str(xml), "--release-gate", "--allow-skip", forbidden]) == 1
+
+    # Passing sole allowed live-provider skip with complete manifest succeeds
+    ok_manifest = tmp_path / "ok_manifest.json"
+    ok_manifest.write_text(
+        json.dumps({"gates": [{"gate_id": "G1", "junit_id": "tests.a::t1", "required_for_release": True}]}),
+        encoding="utf-8",
+    )
+    assert junit_gates.main([
+        str(xml),
+        "--release-gate",
+        "--gate-manifest", str(ok_manifest),
+        "--allow-skip", junit_gates.SOLE_RELEASE_ALLOWED_SKIP,
+    ]) == 0
+
+    # Missing node ID or null pending node ID fails --release-gate (exit 1)
+    bad_manifest = tmp_path / "bad_manifest.json"
+    bad_manifest.write_text(
+        json.dumps({
+            "gates": [
+                {"gate_id": "G1", "junit_id": "tests.a::t1", "required_for_release": True},
+                {"gate_id": "G_MISSING", "junit_id": "tests.a::missing", "required_for_release": True},
+                {"gate_id": "G_PENDING", "junit_id": None, "required_for_release": True},
+            ]
+        }),
+        encoding="utf-8",
+    )
+    out = tmp_path / "bad.json"
+    assert junit_gates.main([
+        str(xml), "--release-gate", "--gate-manifest", str(bad_manifest), "--json-out", str(out)
+    ]) == 1
+    rep = json.loads(out.read_text(encoding="utf-8"))
+    assert rep["release_ready"] is False
+    assert rep["manifest_summary"]["missing_count"] == 1
+    assert rep["manifest_summary"]["pending_node_id_count"] == 1
+
+
 @pytest.mark.parametrize(
     "kwargs,expected_fragment",
     [
@@ -409,7 +525,10 @@ def test_ci_workflow_security_and_reproducibility_invariants():
     assert "ci-f10-subprocess-probe.json" in non_comment
     assert "strict_skips" in non_comment
     assert "ci_check_junit_gates.py" in non_comment
-    assert "--fail-on-xfail" in non_comment
+    assert "--release-gate" in non_comment
+    assert "docs/ci/gate-manifest.json" in non_comment
+    assert "(inputs.release_gate == true || inputs.strict_skips == true)" in non_comment
+    assert "(inputs.release_gate == true || inputs.require_candidate_suites == true)" in non_comment
     assert 'python-version: "3.11"' in non_comment
     assert "runs-on: ubuntu-24.04" in non_comment
     # Exact [NOTSET] skip allowlist only — never a wildcard that could hide F05/F06 skips

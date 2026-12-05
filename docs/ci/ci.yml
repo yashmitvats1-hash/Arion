@@ -31,17 +31,17 @@ on:
   workflow_dispatch:
     inputs:
       release_gate:
-        description: "Fail the workflow (exit 2) if any unresolved strict-xfail defect gate remains"
+        description: "Strict release mode: UNCONDITIONALLY forces strict_skips, require_candidate_suites, F10 --require-fixed, exact gate-manifest enforcement, and fail-on-xfail (cannot run lenient)"
         required: false
         default: false
         type: boolean
       require_candidate_suites:
-        description: "Fail closed if candidate remediation test suites (PR #25/#30) are absent"
+        description: "Audit-mode toggle: fail closed if candidate remediation suites (PR #25/#30) are absent (always forced true when release_gate=true)"
         required: false
         default: false
         type: boolean
       strict_skips:
-        description: "Drop legacy [NOTSET] and test_escape_via_symlink_blocked allowlist entries (allow live-provider smoke test only)"
+        description: "Audit-mode toggle: drop legacy [NOTSET] and test_escape_via_symlink_blocked allowlist entries (always forced true when release_gate=true)"
         required: false
         default: false
         type: boolean
@@ -127,7 +127,8 @@ jobs:
 
       - name: Focused security, recovery, and outcome-truth suites
         env:
-          REQUIRE_CANDIDATE: ${{ inputs.require_candidate_suites == true && '1' || '0' }}
+          # release_gate=true UNCONDITIONALLY forces require_candidate_suites=1
+          REQUIRE_CANDIDATE: ${{ (inputs.release_gate == true || inputs.require_candidate_suites == true) && '1' || '0' }}
         run: |
           set -eu
           extra=""
@@ -138,9 +139,15 @@ jobs:
 
       - name: Verify focused-suite skip allowlist & record defect summary
         env:
-          STRICT_SKIPS: ${{ inputs.strict_skips == true && '1' || '0' }}
+          # release_gate=true UNCONDITIONALLY forces strict skip enforcement
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+          STRICT_SKIPS: ${{ (inputs.release_gate == true || inputs.strict_skips == true) && '1' || '0' }}
         run: |
           set -eu
+          if [ "$RELEASE_GATE" = "1" ] && [ "$STRICT_SKIPS" != "1" ]; then
+            echo "CONFIGURATION ERROR: release_gate=true cannot run with lenient skips" >&2
+            exit 1
+          fi
           if [ "$STRICT_SKIPS" = "1" ]; then
             python scripts/ci_check_junit_gates.py pytest-focused.xml \
               --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
@@ -158,44 +165,50 @@ jobs:
           set -eu
           python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
 
-      - name: Verify skip allowlist & publish unresolved strict-xfail defect report
-        # Explicitly allows ONLY exact node IDs (zero wildcards so F05/F06 or
-        # any other Issue #18 probe can NEVER silently skip):
-        #   1. Live-provider smoke test (no external credentials on CI).
-        #   2. (Unless strict_skips=true) Empty UNFIXED_GATES harness placeholder
-        #      (`[NOTSET]`) on branches where all 12 Issue #18 defects have been
-        #      promoted to FIXED_GATES.
-        #   3. (Unless strict_skips=true) Known baseline fixture-collision bug in
-        #      test_capabilities.py:53 (symlink read containment is actively
-        #      verified by tests/test_ci_reproducibility_contract.py).
+      - name: Verify skip allowlist, exact gate manifest & strict-xfail defect report
+        # When release_gate=true:
+        #   * `--release-gate` is passed unconditionally (strict skips forced;
+        #     `[NOTSET]` and `test_escape_via_symlink_blocked` are FORBIDDEN;
+        #     ONLY `test_live_provider_full_path` may skip).
+        #   * Every required node ID in `docs/ci/gate-manifest.json` MUST be
+        #     collected, executed, and PASSED (missing, pending, skipped,
+        #     xfailed, or failed gates exit 1).
+        #   * Any strict xfail exits 2.
+        # In non-release audit mode (pull_request / push / release_gate=false),
+        # the exact gate manifest is still evaluated and reported in JSON and
+        # `$GITHUB_STEP_SUMMARY` for full defect visibility.
         env:
           RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
-          STRICT_SKIPS: ${{ inputs.strict_skips == true && '1' || '0' }}
+          STRICT_SKIPS: ${{ (inputs.release_gate == true || inputs.strict_skips == true) && '1' || '0' }}
         run: |
           set -eu
-          gate_flag=""
           if [ "$RELEASE_GATE" = "1" ]; then
-            gate_flag="--fail-on-xfail"
-          fi
-          if [ "$STRICT_SKIPS" = "1" ]; then
             python scripts/ci_check_junit_gates.py pytest-full.xml \
-              --label "Full Suite (ubuntu-24.04, Python 3.11)" \
+              --label "Full Suite RELEASE GATE (ubuntu-24.04, Python 3.11)" \
+              --release-gate \
+              --gate-manifest docs/ci/gate-manifest.json \
               --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
               --json-out ci-gate-report-full.json \
-              --github-annotations \
-              $gate_flag
+              --github-annotations
+          elif [ "$STRICT_SKIPS" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite STRICT SKIPS (ubuntu-24.04, Python 3.11)" \
+              --gate-manifest docs/ci/gate-manifest.json \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations
           else
             python scripts/ci_check_junit_gates.py pytest-full.xml \
-              --label "Full Suite (ubuntu-24.04, Python 3.11)" \
+              --label "Full Suite AUDIT (ubuntu-24.04, Python 3.11)" \
+              --gate-manifest docs/ci/gate-manifest.json \
               --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
               --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
               --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
               --json-out ci-gate-report-full.json \
-              --github-annotations \
-              $gate_flag
+              --github-annotations
           fi
 
-      - name: Upload JUnit XML, import fingerprint, F10 probe & defect-gate reports
+      - name: Upload JUnit XML, import fingerprint, F10 probe, gate manifest & defect reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -207,5 +220,6 @@ jobs:
             ci-f10-subprocess-probe.json
             ci-gate-report-focused.json
             ci-gate-report-full.json
+            docs/ci/gate-manifest.json
           if-no-files-found: warn
           retention-days: 14

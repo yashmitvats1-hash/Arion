@@ -108,7 +108,11 @@ CANDIDATE_SUITES: tuple[str, ...] = (
 )
 
 OPTIONAL_PORT_SUITES: tuple[str, ...] = (
-    # Selective requirements from PR #31 (baa315b8 / 4346f1fa) and Agent 3 (f10fda73)
+    # PR #62 canonical candidate suites (Agent 6 Round 4 port)
+    "tests/test_canonical_outcome_contract.py",
+    "tests/test_false_success_end_to_end.py",
+    "tests/test_round3_release_gates.py",
+    # Selective requirements from PR #31 (baa315b8 / 4346f1fa / 9ad860fa) and Agent 3 (f10fda73)
     "tests/test_r22_c08_interrupted_steps.py",
     "tests/test_memory_legacy_revalidation.py",
     "tests/test_r3_g03_denial_provenance.py",
@@ -117,6 +121,12 @@ OPTIONAL_PORT_SUITES: tuple[str, ...] = (
     "tests/test_round2_retrieval_provenance.py",
     "tests/test_round2_strategy_outcome_achievement.py",
     "tests/test_round3_learning_path_gates.py",
+    # Independent validator suites (Agent 19 #58, Agent 22 #57, Agent 29 #59) — auto-run when ported
+    "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+    "tests/test_agent22_http_verification_authority.py",
+    "tests/independent/agent-22/test_issue45_http_verification_validator.py",
+    "tests/harness/test_subprocess_gate_integrity.py",
+    "tests/harness/test_harness_integrity.py",
 )
 
 

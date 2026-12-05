@@ -13,8 +13,8 @@
       },
       "executable": "/usr/bin/python3.11",
       "git_arion_tree": "86d8375181a48b37d31b2167cd1058ca0ef905b8",
-      "git_head": "7fb619f26d1682bd66f52f76160390e5638d44c9",
-      "git_tests_tree": "1b2b8dc1466c61c689fe4b8f446ea062893f411c",
+      "git_head": "1b7a2697eda055dc24865f903f55919f1e662afc",
+      "git_tests_tree": "9b99d817ba63fcef9357f9ba6c511e2b2ea93361",
       "repo_root": "/home/user/Arion"
     },
     "locked_packages": {

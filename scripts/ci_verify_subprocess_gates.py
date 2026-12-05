@@ -31,14 +31,63 @@ import tempfile
 from typing import Any
 
 
+def check_child_tree_attestation(
+    child_arion_file: str | None,
+    expected_repo_root: pathlib.Path,
+) -> tuple[bool, str | None]:
+    """Return (matches_expected, error_message) for a child's attested arion.__file__."""
+    if not child_arion_file:
+        return False, "Missing child arion.__file__ attestation"
+    resolved = pathlib.Path(child_arion_file).resolve()
+    expected = expected_repo_root.resolve()
+    try:
+        resolved.relative_to(expected)
+    except ValueError:
+        return (
+            False,
+            f"FOREIGN_TREE_CHILD_IMPORT: child imported {resolved}, expected inside {expected}",
+        )
+    return True, None
+
+
+def probe_child_arion_file(*, extra_env: dict[str, str] | None = None) -> tuple[bool, str]:
+    """Run a child interpreter from temp dir with PYTHONPATH stripped (unless overridden)."""
+    env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+    if extra_env:
+        env.update(extra_env)
+    proc = subprocess.run(
+        [sys.executable, "-c", "import arion, pathlib; print(pathlib.Path(arion.__file__).resolve())"],
+        cwd=tempfile.gettempdir(),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+    if proc.returncode != 0:
+        return False, (proc.stderr or proc.stdout or f"rc={proc.returncode}").strip()[-400:]
+    return True, proc.stdout.strip().splitlines()[-1]
+
+
 def evaluate_f10_result(
     result: dict[str, Any],
     *,
     crash_signal_present: bool,
     require_fixed: bool = False,
+    expected_repo_root: pathlib.Path | None = None,
+    child_arion_file: str | None = None,
 ) -> tuple[int, str, list[str]]:
     """Classify a `crash_append_duplicate` probe dict without false greens."""
     errors: list[str] = []
+    attested_path = child_arion_file if child_arion_file is not None else result.get("child_arion_file")
+    if expected_repo_root is not None:
+        tree_ok, tree_err = check_child_tree_attestation(
+            str(attested_path) if attested_path else None,
+            expected_repo_root,
+        )
+        if not tree_ok and tree_err:
+            return 1, "FOREIGN_TREE_CHILD_IMPORT", [tree_err]
+
     child_rc = result.get("child_returncode")
     if child_rc != 86:
         stderr_tail = str(result.get("child_stderr", ""))[-300:]
@@ -134,12 +183,25 @@ def main(argv: list[str] | None = None) -> int:
 
     repo_root = args.repo_root.resolve()
     head = _git_head(repo_root)
+    repro_path = repo_root / "scripts" / "audit_issue18_repro.py"
+    probe_self_attests = False
+    if repro_path.is_file():
+        repro_src = repro_path.read_text(encoding="utf-8", errors="replace")
+        probe_self_attests = ("arion.__file__" in repro_src and "child_arion_file" in repro_src)
+
+    child_ok, child_out = probe_child_arion_file()
+    child_arion_file: str | None = child_out if child_ok else None
     try:
         result, crash_sig, arion_file = run_f10_probe(repo_root)
+        in_probe_child = result.get("child_arion_file")
+        if in_probe_child:
+            child_arion_file = str(in_probe_child)
         rc, status, errors = evaluate_f10_result(
             result,
             crash_signal_present=crash_sig,
             require_fixed=args.require_fixed,
+            expected_repo_root=repo_root,
+            child_arion_file=child_arion_file,
         )
     except Exception as exc:  # noqa: BLE001
         result = {}
@@ -149,13 +211,31 @@ def main(argv: list[str] | None = None) -> int:
         status = "SETUP_OR_IMPORT_FAILURE"
         errors = [f"{type(exc).__name__}: {exc}"]
 
+    # Foreign-tree negative control: confirm our validator catches a child
+    # redirected to a temporary fake `arion` package via PYTHONPATH.
+    foreign_ctrl_caught = False
+    with tempfile.TemporaryDirectory(prefix="arion-ci-foreign-") as ftd:
+        fake_pkg = pathlib.Path(ftd) / "arion"
+        fake_pkg.mkdir()
+        (fake_pkg / "__init__.py").write_text("# planted foreign-tree control\n", encoding="utf-8")
+        f_ok, f_out = probe_child_arion_file(extra_env={"PYTHONPATH": ftd})
+        if f_ok:
+            match_ok, _ = check_child_tree_attestation(f_out, repo_root)
+            foreign_ctrl_caught = not match_ok
+
+    child_matches_expected, _ = check_child_tree_attestation(child_arion_file, repo_root)
     report = {
         "gate": "F10-crash-append-subprocess",
         "status": status,
         "exit_code": rc,
         "require_fixed": args.require_fixed,
         "commit_sha": head,
+        "expected_repo_root": str(repo_root),
         "arion_file": arion_file,
+        "child_arion_file": child_arion_file,
+        "child_tree_matches_expected": child_matches_expected,
+        "probe_self_attests_child_tree": probe_self_attests,
+        "foreign_tree_negative_control_caught": foreign_ctrl_caught,
         "crash_signal_present": crash_sig,
         "errors": errors,
         "probe_result": result,
@@ -166,6 +246,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"F10 subprocess check: status={status} child_rc={result.get('child_returncode')} "
         f"crash_signal={crash_sig} reproduced={result.get('reproduced')} "
+        f"child_tree_ok={child_matches_expected} probe_self_attests={probe_self_attests} "
+        f"foreign_ctrl_caught={foreign_ctrl_caught} "
         f"after_crash={result.get('after_crash')!r} after_restart={result.get('after_restart')!r}"
     )
     for err in errors:
