@@ -8,7 +8,7 @@
 | Date | 2026-12-05 |
 | Branch | `arena/b359d664-arion` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`) |
 | This document | `docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md` |
-| Report commit | the commit that adds this file; its SHA is recorded in the PR conversation and in the addendum of `agent-03-outcome-memory-promotion-contract.md` |
+| Report commit | `e8aefe4` (adds this file and everything under `docs/coordination/agent-evidence/agent-03/`); this line is committed on top of it as a child commit |
 | Main report | `docs/coordination/agent-reports/agent-03-outcome-memory-promotion-contract.md` (605 lines; implementation-specific) |
 | Assignment | Issue #45, Agent 3: "Publish a normative, implementation-independent contract and decision table for task/goal/achievement/memory across required/optional success, skip, failure, denial, unverifiable, RUNNING, and IN_DOUBT. Resolve optional-failure semantics, stored-label trust, C07 verification, C11 poisoned beliefs, and later-success correction (C12/C13/C14). No competing production branch or production edits; Agent 6 implements." |
 | Reference implementation measured | `arion/state/outcomes.py` blob `16ff6457a38ff291fa07372e6e9eb77d90c4db0c`, `arion/memory/promotion.py` blob `9909b9ffee7ade9c4ad13583d8f2891d62259099` — both introduced at `0dae803` and unchanged at `4cda5d0` |

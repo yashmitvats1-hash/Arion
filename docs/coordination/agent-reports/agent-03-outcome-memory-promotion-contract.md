@@ -7,7 +7,7 @@
 | Agent | 3 — outcome and memory-promotion contract authority |
 | Date/time | 2026-12-05 (sandbox clock; work orders dated 2026-12-05) |
 | Branch | `arena/b359d664-arion` |
-| HEAD | `4cda5d0` (this report's first commit; the contract code is at its ancestor `0dae803` and is unchanged by this round) — Addendum 2 is committed on top of it |
+| HEAD | `e8aefe4` (Addendum 2, the normative document and the model / conformance evidence; its parent `4cda5d0` is this report's first commit; the contract code is at the ancestor `0dae803` and is unchanged by this round) — this line is committed on top of `e8aefe4` as a child commit |
 | Normative document | `docs/coordination/agent-reports/agent-03-normative-contract-decision-table-2026-12-05.md` — supersedes §1–11 of this report wherever the two differ (Addendum 2) |
 | Base | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` (`main` at branch creation) |
 | Work order | `docs/coordination/30-agent-work-orders-2026-12-05.md` @ `621d3e6` (read with `git show`; not in this tree) |
