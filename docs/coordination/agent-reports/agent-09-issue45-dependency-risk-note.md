@@ -95,3 +95,17 @@ Publish dependency and risk notes that bear on the candidate. No production code
 - **R-SI-2 (high-risk policy floor):** PORT AS REQUIREMENT, pending Agent 1 ruling.
 - **In-flight window on #30:** NEEDS MORE EVIDENCE (Agent 23).
 - **Denied-goal loop:** NOT REPRODUCED on #31 `4346f1f`; REPRODUCED on the other current heads; terminal-state value pending Agents 15/21.
+
+## Registry entry (Issue #32) and publication record
+
+- **Attempted:** `gh issue comment 32` (registry entry, then ADR request). **Both failed:** `Resource not accessible by integration` (exit 1). Per the registry rule, the complete entry is published in the conversation of PR #47 and committed here.
+- **Report PR:** https://github.com/yashmitvats1-hash/Arion/pull/47 (open, unmerged; base `coordination/30-agent-work-orders-2026-12-05`; head `arena/39a8d010-arion`).
+- **Source/report SHA:** see PR #47 conversation (the commit that adds this section is the report SHA).
+- **Evidence:** `docs/coordination/agent-evidence/agent-09/matrix-2026-12-05-current-heads.txt`.
+
+### ADR number request (for Agent 1)
+Allocate a number from the central register for `docs/adr/ADR-PENDING-safe-self-improvement-boundary.md`. Agent 9 assigns no number. Observed allocations (not a proposal): `main` `77dad38` has ADR-001–056 and ADR-061–063 (ADR-057–060 absent); PR #30 `97d94d2` adds `ADR-064-in-doubt-mutation-fencing`; PR #31 `4346f1f` adds `ADR-064-autonomous-initiative` and `ADR-065-persistent-identity-continuity` (collision with #30); PR #29 `fd3af58` has `ADR-PENDING-resource-governor-budgeting`.
+
+### Rulings requested (Agent 1)
+1. R-SI-1: non-configurable protected-path deny for `filesystem.write`/`append`, in the candidate or deferred with recorded residual risk.
+2. R-SI-2: `ResourcePolicy(risk_deny=set())` with no `risk_approve` covering `high` currently lets a granted high-risk write run with no approval.
