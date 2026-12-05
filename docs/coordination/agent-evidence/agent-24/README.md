@@ -68,3 +68,28 @@ See `minimal_poisoning_fixtures.json` in this directory for machine-readable SQL
 3. `ep_forged_canonical`: Direct SQLite `completed` episode with `verification={"outcome": "succeeded", "passed": [0], "skipped_required": []}` while `plan_summary[0]["status"] == "skipped"` and `attempts == 0` — bypasses PR #31 `baa315b8` (`P24-04`);
 4. `ep_untouched_res`: Verified `git.log` step 0 + untouched skipped `never_touched_secret.txt` step 1 in `resources` — triggers `_first_resource(episode)` fallback `prefer` on all 4 heads (`P24-05`);
 5. `belief_forged_provenance`: Persisted `beliefs` row citing `{"episode_ids": ["forged_nonexistent_ep_999"]}` — drives `StrategySelector` to `"capability_verified"` after restart on all 4 heads (`P24-07`, `P24-09`).
+
+---
+
+## Round 4 (Issue #61) — Canonical candidate same-SHA evidence
+
+Added 2026-12-05. Validates Agent 6's published candidate lineage on the **exact** tree
+(`arion` = `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`) at every named SHA:
+
+- canonical base `d03f4b02d8dc68efe589f5f86d23d4f84091a235` → **23 pass / 39 fail**
+- candidate tip `83f42cec3f76dac966d966529ddc598dd2990fe1` (`c850715`, `e0905fdc` same tree) → **49 pass / 13 fail**
+- **PR #62 head `5c505a413de867d485a53ad8d66da5bd097cb9c2`** → **49 pass / 13 fail** (identical)
+
+New suite: `tests/independent/agent-24/test_agent24_round4_candidate_gates.py`
+(`R4-CTRL-01..02` ordinary controls + `P24-20` fail-open read boundary, `P24-21`
+model-reflection laundering, `P24-22` strategy boundary).
+
+Report: [`../../agent-reports/agent-24-round4-canonical-candidate-validation.md`](../../agent-reports/agent-24-round4-canonical-candidate-validation.md)
+
+Registry: [`issue61-round4-registry-entry.md`](issue61-round4-registry-entry.md)
+
+Logs: `logs/issue61_{base_d03f4b0,cand_83f42ce,pr62head_5c505a4}_{runxfail,plain}.txt`,
+`logs/issue61_pr54_95bc87f_round4_newgates.txt`, `logs/issue61_lineage_attestation.txt`.
+
+CI: **`NOT RUN`** — the repository has no `.github/` workflows; all evidence is local
+clean-venv output, never GitHub Actions.

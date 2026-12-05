@@ -1,0 +1,9 @@
+=== lineage attestation ===
+d03f4b0 arion=906776843295cac07afa3b498dbe8af851086911 tests=6108f81647cbaa8aee0e4e7901d03a2510893056 Agent 1 (2026-12-05): canonical branch plan, conflict/ADR re
+e11dd19 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 Port Agent 6 round-3 reliability work onto the canonical bas
+c850715 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 Add Agent 6 report, evidence and dated corrections
+e0905fd arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 Agent 6 report: Round 4 addendum (Issue #61)
+83f42ce arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 F10 child-import attestation: fail closed on a foreign tree 
+e035663 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 Evidence: F10 child-import attestation (pre-fix reproduction
+2538aba arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954 Agent 6 report: F10 child-import attestation (F-R4-06..08) a
+5c505a4 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 Merge candidate lineage: F10 child-import attestation (83f42
