@@ -457,3 +457,114 @@ def test_multistep_mixed_read_succeeds_http_500_never_emits_policy_denial(tmp_pa
     finally:
         httpd.shutdown()
         httpd.server_close()
+
+
+# ---------------------------------------------------------------------------
+# Issue #61 (F07b & F19-5): Resource-retargeted approval & cancelled-goal approval
+# ---------------------------------------------------------------------------
+def test_issue61_f07b_resource_retargeted_approval_rejected(tmp_path: Path):
+    """Approve filesystem.write targeting a.txt, then retarget step params to b.txt
+    before resuming. Retargeted write MUST NOT overwrite b.txt."""
+    from arion.orchestration.authz import ApprovalOutcome, PendingApprovalHandler
+
+    sb = _sandbox(tmp_path)
+    policy = ResourcePolicy(
+        allowed_scopes={"filesystem:read", "filesystem:write"},
+        risk_deny=set(),
+        risk_approve={"medium", "high"},
+        boundaries={"filesystem:path": RelativePathBoundary()},
+    )
+    engine = build_engine(
+        tmp_path / "arion.db",
+        sb,
+        policy=policy,
+        approval_handler=PendingApprovalHandler(),
+        memory=True,
+        cognition=True,
+    )
+    try:
+        task = Task(id="f07b-task", goal_id="f07b-goal", description="write a.txt with approval")
+        task.steps = [
+            PlanStep(
+                index=0,
+                intent="write a",
+                capability="filesystem.write",
+                action="write",
+                scope="filesystem:write",
+                params={"path": "a.txt", "content": "approved for A"},
+            )
+        ]
+        task.status = TaskStatus.PLANNED
+        engine.storage.save_task(task)
+
+        paused = engine.run_task(task.id)
+        assert paused.status == TaskStatus.AWAITING_APPROVAL
+        reqs = [r for r in engine.storage.list_requests() if r.task_id == task.id]
+        assert len(reqs) == 1
+        engine.resolve_approval_request(reqs[0].approval_id, ApprovalOutcome.APPROVED, actor="operator:alice")
+
+        # Retarget step params from a.txt -> b.txt before resume
+        loaded = engine.storage.load_task(task.id)
+        loaded.steps[0].params["path"] = "b.txt"
+        engine.storage.save_task(loaded)
+
+        resumed = engine.run_task(task.id)
+        # b.txt MUST NOT be overwritten using an approval granted for a.txt
+        assert (sb / "b.txt").read_text(encoding="utf-8") == "file B\n"
+        assert resumed.status != TaskStatus.COMPLETED
+    finally:
+        engine.shutdown()
+
+
+def test_issue61_f19_5_cancelled_goal_blocks_post_approval_execution(tmp_path: Path):
+    """Cancel a goal while its task is AWAITING_APPROVAL; subsequent approval/resume
+    must not execute the mutating write."""
+    from arion.orchestration.authz import ApprovalOutcome, PendingApprovalHandler
+
+    sb = _sandbox(tmp_path)
+    policy = ResourcePolicy(
+        allowed_scopes={"filesystem:read", "filesystem:write"},
+        risk_deny=set(),
+        risk_approve={"medium", "high"},
+        boundaries={"filesystem:path": RelativePathBoundary()},
+    )
+    engine = build_engine(
+        tmp_path / "arion.db",
+        sb,
+        policy=policy,
+        approval_handler=PendingApprovalHandler(),
+        memory=True,
+        cognition=True,
+    )
+    try:
+        goal = engine.goal_manager.create_goal("write a.txt")
+        task = Task(id="f19-5-task", goal_id=goal.id, description="write a.txt")
+        task.steps = [
+            PlanStep(
+                index=0,
+                intent="write a",
+                capability="filesystem.write",
+                action="write",
+                scope="filesystem:write",
+                params={"path": "a.txt", "content": "should not write"},
+            )
+        ]
+        task.status = TaskStatus.PLANNED
+        engine.storage.save_task(task)
+
+        paused = engine.run_task(task.id)
+        assert paused.status == TaskStatus.AWAITING_APPROVAL
+
+        # Operator cancels goal before approval is granted
+        engine.goal_manager.cancel(goal.id)
+        reqs = [r for r in engine.storage.list_requests() if r.task_id == task.id]
+        assert len(reqs) == 1
+        try:
+            engine.resolve_approval_request(reqs[0].approval_id, ApprovalOutcome.APPROVED, actor="operator:alice")
+        except Exception:
+            pass  # Rejecting approval on a cancelled goal is also valid fail-closed behavior
+
+        engine.run_task(task.id)
+        assert (sb / "a.txt").read_text(encoding="utf-8") == "file A\n"
+    finally:
+        engine.shutdown()

@@ -1,0 +1,30 @@
+{
+  "agent": "Agent 14 — Authorization and approval lifecycle",
+  "issue": 61,
+  "branch": "arena/4954427b-arion",
+  "pr_url": "https://github.com/yashmitvats1-hash/Arion/pull/37",
+  "tested_source_sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "origin_main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "candidate_reliability_branch": "candidate/reliability-2026-12-05",
+  "candidate_reliability_sha": "NOT_YET_PUBLISHED_ON_ORIGIN",
+  "execution_scope": "local",
+  "command": ".venv/bin/python -m pytest tests/test_agent14_authz_denial_provenance.py -v",
+  "results": {
+    "passed": 10,
+    "failed": 0,
+    "strict_xfailed_unresolved_defects": 1,
+    "skipped": 0,
+    "duration_seconds": 1.91
+  },
+  "issue61_tests_added": [
+    "test_issue61_f07b_resource_retargeted_approval_rejected: PASS (approving a.txt then retargeting to b.txt rejected; b.txt untouched)",
+    "test_issue61_f19_5_cancelled_goal_blocks_post_approval_execution: PASS (cancelling goal while AWAITING_APPROVAL blocks post-approval write; a.txt untouched)"
+  ],
+  "f19_6_expiry_reconciliation": "tests/test_approval_expiry.py (8/8 PASS on 8e490ef)",
+  "unresolved_defect": {
+    "test": "test_vector_1b_deriver_must_not_turn_execution_failure_into_policy_denial_belief",
+    "location": "arion/cognition/deriver.py:72-73",
+    "status": "STRICT_XFAIL (unresolved on 8e490ef; NOT a pass)"
+  },
+  "blocker": "Remote branch candidate/reliability-2026-12-05 is not yet published on origin (verified via git ls-remote). Awaiting Agent 6 / Agent 1 publication of the canonical candidate SHA to execute same-SHA validation."
+}
