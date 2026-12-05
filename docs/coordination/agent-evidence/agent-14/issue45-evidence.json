@@ -1,0 +1,30 @@
+{
+  "agent": "Agent 14 — Authorization, approval and denial-provenance auditor",
+  "issue": 45,
+  "registry_issue": 32,
+  "branch": "arena/4954427b-arion",
+  "pr_url": "https://github.com/yashmitvats1-hash/Arion/pull/37",
+  "tested_source_sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "origin_main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "canonical_integration_sha": "PENDING_AGENT_1_DESIGNATION",
+  "execution_scope": "local",
+  "command": ".venv/bin/python -m pytest tests/test_agent14_authz_denial_provenance.py tests/test_approval_expiry.py tests/test_approval_compatibility_fencing.py tests/test_boundary_every_resource.py -v",
+  "results": {
+    "passed": 43,
+    "failed": 0,
+    "strict_xfailed_unresolved_defects": 1,
+    "skipped": 0,
+    "duration_seconds": 3.13
+  },
+  "new_multistep_tests": [
+    "test_multistep_mixed_read_succeeds_write_denied_correlated_to_step_1: PASS",
+    "test_multistep_mixed_read_succeeds_runtime_not_permitted_is_not_policy_denial: PASS",
+    "test_multistep_mixed_read_succeeds_http_500_never_emits_policy_denial: PASS"
+  ],
+  "unresolved_defect": {
+    "test": "test_vector_1b_deriver_must_not_turn_execution_failure_into_policy_denial_belief",
+    "location": "arion/cognition/deriver.py:72-73",
+    "status": "STRICT_XFAIL (unresolved on 8e490ef; awaiting Agent 1 canonical SHA + Agent 6 fix)"
+  },
+  "blocker": "Waiting for Agent 1 to publish the Issue #45 canonical integration branch & exact SHA to re-run all 7 denial vectors + 3 multi-step mixed-outcome tests against the canonical candidate."
+}
