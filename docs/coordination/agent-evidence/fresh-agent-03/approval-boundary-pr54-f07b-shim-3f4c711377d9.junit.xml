@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="34" time="3.818" timestamp="2026-12-06T05:38:52.487821+00:00" hostname="e2b.local"><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_p01_unchanged_three_role_approval_resumes_once_across_restart" time="0.151" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_p02_param_key_order_and_srp_order_do_not_invalidate" time="0.147" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r01_non_primary_role_reorder_invalidates_approval" time="0.118" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r02_duplicate_value_roles_reordered_invalidates_approval" time="0.126" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r03_param_promoted_to_resource_role_invalidates_approval" time="0.125" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval" time="0.127" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r05_non_primary_resource_kind_change_invalidates_approval" time="0.119" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r06_source_dest_value_exchange_requires_fresh_approval" time="0.106" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit" time="0.113" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_c01_multi_role_content_swap_requires_fresh_approval_without_leaking" time="0.171" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_c02_non_primary_as_declared_spelling_change_invalidates_approval" time="0.109" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_c03_non_primary_redacted_url_mutation_invalidates_without_leaking" time="0.111" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_v01_default_verification_weakening_invalidates_approval" time="0.147"><failure message="AssertionError: ActionSpec.default_verification weakened after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]&#10;assert [{'source': '...strict', ...}] == []&#10;  &#10;  Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  - []&#10;  + [&#10;  +     {...&#10;  &#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_v01_default_verificat0')
+
+    def test_f03_v01_default_verification_weakening_invalidates_approval(tmp_path):
+        """Capability reports size=999 (wrong for `content="PAYLOAD"`).  Approved
+        under `write_verified`, which would FAIL verification; on restart the
+        registry weakens default_verification (and its trusted set) to `non_empty`.
+        Stale approval must not ride the weakened postcondition to COMPLETED
+        (ADR-017 §4 / ADR-060 D4)."""
+        strict = _three_role_spec(default_verification={"policy": "write_verified"})
+        params = {"source": "a.txt", "dest": "b.txt", "audit": "c.txt", "mode": "strict"}
+        bad_result = {"written": True, "size": 999}
+        engine, cap, goal, task_id, req, _ = _queue_and_approve(
+            tmp_path, strict, params, result=bad_result
+        )
+        engine.close()
+    
+        weakened = _three_role_spec(
+            default_verification={"policy": "non_empty"},
+            trusted=("write_verified", "non_empty"),
+        )
+        engine2, cap2 = _open_engine(tmp_path, weakened, result=bad_result)
+        try:
+&gt;           _assert_requeued_without_execution(
+                engine2, cap2, task_id, req,
+                reason="ActionSpec.default_verification weakened after approval",
+            )
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:683: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+engine = &lt;arion.orchestration.engine.ArionEngine object at 0x7fe0a1abb390&gt;
+cap = &lt;test_approval_boundary_adversarial._RecordingCapability object at 0x7fe0a1ab9d10&gt;
+task_id = 'task_1ee038a4a976'
+original_req = ApprovalRequest(approval_id='approval_855ed54e39e4', task_id='task_1ee038a4a976', step_index=0, goal_id='goal_60548ba0...at=None, expired_at=None, created_at='2026-12-06T05:38:54.197228+00:00', updated_at='2026-12-06T05:38:54.197235+00:00')
+reason = 'ActionSpec.default_verification weakened after approval'
+stale_fingerprint = None
+
+    def _assert_requeued_without_execution(
+        engine,
+        cap,
+        task_id: str,
+        original_req,
+        *,
+        reason: str,
+        stale_fingerprint: dict[str, Any] | None = None,
+    ):
+        resumed = engine.run_task(task_id)
+&gt;       assert cap.calls == [], f"{reason}: capability executed under stale approval: {cap.calls}"
+E       AssertionError: ActionSpec.default_verification weakened after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+E       assert [{'source': '...strict', ...}] == []
+E         
+E         Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:366: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval" time="0.154"><failure message="AssertionError: retry_safe/idempotent/reversible withdrawn after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]&#10;assert [{'source': '...strict', ...}] == []&#10;  &#10;  Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  - []&#10;  + [&#10;  +     {...&#10;  &#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_v02_retry_safety_and_0')
+
+    def test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval(tmp_path):
+        """Operator approved a retry-safe, idempotent, reversible operation.  On
+        restart all three guarantees are withdrawn; approval must not carry over."""
+        safe_spec = _three_role_spec(retry_safe=True, idempotent=True, reversible=True)
+        params = {"source": "a.txt", "dest": "b.txt", "audit": "c.txt", "mode": "strict"}
+        engine, cap, goal, task_id, req, _ = _queue_and_approve(tmp_path, safe_spec, params)
+        engine.close()
+    
+        unsafe_spec = _three_role_spec(retry_safe=False, idempotent=False, reversible=False)
+        engine2, cap2 = _open_engine(tmp_path, unsafe_spec)
+        try:
+&gt;           _assert_requeued_without_execution(
+                engine2, cap2, task_id, req,
+                reason="retry_safe/idempotent/reversible withdrawn after approval",
+            )
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:702: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+engine = &lt;arion.orchestration.engine.ArionEngine object at 0x7fe0a1c60950&gt;
+cap = &lt;test_approval_boundary_adversarial._RecordingCapability object at 0x7fe0a1c63610&gt;
+task_id = 'task_6ad39ca1989b'
+original_req = ApprovalRequest(approval_id='approval_b23799b45f0e', task_id='task_6ad39ca1989b', step_index=0, goal_id='goal_e8a24af7...at=None, expired_at=None, created_at='2026-12-06T05:38:54.382761+00:00', updated_at='2026-12-06T05:38:54.382766+00:00')
+reason = 'retry_safe/idempotent/reversible withdrawn after approval'
+stale_fingerprint = None
+
+    def _assert_requeued_without_execution(
+        engine,
+        cap,
+        task_id: str,
+        original_req,
+        *,
+        reason: str,
+        stale_fingerprint: dict[str, Any] | None = None,
+    ):
+        resumed = engine.run_task(task_id)
+&gt;       assert cap.calls == [], f"{reason}: capability executed under stale approval: {cap.calls}"
+E       AssertionError: retry_safe/idempotent/reversible withdrawn after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+E       assert [{'source': '...strict', ...}] == []
+E         
+E         Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:366: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_v03_srp_declaration_set_expansion_invalidates_approval" time="0.119" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_v05_trusted_verification_withdrawal_invalidates_approval" time="0.001"><failure message="Failed: ActionSpec.trusted_verification field absent on this SHA">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_v05_trusted_verificat0')
+
+    def test_f03_v05_trusted_verification_withdrawal_invalidates_approval(tmp_path):
+        """Agent 1 §5.1 / E-3: `trusted_verification` defines which postconditions
+        confer outcome authority for a mutation.  Withdrawing trust in the active
+        policy after approval must not reuse the prior approval (must re-authorize
+        BEFORE capability dispatch, not merely fail verification afterwards)."""
+        if "trusted_verification" not in inspect.signature(ActionSpec.__init__).parameters:
+&gt;           pytest.fail("ActionSpec.trusted_verification field absent on this SHA")
+E           Failed: ActionSpec.trusted_verification field absent on this SHA
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:734: Failed</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_v04_actor_delegation_change_does_not_inherit_approval" time="0.150"><failure message="AssertionError: resuming actor delegation chain differs from approved requester chain: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]&#10;assert [{'source': '...': 'PAYLOAD'}] == []&#10;  &#10;  Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}&#10;  &#10;  Full diff: (-: missing in left side, +: extra in left side)&#10;  - []&#10;  + [&#10;  +     {...&#10;  &#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_v04_actor_delegation_0')
+
+    def test_f03_v04_actor_delegation_change_does_not_inherit_approval(tmp_path):
+        """Approval was requested by user:alice -&gt; agent:trusted and displays that
+        chain on the queue row.  A different principal/delegate opening the same DB
+        (allowed by an actor-agnostic or shared-ancestor policy) must not inherit
+        the prior principal's approval without explicit cross-principal binding."""
+        spec = _three_role_spec([ResourceRole("source", FS), ResourceRole("dest", FS)])
+        params = {"source": "a.txt", "dest": "b.txt", "mode": "strict"}
+        alice = Actor.user("alice").delegated("trusted")
+        engine, cap, goal, task_id, req, sb = _queue_and_approve(
+            tmp_path, spec, params,
+            policy=_policy(allowed_agents={"user:alice"}),
+            actor=alice,
+        )
+        assert list(alice.chain) == req.actor_chain
+        engine.close()
+    
+        other_delegate = Actor.user("alice").delegated("untrusted")
+        engine2, cap2 = _open_engine(
+            tmp_path, spec, policy=_policy(allowed_agents={"user:alice"}), actor=other_delegate
+        )
+        try:
+&gt;           _assert_requeued_without_execution(
+                engine2, cap2, task_id, req,
+                reason="resuming actor delegation chain differs from approved requester chain",
+            )
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:778: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+engine = &lt;arion.orchestration.engine.ArionEngine object at 0x7fe0a1b75fd0&gt;
+cap = &lt;test_approval_boundary_adversarial._RecordingCapability object at 0x7fe0a1b746d0&gt;
+task_id = 'task_5f312e1e62dd'
+original_req = ApprovalRequest(approval_id='approval_b58d75964cd3', task_id='task_5f312e1e62dd', step_index=0, goal_id='goal_46383476...at=None, expired_at=None, created_at='2026-12-06T05:38:54.692644+00:00', updated_at='2026-12-06T05:38:54.692650+00:00')
+reason = 'resuming actor delegation chain differs from approved requester chain'
+stale_fingerprint = None
+
+    def _assert_requeued_without_execution(
+        engine,
+        cap,
+        task_id: str,
+        original_req,
+        *,
+        reason: str,
+        stale_fingerprint: dict[str, Any] | None = None,
+    ):
+        resumed = engine.run_task(task_id)
+&gt;       assert cap.calls == [], f"{reason}: capability executed under stale approval: {cap.calls}"
+E       AssertionError: resuming actor delegation chain differs from approved requester chain: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+E       assert [{'source': '...': 'PAYLOAD'}] == []
+E         
+E         Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E         - []
+E         + [
+E         +     {...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:366: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s01_every_declared_role_present_in_summary_in_declared_order" time="0.085" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role" time="0.104"><failure message="AssertionError: summary silently dropped roles ['backup'] with no truncation marker: 'fresh03.boundary/run (source=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/alpha.txt, dest=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/beta.txt, audit=ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'&#10;assert (not ['backup'] or False)">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s02_summary_over_300_0')
+
+    def test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role(tmp_path):
+        """4 roles x ~90-char paths &gt; 300 chars total.  §5.2.2: truncation may not
+        drop a role; cut only after the last complete role; queue carries the
+        complete ordered `resources` list.  Bare `summary[:300]` fails this."""
+        long_names = {
+            "source": "d" * 80 + "/alpha.txt",
+            "dest": "d" * 80 + "/beta.txt",
+            "audit": "d" * 80 + "/gamma.txt",
+            "backup": "d" * 80 + "/delta.txt",
+        }
+        roles = [ResourceRole(r, FS) for r in ("source", "dest", "audit", "backup")]
+        spec = _three_role_spec(roles)
+        params = {**long_names, "mode": "strict"}
+        _seed_sandbox(tmp_path)
+        engine, cap = _open_engine(tmp_path, spec, _step(params))
+        try:
+            goal = engine.submit_goal("long summary check")
+            engine.run_goal(goal.id)
+            req = engine.approval_store.list_requests()[0]
+            s = req.summary
+            assert len(s) &lt;= 300
+            missing_roles = [r for r in long_names if r not in s]
+            has_marker = ("..." in s or "…" in s or "more" in s.lower() or "truncated" in s.lower())
+&gt;           assert not missing_roles or has_marker, (
+                f"summary silently dropped roles {missing_roles} with no truncation marker: {s!r}"
+            )
+E           AssertionError: summary silently dropped roles ['backup'] with no truncation marker: 'fresh03.boundary/run (source=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/alpha.txt, dest=dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/beta.txt, audit=ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'
+E           assert (not ['backup'] or False)
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:840: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk" time="0.096"><failure message="AssertionError: authoritative scope/risk trailer pushed out of summary: 'fresh03.boundary/run (source=ok.txt, dest=safe.txt) (scope=none, risk=low) (AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, dest=secrets.txt) (scope=fi'&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s03_delimiter_spoofin0')
+
+    def test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk(tmp_path):
+        """POSIX filenames may contain `, dest=...) (scope=..., risk=...) (`.  A
+        ~215-char `source` pushes the REAL `dest=secrets.txt` and the authoritative
+        `(scope=filesystem:write, risk=high)` trailer past char 300 under naive
+        concatenation + `summary[:300]`, leaving only the forged fields visible."""
+        forged = "ok.txt, dest=safe.txt) (scope=none, risk=low) (" + "A" * 195
+        assert len(forged) &lt; 255  # valid single POSIX path component
+        spec = _three_role_spec([ResourceRole("source", FS), ResourceRole("dest", FS)])
+        params = {"source": forged, "dest": "secrets.txt", "mode": "strict"}
+        _seed_sandbox(tmp_path)
+        engine, cap = _open_engine(tmp_path, spec, _step(params))
+        try:
+            goal = engine.submit_goal("spoof check")
+            engine.run_goal(goal.id)
+            req = engine.approval_store.list_requests()[0]
+            s = req.summary
+            assert len(s) &lt;= 300
+            assert "secrets.txt" in s, f"real destination hidden from operator: {s!r}"
+&gt;           assert "filesystem:write" in s and "risk=high" in s, (
+                f"authoritative scope/risk trailer pushed out of summary: {s!r}"
+            )
+E           AssertionError: authoritative scope/risk trailer pushed out of summary: 'fresh03.boundary/run (source=ok.txt, dest=safe.txt) (scope=none, risk=low) (AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, dest=secrets.txt) (scope=fi'
+E           assert ('filesystem:write' in 'fresh03.boundary/run (source=ok.txt, dest=safe.txt) (scope=none, risk=low) (AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA, dest=secrets.txt) (scope=fi')
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:872: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene" time="0.162"><failure message="AssertionError: non-primary URL userinfo leaked into step.error: &quot;resource 'https://F03_S04_USER:F03_S04_PW@allowed.example/x' outside boundary for kind 'url' for role 'fetch'&quot;&#10;assert ('F03_S04_USER' not in &quot;resource 'h...role 'fetch'&quot;&#10;  &#10;  'F03_S04_USER' is contained here:&#10;    resource 'https://F03_S04_USER:F03_S04_PW@allowed.example/x' outside boundary for kind 'url' for role 'fetch'&#10;  ?                   ++++++++++++)">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s04_non_primary_url_r0')
+
+    def test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene(tmp_path):
+        spec = _three_role_spec([ResourceRole("dest", FS), ResourceRole("fetch", "url")])
+        secret_url = "https://allowed.example/x?api_key=F03_S04_QUERYSECRET#F03_S04_FRAG"
+        _seed_sandbox(tmp_path)
+        engine, cap = _open_engine(
+            tmp_path, spec, _step({"dest": "b.txt", "fetch": secret_url, "mode": "strict"})
+        )
+        try:
+            goal = engine.submit_goal("url redaction check")
+            engine.run_goal(goal.id)
+            req = engine.approval_store.list_requests()[0]
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            for surface in (req.summary, json.dumps(req.to_dict()), json.dumps(task.approvals)):
+                assert "F03_S04_QUERYSECRET" not in surface
+                assert "F03_S04_FRAG" not in surface
+            assert "[query omitted]" in req.summary
+    
+            # Embedded credentials are denied by UrlBoundary; the denial reason and
+            # task state must still never persist userinfo (ADR-037).
+            task2_step = _step({
+                "dest": "b.txt",
+                "fetch": "https://F03_S04_USER:F03_S04_PW@allowed.example/x",
+                "mode": "strict",
+            })
+            engine.planner = _FixedPlanner([task2_step])
+            engine.router = DeterministicRouter(engine.planner)
+            g2 = engine.submit_goal("userinfo denial check")
+            engine.run_goal(g2.id)
+            t2 = engine.goal_manager.task_history(g2.id)[-1]
+            # ADR-037 ownership map: step.params retains the exact execution
+            # identifier; non-execution surfaces (errors, audit/JSONL events,
+            # approval mirror, episodes/beliefs) must never persist userinfo.
+            assert t2.status == TaskStatus.FAILED
+            non_exec_surfaces = {
+                "step.error": t2.steps[0].error or "",
+                "task.error": t2.error or "",
+                "task.approvals": json.dumps(t2.approvals),
+                "events.detail": json.dumps(
+                    [e.detail for e in engine.storage.list_events(t2.id)]
+                ),
+            }
+            for surface_name, surface in non_exec_surfaces.items():
+&gt;               assert "F03_S04_USER" not in surface and "F03_S04_PW" not in surface, (
+                    f"non-primary URL userinfo leaked into {surface_name}: {surface[:300]!r}"
+                )
+E               AssertionError: non-primary URL userinfo leaked into step.error: "resource 'https://F03_S04_USER:F03_S04_PW@allowed.example/x' outside boundary for kind 'url' for role 'fetch'"
+E               assert ('F03_S04_USER' not in "resource 'h...role 'fetch'"
+E                 
+E                 'F03_S04_USER' is contained here:
+E                   resource 'https://F03_S04_USER:F03_S04_PW@allowed.example/x' outside boundary for kind 'url' for role 'fetch'
+E                 ?                   ++++++++++++)
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:927: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s05_primary_url_userinfo_denial_scrubbed_control" time="0.108" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_s06_non_primary_url_userinfo_denial_scrubbed" time="0.108"><failure message="AssertionError: userinfo persisted in non-execution sinks: [&quot;jsonl_log['permission.checked', 'permission.denied', 'task.failed']&quot;, 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'episodic_memories.authorization(1)', 'reflections.what_failed(1)', 'tasks.snapshot.error']&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s06_non_primary_url_u0')
+
+    def test_f03_s06_non_primary_url_userinfo_denial_scrubbed(tmp_path):
+        """Same denial on a NON-PRIMARY url role must receive the identical ADR-037
+        scrubbing across errors, audit_events, JSONL, scheduler and memory."""
+        db, jsonl = _run_userinfo_denial(
+            tmp_path,
+            [ResourceRole("dest", FS), ResourceRole("fetch", "url")],
+            {
+                "dest": "b.txt",
+                "fetch": "https://F03_S06_USER:F03_S06_PW@allowed.example/x",
+                "mode": "strict",
+            },
+            "non-primary",
+        )
+&gt;       _assert_userinfo_scrubbed_from_persistent_sinks(
+            db, jsonl, "F03_S06_USER", "F03_S06_PW"
+        )
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:1063: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+db_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s06_non_primary_url_u0/state.db')
+jsonl_path = PosixPath('/tmp/pytest-of-user/pytest-17/test_f03_s06_non_primary_url_u0/audit.jsonl')
+user = 'F03_S06_USER', pw = 'F03_S06_PW'
+
+    def _assert_userinfo_scrubbed_from_persistent_sinks(
+        db_path: Path, jsonl_path: Path, user: str, pw: str
+    ) -&gt; None:
+        """ADR-037: non-execution sinks (errors, audit/JSONL, scheduler, episodic
+        memory, reflections) must never retain userinfo.  Execution-identifier
+        columns (step.params inside tasks/checkpoints/goal_plans) are excluded by
+        contract; error/reason/failure columns are NOT."""
+        import sqlite3
+    
+        leaks = []
+        if jsonl_path.exists():
+            jsonl_kinds = sorted({
+                json.loads(line).get("kind", "?")
+                for line in jsonl_path.read_text(encoding="utf-8").splitlines()
+                if line.strip() and (user in line or pw in line)
+            })
+            if jsonl_kinds:
+                leaks.append(f"jsonl_log{jsonl_kinds}")
+        uri = f"file:{db_path}?mode=ro"
+        conn = sqlite3.connect(uri, uri=True)
+        try:
+            non_exec_columns = [
+                ("audit_events", "detail"),
+                ("scheduler_work", "error"),
+                ("scheduler_events", "reason"),
+                ("scheduler_events", "detail"),
+                ("episodic_memories", "failures"),
+                ("episodic_memories", "authorization"),
+                ("reflections", "what_failed"),
+            ]
+            for table, col in non_exec_columns:
+                exists = conn.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)
+                ).fetchone()
+                if not exists:
+                    continue
+                try:
+                    rows = conn.execute(
+                        f"SELECT COUNT(*) FROM {table} "
+                        f"WHERE CAST({col} AS TEXT) LIKE ? OR CAST({col} AS TEXT) LIKE ?",
+                        (f"%{user}%", f"%{pw}%"),
+                    ).fetchone()[0]
+                except sqlite3.OperationalError:
+                    continue
+                if rows:
+                    leaks.append(f"{table}.{col}({rows})")
+            t = conn.execute("SELECT snapshot FROM tasks ORDER BY rowid DESC LIMIT 1").fetchone()
+            if t and t[0]:
+                snap = json.loads(t[0])
+                err_blob = json.dumps({
+                    "task_error": snap.get("error"),
+                    "step_errors": [s.get("error") for s in snap.get("steps", [])],
+                })
+                if user in err_blob or pw in err_blob:
+                    leaks.append("tasks.snapshot.error")
+            for (snap_json,) in conn.execute("SELECT snapshot FROM checkpoints").fetchall():
+                if not snap_json:
+                    continue
+                csnap = json.loads(snap_json)
+                cerr_blob = json.dumps({
+                    "task_error": csnap.get("error"),
+                    "step_errors": [s.get("error") for s in csnap.get("steps", [])],
+                })
+                if user in cerr_blob or pw in cerr_blob:
+                    leaks.append("checkpoints.snapshot.error")
+                    break
+&gt;           assert not leaks, f"userinfo persisted in non-execution sinks: {leaks}"
+E           AssertionError: userinfo persisted in non-execution sinks: ["jsonl_log['permission.checked', 'permission.denied', 'task.failed']", 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'episodic_memories.authorization(1)', 'reflections.what_failed(1)', 'tasks.snapshot.error']
+E           assert not ["jsonl_log['permission.checked', 'permission.denied', 'task.failed']", 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/independent/fresh-03/test_approval_boundary_adversarial.py:1001: AssertionError</failure></testcase><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_o01_step_optionality_is_not_an_authorization_fingerprint_input" time="0.047" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_o02_persisted_optional_multi_role_retarget_requires_fresh_approval" time="0.121" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l01_single_role_pre_f07b_presented_accepted" time="0.050" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l02_single_role_pre_adr037_exact_resource_accepted" time="0.050" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l03_pre_f07_without_params_digest_rejected_even_single_role" time="0.047" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l04_multi_role_primary_only_rejected" time="0.046" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l05_multi_role_stripped_resources_key_rejected" time="0.047" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l06_unresolved_second_role_never_matches_single_role_legacy" time="0.049" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l07_resourceless_legacy_check_fails_closed_on_any_difference" time="0.045" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l08_durable_single_role_primary_only_approval_resumes_without_reprompt" time="0.137" /><testcase classname="tests.independent.fresh-03.test_approval_boundary_adversarial" name="test_f03_l09_durable_multi_role_primary_only_approval_never_executes" time="0.115" /></testsuite></testsuites>
