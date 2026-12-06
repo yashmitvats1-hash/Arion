@@ -1,0 +1,305 @@
+# Agent 28 — frozen-state verification for Round 5 (Issue #78). Raw command output.
+# captured: 2026-12-06T09:56:19Z
+# This is state verification only. No acceptance test was run; no verdict is issued.
+
+## Environment
+
+$ uname -srm
+Linux 6.1.158+ x86_64
+EXIT=0
+
+$ git --version
+git version 2.39.5
+EXIT=0
+
+$ gh --version
+gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+https://github.com/cli/cli/releases/tag/v2.23.0
+EXIT=0
+
+$ .venv/bin/python --version
+environment: line 5: .venv/bin/python: No such file or directory
+EXIT=127
+
+$ .venv/bin/python -m pytest --version
+environment: line 5: .venv/bin/python: No such file or directory
+EXIT=127
+
+## 1. Session state
+
+$ git rev-parse --abbrev-ref HEAD
+arena/8f8b0796-arion
+EXIT=0
+
+$ git rev-parse HEAD
+517c1388ab450baa5bf4eece3d750bfe83b32a6c
+EXIT=0
+
+$ git status --porcelain
+?? docs/coordination/agent-evidence/agent-28/agent-28-frozen-state-verification-2026-12-06.txt
+EXIT=0
+
+$ git rev-parse --is-shallow-repository
+true
+EXIT=0
+shallow boundary file contents:
+77dad38ed05e4992a471f86c205a626e96ab81a0
+EXIT=0
+
+## 2. Pinned refs (server-side)
+
+$ git ls-remote origin refs/heads/main refs/heads/candidate/reliability-2026-12-05 refs/heads/coordination/30-agent-work-orders-2026-12-05 refs/heads/arena/8f8b0796-arion
+517c1388ab450baa5bf4eece3d750bfe83b32a6c	refs/heads/arena/8f8b0796-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+EXIT=0
+
+## 3. Compare main -> frozen candidate (GitHub API, authoritative for history shape)
+
+$ gh api repos/{owner}/{repo}/compare/77dad38ed05e4992a471f86c205a626e96ab81a0...5c505a413de867d485a53ad8d66da5bd097cb9c2 --jq {status,ahead_by,behind_by,total_commits,merge_base_commit:.merge_base_commit.sha,commit_list_length:(.commits|length)}
+{"ahead_by":61,"behind_by":0,"commit_list_length":61,"merge_base_commit":"77dad38ed05e4992a471f86c205a626e96ab81a0","status":"ahead","total_commits":61}
+EXIT=0
+
+## 3a. Local shallow count (NOT authoritative; see note in report section 3)
+
+$ git rev-list --left-right --count 77dad38ed05e4992a471f86c205a626e96ab81a0...5c505a413de867d485a53ad8d66da5bd097cb9c2
+0	159
+EXIT=0
+candidate first-parent lineage (top 8):
+5c505a4 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+2538aba Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+8959ba2 Agent 6 registry entry (Issue #45 rule 6 fallback): Issue #32 comment blocked
+64c259c Record the canonical candidate lineage (Appendix E step 1 + Agent 6 port)
+a644349 Agent 6 report: Round 4 addendum (Issue #61)
+3f8957a Reliability candidate + Agent 6 report (re-committed after a third sandbox reset)
+8e490ef Merge pull request #15 from yashmitvats1-hash/arena/01a09aaa-arion
+27a144b Merge pull request #14 from yashmitvats1-hash/arena/01a08189-arion
+EXIT=0
+
+## 4. Frozen SHA object identity (read-only)
+
+$ git cat-file -t 5c505a413de867d485a53ad8d66da5bd097cb9c2
+commit
+EXIT=0
+
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2^{tree}
+5410763bd0b46dab426bc28cceed0862cefd1d25
+EXIT=0
+
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2:arion
+ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+EXIT=0
+
+$ git cat-file -p 5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree 5410763bd0b46dab426bc28cceed0862cefd1d25
+parent 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6
+parent 8ba63203e23cff5d7526536d614249ae5067d75b
+author yashmitvats79-del <293624074+yashmitvats79-del@users.noreply.github.com> 1796465450 +0000
+committer yashmitvats79-del <293624074+yashmitvats79-del@users.noreply.github.com> 1796465450 +0000
+
+Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+
+Second parent carries 83f42ce (test/harness only), its evidence and the report
+addendum. The merge tree equals the candidate tip tree.
+Co-authored-by: arena-agent <297053741+arena-agent@users.noreply.github.com>
+EXIT=0
+
+## 5. Size of the frozen tree relative to main (tree-level diff; size only, not a scope verdict)
+
+$ git diff --shortstat 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2
+ 289 files changed, 71289 insertions(+), 515 deletions(-)
+EXIT=0
+
+$ git diff --name-only 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion
+arion/capabilities/append.py
+arion/capabilities/dirfs.py
+arion/capabilities/filesystem.py
+arion/capabilities/git.py
+arion/capabilities/http.py
+arion/capabilities/observations.py
+arion/capabilities/redirects.py
+arion/capabilities/registry.py
+arion/capabilities/search.py
+arion/capabilities/write.py
+arion/cognition/deriver.py
+arion/cognition/progress.py
+arion/cognition/state.py
+arion/intelligence/goal_coverage.py
+arion/intelligence/model_planner.py
+arion/intelligence/plan_schema.py
+arion/intelligence/planner.py
+arion/intelligence/providers/openai_compat.py
+arion/intelligence/router.py
+arion/interfaces/cli.py
+arion/memory/guidance.py
+arion/memory/lifecycle.py
+arion/memory/models.py
+arion/memory/promotion.py
+arion/memory/reflector.py
+arion/observability/events.py
+arion/orchestration/engine.py
+arion/state/intents.py
+arion/state/models.py
+arion/state/outcomes.py
+arion/state/store.py
+EXIT=0
+
+## 6. Commit status and check runs on the frozen SHA
+
+$ gh api repos/{owner}/{repo}/commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/status --jq {state,total_count,statuses:[.statuses[]|{context,state}]}
+{"state":"pending","statuses":[],"total_count":0}
+EXIT=0
+
+$ gh api repos/{owner}/{repo}/commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/check-runs --jq {total_count,check_runs:[.check_runs[]|{name,status,conclusion}]}
+{"check_runs":[],"total_count":0}
+EXIT=0
+
+## 7. Workflows and runs
+
+$ gh api repos/{owner}/{repo}/actions/workflows --jq .total_count
+0
+EXIT=0
+
+$ gh run list --limit 20 --json headSha,status,conclusion,workflowName,url
+[]
+EXIT=0
+
+$ git ls-tree -r --name-only 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- .github
+EXIT=0
+(empty output above means no .github tree entry at the frozen SHA)
+
+## 8. Candidate ref protection state
+
+$ gh api repos/{owner}/{repo}/branches/candidate/reliability-2026-12-05 --jq {name,protected,commit:.commit.sha}
+{"commit":"5c505a413de867d485a53ad8d66da5bd097cb9c2","name":"candidate/reliability-2026-12-05","protected":false}
+EXIT=0
+
+## 9. Report PR states named in Issue #78
+55	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/8f8b0796-arion	517c1388ab450baa5bf4eece3d750bfe83b32a6c
+EXIT=0
+62	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/59278080-arion	5c505a413de867d485a53ad8d66da5bd097cb9c2
+EXIT=0
+63	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/851b650e-arion	15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+EXIT=0
+65	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/c68b5f0a-arion	ad8de4a1ab2d2c439e604df4fd0148c21b49f8db
+EXIT=0
+66	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/7a576b79-arion	ff1641b7d7a918fa3d6c0017add2ef87deff0655
+EXIT=0
+67	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/cf5f5ac2-arion	6a82a29314b6c12c847d7534f559c25b92d6447e
+EXIT=0
+68	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/e7506226-arion	bc1fc0393b5d96923e4580a6f86f9d919e40b9e5
+EXIT=0
+69	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/5cbf3b71-arion	e74875ce0c31ee186d20e6f46b1df84fd6671307
+EXIT=0
+70	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/45eee1b0-arion	62bcd2eee30b18d4e6d10f731267ccc7edf4813c
+EXIT=0
+71	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/a7c9d791-arion	e916312db6ccd1358cf88d2032a74a8c0f2603cc
+EXIT=0
+72	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/d0367177-arion	7f5e4e888e75c9f9c3939f1ad10de9507f97d088
+EXIT=0
+73	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/e7152d99-arion	421da8e1a97ccd8dd096df05b860c3799f203066
+EXIT=0
+74	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/4d945d75-arion	6d156c9a017a9abc3ee760bcb8a407562e4fa400
+EXIT=0
+75	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/ee8993ae-arion	7b0d0f1537f6ad21d828269e169815cfdd5bba30
+EXIT=0
+76	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/f8e60dac-arion	f05954284785c1b12e06f511484bb341ac858a07
+EXIT=0
+
+## 10. Issue #78 comment count at capture time
+
+$ gh issue view 78 --json comments --jq .comments | length
+0
+EXIT=0
+
+## 11. Added checks (appended 2026-12-06T09:57:09Z)
+$ git rev-parse 8ba63203e23cff5d7526536d614249ae5067d75b^{tree}   # second parent of the frozen merge
+4b8663f44cf2f53bcf1ba1f8acf2c74b15ba4345
+EXIT=0
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2^{tree}   # frozen merge
+5410763bd0b46dab426bc28cceed0862cefd1d25
+EXIT=0
+$ git diff --name-only 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2 | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head -40   # top-level breakdown of the changed paths
+     47 docs/coordination
+     40 docs/oversight
+     37 docs/agent_reports
+     18 docs/central-integration-audit
+     18 docs/canonical-outcome-truth
+     10 arion/capabilities
+      6 arion/intelligence
+      5 docs/false-success-fix
+      5 docs/adr
+      5 arion/memory
+      4 arion/state
+      3 arion/cognition
+      1 tests/test_write_tempfile_safety.py
+      1 tests/test_write_result_semantics.py
+      1 tests/test_write_authorization.py
+      1 tests/test_weighted_adversarial.py
+      1 tests/test_verification_engine_authority.py
+      1 tests/test_verification_authority.py
+      1 tests/test_url_boundary.py
+      1 tests/test_task_lifecycle_fencing.py
+      1 tests/test_step_skipped.py
+      1 tests/test_state_machine.py
+      1 tests/test_staging_publish_interposition.py
+      1 tests/test_sqlite_durability_contract.py
+      1 tests/test_semantics.py
+      1 tests/test_scheduler_restart.py
+      1 tests/test_scheduler_adversarial.py
+      1 tests/test_round3_release_gates.py
+      1 tests/test_round3_coordination_gates.py
+      1 tests/test_round22_false_success_loop.py
+      1 tests/test_round21_outcome_truth.py
+      1 tests/test_root_anchoring.py
+      1 tests/test_resource_presentation.py
+      1 tests/test_replanning.py
+      1 tests/test_recovery_ack_fresh_authorization.py
+      1 tests/test_read_list_descriptor_containment.py
+      1 tests/test_persistence_crash_consistency.py
+      1 tests/test_persistence.py
+      1 tests/test_path_component_substitution.py
+      1 tests/test_mutation_recovery_invariant.py
+EXIT=0
+$ git diff --name-only 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion | wc -l   # production files changed
+31
+EXIT=0
+$ git diff --name-only 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion/identity arion/initiative arion/resource arion/maintenance arion/collaboration | wc -l   # parked subsystems
+0
+EXIT=0
+
+## Notes (written by Agent 28; not command output)
+- The Python virtualenv did not exist in this sandbox at capture time (.venv/bin/python: No such file or directory, EXIT=127).
+  No pytest command was run in this report, by design: Issue #78 assigns Agent 28 to hold the review until a new SHA is frozen.
+- Section 3 is the authoritative history comparison. Section 3a is a local shallow-clone artifact: .git/shallow lists 77dad38 itself,
+  so main's ancestors are not traversable from main locally while the candidate reaches them through its first-parent lineage via 8e490eff.
+- No source or test file of the frozen SHA was opened for review. Sections 4, 5 and 11 are object-identity and path-list reads only.
+
+## 12. Frozen merge tree versus its parents (appended 2026-12-06T09:57:33Z)
+$ git rev-parse 2538aba9^{tree} 8ba63203^{tree} 5c505a413de867d485a53ad8d66da5bd097cb9c2^{tree}
+88958570a0205c59ae74aec6d2d2262ae3b1020e
+4b8663f44cf2f53bcf1ba1f8acf2c74b15ba4345
+5410763bd0b46dab426bc28cceed0862cefd1d25
+EXIT=0
+$ git diff --name-status 8ba63203 5c505a413de867d485a53ad8d66da5bd097cb9c2   # second parent -> frozen merge
+A	docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md
+EXIT=0
+$ git diff --name-status 2538aba9 5c505a413de867d485a53ad8d66da5bd097cb9c2   # first parent -> frozen merge
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_2026-12-05.txt
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_controls.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_focused.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_full.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_repro_all.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_gate.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_probe.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_controls_on_d03f4b0.log
+M	pyproject.toml
+M	scripts/audit_issue18_repro.py
+A	tests/test_f10_child_import_attestation.py
+M	tests/test_f10_crash_recovery_verification.py
+M	tests/test_issue18_audit_regressions.py
+EXIT=0
+$ git ls-tree -r --name-only 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- tests/test_f10_child_import_attestation.py
+tests/test_f10_child_import_attestation.py
+EXIT=0
