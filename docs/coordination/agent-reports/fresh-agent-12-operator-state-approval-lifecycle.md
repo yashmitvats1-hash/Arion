@@ -282,3 +282,70 @@ My lane sits under **"High — HTTP verification and operator truth" (16, 22, Fr
 - No CI, no check run, no workflow on the pin — verified absent, not assumed.
 - Not run by me: the full suite, the authenticated approval **API** surface, `scheduler watch`/`locks` rendering, and the six semantic-conflict paths (Fresh-10's lane).
 - My 6 FAILs are requirement assertions against a **HOLD** tree. They are not a release verdict; Agent 28 owns that.
+
+---
+
+# 11. Round 5 (Issue #78) — approval-API surface closed, and the remediation acceptance contract
+
+**Assignment restated (Issue #78 §3):** *"Fresh-12: operator-state and approval-lifecycle tests with Agents 16/19."* Round 5 asks Phase A owners to confirm/specify, Phase B Agent 6 to remediate, Phase C to freeze a **new** SHA and revalidate. My lane is Phase A plus the test assets Phase C will need.
+
+**Frozen state re-verified at the start of this round** (not taken from the issue text): `git ls-remote` → `candidate/reliability-2026-12-05 = 5c505a413de867d485a53ad8d66da5bd097cb9c2`; check-runs on that commit → `0`; commit status → `pending`, 0 contexts; `.github/workflows` at that ref → 404. I did not move the ref.
+
+## 11.1 What is new: the operator surface I had left untested
+
+§7 of this report recorded one limitation: *"I did not test the authenticated approval API (`arion api`, `arion/interfaces/approval_api.py`) — a second operator surface with its own rendering."* Round 5's operator-state lane makes that a gap worth closing, because a UI client consumes that API, not the CLI. New module: `tests/independent/fresh-12/test_operator_state_approval_api.py` (4 nodes), driven over real HTTP against `ApprovalAPIHandler` on an ephemeral loopback port with token auth.
+
+| Node (`::test_…`, module `test_operator_state_approval_api.py`) | Kind | `main` | **pin `5c505a4`** |
+|---|---|---|---|
+| `test_api_pending_approval_is_discoverable` | control (also 401 control) | PASS | **PASS** |
+| `test_api_show_carries_decision_actor_that_cli_list_omits` | control (differential) | PASS | **PASS** |
+| `test_api_does_not_present_orphaned_pending_approval` | finding | FAIL | **FAIL** |
+| `test_api_rejected_resolution_does_not_mutate_the_record` | finding | FAIL | **FAIL** |
+
+Combined Round 5 suite on the pin — **14 collected, 6 passed, 8 failed, 0 skipped, 0 xfailed, exit 1**:
+
+```
+tests/independent/fresh-12/  (-v -o addopts= -p no:cacheprovider)
+  6 PASS  = 4 CLI/state controls + 2 API controls
+  8 FAIL  = 6 CLI/state findings (F12-01..F12-05, F12-07) + 2 API findings
+```
+
+Three consequences that matter for triage:
+
+1. **F12-03 and F12-04 are systemic, not CLI-only.** The API also returns a `pending` approval for a **cancelled** goal, with no terminal-goal marker in the payload, and a UI client would offer approve/deny on it. Exact payload: `{'approval_id': 'approval_01fbeca6445d', 'status': 'pending', 'goal_id': …, 'task_id': …}`.
+2. **A rejected resolution mutates state over HTTP too.** `POST /api/v1/approvals/<id>/resolve {"outcome":"approved"}` on that orphan returns **400** ("cannot revive a terminal goal") *and* the row becomes `denied` with `decision_actor=system:terminal_goal`; the response body does not say the row was closed. A client sees an error and then renders a changed row.
+3. **F12-04's CLI half is purely a rendering gap — proven, not assumed.** `to_dict()` already carries `decision_actor`, `decided_at` and `expired_at`; the API returns them (control PASS), and `arion approvals list` simply does not print them. So the fix Agent 16/19 needs for the CLI is a display change, not a data-model change.
+
+**Not covered even now (stated so nobody over-reads this):** my tests instantiate `ApprovalAPIHandler` directly. They do **not** exercise the `arion api` CLI bootstrap — `load_api_tokens()` env parsing, `TokenRegistry.from_env()`, port binding, or the webhook admin mixin. Those remain untested by me.
+
+## 11.2 Acceptance criteria for remediation (Phase A deliverable)
+
+Minimal, observable, and executable by the node IDs already committed. "Must not change" is part of the criterion: a fix that satisfies the assertion while weakening a safety invariant is not accepted.
+
+| Finding | Required observable after fix | Node ID(s) that must flip to PASS | Must NOT change |
+|---|---|---|---|
+| **F12-01** denied goal reported `active` | A required step denied by policy yields either a typed goal blocker (`authorization_denied`-class, visible in `goals show`) or a durable non-success goal state; `blockers: 0` + `active` is not acceptable | `::test_denied_goal_is_not_reported_active` | `permission.denied` audit event must still be emitted; denial must not become an approval request |
+| **F12-02** stale `goals show` | `goals show` reports the same evaluation `goals progress` reports, or labels its snapshot with an explicit `as_of`/`last_evaluated_at` and never shows a task count contradicting live evidence | `::test_goal_show_progress_matches_live_progress` | `show` must stay non-mutating (use the existing non-mutating `peek_evaluate()`; no `progress.evaluated` event from a read) |
+| **F12-03** cancelled goal keeps actionable approval | After `goals cancel`, the goal's pending approvals are closed as a distinct non-`denied` state (`orphaned`/`cancelled`), the task no longer reads `AWAITING_APPROVAL`, and `status` stops printing the approve hint. API returns the same truth | `::test_cancelled_goal_exposes_no_actionable_approval`, `::test_api_does_not_present_orphaned_pending_approval` | Cancellation must not execute anything; approvals must still be unable to revive a terminal goal |
+| **F12-04** rejected decision mutates + is mislabelled | Either the rejection leaves the row `pending`, or the response/`list` states the row was auto-closed and why. `approvals list` surfaces `decision_actor` for non-pending rows | `::test_terminal_goal_closure_is_distinguishable_from_operator_denial`, `::test_api_rejected_resolution_does_not_mutate_the_record` | The refusal itself must remain (terminal goals stay terminal); no approval may become a revival path |
+| **F12-05** expiry unreachable | `build_engine()`/CLI exposes a TTL (env or config) and expiry is invoked on a CLI path, so a stale `pending` row eventually becomes `expired`; **or** the docs state expiry is not shipped | `::test_cli_engine_can_expire_stale_approvals` | Expired must stay unresolvable; expiry must never grant, escalate or replay anything |
+| **F12-07** `tasks` collapses failure modes | `arion tasks` shows a bounded failure-reason token (`denied`/`expired`/`recovery`/`verify`) for failed rows | `::test_task_list_distinguishes_failure_modes` | Task status vocabulary itself need not change; no new authority semantics |
+
+**Regression guard for the whole fix set:** the 6 controls must stay PASS — completed-state consistency, awaiting-approval distinguishability, no-revival-after-cancel (the safety control), in-doubt visibility, API discoverability + 401 refusal, and `to_dict()` field completeness. Any remediation that turns a control red is rejected regardless of how many findings it closes.
+
+## 11.3 Boundary with Agents 16 and 19 (coordination, no takeover)
+
+- **Agent 16** owns the CLI/operator-state decisions: whether `tasks` gains a reason column, how `goals show` labels a snapshot, whether `events --type` is added. My tests only assert the *observable requirement*; they do not prescribe a variable name or output format.
+- **Agent 19** owns the approval-safety contract: whether orphaned approvals get a new status, and what an operator-facing "safe stop" must guarantee. F12-03/F12-04 are handed to that lane explicitly, because they are approval-lifecycle semantics, not rendering.
+- **Agent 14** owns the approval lifecycle matrix; F12-05 (TTL reachability) is a lifecycle question I only measured.
+- I do not edit their files, their tests, `arion/**`, `conftest.py`, shared gates, or any CI workflow. If any of them changes a shared predicate my tests depend on, the node IDs above are the contract to re-run.
+
+## 11.4 Round 5 phase status for this lane
+
+| Phase | Status |
+|---|---|
+| **A — confirm & specify** | **DONE for my lane.** 8 findings reproduced on the frozen SHA with exact node IDs; acceptance criteria published above; API surface added. Agent 16/19 confirmation of the criteria is still outstanding (their call, not mine). |
+| **B — controlled remediation** | **NOT MINE.** Agent 6 is the sole production writer; nothing here authorizes a fix. |
+| **C — freeze & revalidate** | **NOT RUN — blocked, by design.** No new immutable SHA has been designated. Per Issue #78 §4 I am publishing this rather than waiting silently; the moment a new SHA exists, `pytest tests/independent/fresh-12/` against an isolated export of it is a single command, and I will report per-node outcomes on that exact SHA. |
+
+I did not pool any count across SHAs: `main` (`arion/` tree `86d8375…`, identical to `77dad38`) and the pin (`5c505a4`) were run in separate environments with separate logs (`round5-baseline-main/` and `round5-5c505a4/`). Neither is CI.
