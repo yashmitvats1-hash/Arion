@@ -1,0 +1,55 @@
+Fresh-10 canonical validation pin audit — 2026-12-06
+$ git ls-remote origin candidate/reliability-2026-12-05
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+exit=0
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2^{commit}
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+exit=0
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2^{tree}
+5410763bd0b46dab426bc28cceed0862cefd1d25
+exit=0
+$ git log -1 --format='%H%n%P%n%s' 5c505a413de867d485a53ad8d66da5bd097cb9c2
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+exit=0
+$ git merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2
+77dad38ed05e4992a471f86c205a626e96ab81a0
+exit=0
+$ git merge-base --is-ancestor 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2
+exit=0
+$ git rev-list --left-right --count 77dad38ed05e4992a471f86c205a626e96ab81a0...5c505a413de867d485a53ad8d66da5bd097cb9c2
+0	159
+exit=0
+$ git merge-base --is-ancestor d03f4b02d8dc68efe589f5f86d23d4f84091a235 5c505a413de867d485a53ad8d66da5bd097cb9c2
+exit=0
+$ git rev-list --count d03f4b02d8dc68efe589f5f86d23d4f84091a235..5c505a413de867d485a53ad8d66da5bd097cb9c2
+111
+exit=0
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2:arion 5c505a413de867d485a53ad8d66da5bd097cb9c2:tests
+ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+exit=0
+$ git diff --exit-code 8ba63203e23cff5d7526536d614249ae5067d75b 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion/ tests/
+exit=0
+$ git diff --name-only 8ba63203e23cff5d7526536d614249ae5067d75b 5c505a413de867d485a53ad8d66da5bd097cb9c2
+docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md
+exit=0
+$ git diff --shortstat d03f4b02d8dc68efe589f5f86d23d4f84091a235 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion/ tests/
+ 68 files changed, 8643 insertions(+), 590 deletions(-)
+exit=0
+$ git diff --name-only d03f4b02d8dc68efe589f5f86d23d4f84091a235 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion/ tests/ | wc -l
+68
+pipeline_exit=0
+$ gh api commit status
+{"sha":"5c505a413de867d485a53ad8d66da5bd097cb9c2","state":"pending","statuses":[],"total_count":0}
+exit=0
+$ git cat-file -e 5c505a413de867d485a53ad8d66da5bd097cb9c2:.github/workflows/ci.yml
+fatal: path '.github/workflows/ci.yml' does not exist in '5c505a413de867d485a53ad8d66da5bd097cb9c2'
+exit=128 (expected 128: absent)
+$ gh api repos/yashmitvats1-hash/Arion/compare/77dad38ed05e4992a471f86c205a626e96ab81a0...5c505a413de867d485a53ad8d66da5bd097cb9c2
+{"ahead_by":61,"behind_by":0,"merge_base_commit":"77dad38ed05e4992a471f86c205a626e96ab81a0","status":"ahead","total_commits":61}
+exit=0
+$ gh api repos/yashmitvats1-hash/Arion/compare/d03f4b02d8dc68efe589f5f86d23d4f84091a235...5c505a413de867d485a53ad8d66da5bd097cb9c2
+{"ahead_by":13,"behind_by":0,"merge_base_commit":"d03f4b02d8dc68efe589f5f86d23d4f84091a235","status":"ahead","total_commits":13}
+exit=0
