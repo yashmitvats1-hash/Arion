@@ -17,7 +17,7 @@
 | Item | Value |
 |---|---|
 | Report branch | `arena/d0367177-arion` |
-| Report commit | `871ef3d35ca3c567e3b1c14c1dabb643a39da036` (content commit; the PR head is the SHA-pin commit that follows it) |
+| Report commit | `f6a39ba501dcfcf1185cdd3df3ed4575ce175a8c` (content commit; the PR head is the SHA-pin commit that follows it) |
 | **Canonical branch** | `candidate/reliability-2026-12-05` |
 | **Canonical SHA** | **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** |
 | Canonical tree / `arion/` / `tests/` | `5410763bd0b46dab426bc28cceed0862cefd1d25` / `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` / `bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335` |
