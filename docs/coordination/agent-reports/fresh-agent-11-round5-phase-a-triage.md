@@ -159,3 +159,19 @@ Each criterion is minimal, testable, and scoped to reliability only. **None of t
 | **Tested source** | `5c505a413de867d485a53ad8d66da5bd097cb9c2` (tree `5410763bd0b46dab426bc28cceed0862cefd1d25`) |
 | **Evidence commit (stable pin for all Phase A results)** | `26df9db369e6f14897f662ef304e3b5e6c62c668` — verify later commits are docs-only with `git diff --stat 26df9db HEAD -- docs/coordination/agent-evidence tests/independent` (empty) |
 
+
+
+---
+
+## 9. Publication record (Round 5)
+
+| Action | Target | Result |
+|---|---|---|
+| Push Phase A report + evidence + 5 new cases | `origin/arena/5cbf3b71-arion` | **pushed**; PR #69 **OPEN / unmerged**, base `coordination/30-agent-work-orders-2026-12-05` |
+| Publish Phase A summary | PR #69 conversation | **success** — https://github.com/yashmitvats1-hash/Arion/pull/69#issuecomment-7455484130 |
+| Post Phase A registry entry | Issue **#78** comment | **BLOCKED** — `gh issue comment 78` returned `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (2026-12-06T10:0xZ) |
+| Post earlier entries | Issue #64, Issue #77 | **BLOCKED**, same error class (recorded in `fresh-agent-11-onboarding.md` §5 and this file) |
+
+Per Issue #78 §5, the blocked issue-comment content is published in full in the PR #69 conversation instead. No other channel was used as a relay.
+
+**Post-conditions verified after publishing:** `candidate/reliability-2026-12-05` still `5c505a4…`, `main` still `77dad38…`, working tree clean, only `docs/coordination/**` and `tests/independent/fresh-agent-11/**` differ from `main`.
