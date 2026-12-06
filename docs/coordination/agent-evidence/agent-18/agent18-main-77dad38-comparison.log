@@ -1,0 +1,38 @@
+AGENT 18 — main baseline comparison (main@77dad38), same reproducer
+source SHA : 77dad38ed05e4992a471f86c205a626e96ab81a0
+command    : PYTHONPATH=/tmp/a18-main python agent18_redirect_leak_repro.py --expect-source /tmp/a18-main
+============================================================
+      "case": "s07a",
+      "verdict": "FAIL"
+      "case": "s07b",
+      "verdict": "FAIL"
+      "case": "s08",
+      "verdict": "FAIL"
+      "case": "s12",
+      "verdict": "FAIL"
+      "case": "s10",
+      "verdict": "FAIL"
+      "case": "s11",
+      "verdict": "FAIL"
+      "case": "s09",
+      "verdict": "PASS"
+      "case": "p01",
+      "message": "target already exists and overwrite was not requested: '.git/config'",
+      "verdict": "PASS"
+      "case": "p02",
+      "verdict": "FAIL"
+      "case": "p03",
+      "message": "path escapes sandbox: 'a18_escape_link.txt'",
+      "verdict": "PASS"
+      "case": "p04",
+      "message": "not a file: 'a18_fifo'",
+      "verdict": "PASS"
+      "case": "p01c",
+      "verdict": "PASS"
+      "case": "p02c",
+      "verdict": "PASS"
+      "case": "p03c",
+      "verdict": "PASS"
+      "case": "p01_effect_check",
+      "verdict": "FAIL"
+SUMMARY: FAIL=8 (['s07a', 's07b', 's08', 's12', 's10', 's11', 'p02', 'p01_effect_check'])
