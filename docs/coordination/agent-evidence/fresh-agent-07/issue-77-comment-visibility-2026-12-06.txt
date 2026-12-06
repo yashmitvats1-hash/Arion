@@ -1,0 +1,25 @@
+# Fresh-07: Issue #77 assignment-comment visibility check — 2026-12-06T05:07:45Z
+
+## What I looked for
+Issue #77 was described as containing '12 individual assignment comments'.
+
+## Measured (read-only)
+$ gh api repos/yashmitvats1-hash/Arion/issues/77 --jq '{comments:.comments, updated_at:.updated_at}'
+{"comments":0,"created_at":"2026-12-06T04:46:35Z","updated_at":"2026-12-06T04:46:35Z"}
+
+$ gh api 'repos/.../issues/77/comments?per_page=100' --jq length
+0
+
+$ gh api graphql  # issue.comments.totalCount
+{"data":{"repository":{"issue":{"createdAt":"2026-12-06T04:46:35Z","updatedAt":"2026-12-06T04:46:35Z","comments":{"totalCount":0}}}}}
+$ gh api 'repos/.../issues/77/timeline?per_page=100' --jq '.[].event' | sort | uniq -c
+     12 cross-referenced
+
+## Conclusion (what I can and cannot see)
+- REST and GraphQL both report 0 comments; updated_at equals created_at, and the timeline contains only
+  cross-reference events from the 12 onboarding PRs. No comment bodies from the coordinator are visible
+  to this integration token.
+- I therefore did NOT infer or reconstruct the content of the 12 comments. The follow-on work below is
+  scoped strictly from the Issue #77 BODY (sections 3, 4 Fresh-07, 5, 6).
+- Write access is also blocked (issues:write -> 403), so I cannot test whether a comment exists but is
+  invisible to this token; the API result is what I can prove.

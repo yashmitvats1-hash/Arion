@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-12-06T05:14:23Z",
+  "tree": "/tmp/fresh07-matrix/tree-main",
+  "python": "3.11.2",
+  "pytest": "9.2.0",
+  "git": {
+    "head": "<not a git tree: fatal: not a git repository (or any of the parent directories): .git>",
+    "dirty": "<not a git tree: fatal: not a git repository (or any of the parent directories): .git>",
+    "describe": "<not a git tree: fatal: not a git repository (or any of the parent directories): .git>"
+  },
+  "checks": {
+    "parent_import": {
+      "ok": false,
+      "arion_file": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+      "install_mode": "editable-or-syspath (resolves inside --tree)",
+      "label": "parent-as-pytest",
+      "sys_executable": "/tmp/fresh07-matrix/venv-wheel/bin/python",
+      "cwd": "/tmp/fresh07-matrix/tree-main",
+      "returncode": 0,
+      "stderr": ""
+    },
+    "child_import": {
+      "ok": true,
+      "label": "child-as-gate",
+      "sys_executable": "/tmp/fresh07-matrix/venv-wheel/bin/python",
+      "cwd": "/tmp/fresh07-matrix/tree-main",
+      "sys_path0": "/tmp/fresh07-matrix/tree-main/scripts",
+      "returncode": 0,
+      "arion_file": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages/arion/__init__.py",
+      "stderr": ""
+    },
+    "parent_child_same_copy": {
+      "ok": false,
+      "parent": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+      "child": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages/arion/__init__.py",
+      "detail": "a gate whose parent and child execute different copies cannot produce one coherent verdict for this tree"
+    }
+  },
+  "refused": true,
+  "pytest_args": [
+    "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]"
+  ],
+  "expect_import_root": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages",
+  "refused_because": [
+    "parent_import",
+    "parent_child_same_copy"
+  ]
+}
