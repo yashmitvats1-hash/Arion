@@ -1,0 +1,18 @@
+Fresh-08 — Issue #64 Direct-Publication & Comment Permission Evidence
+Date: 2026-12-06 (UTC)
+Branch: arena/a7c9d791-arion
+Base SHA (main): 77dad38ed05e4992a471f86c205a626e96ab81a0
+Target branch: coordination/30-agent-work-orders-2026-12-05 (a4e3fa4b8a6de86d5f56903e54281d2ca54950eb)
+Initial report commit: cf002056297e425a9f7894884d7d166bdb1851e2
+Pull Request: https://github.com/yashmitvats1-hash/Arion/pull/71 (OPEN, unmerged)
+
+1. Attempt to link PR #71 on Issue #64:
+$ gh issue comment 64 --repo yashmitvats1-hash/Arion --body-file /tmp/issue64_comment.md
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+exit_code=1
+
+2. Fallback executed per Issue #64 §5:
+- Complete report committed in repo at: docs/coordination/agent-reports/fresh-agent-08-onboarding.md
+- Complete report + registry summary published directly in PR #71 conversation:
+  https://github.com/yashmitvats1-hash/Arion/pull/71#issuecomment-7451530515 (and updated comment with full report body)
+- Cross-reference to #64 in PR #71 title/body automatically creates a timeline reference on Issue #64.

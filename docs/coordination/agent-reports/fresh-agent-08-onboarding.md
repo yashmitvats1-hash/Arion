@@ -11,7 +11,13 @@
   - Remote candidate ref check (`git ls-remote origin 'candidate/*'`): empty — `candidate/reliability-2026-12-05` is still absent on `origin` at inspection time
   - GitHub Actions check (`gh run list` + `.github/workflows` on `main`): 0 workflow runs, `.github/workflows` does not exist on `main`
 - report branch: `arena/a7c9d791-arion` (fixed session branch from `main` @ `77dad38ed05e4992a471f86c205a626e96ab81a0`, per Issue #64 §5)
-- report commit: initial commit writing this file on `arena/a7c9d791-arion` (exact commit SHA recorded in the PR description / registry entry so the commit does not self-reference a stale hash)
+- report commit: initial report commit `cf002056297e425a9f7894884d7d166bdb1851e2` on `arena/a7c9d791-arion` (PR `#71`, followed by a permission-record addendum commit recording the exact Issue `#64` comment error per §5)
+- onboarding PR: `https://github.com/yashmitvats1-hash/Arion/pull/71` (targeting `coordination/30-agent-work-orders-2026-12-05`, open and unmerged)
+- Issue #64 comment attempt & exact permission error (per Issue #64 §5):
+  - Command: `gh issue comment 64 --repo yashmitvats1-hash/Arion --body-file /tmp/issue64_comment.md`
+  - Exit code: `1`
+  - Verbatim error: `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`
+  - Fallback executed: complete submission + full report published in PR `#71` conversation (`https://github.com/yashmitvats1-hash/Arion/pull/71`) and committed at `docs/coordination/agent-reports/fresh-agent-08-onboarding.md` + `docs/coordination/agent-evidence/fresh-agent-08/issue64-comment-permission-log.txt`
 - Fresh-Agent ID: **Fresh-08** (mapped from user prompt "Agent 8" under Issue #64 onboarding; strictly distinct from existing Agent 8's maintenance lane in PR #43 — see §7)
 - files and links read:
   - Repository files on `main` (`77dad38ed05e4992a471f86c205a626e96ab81a0`): `README.md`, `docs/architecture.md`, `arion/bootstrap.py` (read-only inspection of registered capabilities), directory listings of `arion/` and `docs/adr/`
