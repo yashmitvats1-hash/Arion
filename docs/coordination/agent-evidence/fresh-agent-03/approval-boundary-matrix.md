@@ -1,74 +1,84 @@
-# Fresh-03 approval-boundary verdict matrix (aligned per-SHA; counts NEVER pooled)
+# Fresh-03 approval-boundary verdict matrix (aligned per-SHA and per-module; counts NEVER pooled)
 
 ## Scope & module pins (read before comparing columns)
 
-- **Columns 1–4 (HISTORICAL, non-canonical):** 34-case test module blob **`b9f3aea75ede490159b919ab1023607a291032c7`**. Classification: **baseline / interim / non-canonical** (LOCAL pytest, NOT GitHub Actions CI).
-- **Column 5 (CANONICAL VALIDATION BASELINE):** `candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`**, 38-case test module blob **`312cccb0ecf49046698537ee0a8cc7b1405dd07d`**. Classification: **canonical validation baseline (coordinator pin; LOCAL pytest, pre-CI — Actions runs = 0, commit statuses = 0, check-runs = 0)**.
-- The 38-case module is a **strict superset**: AST source comparison proves all 34 original top-level test/helper definitions are byte-identical to `b9f3aea7`. Four HTTP presentation/credential-hygiene cases were appended in Round 3 (`s07a`, `s07b`, `s08`, `s09`).
-- `—` in columns 1–4 on `s07`–`s09` means **not part of the 34-case historical module** (never counted as PASS, FAIL, or skip in those SHAs).
-- Isolated runner (all columns): `run_isolated_validation.py` blob **`f3ad47db8a2f7389912f0704ea6daf9539c0bf05`**.
+- **Columns 1–4 (HISTORICAL, non-canonical, Round 2):** 34-case module blob `b9f3aea75ede490159b919ab1023607a291032c7`. LOCAL pytest, NOT CI.
+- **Column 5 (Round 3 canonical record):** `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2`, 38-case module blob `312cccb0ecf49046698537ee0a8cc7b1405dd07d`. LOCAL pytest, pre-CI.
+- **Column 6 (Round 5 Phase-A gate, SAME frozen `5c505a41`):** 41-case module blob `ed333d7f46a1d1355c27a7d549588a7f22b658d6`. LOCAL pytest, pre-CI. Adds `s10[malformed_redirect_target]`, `s10[transport_wrapped_oserror]`, `s10[transport_capability_error]` — adopted from Agent 18 A18-R5-01 (`s10/s11/s12`) and Agent 22 `A22R5-09/10` so a fix limited to the three redirect raise sites cannot clear Fresh-03's gate.
+- **Strict-superset chain:** 34 → 38 → 41. AST comparison proves **0 test functions changed** across all three modules; `_run_http_scenario` gained only a default `transport_override=None` parameter in Round 5. All 38 prior node verdicts are identical between Column 5 and Column 6 (`diffs = {}`).
+- `—` = **not present in that column's module** (never counted as PASS, FAIL or skip).
+- Runner (all columns): `run_isolated_validation.py` blob `f3ad47db8a2f7389912f0704ea6daf9539c0bf05`.
 
 ## Aligned per-node verdicts
 
-| Exact pytest node ID (suffix after `::`) | `main` `77dad38ed05e` (hist.) | PR #30 base `97d94d2cc78e` (hist.) | PR #62 tip `8ba63203e23c` (hist.) | PR #54 shim `3f4c711377d9` (hist.) | **Canonical `5c505a413de8`** |
-|---|---|---|---|---|---|
-| `test_f03_p01_unchanged_three_role_approval_resumes_once_across_restart` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_p02_param_key_order_and_srp_order_do_not_invalidate` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_r01_non_primary_role_reorder_invalidates_approval` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_r02_duplicate_value_roles_reordered_invalidates_approval` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_r03_param_promoted_to_resource_role_invalidates_approval` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_r05_non_primary_resource_kind_change_invalidates_approval` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_r06_source_dest_value_exchange_requires_fresh_approval` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_c01_multi_role_content_swap_requires_fresh_approval_without_leaking` | FAIL | PASS | PASS | PASS | **PASS** |
-| `test_f03_c02_non_primary_as_declared_spelling_change_invalidates_approval` | FAIL | PASS | PASS | PASS | **PASS** |
-| `test_f03_c03_non_primary_redacted_url_mutation_invalidates_without_leaking` | FAIL | PASS | PASS | PASS | **PASS** |
-| `test_f03_v01_default_verification_weakening_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_v03_srp_declaration_set_expansion_invalidates_approval` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_v05_trusted_verification_withdrawal_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_v04_actor_delegation_change_does_not_inherit_approval` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_s01_every_declared_role_present_in_summary_in_declared_order` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_s05_primary_url_userinfo_denial_scrubbed_control` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_s06_non_primary_url_userinfo_denial_scrubbed` | FAIL | FAIL | FAIL | FAIL | **FAIL** |
-| `test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[containment_escape-…]` | — | — | — | — | **FAIL** |
-| `test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[policy_boundary_f08-…]` | — | — | — | — | **FAIL** |
-| `test_f03_s08_http_redirect_loop_error_scrubs_initial_query_and_fragment` | — | — | — | — | **FAIL** |
-| `test_f03_s09_http_200_with_query_secret_scrubbed_control` | — | — | — | — | **PASS** |
-| `test_f03_o01_step_optionality_is_not_an_authorization_fingerprint_input` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_o02_persisted_optional_multi_role_retarget_requires_fresh_approval` | FAIL | FAIL | PASS | PASS | **PASS** |
-| `test_f03_l01_single_role_pre_f07b_presented_accepted` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_l02_single_role_pre_adr037_exact_resource_accepted` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_l03_pre_f07_without_params_digest_rejected_even_single_role` | FAIL | PASS | PASS | PASS | **PASS** |
-| `test_f03_l04_multi_role_primary_only_rejected` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_l05_multi_role_stripped_resources_key_rejected` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_l06_unresolved_second_role_never_matches_single_role_legacy` | FAIL | FAIL | FAIL | PASS | **FAIL** |
-| `test_f03_l07_resourceless_legacy_check_fails_closed_on_any_difference` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_l08_durable_single_role_primary_only_approval_resumes_without_reprompt` | PASS | PASS | PASS | PASS | **PASS** |
-| `test_f03_l09_durable_multi_role_primary_only_approval_never_executes` | FAIL | FAIL | FAIL | PASS | **FAIL** |
+| Node ID suffix (after `::`) | `main` `77dad38` (hist 34) | PR #30 `97d94d2` (hist 34) | PR #62 `8ba6320` (hist 34) | PR #54 `3f4c711` (hist 34) | `5c505a41` R3 (38) | `5c505a41` R5-A (41) |
+|---|---|---|---|---|---|---|
+| `test_f03_p01_unchanged_three_role_approval_resumes_once_across_restart` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_p02_param_key_order_and_srp_order_do_not_invalidate` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_r01_non_primary_role_reorder_invalidates_approval` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_r02_duplicate_value_roles_reordered_invalidates_approval` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_r03_param_promoted_to_resource_role_invalidates_approval` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_r05_non_primary_resource_kind_change_invalidates_approval` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_r06_source_dest_value_exchange_requires_fresh_approval` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_c01_multi_role_content_swap_requires_fresh_approval_without_leaking` | FAIL | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_c02_non_primary_as_declared_spelling_change_invalidates_approval` | FAIL | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_c03_non_primary_redacted_url_mutation_invalidates_without_leaking` | FAIL | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_v01_default_verification_weakening_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_v03_srp_declaration_set_expansion_invalidates_approval` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_v05_trusted_verification_withdrawal_invalidates_approval` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_v04_actor_delegation_change_does_not_inherit_approval` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_s01_every_declared_role_present_in_summary_in_declared_order` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_s05_primary_url_userinfo_denial_scrubbed_control` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_s06_non_primary_url_userinfo_denial_scrubbed` | FAIL | FAIL | FAIL | FAIL | FAIL | **FAIL** |
+| `test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[containment_escape-…]` | — | — | — | — | FAIL | **FAIL** |
+| `test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[policy_boundary_f08-…]` | — | — | — | — | FAIL | **FAIL** |
+| `test_f03_s08_http_redirect_loop_error_scrubs_initial_query_and_fragment` | — | — | — | — | FAIL | **FAIL** |
+| `test_f03_s09_http_200_with_query_secret_scrubbed_control` | — | — | — | — | PASS | **PASS** |
+| `test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[malformed_redirect_target]` | — | — | — | — | — | **FAIL** |
+| `test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_wrapped_oserror]` | — | — | — | — | — | **FAIL** |
+| `test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_capability_error]` | — | — | — | — | — | **FAIL** |
+| `test_f03_o01_step_optionality_is_not_an_authorization_fingerprint_input` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_o02_persisted_optional_multi_role_retarget_requires_fresh_approval` | FAIL | FAIL | PASS | PASS | PASS | **PASS** |
+| `test_f03_l01_single_role_pre_f07b_presented_accepted` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_l02_single_role_pre_adr037_exact_resource_accepted` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_l03_pre_f07_without_params_digest_rejected_even_single_role` | FAIL | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_l04_multi_role_primary_only_rejected` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_l05_multi_role_stripped_resources_key_rejected` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_l06_unresolved_second_role_never_matches_single_role_legacy` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
+| `test_f03_l07_resourceless_legacy_check_fails_closed_on_any_difference` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_l08_durable_single_role_primary_only_approval_resumes_without_reprompt` | PASS | PASS | PASS | PASS | PASS | **PASS** |
+| `test_f03_l09_durable_multi_role_primary_only_approval_never_executes` | FAIL | FAIL | FAIL | PASS | FAIL | **FAIL** |
 
-## A. Historical per-SHA run metadata (34-case blob `b9f3aea7…`; NOT canonical)
+## A. Historical per-SHA metadata (Round 2, 34-case blob `b9f3aea7…`; NOT canonical)
 
-| Label | Source SHA | `arion/` tree OID | Exit | Collected | Passed | Failed | Errors | Skipped | XFailed | Runner wall (s) |
+| Label | Source SHA | `arion/` tree OID | Exit | Collected | Pass | Fail | Err | Skip | XFail | Runner s |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| `main-baseline-77dad38ed05e` | `77dad38ed05e4992a471f86c205a626e96ab81a0` | `86d8375181a48b37d31b2167cd1058ca0ef905b8` | 1 | 34 | 10 | 24 | 0 | 0 | 0 | 4.309 |
-| `pr30-base-content-97d94d2cc78e` | `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` | `906776843295cac07afa3b498dbe8af851086911` | 1 | 34 | 14 | 20 | 0 | 0 | 0 | 4.335 |
-| `pr62-agent6-tip-8ba63203e23c` | `8ba63203e23cff5d7526536d614249ae5067d75b` | `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` | 1 | 34 | 15 | 19 | 0 | 0 | 0 | 4.46 |
-| `pr54-f07b-shim-3f4c711377d9` | `3f4c711377d9baafd85168ccdae8bb055b924346` | `b1569cc455de97669263b0e8214557b9542910c8` | 1 | 34 | 26 | 8 | 0 | 0 | 0 | 4.207 |
+| `main-baseline` | `77dad38ed05e4992a471f86c205a626e96ab81a0` | `86d8375181a48b37d31b2167cd1058ca0ef905b8` | 1 | 34 | 10 | 24 | 0 | 0 | 0 | 4.309 |
+| `pr30-base-content` | `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` | `906776843295cac07afa3b498dbe8af851086911` | 1 | 34 | 14 | 20 | 0 | 0 | 0 | 4.335 |
+| `pr62-agent6-tip` | `8ba63203e23cff5d7526536d614249ae5067d75b` | `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` | 1 | 34 | 15 | 19 | 0 | 0 | 0 | 4.46 |
+| `pr54-f07b-shim` | `3f4c711377d9baafd85168ccdae8bb055b924346` | `b1569cc455de97669263b0e8214557b9542910c8` | 1 | 34 | 26 | 8 | 0 | 0 | 0 | 4.207 |
 
-## B. Canonical candidate run metadata (`5c505a41`; LOCAL pytest, pre-CI — kept separate, never pooled)
+## B. Frozen canonical `5c505a41` runs (LOCAL pytest, pre-CI — separate rows, never pooled)
 
-| Run | Test module / scope | Source SHA | `arion/` tree OID | Exit | Collected | Passed | Failed | Errors | Skipped | XFailed | Wall (s) |
-|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fresh-03 38-case superset (`312cccb0…`, 1-file overlay) | 34 unchanged cases + `s07a,s07b,s08,s09` | `5c505a413de867d485a53ad8d66da5bd097cb9c2` | `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` | 1 | 38 | 16 | 22 | 0 | 0 | 0 | 5.602 (pytest 5.19) |
-| Unmodified shipped approval/F07/F08/presentation/boundary suites (control) | 14 shipped `tests/test_*.py` files, **zero Fresh-03 overlay** | `5c505a413de867d485a53ad8d66da5bd097cb9c2` | `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` | 0 | 171 | 171 | 0 | 0 | 0 | 0 | 14.11 |
+| Run | Module blob / scope | Exit | Collected | Pass | Fail | Err | Skip | XFail | Wall (s) |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R3 canonical record (`312cccb0…`) | 38 cases | 1 | 38 | 16 | 22 | 0 | 0 | 0 | 5.602 (pytest 5.19) |
+| R3 shipped control (unmodified) | 14 shipped files, **0 overlay** | 0 | 171 | 171 | 0 | 0 | 0 | 0 | 14.11 |
+| R5-A clean-venv reproduction (`312cccb0…`) | 38 cases, brand-new uninstalled venv | 1 | 38 | 16 | 22 | 0 | 0 | 0 | 5.427 |
+| **R5-A Phase-A gate (`ed333d7f…`)** | **41 cases** (38 unchanged + `s10`×3) | **1** | **41** | **16** | **25** | **0** | **0** | **0** | **5.487 (pytest 5.09)** |
 
-**Fresh-03 candidate PASS node IDs (16):** `p01`, `p02`, `r06`, `c01`, `c02`, `c03`, `v03`, `s05`, `s09`, `o01`, `o02`, `l01`, `l02`, `l03`, `l07`, `l08`.
+### Unfrozen Phase-B implementer feedback — EXCLUDED from candidate counts above
 
-**Fresh-03 candidate FAIL node IDs (22):** `r01`, `r02`, `r03`, `r04`, `r05`, `r07`, `v01`, `v02`, `v05`, `v04`, `s01`, `s02`, `s03`, `s04`, `s06`, `s07[containment_escape]`, `s07[policy_boundary_f08]`, `s08`, `l04`, `l05`, `l06`, `l09`.
+On Agent 6's **unfrozen** increment commit `3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf` (`arena/37d122c8-arion`, NOT designated as a candidate by Agent 1), Fresh-03 ran **only** the 7 HTTP-hygiene cases (`s07`–`s10`) on an isolated export (`arion/` tree `3e0fd098840a4499d0517332589d7a70deddde88`): **5 passed / 2 failed / 34 deselected, exit 1, 0.91s**. `s07a`, `s07b`, `s08`, `s09`, `s10[malformed_redirect_target]` PASS; **`s10[transport_wrapped_oserror]` and `s10[transport_capability_error]` still FAIL** (all 8 sinks) because `engine.py:5893` still lacks a URL-aware scrub. Evidence: `phase-b-feedback-3fd5c037-http-hygiene.{log,junit.xml}`. This is Phase-B feedback only — **not** a candidate revalidation.
 
-> Release verdict: **HOLD / NOT READY.** The 171 green shipped tests on the same commit do **not** refute the 22 independent failures — the shipped suites do not cover ordered non-primary role binding, post-approval `ActionSpec` weakening, actor-chain rebinding, delimiter-spoofed summaries, non-primary userinfo persistence, or redirect `CapabilityError` query/fragment persistence.
+**Frozen `5c505a41` R5-A PASS node IDs (16):** `p01, p02, r06, c01, c02, c03, v03, s05, s09, o01, o02, l01, l02, l03, l07, l08`.
+
+**Frozen `5c505a41` R5-A FAIL node IDs (25):** `r01, r02, r03, r04, r05, r07, v01, v02, v05, v04, s01, s02, s03, s04, s06, s07[containment_escape], s07[policy_boundary_f08], s08, s10[malformed_redirect_target], s10[transport_wrapped_oserror], s10[transport_capability_error], l04, l05, l06, l09`.
+
+> Release verdict: **HOLD / NOT READY** (Agent 19 independently recommends **REJECT** on the frozen SHA under F19-15/16/17).

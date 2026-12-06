@@ -1146,13 +1146,14 @@ def _run_http_scenario(
     *,
     policy_origins: set[str],
     capability_origins: set[str],
+    transport_override=None,
 ):
     from arion.capabilities.http import FakeTransport, HttpGetCapability
 
     sandbox = tmp_path / "sandbox"
     sandbox.mkdir(parents=True, exist_ok=True)
     jsonl = tmp_path / "http_audit.jsonl"
-    transport = FakeTransport(routes)
+    transport = transport_override if transport_override is not None else FakeTransport(routes)
     step = PlanStep(
         index=0,
         intent="fetch url",
@@ -1316,6 +1317,72 @@ def test_f03_s09_http_200_with_query_secret_scrubbed_control(tmp_path):
     tokens = ("f03s09key", "F03_S09_QSECRET", "F03_S09_FRAGMENT")
     leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, tokens)
     assert not leaks, f"200 OK control leaked query/fragment: {leaks}"
+
+
+@pytest.mark.parametrize(
+    "mode",
+    ["malformed_redirect_target", "transport_wrapped_oserror", "transport_capability_error"],
+)
+def test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets(tmp_path, mode):
+    """Round 5 Phase-A gate hardening (adopted from Agent 18 A18-R5-01 s10/s11/s12
+    and Agent 22 A22R5-09/10 — credit to those owners, not a new Fresh-03 claim):
+    a partial fix limited to http.py:251/:259/:266 must NOT clear Fresh-03's gate.
+    - malformed_redirect_target: 302 Location `http://?q=v#f` hits http.py:299
+      `malformed URL: {target!r}` AFTER initial authorization succeeded.
+    - transport_wrapped_oserror: transport raises OSError carrying a URL ->
+      http.py:244 wraps `http get failed: {exc}` -> engine.py:5893.
+    - transport_capability_error: shipped FakeTransport missing-route branch
+      (http.py:132) raises `no route for {url}` verbatim -> engine.py:5893.
+    """
+    from arion.capabilities.http import CapabilityError, FakeTransport, HttpResponse
+
+    allowed = "https://allowed.example"
+    tags = {
+        "malformed_redirect_target": ("f03s10akey", "F03_S10A_QSECRET", "F03_S10A_FRAGMENT"),
+        "transport_wrapped_oserror": ("f03s10bkey", "F03_S10B_QSECRET", "F03_S10B_FRAGMENT"),
+        "transport_capability_error": ("f03s10ckey", "F03_S10C_QSECRET", "F03_S10C_FRAGMENT"),
+    }
+    qname, qval, frag = tags[mode]
+
+    if mode == "malformed_redirect_target":
+        initial = f"{allowed}/start"
+        bad_target = f"http://?{qname}={qval}#{frag}"
+        routes = {initial: HttpResponse(status=302, headers={"location": bad_target}, body="")}
+        final, tasks, transport, db, jsonl = _run_http_scenario(
+            tmp_path, initial, routes,
+            policy_origins={allowed}, capability_origins={allowed},
+        )
+    elif mode == "transport_wrapped_oserror":
+        initial = f"{allowed}/fetch"
+
+        class _OsErrorTransport(FakeTransport):
+            def get(self, url: str, timeout: float, max_bytes: int):
+                self.calls.append(url)
+                raise OSError(f"dial failed for {allowed}/fetch?{qname}={qval}#{frag}")
+
+        final, tasks, transport, db, jsonl = _run_http_scenario(
+            tmp_path, initial, {},
+            policy_origins={allowed}, capability_origins={allowed},
+            transport_override=_OsErrorTransport(),
+        )
+    else:
+        initial = f"{allowed}/fetch?{qname}={qval}#{frag}"
+        # Shipped FakeTransport raises CapabilityError(f"no route for {url}")
+        # containing the exact initial URL when routes is empty.
+        assert issubclass(CapabilityError, Exception)
+        final, tasks, transport, db, jsonl = _run_http_scenario(
+            tmp_path, initial, {},
+            policy_origins={allowed}, capability_origins={allowed},
+        )
+        assert tasks[-1].steps[0].params["url"] == initial
+
+    # retry_safe http.get may attempt `initial` twice; only the allowed initial
+    # URL may ever be requested (the malformed target is never fetched).
+    assert set(transport.calls) == {initial} and len(transport.calls) >= 1
+    assert final.status != GoalStatus.COMPLETED
+    assert tasks and all(t.status == TaskStatus.FAILED for t in tasks)
+    leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, (qname, qval, frag))
+    assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
 
 
 # ===========================================================================

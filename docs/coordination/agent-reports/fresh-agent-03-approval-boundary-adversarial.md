@@ -1,5 +1,7 @@
 # Fresh-03 — Approval-boundary adversarial validation (Issue #77 §4)
 
+> **LATEST (Round 5 / Issue #78 Phase A):** see [`fresh-agent-03-round5-phase-a-triage.md`](./fresh-agent-03-round5-phase-a-triage.md) — 41-case gate on frozen `5c505a41` (**16 PASS / 25 FAIL**), peer reconciliations (Agents 18/22/19/14/6, Fresh-11/12), minimal acceptance criteria, and unfrozen Phase-B feedback on Agent 6's `3fd5c037`. Phase C (new candidate SHA): **NOT RUN — none designated**. Verdict: **HOLD / NOT READY**.
+>
 > **ROUND-3 ADDENDUM PRESENT (2026-12-06, §12 below) — SUPERSEDES THE "NO CANONICAL REF" BLOCKER IN §§0–11.**
 > Sections 0–11 are preserved as the Round-2 historical record (validated before a canonical remote ref existed; report commit `bb9d3401811b5df1c7e9f8f17a174ad223f666ef`).
 > At `2026-12-06T06:07:36Z` Fresh-03 fetched and verified the coordinator's shared validation baseline **`candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2`** (Issue #61 `#7452665606`, Issue #77 `#7452666731`).

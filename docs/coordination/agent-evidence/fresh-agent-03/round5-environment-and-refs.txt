@@ -1,0 +1,36 @@
+# Fresh-03 Round 5 Phase-A environment, live-ref & superset attestation record
+verified_utc: 2026-12-06T10:13:31Z
+
+== Live refs (git ls-remote origin) ==
+6d156c9a017a9abc3ee760bcb8a407562e4fa400	refs/heads/arena/4d945d75-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+
+== CI state on frozen 5c505a41 (REST) ==
+commit statuses: {"state":"pending","total":0}
+check-runs: {"total_count":0}
+actions runs: 0
+
+== Clean venv (recreated from scratch this session; arion NOT installed) ==
+python: Python 3.11.2
+sqlite: 3.40.1
+arion installed in venv site-packages: False (`pip show arion` -> WARNING: Package(s) not found: arion; `find_spec('arion')` from cwd=/tmp -> None; earlier check from repo cwd resolved ./arion via sys.path[0]='')
+pip freeze:
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+venv setup command: python3 -m venv /tmp/fresh03-venv && /tmp/fresh03-venv/bin/python -m pip install --no-cache-dir 'pytest==9.2.0'
+5c505a41 pyproject.toml: dependencies = []; dev = ['pytest>=8.0']; requires-python = '>=3.11'
+
+== Test blob chain ==
+Round 2 (34 cases): b9f3aea75ede490159b919ab1023607a291032c7
+Round 3 (38 cases): 312cccb0ecf49046698537ee0a8cc7b1405dd07d
+Round 5 (41 cases): ed333d7f46a1d1355c27a7d549588a7f22b658d6
+Runner blob: f3ad47db8a2f7389912f0704ea6daf9539c0bf05
+
+== Agent 6 'persistence not reproduced' explanation (5c505a41 sanitize_error_text) ==
+?token=SUPERSECRETTOKEN#frag  -> ?token=<redacted> (initial ...   [keyword regex eats '#frag\'' too]
+?receipt=SUPERSECRETVALUE#frag -> ?receipt=SUPERSECRETVALUE#frag   [verbatim leak]
