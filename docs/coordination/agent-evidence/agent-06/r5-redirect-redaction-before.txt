@@ -1,0 +1,7 @@
+# R5 / Agent 6 — HTTP refusal redaction, BEFORE (frozen 5c505a4, attested tree)
+# date: 2026-12-06T09:59:05Z
+# command: PYTHONPATH=. python3 - <<'PY' ... (snippet in report §3)
+# cwd: /tmp/wt-frozen (git worktree add -f /tmp/wt-frozen 5c505a4)
+tree: /tmp/wt-frozen/arion/__init__.py
+EXC_TEXT: redirect escaped allowed origin: 'https://evil.example.invalid/landing?token=SUPERSECRETTOKEN#frag' (initial 'https://allowed.example.invalid')
+SECRET_IN_EXC: True

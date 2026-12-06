@@ -1,0 +1,20 @@
+
+RESULT: secret_persisted=False leaks=[]
+{
+  "probe": "R5-redirect-redaction",
+  "step_status": "failed",
+  "step_error": "redirect escaped allowed origin: https://evil.example.invalid/landing?[query omitted]#[fragment omitted] (initial 'https://allowed.example.invalid')",
+  "leaks": {
+    "step.error": false,
+    "task.error": false,
+    "durable_events": false,
+    "capability_error_text": false,
+    "observation": false
+  },
+  "leaking_event_kinds": [],
+  "operator_input_event_kinds": [
+    "goal.created",
+    "goal.submitted"
+  ],
+  "capability_error_text_sample": "redirect escaped allowed origin: https://evil.example.invalid/landing?[query omitted]#[fragment omitted] (initial 'https://allowed.example.invalid')"
+}

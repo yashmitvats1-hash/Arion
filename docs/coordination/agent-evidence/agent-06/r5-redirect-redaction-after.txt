@@ -1,0 +1,6 @@
+# R5 / Agent 6 — HTTP refusal redaction, AFTER (this branch, attested tree)
+# date: 2026-12-06T09:59:05Z
+# cwd: /home/user/Arion
+tree: /home/user/Arion/arion/__init__.py
+EXC_TEXT: redirect escaped allowed origin: https://evil.example.invalid/landing?[query omitted]#[fragment omitted] (initial 'https://allowed.example.invalid')
+SECRET_IN_EXC: False

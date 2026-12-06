@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 from arion.capabilities.redirects import current_redirect_authorizer
 from arion.capabilities.registry import ActionSpec, CapabilityError
-from arion.resource_identifiers import present_resource
+from arion.resource_identifiers import present_resource, present_resource_reason
 
 _MAX_REDIRECTS = 5
 _MAX_RETAINED_HEADER_BYTES = 1024
@@ -141,6 +141,19 @@ class FakeTransport:
 # --------------------------------------------------------------------------- #
 
 
+def _safe_url(url: str) -> str:
+    """Presentation of a URL for an error message: origin + path, no query or
+    fragment, bounded (ADR-037 `present_resource`).
+
+    Refusal messages are exceptions: they escape the capability and may be
+    printed by a traceback, written to a diagnostic sink, or shown to an
+    operator BEFORE the engine's redaction pass. A redirect target can carry
+    credentials in its query string, so the text must never embed the exact
+    value (Fresh-03 HIGH finding; Issue #78 Phase B).
+    """
+    return present_resource("url", url).display or "url:[redacted]"
+
+
 def _origin_of(url: str) -> str | None:
     """Normalized origin 'scheme://host[:port]' (default ports dropped), or
     None when the URL is not a valid http(s) URL."""
@@ -241,14 +254,17 @@ class HttpGetCapability:
             except CapabilityError:
                 raise
             except Exception as exc:
-                raise CapabilityError(f"http get failed: {exc}") from exc
+                raise CapabilityError(
+                    present_resource_reason(f"http get failed: {exc}", "url", current)
+                ) from exc
             location = (resp.headers or {}).get("location")
             if resp.status in (301, 302, 303, 307, 308) and location:
                 target = urljoin(current, location)
                 self._validate_url(target)
                 if not self._redirect_allowed(initial_origin, target):
                     raise CapabilityError(
-                        f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"
+                        "redirect escaped allowed origin: "
+                        f"{_safe_url(target)} (initial {initial_origin!r})"
                     )
                 # F08: the capability's own containment is NOT the policy.
                 # Every hop must also satisfy the authorization layer's 'url'
@@ -257,13 +273,14 @@ class HttpGetCapability:
                 if authorizer is not None and not authorizer(url, target):
                     raise CapabilityError(
                         "redirect target rejected by the policy url boundary: "
-                        f"{target!r} (initial {initial_origin!r})"
+                        f"{_safe_url(target)} (initial {initial_origin!r})"
                     )
                 current = target
                 continue
             break
         else:
-            raise CapabilityError(f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}")
+            raise CapabilityError(
+                f"too many redirects (>{_MAX_REDIRECTS}) for {_safe_url(url)}")
 
         if len((resp.body or "").encode("utf-8")) > self.max_bytes:
             raise CapabilityError("response exceeded max_bytes")
@@ -296,7 +313,7 @@ class HttpGetCapability:
         if scheme and scheme not in ("http", "https"):
             raise CapabilityError(f"unsupported scheme {scheme!r} (http/https only)")
         if _origin_of(url) is None:
-            raise CapabilityError(f"malformed URL: {url!r}")
+            raise CapabilityError(f"malformed URL: {_safe_url(url)}")
 
     def _redirect_allowed(self, initial_origin: str | None, target: str) -> bool:
         target_origin = _origin_of(target)

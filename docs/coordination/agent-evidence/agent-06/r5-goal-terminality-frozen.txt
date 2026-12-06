@@ -1,0 +1,111 @@
+
+RESULT: tasks_created=2 terminal_goal=True unbounded_task_growth=False goal_active_at_end=False defect=False
+{
+  "probe": "R5-goal-terminality",
+  "policy": "allowed_scopes = {} (everything denied)",
+  "goal": "goal_d802f8124fd1",
+  "calls": [
+    {
+      "call": 0,
+      "returned_status": "active",
+      "durable_status": "active",
+      "blockers": [],
+      "tasks_created": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "failed"
+        ]
+      ]
+    },
+    {
+      "call": 1,
+      "returned_status": "blocked",
+      "durable_status": "blocked",
+      "blockers": [
+        "work_skipped"
+      ],
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "call": 2,
+      "returned_status": "blocked",
+      "durable_status": "blocked",
+      "blockers": [
+        "work_skipped"
+      ],
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "call": 3,
+      "returned_status": "blocked",
+      "durable_status": "blocked",
+      "blockers": [
+        "work_skipped"
+      ],
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "skipped"
+        ]
+      ]
+    },
+    {
+      "call": 4,
+      "returned_status": "blocked",
+      "durable_status": "blocked",
+      "blockers": [
+        "work_skipped"
+      ],
+      "tasks_created": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "skipped"
+        ]
+      ]
+    }
+  ],
+  "denial_events": [
+    "permission.denied"
+  ]
+}
