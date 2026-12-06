@@ -89,8 +89,8 @@
 
 **This submission:** report file committed on `arena/5cbf3b71-arion`; report-only PR opened against `coordination/30-agent-work-orders-2026-12-05`; Issue #64 comment attempted (result recorded below).
 
-- Report commit SHA: (filled after push — see PR description)
-- Issue #64 comment result: (filled after attempt — see PR description)
+- Report commit SHA: `1d15ff41fd83332a1dbde7dce4becb8cb2322954` (initial report commit; this SHA-field pin is a follow-up docs-only commit — see PR #69 conversation for the final HEAD)
+- Issue #64 comment result: **blocked** — `gh issue comment 64` returned `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (exit code 0 from the wrapper, error text as shown). Per Issue #64 §5 fallback, the complete registry entry is published in the PR #69 conversation instead. Precedent: PR #62 (`gh issue comment 32` → same error) and PR #40 (`HTTP 403: Resource not accessible by integration`).
 
 **What I am NOT authorized to change during onboarding.** I must not modify production code (`arion/**`), shared tests, CI workflows, ADRs, branch protections, or another agent's files/branch. I must not create a new candidate branch, merge anything, force-push, deploy, approve a release, or add unattended autonomy (self-modification, self-replication, permission escalation, unrestricted shell/network, or tools bypassing the capability/authorization system). I must not commit tokens, credentials, private user information, secrets, or database dumps containing personal information.
 
