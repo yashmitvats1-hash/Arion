@@ -9,7 +9,7 @@
 | Tested source SHA | `77dad38ed05e4992a471f86c205a626e96ab81a0` (`main`; re-confirmed by `git ls-remote` at the start of this task) |
 | Also measured (pinned claims, tree-level) | `2036fc3…` (ADR-063 baseline) and `64a7332…` (the corpus's most-cited baseline) |
 | Branch | `arena/f8e60dac-arion` (platform session branch, unchanged, not renamed) |
-| Report commit | `PENDING` — recorded by a docs-only follow-up commit, because a file cannot contain the SHA of the commit that creates it (same convention as the onboarding report) |
+| Report commit | `84531037796cfb3263fea7939f1c7ec0563779bf` (first commit containing this report; a docs-only follow-up commit records this row, since a file cannot contain the SHA of the commit that creates it — the tip therefore differs from it only in this line). No rewrite, no force-push |
 | Evidence | `docs/coordination/agent-evidence/fresh-agent-09/followon-2026-12-06/` (6 files) + `…/claim_ledger.py` (the scanner) |
 | Environment | CPython 3.11.2, pytest 9.2.0, git 2.39.5, 2 vCPU, Debian-based container; interpreter at `/tmp/avenv` (outside the repo) |
 | CI | **none.** `actions/runs.total_count = 0`, `actions/workflows.total_count = 0`, no `.github/` directory. Every number below is local |
