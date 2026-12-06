@@ -1,0 +1,91 @@
+Agent 17 — Round 5 / Issue #78 brief scope check
+Date: 2026-12-06 UTC
+Mode: read-only static source review; no candidate mutation; no pytest.
+
+SOURCE REFS
+main       77dad38ed05e4992a471f86c205a626e96ab81a0
+candidate  5c505a413de867d485a53ad8d66da5bd097cb9c2
+main tree  386db08da5b612c44089e5772030783464f86ba9
+cand tree  5410763bd0b46dab426bc28cceed0862cefd1d25
+remote refs/heads/candidate/reliability-2026-12-05 -> 5c505a413de867d485a53ad8d66da5bd097cb9c2
+PR #62 head -> 5c505a413de867d485a53ad8d66da5bd097cb9c2 (open/draft)
+
+ENVIRONMENT
+Linux 6.1.158+ x86_64
+Git version 2.39.5
+Python 3.11.2
+No Arion runtime launched; no test runner invoked.
+
+COMMAND/RESULT RECORD
+1) git ls-remote origin refs/heads/candidate/reliability-2026-12-05
+   exit 0; exact frozen SHA returned above.
+
+2) git diff --numstat 77dad38ed05e4992a471f86c205a626e96ab81a0 5c505a413de867d485a53ad8d66da5bd097cb9c2 -- arion
+   exit 0; 31 changed paths; 6,325 additions; 318 deletions.
+
+3) New production modules relative to main (all observed at frozen candidate SHA):
+   arion/capabilities/dirfs.py
+   arion/capabilities/redirects.py
+   arion/intelligence/goal_coverage.py
+   arion/memory/promotion.py
+   arion/state/intents.py
+   arion/state/outcomes.py
+   Existing-path consumers checked with `git grep`:
+     dirfs <- capabilities/append.py, filesystem.py (and related existing FS paths)
+     redirects <- capabilities/http.py, orchestration/engine.py
+     goal_coverage <- intelligence/model_planner.py
+     memory.promotion <- cognition/deriver.py, memory/guidance.py, memory/lifecycle.py, memory/reflector.py
+     state.intents <- orchestration/engine.py, state/store.py
+     state.outcomes <- orchestration/engine.py, memory/lifecycle.py, state/models.py
+   These modules are internal helpers/contracts in the checked call graph; none is registered as a new capability.
+
+4) Reproducible scanner:
+   `python3 docs/coordination/agent-evidence/agent-17/probe_round5_scope.py > docs/coordination/agent-evidence/agent-17/round5-scope-probe.json`
+   exit 0. Script and complete JSON output are committed beside this file. It reads Git
+   blobs only; it does not import or execute Arion.
+
+   Read-only source inventory of capability class names and ActionSpec action names, parsed from Git blobs at main and candidate:
+   main:      {'filesystem.append': ['append'], 'filesystem.read': ['list', 'read'],
+              'git.log': ['branches', 'log'], 'http.get': ['get'],
+              'filesystem.search': ['search'], 'filesystem.write': ['write']}
+   candidate: {'filesystem.append': ['append'], 'filesystem.read': ['list', 'read'],
+              'git.log': ['branches', 'log'], 'http.get': ['get'],
+              'filesystem.search': ['search'], 'filesystem.write': ['write']}
+   identical: True; 6 capabilities / 8 actions.
+
+5) `git diff --quiet <main> <candidate> -- <path>` individually for:
+   arion/bootstrap.py
+   arion/orchestration/authz.py
+   arion/interfaces/approval_api.py
+   arion/interfaces/api_authz.py
+   arion/notifications
+   All exit 0 (unchanged).
+   Candidate bootstrap excerpt: default allowed_scopes={"filesystem:read", "git:read"};
+   boundaries={"filesystem:path": RelativePathBoundary()}; no default URL boundary.
+
+6) Read-only Python AST scan of all production Python blobs under arion/ at candidate:
+   78 Python files; 0 syntax parse errors; 0 direct constructs in scanner set:
+   imports from subprocess; direct calls subprocess.run/Popen/call/check_call/check_output,
+   os.system/os.popen, eval/exec/Popen; shell=True.
+   Exit 0. This is a limited direct-syntax scan, not proof against aliased/dynamic behavior.
+
+7) `git show 5c505a413de867d485a53ad8d66da5bd097cb9c2:CONTINUOUS_LEARNING_DESIGN.md`
+   lines 77–109 and whole document title; exit 0. The file is added relative to main,
+   is design-only, describes a future curiosity research track, and explicitly lists
+   no operational curiosity, no production autonomy, no new capabilities/widened reach,
+   no self-modification, and no unattended external actions as boundaries.
+
+TEST ACCOUNTING
+pytest/full suite: NOT RUN.
+Collected/pass/fail/skip/xfail: N/A.
+Exact pytest node IDs: N/A.
+Behavioral positive/negative controls: NOT RUN. Main-vs-candidate capability inventory
+is a static comparison control only.
+
+SCOPE RESULT
+No production capability/permission or direct process-execution expansion detected in the
+reviewed surfaces. Six internal modules and a large engine diff remain a scope/necessity
+review item; this brief assignment did not verify their semantics. The curiosity document
+is explicitly design-only and remains outside Round 5 remediation scope. Overall scope
+verdict: INCONCLUSIVE / no expansion detected in checked surfaces; this is not a release
+PASS and supplies no CI or runtime test evidence.

@@ -36,3 +36,15 @@ Prior-round evidence is preserved unchanged at
 
 Result: `f07_alone_satisfies_f07b = false` — retarget rejection and legacy
 fail-closed are met; operator role display and optional-step coverage are not.
+
+## Round 5 (Issue #78) scope check
+
+| file | what it establishes |
+|---|---|
+| `round5-scope-check-2026-12-06.txt` | frozen candidate/static review evidence, no test execution |
+| `probe_round5_scope.py` | reproducible read-only Git-blob inventory and AST scope scan |
+| `round5-scope-probe.json` | probe output pinned to main `77dad38…` and candidate `5c505a…` |
+| `docs/coordination/agent-reports/agent-17-round5-scope-check-issue78.md` | brief scope report: no expansion detected in checked surfaces; overall scope verdict INCONCLUSIVE |
+
+The frozen candidate remains a validation baseline, not a release approval. No production
+code or candidate ref was changed; CI and behavioral gates were NOT RUN by this scope review.
