@@ -152,10 +152,10 @@ Each criterion is minimal, testable, and scoped to reliability only. **None of t
 
 | Artifact | SHA-256 |
 |---|---|
-| `round5-triage-canonical-5c505a4.txt` | — |
-| `pytest-canonical-5c505a4-fresh11-round5-consistency.txt` | — |
-| `pytest-baseline-77dad38-round5-consistency.txt` | — |
+| `round5-triage-canonical-5c505a4.txt` | `9e6d7b0977c5d352f70bceadd77875b48ef3c5374752cf5a7baf32f117e6cfad` |
+| `pytest-canonical-5c505a4-fresh11-round5-consistency.txt` | `77231cb7c135b901f1b7407f179867bbf56e2243f35881798bd3ccdace3faf14` |
+| `pytest-baseline-77dad38-round5-consistency.txt` | `86ec08da5e6c709e9c6a8439279fa08b449cc092c30b5aadab90f5cc8cf5deb2` |
+| `test_retry_safety_declaration_audit.py` (18-case version) | `b52ad081bccae239c0864c637fa3d9390ab86477124d9d0e5a44c189246d02e7` |
 | **Tested source** | `5c505a413de867d485a53ad8d66da5bd097cb9c2` (tree `5410763bd0b46dab426bc28cceed0862cefd1d25`) |
-| **Evidence commit** | pinned in the follow-up commit on this branch; all later commits are docs-only |
+| **Evidence commit (stable pin for all Phase A results)** | `26df9db369e6f14897f662ef304e3b5e6c62c668` — verify later commits are docs-only with `git diff --stat 26df9db HEAD -- docs/coordination/agent-evidence tests/independent` (empty) |
 
-Hashes for the three new evidence files are recorded in the follow-up pin commit so this file does not have to change again.
