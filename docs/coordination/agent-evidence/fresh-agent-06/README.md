@@ -38,6 +38,10 @@ Scope label: **candidate-specific local evidence only; Phase A (confirm and spec
 candidate SHA existed (Agent 6 reported BLOCKED on 2026-12-06T09:51:29Z). Report:
 `docs/coordination/agent-reports/fresh-agent-06-round5-phase-a-subprocess-lane.md`.
 
+**Report commit:** `9264f14b1c1829016116b9c31d92fa21ac4e84c6` (adds the report and every Round-5 file listed below). This line was added in
+the commit that follows it, so the report's own SHA is the one above. Registry entry: PR #65 comment `7455996033` (direct Issue #78
+comment refused: `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`, exit 1).
+
 | File | What it is |
 |---|---|
 | `round5-reproducer-summary.tsv` | The 20 phase-2 cases re-run from the one-command reproducer: run, label, tree, exit, elapsed, pytest final line. Every phase-2 number reproduces. |
