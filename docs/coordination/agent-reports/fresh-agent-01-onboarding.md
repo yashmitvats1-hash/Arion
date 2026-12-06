@@ -22,7 +22,7 @@
 | `candidate/reliability-2026-12-05` | **does not exist** on `origin` (`git ls-remote` for `candidat*`/`canonical*`/`reliability*` → empty) |
 | GitHub Actions | **0 workflows, 0 runs, 0 `.github/` entries in `main`** (API `actions/runs` and `actions/workflows` → `total_count: 0`) |
 | Report branch | `arena/e7152d99-arion` (session branch, based on `main@77dad38`; the platform fixes the name, per Issue #64 §5) |
-| Report commit | *the tip of `arena/e7152d99-arion`*; a file cannot embed the SHA of the commit that contains it, so the exact tip SHA is recorded in the PR body and the Issue #64 registry comment. The report content was committed once, amended once to carry the pre-amend SHA, and pushed **once** — no published commit was rewritten and no force-push occurred |
+| Report commit | **`d71d42fe21d194f7b37c87608c4a3cf81bddc4d8`** — the commit that first contained this report. Because a file cannot embed the SHA of the commit that contains it, the branch tip is exactly one commit later and differs from `d71d42f` **only in this line**; no published commit was rewritten and no force-push occurred. The exact tip SHA is stated in the PR body and in the Issue #64 / #32 registry comments |
 | Environment | CPython 3.11.2, pytest 9.2.0, git 2.39.5, 2 vCPU, Debian container; `pip install -e ".[dev]"` (editable `arion 0.1.0`) |
 | CI for this report | **none.** Every number below is a local sandbox measurement. |
 
