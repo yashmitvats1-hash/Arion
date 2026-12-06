@@ -1,0 +1,23 @@
+# Fresh-01 — flake isolation attempt (read-only, no repository changes)
+utc=2026-12-06T06:33:56Z
+pin=5c505a413de867d485a53ad8d66da5bd097cb9c2
+worktree=/tmp/cand (detached at the pin), interpreter=/tmp/venv_cand/bin/python (arion NOT installed; import attested)
+
+## hypothesis
+The one failing run of six printed an assertion whose pytest 'where' clause was:
+    where None = Task(id='task_8cd44f81a262', goal_id='goal_9a907239fcf5', description='write a and b', status=RUNNING ...).lock_wait
+The only assertion in the pin's tree that matches that shape is
+  tests/test_concurrency_model.py:722
+    assert task.lock_wait is not None and task.lock_wait["resource"] == "b.txt"
+inside test_crash_mid_flight_restart_resumes_without_duplicate (line 676).
+The failing test's own header was cut by my script (tail -8), so this is a hypothesis, not an identification.
+
+## 25 isolated repetitions of the suspected node
+cmd: for i in $(seq 1 25); do pytest -q tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate; done
+result: 25 runs, 0 failures (each ~0.29 s)
+
+## whole file
+cmd: pytest -q tests/test_concurrency_model.py
+result: exit 0, 17 passed in 4.20 s
+
+conclusion: NOT REPRODUCED in isolation; the observed failure appeared only under a full-suite run.
