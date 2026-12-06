@@ -21,7 +21,7 @@ Comprehension-question index (Issue #64 §6): Q1→§2 · Q2→§3.1 · Q3→§3
 | PRs #57 / #58 / #59 / #38 / #40 / #44 | Agent 22 `df20a7a4…` / Agent 19 `fbf115d3…` / Agent 29 `16a00955…` / Agent 27 (round 2.3/3 retained) / Agent 24 `99d7a35e…` / Agent 21 `a110737e…` — heads as of capture |
 | GitHub Actions | **0 runs, 0 workflows, no `.github/` directory at all.** `actions/runs.total_count = 0`, `actions/workflows.total_count = 0`, `commits/main/check-runs.total_count = 0` |
 | Working branch | `arena/f8e60dac-arion` (platform-assigned session branch, based on `main@77dad38`; Issue #64 §5 says to use it and not rename it) |
-| Report commit | `PENDING-COMMIT-2` — meaning: the first commit that contains this report is recorded here by a **second, docs-only follow-up commit**, because a file cannot contain the SHA of the commit that creates it. No commit was rewritten, no force-push occurred. Both SHAs are stated in the PR body and the registry comment |
+| Report commit | `124a84e8c2dc421f3c93987788c01e3606bf3e74` — the first commit containing this report. A file cannot contain the SHA of the commit that creates it, so this row was completed by a **second, docs-only follow-up commit** (which also adds the issue-comment-attempt evidence); the branch tip is therefore one commit later and differs from `124a84e` only in this row and that file. No commit was rewritten and no force-push occurred; the tip SHA is recorded in the PR conversation |
 | Environment | CPython 3.11.2, pytest 9.2.0, git 2.39.5, 2 vCPU, Debian-based container, interpreter in `/tmp/avenv` (outside the repo) |
 | CI for anything in this report | **none.** Every number below is a local sandbox measurement and is labelled as such |
 

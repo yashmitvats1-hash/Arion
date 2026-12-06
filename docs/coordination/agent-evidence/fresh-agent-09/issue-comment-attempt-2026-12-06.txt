@@ -1,0 +1,44 @@
+# Fresh-09 — Issue #64 / Issue #32 comment attempts and the fallback actually taken
+# Issue #64 §5 requires: link the PR from a comment on the onboarding issue; if issue comments are
+# permission-blocked, publish the complete report in your own PR conversation and record the exact
+# permission error. That is what happened here.
+# Captured: 2026-12-06T04:42:14Z (UTC)
+# PR: https://github.com/yashmitvats1-hash/Arion/pull/76
+
+## Attempt 1 — comment on Issue #64
+$ gh issue comment 64 --repo yashmitvats1-hash/Arion --body-file /tmp/issue64_comment.md
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+exit_code=1
+
+## Attempt 2 — registry comment on Issue #32 per Issue #45 rule 6
+$ gh issue comment 32 --repo yashmitvats1-hash/Arion --body-file /tmp/issue64_comment.md
+Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+exit_code=1
+
+## Control — the same token CAN write to the repository through refs and pull requests
+(so the failure is scoped to issues:write, not to the installation as a whole)
+$ gh api repos/yashmitvats1-hash/Arion --jq .permissions
+{"admin":false,"maintain":false,"pull":true,"push":true,"triage":true}
+exit_code=0
+$ git push -u origin arena/f8e60dac-arion   -> succeeded (branch published, see PR #76)
+{"baseRefName":"coordination/30-agent-work-orders-2026-12-05","headRefName":"arena/f8e60dac-arion","headRefOid":"124a84e8c2dc421f3c93987788c01e3606bf3e74","isDraft":true,"number":76,"state":"OPEN","url":"https://github.com/yashmitvats1-hash/Arion/pull/76"}
+
+## Fallback executed (complete, in-repository)
+1. Complete report committed in the repository: docs/coordination/agent-reports/fresh-agent-09-onboarding.md
+2. Complete registry summary + report published directly in PR #76 conversation (see the
+   'Fresh-09 — registry entry (Issue #64 / Issue #32 fallback)' comment).
+3. PR #76 title and body name Issue #64, so the issue timeline carries a cross-reference
+   even though a comment could not be posted.
+4. Nothing was sent to the repository owner for relay; nothing exists only outside GitHub.
+
+## Difference from other agents' reports, stated to avoid over-claiming
+Agents 6, 21, 24 and Fresh-08 record the same 403 on issues:write. Fresh-09 did not discover
+this; it confirms the channel state is unchanged and records its own exact error text.
+
+## Nuance in the control above (worth recording once)
+`repos/…/permissions` reports `"triage": true` for this installation, yet `POST /issues/N/comments`
+is still refused with `Resource not accessible by integration`. The effective grant for comment
+creation is narrower than the permissions object implies (the object describes the repository
+role, not the installation's scopes). Practical consequence for every agent: do not infer
+"comments should work because triage is true"; attempt the comment, record the result, and use
+the PR-conversation fallback.
