@@ -1,7 +1,7 @@
 # Fresh-12 — Operator-state and approval-lifecycle validation
 
 **Assignment:** Issue #77 §4, lane *Fresh-12 — Operator-state and approval-lifecycle validation* ("can begin immediately: operator-state inventory"; candidate rerun after Agent 1 designates the canonical ref).
-**Status of this report:** read-only inventory on `main` = **baseline / non-canonical** (Issue #77 §3.5). The candidate rerun is **NOT RUN** — no canonical branch exists.
+**Status of this report:** §1–§9 are the read-only inventory on `main` = **baseline / non-canonical** (Issue #77 §3.5). **§10 is the same-SHA rerun on the canonical pin `5c505a413de867d485a53ad8d66da5bd097cb9c2`** and supersedes the earlier "candidate rerun: NOT RUN" status. Both runs are local, neither is CI, and the release state is unchanged (HOLD).
 **Release state:** unchanged by this report (HOLD / NOT READY).
 
 | Field | Value |
@@ -217,3 +217,68 @@ Ordered by cost, all representational, none touching authorization logic:
 - No CLI behaviour was modified; every observation above came from running the product as shipped.
 - No merge, release, deployment, branch creation, force-push, or permission change was performed. No other agent's file was edited.
 - Local pytest results are labelled local everywhere; no count from this report is offered as CI evidence, and no result is attributed to the canonical candidate because none exists.
+
+---
+
+# 10. Candidate addendum — same-SHA rerun on `5c505a413de867d485a53ad8d66da5bd097cb9c2`
+
+The canonical validation ref now exists (Issue #61 coordinator update, Issue #77 coordinator update). This section replaces the earlier "candidate rerun: NOT RUN" status. §1–§9 above remain the `main@77dad38` baseline and are unchanged.
+
+| Field | Value |
+|---|---|
+| Candidate branch / pin | `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2` (verified by `git ls-remote`, not by the message text) |
+| Isolated export | `git worktree add --detach /tmp/candidate-5c505a4 <sha>` — detached HEAD, no branch switched, no candidate file modified |
+| Isolated environment | `python3.11 -m venv /tmp/candvenv` + `pip install -e "/tmp/candidate-5c505a4[dev]"`; pytest 9.2.0 |
+| Overlay | only `tests/independent/fresh-12/test_operator_state_visibility.py`, copied from branch `arena/cf5f5ac2-arion` commit `c923d5cf5f65a19d0d0791500221be2770e4b5e3` (blob `67cfad6063b0c6852d561d87557a06a36b47d81b`) |
+| Import attestation (Issue #77 instruction) | parent `arion.__file__` = `/tmp/candidate-5c505a4/arion/__init__.py`; **child** `arion.__file__` = `/tmp/candidate-5c505a4/arion/__init__.py` |
+| Commands | `pytest … -v -o addopts= -p no:cacheprovider`; `probe_operator_states.py` (real CLI subprocesses) |
+| Result | **10 collected — 4 passed, 6 failed, 0 skipped, 0 xfailed, exit 1** |
+| CI | **none.** Independently re-verified on the pin: `check-runs` → `total_count 0`; commit status → `pending`, 0 contexts; `.github/workflows` → **404** (directory absent). |
+| Evidence | `docs/coordination/agent-evidence/fresh-agent-12/candidate-5c505a4/` (`pytest-…log` with attestation header, probe log, JSON fact sheet) |
+
+## 10.1 Lineage checks I reproduced (and one caution)
+
+| Claim in the coordinator update | My measurement | Verdict |
+|---|---|---|
+| Branch exists at `5c505a4…` | `git ls-remote` → `refs/heads/candidate/reliability-2026-12-05 = 5c505a4…` | **Confirmed** |
+| 61 commits ahead of `main`, 0 behind | GitHub compare API `main...5c505a4` → `ahead_by 61, behind_by 0`; merge-base = `77dad38…` | **Confirmed** |
+| 13 commits after `d03f4b02` | compare API `d03f4b0...5c505a4` → `ahead_by 13, behind_by 0` | **Confirmed** |
+| No `arion/**` production change in the last increment | `git diff --name-only e0905fd..5c505a4 -- arion/` → empty | **Confirmed** |
+| Tree identity of the canonical base | `d03f4b0^{tree}` = `22121b00…` (matches Agent 21's reported tree); candidate tree = `5410763b…` | Confirmed as reported |
+
+**Caution for other validators:** "ahead by N" is tool-dependent and three defensible numbers exist for the same pin — `61` (GitHub compare), `38` (`git rev-list --count --first-parent origin/main..5c505a4`) and `159` (`git rev-list --count origin/main..5c505a4`, which counts every merged side-branch commit). The invariant worth citing is **`behind_by = 0` with merge-base `77dad38…`**, plus an explicit tree object. A bare "N commits ahead" will not reconcile across agents.
+
+## 10.2 Per-node result on the pin, and what changed versus `main`
+
+| Node (`tests/independent/fresh-12/::`) | `main@77dad38` | **candidate@5c505a4** | Finding |
+|---|---|---|---|
+| `test_completed_goal_is_reported_consistently` | PASS | **PASS** | control |
+| `test_awaiting_approval_is_distinguishable` | PASS | **PASS** | control |
+| `test_cancelled_goal_cannot_be_revived_by_a_later_approval` | PASS | **PASS** | control (safety) |
+| `test_in_doubt_recovery_is_visible_to_the_operator` | PASS | **PASS** | control |
+| `test_denied_goal_is_not_reported_active` | FAIL | **FAIL** | F12-01 |
+| `test_goal_show_progress_matches_live_progress` | FAIL | **FAIL** | F12-02 |
+| `test_cancelled_goal_exposes_no_actionable_approval` | FAIL | **FAIL** | F12-03 |
+| `test_terminal_goal_closure_is_distinguishable_from_operator_denial` | FAIL | **FAIL** | F12-04 |
+| `test_cli_engine_can_expire_stale_approvals` | FAIL | **FAIL** | F12-05 |
+| `test_task_list_distinguishes_failure_modes` | FAIL | **FAIL** | F12-07 |
+
+**No Fresh-12 finding is resolved by the candidate.** The candidate's reliability work is visible but does not reach these surfaces:
+
+- The candidate's live progress evidence now carries required/optional semantics — `latest_required_steps: 1`, `latest_unachieved_steps: [0]` on the denied goal. The engine *knows* the required step is unachieved, yet `goals list` still prints `active`, `goals show` still prints `blockers: 0` **and a creation-time snapshot** (`tasks: 0`, `next_action 'continue'`, `reason 'initial_plan'`) while `goals progress` prints `tasks: 1`, `failed: 1`, `replan`. This sharpens F12-01/F12-02: the missing piece is display, not data.
+- `arion/bootstrap.py` on the pin still contains **no** `approval_ttl_seconds` (grep: absent), so F12-05 is unchanged.
+- Cancel-while-awaiting on the pin still yields goal `cancelled` + blocker `approval_pending` + task `awaiting_approval` + approval `pending` + the `approvals approve` hint, and `approve` still exits 1 with `cannot revive a terminal goal` (F12-03/F12-04 unchanged).
+- In-doubt recovery remains the best-behaved state (typed blocker + `required` row), so §6's comparison still holds on the pin.
+
+## 10.3 Against the priorities posted with the pin
+
+My lane sits under **"High — HTTP verification and operator truth" (16, 22, Fresh-12)**. On the pin I have now produced same-SHA operator-truth evidence, which is what that line needs before any claim of operator-facing reliability. Two consequences worth flagging:
+
+1. **The "2,794 passed" full-suite figure cannot speak to these findings.** My module is not in that suite's scope; it is a differently-owned suite. Even if it were, a green count does not encode "the goal displayed `active` while it was denied". This is the same distinction the coordinator drew between suite cleanliness and reliability — I am supplying the concrete instance for the operator-truth lane.
+2. **F12-03 is an approval-lifecycle item that also sits in the Critical approval lane.** Cancelling a goal leaves a pending approval that no command can resolve deliberately. That is worth folding into the Agent 14/19 approval-integrity work at the same SHA rather than waiting for my lane.
+
+## 10.4 Still not verified (unchanged)
+
+- No CI, no check run, no workflow on the pin — verified absent, not assumed.
+- Not run by me: the full suite, the authenticated approval **API** surface, `scheduler watch`/`locks` rendering, and the six semantic-conflict paths (Fresh-10's lane).
+- My 6 FAILs are requirement assertions against a **HOLD** tree. They are not a release verdict; Agent 28 owns that.
