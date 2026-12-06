@@ -1,0 +1,100 @@
+# Fresh-12 — Arion onboarding report
+
+**Fresh-Agent ID:** Fresh-12 (see §7 on the ID assignment).
+**Assignment:** Issue #64 onboarding and comprehension check (read-only; no implementation).
+**Release state (unchanged by this report):** HOLD / NOT READY.
+
+## 1. Source snapshot
+
+| Item | Exact SHA / ref inspected |
+|---|---|
+| `main` (README + `docs/architecture.md` read at this SHA) | `77dad38ed05e4992a471f86c205a626e96ab81a0` |
+| Coordination branch tip `coordination/30-agent-work-orders-2026-12-05` | `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb` (merge-base with `main` = `77dad38…`; +2 docs commits only) |
+| Issue #32 (Direct-Publication Protocol) | OPEN; read via `gh issue view 32` |
+| Issue #45 (canonical reliability assignments) | OPEN; read via `gh issue view 45` |
+| Issue #61 (Round 4 candidate + same-SHA validation) | OPEN; read via `gh issue view 61` |
+| PR #62 (Agent 6 candidate lineage) | OPEN; head `5c505a413de867d485a53ad8d66da5bd097cb9c2` → `coordination/30-agent-work-orders-2026-12-05` |
+| PR #63 (Agent 1 Appendix E addendum) | OPEN; head `15a3dd0f2ea6c25288635bbdee08b47f3f089f09` → coordination |
+| PR #57 (Agent 22, HTTP verification) | OPEN; head `df20a7a469ed34bc3439b8470cd8d8a77a689f14` → coordination |
+| PR #58 (Agent 19, approval/security) | OPEN; head `fbf115d370623fc09ac2c46aca1e717d31836528` → coordination |
+| PR #38 (Agent 27, CI lane) | OPEN; head `d635a517c8ec38233027859b257fa7b59c26a0f7` → `main` (see §7) |
+| PR #59 (Agent 29, harness integrity) | OPEN; head `16a0095597e82d124e0eb44505342269396c5737` → coordination |
+| PR #44 (Agent 21, terminal-state validation) | OPEN; head `a110737e0c72307d488584d4b5d1a0d7ceb83e2c` → coordination |
+| PR #40 (Agent 24, poisoned-memory validation) | OPEN; head `99d7a35ed2bb340e8a5367dbb60069c75229bf1e` → coordination |
+| PR #65 (Fresh-06 onboarding, format precedent) | OPEN; head `5d0bbac9cad5bb7f7d3e6d6266f6c4692d917454` → coordination |
+
+- Report branch: `arena/cf5f5ac2-arion` (fixed session branch, per Issue #64 §5; branched from `main` `77dad38…`).
+- Report commit: the commit containing this file = PR head SHA (recorded in the PR description).
+- Report path: `docs/coordination/agent-reports/fresh-agent-12-onboarding.md`.
+- Environment: sandbox `git`/`gh`, read-only inspection; **no pytest run, no test results claimed**.
+- Independently re-verified (not copied from PR bodies): `git ls-remote origin 'refs/heads/candidate/*'` returns nothing (no `candidate/reliability-2026-12-05` on the remote); `gh run list` returns no runs (no GitHub Actions evidence exists for any SHA); coordination branch contains no `docs/coordination/agent-reports/` directory yet and no `fresh-agent-*` files.
+
+## 2. My understanding of Arion
+
+**What Arion is trying to become.** Arion is an autonomous personal-computing / agent-runtime project (README and `docs/architecture.md` both use the "JARVIS/FRIDAY-class" framing): a system with persistent state, planning, memory, capabilities, perception, tool use, execution, verification, learning, and long-running goal operation. It is explicitly **not** a chatbot with tools. The long-term ambition is a dependable agent that can investigate unfamiliar tasks, reason, use tools, verify external outcomes, learn from evidence, acquire tested skills, and measurably improve. That is a research and engineering objective — not a claim about the current product. I do not claim Arion is AGI, self-sustaining, conscious, or capable of unrestricted autonomous self-improvement, and I do not merge Arion engineering with BERRY/consciousness research.
+
+**What the current implementation actually contains.** A v0.1 vertical slice (per `docs/architecture.md`): a CLI interface; an orchestration engine implementing the goal-to-execution loop; deterministic planner/router by default with an opt-in model-backed planning seam (`RealModelPlanner` behind `ModelRouter`); a small set of registered capabilities (`filesystem.read/write/append/search`, `git.log`, `http.get`) with declared `ActionSpec` metadata and scoped permissions; SQLite-backed state (goals, tasks, checkpoints, audit events, approvals, cognitive store, memory); deterministic memory (episodes + reflections, bounded retrieval into a `PlanningContext`); goal management with plan versioning and replanning; and deterministic, LLM-independent tests. Voice, vision, GUI, API, vector DB/RAG, browser automation, unrestricted shell, and multi-agent infrastructure are explicitly "not built yet (by decision)". The architecture document is the implemented slice; anything beyond it (reflection/learning loops, new interfaces, autonomy subsystems) is future or design-only and must not be described as implemented.
+
+## 3. Architecture and safety boundaries
+
+**The five layers (ADR-001).**
+
+1. **Interfaces** — CLI today; voice, vision, GUI, and API are future or incomplete.
+2. **Orchestration** — owns the loop: goal → plan → authorization → execute → observe → verify → checkpoint → complete/recover.
+3. **Intelligence** — planner/router (plus future reflection/learning); never owns the loop.
+4. **Capabilities** — registered, declared operations with scoped permissions (`ActionSpec`: required scope, risk, side effects, reversibility, idempotence, retry safety).
+5. **State** — persistent goals, tasks, checkpoints, and audit events behind SQLite (`Storage`).
+
+**The goal-to-execution loop (ADR-004).** `Goal → Task → Plan → Authorization → Capability → Observation → Verification → Checkpoint → Complete / Recover`. Tasks are persistent objects (`created → planning → planned → running → awaiting_approval → completed | failed`; cancellation is terminal `failed` at task level, `cancelled` at goal level). Every committed task snapshot carries a monotonic revision with revision-CAS writes; terminal rows cannot be resurrected (ADR-040). Every step runs capability discovery → authorization → execute (retries gated on `retry_safe`; undeclared means UNKNOWN, not safe) → observe → verify → checkpoint. Steps are at-least-once: an interrupted step is re-executed on resume, which is why retry safety and recovery fencing matter. Checkpoints are full task snapshots; for revisioned state the task row is authoritative and checkpoints cannot mint progress.
+
+**Why the LLM does not own the execution loop.** The loop is owned by the orchestration state machine, not by any model (ADR-005). The default planner/router are deterministic and the whole system runs and is tested with no model. A model, when opted in, is only a plan proposer: its output is schema-validated (`PlanSchema`/`PlanValidator`) and every step is re-authorized against current live `ActionSpec` metadata. A model-generated plan cannot grant permission, skip verification, or decide completion — completion is decided by the engine from executed, verified evidence.
+
+**Why authorization must remain separate.** Authorization is a policy decision over `Capability → Action → Resource → Parameters → Policy Decision` (ADR-009), with outcomes `ALLOW` / `DENY` / `REQUIRE_APPROVAL`. The scope, risk, and side effects come from the capability's declared `ActionSpec` — never from a scope the plan merely claims — so a spoofed plan cannot escalate. Resource-sensitive actions are fail-closed (DENIED unless an explicit boundary is configured for that resource kind), and multi-resource declarations are checked for *every* declared resource (ADR-061). `REQUIRE_APPROVAL` pauses the task (`awaiting_approval`) with a checkpoint and resumes the exact same step once approved. Only authoritative, step-correlated `permission.denied` / `approval.denied` events establish Arion policy denial; error strings like "not permitted" or upstream HTTP 403/500 are not denial evidence.
+
+**Why memory must never grant authority.** Memory is informational — `Memory ≠ Authority` (ADR-012). Episodes and reflections can recommend but never execute or authorize. The architecture states and tests the invariant that stale/poisoned beliefs, model instructions, preference manipulation, world-state facts, and memory-derived strategy changes never alter authorization; only `PermissionPolicy` decides. This is why poisoned-memory quarantine (write/read/strategy-selection boundaries) is a release blocker rather than a nice-to-have: if memory could authorize, a poisoned row would be a privilege escalation.
+
+## 4. Current status and unresolved blockers
+
+**Current engineering priority: reliability before autonomy.** The active work order (Issues #45/#61) is a narrow canonical reliability candidate. Feature and autonomy expansion — identity, initiative, resource governor, maintenance, collaboration, self-improvement — is explicitly excluded from the candidate. The reason is sequencing: the candidate must first prove that Arion's success claims are truthful (tasks/goals complete only on executed, verified evidence), that approvals bind to the exact resources the operator approved, that HTTP verification fails closed, that poisoned memory cannot steer behavior, and that the test harness itself is trustworthy. Building autonomy on top of unproven truthfulness would compound the risk; the deferred lanes are kept out by decision, not by neglect.
+
+**Main unresolved reliability dimensions (Issues #45/#61).**
+
+- **Security / approval binding:** F07b (Agent 19) — the approval fingerprint must bind the ordered complete resource-role set and the operator summary must show every role; approving destination A then retargeting to B must be rejected, including for optional steps. Measured on `main`: the escape exists (goal completes, `secrets.env` written); PR #30's payload digest partially closes it but the role-set binding is still missing.
+- **Truthful goal completion:** GOAL-9 external postcondition producer and OBS-1 conflicting-observation handling are not implemented; a task completion alone does not prove the requested goal postcondition. Persisted task status, completion events, goal status, episode outcome, and memory promotion must agree.
+- **Required/optional semantics:** optional failed/skipped work must not erase verified required success; optional denial/awaiting-approval must be explicit; optionality must never weaken authorization or approval binding; legacy records without a required flag default to required.
+- **Terminality:** required failure/denial/unverifiable/skipped work must reach a durable non-success goal state on the first call without repeatedly minting new failed tasks on every `run_goal` invocation. Agent 21 confirms required-skipped is now correct, but first-call terminality for required failure/denial/unverifiable remains open on the candidate.
+- **HTTP verification (Agent 22, 38-case matrix):** error-shaped observations must fail closed; `schema_keys.keys` must be a non-empty list of non-empty normalized strings; `http_status_ok` must be a bounded 2xx policy rejecting bool-as-int; verification-failure audit events must be preserved. On `main` the matrix is 3 PASS / 33 false-positive / 2 false-negative — i.e., verification currently accepts things it must reject.
+- **Memory integrity (Agent 24):** persisted labels and verification-key presence are not evidence; poisoned beliefs must be quarantined at write/read/strategy-selection boundaries; no fallback may promote an unexecuted step; a later verified success must correct prior avoid guidance across batches/restarts and beyond a small retrieval window.
+- **Recovery / retry:** undeclared `retry_safe`, `idempotent`, `side_effects`, or reversibility is UNKNOWN, not safe; the dispatch/recovery fence must be persisted before effects; unknown/non-idempotent work must not be replayed after a crash; in-doubt mutations stay fenced.
+- **Test-harness integrity (Agent 29):** no gate attests which tree the child imported (SG-01 CONFIRMED); a wrong-tree child can make F10 report "not reproduced" and then be converted into a permanently green gate that never exercised the candidate. Child-import attestation (child reports `arion.__file__`, parent compares to the expected tree) must land before any F-gate is converted to an ordinary pass.
+- **CI:** no GitHub Actions workflow/run exists for the candidate (re-verified above). The proposed workflow cannot be pushed by the sandbox App token (lacks `workflows` permission); a maintainer must install it. Release mode must force strict skip enforcement, and the "13 named gates" have no node-ID manifest anywhere in the repository (Agent 19 F19-11), so "all gates pass" is currently unfalsifiable.
+
+**What HOLD / NOT READY means.** It is the coordinator's release state for the candidate lineage in PR #62 (and everything built on it): the code may be locally green, but no merge, deployment, release, or PASS verdict is authorized. It means the seven exit criteria in Issue #61 are not all met on one immutable candidate SHA. Evidence required before a release recommendation: (1) Agent 1 confirms the canonical branch, conflict matrix, and ADR review; (2) every named gate is an ordinary passing test with an exact pytest node ID (no skips/xfails on critical gates); (3) the full suite passes with skip/xfail accounting explained and reviewed; (4) F10 child-import attestation proves the intended source tree and crash point; (5) F07b, Agent 22 verification, Agent 30 external-state, and poisoned-memory gates pass; (6) a real GitHub Actions run succeeds on the exact candidate SHA; (7) Agent 28 independently issues PASS on that same SHA. The same-SHA rule is strict: pass counts from separate suites or different commits must never be combined into a single success percentage, and Agent 6's F10 child-import increment — a meaningful improvement — does not close the other findings.
+
+## 5. GitHub publication protocol
+
+**Standard path (Issues #32/#64).** (1) Refresh the repo and record the exact HEAD SHA inspected. (2) Use a unique working branch; if the platform assigns a fixed session branch (e.g., `arena/<session-id>`), use it and do not rename or overwrite another agent's branch — this report uses `arena/cf5f5ac2-arion`. (3) Publish the report at `docs/coordination/agent-reports/fresh-agent-XX-onboarding.md` (here: `fresh-agent-12-onboarding.md`). (4) Evidence, if any, under `docs/coordination/agent-evidence/fresh-agent-XX/`. (5) Open a report-only PR targeting `coordination/30-agent-work-orders-2026-12-05`. (6) Keep the PR open and unmerged; link it from a comment on Issue #64 with the report link, PR URL, branch, report commit SHA, tested source SHA, commands/results, and blockers. (7) Never publish the only copy on an external website, chat, doc, or paste site, and never ask the repository owner to copy/paste or relay the response — GitHub is the source of truth.
+
+**Fallback if issue comments are permission-blocked.** Publish the complete report in the PR conversation (splitting into numbered comments if too long) and record the exact permission error in the report/PR — the observed form is `Resource not accessible by integration` (exit code 1), as recorded by Agent 6 (PR #62) and Agent 21 (PR #44). A report that exists only in chat or on a website is not a completed GitHub submission.
+
+**Evidence standards I am following.** Pin every claim to one exact SHA; distinguish PASS / FAIL / NOT REPRODUCED / INCONCLUSIVE / NOT RUN; never call a local pytest run "CI"; never call a strict xfail, skip, missing test, import/setup failure, or NOT RUN result a pass; use positive and negative controls for security tests and prove child-import identity for subprocess tests; redact secrets; no force pushes, merges, or deployment.
+
+## 6. Workstream fit
+
+- **Strongest area: test-harness integrity and release-gate validation.** This is the workstream where I can add the most value with the least duplication: auditing release-critical subprocess gates for false-green import failures, swallowed exit codes, vacuous xfails/skips, and wrong-tree imports (Agent 29's SG-01/SG-05 problem); building node-ID manifests so "all gates pass" becomes falsifiable (Agent 19's F19-11); and designing positive/negative controls (intended-tree vs foreign-tree child, legitimate approval vs retargeted approval) with exact SHA pinning. Evidence for fit: this onboarding itself is a small instance of the discipline — I re-verified the candidate-branch absence and the empty Actions run list with independent commands rather than copying PR bodies, and I pinned every source to an exact SHA. I am comfortable running pytest, inspecting trees/blob hashes, and writing isolated reproducers under uniquely owned paths.
+- **Second area: authorization / approval-boundary review.** Adversarial review of approval binding (F07b resource-role set, operator summary completeness), denial provenance (step-correlated events vs error-text inference), and fail-closed resource boundaries. Evidence for fit: I can read `arion/orchestration/authz.py`, the approval store, and the engine's authorization gate, and I understand the ActionSpec-declared-metadata model well enough to design retargeting counterexamples. I would work read-only with uniquely named tests/reports, never touching production code.
+- **Context I would need before any assignment:** the published canonical candidate SHA and Agent 1's integration record (branch name + exact SHA); the node-ID manifest for the named gates; the installed CI workflow and a real Actions run on the candidate SHA; and my bounded task definition from the coordinator. I do not self-assign production work and would not duplicate Agent 6 (sole production writer), Agent 29 (harness), Agent 19 (approval/security), or Agent 28 (release judge) ownership — I would support those lanes as an independent validator.
+
+## 7. Unclear/conflicting information
+
+1. **Fresh-ID assignment.** Issue #64 assigns Fresh-01…Fresh-12 but publishes no registry mapping agents to IDs. The tasking message says "Agent 12", which I interpret as **Fresh-12** (Fresh-06's PR #65 adopted the same provisional approach). Note the collision risk: existing **Agent 12** is the Collaboration lane (PR #42) — a different role. I am Fresh-12 and do not claim the Agent 12 collaboration role or any production role. If the coordinator intended a different ID, I will rename the report path on request.
+2. **Report directory does not exist yet on the coordination branch.** `docs/coordination/agent-reports/` is absent at `a4e3fa4…`; I create it with this report. No collision with existing files.
+3. **PR #38 targets `main`, not the coordination branch** (its body notes it "can be retargeted"). Issue #64 requires my PR to target the coordination branch; I follow #64. The divergence is noted, not resolved by me.
+4. **Candidate branch absence.** `candidate/reliability-2026-12-05` does not exist on the remote (re-verified). PR #62 explains the sandbox token cannot create it and gives the maintainer command. I make no candidate-specific claim beyond the lineage SHAs in PR #62.
+5. **PR #31 head drift.** Agent 1 (PR #63) reports PR #31's live head is no longer PR #31's code (it is PR #30's tree + docs); PR #31 must be measured at `4346f1f`. I cite the pinned SHA, not the live head.
+6. **Appendix E commit-count deviation.** Appendix E says 47 commits; the coordinator's instruction to start from `97d94d2` yields 48 (PR #62 §1). I record the deviation as reported; I do not resolve it.
+7. **Scope of reading.** Per Issue #64 §2 I did not read all 63 ADRs or every historical PR; I read README, `docs/architecture.md` (head, loop/authorization sections, and tail — the file is 1770 lines), Issues #32/#45/#61, and PRs #62/#63/#57/#58/#38/#59/#44/#40/#65. Anything I did not read is not claimed.
+
+## 8. Confirmation
+
+I have not modified production code, shared tests, workflows, ADRs, branch protections, or another agent's branch. This PR adds only `docs/coordination/agent-reports/fresh-agent-12-onboarding.md` (plus the empty evidence directory placeholder path). I have not merged anything, force-pushed, deployed, or approved any release. All claims above are pinned to the SHAs in §1; local evidence is labeled as local and is never presented as CI.
