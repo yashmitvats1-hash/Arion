@@ -1,0 +1,65 @@
+# Fresh-09 follow-on — C-11: do the commit ids cited in README/docs resolve?
+# Captured: 2026-12-06T05:18:19Z (UTC)
+# Source tree: main@77dad38; tokens extracted from README.md + docs/**/*.md (docs/coordination excluded)
+# Extraction rule: hex tokens of length 7-40 containing at least one digit, on a line that also
+#   contains a pin word (at|commit|HEAD|SHA|head|base|tree|merge|checkout|pinned|ref).
+#   28 unique tokens. Tokens NOT on a pin line were not tested and are not claimed either way.
+# Method: one API call per token. This needs the network, so it is out of band from the offline tool.
+#   $ gh api "repos/yashmitvats1-hash/Arion/commits/<token>"
+
+## Result table (token | API result | first citing site)
+019fe578                                 NOT-A-COMMIT(422)  docs/adr/ADR-014-cognitive-state-world-model.md:102
+01a00a1d                                 NOT-A-COMMIT(422)  docs/adr/ADR-014-cognitive-state-world-model.md:101
+01a03c0e                                 NOT-A-COMMIT(422)  docs/phase-transition-audit-2026-08-29.md:42
+01a04d3d                                 NOT-A-COMMIT(422)  docs/m0-completion-report-2026-08-29.md:4
+01a09aaa                                 NOT-A-COMMIT(422)  docs/adr/ADR-063-approval-and-lock-identity-projections.md:5
+0c0f020                                  REACHABLE          docs/adr/ADR-009-resource-aware-authorization.md:3
+0c3188e                                  REACHABLE          docs/adr/ADR-014-cognitive-state-world-model.md:101
+2036fc3                                  REACHABLE          docs/adr/ADR-063-approval-and-lock-identity-projections.md:5
+27a144b                                  REACHABLE          docs/adr/ADR-062-capability-declaration-contract.md:5
+38c4574                                  REACHABLE          docs/adr/ADR-062-capability-declaration-contract.md:6
+39f4c3c                                  REACHABLE          docs/adr/ADR-054-plan-version-fenced-goal-completion.md:26
+3a1ee3f                                  REACHABLE          docs/adr/ADR-055-plan-version-fenced-goal-failure.md:27
+3be777e                                  REACHABLE          docs/adr/ADR-063-approval-and-lock-identity-projections.md:5
+4404b79                                  REACHABLE          docs/adr/ADR-041-persistence-crash-consistency.md:13
+4e2ab87                                  REACHABLE          docs/adr/ADR-053-latest-plan-coordination-authority.md:31
+64a7332                                  REACHABLE          docs/m7-capability-audit-2026-09-05.md:6
+6d8e477                                  NOT-A-COMMIT(422)  docs/m7-capability-audit-2026-09-05.md:10
+6f7e493                                  REACHABLE          docs/phase-transition-audit-2026-08-29.md:45
+6f7e493a7a9c26b31697e42a86bcf9109c8ff5a4 REACHABLE          docs/m0-completion-report-2026-08-29.md:4
+705f856                                  REACHABLE          docs/m9-architecture-sequencing-proposal.md:5
+769f6c0                                  REACHABLE          docs/adr/ADR-016-durable-goal-management.md:261
+7f3fd7f                                  NOT-A-COMMIT(422)  docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:206
+898127b                                  REACHABLE          docs/m7-capability-audit-2026-09-05.md:10
+b30e8aa                                  REACHABLE          docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:25
+bf4ea05                                  REACHABLE          docs/adr/ADR-061-resource-role-declaration-boundary-check.md:86
+e4e2ff0                                  REACHABLE          docs/m5-completion-report-2026-08-30.md:7
+e7cbfe6                                  REACHABLE          docs/adr/ADR-011-structured-intelligence-boundary.md:122
+eb2a235                                  REACHABLE          docs/adr/ADR-015-world-state-and-long-horizon-goals.md:125
+
+reachable: 21 | 28 tested
+
+## Triage of the 7 non-resolving tokens (manual, from the citing lines)
+
+BRANCH IDENTIFIERS, not commits (5) - the token is part of an 'arena/<id>-arion' branch name:
+  019fe578  docs/adr/ADR-014-...:102  "PR #1 OPEN, base `arena/019fe578-arion`"
+  01a00a1d  docs/adr/ADR-014-...:101  "Local HEAD = remote `arena/01a00a1d-arion`"
+  01a03c0e  docs/phase-transition-audit:42 "Merge pull request #9 from .../arena/01a03c0e-arion"
+  01a04d3d  docs/m0-completion-report:4  "(branch `arena/01a04d3d-arion`)"
+  01a09aaa  docs/adr/ADR-063-...:5      "on `arena/01a09aaa-arion`"
+  -> scanner false positives, not documentation defects.
+
+CLAIMED COMMIT PINS THAT DO NOT RESOLVE (2) - these DO matter:
+  6d8e477   docs/m7-capability-audit-2026-09-05.md:10
+            "**Baseline:** `6d8e477` (M6-A.1), one commit ahead of `main` @ `898127b`"
+            -> 898127b resolves; 6d8e477 returns HTTP 422 "No commit found for SHA".
+  7f3fd7f   docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:206
+            "- Read-only baseline at `7f3fd7f`: **1,456 passed, 2 skipped**."
+            -> a COUNT pinned to a SHA that does not resolve in this repository.
+
+## Limits of this check
+- A 422 is reported as returned. I did not test longer/shorter prefixes of the same token, so I
+  cannot distinguish 'object absent from this repository' from 'ambiguous short id'.
+  Neither status makes the cited number re-executable by a reader, which is the property the
+  ledger cares about; the distinction is recorded rather than resolved.
+- Historical numbers were NOT re-measured here; that is C-12.

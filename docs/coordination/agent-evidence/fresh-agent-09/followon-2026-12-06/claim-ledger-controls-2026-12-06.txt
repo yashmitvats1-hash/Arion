@@ -1,0 +1,37 @@
+# Fresh-09 follow-on — positive and negative controls for the claim ledger
+# Captured: 2026-12-06T05:18:09Z (UTC)
+# Purpose: prove the scanner can fail. A checker that only ever reports what it was
+#          written to find is not evidence.
+
+## POSITIVE CONTROL (unmodified tree = main@77dad38 + this branch's docs only)
+$ python claim_ledger.py .   -> exit 0
+These two claims are true at this SHA and the tool says so:
+[PASS          ] C-04  registered capability/action inventory vs the documented counts
+[PASS          ] C-05  DeterministicPlanner emits exactly the 5 documented actions
+[PASS          ] C-06a  security claim, first half: no shell and no subprocess in the core
+[PASS          ] C-07  architecture.md: mutations and http.get are denied by the default policy
+
+## NEGATIVE CONTROL (three defects injected into a throwaway copy, never into the repo)
+$ mkdir /tmp/ctl && tar -C <repo> ... | tar -x -C /tmp/ctl   # copy of README.md docs arion tests scripts pyproject.toml
+$ printf '%s\n' '- Control injection: 9999 passed, 0 skipped, exit 0.' \
+        '- Control injection: see `arion/capabilities/nonexistent.py` and `docs/nope.md`.' \
+        '- Control injection: `arion frobnicate --now`.' >> /tmp/ctl/README.md
+$ python claim_ledger.py /tmp/ctl   -> exit 0
+
+Detected (verbatim rows from the control run):
+    observed: {"apps_with_subcommands": ["approvals", "cognition", "goals", "locks", "memory", "recovery", "scheduler"], "top_level_commands": 14, "unknown_single_word": {"frobnicate": ["README.md:22"], "goal": ["docs/adr/ADR-053-latest-plan-coordination-authority.md:27"]}, "unknown_subcommand": {"approvals resolve": ["docs/adr/058-m6a-authenticated-approval-api.md:8"]}}
+    observed: {"dangling": ["README.md:21 -> arion/capabilities/nonexistent.py", "README.md:21 -> docs/nope.md", "docs/adr/060-m7-verified-outcome-execution.md:427 -> arion/capabilities/move.py", "docs/adr/060-m7-verified-outcome-execution.md:435 -> tests/test_move_capability.py", "docs/adr/ADR-016-durable-goal-management.md:229 -> docs/design.md", "docs/adr/ADR-016-durable-goal-management.md:701 -> docs/tests/demo", "docs/m0-completion-report-2026-08-29.md:30 -> docs/design.md", "docs/m9-architecture-sequencing-proposal.md:233 -> tests/test_model_integration.py", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-009-resource-aware-authorization.md", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-057-model-backed-intelligence-path.md", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-060-m7-verified-outcome-execution.md", "docs/phase-transition-audit-2026-08-29.md:302 -> docs/design.md"], "dangling_count": 12}
+README.md:20 | suite-count | UNPINNED | - Control injection: 9999 passed, 0 skipped, exit 0.
+
+Counters moved as expected:
+  claim-bearing lines : 161 -> 162
+  UNPINNED            : 125 -> 126
+
+The injected CLI form appears in C-03's unknown set:
+"unknown_single_word": {"frobnicate": ["README.md:22"], "goal": ["docs/adr/ADR-053-latest-plan-coordination-authority.md:27"]}
+
+## What the controls do and do not prove
+- They prove the three detectors (numeric claim rows, dangling paths, unknown CLI forms) fire
+  on injected defects, so a PASS from this tool is not vacuous for those detectors.
+- They do NOT prove the triage judgements in the report (planned vs missing artefact, branch
+  identifier vs commit id). Those are manual and stated as such.

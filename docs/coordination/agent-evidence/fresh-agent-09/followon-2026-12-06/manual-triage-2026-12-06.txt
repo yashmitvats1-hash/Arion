@@ -1,0 +1,58 @@
+# Fresh-09 follow-on — manual triage of the scanner's residual rows
+# Captured: 2026-12-06T05:18:48Z (UTC)   Source: main@77dad38
+# The scanner cannot tell a planned artefact from a missing one, or a branch name from a commit
+# id. Every residual row is adjudicated here by reading the citing line. Nothing was edited.
+
+## A. C-03 residual: documented CLI forms that do not exist in the parser (2)
+
+A-1  docs/adr/ADR-053-latest-plan-coordination-authority.md:27
+     claim : "(the documented `arion goal rollback` funnel, ADR-016)"
+     parser: top-level command is `goals` (plural); `arion goals rollback` exists.
+     class : DANGLING CLI FORM  (singular/plural slip; an operator typing it gets a parser error)
+
+A-2  docs/adr/058-m6a-authenticated-approval-api.md:8
+     claim : "the only way to resolve this is by manually polling the SQLite database via a local
+              CLI (`arion approvals resolve`)"
+     parser: `arion approvals` has list | show | approve | deny - no `resolve`.
+     class : DANGLING CLI FORM  (stale instruction in an ADR that introduced the approval API)
+
+## B. C-08 residual: referenced repository paths that do not exist (10 raw -> 4 real)
+
+B-1  docs/adr/060-m7-verified-outcome-execution.md:427  -> arion/capabilities/move.py
+     docs/adr/060-m7-verified-outcome-execution.md:435  -> tests/test_move_capability.py
+     context: a "| File | Change |" table whose rows say "**new** (M7-B)" / "**new**"
+     class  : DANGLING-PLANNED. The ADR describes a change set that is not in this tree;
+              architecture.md itself says filesystem.move is expected in M9-B.3. ADR-060 is
+              nevertheless cited as the source of live verification policy (D4/D5), so a reader
+              cannot tell from the ADR which of its files are real.
+
+B-2  docs/m9-architecture-sequencing-proposal.md:356
+     -> docs/ADR-009-resource-aware-authorization.md
+     -> docs/ADR-057-model-backed-intelligence-path.md
+     -> docs/ADR-060-m7-verified-outcome-execution.md
+     context: the same line correctly writes "docs/adr/ADR-061-..."; the three above omit "adr/".
+     class  : REAL BROKEN REFERENCE (wrong directory prefix; the files exist under docs/adr/)
+
+B-3  docs/m9-architecture-sequencing-proposal.md:233 -> tests/test_model_integration.py
+     context: an "A. Opt-in wiring" plan bullet: "Add `tests/test_model_integration.py` (new)".
+     class  : DANGLING-PROPOSAL. A similarly named file exists (tests/test_m9a_model_integration.py);
+              whether that is the renamed descendant is NOT verified here.
+
+B-4  FALSE POSITIVES (6 of 10) - illustrative paths, not repository references:
+     docs/adr/ADR-016-...:229   "the task hits a RACE (docs/design.md turned binary)"   (demo narrative)
+     docs/adr/ADR-016-...:701   "one commit of docs/tests/demo"                          (prose list)
+     docs/m0-completion-report:30  "fragments (`docs/design.md`) and versions (`v1.2.3`)" (example)
+     docs/phase-transition-audit:302  `"read docs/design.md"` -> `direct`                 (example goal)
+     plus 2 rows removed by the scanner itself (ranges "ADR-001..018", ellipses "docs/adr/057-…")
+
+## C. C-06b residual: the two __import__ sites (2)
+   arion/memory/model_reflector.py:109  __import__("arion.observability.events", fromlist=["AuditEvent"])
+   arion/orchestration/scheduler.py:110 __import__("time").sleep
+   class: LITERAL-IMPORT. Constant module names, no data reaches the call, no eval/exec of a
+          string. Most likely circular-import avoidance. The architecture sentence is literally
+          inaccurate; no execution risk is demonstrated.
+
+## D. Tally
+   C-03: 2 real (A-1, A-2)
+   C-08: 10 raw dangling rows -> 4 real (B-1 x2, B-2 x3, B-3) + 6 false positives
+   C-06b: 2 sites, classed LITERAL-IMPORT (wording defect, not a vulnerability)

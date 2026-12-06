@@ -1,0 +1,67 @@
+# Fresh-09 follow-on — C-12: do PINNED suite counts reproduce at their own tree?
+# Captured: 2026-12-06T05:18:27Z (UTC)
+# Two pinned claims were chosen because they are the most-cited baselines in the corpus.
+# Neither is a candidate measurement. Nothing here says anything about any candidate SHA.
+
+##############################################################################
+# C-12a  claim:  docs/adr/ADR-063-approval-and-lock-identity-projections.md:5
+#   "Suite at `2036fc3`: **2055 collected, 2053 passed, 2 skipped, 0 failed, exit 0.**"
+##############################################################################
+$ gh api repos/yashmitvats1-hash/Arion/tarball/2036fc3 > t.tgz && tar xzf t.tgz
+   (no .git in a tarball; the tree was 'git init'-ed locally so tests that touch .git metadata
+    have something to read. The ORIGINAL commit object is not present, so this is a tree-level
+    reproduction, not a commit-level one.)
+$ /tmp/avenv/bin/pip install -e .            # the tree's own packaging
+$ python -m pytest -o addopts="" -q -p no:cacheprovider -rsxX --tb=no tests
+
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+2053 passed, 2 skipped in 202.30s (0:03:22)
+
+  skipped (verbatim):
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BA
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+
+  OBSERVED: 2055 collected (2053 passed + 2 skipped) / 2053 passed / 2 skipped / 0 failed / exit 0
+  CLAIMED : 2055 collected / 2053 passed / 2 skipped / 0 failed / exit 0
+  VERDICT : PINNED-VERIFIED (exact match, including both skip identifications)
+
+##############################################################################
+# C-12b  claim:  docs/m8-completion-note-2026-09-06.md:20 and
+#                docs/m9-architecture-sequencing-proposal.md:357 (most-cited baseline)
+#   "Full suite at `64a7332`: 1955 collected, 1953 passed, 2 skipped, 0 failed, 0 errors. Exit 0.
+#    Runtime ~205 s."
+##############################################################################
+$ gh api repos/yashmitvats1-hash/Arion/tarball/64a7332 > t.tgz && tar xzf t.tgz && git init . && pip install -e .
+$ python -m pytest -o addopts="" -q -p no:cacheprovider -rsxX --tb=no tests
+
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+1953 passed, 2 skipped in 198.83s (0:03:18)
+
+  skipped (verbatim):
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BA
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+
+  OBSERVED: 1955 collected (1953 passed + 2 skipped) / 1953 passed / 2 skipped / 0 failed / exit 0
+            runtime 198.83 s (claimed ~205 s) on 2 vCPU
+  CLAIMED : 1955 collected / 1953 passed / 2 skipped / 0 failed / 0 errors / exit 0 / ~205 s
+  VERDICT : PINNED-VERIFIED (exact counts; runtime within 3%)
+
+##############################################################################
+# What this pair establishes, and what it does not
+# --------------------------------------------------------------------------
+# ESTABLISHES: when a document pins a count to a commit, the count is reproducible by a third
+#   party months later, in a different interpreter/pytest version (CPython 3.11.2 / pytest 9.2.0
+#   here) and on a re-init'ed tarball. The pinning practice works. That is exactly why the
+#   UNPINNED figures (architecture.md:1704, and the 125 unpinned claim lines) are a defect of
+#   documentation form rather than an unavoidable limitation.
+#   It also means 'PINNED-VERIFIED' is achievable in this repository: the metric is not rigged.
+# DOES NOT ESTABLISH: anything about a candidate SHA (none exists); anything about a claim whose
+#   SHA does not resolve (C-11: 6d8e477, 7f3fd7f); anything about demo counts (not executed);
+#   anything about counts at trees that were never pinned.
+
+# Incidental observation, reported because it is the same defect twice: the false symlink skip
+# ('symlinks not supported on this platform' while os.symlink works) is present at BOTH 2036fc3
+# and 64a7332, i.e. it predates the reliability round by months and has silently removed that
+# containment test from every suite count quoted in this repository.
