@@ -1,0 +1,46 @@
+shared=369 conflicted=11 both_changed=20
+conflicted:
+arion/cognition/deriver.py
+arion/cognition/progress.py
+arion/memory/guidance.py
+arion/memory/lifecycle.py
+arion/memory/reflector.py
+arion/orchestration/engine.py
+scripts/audit_issue18_controls.py
+scripts/audit_issue18_repro.py
+tests/test_issue18_audit_regressions.py
+tests/test_replanning.py
+tests/test_step_skipped.py
+both:
+arion/capabilities/http.py
+arion/cognition/deriver.py
+arion/cognition/progress.py
+arion/memory/guidance.py
+arion/memory/lifecycle.py
+arion/memory/reflector.py
+arion/observability/events.py
+arion/orchestration/engine.py
+arion/state/models.py
+docs/agent_reports/ARENA_ISSUE_18_AUDIT.md
+docs/agent_reports/evidence/issue18-controls.json
+docs/agent_reports/evidence/issue18-final-summary.txt
+docs/agent_reports/evidence/issue18-probes.json
+scripts/audit_issue18_controls.py
+scripts/audit_issue18_repro.py
+tests/test_checkpoint_retention.py
+tests/test_issue18_audit_regressions.py
+tests/test_replanning.py
+tests/test_step_skipped.py
+tests/test_write_authorization.py
+conflict lines:
+CONFLICT (content): Merge conflict in arion/cognition/deriver.py
+CONFLICT (content): Merge conflict in arion/cognition/progress.py
+CONFLICT (content): Merge conflict in arion/memory/guidance.py
+CONFLICT (content): Merge conflict in arion/memory/lifecycle.py
+CONFLICT (content): Merge conflict in arion/memory/reflector.py
+CONFLICT (content): Merge conflict in arion/orchestration/engine.py
+CONFLICT (add/add): Merge conflict in scripts/audit_issue18_controls.py
+CONFLICT (add/add): Merge conflict in scripts/audit_issue18_repro.py
+CONFLICT (add/add): Merge conflict in tests/test_issue18_audit_regressions.py
+CONFLICT (content): Merge conflict in tests/test_replanning.py
+CONFLICT (content): Merge conflict in tests/test_step_skipped.py

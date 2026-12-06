@@ -1,0 +1,42 @@
+Fresh-10 lineage audit — commands (all read-only; no pytest run)
+Environment: sandbox git 2.39.5, gh authenticated; history deepened to 300 for merge-base (shallow clone initially returned rc=1)
+
+$ git rev-parse HEAD
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git ls-remote origin candidate/reliability-2026-12-05
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ gh api repos/yashmitvats1-hash/Arion/actions/runs?per_page=5 --jq .total_count
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git rev-parse <sha>^{tree} / <sha>:arion / <sha>:tests / <sha>:<file>
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git merge-base 77dad38ed05e4992a471f86c205a626e96ab81a0 <sha>
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git rev-list --left-right --count 77dad38...<sha>
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git diff --shortstat <a> <b> -- arion/ tests/
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git diff --name-only <a> <b> -- arion/ tests/
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git merge-tree --write-tree --name-only 97d94d2 4346f1f
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git merge-tree --write-tree --messages 97d94d2 4346f1f
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ git show 1ce8695:<conflicted-file> | grep -c '<<<<<<<'
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+$ gh api repos/yashmitvats1-hash/Arion/pulls/<30|31|54|62|63> --jq .head.sha
+  exit: 0 (except merge-tree conflict case exit 1, which is expected conflict signal; ls-remote empty = absent)
+
+Positive control: candidate_base tree == PR30_pinned tree (22121b00...) — EQUAL, proves tree-identity method works.
+Negative control: PR31_head tree != PR30_pinned tree — DIFFER, proves method detects moving-head drift.
+No pytest executed. All gate verdicts below are git-identity verdicts, not test verdicts.
