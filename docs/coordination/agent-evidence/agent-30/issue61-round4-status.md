@@ -56,3 +56,7 @@ Both runner exits are local acceptance failures by design; they do not indicate 
 ## Next action
 
 When Agent 6 publishes the designated candidate ref, fetch it and record its immutable SHA before testing. Run both standalone runners against a fresh archive of that exact SHA, preserve the full outputs and environment/exit/count metadata, and update PR #52. Do not test PR #31 or another snapshot as a substitute. Keep PR #52 open and unmerged.
+
+## Subsequent Round 5 update
+
+The candidate-absent statement above is historical, from the Issue #61 refresh. Issue #78 subsequently published frozen candidate SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`; Agent 30 has now run the 12-case and A17–A20 standalone suites against that exact archived source. Current per-case findings and claims are in `docs/coordination/agent-reports/agent-30-issue78-candidate-validation.md`, with raw output in `docs/coordination/agent-evidence/agent-30/issue78-candidate-run.txt`.

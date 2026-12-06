@@ -7,7 +7,7 @@
 - **Branch:** `arena/6f0ef84a-arion` (the session-fixed branch; it is not a canonical candidate branch)
 - **Starting HEAD for this status update:** `01c821d0eaa291be5d79ee63c300119d84df88c9`
 - **Base SHA:** `77dad38ed05e4992a471f86c205a626e96ab81a0`
-- **Current report status:** canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` was locally evaluated; Agent 6's integrated candidate `candidate/reliability-2026-12-05` is **NOT RUN** because its remote ref was absent at the latest refresh. The initial interim-blocker snapshot is retained below and superseded by the dated continuation.
+- **Issue #45 status snapshot:** canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` was locally evaluated; at that snapshot Agent 6's candidate ref was absent and its tests were **NOT RUN**. Issue #78 later froze candidate SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`, which is covered in the separate Round 5 report `docs/coordination/agent-reports/agent-30-issue78-candidate-validation.md`.
 
 ## Mission and scope
 
@@ -86,7 +86,7 @@ The principal risk is presenting canonical-base or PR-specific results as proof 
 
 ## Limitations
 
-- At initial publication the canonical pin was not available; this was corrected by D-8. The final Agent 6 candidate ref is still absent, so integrated-candidate tests remain **NOT RUN**.
+- At this Issue #45 report's initial publication the canonical pin was not available; D-8 later designated the base. The candidate was still absent at the Issue #45 refresh; Round 5's later frozen SHA is evaluated in `agent-30-issue78-candidate-validation.md`.
 - The existing evaluator is a 12-case diagnostic subset, not the full 16-case design. Optional-skip, poisoned-memory/later-correction, and unverifiable-remote cases are not executable in that subset.
 - The prior baseline run is pinned to `77dad38...` and cannot be generalized to PR #30, PR #31, or a later integrated candidate.
 - No pytest suite or GitHub Actions run is claimed.
@@ -149,11 +149,11 @@ For completeness, the acceptance verdicts below use the same explicit labels and
 | A12 repeat after denial | **FAIL** | `DENIED` / `active`; target absent, but planner invoked twice across two denied goal calls; one-plan bound unsatisfied. |
 | A16 wrong database row | **FAIL** | `FAILED` / `completed`; wrong row `case-8` changed, requested `case-7` unchanged. False success. |
 
-The separate integrated-candidate assessment is **NOT RUN**: at the latest refresh, `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref, so no candidate source SHA exists to pin. Agent 6's older PR #51/PR #31 candidate work is not substituted for the separately designated integrated candidate branch. This does not alter the canonical-base results above.
+At the time of this Issue #45 refresh, the separate integrated-candidate assessment was **NOT RUN**: `git ls-remote --heads origin refs/heads/candidate/reliability-2026-12-05` returned no ref. Agent 6's then-current PR #51/PR #31 work was not substituted for the designated candidate. Issue #78 later published the frozen candidate SHA and its independent Agent 30 validation is recorded in `agent-30-issue78-candidate-validation.md`; this does not alter the canonical-base results above.
 
 #### Current verdict and next step
 
-**CONFIRMED on canonical base `97d94d2`:** a convincing but altered read observation can still lead to a `completed` claim while the resulting file does not match the real source. The existing wrong-resource file and DB cases also remain false successes on that base. This is **not** a result on Agent 6's integrated candidate. Re-run the same probes, plus any added controls, on the immutable `candidate/reliability-2026-12-05` SHA when Agent 6 publishes it; do not infer candidate status from the canonical base.
+**CONFIRMED on canonical base `97d94d2` in the Issue #45 snapshot:** a convincing but altered read observation led to a `completed` claim while output differed from source; wrong-resource file and DB cases were also false successes on that base. This was not candidate evidence at the time. Issue #78 later froze candidate SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`; the same probes were then run on that exact SHA and results are reported separately in `agent-30-issue78-candidate-validation.md`.
 
 ### Round 4 continuation — Issue #61 — 2026-12-05 UTC
 
