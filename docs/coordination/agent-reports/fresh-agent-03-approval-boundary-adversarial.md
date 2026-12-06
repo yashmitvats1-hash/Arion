@@ -1,6 +1,13 @@
 # Fresh-03 — Approval-boundary adversarial validation (Issue #77 §4)
 
-## 0. Identity, pins and status
+> **ROUND-3 ADDENDUM PRESENT (2026-12-06, §12 below) — SUPERSEDES THE "NO CANONICAL REF" BLOCKER IN §§0–11.**
+> Sections 0–11 are preserved as the Round-2 historical record (validated before a canonical remote ref existed; report commit `bb9d3401811b5df1c7e9f8f17a174ad223f666ef`).
+> At `2026-12-06T06:07:36Z` Fresh-03 fetched and verified the coordinator's shared validation baseline **`candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2`** (Issue #61 `#7452665606`, Issue #77 `#7452666731`).
+> **See §12 for the authoritative Round-3 results on `5c505a41`:** 38-case strict-superset run → **16 PASS / 22 FAIL** (all 34 original node verdicts unchanged: 15 PASS / 19 FAIL, plus 3 new HTTP credential-leak FAILs and 1 HTTP 200-OK control PASS); unmodified shipped control → **171 PASS / 0 FAIL** (14 shipped test files); release state remains **HOLD / NOT READY**. Counts across SHAs and runs are **never pooled**.
+
+---
+
+## 0. Identity, pins and status *(Round 2 — historical record, pre-`5c505a41`)*
 
 | Field | Value |
 | --- | --- |
@@ -282,3 +289,146 @@ Machine-readable companion: `docs/coordination/agent-evidence/fresh-agent-03/app
 ## 11. Production-change statement
 
 **No production code was changed.** This update adds only Fresh-03's own report (`docs/coordination/agent-reports/fresh-agent-03-approval-boundary-adversarial.md`), Fresh-03's own test module (`tests/independent/fresh-03/test_approval_boundary_adversarial.py`), Fresh-03's isolated runner and logs/JSON/JUnit/matrix under `docs/coordination/agent-evidence/fresh-agent-03/`, and an update to Fresh-03's own `submission-record.md`. Zero tracked files outside Fresh-03's namespace were modified; no merges, force-pushes, releases, candidate branches or permission changes were performed.
+
+---
+
+## 12. ROUND-3 ADDENDUM — Canonical validation baseline `5c505a41` (2026-12-06)
+
+**This section supersedes §0 ("Canonical candidate validation: NOT RUN — BLOCKED by missing canonical remote ref"), §9's missing-ref blocker and §10's placeholder re-run plan.** Everything in §§1–8 remains valid as analysis and as the historical non-canonical baseline, but the authoritative candidate numbers are below.
+
+### 12.1 Pins, live-ref verification and CI state
+
+| Field | Round-3 value |
+| --- | --- |
+| Canonical ref | `refs/heads/candidate/reliability-2026-12-05` (PR #62 head; coordinator pin in Issue #61 `#7452665606` & Issue #77 `#7452666731`, `2026-12-06T05:59Z`) |
+| Exact source SHA | **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** |
+| Live-ref fetch timestamp | `2026-12-06T06:07:36Z` (`round3-live-ref-check.txt`) |
+| Commit tree OID | `5410763bd0b46dab426bc28cceed0862cefd1d25` |
+| `arion/` tree OID | `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` (78 files, every blob OID verified vs `git ls-tree -r 5c505a41 -- arion`) |
+| Relationship to Round-2 `8ba63203e23c` | `git diff 8ba63203e23cff5d7526536d614249ae5067d75b..5c505a413de867d485a53ad8d66da5bd097cb9c2` touches **only** `docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md` (+67/−0). `arion/`, `tests/` and `pyproject.toml` are byte-identical. Counts are still reported separately per exact SHA. |
+| Relationship to `main` | `merge-base(77dad38ed05e4992a471f86c205a626e96ab81a0, 5c505a41) = 77dad38ed05e4992a471f86c205a626e96ab81a0`. Local clone is shallow at `77dad38` (graft boundary truncates local `rev-list`; coordinator's full clone reports 61 ahead / 0 behind `main`). |
+| GitHub Actions / checks on `5c505a41` | Actions runs `total_count = 0`; commit statuses `{"state":"pending","total":0}`; check-runs `{"total_count":0}`. **Every result below is LOCAL pytest, pre-CI — NOT GitHub Actions CI.** |
+| Fresh-03 test module (Round 3) | `tests/independent/fresh-03/test_approval_boundary_adversarial.py` — git blob **`312cccb0ecf49046698537ee0a8cc7b1405dd07d`** (38 collected cases). |
+| Strict-superset proof vs Round 2 | AST source-segment comparison of `b9f3aea75ede490159b919ab1023607a291032c7` (34 cases) vs `312cccb0ecf49046698537ee0a8cc7b1405dd07d` (38 cases): **0 original top-level functions/classes changed or removed**; added only `_scan_non_exec_sinks_for_tokens`, `_run_http_scenario`, `test_f03_s07_…`, `test_f03_s08_…`, `test_f03_s09_…`. |
+| Isolated runner | `docs/coordination/agent-evidence/fresh-agent-03/run_isolated_validation.py` — git blob **`f3ad47db8a2f7389912f0704ea6daf9539c0bf05`** (unchanged from Round 2). |
+| Round-3 report commit SHA | Recorded in `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` and the PR #74 Round-3 registry follow-up comment (normal commit, no force-push; a file cannot contain its own commit OID). |
+| Release verdict | **HOLD / NOT READY.** |
+
+### 12.2 Environment, isolation and parent/child import attestation
+
+- **Runtime:** CPython `3.11.2`, pytest `9.2.0`, SQLite `3.40.1`, `Linux-6.1.158+-x86_64-with-glibc2.36` (`/tmp/fresh03-venv/bin/python`).
+- **Isolation:** `git archive 5c505a413de867d485a53ad8d66da5bd097cb9c2 | tar -x -C <tmp>/src`; all 78 exported `arion/` files hashed with `git hash-object` and matched 1:1 against `git ls-tree -r 5c505a41 -- arion` (`arion_blobs_match: true`). For the Fresh-03 run, **only** `tests/independent/fresh-03/test_approval_boundary_adversarial.py` was overlaid. For the shipped-suite control, **zero** files were overlaid.
+- **Hermetic env:** `ARION_LLM_*`, `ARION_WEBHOOK_*`, `OPENAI_*`, `ANTHROPIC_*` stripped; `PYTHONDONTWRITEBYTECODE=1`, `PYTHONPATH=<export>`, `FRESH03_SOURCE_ROOT=<export>`, `FRESH03_SOURCE_SHA=5c505a41…`.
+- **Parent + child import attestation (three layers, all passed):**
+  1. Pre-pytest child probe subprocess (`python -c …`, `cwd=<export>`) asserted `Path(arion.__file__).resolve().is_relative_to(<export>/"arion")` → `/tmp/fresh03-candidate-5c505a41-5c505a413de8-u83xlvk4/src/arion/__init__.py`.
+  2. Inside the pytest child process, the autouse `_assert_source_root` fixture re-asserted `Path(arion.__file__).resolve()` under `FRESH03_SOURCE_ROOT/arion` for **every one of the 38 tests** (any foreign import → hard failure, never a skip).
+  3. `test_f03_s09_…` additionally spawned a `sys.executable -c "import arion…"` grandchild interpreter from inside the running test and asserted its resolved `arion.__file__` equals the parent pytest process's exact exported `arion/__init__.py`.
+
+### 12.3 Exact commands, exit codes and unpooled counts on `5c505a41`
+
+**Run R3-1 — Fresh-03 suite replay then strict superset (isolated export + single-file overlay):**
+
+```bash
+/tmp/fresh03-venv/bin/python docs/coordination/agent-evidence/fresh-agent-03/run_isolated_validation.py \
+  --sha 5c505a413de867d485a53ad8d66da5bd097cb9c2 \
+  --label candidate-5c505a41 \
+  --classification "canonical validation baseline (coordinator pin; LOCAL pytest, pre-CI)"
+# Runner-spawned pytest command (cwd = /tmp/fresh03-candidate-5c505a41-5c505a413de8-u83xlvk4/src):
+/tmp/fresh03-venv/bin/python -m pytest -o addopts= -p no:cacheprovider -ra -v \
+  --junitxml=/home/user/Arion/docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-5c505a413de8.junit.xml \
+  tests/independent/fresh-03/test_approval_boundary_adversarial.py
+```
+
+**Run R3-2 — Unmodified shipped approval/authorization/presentation/F07/F08 suites (pure `5c505a41` archive export, NO Fresh-03 overlay):**
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=<export> FRESH03_SOURCE_ROOT=<export> \
+  /tmp/fresh03-venv/bin/python -m pytest -o addopts= -p no:cacheprovider -ra \
+  --junitxml=docs/coordination/agent-evidence/fresh-agent-03/candidate-5c505a41-shipped-approval-suites.junit.xml \
+  tests/test_f07_approval_payload_binding.py tests/test_fingerprint_hardening.py \
+  tests/test_resource_presentation.py tests/test_approval.py tests/test_approval_queue.py \
+  tests/test_approval_api.py tests/test_approval_expiry.py \
+  tests/test_approval_compatibility_fencing.py tests/test_atomic_approval.py \
+  tests/test_goal_approval.py tests/test_write_authorization.py \
+  tests/test_authz_resource_set.py tests/test_boundary_every_resource.py \
+  tests/test_f08_redirect_policy_boundary.py
+```
+
+| Run (all on `5c505a41`, never pooled with each other or with historical SHAs) | Module / blob | Pytest exit | Collected | Passed | Failed | Errors | Skipped | XFailed | Wall time | Artifacts |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| R3-1a (initial replay) | Fresh-03 34-case `b9f3aea7…` | **1** | 34 | 15 | 19 | 0 | 0 | 0 | 4.558 s | `round3-live-ref-check.txt` §3 |
+| **R3-1b (final Round-3 record)** | Fresh-03 38-case `312cccb0…` | **1** | **38** | **16** | **22** | **0** | **0** | **0** | **5.19 s** pytest / **5.602 s** runner | `approval-boundary-candidate-5c505a41-5c505a413de8.{log,json,junit.xml}` |
+| R3-2 (shipped control) | 14 shipped `tests/test_*.py`, unmodified | **0** | **171** | **171** | **0** | **0** | **0** | **0** | **14.11 s** | `candidate-5c505a41-shipped-approval-suites.{log,junit.xml}` |
+
+All 34 original node IDs produced the **exact same 15 PASS / 19 FAIL verdicts** in R3-1a and R3-1b. R3-1b adds `s07[containment_escape]` FAIL, `s07[policy_boundary_f08]` FAIL, `s08` FAIL and `s09` PASS → 16 PASS / 22 FAIL.
+
+### 12.4 NEW Finding F03-07 — Redirect `CapabilityError` persists URL query names/values and fragments across durable sinks (`s07a`, `s07b`, `s08`)
+
+**Severity: High (credential/secret hygiene on canonical `5c505a41`; Critical Priority #1 lane).**
+**Status: CONFIRMED by 3 independent failing tests + 1 passing positive control (`s09`). Non-duplicative: Fresh-03 owns ADR-037 presentation/secret-hygiene verification here; Agent 6 is sole production writer.**
+
+**Root cause (read-only inspection of `5c505a41`):**
+1. `arion/capabilities/http.py` `_validate_url` (`:291` ff.) rejects URL userinfo, so redirect URLs with `user:pass@` are refused early — **but arbitrary query names/values and fragments are valid URL input**.
+2. Three redirect rejection/abort branches in `HttpGetCapability.execute` raise `CapabilityError` with the **raw exact URL interpolated via `{target!r}` / `{url!r}`** instead of `present_resource("url", …).display`:
+   - `http.py:250-252` — containment escape: `f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"` (`s07a`)
+   - `http.py:258-261` — F08 policy-boundary refusal: `"redirect target rejected by the policy url boundary: " f"{target!r} (initial {initial_origin!r})"` (`s07b`)
+   - `http.py:266` — redirect-limit abort: `f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}"` embedding the **initial** URL (`s08`)
+3. `arion/orchestration/engine.py:5889-5893` catches `CapabilityError` and runs `sanitize_error_text(exc, max_length=500)` **without `secrets=` and without ADR-037 URL presentation**. `sanitize_error_text` (`arion/observability/error_boundary.py:49-54`, `_SENSITIVE_ASSIGNMENT`) only masks a fixed English keyword list (`token`, `secret`, `password`, `api_key`, `bearer`, `sk-…`). ADR-037 explicitly requires that query names, query values and fragments — regardless of parameter name — **never** appear in non-execution sinks.
+4. Retry handling (`engine.py:5900-5907`) emits `step.retrying` with the same unscrubbed `exec_error`, and final task/step failure propagates it to task/step error fields, JSONL `error` / `task.failed` / `capability.executed`, `audit_events.detail`, scheduler work/events, episodic failure memory and reflections.
+
+**Observed on `5c505a41` (all three failing cases `s07a`, `s07b`, `s08`):**
+- Marker query name (`f03s07akey` / `f03s07bkey` / `f03s08key`), marker query value (`F03_S07*_QSECRET`, `F03_S08_QSECRET`) and marker fragment (`F03_S07*_FRAGMENT`, `F03_S08_FRAGMENT`) were all found in:
+  - `jsonl_log` kinds `['capability.executed', 'error', 'step.retrying', 'task.failed']`
+  - `audit_events.detail` (4 rows)
+  - `scheduler_work.error` (1), `scheduler_events.reason` (1), `scheduler_events.detail` (1)
+  - `episodic_memories.failures` (1)
+  - `reflections.what_failed` (1)
+  - `tasks.snapshot` error fields (`task.error` + `step.error`)
+- **Safety controls verified:** in `s07a`/`s07b`, the off-policy/escaped target URL was **never fetched** (`transport.calls == [initial]`); containment and F08 policy blocking do stop the network hop. The defect is **error-text persistence hygiene after refusal**, not redirect bypass.
+- **Positive control (`s09` PASS):** a `200 OK` fetch of `https://allowed.example/ok?f03s09key=F03_S09_QSECRET#F03_S09_FRAGMENT` on the exact same engine/policy pipeline completes (`GoalStatus.COMPLETED`), stores `step.result["url"] == "https://allowed.example/ok?[query omitted]#[fragment omitted]"`, retains the exact URL only in execution `step.params` (ADR-037-compliant), and leaks **zero** query/fragment tokens into any non-execution sink. ADR-037 presentation already works on the success path; only the `CapabilityError` diagnostic path bypasses it.
+- **Shipped-suite gap:** `tests/test_f08_redirect_policy_boundary.py` (14/14 PASS on `5c505a41`) asserts `"policy url boundary" in task.error` and hop non-fetch, but never asserts query/fragment scrubbing in errors, JSONL, audit, scheduler or memory.
+
+**Remediation guidance (for Agent 6 only; Fresh-03 writes zero production code):**
+- Construct redirect `CapabilityError` messages using `present_resource("url", target).display` / `present_resource("url", url).display` (origin + path + `[query omitted]` / `[fragment omitted]`, never raw query or fragment), **or** route URL-bearing `CapabilityError` text through `present_resource_reason` at `engine.py:5893` before `step.error` / `exec_error` reaches any event or durable sink. Prefer scrubbing at **both** the `http.py` raise sites and the engine `CapabilityError` boundary so other callers of `HttpGetCapability` cannot leak raw redirect URLs either. Remediation requires a new immutable candidate SHA and a Fresh-03 re-run.
+
+### 12.5 Status of Round-2 findings F03-01 … F03-06 on `5c505a41`
+
+Because `arion/` at `5c505a41` (`ad5e617d…`) is byte-identical to `8ba63203e23c` and all 34 original tests are unchanged, every Round-2 finding reproduces identically on the canonical candidate:
+
+| Finding | Canonical `5c505a41` node IDs | Verdict on `5c505a41` | Summary |
+| --- | --- | --- | --- |
+| F03-01 | `s04`, `s06` (control `s05` PASS) | **FAIL** | Denied non-primary `fetch="https://USER:PW@allowed.example/x"` persists `USER:PW` in JSONL `permission.checked/denied`, `task.failed`, `audit_events.detail(3)`, scheduler, `episodic_memories.failures` + `.authorization`, `reflections.what_failed`, `tasks.snapshot.error`. Summary also omits redacted non-primary URL. |
+| F03-02 | `v01`, `v02`, `v05` (control `v03` PASS) | **FAIL** | Post-approval weakening of `ActionSpec.default_verification` (`non_empty`+trust + wrong `size=999` executes), withdrawal of `retry_safe`/`idempotent`/`reversible`, and withdrawal of `trusted_verification` all execute under stale approval (`trusted_verification` only demotes post-hoc). |
+| F03-03 | `r01`–`r05`, `r07` (control `r06` PASS) | **FAIL** | With byte-identical `params` + primary, non-primary role reorder, duplicate-value role reorder, param→role promotion (writes `secrets.txt`), role demotion and non-primary kind change all execute under stale approval. `r07` requeues via `params_digest` but the fresh summary omits `source`/`dest`/`audit`. |
+| F03-04 | `s01`, `s02`, `s03` | **FAIL** | Summary renders only primary value + `[:300]`; >300-char summaries silently drop roles; `"ok.txt, dest=safe.txt) (scope=none, risk=low) (" + "A"*195` hides real destination and real `(scope,risk)`. |
+| F03-05 | `v04` | **FAIL** | `user:alice→agent:untrusted` inherits approval granted to `user:alice→agent:trusted` (`actor_chain` unbound). |
+| F03-06 | `o01` PASS, `o02` PASS | **PASS** | `PlanStep.required` exists and is excluded from the fingerprint on `5c505a41` (also passed on `8ba63203`). |
+| Legacy primary-only | `l04`, `l05`, `l06`, `l09` FAIL (`l01,l02,l03,l07,l08` PASS) | **FAIL** | Multi-role primary-only / stripped-`resources` legacy approvals still execute under stale approval (`params_digest` + single-role primary accepted). |
+| **F03-07 (new)** | **`s07a`, `s07b`, `s08` FAIL (`s09` PASS)** | **FAIL** | Redirect `CapabilityError` messages persist raw target/initial query names, values and fragments in step/task errors, JSONL, audit, scheduler, episodic memory and reflections. |
+
+Full 38-row alignment against all four historical SHAs is in `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-matrix.md` (historical 34-case columns vs canonical 38-case column kept strictly separate; `s07`–`s09` shown as `—` on historical columns).
+
+### 12.6 Why 171 green shipped tests do not clear the candidate
+
+Run R3-2 proves `5c505a41` is self-consistent with its own shipped suite (`171 passed in 14.11s`, exit 0) while simultaneously failing 22 of 38 independent adversarial checks on the **same `arion/` tree `ad5e617d…`**. The shipped suites verify primary-resource `params_digest`, single-role fencing, expiry/cancellation and redirect hop containment. They contain **no assertions** for:
+- `ActionSpec` role-list reorder / promotion / demotion / kind mutation when `params` and primary are unchanged (`r01`–`r05`);
+- post-approval `ActionSpec` verification/trust/retry-safety weakening (`v01`, `v02`, `v05`);
+- actor delegation-chain binding (`v04`);
+- multi-role summary completeness, bounded-layout role retention and delimiter spoofing (`s01`–`s03`);
+- non-primary userinfo persistence across denial sinks (`s04`, `s06`);
+- multi-role legacy primary-only rejection (`l04`–`l06`, `l09`);
+- redirect `CapabilityError` query/fragment persistence (`s07a`, `s07b`, `s08`).
+
+### 12.7 Acceptance gate for any remediated candidate SHA
+
+Fresh-03 will re-run `run_isolated_validation.py` against each new immutable SHA published by the coordinator. Release-blocking clearance in Fresh-03's lane requires, on a single immutable SHA:
+1. **38 / 38 PASS, 0 failed, 0 errors, 0 skipped, 0 xfailed, exit 0** on Fresh-03's 38-case module (`312cccb0…` or a documented strict superset with identical existing definitions), with all 78+ `arion/` blob OIDs verified and parent/child import attestation green;
+2. Unmodified PASS of the 14 shipped approval/F07/F08/presentation/boundary test files (currently 171 tests) on the same SHA;
+3. Peer independent gates on the same SHA (Agent 19 `tests/test_agent19_approval_resource_binding.py`, Agent 14 `tests/test_agent14_authz_denial_provenance.py`, plus Critical Priorities #2–#5 gates);
+4. A real GitHub Actions run on that exact SHA (currently 0 workflows/runs exist) and Agent 28's final release decision.
+
+**Until then: HOLD / NOT READY.**
+
+### 12.8 Round-3 production-change statement
+
+**No production code was changed in Round 3.** Changes are confined to Fresh-03's own namespace: four appended test functions/helpers in `tests/independent/fresh-03/test_approval_boundary_adversarial.py` (zero edits to existing definitions), this report's Round-3 banner + §12 addendum, and Fresh-03 evidence files under `docs/coordination/agent-evidence/fresh-agent-03/`. Zero edits to `arion/**`, shipped `tests/**`, `conftest.py`, `.github/**`, `docs/adr/**` or any other agent's files. No merges, force-pushes, candidate-ref moves, releases or permission-change requests were made.

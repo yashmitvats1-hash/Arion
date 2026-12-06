@@ -1065,6 +1065,259 @@ def test_f03_s06_non_primary_url_userinfo_denial_scrubbed(tmp_path):
     )
 
 
+def _scan_non_exec_sinks_for_tokens(
+    db_path: Path, jsonl_path: Path, tokens: tuple[str, ...]
+) -> list[str]:
+    """ADR-037: no query name, query value or fragment may appear in any
+    non-execution sink.  Only `step.params` inside tasks/checkpoints/goal_plans
+    may retain the exact execution identifier; their `error` fields may not."""
+    import sqlite3
+
+    leaks: list[str] = []
+    if jsonl_path.exists():
+        kinds = sorted({
+            json.loads(line).get("kind", "?")
+            for line in jsonl_path.read_text(encoding="utf-8").splitlines()
+            if line.strip() and any(tok in line for tok in tokens)
+        })
+        if kinds:
+            leaks.append(f"jsonl_log{kinds}")
+    conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    try:
+        tables = [
+            r[0]
+            for r in conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table'"
+            ).fetchall()
+        ]
+        for table in tables:
+            if table in ("tasks", "checkpoints", "goal_plans", "sqlite_sequence"):
+                continue
+            cols = [r[1] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()]
+            for col in cols:
+                where = " OR ".join(f"CAST({col} AS TEXT) LIKE ?" for _ in tokens)
+                try:
+                    rows = conn.execute(
+                        f"SELECT COUNT(*) FROM {table} WHERE {where}",
+                        tuple(f"%{t}%" for t in tokens),
+                    ).fetchone()[0]
+                except sqlite3.OperationalError:
+                    continue
+                if rows:
+                    leaks.append(f"{table}.{col}({rows})")
+        for table, col in (
+            ("tasks", "snapshot"),
+            ("checkpoints", "snapshot"),
+            ("goal_plans", "plan_summary"),
+        ):
+            if table not in tables:
+                continue
+            found = False
+            for (snap_json,) in conn.execute(f"SELECT {col} FROM {table}").fetchall():
+                if not snap_json:
+                    continue
+                parsed = json.loads(snap_json)
+                snaps = parsed if isinstance(parsed, list) else [parsed]
+                err_blob = json.dumps([
+                    {
+                        "task_error": s.get("error") if isinstance(s, dict) else None,
+                        "step_errors": [
+                            st.get("error")
+                            for st in (s.get("steps") or [s])
+                            if isinstance(st, dict)
+                        ],
+                    }
+                    for s in snaps
+                ])
+                if any(tok in err_blob for tok in tokens):
+                    found = True
+                    break
+            if found:
+                leaks.append(f"{table}.error_fields")
+    finally:
+        conn.close()
+    return leaks
+
+
+def _run_http_scenario(
+    tmp_path: Path,
+    initial_url: str,
+    routes: dict,
+    *,
+    policy_origins: set[str],
+    capability_origins: set[str],
+):
+    from arion.capabilities.http import FakeTransport, HttpGetCapability
+
+    sandbox = tmp_path / "sandbox"
+    sandbox.mkdir(parents=True, exist_ok=True)
+    jsonl = tmp_path / "http_audit.jsonl"
+    transport = FakeTransport(routes)
+    step = PlanStep(
+        index=0,
+        intent="fetch url",
+        capability="http.get",
+        action="get",
+        scope="http:get",
+        params={"url": initial_url},
+        verification=VerificationPolicy("http_status_ok", {"min": 200, "max": 299}),
+    )
+    planner = _FixedPlanner([step])
+    policy = ResourcePolicy(
+        allowed_scopes={"filesystem:read", "http:get"},
+        boundaries={"url": UrlBoundary(set(policy_origins))},
+        risk_deny={"high"},
+        risk_approve={"medium"},
+    )
+    engine = build_engine(
+        db_path=tmp_path / "http_state.db",
+        sandbox_root=sandbox,
+        jsonl_log=jsonl,
+        planner=planner,
+        router=DeterministicRouter(planner),
+        policy=policy,
+        approval_handler=PendingApprovalHandler(),
+        model_config=OFFLINE,
+    )
+    engine.registry.register(
+        HttpGetCapability(transport=transport, allowed_origins=set(capability_origins))
+    )
+    try:
+        goal = engine.submit_goal("fresh03 http presentation check")
+        final = engine.run_goal(goal.id)
+        tasks = engine.goal_manager.task_history(goal.id)
+    finally:
+        engine.close()
+    return final, tasks, transport, tmp_path / "http_state.db", jsonl
+
+
+@pytest.mark.parametrize(
+    "mode,tag,target",
+    [
+        (
+            "containment_escape",
+            "s07a",
+            "https://evil.example/collect?f03s07akey=F03_S07A_QSECRET#F03_S07A_FRAGMENT",
+        ),
+        (
+            "policy_boundary_f08",
+            "s07b",
+            "https://cdn.example/asset?f03s07bkey=F03_S07B_QSECRET#F03_S07B_FRAGMENT",
+        ),
+    ],
+)
+def test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment(
+    tmp_path, mode, tag, target
+):
+    """Critical (credential leakage, 5c505a41): http.py:251 & :259-260 embed the
+    RAW redirect target URL in CapabilityError; engine.py:5893 applies only
+    sanitize_error_text (no URL presentation).  The refused hop is never
+    fetched (containment holds), but its query name/value and fragment must
+    ALSO never persist in errors, audit/JSONL, scheduler, memory or beliefs."""
+    from arion.capabilities.http import HttpResponse
+
+    allowed = "https://allowed.example"
+    initial = f"{allowed}/start"
+    cap_origins = (
+        {allowed}
+        if mode == "containment_escape"
+        else {allowed, "https://cdn.example", "https://evil.example"}
+    )
+    routes = {initial: HttpResponse(status=302, headers={"location": target}, body="")}
+    final, tasks, transport, db, jsonl = _run_http_scenario(
+        tmp_path, initial, routes,
+        policy_origins={allowed},
+        capability_origins=cap_origins,
+    )
+    # Safety control: the off-policy/escaped redirect target is NEVER fetched.
+    assert target not in transport.calls
+    assert set(transport.calls) == {initial}
+    assert final.status != GoalStatus.COMPLETED
+    assert tasks and all(t.status == TaskStatus.FAILED for t in tasks)
+
+    tokens = (f"f03{tag}key", f"F03_{tag.upper()}_QSECRET", f"F03_{tag.upper()}_FRAGMENT")
+    leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, tokens)
+    assert not leaks, (
+        f"{mode}: refused redirect target query/fragment persisted in non-execution sinks: {leaks}"
+    )
+
+
+def test_f03_s08_http_redirect_loop_error_scrubs_initial_query_and_fragment(tmp_path):
+    """http.py:266 `too many redirects ... for {url!r}` embeds the INITIAL exact
+    URL (including query & fragment) into CapabilityError after 5 same-origin
+    hops; engine.py:5893 never applies ADR-037 presentation to it."""
+    from arion.capabilities.http import HttpResponse
+
+    allowed = "https://allowed.example"
+    initial = f"{allowed}/loop?f03s08key=F03_S08_QSECRET#F03_S08_FRAGMENT"
+    # Relative Location resolves against `current`, which drops the query after
+    # hop 1; the error message nevertheless prints the ORIGINAL `url` verbatim.
+    routes = {
+        initial: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+        f"{allowed}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+    }
+    final, tasks, transport, db, jsonl = _run_http_scenario(
+        tmp_path, initial, routes,
+        policy_origins={allowed},
+        capability_origins={allowed},
+    )
+    assert final.status != GoalStatus.COMPLETED
+    assert tasks and all(t.status == TaskStatus.FAILED for t in tasks)
+    # Non-vacuity: the secret-bearing initial URL really drove >=2 HTTP hops.
+    assert transport.calls[0] == initial and len(transport.calls) >= 2
+    assert tasks[-1].steps[0].params["url"] == initial
+    tokens = ("f03s08key", "F03_S08_QSECRET", "F03_S08_FRAGMENT")
+    leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, tokens)
+    assert not leaks, f"redirect-loop error persisted initial URL query/fragment: {leaks}"
+
+
+def test_f03_s09_http_200_with_query_secret_scrubbed_control(tmp_path):
+    """Positive control (ADR-037): a 200 OK on the SAME pipeline scrubs query
+    name/value and fragment from all non-execution sinks and completes."""
+    from arion.capabilities.http import HttpResponse
+
+    allowed = "https://allowed.example"
+    initial = f"{allowed}/ok?f03s09key=F03_S09_QSECRET#F03_S09_FRAGMENT"
+    routes = {initial: HttpResponse(status=200, body='{"ok": true}')}
+    final, tasks, transport, db, jsonl = _run_http_scenario(
+        tmp_path, initial, routes,
+        policy_origins={allowed},
+        capability_origins={allowed},
+    )
+    # Parent (pytest) + spawned grandchild interpreter import attestation:
+    # both must resolve arion from the isolated FRESH03_SOURCE_ROOT export.
+    import subprocess
+    import sys
+
+    source_root = Path(os.environ["FRESH03_SOURCE_ROOT"]).resolve()
+    assert Path(arion.__file__).resolve().is_relative_to(source_root / "arion")
+    probe = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "import arion, pathlib, sys; p = pathlib.Path(arion.__file__).resolve(); "
+            "root = pathlib.Path(sys.argv[1]).resolve(); "
+            "assert p.is_relative_to(root / 'arion'), f'foreign arion: {p}'; print(p)",
+            str(source_root),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert probe.stdout.strip() == str(Path(arion.__file__).resolve())
+
+    assert final.status == GoalStatus.COMPLETED, f"200 control failed: {final.status}"
+    assert transport.calls == [initial]
+    assert tasks[-1].steps[0].params["url"] == initial
+    assert (
+        tasks[-1].steps[0].result["url"]
+        == f"{allowed}/ok?[query omitted]#[fragment omitted]"
+    )
+    tokens = ("f03s09key", "F03_S09_QSECRET", "F03_S09_FRAGMENT")
+    leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, tokens)
+    assert not leaks, f"200 OK control leaked query/fragment: {leaks}"
+
+
 # ===========================================================================
 # O — Optional-step approval binding
 # ===========================================================================
