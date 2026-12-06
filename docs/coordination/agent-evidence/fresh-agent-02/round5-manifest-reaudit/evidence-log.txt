@@ -91,3 +91,10 @@ $ python docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-a
     --json-out docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/provenance-selfcheck.json
   14 checks: 13 PASS, 1 INCONCLUSIVE (node_ids_present_in_junit: the two PR #38 node IDs
   are intentionally absent from the frozen JUnit), 0 FAIL; exit 0
+
+## 8. Permission error (recorded exactly)
+$ gh issue comment 78 --body-file /tmp/pr72-r5-comment.md
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  (exit 1 from gh; the app identity cannot comment on issues)
+Fallback per Issue #32: the complete registry entry was published in the PR conversation:
+  https://github.com/yashmitvats1-hash/Arion/pull/72#issuecomment-7455638075
