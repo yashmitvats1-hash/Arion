@@ -1,0 +1,78 @@
+# Fresh-07 checker applied to the REAL frozen-SHA pair — 2026-12-06T10:07:51Z — LOCAL, source 5c505a41
+
+## 1. strict allowlist (only the legitimately-skipped live-provider test declared)
+$ check_environment_declaration.py clean-uninstalled-release.json editable-installed-release.json --allow-skip "tests/smoke/**"
+PASS  D1 declaration-complete [clean-uninstalled]
+PASS  D2 counts-reconcile [clean-uninstalled]
+PASS  D3 single-tree [clean-uninstalled]
+PASS  D4 exit-consistency [clean-uninstalled]
+PASS  D5 invocation-hygiene [clean-uninstalled]
+FAIL  D6 skips-xfails-accounted [clean-uninstalled]
+        - skip not allowlisted: tests/test_capabilities.py::test_escape_via_symlink_blocked
+        - skip not allowlisted: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+PASS  D7 attestation [clean-uninstalled]
+PASS  D1 declaration-complete [editable-installed]
+PASS  D2 counts-reconcile [editable-installed]
+PASS  D3 single-tree [editable-installed]
+PASS  D4 exit-consistency [editable-installed]
+PASS  D5 invocation-hygiene [editable-installed]
+FAIL  D6 skips-xfails-accounted [editable-installed]
+        - skip not allowlisted: tests/test_capabilities.py::test_escape_via_symlink_blocked
+        - skip not allowlisted: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+PASS  D7 attestation [editable-installed]
+FAIL  D8 env-invariance
+        - environment-dependent verdict: clean-uninstalled exit 0 vs editable-installed exit 1
+        - environment-dependent failures between clean-uninstalled and editable-installed: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+        - labels are distinct; disagreement is not a labelling artefact
+
+verdict: FAIL (12/15 checks passed)
+  clean-uninstalled: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+  editable-installed: install=editable pythonpath=unset cwd=/tmp/cand -> passed=2793 failed=1 skipped=3 xfailed=0 exit=1
+rc=1
+
+## 2. triage allowlist (all three measured skips declared, to isolate D8)
+PASS  D1 declaration-complete [clean-uninstalled]
+PASS  D2 counts-reconcile [clean-uninstalled]
+PASS  D3 single-tree [clean-uninstalled]
+PASS  D4 exit-consistency [clean-uninstalled]
+PASS  D5 invocation-hygiene [clean-uninstalled]
+PASS  D6 skips-xfails-accounted [clean-uninstalled]
+PASS  D7 attestation [clean-uninstalled]
+PASS  D1 declaration-complete [editable-installed]
+PASS  D2 counts-reconcile [editable-installed]
+PASS  D3 single-tree [editable-installed]
+PASS  D4 exit-consistency [editable-installed]
+PASS  D5 invocation-hygiene [editable-installed]
+PASS  D6 skips-xfails-accounted [editable-installed]
+PASS  D7 attestation [editable-installed]
+FAIL  D8 env-invariance
+        - environment-dependent verdict: clean-uninstalled exit 0 vs editable-installed exit 1
+        - environment-dependent failures between clean-uninstalled and editable-installed: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+        - labels are distinct; disagreement is not a labelling artefact
+
+verdict: FAIL (14/15 checks passed)
+  clean-uninstalled: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+  editable-installed: install=editable pythonpath=unset cwd=/tmp/cand -> passed=2793 failed=1 skipped=3 xfailed=0 exit=1
+rc=1
+
+## 3. POSITIVE control on real data: the issue-18 gate module in both install modes (focused, not a release run)
+PASS  D1 declaration-complete [focused-issue18-clean]
+PASS  D2 counts-reconcile [focused-issue18-clean]
+PASS  D3 single-tree [focused-issue18-clean]
+PASS  D4 exit-consistency [focused-issue18-clean]
+SKIP  D5 invocation-hygiene [focused-issue18-clean]
+PASS  D6 skips-xfails-accounted [focused-issue18-clean]
+PASS  D7 attestation [focused-issue18-clean]
+PASS  D1 declaration-complete [focused-issue18-editable]
+PASS  D2 counts-reconcile [focused-issue18-editable]
+PASS  D3 single-tree [focused-issue18-editable]
+PASS  D4 exit-consistency [focused-issue18-editable]
+SKIP  D5 invocation-hygiene [focused-issue18-editable]
+PASS  D6 skips-xfails-accounted [focused-issue18-editable]
+PASS  D7 attestation [focused-issue18-editable]
+PASS  D8 env-invariance
+
+verdict: PASS (15/15 checks passed)
+  focused-issue18-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=23 failed=0 skipped=1 xfailed=0 exit=0
+  focused-issue18-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=23 failed=0 skipped=1 xfailed=0 exit=0
+rc=0

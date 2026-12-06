@@ -1,0 +1,61 @@
+{
+  "label": "editable-installed",
+  "evidence_class": "local",
+  "mode": "release",
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "report_sha": "7b0d0f1537f6ad21d828269e169815cfdd5bba30",
+  "environment": {
+    "install": "editable",
+    "pythonpath": "unset",
+    "cwd": "/tmp/cand",
+    "sys_path0": "/tmp/cand",
+    "python_version": "3.11.2",
+    "pytest_version": "9.2.0"
+  },
+  "invocation": "env -u PYTHONPATH /tmp/cand-venv/bin/python -m pytest -o addopts=\"\" -q -p no:cacheprovider -rA --junitxml=run.xml",
+  "counts": {
+    "failed": 1,
+    "passed": 2793,
+    "skipped": 3,
+    "xfailed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "deselected": 0,
+    "warnings": 0,
+    "collected": 2797
+  },
+  "summary_line": "1 failed, 2793 passed, 3 skipped in 218.47s (0:03:38)",
+  "exit_code": 1,
+  "arion_file": "/tmp/cand/arion/__init__.py",
+  "child_attestation": true,
+  "failed_nodes": [
+    "tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly"
+  ],
+  "skipped_nodes": [
+    "tests/smoke/test_live_provider.py::test_live_provider_full_path",
+    "tests/test_capabilities.py::test_escape_via_symlink_blocked",
+    "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]"
+  ],
+  "xfailed_nodes": [],
+  "node_id_source": "junit",
+  "counts_source": "junit-totals",
+  "junit_totals": {
+    "tests": 2797,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 3
+  },
+  "counts_conflicts": [],
+  "log_summary_counts": {
+    "failed": 1,
+    "passed": 2793,
+    "skipped": 3,
+    "xfailed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "deselected": 0,
+    "warnings": 0
+  },
+  "log": "r5_installed.log",
+  "junit": "r5_installed.xml"
+}

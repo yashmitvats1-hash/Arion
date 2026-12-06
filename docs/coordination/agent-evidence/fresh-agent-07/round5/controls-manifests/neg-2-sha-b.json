@@ -1,0 +1,45 @@
+{
+  "synthetic": true,
+  "evidence_class": "local",
+  "mode": "release",
+  "source_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "report_sha": "7b0d0f1537f6ad21d828269e169815cfdd5bba30",
+  "environment": {
+    "install": "none",
+    "pythonpath": "unset",
+    "cwd": "/tmp/cand",
+    "sys_path0": "/tmp/cand",
+    "python_version": "3.11.2",
+    "pytest_version": "9.2.0"
+  },
+  "invocation": "env -u PYTHONPATH /tmp/cand-venv/bin/python -m pytest -o addopts=\"\" -q -p no:cacheprovider -rA --junitxml=run.xml",
+  "counts": {
+    "collected": 2797,
+    "passed": 2794,
+    "failed": 0,
+    "skipped": 3,
+    "xfailed": 0,
+    "xpassed": 0,
+    "errors": 0
+  },
+  "exit_code": 0,
+  "arion_file": "/tmp/cand/arion/__init__.py",
+  "child_attestation": true,
+  "failed_nodes": [],
+  "skipped_nodes": [
+    "tests/smoke/test_live_provider.py::test_live_provider_roundtrip",
+    "tests/test_capabilities.py::test_symlink_capability_containment",
+    "tests/test_issue18_audit_regressions.py::test_issue18_enumeration_not_empty"
+  ],
+  "xfailed_nodes": [],
+  "node_id_source": "junit",
+  "counts_source": "junit-totals",
+  "junit_totals": {
+    "tests": 2797,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 3
+  },
+  "counts_conflicts": [],
+  "label": "neg-2-sha-b"
+}

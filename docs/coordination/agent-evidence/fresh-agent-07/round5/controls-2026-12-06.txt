@@ -1,0 +1,184 @@
+# Fresh-07 environment-contract checker controls — 2026-12-06T10:04:12Z — LOCAL, synthetic except where stated
+# runner: Python 3.11.2 ; host Linux 6.1.158+ x86_64
+
+################ control: pos-1
+$ check_environment_declaration.py pos-1-clean.json pos-1-editable.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [pos-1-clean]
+PASS  D2 counts-reconcile [pos-1-clean]
+PASS  D3 single-tree [pos-1-clean]
+PASS  D4 exit-consistency [pos-1-clean]
+PASS  D5 invocation-hygiene [pos-1-clean]
+PASS  D6 skips-xfails-accounted [pos-1-clean]
+PASS  D7 attestation [pos-1-clean]
+PASS  D1 declaration-complete [pos-1-editable]
+PASS  D2 counts-reconcile [pos-1-editable]
+PASS  D3 single-tree [pos-1-editable]
+PASS  D4 exit-consistency [pos-1-editable]
+PASS  D5 invocation-hygiene [pos-1-editable]
+PASS  D6 skips-xfails-accounted [pos-1-editable]
+PASS  D7 attestation [pos-1-editable]
+PASS  D8 env-invariance
+
+verdict: PASS (15/15 checks passed)
+  pos-1-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+  pos-1-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+rc=0
+
+################ control: neg-1
+$ check_environment_declaration.py neg-1-clean.json neg-1-editable.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-1-clean]
+PASS  D2 counts-reconcile [neg-1-clean]
+PASS  D3 single-tree [neg-1-clean]
+PASS  D4 exit-consistency [neg-1-clean]
+PASS  D5 invocation-hygiene [neg-1-clean]
+PASS  D6 skips-xfails-accounted [neg-1-clean]
+PASS  D7 attestation [neg-1-clean]
+PASS  D1 declaration-complete [neg-1-editable]
+PASS  D2 counts-reconcile [neg-1-editable]
+PASS  D3 single-tree [neg-1-editable]
+PASS  D4 exit-consistency [neg-1-editable]
+PASS  D5 invocation-hygiene [neg-1-editable]
+PASS  D6 skips-xfails-accounted [neg-1-editable]
+PASS  D7 attestation [neg-1-editable]
+FAIL  D8 env-invariance
+        - environment-dependent verdict: neg-1-clean exit 0 vs neg-1-editable exit 1
+        - environment-dependent failures between neg-1-clean and neg-1-editable: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+        - labels are distinct; disagreement is not a labelling artefact
+
+verdict: FAIL (14/15 checks passed)
+  neg-1-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+  neg-1-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=2793 failed=1 skipped=3 xfailed=0 exit=1
+rc=1
+
+################ control: neg-2
+$ check_environment_declaration.py neg-2-sha-a.json neg-2-sha-b.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-2-sha-a]
+PASS  D2 counts-reconcile [neg-2-sha-a]
+PASS  D3 single-tree [neg-2-sha-a]
+PASS  D4 exit-consistency [neg-2-sha-a]
+PASS  D5 invocation-hygiene [neg-2-sha-a]
+PASS  D6 skips-xfails-accounted [neg-2-sha-a]
+PASS  D7 attestation [neg-2-sha-a]
+PASS  D1 declaration-complete [neg-2-sha-b]
+PASS  D2 counts-reconcile [neg-2-sha-b]
+PASS  D3 single-tree [neg-2-sha-b]
+PASS  D4 exit-consistency [neg-2-sha-b]
+PASS  D5 invocation-hygiene [neg-2-sha-b]
+PASS  D6 skips-xfails-accounted [neg-2-sha-b]
+PASS  D7 attestation [neg-2-sha-b]
+FAIL  D8 env-invariance
+        - manifests span 2 SHAs ['5c505a413de867d485a53ad8d66da5bd097cb9c2', '77dad38ed05e4992a471f86c205a626e96ab81a0'] — counts must never be pooled
+
+verdict: FAIL (14/15 checks passed)
+  neg-2-sha-a: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+  neg-2-sha-b: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+rc=1
+
+################ control: neg-3
+$ check_environment_declaration.py neg-3-qq.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-3-qq]
+PASS  D2 counts-reconcile [neg-3-qq]
+PASS  D3 single-tree [neg-3-qq]
+PASS  D4 exit-consistency [neg-3-qq]
+FAIL  D5 invocation-hygiene [neg-3-qq]
+        - forbidden flag in pytest args: '-qq'
+        - invocation missing '-rA': must emit the full short summary (counts line included)
+        - invocation missing '--junitxml': must emit node-ID-grade skip/xfail identities
+PASS  D6 skips-xfails-accounted [neg-3-qq]
+PASS  D7 attestation [neg-3-qq]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (7/8 checks passed)
+  neg-3-qq: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=4 xfailed=0 exit=0
+rc=1
+
+################ control: neg-4
+$ check_environment_declaration.py neg-4-exit.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-4-exit]
+PASS  D2 counts-reconcile [neg-4-exit]
+PASS  D3 single-tree [neg-4-exit]
+FAIL  D4 exit-consistency [neg-4-exit]
+        - exit 0 but failed+errors+xpassed=1
+PASS  D5 invocation-hygiene [neg-4-exit]
+PASS  D6 skips-xfails-accounted [neg-4-exit]
+PASS  D7 attestation [neg-4-exit]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (7/8 checks passed)
+  neg-4-exit: install=none pythonpath=unset cwd=/tmp/cand -> passed=2793 failed=1 skipped=3 xfailed=0 exit=0
+rc=1
+
+################ control: neg-5
+$ check_environment_declaration.py neg-5-wrongtree.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-5-wrongtree]
+PASS  D2 counts-reconcile [neg-5-wrongtree]
+FAIL  D3 single-tree [neg-5-wrongtree]
+        - install=none but imported arion is not in the declared tree: /tmp/cand-venv/lib/python3.11/site-packages/arion/__init__.py
+        - install=none but arion resolved from site-packages: /tmp/cand-venv/lib/python3.11/site-packages/arion/__init__.py
+PASS  D4 exit-consistency [neg-5-wrongtree]
+PASS  D5 invocation-hygiene [neg-5-wrongtree]
+PASS  D6 skips-xfails-accounted [neg-5-wrongtree]
+PASS  D7 attestation [neg-5-wrongtree]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (7/8 checks passed)
+  neg-5-wrongtree: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+rc=1
+
+################ control: neg-6
+$ check_environment_declaration.py neg-6-empty.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-6-empty]
+PASS  D2 counts-reconcile [neg-6-empty]
+PASS  D3 single-tree [neg-6-empty]
+FAIL  D4 exit-consistency [neg-6-empty]
+        - exit 4 with no failures — collection/usage error, not a test verdict
+PASS  D5 invocation-hygiene [neg-6-empty]
+PASS  D6 skips-xfails-accounted [neg-6-empty]
+PASS  D7 attestation [neg-6-empty]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (7/8 checks passed)
+  neg-6-empty: install=none pythonpath=unset cwd=/tmp/cand -> passed=0 failed=0 skipped=0 xfailed=0 exit=4
+rc=1
+
+################ control: neg-7
+$ check_environment_declaration.py neg-7-conflict.json  --allow-skip 'tests/**'
+PASS  D1 declaration-complete [neg-7-conflict]
+FAIL  D2 counts-reconcile [neg-7-conflict]
+        - log summary and JUnit disagree: passed: log summary=2790 junit-derived=2794
+PASS  D3 single-tree [neg-7-conflict]
+PASS  D4 exit-consistency [neg-7-conflict]
+PASS  D5 invocation-hygiene [neg-7-conflict]
+PASS  D6 skips-xfails-accounted [neg-7-conflict]
+PASS  D7 attestation [neg-7-conflict]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (7/8 checks passed)
+  neg-7-conflict: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=3 xfailed=0 exit=0
+rc=1
+
+################ control: neg-3 with a narrow skip allowlist (unallowlisted skip must be caught)
+PASS  D1 declaration-complete [neg-3-qq]
+PASS  D2 counts-reconcile [neg-3-qq]
+PASS  D3 single-tree [neg-3-qq]
+PASS  D4 exit-consistency [neg-3-qq]
+FAIL  D5 invocation-hygiene [neg-3-qq]
+        - forbidden flag in pytest args: '-qq'
+        - invocation missing '-rA': must emit the full short summary (counts line included)
+        - invocation missing '--junitxml': must emit node-ID-grade skip/xfail identities
+FAIL  D6 skips-xfails-accounted [neg-3-qq]
+        - skip not allowlisted: tests/test_capabilities.py::test_symlink_capability_containment
+        - skip not allowlisted: tests/test_issue18_audit_regressions.py::test_issue18_enumeration_not_empty
+        - skip not allowlisted: tests/test_new.py::test_new_skip
+PASS  D7 attestation [neg-3-qq]
+SKIP  D8 env-invariance
+        - only 1 manifest(s) supplied
+
+verdict: FAIL (6/8 checks passed)
+  neg-3-qq: install=none pythonpath=unset cwd=/tmp/cand -> passed=2794 failed=0 skipped=4 xfailed=0 exit=0
+rc=1
