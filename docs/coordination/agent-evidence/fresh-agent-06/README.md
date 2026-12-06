@@ -32,6 +32,27 @@ the commit that follows it, so the report's own SHA is the one above.
 | `wholerun-foreign-main-failed-nodeids-candidate-5c505a41.tsv` | All 135 failing / erroring entries of the whole-run wrong-tree control (case I1: 2 failures; case I2c: 131 failures + 2 collection errors) with one-line messages. |
 | `experiment-scripts/` | The helper scripts used for the phase-2 controls: `sitecustomize_children_only.py`, `sitecustomize_all_processes.py`, `probe_splitbrain.py`, `probe_wholerun.py`, `run.sh`, `scan_candidate.py`. **Evidence only** — they live under `docs/`, are not under `tests/`, are not collected by `testpaths = ["tests"]`, and are not the proposed probes. They reference the throwaway layout `/tmp/f6c/`. |
 
+## Round 5 Phase A (Issue #78) — on the same frozen pin `5c505a413de867d485a53ad8d66da5bd097cb9c2`
+
+Scope label: **candidate-specific local evidence only; Phase A (confirm and specify).** No remediation branch and no new
+candidate SHA existed (Agent 6 reported BLOCKED on 2026-12-06T09:51:29Z). Report:
+`docs/coordination/agent-reports/fresh-agent-06-round5-phase-a-subprocess-lane.md`.
+
+| File | What it is |
+|---|---|
+| `round5-reproducer-summary.tsv` | The 20 phase-2 cases re-run from the one-command reproducer: run, label, tree, exit, elapsed, pytest final line. Every phase-2 number reproduces. |
+| `round5-reproducer-c2-failures.tsv` | The 10 node IDs that fail under the children-only wrong-tree control, with messages. |
+| `round5-environment-matrix.md` | Subprocess-lane environment matrix (M0–M6): install modes × working directory, with the import recorder's per-process readings, install evidence and probe output. |
+| `round5-lock-fairness-read-shapes.md` | The four bounded-read shapes (S1–S4) for `tests/test_lock_fairness_subprocess.py`, with stacks, CPU figures and the census of blocking reads of a child's stdout on the pin. |
+| `round5-agent29-gate-crosscheck.md` | Agent 29's eight round-5 gates (PR #59 `bec39592`) run unmodified on the pin and on the pin plus Agent 29's patch; the two gates that pass on the defective pin. |
+| `round5-lineage-recount.txt` | Full-history lineage commands and results (61 / 13 / 9; first-parent 6), with the shallow-clone caveat. |
+| `experiment-scripts/reproduce.sh` | One-command reproducer for the phase-2 cases (export, sabotage copies, pytest, summary). |
+| `experiment-scripts/env_matrix.sh` | Environment-matrix driver: disposable venv, real `pip install` modes, recorder, probe. |
+| `experiment-scripts/lock_read_shapes.sh` | The four lock-fairness shapes on a fresh export; edits only the `wait-write` child in disposable copies. |
+| `experiment-scripts/import_recorder.py` | Measurement hook installed through a `.pth`: records what every process resolved `arion` to; never changes resolution. |
+| `experiment-scripts/probe_report.py` | Prints what each child shape resolves `arion` to. |
+| `experiment-scripts/condense_env_matrix.py` | Condenses a matrix run into `round5-environment-matrix.md`. |
+
 ## Not present by design
 
 No probe/test files were added to `tests/`: the Issue #77 assignment permits uniquely owned probes "where approved", and no approval has
