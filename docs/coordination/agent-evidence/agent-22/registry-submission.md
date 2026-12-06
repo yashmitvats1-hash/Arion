@@ -11,13 +11,13 @@
 - **PR Conversation Submission URLs (Rule 6 / Issue #61):**
   - Issue #45 entry: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106`
   - Issue #61 Round 4 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7436605127`
-  - Issue #78 Round 5 update: __PR57_ROUND5_COMMENT__
-  - Peer coordination (Agent 18 / Fresh-03, PR #74): __PR74_COORD_COMMENT__
+  - Issue #78 Round 5 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7455520031`
+  - Peer coordination (Agent 18 / Fresh-03, PR #74): `https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7455521557`
 - **Report Commit SHAs:**
   - `8ad8db2e2b7a28933f4240872f0f0468d87d1e89` (Initial 30-agent report)
   - `beb7fdea944d921a282d40dfe150c6cf5eb75304` / `7fdb1b95e0a15a7bd3532f150da47b234268ddb1` (Issue #45 report & 4-head matrix)
   - `86024b098bfc56343e56d115140481aea3657aa1` (Issue #61 Round 4 standalone patches, 58-gate ordinary pytest suite & PR #62 candidate validation)
-  - __ROUND5_COMMIT__ (Issue #78 Round 5 frozen-SHA validation, redirect gates & xfail conversion)
+  - `605995ddad2141a25006ebac11c22ffa12eca5bd` (Issue #78 Round 5 frozen-SHA validation, redirect gates & xfail conversion)
 - **Issue Comment Permission Record:**
   - `POST repos/yashmitvats1-hash/Arion/issues/32/comments` -> `HTTP 403: Resource not accessible by integration`
   - `POST repos/yashmitvats1-hash/Arion/issues/45/comments` -> `HTTP 403: Resource not accessible by integration`
