@@ -56,12 +56,27 @@ $ grep -n "fsync\|os.sync\|fdatasync\|flush()" \
 - **`filesystem.write`:** `dirfs.open_staging` (`O_CREAT|O_EXCL|O_NOFOLLOW`, unpredictable name) → `dirfs.write_all` (`os.write` loop) → identity-bound publish via `os.link` (`overwrite=false`) or `os.rename` (`overwrite=true`) through a held parent descriptor (`/proc/self/fd`). **No fsync of staging content before publish. No fsync of parent directory after publish.**
 - **`filesystem.append`:** `os.open` with `O_APPEND|O_NOFOLLOW|O_NONBLOCK` → `dirfs.write_all` (`os.write` loop) → `os.close`. **No `os.fsync(fd)` after append. No directory sync.**
 
-### 3.3 Durability tier (verified by executed tests)
+### 3.3 Durability tier — precise guarantee definitions (verified by executed tests)
 
-| Tier | Claim | How to achieve | Canonical status |
+**Important refinement (Issue #78 §2.11):** the previous version of this report grouped write and append together as "Tier 1 (process-crash safe)" via `O_APPEND` positioning. That **overclaimed append**: `O_APPEND` makes each individual `os.write` call position-atomic, but the candidate's `dirfs.write_all` is a **multi-call loop** that writes **directly to the target** for append. A crash mid-loop leaves a **torn append** in the target. Write is different: it writes to a staging file first, then atomically publishes the name, so the target name is atomic. The two operations must be defined separately.
+
+**Precise guarantees (verified by executed tests in §4 and §4.5):**
+
+| Operation | Per-write guarantee | Whole-operation guarantee (process crash) | Power-loss guarantee |
 |---|---|---|---|
-| **Tier 1** (process-crash safe) | File name and content are consistent after process death | `os.link`/`os.rename` atomic publish; `O_APPEND` positioning | **PASS** (P-DUR-01, P-DUR-01-append) |
-| **Tier 2** (power-loss safe) | Published content and directory entries survive power loss | `fsync` staging before publish; `fsync` parent dir after publish (write); `fsync` after append | **FAIL** (W-DUR-01, W-DUR-02, A-DUR-01) |
+| **write** | Each `os.write` to staging is atomic at the fd | **Target name is atomic** — staging may be partial on crash, but the target is never published partially (target = old or new, never a mix). Verified: WRITE-ATOM-01, WRITE-ATOM-02 **PASS** | **NOT guaranteed** — no fsync of staging content or directory (W-DUR-01, W-DUR-02 **FAIL**) |
+| **append** | Each `os.write` call is **position-atomic** at end-of-file (`O_APPEND`). Verified: APPEND-ATOM-02 **PASS** | **NOT atomic** — `write_all` loops `os.write` directly to the target. Crash mid-loop leaves a **torn append** (prior content + partial appended buffer). Verified: APPEND-ATOM-01 **PASS** (torn confirmed) | **NOT guaranteed** — no fsync after append (A-DUR-01 **FAIL**) |
+
+**Corrected tier table:**
+
+| Tier | Claim | Write status | Append status |
+|---|---|---|---|
+| **Tier 1a** (target-name atomic, process crash) | The published target name is never torn — old or new, never a mix | **PASS** (WRITE-ATOM-01, WRITE-ATOM-02) | N/A (no name swap; writes in place) |
+| **Tier 1b** (per-write position-atomic, process crash) | Each `os.write` call is position-atomic at its target | Implied (staging fd) | **PASS** (APPEND-ATOM-02) |
+| **Tier 1c** (whole-operation atomic, process crash) | The whole appended/written buffer is present-or-absent after a crash, never partial | **PASS** (target never partial) | **FAIL** (torn append possible — APPEND-ATOM-01) |
+| **Tier 2** (power-loss safe) | Published content + directory entries survive power loss | **FAIL** (no fsync — W-DUR-01, W-DUR-02) | **FAIL** (no fsync — A-DUR-01) |
+
+**Key correction:** append is **not** Tier-1 whole-operation atomic. `O_APPEND` alone does not guarantee whole-operation atomicity. The actual append guarantee is **per-write position-atomicity only**; a crash mid-`write_all` produces a torn append. Write **is** whole-operation atomic at the target name because of staging + atomic publish.
 
 ## 4. Executed fault-injection tests (canonical SHA `5c505a4`)
 
@@ -134,18 +149,47 @@ cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
 
 This confirms the canonical tree is healthy for the existing write/append/dirfs/durability coverage. The durability gap is **not** caught by the existing suite — which is exactly why the Fresh-05 fault-injection tests are needed.
 
+### 4.5 Guarantee probes (corrected append claim — Issue #78 §2.11)
+
+**Command:**
+```
+cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+  /tmp/arion-venv/bin/python -m pytest /tmp/fresh05-tests/test_guarantees.py \
+  -v --no-header -p no:cacheprovider
+```
+**Result:** **5 passed, 0 failed, 0 skipped, 0 xfailed** in 0.17s. Exit code 0.
+
+| Node ID | Test | Verdict | Meaning |
+|---|---|---|---|
+| `test_write_target_atomic_crash_mid_staging` | WRITE-ATOM-01 | **PASS** | Crash mid-staging leaves target untouched → write target name is atomic |
+| `test_write_target_atomic_no_overwrite_crash_mid_staging` | WRITE-ATOM-02 | **PASS** | Crash mid-staging leaves absent target absent → write name atomic |
+| `test_append_torn_on_crash_mid_write_all` | APPEND-ATOM-01 | **PASS** | Crash mid-`write_all` leaves torn append (prior + partial) → append whole-operation NOT atomic |
+| `test_append_per_write_position_atomic` | APPEND-ATOM-02 | **PASS** | Completed append preserves prior + full buffer → per-write position-atomic holds |
+| `test_guarantee_definitions_summary` | SUMMARY | **PASS** | Pins the precise write vs append guarantee distinction |
+
+**Key correction:** APPEND-ATOM-01 is the **deterministic** proof that append is **not** whole-operation atomic. `O_APPEND` makes each `os.write` call position-atomic (APPEND-ATOM-02 confirms the success path), but `dirfs.write_all` is a multi-call loop writing **directly to the target** — a crash mid-loop leaves a torn append. Write does not have this problem because it writes to a staging file and atomically publishes the name (WRITE-ATOM-01/02 confirm the target is never partial).
+
 ## 5. Proposed durability contract (for Agent 6 / Agent 5 to decide)
 
-### 5.1 Tier declaration
+### 5.1 Tier declaration (corrected)
 
-The current candidate is honestly **Tier 1 (process-crash safe)** for filesystem writes/appends. Tier 2 (power-loss safe) is **not** implemented. The reliability candidate should explicitly declare which tier is required:
+The candidate's guarantees must be stated **per operation**, not as a single "Tier 1" label. The previous version of this report overclaimed append as Tier-1 whole-operation atomic; the executed guarantee probes (§4.5) corrected this.
 
-| Tier | Claim | Achieved by | Status |
+| Tier | Claim | Write | Append |
 |---|---|---|---|
-| Tier 1 | File name and content consistent after process death | `os.link`/`os.rename` atomic publish; `O_APPEND` positioning | **Implemented & verified (PASS)** |
-| Tier 2 | Published content + directory entries survive power loss | `fsync` staging before publish; `fsync` parent dir after publish (write); `fsync` after append | **Not implemented (FAIL — no fsync)** |
+| **Tier 1a** (target-name atomic, process crash) | Published target name is never torn | **PASS** (staging + atomic publish) | N/A (in-place write, no name swap) |
+| **Tier 1b** (per-write position-atomic, process crash) | Each `os.write` call is position-atomic at its target | Implied (staging fd) | **PASS** (`O_APPEND`) |
+| **Tier 1c** (whole-operation atomic, process crash) | Whole buffer present-or-absent after crash, never partial | **PASS** (target never partial) | **FAIL** (torn append on crash mid-`write_all`) |
+| **Tier 2** (power-loss safe) | Published content + directory entries survive power loss | **FAIL** (no fsync) | **FAIL** (no fsync) |
 
-**Recommendation:** declare the candidate **Tier 1** explicitly. Tier 2 should be a deliberate, opt-in upgrade with explicit cost (per-write fsync latency) and a fail-closed switch, mirroring SQLite's `synchronous=FULL` pattern in `store.py`. Agent 6 should decide whether Tier 2 is required for the reliability candidate or whether Tier 1 + the mutation-intent journal (which IS Tier 2 for dispatch bookkeeping) is the accepted contract.
+**Write** is whole-operation atomic at the target name (Tier 1a + 1c hold) because it writes to a staging file and atomically publishes the name. **Append** is **not** whole-operation atomic (Tier 1c fails): `O_APPEND` guarantees per-write position-atomicity only (Tier 1b holds), and a crash mid-`write_all` leaves a torn append. **Neither** is power-loss safe (Tier 2 fails for both — no fsync).
+
+**Recommendation:** the reliability candidate should explicitly declare:
+- Write: **Tier 1a/1c** (target-name atomic, process-crash safe) — currently true.
+- Append: **Tier 1b only** (per-write position-atomic) — currently true; Tier 1c (whole-operation atomic) is **not** met.
+- Both: **Tier 2** (power-loss safe) is **not** met and must be an opt-in upgrade with explicit cost (per-write fsync latency) and a fail-closed switch, mirroring SQLite's `synchronous=FULL` pattern in `store.py`.
+
+Agent 6 should decide whether Tier 1c for append (whole-operation atomicity, e.g., via staging + atomic publish like write) and/or Tier 2 (fsync) are required for the reliability candidate, or whether the current Tier 1b + mutation-intent journal is the accepted contract. The current append behavior means a crash mid-append can leave a partial appended buffer in the target — this must be declared, not overclaimed.
 
 ### 5.2 Why the mutation-intent journal does not substitute for filesystem durability
 
@@ -178,17 +222,22 @@ This is consistent with ADR-041's explicit limitation: "Hard process death after
 | W-DUR-02 (directory fsync after publish) | **FAIL** (Tier-2 gap) | `test_w_dur_02_write_parent_dir_fsync_after_publish` — 0 fsync calls |
 | A-DUR-01 (append fsync after write) | **FAIL** (Tier-2 gap) | `test_a_dur_01_append_fsync_after_write` — 0 fsync calls |
 | P-DUR-01 (write atomicity vs process crash) | **PASS** (Tier-1 positive control) | `test_p_dur_01_write_content_complete_not_torn` |
-| P-DUR-01 (append preserves prior) | **PASS** (Tier-1 positive control) | `test_p_dur_01_append_preserves_prior_content` |
+| P-DUR-01 (append preserves prior) | **PASS** (Tier-1b positive control) | `test_p_dur_01_append_preserves_prior_content` |
 | P-DUR-02 (no directory fsync) | **PASS** (Tier-2 gap confirmed) | `test_p_dur_02_no_directory_fsync_detected` — asserts 0 fsync |
 | W-DUR-03 (power-loss sim, write) | **PASS** (boundary documented) | `test_w_dur_03_power_loss_mid_write` |
 | A-DUR-02 (power-loss sim, append) | **PASS** (boundary documented) | `test_a_dur_02_torn_append_possible` |
 | Tier boundary summary | **PASS** | `test_tier_boundary_summary` |
+| WRITE-ATOM-01 (target-name atomic, crash mid-staging) | **PASS** (Tier-1a) | `test_write_target_atomic_crash_mid_staging` |
+| WRITE-ATOM-02 (target absent, crash mid-staging) | **PASS** (Tier-1a) | `test_write_target_atomic_no_overwrite_crash_mid_staging` |
+| APPEND-ATOM-01 (torn append on crash mid-write_all) | **PASS** (Tier-1c FAIL confirmed) | `test_append_torn_on_crash_mid_write_all` |
+| APPEND-ATOM-02 (per-write position-atomic, success) | **PASS** (Tier-1b) | `test_append_per_write_position_atomic` |
+| Guarantee definitions summary | **PASS** | `test_guarantee_definitions_summary` |
 | Child-import attestation | **PASS** | `attestation.py` — child imported canonical tree |
 | Baseline candidate write/append/dirfs suite | **PASS** | 104 passed, 0 failed |
 
-**Overall:** The canonical candidate (`5c505a4`) is **process-crash safe (Tier 1)** but **not power-loss safe (Tier 2)** for filesystem writes/appends. Verified by executed fault-injection tests with positive and negative controls. The existing candidate suite (104 tests) does **not** catch this gap — the Fresh-05 tests are the first to pin it on the canonical SHA.
+**Overall (corrected):** The canonical candidate (`5c505a4`) has **write = target-name atomic (Tier 1a/1c)** but **append = per-write position-atomic only (Tier 1b), NOT whole-operation atomic (Tier 1c FAIL)**. **Neither** is power-loss safe (Tier 2 FAIL — no fsync). The previous "Tier 1 for both" claim overclaimed append; the guarantee probes (§4.5) correct this with deterministic evidence. Verified by executed fault-injection tests with positive and negative controls. The existing candidate suite (104 tests) does **not** catch either gap — the Fresh-05 tests are the first to pin them on the canonical SHA.
 
-**This is not a defect claim against the candidate** — it is a **tier boundary** that must be declared explicitly. The reliability candidate's HOLD status should record whether Tier 2 filesystem durability is required or whether Tier 1 + the mutation-intent journal is the accepted contract.
+**This is not a defect claim against the candidate** — it is a **tier boundary** that must be declared explicitly. The reliability candidate's HOLD status should record whether Tier 1c for append (whole-operation atomicity) and/or Tier 2 (power-loss durability) are required, or whether Tier 1b + the mutation-intent journal is the accepted contract. The torn-append behavior under crash mid-`write_all` must be declared, not overclaimed.
 
 ## 8. Known limitations and blockers
 
@@ -204,9 +253,11 @@ This is consistent with ADR-041's explicit limitation: "Hard process death after
 - **No production code changed.** `arion/**` is untouched (canonical tree read-only via detached worktree).
 - **No shared tests, conftest, CI workflows, ADRs, or another agent's branch modified.**
 - **No merge, force push, deployment, or release approval.**
-- **No unsupported claims:** local pytest results are labeled local (not CI); the 3 FAILs are explicitly identified as negative confirmations of a Tier-2 gap, not defects introduced by the tests; lineage discrepancy recorded.
+- **No unsupported claims:** local pytest results are labeled local (not CI); the 3 FAILs are explicitly identified as negative confirmations of a Tier-2 gap, not defects introduced by the tests; lineage discrepancy recorded; **append Tier-1 claim corrected** (was overclaimed as whole-operation atomic — now precisely defined as per-write position-atomic only, with deterministic torn-append evidence).
 - **Files added by this report:**
   - `docs/coordination/agent-reports/fresh-agent-05-filesystem-durability.md` (this file, updated)
   - `docs/coordination/agent-evidence/fresh-agent-05/filesystem-durability-snapshot.txt` (updated)
   - `docs/coordination/agent-evidence/fresh-agent-05/test_durability.py` (test file copy for reproducibility)
   - `docs/coordination/agent-evidence/fresh-agent-05/durability-test-results.log` (raw pytest output)
+  - `docs/coordination/agent-evidence/fresh-agent-05/test_guarantees.py` (guarantee probe test file)
+  - `docs/coordination/agent-evidence/fresh-agent-05/guarantee-test-results.log` (raw pytest output)

@@ -62,12 +62,41 @@ BASELINE: candidate's own write/append/dirfs/durability suite
     tests/test_append_execution.py tests/test_append_authorization.py \
     tests/test_append_sequential_lock_coordination.py tests/test_path_component_substitution.py \
     tests/test_sqlite_durability_contract.py tests/test_mutation_crash_integrity.py
-  Result: 104 passed, 0 failed, 0 skipped, 0 xfailed in 5.76s (exit 0)
+  Result: 104 passed, 0 failed, 0 skipped, 0 xfailed in 6.11s (exit 0)
   -> Existing suite does NOT catch the Tier-2 durability gap.
 
-VERDICT: canonical candidate 5c505a4 is Tier 1 (process-crash safe) but NOT
-Tier 2 (power-loss safe) for filesystem write/append. No fsync anywhere in
-write.py, append.py, or dirfs.py. This is a tier boundary to declare explicitly,
-not a defect introduced by the tests.
+GUARANTEE PROBES (Issue #78 §2.11: define the actual guarantee, do not overclaim)
+  Command: cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+    /tmp/arion-venv/bin/python -m pytest /tmp/fresh05-tests/test_guarantees.py -v --no-header -p no:cacheprovider
+  Exit code: 0
+  Result: 5 passed, 0 failed, 0 skipped, 0 xfailed in 0.17s
+
+  Node IDs:
+    test_write_target_atomic_crash_mid_staging              PASSED (WRITE-ATOM-01: target-name atomic)
+    test_write_target_atomic_no_overwrite_crash_mid_staging PASSED (WRITE-ATOM-02: absent stays absent)
+    test_append_torn_on_crash_mid_write_all                 PASSED (APPEND-ATOM-01: torn append confirmed)
+    test_append_per_write_position_atomic                   PASSED (APPEND-ATOM-02: per-write position-atomic)
+    test_guarantee_definitions_summary                      PASSED (pins write vs append distinction)
+
+  KEY CORRECTION: previous report overclaimed append as "Tier 1 whole-operation
+  atomic". O_APPEND makes each os.write position-atomic, but dirfs.write_all is
+  a MULTI-CALL loop writing DIRECTLY to the target. Crash mid-loop leaves a
+  TORN APPEND. Write does NOT have this problem (staging + atomic publish).
+  Precise guarantees:
+    WRITE:  Tier 1a (target-name atomic) PASS, Tier 1c (whole-op atomic) PASS
+    APPEND: Tier 1b (per-write position-atomic) PASS, Tier 1c (whole-op atomic) FAIL
+    NEITHER: Tier 2 (power-loss safe) FAIL (no fsync)
+
+CHILD-IMPORT ATTESTATION (re-confirmed)
+  Command: /tmp/arion-venv/bin/python /tmp/fresh05-tests/attestation.py
+  Result: PASS — subprocess imported /tmp/arion-canonical/arion/__init__.py
+          (canonical tree 5c505a4), read canonical-marker file.
+
+VERDICT (corrected): canonical candidate 5c505a4:
+  - WRITE:  target-name atomic (Tier 1a/1c), NOT power-loss safe (Tier 2 FAIL)
+  - APPEND: per-write position-atomic only (Tier 1b), NOT whole-operation
+            atomic (Tier 1c FAIL), NOT power-loss safe (Tier 2 FAIL)
+  No fsync anywhere in write.py, append.py, or dirfs.py. Tier boundary to
+  declare explicitly, not a defect introduced by the tests.
 
 No production code modified. No shared tests/CI/ADRs/branch modified.
