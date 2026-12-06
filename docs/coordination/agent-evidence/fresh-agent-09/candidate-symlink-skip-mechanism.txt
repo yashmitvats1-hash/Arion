@@ -1,0 +1,31 @@
+Symlink skip at 5c505a4: mechanism, reproduced without pytest
+==============================================================
+tree: /tmp/cand @ 5c505a413de867d485a53ad8d66da5bd097cb9c2
+python: 3.11.2, pytest 9.2.0
+
+Reported skip (short summary of a full run):
+  SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+
+That line is line 53 of tests/test_capabilities.py, the except-branch of
+test_escape_via_symlink_blocked. The except catches OSError, and FileExistsError
+is an OSError.
+
+tests/conftest.py::sandbox already creates <sandbox>/escape.txt as a symlink to
+<tmp>/outside.txt ("a symlink escaping the sandbox, to prove the boundary holds").
+The test then calls link.symlink_to(outside) on the same path.
+
+Reproduction (calls the fixture function directly, no pytest involved):
+
+  from tests.conftest import sandbox
+  root = sandbox.__wrapped__(tmp)
+  root/"escape.txt".is_symlink()  -> True
+  (root/"escape.txt").symlink_to(tmp/"outside.txt")
+    -> FileExistsError | errno 17 = EEXIST
+
+Same shell, same machine, symlinks demonstrably work:
+  ln -s /tmp /tmp/sl_test   -> lrwxrwxrwx ... /tmp/sl_test -> /tmp
+
+Conclusion: the skip is not "symlinks not supported on this platform". It is a
+collision with the fixture's own pre-created link, so the containment check in
+test_escape_via_symlink_blocked has not executed in this environment at any
+point in the two full runs recorded here.

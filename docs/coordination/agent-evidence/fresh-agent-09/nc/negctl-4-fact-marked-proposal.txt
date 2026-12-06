@@ -1,0 +1,290 @@
+==============================================================================
+Fresh-09 documentation-to-code claim ledger
+==============================================================================
+tree HEAD          : f63c4f9ef76d64ab64ae22b049ad90ec891e9ce7
+untracked/modified : 0 path(s) (docs/coordination/** is excluded from the corpus)
+documents scanned  : 109 (README.md + docs/**/*.md, coordination excluded)
+claim-bearing lines: 210
+  PINNED-SAME-LINE  : 39
+  PINNED-NEIGHBOUR  : 28
+  UNPINNED          : 143
+  by kind          : {'suite-count': 186, 'demo-count': 24}
+  by marker        : {'UNMARKED': 209, 'PROPOSAL': 1}
+
+CASE ROWS
+------------------------------------------------------------------------------
+[FAIL          ] C-01  architecture.md ADR inventory claim vs docs/adr/
+    claim: docs/architecture.md:145 lists 'docs/adr/ADR-001..018' as the ADR corpus
+    observed: 64 ADR files, numbering 1..64; 46 files numbered above 018
+    note: Inside 'Vertical slice (implemented)', so it understates the corpus by 45 documents and omits every reliability ADR (019-063). Stale inventory, not a false capability claim.
+
+[NOT RUN       ] C-02  an ADR index document exists (the follow-on assignment names one)
+    claim: Issue #77: 'Start with the README, architecture document, ADR index and milestone completion reports'
+    observed: docs/adr: 64 ADR files, 0 other files []
+    note: There is no ADR index/README in the repository, so the named artefact has no referent. Recorded rather than invented; C-01 audits the ADR corpus instead.
+
+[FAIL          ] C-03  every CLI form documented in README/docs exists in the argparse surface
+    claim: 19 single-word and 58 two-word 'arion ...' forms appear in README/docs
+    observed: {"apps_with_subcommands": ["approvals", "cognition", "goals", "locks", "memory", "recovery", "scheduler"], "asserted_unknown_single_word": {"goal": ["docs/adr/ADR-016-durable-goal-management.md:444", "docs/adr/ADR-016-durable-goal-management.md:590", "docs/adr/ADR-053-latest-plan-coordination-authority.md:27"], "policy": ["docs/oversight/03-autonomy-policy-configuration.md:242"]}, "asserted_unknown_subcommand": {"approvals resolve": ["docs/adr/058-m6a-authenticated-approval-api.md:8"]}, "proposal_only_unknown": {"approvals revoke": 2, "attention": 6, "audit": 20, "control": 19, "grants": 3}, "top_level_commands": 14}
+    note: Parsed from arion/interfaces/cli.py. Forms inside a [PROPOSAL]-marked section are counted separately (they describe a roadmap, not the shipped CLI) and do not fail the case.
+
+[PASS          ] C-04  registered capability/action inventory vs the documented counts
+    claim: architecture.md says '8 registered actions' and '5 of the 8 registered actions'
+    observed: {"action_count": 8, "capabilities": {"filesystem.append": ["append"], "filesystem.read": ["read", "list"], "filesystem.search": ["search"], "filesystem.write": ["write"], "git.log": ["log", "branches"], "http.get": ["get"]}, "capability_count": 6, "doc_says_5_of_8": true, "doc_says_8": true}
+    note: The count is a claim about the default catalog; it holds at this SHA, 6 capabilities / 8 actions.
+
+[PASS          ] C-05  DeterministicPlanner emits exactly the 5 documented actions
+    claim: architecture.md: 'DeterministicPlanner can emit only 5 of the 8 registered actions - filesystem.read (read, list), git.log (log, branches), http.get (get)'
+    observed: ["filesystem.read:list", "filesystem.read:read", "git.log:branches", "git.log:log", "http.get:get"]
+    note: Static read of every PlanStep construction site (capability=/action= keywords). A mismatch here is a review trigger, not a demonstrated defect.
+
+[PASS          ] C-06a  security claim, first half: no shell and no subprocess in the core
+    claim: architecture.md: 'No shell, no subprocess, no dynamic code execution anywhere in the core'
+    observed: {"files_scanned": 78, "hits": []}
+    note: AST scan of arion/**/*.py for subprocess/pty/commands/multiprocessing imports and os.system/os.popen-family calls. tests/ and scripts/ excluded: the claim is scoped to the core.
+
+[FAIL          ] C-06b  security claim, second half: no dynamic code execution in the core
+    claim: architecture.md: 'no dynamic code execution anywhere in the core'
+    observed: {"hits": ["arion/memory/model_reflector.py:109: __import__('arion.observability.events') literal_args=True", "arion/orchestration/scheduler.py:110: __import__('time') literal_args=True"]}
+    note: Every hit passes a literal, hard-coded module name to __import__ (a circular-import workaround); no eval/exec/compile of data was found. The wording is literally inaccurate, the demonstrated risk is nil. Reported as a wording defect, not a vulnerability.
+
+[PASS          ] C-07  architecture.md: mutations and http.get are denied by the default policy
+    claim: 'Mutating capabilities are registered but DENIED by the default policy (allowed_scopes has no filesystem:write)' / 'http.get has no url boundary configured'
+    observed: {"allowed_scopes": ["filesystem:read", "git:read"], "boundaries": ["filesystem:path"], "grants_filesystem_write": false, "grants_http_get": false, "has_url_boundary": false}
+    note: Read from a constructed default engine, not from a docstring.
+
+[FAIL          ] C-08  repository paths referenced by README/docs that do not exist
+    claim: 592 concrete path references after removing ranges/ellipses
+    observed: {"dangling": ["docs/adr/060-m7-verified-outcome-execution.md:427 -> arion/capabilities/move.py", "docs/adr/060-m7-verified-outcome-execution.md:435 -> tests/test_move_capability.py", "docs/adr/ADR-016-durable-goal-management.md:229 -> docs/design.md", "docs/adr/ADR-016-durable-goal-management.md:701 -> docs/tests/demo", "docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:121 -> scripts/demo_adr064_resource_governor.py", "docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:175 -> tests/test_resource_", "docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:197 -> .github/workflows/ci.yml", "docs/agent_reports/ARENA_ROUND_2_2_CONTRACT_MAPPING.md:183 -> scripts/audit_issue18_", "docs/agent_reports/ARION_ROUND_3_BLOCKERS.md:36 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_BRANCH_OWNERSHIP.md:72 -> scripts/benchmark_agent11_resources.py", "docs/agent_reports/ARION_ROUND_3_BRANCH_OWNERSHIP.md:72 -> scripts/demo_resource_governor.py", "docs/agent_reports/ARION_ROUND_3_BRANCH_OWNERSHIP.md:83 -> scripts/audit_agent22_verification_matrix.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:45 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:83 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:121 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:121 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:134 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:159 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_INTEGRATION_PLAN.md:159 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:216 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:225 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:18 -> docs/PROJECT_CHARTER.md", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:18 -> docs/ROADMAP.md", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:19 -> docs/AGENT_WORKSTREAMS.md", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:57 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:61 -> tests/test_false_success_regression.py", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:128 -> arion/state/outcome.py", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:201 -> docs/ci/ci.yml", "docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:221 -> arion/state/outcome.py", "docs/canonical-outcome-truth/interface-dependency-map.md:6 -> scripts/interface_map.py", "docs/canonical-outcome-truth/interface-dependency-map.md:81 -> scripts/run_agent12_benchmarks.py", "docs/canonical-outcome-truth/results/contract_matrix.md:3 -> scripts/contract_probe.py", "docs/canonical-outcome-truth/round1-reaudit.md:82 -> docs/canonical-outcome-truth/results/contract_", "docs/canonical-outcome-truth.md:371 -> docs/canonical-outcome-truth/results/contract_", "docs/canonical-outcome-truth.md:471 -> scripts/interface_map.py", "docs/central-integration-audit.md:48 -> scripts/audit_issue18_", "docs/central-integration-audit.md:180 -> .github/workflows/ci.yml", "docs/central-integration-audit.md:198 -> docs/oversight/05", "docs/central-integration-audit.md:209 -> docs/oversight/04", "docs/central-integration-audit.md:313 -> .github/workflows/ci.yml", "docs/false-success-fix.md:14 -> scripts/repro_chains.py", "docs/false-success-fix.md:72 -> scripts/repro_chains.py", "docs/false-success-fix.md:73 -> scripts/repro_chains.py", "docs/false-success-fix.md:117 -> scripts/repro_chains.py", "docs/m0-completion-report-2026-08-29.md:30 -> docs/design.md", "docs/m9-architecture-sequencing-proposal.md:233 -> tests/test_model_integration.py", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-009-resource-aware-authorization.md", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-057-model-backed-intelligence-path.md", "docs/m9-architecture-sequencing-proposal.md:356 -> docs/ADR-060-m7-verified-outcome-execution.md", "docs/phase-transition-audit-2026-08-29.md:302 -> docs/design.md"], "dangling_count": 50, "proposal_marked_count": 0}
+    note: Scanner output only. Manual triage of these rows (planned artefacts, demo-fixture paths, wrong directory prefix) is in the follow-on report: the scanner cannot tell a planned file from a missing one.
+
+[FAIL          ] C-09  architecture.md's own suite-count claim
+    claim: docs/architecture.md:1704 (repeated at docs/adr/ADR-062-*.md:286,438): '2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0'
+    observed: measured at this tree by Fresh-09: not supplied for this tree
+    note: The claim carries no commit id, so it cannot be re-executed by a reader. Two PINNED claims were reproduced exactly at their own trees (C-12), which is why the missing pin is the defect rather than the number.
+
+[NOT RUN       ] C-10  demo-count claims ('21/21 demos', 'all 20 demos green')
+    claim: 24 demo-count claim lines
+    observed: {"sample": ["docs/adr/ADR-014-cognitive-state-world-model.md:340", "docs/adr/ADR-015-world-state-and-long-horizon-goals.md:121", "docs/adr/ADR-016-durable-goal-management.md:516", "docs/adr/ADR-026-cross-process-scheduler.md:187", "docs/adr/ADR-026-cross-process-scheduler.md:188", "docs/adr/ADR-027-weighted-goal-shares.md:186", "docs/adr/ADR-028-scheduler-observability.md:158", "docs/adr/ADR-029-per-goal-capacity-reservation.md:294"], "total": 24, "unpinned": 24}
+    note: Demos were not executed for this ledger. None of the sampled lines records a command, so each is NOT INDEPENDENTLY EXECUTABLE as written.
+
+[FAIL          ] C-13  documents that declare a proposal default mark their proposal content
+    claim: docs/oversight/* declare 'Status: [PROPOSAL] unless marked [FACT]' and keep proposal content out of [FACT] lines
+    observed: {"asserted_contradictions_inside_default_docs": ["docs/oversight/03-autonomy-policy-configuration.md:242"], "claims_by_marker_corpus_wide": {"PROPOSAL": 1, "UNMARKED": 209}, "declared_default_docs": 10, "docs_containing_any_marker": 14}
+    note: Scoped to documents that declare the default (0 at a tree without docs/oversight, where the case has no referent and is NOT RUN); corpus-wide adoption is reported as context, not scored - 99 other documents are per-commit ADR baselines where a marker convention would add no information, plus a handful of unpinned current-tense claims (C-09).
+
+CLAIM ROWS (file:line | kind | pin | text)
+------------------------------------------------------------------------------
+docs/adr/057-model-backed-intelligence-path.md:9 | suite-count | PINNED-NEIGHBOUR | - **Baseline checkpoint:** M0 accepted — 1,478 passed / 2 skipped / 23/23 demos /
+docs/adr/ADR-014-cognitive-state-world-model.md:107 | suite-count | UNPINNED | - Baseline suite re-run: **1003 passed, 2 skipped**.
+docs/adr/ADR-014-cognitive-state-world-model.md:340 | demo-count | UNPINNED | ADR-013…031 demos + ADR-014 demo, explicit ADR-029/030/031 focused
+docs/adr/ADR-015-world-state-and-long-horizon-goals.md:119 | suite-count | UNPINNED | suite **1178 passed, 2 skipped**; ADR-015 focused suite 118 ×3 stable;
+docs/adr/ADR-015-world-state-and-long-horizon-goals.md:121 | demo-count | UNPINNED | green; all 20 demos green (incl. the new ADR-015 demo ×3).
+docs/adr/ADR-015-world-state-and-long-horizon-goals.md:133 | suite-count | UNPINNED | - **Baseline suite: 1075 passed, 2 skipped** (exit 0) — exact match with
+docs/adr/ADR-016-durable-goal-management.md:266 | suite-count | PINNED-NEIGHBOUR | - **Baseline full suite: 1178 passed, 2 skipped** (exit 0); ADR-015 focused
+docs/adr/ADR-016-durable-goal-management.md:267 | suite-count | UNPINNED | suite 118 passed.
+docs/adr/ADR-016-durable-goal-management.md:516 | demo-count | UNPINNED | all 20 demos + the new demo, ADR-016 focused suite + demo ×3 stable,
+docs/adr/ADR-016-durable-goal-management.md:669 | suite-count | UNPINNED | - Full suite: **1239 passed, 2 skipped** (exit 0).
+docs/adr/ADR-018-approval-queue-and-url-boundary.md:135 | suite-count | UNPINNED | - All previous suites remain green (372 passed, 2 skipped); DoD demos pass
+docs/adr/ADR-024-in-process-concurrency.md:181 | suite-count | UNPINNED | - Full suite: 572 passed / 2 skipped; all ADR-016..023 demos still pass.
+docs/adr/ADR-026-cross-process-scheduler.md:187 | demo-count | UNPINNED | - **E integration**: full suite green; all ADR-016..025 demos green; new
+docs/adr/ADR-026-cross-process-scheduler.md:188 | demo-count | UNPINNED | ADR-026 demo (~25-35 deterministic checks); CLI smoke; security scans;
+docs/adr/ADR-026-cross-process-scheduler.md:224 | suite-count | UNPINNED | - Full suite: 691 passed / 2 skipped (baseline 646); all ADR-016..026
+docs/adr/ADR-027-weighted-goal-shares.md:186 | demo-count | UNPINNED | Full suite green; ADR-024/025/026 demos green; new ADR-027 demo green;
+docs/adr/ADR-027-weighted-goal-shares.md:225 | suite-count | UNPINNED | - Full suite: 755 passed / 2 skipped (baseline 693); all demos
+docs/adr/ADR-028-scheduler-observability.md:158 | demo-count | UNPINNED | Full suite green; ADR-024..027 demos green; new ADR-028 demo green;
+docs/adr/ADR-029-per-goal-capacity-reservation.md:294 | demo-count | UNPINNED | Final: full suite, ADR-024…029 demos + all repo demos, CLI smoke + JSON,
+docs/adr/ADR-029-per-goal-capacity-reservation.md:296 | suite-count | UNPINNED | Baseline at ADR-028: **790 passed, 2 skipped**.
+docs/adr/ADR-030-reservation-aware-capacity-planning.md:261 | demo-count | UNPINNED | full suite, ADR-016…030 demos + all repo demos, CLI smoke + JSON,
+docs/adr/ADR-030-reservation-aware-capacity-planning.md:263 | suite-count | UNPINNED | restart, repeated stability runs. Baseline at ADR-029: **866 passed,
+docs/adr/ADR-031-per-goal-concurrency-ceiling.md:247 | demo-count | UNPINNED | full suite, ADR-016…031 demos + all repo demos, CLI smoke + JSON,
+docs/adr/ADR-031-per-goal-concurrency-ceiling.md:251 | suite-count | UNPINNED | telemetry-authority regressions). Baseline at ADR-030: **915 passed,
+docs/adr/ADR-032-runtime-lifecycle-consolidation.md:162 | suite-count | UNPINNED | - Before implementation: **1,297 passed, 2 skipped**.
+docs/adr/ADR-032-runtime-lifecycle-consolidation.md:164 | suite-count | UNPINNED | - Focused lifecycle, scheduler, memory, and CLI regressions: **182 passed**
+docs/adr/ADR-032-runtime-lifecycle-consolidation.md:166 | suite-count | UNPINNED | - Complete suite after implementation: **1,304 passed, 2 skipped**.
+docs/adr/ADR-033-event-contract-consolidation.md:12 | suite-count | UNPINNED | before this ADR was **1,304 passed, 2 skipped**.
+docs/adr/ADR-033-event-contract-consolidation.md:180 | suite-count | UNPINNED | - Before implementation: **1,304 passed, 2 skipped**.
+docs/adr/ADR-033-event-contract-consolidation.md:183 | suite-count | UNPINNED | and sink-failure regressions: **196 passed**.
+docs/adr/ADR-033-event-contract-consolidation.md:184 | suite-count | UNPINNED | - Complete suite after implementation: **1,318 passed, 2 skipped**.
+docs/adr/ADR-034-sensitive-error-boundary.md:173 | suite-count | UNPINNED | - Verified combined Phase 24/25 baseline: **1,318 passed, 2 skipped**.
+docs/adr/ADR-034-sensitive-error-boundary.md:176 | suite-count | UNPINNED | and memory regression run: **156 passed, 1 skipped**.
+docs/adr/ADR-034-sensitive-error-boundary.md:177 | suite-count | UNPINNED | - Complete suite after implementation: **1,327 passed, 2 skipped**.
+docs/adr/ADR-035-capability-observation-retention.md:167 | suite-count | UNPINNED | - Before implementation: **1,327 passed, 2 skipped**.
+docs/adr/ADR-035-capability-observation-retention.md:170 | suite-count | UNPINNED | and error-boundary regressions: **139 passed, 1 skipped**.
+docs/adr/ADR-035-capability-observation-retention.md:171 | suite-count | UNPINNED | - Complete suite after implementation: **1,335 passed, 2 skipped**.
+docs/adr/ADR-036-bounded-full-checkpoint-retention.md:152 | suite-count | UNPINNED | - Before implementation: **1,335 passed, 2 skipped**.
+docs/adr/ADR-036-bounded-full-checkpoint-retention.md:155 | suite-count | UNPINNED | mutation-recovery regressions: **130 passed**.
+docs/adr/ADR-036-bounded-full-checkpoint-retention.md:156 | suite-count | UNPINNED | - Complete suite after implementation: **1,340 passed, 2 skipped**.
+docs/adr/ADR-037-resource-presentation-boundary.md:157 | suite-count | UNPINNED | - Before implementation: **1,340 passed, 2 skipped**.
+docs/adr/ADR-037-resource-presentation-boundary.md:160 | suite-count | UNPINNED | plan persistence, recovery, and lock regressions: **232 passed**.
+docs/adr/ADR-037-resource-presentation-boundary.md:161 | suite-count | UNPINNED | - Complete suite after implementation: **1,347 passed, 2 skipped**.
+docs/adr/ADR-038-atomic-approval-decisions.md:165 | suite-count | UNPINNED | - Before implementation: **1,347 passed, 2 skipped**.
+docs/adr/ADR-038-atomic-approval-decisions.md:168 | suite-count | UNPINNED | fingerprint, and restart regressions: **165 passed**.
+docs/adr/ADR-038-atomic-approval-decisions.md:169 | suite-count | UNPINNED | - Complete suite after implementation: **1,358 passed, 2 skipped**.
+docs/adr/ADR-039-mutation-lock-lease-ownership.md:176 | suite-count | UNPINNED | - Before implementation: **1,358 passed, 2 skipped**.
+docs/adr/ADR-039-mutation-lock-lease-ownership.md:179 | suite-count | UNPINNED | non-retry-safe recovery, and approval regressions: **175 passed**.
+docs/adr/ADR-039-mutation-lock-lease-ownership.md:180 | suite-count | UNPINNED | - Complete suite after implementation: **1,363 passed, 2 skipped**.
+docs/adr/ADR-040-task-lifecycle-revision-fencing.md:14 | suite-count | UNPINNED | The Phase 32 baseline was **1,363 passed, 2 skipped**. A read-only audit traced:
+docs/adr/ADR-040-task-lifecycle-revision-fencing.md:220 | suite-count | UNPINNED | - Read-only baseline: **1,363 passed, 2 skipped**.
+docs/adr/ADR-040-task-lifecycle-revision-fencing.md:223 | suite-count | UNPINNED | and concurrency group: **322 passed**.
+docs/adr/ADR-040-task-lifecycle-revision-fencing.md:224 | suite-count | UNPINNED | - Complete suite after implementation: **1,374 passed, 2 skipped**.
+docs/adr/ADR-041-persistence-crash-consistency.md:13 | suite-count | PINNED-SAME-LINE | The baseline was **1,374 passed, 2 skipped** at commit `4404b79`.
+docs/adr/ADR-041-persistence-crash-consistency.md:227 | suite-count | UNPINNED | - Read-only baseline: **1,374 passed, 2 skipped**.
+docs/adr/ADR-041-persistence-crash-consistency.md:230 | suite-count | UNPINNED | concurrency, and restart regressions: **316 passed**.
+docs/adr/ADR-041-persistence-crash-consistency.md:231 | suite-count | UNPINNED | - Complete suite after implementation: **1,383 passed, 2 skipped**.
+docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:25 | suite-count | PINNED-SAME-LINE | The audit baseline was **1,383 passed, 2 skipped** at local commit `b30e8aa`.
+docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:168 | suite-count | UNPINNED | - Read-only baseline: **1,383 passed, 2 skipped**.
+docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:171 | suite-count | UNPINNED | cross-process, task, lock, approval, and recovery regressions: **360 passed**.
+docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:172 | suite-count | UNPINNED | - Complete suite after implementation: **1,392 passed, 2 skipped**.
+docs/adr/ADR-043-atomic-recovery-acknowledgement.md:24 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,392 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-043-atomic-recovery-acknowledgement.md:165 | suite-count | UNPINNED | - Read-only baseline: **1,392 passed, 2 skipped**.
+docs/adr/ADR-043-atomic-recovery-acknowledgement.md:168 | suite-count | UNPINNED | write, and append regressions: **153 passed**.
+docs/adr/ADR-043-atomic-recovery-acknowledgement.md:169 | suite-count | UNPINNED | - Complete suite after implementation: **1,397 passed, 2 skipped**.
+docs/adr/ADR-044-approval-compatibility-fencing.md:24 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,397 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-044-approval-compatibility-fencing.md:162 | suite-count | UNPINNED | - Read-only baseline: **1,397 passed, 2 skipped**.
+docs/adr/ADR-044-approval-compatibility-fencing.md:165 | suite-count | UNPINNED | and crash-consistency regressions: **153 passed**.
+docs/adr/ADR-044-approval-compatibility-fencing.md:166 | suite-count | UNPINNED | - Complete suite after implementation: **1,405 passed, 2 skipped**.
+docs/adr/ADR-045-per-goal-run-lease.md:28 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,405 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-045-per-goal-run-lease.md:158 | suite-count | UNPINNED | - Read-only baseline: **1,405 passed, 2 skipped**.
+docs/adr/ADR-045-per-goal-run-lease.md:161 | suite-count | UNPINNED | checkpoint, subprocess restart/FIFO, and event regressions: **295 passed**.
+docs/adr/ADR-045-per-goal-run-lease.md:162 | suite-count | UNPINNED | - Complete suite after implementation: **1,408 passed, 2 skipped**.
+docs/adr/ADR-046-task-resume-goal-ownership.md:20 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,408 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-046-task-resume-goal-ownership.md:141 | suite-count | UNPINNED | - Read-only baseline: **1,408 passed, 2 skipped**.
+docs/adr/ADR-046-task-resume-goal-ownership.md:144 | suite-count | UNPINNED | recovery, checkpoint, CLI, and event regressions: **256 passed**.
+docs/adr/ADR-046-task-resume-goal-ownership.md:145 | suite-count | UNPINNED | - Complete suite after implementation: **1,411 passed, 2 skipped**.
+docs/adr/ADR-047-paused-goal-execution-boundary.md:18 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,411 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-047-paused-goal-execution-boundary.md:156 | suite-count | UNPINNED | - Read-only baseline: **1,411 passed, 2 skipped**.
+docs/adr/ADR-047-paused-goal-execution-boundary.md:159 | suite-count | UNPINNED | approval, recovery, checkpoint, and event regressions: **247 passed**.
+docs/adr/ADR-047-paused-goal-execution-boundary.md:160 | suite-count | UNPINNED | - Complete suite after implementation: **1,415 passed, 2 skipped**.
+docs/adr/ADR-048-latest-plan-completion-authority.md:16 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,415 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-048-latest-plan-completion-authority.md:151 | suite-count | UNPINNED | - Read-only baseline: **1,415 passed, 2 skipped**.
+docs/adr/ADR-048-latest-plan-completion-authority.md:155 | suite-count | UNPINNED | **224 passed**.
+docs/adr/ADR-048-latest-plan-completion-authority.md:156 | suite-count | UNPINNED | - Complete suite after implementation: **1,419 passed, 2 skipped**.
+docs/adr/ADR-049-latest-plan-execution-authority.md:13 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,419 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-049-latest-plan-execution-authority.md:150 | suite-count | UNPINNED | - Read-only baseline: **1,419 passed, 2 skipped**.
+docs/adr/ADR-049-latest-plan-execution-authority.md:154 | suite-count | UNPINNED | **286 passed**.
+docs/adr/ADR-049-latest-plan-execution-authority.md:155 | suite-count | UNPINNED | - Complete suite after implementation: **1,423 passed, 2 skipped**.
+docs/adr/ADR-050-plan-task-publication-ordering.md:17 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,423 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-050-plan-task-publication-ordering.md:150 | suite-count | UNPINNED | - Read-only baseline: **1,423 passed, 2 skipped**.
+docs/adr/ADR-050-plan-task-publication-ordering.md:154 | suite-count | UNPINNED | **307 passed**.
+docs/adr/ADR-050-plan-task-publication-ordering.md:155 | suite-count | UNPINNED | - Complete suite after implementation: **1,427 passed, 2 skipped**.
+docs/adr/ADR-051-exact-plan-task-claim.md:23 | suite-count | PINNED-NEIGHBOUR | The audit baseline was **1,427 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-051-exact-plan-task-claim.md:169 | suite-count | UNPINNED | - Read-only baseline: **1,427 passed, 2 skipped**.
+docs/adr/ADR-051-exact-plan-task-claim.md:173 | suite-count | UNPINNED | fingerprint, recovery, checkpoint, and event regressions: **488 passed**.
+docs/adr/ADR-051-exact-plan-task-claim.md:174 | suite-count | UNPINNED | - Complete suite after implementation: **1,432 passed, 2 skipped**.
+docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:19 | suite-count | PINNED-NEIGHBOUR | The read-only baseline was **1,432 passed, 2 skipped** at local and remote commit
+docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:190 | suite-count | UNPINNED | - Read-only baseline: **1,432 passed, 2 skipped**.
+docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:194 | suite-count | UNPINNED | pause/cancel, and bulk regressions: **402 passed**.
+docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:195 | suite-count | UNPINNED | - Complete suite after implementation: **1,438 passed, 2 skipped**.
+docs/adr/ADR-053-latest-plan-coordination-authority.md:30 | suite-count | PINNED-NEIGHBOUR | The read-only audit baseline was **1,438 passed, 2 skipped** at local and remote
+docs/adr/ADR-053-latest-plan-coordination-authority.md:193 | suite-count | PINNED-SAME-LINE | - Read-only baseline at `4e2ab87`: **1,438 passed, 2 skipped**.
+docs/adr/ADR-053-latest-plan-coordination-authority.md:204 | suite-count | UNPINNED | - Complete suite after implementation: **1,444 passed, 2 skipped**.
+docs/adr/ADR-054-plan-version-fenced-goal-completion.md:25 | suite-count | PINNED-NEIGHBOUR | The read-only audit baseline was **1,444 passed, 2 skipped** at local and
+docs/adr/ADR-054-plan-version-fenced-goal-completion.md:179 | suite-count | PINNED-SAME-LINE | - Read-only baseline at ``39f4c3c``: **1,444 passed, 2 skipped**.
+docs/adr/ADR-054-plan-version-fenced-goal-completion.md:189 | suite-count | UNPINNED | - Complete suite after implementation: **1,449 passed, 2 skipped**.
+docs/adr/ADR-055-plan-version-fenced-goal-failure.md:26 | suite-count | PINNED-NEIGHBOUR | The read-only baseline was **1,449 passed, 2 skipped** at local and remote
+docs/adr/ADR-055-plan-version-fenced-goal-failure.md:110 | suite-count | PINNED-SAME-LINE | - Read-only baseline at ``3a1ee3f``: **1,449 passed, 2 skipped**.
+docs/adr/ADR-055-plan-version-fenced-goal-failure.md:120 | suite-count | UNPINNED | - Complete suite after implementation: **1,453 passed, 2 skipped**.
+docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:50 | suite-count | PINNED-NEIGHBOUR | The read-only baseline was **1,456 passed, 2 skipped** at local commit
+docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:206 | suite-count | PINNED-SAME-LINE | - Read-only baseline at `7f3fd7f`: **1,456 passed, 2 skipped**.
+docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:219 | suite-count | UNPINNED | - Complete suite (including Category-B additions): **1,458 passed, 2 skipped**.
+docs/adr/ADR-062-capability-declaration-contract.md:5 | suite-count | PINNED-SAME-LINE | - **Baseline:** `27a144b` (merge PR #14, `main`). Suite at baseline: **1979 collected, 1961 passed, 16 FAILED, 2 skipped, exit 1.**
+docs/adr/ADR-062-capability-declaration-contract.md:286 | suite-count | UNPINNED | - The suite is green again: **2042 collected, 2040 passed, 2 skipped, 0 failed,
+docs/adr/ADR-062-capability-declaration-contract.md:438 | suite-count | UNPINNED | - Full suite at M9-B.2 HEAD: **2042 collected, 2040 passed, 2 skipped, 0 failed,
+docs/adr/ADR-063-approval-and-lock-identity-projections.md:5 | suite-count | PINNED-SAME-LINE | - **Baseline:** `3be777e` (design note committed) on `arena/01a09aaa-arion`. Suite at `2036fc3`: **2055 collected, 2053 passed, 2 skipped, 0 failed, exit 0.**
+docs/agent6-round3-implementation-report.md:25 | suite-count | UNPINNED | 2156 passed, 2 skipped, 8 xfailed, exit code 0
+docs/agent6-round3-implementation-report.md:30 | suite-count | UNPINNED | 118 passed, 8 xfailed, exit 0.
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:167 | suite-count | PINNED-SAME-LINE | | Full suite, in repo at `30f0dee` | `.venv/bin/python -m pytest -ra -p no:cacheprovider` | 2605 collected; **2602 passed, 3 skipped, 0 failed, 0 errors, 0 xfailed; exit 
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:168 | suite-count | PINNED-SAME-LINE | | Full suite, clean environment at `30f0dee` (fresh clone of the pushed branch, fresh venv, Python 3.11.2, pytest 9.2.0) | same | **2602 passed, 3 skipped, 0 failed, 0 er
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:173 | suite-count | UNPINNED | | Boundary selection (verification authority, F04, F07, F08, authz, boundary, guidance/cognition/learning authority, F03, invariant) | `pytest <those files> -p no:cachepr
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:174 | suite-count | UNPINNED | | PR #27's focused F05/F06/F10 list (23 files) | `pytest <list> -p no:cacheprovider` | **202 passed** (matches #27's claim) |
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:175 | suite-count | UNPINNED | | PR #29, independent | `git archive origin/pr29` → scratch; `pytest tests/test_resource_{budget,cache,degradation,estimator,governor,limits,model_policy,scheduling}.py` 
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:176 | suite-count | UNPINNED | | PR #29, independent full suite | `pytest -ra -p no:cacheprovider` in the scratch copy | 2185 collected; **2183 passed, 2 skipped; exit 0** (205.11 s). Its report says "
+docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md:178 | suite-count | UNPINNED | | PR #28 baseline count | `pytest --collect-only` on `main` | 2055 collected — matches its claim |
+docs/agent_reports/ARENA_ROUND_2_2_CONTRACT_MAPPING.md:25 | suite-count | UNPINNED | | Full suite at this commit | 2661 collected; **2648 passed, 3 skipped, 10 xfailed (strict, registered defects), 0 failed, exit 0** (205.84 s). Command: `.venv/bin/python
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:171 | suite-count | PINNED-SAME-LINE | | PR #30 + Round 3 gates | `0b00b32` | 2651 passed, 3 skipped, 14 xfailed | 265.11 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:172 | suite-count | PINNED-SAME-LINE | | a6r3 (PR #31) | `baa315b` | 2259 passed, 2 skipped, 9 xfailed | 246.76 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:173 | suite-count | PINNED-SAME-LINE | | a3r3 | `f10fda7` | 2115 passed, 2 skipped, 12 xfailed | 225.58 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:174 | suite-count | PINNED-SAME-LINE | | a11r3 (PR #29) | `39ade73` | 2234 passed, 2 skipped, 2 xfailed | 211.35 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:175 | suite-count | PINNED-SAME-LINE | | a8 | `cbd98b0` | 2238 passed, 2 skipped | 233.58 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:176 | suite-count | PINNED-SAME-LINE | | a12r3 | `0a4c9b4` | 2119 passed, 2 skipped, 29 xfailed | 217.65 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:177 | suite-count | PINNED-SAME-LINE | | a22r3 | `5a2714b` | 2075 passed, 2 skipped, 38 xfailed | 222.63 s | 0 |
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:187 | suite-count | UNPINNED | tree and run unchanged. On PR #30 they give **367 passed, 1 skipped**.
+docs/agent_reports/ARION_ROUND_3_MASTER_STATUS.md:211 | suite-count | PINNED-NEIGHBOUR | | "2259 passed, 2 skipped, 9 xfailed" | Agent 6 report §1 | **Confirmed** (246.76 s, exit 0). Local only. |
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:55 | suite-count | UNPINNED | 2234 passed, 2 skipped, 2 xfailed (exit 0). Holds 2 of 13 gates — the same
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:69 | suite-count | UNPINNED | Suite: 2651 passed, 3 skipped, 14 xfailed (exit 0). Holds 2 of 13 gates
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:88 | suite-count | UNPINNED | | Native suite | 2259 passed, 2 skipped, 9 xfailed, 246.76 s, exit 0 — reproduced by the coordinator |
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:138 | suite-count | UNPINNED | engine, memory, cognition and registry hooks). Native suite 2115 passed,
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:166 | suite-count | PINNED-NEIGHBOUR | 9 production files, all under `arion/collaboration/**`. Native suite 2119 passed,
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:177 | suite-count | UNPINNED | `arion/interfaces/cli.py`. Native suite 2238 passed, 2 skipped (exit 0).
+docs/agent_reports/ARION_ROUND_3_SUBMISSION_VERDICTS.md:196 | suite-count | PINNED-NEIGHBOUR | 2075 passed, 2 skipped, 38 xfailed. Conflicts with PR #30 and PR #31 only on the
+docs/architecture.md:1704 | suite-count | UNPINNED | - **Suite:** 2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0. The 16
+docs/canonical-outcome-truth/interface-dependency-map.md:18 | suite-count | PINNED-SAME-LINE | | `main` | `main` | `8e490ef` | — | — | — | 2054 passed, 2 skipped, 20 xfailed³ | 20 F / 1 P | 19 F / 10 P |
+docs/canonical-outcome-truth/interface-dependency-map.md:19 | suite-count | PINNED-SAME-LINE | | `pr21` | `arena/82c68d7f-arion` | `1bbad35` | #21 | none | `test_issue18_audit_regressions.py` | 2 failed, 2062 passed, 2 skipped, 11 xfailed⁴ | 20 / 1 | 19 / 10 |
+docs/canonical-outcome-truth/interface-dependency-map.md:20 | suite-count | PINNED-SAME-LINE | | `pr25` | `arena/8f47cc1a-arion` | `7c3bce9` | #25 | 7 modified, 2 added | 17 | 2204 passed, 2 skipped, 9 xfailed | 19 / 2 | 17 / 12 |
+docs/canonical-outcome-truth/interface-dependency-map.md:21 | suite-count | PINNED-SAME-LINE | | `pr27` | `arena/54b03334-arion` | `563f7f4` | #27 | = #25 | 17 | 2203 passed, 1 load flake, 2 skipped, 9 xfailed | 19 / 2 | 17 / 12 |
+docs/canonical-outcome-truth/interface-dependency-map.md:22 | suite-count | PINNED-SAME-LINE | | `pr28` | `arena/39a8d010-arion` | `32c945d` | #28 | none | `test_false_success_memory_e2e.py` | **2056 passed, 2 skipped, 4 xfailed** | 20 / 1 | 19 / 10 |
+docs/canonical-outcome-truth/interface-dependency-map.md:23 | suite-count | PINNED-SAME-LINE | | `pr29` | `arena/9ec54f5d-arion` | `8bdff5f` | #29 | 2 modified, 11 added (`arion/resource/`) | 9 | **2192 passed, 2 skipped** | 19 / 2⁵ | 19 / 10 |
+docs/canonical-outcome-truth/interface-dependency-map.md:24 | suite-count | PINNED-SAME-LINE | | `pr30` | `arena/851b650e-arion` | `5c77a23` | **#30** | 22 modified, 4 added | 31 (+9 modified) | **2602 passed, 3 skipped** | **6 / 15** | 15 / 14 |
+docs/canonical-outcome-truth/interface-dependency-map.md:25 | suite-count | PINNED-SAME-LINE | | `9589780` | `851b650e` before PR #30 | `9589780` | none | 16 modified, 4 added | 29 (+8 modified) | 2574 passed, 3 skipped | 10 / 11 | 15 / 14 |
+docs/canonical-outcome-truth/interface-dependency-map.md:27 | suite-count | PINNED-SAME-LINE | | `agent4` | `arena/774aeba4-arion` | `6e56856` | none | none | `test_agent4_false_success_memory_regression.py` | **2058 passed, 2 skipped, 3 xfailed** | 20 / 1 | 19 / 1
+docs/canonical-outcome-truth/interface-dependency-map.md:28 | suite-count | PINNED-SAME-LINE | | `agent10` | `arena/b976ac2b-arion` | `198f356` | none | none | `test_no_false_success_invariant.py` | **2056 passed, 2 skipped, 7 xfailed** | 20 / 1 | 19 / 10 |
+docs/canonical-outcome-truth/interface-dependency-map.md:29 | suite-count | PINNED-SAME-LINE | | `agent12` | `arena/6e25153b-arion` | `b86f960` | none | 8 added (`arion/collaboration/`) | 2 | **2070 passed, 2 skipped, 6 xfailed** | 20 / 1 | 19 / 10 |
+docs/canonical-outcome-truth/round1-reaudit.md:80 | suite-count | UNPINNED | | full suite | 2054 passed, 2 skipped, 20 xfailed (with the Round 1 gate) | 2574 passed, 3 skipped | 2602 passed, 3 skipped | #29: 2192 passed, 2 skipped · #28: 2056 pass
+docs/canonical-outcome-truth.md:418 | suite-count | PINNED-NEIGHBOUR | | full suite | 2054 passed, 2 skipped, 20 xfailed (with the Round 1 gate) | 2574 passed, 3 skipped | 2602 passed, 3 skipped |
+docs/central-integration-audit.md:16 | suite-count | PINNED-SAME-LINE | | `main` `8e490ef` | baseline | 20 failed / 1 passed | 2054 passed, 2 skipped, 20 xfailed (gate included, 222 s) | reference |
+docs/central-integration-audit.md:17 | suite-count | PINNED-SAME-LINE | | **#21** `arena/82c68d7f` `1bbad351` | issue-18 audit harness + 12 strict xfails (7 files, +1,228) | 20 / 1 | 2 failed³, 2062 passed, 2 skipped, 11 xfailed | **retain** 
+docs/central-integration-audit.md:18 | suite-count | PINNED-SAME-LINE | | **#25** `arena/8f47cc1a` `7c3bce90` | F05 / F06 / F10 (39 files, +7,308 / −50) | 19 / 2 | 2204 passed, 2 skipped, 9 xfailed | **retain** — first code step |
+docs/central-integration-audit.md:19 | suite-count | PINNED-SAME-LINE | | **#27** `arena/54b03334` `563f7f4d` | #25 + one `.gitignore` line (`pytest-*.xml`) + `requirements-dev.lock` | 19 / 2 | 2203 passed, 1 load flake, 2 skipped, 9 xfailed 
+docs/central-integration-audit.md:21 | suite-count | PINNED-SAME-LINE | | **#29** `arena/9ec54f5d` `7c683033` | `arion/resource/` governor (25 files, +6,260) — unwired | 20 / 1 | 2183 passed, 2 skipped | **do not integrate as-is**; extract th
+docs/central-integration-audit.md:22 | suite-count | PINNED-SAME-LINE | | `arena/851b650e` `9589780` (no PR) | #25 + F01–F04, F07–F09, F11, F12 (80 files, +14,682 / −137) | **10 / 11** | 2574 passed, 3 skipped | **retain as the code base for 
+docs/central-integration-audit.md:61 | suite-count | PINNED-NEIGHBOUR | * suite: 2204 passed, 2 skipped, 9 xfailed; PR #21's 12 strict xfails reduced to 9 in the same change.
+docs/false-success-fix.md:68 | suite-count | UNPINNED | | full suite | `pytest -q` | **2099 passed, 2 skipped, 8 xfailed, 0 failed** (base: 2053 passed, 2 skipped) |
+docs/m0-completion-report-2026-08-29.md:17 | demo-count | UNPINNED | | `docs/architecture.md` | D3 fix: security-boundary section rewritten to reflect the implemented default-deny posture (no shell/subprocess/dynamic code; sandbox-containe
+docs/m0-completion-report-2026-08-29.md:24 | demo-count | UNPINNED | completion (exit 0, "ADR-026 demo PASSED (33 checks)") instead of crashing
+docs/m0-completion-report-2026-08-29.md:53 | suite-count | UNPINNED | 1478 passed, 2 skipped in 174.44s (exit 0)
+docs/m0-completion-report-2026-08-29.md:56 | suite-count | UNPINNED | (Previously 1,459 passed, 2 skipped. The 2 skips are unchanged and benign:
+docs/m0-completion-report-2026-08-29.md:61 | suite-count | UNPINNED | scheduler): **216 passed**.
+docs/m0-completion-report-2026-08-29.md:89 | demo-count | UNPINNED | Note: the ADR-026 demo's advertised "33 checks" count in architecture.md was
+docs/m0-completion-report-2026-08-29.md:143 | suite-count | UNPINNED | | Targeted regression tests | 216 passed |
+docs/m0-completion-report-2026-08-29.md:144 | suite-count | UNPINNED | | Full test suite | 1,478 passed, 2 skipped, exit 0 |
+docs/m0-completion-report-2026-08-29.md:145 | demo-count | UNPINNED | | All 23 demos | 23/23 pass, exit 0 (incl. previously-broken ADR-026) |
+docs/m1-completion-report-2026-08-29.md:6 | suite-count | UNPINNED | - **Baseline (M0, accepted):** 1,478 passed / 2 skipped / 23 demos / 87%
+docs/m1-completion-report-2026-08-29.md:77 | suite-count | UNPINNED | | 2. Complete authoritative suite | **1,532 passed, 2 skipped, exit 0** (~160–200 s). First full run captured verbatim: `1531 passed, 2 skipped in 160.29s`; one test adde
+docs/m1-completion-report-2026-08-29.md:122 | demo-count | UNPINNED | - **Demo count:** ADR-057/M0 docs say "23 demos"; the repo contains 21
+docs/m2-completion-report-2026-08-29.md:6 | suite-count | UNPINNED | - **Baseline (M1, accepted):** 1,532 passed / 2 skipped / 21 demos / 87%
+docs/m2-completion-report-2026-08-29.md:93 | suite-count | UNPINNED | | 2. Complete authoritative suite | **1,614 passed, 2 skipped, exit 0** (1,616 collected; +78 vs M1's 1,534). First run captured exit 0 with the same 2 baseline skips (li
+docs/m3-completion-report-2026-08-29.md:7 | suite-count | UNPINNED | - **Baseline (M2, accepted):** 1,614 passed / 2 skipped / 21 demos / 87%
+docs/m3-completion-report-2026-08-29.md:124 | suite-count | PINNED-NEIGHBOUR | | Full authoritative suite | **1,646 passed / 2 skipped / 0 failed** (1,614 M2 + 32 M3) |
+docs/m4-completion-report-2026-08-30.md:7 | suite-count | UNPINNED | - **Baseline (M3, accepted):** 1,646 passed / 2 skipped / 21 demos / 87%
+docs/m4-completion-report-2026-08-30.md:119 | suite-count | UNPINNED | | Model-path/reflection/security suites (19 files incl. poisoning, memory security, guidance authority, belief invariant, cognition authority, consolidation invariant, le
+docs/m4-completion-report-2026-08-30.md:120 | suite-count | PINNED-NEIGHBOUR | | Full authoritative suite | **1,663 passed / 2 skipped / 0 failed** (1,646 M3 + 17 M4) |
+docs/m5-completion-report-2026-08-30.md:6 | suite-count | PINNED-NEIGHBOUR | - **Baseline (M4, accepted):** 1,663 passed / 2 skipped / 21 demos / 87%
+docs/m5-completion-report-2026-08-30.md:157 | suite-count | UNPINNED | | M1–M4/model-path suites (20 files: model_backed_planner, model_config, model_fallback, model_output_limits, model_planner, model_router, model_reflection_wiring, transp
+docs/m5-completion-report-2026-08-30.md:158 | suite-count | PINNED-NEIGHBOUR | | Full authoritative suite | **1,683 passed / 2 skipped / 0 failed** (1,663 M4 + 16 wiring + 4 smoke tier-1) |
+docs/m5-completion-report-2026-08-30.md:181 | demo-count | UNPINNED | 4. **Carry-forwards unchanged:** 21-vs-23 demo discrepancy,
+docs/m7-capability-audit-2026-09-05.md:6 | suite-count | PINNED-SAME-LINE | Full-suite baseline at `64a7332`: 1953 passed / 2 skipped / 0 failed.
+docs/m8-completion-note-2026-09-06.md:20 | suite-count | PINNED-SAME-LINE | - Full suite at `64a7332`: 1955 collected, 1953 passed, 2 skipped (smoke/live-provider), 0 failed, 0 errors. Exit 0. Runtime ~205 s.
+docs/m9-architecture-sequencing-proposal.md:6 | suite-count | PINNED-SAME-LINE | **Baseline:** `64a7332` (full suite: 1955 collected, 1953 passed, 2 skipped, 0 failed, 0 errors; exit 0).
+docs/m9-architecture-sequencing-proposal.md:357 | suite-count | PINNED-SAME-LINE | - Full-suite baseline: `pytest tests/ -q` at `64a7332` → 1953 passed / 2 skipped / 0 failed / exit 0 / ~205 s.
+docs/m9b.1-completion.md:26 | suite-count | PINNED-NEIGHBOUR | **1979 collected, 1961 passed, 16 FAILED, 2 skipped, exit 1.** Whether the suite
+docs/m9b.1-completion.md:74 | suite-count | UNPINNED | model planner). Suite at M9-B.2 HEAD: **2042 collected, 2040 passed, 2 skipped,
+docs/m9b.2-architecture-proposal.md:9 | suite-count | PINNED-NEIGHBOUR | **2042/2040 passed/2 skipped/0 failed, exit 0**. §8's **M9-B.3 slice
+docs/m9b.2-completion.md:6 | suite-count | PINNED-SAME-LINE | - **Baseline:** `27a144b` (merge PR #14, `main`) — **1979 collected, 1961 passed, 16 FAILED, 2 skipped, exit 1**
+docs/m9b.2-completion.md:7 | suite-count | PINNED-NEIGHBOUR | - **HEAD:** **2042 collected, 2040 passed, 2 skipped, 0 failed, 0 errors, exit 0**
+docs/m9b.2-completion.md:100 | suite-count | UNPINNED | | Full suite green at M9-B.2 HEAD (0 failed, 0 errors, exit 0) | **2042 / 2040 passed / 2 skipped / exit 0** |
+docs/oversight/10-usability-and-safety-metrics.md:141 | suite-count | UNPINNED | is 2063 passed / 2 skipped / 12 xfailed, with one flaky concurrency test.
+docs/oversight/README.md:86 | suite-count | UNPINNED | 2053 passed / 2 skipped / 0 failed at this same commit.
+docs/phase-transition-audit-2026-08-29.md:17 | suite-count | UNPINNED | Approved & implemented**, the full test suite is green (**1,459 passed, 2 skipped,
+docs/phase-transition-audit-2026-08-29.md:69 | suite-count | UNPINNED | | Collected / passed | **1,459 passed** (1,419 test functions across 157 files incl. smoke) |
+docs/phase-transition-audit-2026-08-29.md:238 | demo-count | UNPINNED | claims the ADR-026 demo runs "33 checks, deterministic, offline" — it currently
+docs/phase-transition-audit-2026-08-29.md:259 | demo-count | UNPINNED | | `filesystem.write` (write) | ✅ (default-DENIED, approval-gated) | ADR-019 demo (26 checks); write tests; `mutation.*` audit events |
+docs/phase-transition-audit-2026-08-29.md:260 | demo-count | UNPINNED | | `filesystem.append` (append) | ✅ (default-DENIED) | ADR-020 demo (25 checks); recovery registry tests |
+docs/phase-transition-audit-2026-08-29.md:268 | demo-count | UNPINNED | | Mutation recovery registry (gated replanning) | ✅ | recovery tests + CLI `recovery *`; ADR-020 demo |
+docs/phase-transition-audit-2026-08-29.md:270 | demo-count | UNPINNED | | In-process concurrency (bounded threads) | ✅ | `test_concurrency_model.py` (830 lines), ADR-024 demo |
+docs/phase-transition-audit-2026-08-29.md:272 | demo-count | UNPINNED | | Memory: episodes/reflections/consolidation/retrieval/guidance/prune | ✅ | memory suites; CLI `memory *`; ADR-013 demo |
+docs/phase-transition-audit-2026-08-29.md:273 | demo-count | UNPINNED | | Cognition: beliefs/preferences/environment facts/goal plans/strategy outcomes | ✅ | cognition suites; CLI `cognition *`; ADR-014/015 demos |
+docs/phase-transition-audit-2026-08-29.md:311 | demo-count | UNPINNED | write/append/http capabilities (default-deny); the ADR-026 demo claim is stale
+
+VERDICT TALLY: {"FAIL": 6, "INCONCLUSIVE": 0, "NOT RUN": 2, "PASS": 4}
+OUT-OF-BAND CASES: C-11 cited-commit resolution, C-12 pinned-count reproduction (see the follow-on report and evidence files).

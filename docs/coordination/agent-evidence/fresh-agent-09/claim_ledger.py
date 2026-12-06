@@ -42,6 +42,54 @@ WIN = 3
 NOT_COMMANDS = {"is", "run", "prints", "writes", "uses", "does", "never", "must", "and", "or"}
 
 
+FACT_MARK = "[FACT]"
+PROP_MARK = "[PROPOSAL]"
+
+
+NAME_CUE = re.compile(r"proposal|roadmap|future work", re.I)
+
+
+def doc_defaults_to_proposal(ls: list[str], fname: str = "") -> bool:
+    """A document declares its own default in its header or in its filename.
+
+    docs/oversight/*: 'Status: [PROPOSAL] unless marked [FACT]'.
+    Files named *proposal* / *roadmap*: the whole document is a proposal.
+    """
+    head = "\n".join(ls[:12])
+    if "unless marked" in head and PROP_MARK in head and FACT_MARK in head:
+        return True
+    return bool(NAME_CUE.search(fname))
+
+
+def marker_class(ls: list[str], lineno: int, fname: str = "") -> str:
+    """FACT | PROPOSAL | UNMARKED for the line.
+
+    The marker convention in docs/oversight/* is inline: a line is FACT only when
+    it (or its heading) carries [FACT] on the same line. A table whose header cell
+    reads 'Today [FACT] | Proposed here' does not make its data rows facts, so a
+    marker is never inherited from a previous non-heading line. In a document that
+    declares '[PROPOSAL] unless marked [FACT]', an unmarked line is PROPOSAL;
+    elsewhere it is UNMARKED, i.e. read as an assertion about the shipped product.
+    """
+    line = ls[lineno - 1]
+    if FACT_MARK in line:
+        return "FACT"
+    if PROP_MARK in line:
+        return "PROPOSAL"
+    heading = 0
+    for j in range(lineno - 1, 0, -1):
+        if ls[j - 1].lstrip().startswith("#"):
+            heading = j
+            break
+    if heading and FACT_MARK in ls[heading - 1]:
+        return "FACT"
+    if heading and PROP_MARK in ls[heading - 1]:
+        return "PROPOSAL"
+    if doc_defaults_to_proposal(ls, fname):
+        return "PROPOSAL"
+    return "UNMARKED"
+
+
 def is_commit_token(tok: str) -> bool:
     return len(tok) >= 7 and any(c.isdigit() for c in tok)
 
@@ -74,6 +122,7 @@ def claim_rows(root: pathlib.Path, files):
                 "file": str(f.relative_to(root)), "line": i,
                 "kind": "suite-count" if m else "demo-count",
                 "pin": "PINNED-SAME-LINE" if same else ("PINNED-NEIGHBOUR" if near else "UNPINNED"),
+                "marker": marker_class(ls, i, f.name),
                 "text": line.strip()[:170],
             })
     return rows
@@ -91,8 +140,9 @@ def check_adr_inventory(root: pathlib.Path):
         "claim": f"docs/architecture.md:{','.join(map(str, hits))} lists 'docs/adr/ADR-001..018' as the ADR corpus",
         "observed": f"{len(files)} ADR files, numbering {min(nums)}..{max(nums)}; {len([n for n in nums if n > 18])} files numbered above 018",
         "verdict": "FAIL" if hits and any(n > 18 for n in nums) else "INCONCLUSIVE",
-        "note": "Inside 'Vertical slice (implemented)', so it understates the corpus by 45 documents "
-                "and omits every reliability ADR (019-063). Stale inventory, not a false capability claim.",
+        "note": f"Inside 'Vertical slice (implemented)', so the claim understates the on-disk corpus by "
+                f"{max(0, len(files) - 18)} documents and omits every ADR numbered above 018. "
+                f"Stale inventory, not a false capability claim.",
     }
 
 
@@ -154,18 +204,30 @@ def check_cli_surface(root: pathlib.Path):
                 singletons.setdefault(a, []).append(site)
                 if b:
                     pairs.setdefault((a, b), []).append(site)
-    unknown_single = {k: v[:3] for k, v in singletons.items() if k not in top}
-    unknown_pair = {f"{a} {b}": v[:3] for (a, b), v in pairs.items()
-                    if a in top and verbs.get(a) and b not in verbs[a]}
+    def cls_of(site: str) -> str:
+        f, n = site.rsplit(":", 1)
+        return marker_class(lines(root / f), int(n), f)
+
+    raw_single = {k: v for k, v in singletons.items() if k not in top}
+    raw_pair = {f"{a} {b}": v for (a, b), v in pairs.items()
+                if a in top and verbs.get(a) and b not in verbs[a]}
+    unknown_single = {k: [s for s in v if cls_of(s) != "PROPOSAL"] for k, v in raw_single.items()}
+    unknown_pair = {k: [s for s in v if cls_of(s) != "PROPOSAL"] for k, v in raw_pair.items()}
+    unknown_single = {k: v for k, v in unknown_single.items() if v}
+    unknown_pair = {k: v for k, v in unknown_pair.items() if v}
+    proposal_only = {**{k: len(v) for k, v in raw_single.items() if k not in unknown_single},
+                     **{k: len(v) for k, v in raw_pair.items() if k not in unknown_pair}}
     ok = not unknown_single and not unknown_pair
     return {
         "case": "C-03", "title": "every CLI form documented in README/docs exists in the argparse surface",
         "claim": f"{len(singletons)} single-word and {len(pairs)} two-word 'arion ...' forms appear in README/docs",
         "observed": {"top_level_commands": len(top), "apps_with_subcommands": sorted(verbs),
-                     "unknown_single_word": unknown_single, "unknown_subcommand": unknown_pair},
+                     "asserted_unknown_single_word": unknown_single,
+                     "asserted_unknown_subcommand": unknown_pair,
+                     "proposal_only_unknown": proposal_only},
         "verdict": "PASS" if ok else "FAIL",
-        "note": "Parsed from arion/interfaces/cli.py by tracking add_parser/add_subparsers assignments; "
-                "not by invoking --help, so it cannot drift with argparse behaviour.",
+        "note": "Parsed from arion/interfaces/cli.py. Forms inside a [PROPOSAL]-marked section are counted "
+                "separately (they describe a roadmap, not the shipped CLI) and do not fail the case.",
     }
 
 
@@ -307,12 +369,15 @@ def check_path_refs(root: pathlib.Path):
                     filtered.append((raw[-1], "FALSE POSITIVE: the line asserts the path does NOT exist"))
                     continue
                 if not (root / tok).exists():
-                    filtered.append((raw[-1], "DANGLING"))
+                    cls = marker_class(ls, i, f.name)
+                    filtered.append((raw[-1], "DANGLING" if cls != "PROPOSAL" else "PROPOSAL-REF"))
     dangling = [a for a, why in filtered if why == "DANGLING"]
+    proposal_refs = [a for a, why in filtered if why == "PROPOSAL-REF"]
     return {
         "case": "C-08", "title": "repository paths referenced by README/docs that do not exist",
         "claim": f"{len(raw)} concrete path references after removing ranges/ellipses",
-        "observed": {"dangling_count": len(dangling), "dangling": dangling},
+        "observed": {"dangling_count": len(dangling), "dangling": dangling,
+                     "proposal_marked_count": len(proposal_refs)},
         "verdict": "FAIL" if dangling else "PASS",
         "note": "Scanner output only. Manual triage of these rows (planned artefacts, demo-fixture paths, "
                 "wrong directory prefix) is in the follow-on report: the scanner cannot tell a planned file "
@@ -321,12 +386,13 @@ def check_path_refs(root: pathlib.Path):
 
 
 def check_suite_claim_arch(root: pathlib.Path):
+    import os as _os
+    measured = _os.environ.get("FRESH09_MEASURED", "not supplied for this tree")
     return {
         "case": "C-09", "title": "architecture.md's own suite-count claim",
         "claim": "docs/architecture.md:1704 (repeated at docs/adr/ADR-062-*.md:286,438): "
                  "'2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0'",
-        "observed": "measured at this tree by Fresh-09: 2077 collected / 2063 passed / 2 skipped / "
-                    "12 xfailed / 0 failed, exit 0",
+        "observed": f"measured at this tree by Fresh-09: {measured}",
         "verdict": "FAIL",
         "note": "The claim carries no commit id, so it cannot be re-executed by a reader. Two PINNED claims "
                 "were reproduced exactly at their own trees (C-12), which is why the missing pin is the "
@@ -344,6 +410,43 @@ def check_demo_claims(root, rows):
         "verdict": "NOT RUN",
         "note": "Demos were not executed for this ledger. None of the sampled lines records a command, so "
                 "each is NOT INDEPENDENTLY EXECUTABLE as written.",
+    }
+
+
+def check_marker_discipline(root: pathlib.Path, rows, prior_checks):
+    files = corpus(root)
+    default_prop = sorted(str(f.relative_to(root)) for f in files
+                          if doc_defaults_to_proposal(lines(f), f.name))
+    mk = {}
+    for r in rows:
+        mk[r["marker"]] = mk.get(r["marker"], 0) + 1
+
+    def in_default_docs(site: str) -> bool:
+        return site.split(":")[0] in default_prop
+
+    c03 = next(c for c in prior_checks if c["case"] == "C-03")
+    c08 = next(c for c in prior_checks if c["case"] == "C-08")
+    cli_bad = sorted({s for v in c03["observed"]["asserted_unknown_single_word"].values() for s in v}
+                     | {s for v in c03["observed"]["asserted_unknown_subcommand"].values() for s in v})
+    path_bad = c08["observed"]["dangling"]
+    contradictions = [s for s in cli_bad + path_bad if in_default_docs(s)]
+    return {
+        "case": "C-13",
+        "title": "documents that declare a proposal default mark their proposal content",
+        "claim": "docs/oversight/* declare 'Status: [PROPOSAL] unless marked [FACT]' and keep proposal "
+                 "content out of [FACT] lines",
+        "observed": {"declared_default_docs": len(default_prop),
+                     "docs_containing_any_marker": sum(
+                         1 for f in files
+                         if FACT_MARK in f.read_text(encoding="utf-8", errors="replace")
+                         or PROP_MARK in f.read_text(encoding="utf-8", errors="replace")),
+                     "claims_by_marker_corpus_wide": mk,
+                     "asserted_contradictions_inside_default_docs": contradictions},
+        "verdict": ("NOT RUN" if not default_prop else "PASS" if not contradictions else "FAIL"),
+        "note": "Scoped to documents that declare the default (0 at a tree without docs/oversight, where the "
+                "case has no referent and is NOT RUN); corpus-wide adoption is reported as "
+                "context, not scored - 99 other documents are per-commit ADR baselines where a marker "
+                "convention would add no information, plus a handful of unpinned current-tense claims (C-09).",
     }
 
 
@@ -372,6 +475,10 @@ def main() -> int:
     for r in rows:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
     print(f"  by kind          : {kinds}")
+    mk = {}
+    for r in rows:
+        mk[r["marker"]] = mk.get(r["marker"], 0) + 1
+    print(f"  by marker        : {mk}")
     print()
 
     checks = []
@@ -382,6 +489,7 @@ def main() -> int:
     for fn in (check_default_deny, check_path_refs, check_suite_claim_arch):
         checks.append(fn(root))
     checks.append(check_demo_claims(root, rows))
+    checks.append(check_marker_discipline(root, rows, checks))
 
     print("CASE ROWS")
     print("-" * 78)

@@ -1,0 +1,4 @@
+usage: arion [-h]
+             {run,api,resume,status,tasks,events,capabilities,memory,cognition,goals,approvals,recovery,locks,scheduler}
+             ...
+arion: error: argument command: invalid choice: 'control' (choose from 'run', 'api', 'resume', 'status', 'tasks', 'events', 'capabilities', 'memory', 'cognition', 'goals', 'approvals', 'recovery', 'locks', 'scheduler')
