@@ -40,6 +40,7 @@ from arion.capabilities.registry import (
     CapabilityRegistry,
     NO_EVIDENCE_POLICY,
     VerificationResolutionError,
+    is_declared_retry_safe,
     is_mutating,
     resolve_verification_policy,
 )
@@ -5569,14 +5570,23 @@ class ArionEngine:
             "risk": request.risk,
             "side_effects": request.side_effects,
             "resource_kind": request.resource_kind,
+            # Round 5 (Fresh-11 / Fresh-03 F03-02): an approval is bound to
+            # the retry declarations too, so withdrawing or flipping one
+            # invalidates a stored approval instead of silently surviving.
+            "idempotent": getattr(request, "idempotent", None),
+            "retry_safe": getattr(request, "retry_safe", None),
         }
         srp: list[str] = []
+        reversible: bool | None = None
         try:
             spec = self.registry.action_spec(request.capability, request.action)
             if spec is not None:
                 srp = list(getattr(spec, "security_relevant_params", []) or [])
+                value = getattr(spec, "reversible", None)
+                reversible = value if isinstance(value, bool) else None
         except Exception:
             srp = []
+        fp["reversible"] = reversible
         fp["security_relevant_params"] = {
             key: request.params.get(key) for key in srp if key in request.params
         }
@@ -5771,6 +5781,16 @@ class ArionEngine:
         from arion.state.locks import MutationLockError
 
         unverifiable = False
+        # Round 5 (Fresh-11, reproduced on 5c505a4): every retry / in-doubt
+        # decision below used the RESOLVED spec.retry_safe, which is
+        # permissive when the author omitted it - so a mutation nobody
+        # declared retry-safe was retried and its effect duplicated. A
+        # MUTATION may now be repeated, or treated as definitely not
+        # applied, only when retry_safe=True AND idempotent=True were both
+        # explicitly declared; otherwise it is journaled before dispatch
+        # and fenced as in-doubt when it fails. Non-mutating actions are
+        # unchanged.
+        retry_ok = spec.retry_safe if not mutating else is_declared_retry_safe(spec)
         while step.attempts < step.max_attempts:
             # Every retry is a new external invocation and therefore needs a
             # fresh exact goal-run ownership decision.
@@ -5779,7 +5799,7 @@ class ArionEngine:
                 return
             step.attempts += 1
             step.status = StepStatus.RUNNING
-            if mutating and not spec.retry_safe:
+            if mutating and not retry_ok:
                 # Issue #23 / F10: durably journal the mutation intent BEFORE
                 # dispatch.  A hard crash after the side effect but before the
                 # outcome is persisted leaves this row open, and the resume
@@ -5895,8 +5915,10 @@ class ArionEngine:
                 if mutating:
                     self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
                                success=False, detail={"error": exec_error, "attempt": step.attempts})
-                # retry only if the action is metadata-marked retry-safe
-                if step.attempts >= step.max_attempts or not spec.retry_safe:
+                # retry only if the action may be repeated automatically
+                # (a mutation: only on an explicit retry_safe + idempotent
+                # declaration)
+                if step.attempts >= step.max_attempts or not retry_ok:
                     break
                 self._emit(
                     "step.retrying",
@@ -5909,7 +5931,7 @@ class ArionEngine:
             except Exception as exc:  # unexpected capability/extension failure
                 # A non-retry-safe mutation may already have applied: its
                 # outcome is IN_DOUBT, never a clean failure.
-                in_doubt = mutating and not spec.retry_safe
+                in_doubt = mutating and not retry_ok
                 step.status = (StepStatus.IN_DOUBT if in_doubt
                                else StepStatus.FAILED)
                 step.error = sanitize_error_text(
@@ -5924,7 +5946,7 @@ class ArionEngine:
                                step_id=_step_id(step), success=False,
                                detail={"error": step.error,
                                        "outcome": "in_doubt" if in_doubt else "failed"})
-                    if not spec.retry_safe:
+                    if not retry_ok:
                         self._record_recovery_required(task, step, spec, step.error)
                 self._emit("error", task_id=task.id, step_id=_step_id(step), success=False, detail={"error": step.error})
                 return
@@ -5961,7 +5983,7 @@ class ArionEngine:
             verify_failed = True
             step.outcome = StepOutcome.FAILED.value
             step.error = "verification failed"
-            if step.attempts < step.max_attempts and spec.retry_safe:
+            if step.attempts < step.max_attempts and retry_ok:
                 self._emit(
                     "step.retrying",
                     task_id=task.id,
@@ -5975,7 +5997,7 @@ class ArionEngine:
         if unverifiable:
             # A non-retry-safe mutation may already have applied: IN_DOUBT and
             # fenced for recovery. Everything else is UNVERIFIABLE.
-            in_doubt = mutating and not spec.retry_safe
+            in_doubt = mutating and not retry_ok
             step.status = (StepStatus.IN_DOUBT if in_doubt else StepStatus.FAILED)
             step.outcome = (StepOutcome.IN_DOUBT.value if in_doubt
                             else StepOutcome.UNVERIFIABLE.value)
@@ -6002,7 +6024,7 @@ class ArionEngine:
 
         step.status = StepStatus.FAILED
         step.outcome = StepOutcome.FAILED.value
-        if mutating and not spec.retry_safe and exec_error is not None:
+        if mutating and not retry_ok and exec_error is not None:
             # Non-retry-safe mutation failed: the operation may have partially
             # applied. NEVER infer safe-to-repeat from the failure itself; the
             # task fails durably with an explainable recovery-required error
@@ -6031,7 +6053,7 @@ class ArionEngine:
         # (ADR-020). Verification failure of a mutation is a recovery case too
         # (ADR-021 Phase D): the mutation happened, the postcondition is
         # unconfirmed.
-        recovery_needed = mutating and not spec.retry_safe and (exec_error is not None or verify_failed)
+        recovery_needed = mutating and not retry_ok and (exec_error is not None or verify_failed)
         if recovery_needed:
             # The effect is unconfirmed: the canonical outcome is IN_DOUBT,
             # whatever the lifecycle label says.

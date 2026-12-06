@@ -307,6 +307,11 @@ class ActionSpec:
             "reversible": self.reversible,
             "idempotent": self.idempotent,
             "retry_safe": self.retry_safe,
+            # Round 5: the resolved values above may come from a default;
+            # these say whether the author actually declared them.
+            "side_effects_declared": self.side_effects_declared,
+            "idempotent_declared": self.idempotent_declared,
+            "retry_safe_declared": self.retry_safe_declared,
             "resource_kind": self.resource_kind,
             "resource_param": self.resource_param,
             "param_schema": self.param_schema,
@@ -584,6 +589,26 @@ HISTORICAL_DEFAULT_POLICY = "non_empty"
 # historical `non_empty` fallback made "the capability returned something"
 # indistinguishable from "the requested outcome was established".
 NO_EVIDENCE_POLICY = "unverifiable"
+
+
+def is_declared_retry_safe(spec: Any) -> bool:
+    """Whether an action's author EXPLICITLY authorised automatic repetition.
+
+    Round 5 (Fresh-11, reproduced on 5c505a4): the retry / in-doubt
+    decisions in the engine read the RESOLVED ``spec.retry_safe``, which
+    stays permissive when the author omitted it, so a mutation nobody
+    declared retry-safe was retried mid-run and its effect duplicated.
+    An automatic retry re-dispatches the same external invocation, so it
+    needs explicit evidence: ``retry_safe=True`` AND ``idempotent=True``,
+    both declared. Omitted is unknown, and unknown work is journaled
+    before dispatch, never repeated, and fenced as in-doubt when it fails.
+    """
+    return bool(
+        getattr(spec, "retry_safe_declared", False)
+        and getattr(spec, "retry_safe", False) is True
+        and getattr(spec, "idempotent_declared", False)
+        and getattr(spec, "idempotent", False) is True
+    )
 
 
 def is_mutating(spec: ActionSpec) -> bool:
