@@ -14,7 +14,7 @@
   - PR #63 (Agent 1, draft, OPEN): head `15a3dd0f2ea6c25288635bbdee08b47f3f089f09` on `arena/851b650e-arion`, base `coordination/30-agent-work-orders-2026-12-05`. Report commit `49f76ad4d3ee469fb086021c355a6b815612cff1`.
   - PR #30 head `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`; PR #31 head `4346f1fa5223dbbed5c26e135fb01a17b38148c4` (pinned by Issues #45/#61, not re-fetched as trees).
 - **Report branch:** `arena/7a576b79-arion` (assigned session branch; fast-forwarded to `a4e3fa4` to include the coordination packet, then report-only commit on top)
-- **Report commit:** see PR head (pinned in PR body; initial report commit + SHA-field update — see PR body for both SHAs). This file is the only deliverable; evidence snapshot is in `docs/coordination/agent-evidence/fresh-agent-05/`.
+- **Report commit:** `8c487fa9e59b28b77d142106dd44d274aaada63e` (initial report commit; HEAD after SHA-field update is pinned in PR body — see PR for final HEAD). This file is the only deliverable; evidence snapshot is in `docs/coordination/agent-evidence/fresh-agent-05/`.
 - **Environment:** Linux sandbox, `gh` CLI, `git` 2.39.5-class, CPython 3.11.2 (per PR #62/#63 evidence; this report ran no pytest — read-only inspection only).
 - **CI check at inspection:** `gh run list` empty; `gh api .../actions/runs` total_count `0`; `.github/workflows` returns 404 (Not Found). **No GitHub Actions workflow or run exists for any SHA.** Nothing in this report is CI evidence.
 - **Candidate branch check:** `gh api .../branches` filtered for `candidate|reliability|canonical|integration` → **no match**. `candidate/reliability-2026-12-05` does not exist on the remote (consistent with Issue #64 §3 and PR #62 §4 / PR #63 blockers).
