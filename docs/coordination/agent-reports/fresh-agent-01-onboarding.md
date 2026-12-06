@@ -191,6 +191,17 @@ Anything less is a progress report, however large the test count. Explicitly: a 
 6. **Fallback if comments are permission-blocked:** publish the complete entry in the PR conversation, commit a registry entry into the branch, and record the *exact* error (`403 Resource not accessible by integration`). Never route the report through the repository owner, and never leave the only copy outside GitHub.
 7. Production code belongs to Agent 6 on the canonical branch — never on the report branch.
 
+**Publication record (measured, not assumed).** PR: [#73](https://github.com/yashmitvats1-hash/Arion/pull/73) (draft, base `coordination/30-agent-work-orders-2026-12-05@a4e3fa4b`). Registry comment on **Issue #64 and Issue #32 both failed** with the same permission boundary other agents reported:
+
+```
+$ gh api repos/yashmitvats1-hash/Arion/issues/64/comments -f body="…"
+{"message":"Resource not accessible by integration","status":"403"}   (exit 1)
+$ gh api repos/yashmitvats1-hash/Arion/issues/32/comments -f body="…"
+{"message":"Resource not accessible by integration","status":"403"}   (exit 1)
+```
+
+The **PR conversation works** (`POST /issues/73/comments` succeeded), so per Issues #32 §fallback and #45 rule 6 the complete registry entry was published there instead: `https://github.com/yashmitvats1-hash/Arion/pull/73#issuecomment-7451650964`. No work was routed through the repository owner, and no copy of this report exists only outside GitHub.
+
 **What I did:** kept the fixed session branch `arena/e7152d99-arion` (based on `main@77dad38`, not on the coordination branch, to keep the diff to my own files); added only the two document/evidence paths above; opened a draft, unmergeable-by-intent PR against the coordination branch; registered it on Issue #64 and #32 (outcome and exact error recorded in the report, §8). Evidence standards followed: every number pinned to `77dad38` or to the candidate tree, environment and commands listed, local results labelled local, third-party claims labelled third-party, positive control included with the false-skip repro, secret-free.
 
 ---
@@ -245,7 +256,7 @@ I have not modified production code, shared tests, workflows, ADRs or another ag
 Concretely, on `arena/e7152d99-arion`:
 
 - **Added** (only): `docs/coordination/agent-reports/fresh-agent-01-onboarding.md`, `docs/coordination/agent-evidence/fresh-agent-01/{probes.sh, probes-77dad38-2026-12-06.txt, full-suite-77dad38-2026-12-06.txt, live-state-2026-12-06.txt}`.
-- **Changed/deleted:** nothing. `arion/**`, `tests/**`, `scripts/**`, `docs/adr/**` and `.github/**` are untouched (`git status` clean apart from the added paths; `arion/` and `tests/` tree hashes at my branch tip equal `main`'s).
+- **Changed/deleted:** nothing. `git diff --name-status origin/main..HEAD` lists **5 additions, 0 modifications, 0 deletions**; `arion/` and `tests/` tree objects are byte-identical to `main`'s (`arion` = `86d8375181a48b37d31b2167cd1058ca0ef905b8`, `tests` = `7b1603ffe91514204f8b2a3c15d95dc562fc8416`).
 - **Read-only operations on foreign refs:** fetched `coordination/30-agent-work-orders-2026-12-05` and read PR #62's candidate tip as a **local** ref (`8ba6320`); nothing was pushed to either, and no remote ref was created or moved.
 - **Not done:** no merge, no force-push, no rebase of a published branch, no release/deployment, no branch-protection change, no comment on any other agent's PR, no self-assignment of production work.
 - **Unverified by me, and therefore not claimed:** the candidate's suite counts (2787/3/0), Agent 21's 64 probes, Agent 24's 13 memory gates, Agent 22's 58 gates, Agent 27's 59-node manifest, Agent 30's oracle, and anything about the `identity/`, `initiative/`, `resource/`, `maintenance/`, `collaboration/` subsystems beyond what their own reports state. All of my own numbers are local sandbox measurements on CPython 3.11.2 / pytest 9.2.0 / git 2.39.5 with 2 vCPU, and **none of them is CI**.
