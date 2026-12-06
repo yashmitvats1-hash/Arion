@@ -362,12 +362,13 @@ def test_m11a_missing_required_schema_keys_fails_closed(tmp_path: Path) -> None:
 
 
 # ==========================================================================
-# CONTRACT GATES FOR DEFECTS OPEN ON main@77dad38 (strict xfail on main;
-# remove xfail markers when Agent 6 ports the reconciled contract)
+# CONTRACT GATES FOR REQUIRED HTTP-VERIFICATION BEHAVIOR
+# Round 5 (Issue #78, Fresh-02 F-02-03): the 16 `xfail(strict=True)` markers were
+# removed. They are ordinary gates now: a green run means the required behavior is
+# present; a red run is an honest defect, never a suppressed pass.
 # ==========================================================================
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M01b: http_status_ok must be registered and accept HTTP 200 without false negatives (fails on main & PR #31)")
 def test_m01b_http200_under_explicit_http_status_ok_succeeds(tmp_path: Path) -> None:
     calls, final, task, events = _run_obs(
         tmp_path,
@@ -380,7 +381,6 @@ def test_m01b_http200_under_explicit_http_status_ok_succeeds(tmp_path: Path) -> 
     assert any(e.kind == "verification.passed" for e in events)
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M02a: StdlibHttpTransport decodes invalid UTF-8 with errors='replace' instead of failing closed")
 def test_m02a_http200_invalid_utf8_bytes_fails_closed(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
@@ -409,7 +409,6 @@ def test_m02a_http200_invalid_utf8_bytes_fails_closed(
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M02b: HTTP 200 with body=None (non-string body) passes verification on both main and PR #30")
 def test_m02b_http200_with_none_body_fails_closed(tmp_path: Path) -> None:
     from arion.capabilities.registry import KNOWN_VERIFICATION_POLICIES
 
@@ -424,7 +423,6 @@ def test_m02b_http200_with_none_body_fails_closed(tmp_path: Path) -> None:
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M03b: http_status_ok with narrowed bounds min=200, max=200 must reject HTTP 204 cleanly via status range, not unknown policy")
 def test_m03b_http204_under_narrow_200_only_bounds_fails_for_status_range(tmp_path: Path) -> None:
     calls, final, task, events = _run_obs(
         tmp_path,
@@ -440,7 +438,6 @@ def test_m03b_http204_under_narrow_200_only_bounds_fails_for_status_range(tmp_pa
     assert any(e.detail.get("status") == 204 for e in ver_failed)
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M04c: bare 302 without Location header returns status=302 and passes main's schema_keys")
 def test_m04c_redirect_bare_302_without_location_fails_closed(tmp_path: Path) -> None:
     tr = FakeTransport({URL: HttpResponse(status=302, headers={}, body="")})
     final, task, _ = _run_http(tmp_path, tr, max_attempts=1)
@@ -449,7 +446,6 @@ def test_m04c_redirect_bare_302_without_location_fails_closed(tmp_path: Path) ->
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M04d: same-origin redirect from .json API to 200 OK text/html SSO login wall passes verification without content-type/JSON corroboration")
 def test_m04d_redirect_json_to_html_sso_wall_fails_closed(tmp_path: Path) -> None:
     login_url = f"{ORIGIN}/sso/login"
     tr = FakeTransport(
@@ -469,7 +465,6 @@ def test_m04d_redirect_json_to_html_sso_wall_fails_closed(tmp_path: Path) -> Non
 
 
 @pytest.mark.parametrize("status_code", [400, 403, 404, 500])
-@pytest.mark.xfail(strict=True, reason="A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)")
 def test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed(
     tmp_path: Path, status_code: int
 ) -> None:
@@ -488,7 +483,6 @@ def test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed(
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M06c: timeout on Attempt 1 followed by HTTP 500 on Attempt 2 completes the goal on main")
 def test_m06c_timeout_then_http500_fails_closed(tmp_path: Path) -> None:
     tr = SeqTransport(
         [
@@ -502,7 +496,6 @@ def test_m06c_timeout_then_http500_fails_closed(tmp_path: Path) -> None:
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M07a: StdlibHttpTransport raw.read(max_bytes + 1) silently truncates premature-EOF HTTP 200 responses with Content-Length mismatch")
 def test_m07a_truncated_http200_content_length_mismatch_fails_closed(tmp_path: Path) -> None:
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -543,7 +536,6 @@ def test_m07a_truncated_http200_content_length_mismatch_fails_closed(tmp_path: P
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M07c: StdlibHttpTransport HTTPError branch reads max_bytes + 1 without enforcing max_bytes")
 def test_m07c_oversized_http500_stdlib_enforces_max_bytes(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -572,7 +564,6 @@ def test_m07c_oversized_http500_stdlib_enforces_max_bytes(
         {"status": 200.0, "body": "float status"},
     ],
 )
-@pytest.mark.xfail(strict=True, reason="A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present")
 def test_m08b_malformed_or_bool_status_fails_closed(
     tmp_path: Path, bad_obs: dict[str, Any]
 ) -> None:
@@ -588,7 +579,6 @@ def test_m08b_malformed_or_bool_status_fails_closed(
 
 
 @pytest.mark.parametrize("empty_args", [{}, {"keys": []}, {"keys": [""]}])
-@pytest.mark.xfail(strict=True, reason="A22-M10 / R21-C07b: empty or blank schema_keys vacuously passes verification")
 def test_m10_empty_or_blank_schema_keys_fails_closed(
     tmp_path: Path, empty_args: dict[str, Any]
 ) -> None:
@@ -602,7 +592,6 @@ def test_m10_empty_or_blank_schema_keys_fails_closed(
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M11b: schema_keys with keys='ab' iterates characters instead of rejecting non-list keys")
 def test_m11b_malformed_schema_keys_non_list_fails_closed(tmp_path: Path) -> None:
     calls, final, task, _ = _run_obs(
         tmp_path,
@@ -614,7 +603,6 @@ def test_m11b_malformed_schema_keys_non_list_fails_closed(tmp_path: Path) -> Non
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M12a: proposer-supplied non_empty policy overrides http.get transport authority on main")
 def test_m12a_proposer_cannot_override_http_transport_authority(tmp_path: Path) -> None:
     tr = FakeTransport({URL: HttpResponse(status=500, headers={}, body='{"looks":"fine"}')})
     final, task, _ = _run_http(
@@ -628,7 +616,6 @@ def test_m12a_proposer_cannot_override_http_transport_authority(tmp_path: Path) 
     assert task.steps[0].status == StepStatus.FAILED
 
 
-@pytest.mark.xfail(strict=True, reason="A22-M12b: proposer-supplied widened http_status_ok bounds (max=599) must be rejected without unknown-policy error")
 def test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx(tmp_path: Path) -> None:
     calls, final, task, events = _run_obs(
         tmp_path,
@@ -652,7 +639,6 @@ def test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx(tmp_path: Path)
         {"error": "upstream: not found", "status": 404},  # exact R21-C07 ErrorShaped
     ],
 )
-@pytest.mark.xfail(strict=True, reason="A22-M13 / R21-C07a: capability ok=False, non-bool ok, and error-shaped observations pass verification")
 def test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed(
     tmp_path: Path, err_obs: dict[str, Any]
 ) -> None:

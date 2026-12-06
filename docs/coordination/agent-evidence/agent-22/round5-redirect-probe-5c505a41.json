@@ -1,0 +1,104 @@
+{
+  "agent": "Agent 22",
+  "arion_file": "/tmp/a22r5/src/arion/__init__.py",
+  "capability_branches": [
+    {
+      "case": "A22R5-01",
+      "error_masked": "redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "label": "containment_escape",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "A22R5-02",
+      "error_masked": "redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "label": "policy_boundary",
+      "verdict": "FAIL"
+    },
+    {
+      "case": "A22R5-09",
+      "error_masked": "malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'",
+      "label": "malformed_url",
+      "verdict": "FAIL"
+    }
+  ],
+  "issue": 78,
+  "round": 5,
+  "scenarios": [
+    {
+      "case": "A22R5-04",
+      "execution_param_retained": true,
+      "goal_status": "active",
+      "http_calls": 2,
+      "initial_url_masked": "https://allowed.example/start",
+      "label": "containment_escape",
+      "leak_sinks": [
+        "jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')",
+        "tasks.snapshot('error', 'steps[0].error')",
+        "audit_events.detail(4)",
+        "scheduler_work.error(1)",
+        "scheduler_events.reason(1)",
+        "scheduler_events.detail(1)",
+        "episodic_memories.failures(1)",
+        "reflections.what_failed(1)"
+      ],
+      "refused_target_fetched": false,
+      "step_error_masked": "redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "task_error_masked": "redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "task_statuses": [
+        "failed"
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case": "A22R5-05",
+      "execution_param_retained": true,
+      "goal_status": "active",
+      "http_calls": 2,
+      "initial_url_masked": "https://allowed.example/start",
+      "label": "policy_boundary_f08",
+      "leak_sinks": [
+        "jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')",
+        "tasks.snapshot('error', 'steps[0].error')",
+        "audit_events.detail(4)",
+        "scheduler_work.error(1)",
+        "scheduler_events.reason(1)",
+        "scheduler_events.detail(1)",
+        "episodic_memories.failures(1)",
+        "reflections.what_failed(1)"
+      ],
+      "refused_target_fetched": false,
+      "step_error_masked": "redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "task_error_masked": "redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>' (initial 'https://allowed.example')",
+      "task_statuses": [
+        "failed"
+      ],
+      "verdict": "FAIL"
+    },
+    {
+      "case": "A22R5-06",
+      "execution_param_retained": true,
+      "goal_status": "active",
+      "http_calls": 10,
+      "initial_url_masked": "https://allowed.example/loop?a22r5ckey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>",
+      "label": "redirect_limit",
+      "leak_sinks": [
+        "jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')",
+        "tasks.snapshot('error', 'steps[0].error')",
+        "audit_events.detail(4)",
+        "scheduler_work.error(1)",
+        "scheduler_events.reason(1)",
+        "scheduler_events.detail(1)",
+        "episodic_memories.failures(1)",
+        "reflections.what_failed(1)"
+      ],
+      "refused_target_fetched": null,
+      "step_error_masked": "too many redirects (>5) for 'https://allowed.example/loop?a22r5ckey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>'",
+      "task_error_masked": "too many redirects (>5) for 'https://allowed.example/loop?a22r5ckey=<REDACTED-SECRET>#<REDACTED-FRAGMENT>'",
+      "task_statuses": [
+        "failed"
+      ],
+      "verdict": "FAIL"
+    }
+  ],
+  "source_root": "/tmp/a22r5/src"
+}

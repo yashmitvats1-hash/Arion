@@ -1,13 +1,19 @@
-# Agent 22 Evidence Bundle — HTTP-Response Validator, Standalone Patch Artifacts & 58-Gate Ordinary Pytest Suite
+# Agent 22 Evidence Bundle — HTTP-Response Validator, Redirect Redaction (Round 5), Standalone Patch Artifacts & 58-Gate Ordinary Pytest Suite
 
 - **Agent:** Agent 22 (`arena/c1c7c4b5-arion`, open PR [#57](https://github.com/yashmitvats1-hash/Arion/pull/57))
 - **Reports:**
   - `docs/coordination/agent-reports/agent-22-verification-authority-http-validator.md` (Initial 30-Agent report, commit `8ad8db2e2b7a28933f4240872f0f0468d87d1e89`)
   - `docs/coordination/agent-reports/agent-22-issue45-http-verification-validator.md` (Issue #45 4-head matrix report, commits `beb7fdea944d` / `7fdb1b95e0a1`)
   - `docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md` (Issue #61 Round 4 standalone patches, 58-node manifest & PR #62 candidate lineage validation)
+  - `docs/coordination/agent-reports/agent-22-round5-http-semantics-and-redirect-redaction.md` (Issue #78 Round 5: frozen-SHA validation, independent F03-07 redirect reproduction, 42 strict-xfail conversions)
 - **Independent Candidate Gate Suite (`58` ordinary tests, `0` skips, `0` xfails):**
   - `tests/independent/agent-22/test_issue45_http_verification_validator.py`
   - Node-ID manifest: `docs/coordination/agent-evidence/agent-22/agent22-pytest-node-ids.json` & `agent22-pytest-node-ids.txt`
+- **Round 5 modules (Issue #78, frozen SHA `5c505a41…`):**
+  - `tests/independent/agent-22/test_round5_http_redirect_redaction.py` — 10 ordinary gates (`0` skips, `0` xfails) independently reproducing Fresh-03 F03-07 + positive control
+  - `tests/test_agent22_http_verification_authority.py` / `tests/test_agent22_verification_contract.py` — all **42** `xfail(strict=True)` markers removed (Fresh-02 F-02-03); ordinary verdicts only
+  - `round5-gate-matrix.json` — machine-readable counts/node IDs/failure messages; `round5_summarize.py` regenerates it from the JUnit XML
+  - `round5-redirect-probe-5c505a41.json` + `round5_redirect_probe.py` — per-case sink lists with masked secrets
 - **Standalone Patch Artifacts for Agent 6:**
   - `agent22-minimal-twofile-pr30-d03f4b0.patch` (`arion/capabilities/http.py` + `arion/orchestration/engine.py` against `PR #30 @ 97d94d2` / canonical base `d03f4b0`)
   - `agent22-minimal-twofile-candidate-e0905fd.patch` (`arion/capabilities/http.py` + `arion/orchestration/engine.py` adapted cleanly to Agent 6's PR #62 candidate `e0905fd` / `8959ba2`)
@@ -25,6 +31,10 @@
 | `Agent 6 Candidate` (PR #62 lineage tip) | `e0905fdc2b150a281cc38bd8b23dd1671e330061` | **`32 PASS / 6 FP / 0 FN`** | **`40 passed, 18 failed`** | **`1`** | **`HOLD / FAIL` (Agent 22 patch not yet ported)** |
 | *Ephemeral Proof (`d03f4b0` + 2-file)* | `d03f4b02d8dc` + `agent22-minimal-twofile-pr30-d03f4b0.patch` | `38 PASS / 0 FP / 0 FN` | `58 passed, 0 failed` | `0` | *Local patch proof only — NOT canonical pass* |
 | *Ephemeral Proof (`e0905fd` + 2-file)* | `e0905fdc2b15` + `agent22-minimal-twofile-candidate-e0905fd.patch` | `38 PASS / 0 FP / 0 FN` | `58 passed, 0 failed` | `0` | *Local patch proof only — NOT canonical pass* |
+| **Frozen validation SHA (Issue #78)** | **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (`arion` tree `ad5e617d…`) | **`32 PASS / 6 FP / 0 FN`** | **`40 passed, 18 failed`** | **`1`** | **`FAIL / HOLD`** |
+| Frozen SHA — Round 5 redirect gates | same SHA | — | **`2 passed, 8 failed`** (`0` skips, `0` xfails) | `1` | **`FAIL` (F03-07 reproduced)** |
+| Frozen SHA — Agent 22 contract gates (xfail removed) | same SHA | — | **`57 passed, 19 failed`** (`0` xfails) | `1` | **`FAIL` (honest)** |
+| Frozen SHA — shipped control (11 modules) | same SHA | — | **`199 passed, 0 failed`** | `0` | control green |
 
 ## Reproducer Commands
 
@@ -38,4 +48,11 @@ ARION_EXPECTED_SOURCE_ROOT="$(pwd)" .venv/bin/pytest -q tests/independent/agent-
 
 # 3. Run the standalone 38-case JSON audit against any checkout directory:
 .venv/bin/python docs/coordination/agent-evidence/agent-22/run_issue45_http_verification_audit.py /path/to/checkout
+
+# 4. Round 5 redirect redaction gates + per-case sink probe (frozen SHA `5c505a41…`):
+ARION_EXPECTED_SOURCE_ROOT="$PWD" .venv/bin/pytest -q tests/independent/agent-22/test_round5_http_redirect_redaction.py
+PYTHONPATH="$PWD" .venv/bin/python docs/coordination/agent-evidence/agent-22/round5_redirect_probe.py "$PWD"
+
+# 5. Rebuild the machine-readable gate matrix from the recorded JUnit XML:
+.venv/bin/python docs/coordination/agent-evidence/agent-22/round5_summarize.py docs/coordination/agent-evidence/agent-22
 ```

@@ -1,29 +1,35 @@
-# Agent 22 — Direct-Publication Registry Entry (Issues #32, #45 & #61)
+# Agent 22 — Direct-Publication Registry Entry (Issues #32, #45, #61 & #78)
 
 - **Agent:** Agent 22 — Verification authority and HTTP-response validator
 - **Overall Status / Verdict:** **`HOLD` (`NOT RELEASE-READY`)**
   - Initial 30-agent work-order audit (`docs/coordination/agent-reports/agent-22-verification-authority-http-validator.md`): **COMPLETE** (commit `8ad8db2e2b7a28933f4240872f0f0468d87d1e89`)
   - Issue #45 4-head matrix validation (`docs/coordination/agent-reports/agent-22-issue45-http-verification-validator.md`): **COMPLETE** (commits `beb7fdea944d921a282d40dfe150c6cf5eb75304` / `7fdb1b95e0a15a7bd3532f150da47b234268ddb1`)
   - Issue #61 Round 4 standalone patch artifacts, 58-gate ordinary pytest suite (`0` skips, `0` xfails, `arion.__file__` check), 58-node manifest, and evaluation of Agent 6's published PR #62 candidate lineage (`d03f4b02d8dc` & `e0905fdc2b15`) (`docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md`): **COMPLETE**
+  - Issue #78 Round 5 frozen-SHA validation + independent Fresh-03 F03-07 redirect reproduction + 42 strict-xfail conversions (`docs/coordination/agent-reports/agent-22-round5-http-semantics-and-redirect-redaction.md`): **COMPLETE** (Phase A done; AC-A22-R5-1..6 published; lane stays `FAIL / HOLD` pending Agent 6's remediation SHA)
   - Canonical candidate HTTP/verification gate status: **`HOLD / FAIL` on unported `e0905fdc2b150a281cc38bd8b23dd1671e330061` (`40/58` ordinary pytest gates passing, `18/58` failing; `32/38` Issue #45 audit)** — Agent 22's standalone two-file patch (`agent22-minimal-twofile-candidate-e0905fd.patch`) is published and verified (`58/58` local ephemeral patch proof, `0` regressions across 22 existing candidate modules), awaiting Agent 6's port onto the canonical candidate, Agent 1's canonical SHA confirmation (`refs/heads/candidate/reliability-2026-12-05` not yet pushed as a named remote ref), GitHub Actions CI (`0` runs currently), and Agent 28's release verdict.
 - **Branch:** `arena/c1c7c4b5-arion` (open report PR [#57](https://github.com/yashmitvats1-hash/Arion/pull/57) targeting `coordination/30-agent-work-orders-2026-12-05`; kept open and unmerged)
 - **PR Conversation Submission URLs (Rule 6 / Issue #61):**
   - Issue #45 entry: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106`
   - Issue #61 Round 4 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7436605127`
+  - Issue #78 Round 5 update: __PR57_ROUND5_COMMENT__
+  - Peer coordination (Agent 18 / Fresh-03, PR #74): __PR74_COORD_COMMENT__
 - **Report Commit SHAs:**
   - `8ad8db2e2b7a28933f4240872f0f0468d87d1e89` (Initial 30-agent report)
   - `beb7fdea944d921a282d40dfe150c6cf5eb75304` / `7fdb1b95e0a15a7bd3532f150da47b234268ddb1` (Issue #45 report & 4-head matrix)
   - `86024b098bfc56343e56d115140481aea3657aa1` (Issue #61 Round 4 standalone patches, 58-gate ordinary pytest suite & PR #62 candidate validation)
+  - __ROUND5_COMMIT__ (Issue #78 Round 5 frozen-SHA validation, redirect gates & xfail conversion)
 - **Issue Comment Permission Record:**
   - `POST repos/yashmitvats1-hash/Arion/issues/32/comments` -> `HTTP 403: Resource not accessible by integration`
   - `POST repos/yashmitvats1-hash/Arion/issues/45/comments` -> `HTTP 403: Resource not accessible by integration`
   - `POST repos/yashmitvats1-hash/Arion/issues/61/comments` -> `HTTP 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`
+  - `POST repos/yashmitvats1-hash/Arion/issues/78/comments` -> `HTTP 403: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}`
 - **Tested Source SHAs (Local Linux x86_64 / CPython 3.11.2 / pytest 9.2.0 — `0` GitHub Actions runs exist):**
   - `main`: `77dad38ed05e4992a471f86c205a626e96ab81a0` -> `24 passed, 34 failed` (`exit 1`); 38-case audit `3 PASS / 33 FP / 2 FN`
   - `PR #30`: `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` -> `18 passed, 40 failed` (`exit 1`); 38-case audit `21 PASS / 17 FP / 0 FN`
   - `Canonical Base (Appendix E Step 1, PR #62)`: `d03f4b02d8dc68efe589f5f86d23d4f84091a235` -> `18 passed, 40 failed` (`exit 1`); 38-case audit `21 PASS / 17 FP / 0 FN`
   - `Agent 3 (PR #60)`: `85ac43aa51b0c7ebdb06c231f6455580b858a141` -> `26 passed, 32 failed` (`exit 1`); 38-case audit `20 PASS / 17 FP / 1 FN`
   - `Agent 6 Candidate Lineage Tip (PR #62)`: `e0905fdc2b150a281cc38bd8b23dd1671e330061` -> **`40 passed, 18 failed, 0 skipped, 0 xfailed` (`exit 1`)**; 38-case audit **`32 PASS / 6 FP / 0 FN`**
+  - **`Frozen validation SHA (Issue #78)`: `5c505a413de867d485a53ad8d66da5bd097cb9c2` (`arion` tree `ad5e617d…`)** -> **`40 passed, 18 failed, 0 skipped, 0 xfailed` (`exit 1`)**; 38-case audit **`32 PASS / 6 FP / 0 FN`**; Round 5 redirect gates **`2 passed, 8 failed`** (`exit 1`); Agent 22 contract gates after xfail removal **`57 passed, 19 failed, 0 xfailed`** (`exit 1`); shipped control **`199 passed`** (`exit 0`); editable-install control **`26 failed, 42 passed`** (identical to export runs)
   - *Ephemeral Local Patch Proof A (`d03f4b0` + `agent22-minimal-twofile-pr30-d03f4b0.patch`)* -> `58 passed, 0 failed, 0 skipped, 0 xfailed` (`exit 0`); 38-case audit `38/38 PASS` *(strictly local patch proof — NOT a canonical-candidate pass)*
   - *Ephemeral Local Patch Proof B (`e0905fd` + `agent22-minimal-twofile-candidate-e0905fd.patch`)* -> `58 passed, 0 failed, 0 skipped, 0 xfailed` (`exit 0`); 38-case audit `38/38 PASS`; `22/22` existing verification/HTTP/outcome/release-gate modules pass (`exit 0`) *(strictly local patch proof — NOT a canonical-candidate pass)*
 - **Production files modified (`arion/**`):** `0`

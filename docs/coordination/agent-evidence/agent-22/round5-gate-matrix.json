@@ -1,0 +1,318 @@
+{
+  "agent": "Agent 22 \u2014 HTTP verification validator",
+  "audit_38case": {
+    "FAIL_FALSE_POSITIVE": 6,
+    "PASS": 32
+  },
+  "baseline_runs": [
+    {
+      "counts": {
+        "collected": 10,
+        "error": 0,
+        "exit_implied": 1,
+        "failed": 9,
+        "passed": 1,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failures": [
+        {
+          "message": "AssertionError: containment-escape error carries raw target URL tokens ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']: redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT' (initial 'https://allowed.example')\nassert not ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']",
+          "node_id": "test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: prerequisite missing: arion.capabilities.redirects.redirect_authorizer_scope (F08 per-hop authorization) is absent on this tree, so the policy-boundary refusal branch cannot be produced; the gate is FAIL, never a skip\nassert None is not None",
+          "node_id": "test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: redirect-limit error carries raw initial URL tokens ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']: too many redirects (>5) for 'https://allowed.example/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT'\nassert not ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']",
+          "node_id": "test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: containment-escape refusal persisted target query/fragment: [\"jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')\", \"tasks.snapshot('error', 'steps[0].error')\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']\n[+1 more line; full report in element text]",
+          "node_id": "test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: prerequisite missing: arion.capabilities.redirects.redirect_authorizer_scope (F08 per-hop authorization) is absent on this tree, so the policy-boundary refusal branch cannot be produced; the gate is FAIL, never a skip\nassert None is not None",
+          "node_id": "test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: redirect-limit abort persisted initial query/fragment: [\"jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')\", \"tasks.snapshot('error', 'steps[0].error')\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']\n[+1 more line; full report in element text]",
+          "node_id": "test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: assert 'active' == 'completed'\n  \n  - completed\n  + active",
+          "node_id": "test_a22r5_07_http_200_redacts_query_and_fragment_control"
+        },
+        {
+          "message": "AssertionError: malformed-URL error carries raw URL tokens ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']: malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'\nassert not ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']",
+          "node_id": "test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: transport-failure error carries request URL tokens ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT\nassert not ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']",
+          "node_id": "test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment"
+        }
+      ],
+      "junit": "round5-redirect-redaction-main-77dad38.junit.xml",
+      "label": "redirect redaction gates on main (pre-F08 baseline)",
+      "module": "tests/independent/agent-22/test_round5_http_redirect_redaction.py",
+      "source_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0"
+    }
+  ],
+  "editable_install_control": "26 failed / 42 passed (identical case-level verdicts to the PYTHONPATH export runs: 18 + 8 failures)",
+  "environment": {
+    "classification": "LOCAL pytest \u2014 not GitHub Actions CI",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "pytest": "9.2.0",
+    "python": "3.11.2"
+  },
+  "issue": 78,
+  "round": 5,
+  "runs": [
+    {
+      "counts": {
+        "collected": 58,
+        "error": 0,
+        "exit_implied": 1,
+        "failed": 18,
+        "passed": 40,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failures": [
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_dbb2eb0cc40b...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_null_body_with_200_http_status_ok_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'schema_keys', 'applied_args': {'keys': ['status', 'body']}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_432ae156d77...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_null_body_with_200_schema_keys_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'http://127.0.0.1:39933/v1/data.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_7ad6f7c86315', step_i...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_malformed_application_json_200_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_ac198b3dfced...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_malformed_problem_plus_json_200_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'http://127.0.0.1:41981/readme.txt' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_2cbc201f39f8', step_id=...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_invalid_utf8_bytes_200_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'http://127.0.0.1:46089/v1/stream.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_5c075a4b96c7', step...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_truncated_tcp_content_length_200_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_2900550310d9...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d3_redirect_json_to_html_login_wall_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'applied_args': {}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_19238049cc63', step_id=None, success=True, detail={'goal_id': 'goal_21e3f7e0f0bf'}, actor='system', ts='2026-12-06T09...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d4_ok_int_zero_non_empty_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'applied_args': {}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_0e4e56d04d94', step_id=None, success=True, detail={'goal_id': 'goal_184ec21d8381'}, actor='system', ts='2026-12-06T09...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d4_ok_string_false_non_empty_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'applied_args': {}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_96b8ec04741d', step_id=None, success=True, detail={'goal_id': 'goal_f5d909e8dd15'}, actor='system', ts='2026-12-06T09...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d4_ok_none_non_empty_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'non_empty', 'applied_args': {}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_4b113c4d0af6', step_id=None, success=True, detail={'goal_id': 'goal_09fe164fc79c'}, actor='system', ts='2026-12-06T09...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d4_success_false_envelope_non_empty_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'schema_keys', 'applied_args': {'keys': ['payload']}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_41f902985c22', step_id=None, success=True, detail={'goal_id': 'goal_d9880c0d1ea8'}, actor='syste...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d4_success_int_zero_envelope_schema_keys_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'schema_keys', 'applied_args': {'keys': ['   ']}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_e8de817abbb5', step_id=None, success=True, detail={'goal_id': 'goal_2d753f75be57'}, actor='system', ...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d5_schema_keys_whitespace_only_key_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'schema_keys', 'applied_args': {'keys': [' data ']}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_d9f184371c2f', step_id=None, success=True, detail={'goal_id': 'goal_d4a3538c3394'}, actor='system...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d5_schema_keys_unnormalized_padded_key_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'schema_keys', 'applied_args': {'keys': ['data'], 'ignore_errors': True}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_b28ca8dde726', step_id=None, success=True, detail={'goal_id': 'goal_34f31425...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d5_schema_keys_tuple_keys_and_extra_args_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 399}, 'episodes': ['completed'], 'beliefs': [], 'events': [AuditEvent(kind='task.created', task_id='task_f1b670ae52b2', step_id=None, success=True, detail={'goal_id': 'goal_1c67c05d8674'}, actor=...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d6_widened_status_range_200_to_399_on_non_url_302_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 100, 'max': 599}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id='task_bbbd3b9223bf...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d6_widened_status_range_100_to_599_even_on_status_200_rejected"
+        },
+        {
+          "message": "AssertionError: False-success goal completion: {'goal_status': <GoalStatus.COMPLETED: 'completed'>, 'task_status': <TaskStatus.COMPLETED: 'completed'>, 'step_status': <StepStatus.SUCCEEDED: 'succeeded'>, 'step_outcome': 'succeeded', 'applied_policy': 'http_status_ok', 'applied_args': {'min': 200, 'max': 299, 'allow_5xx': True}, 'episodes': ['completed'], 'beliefs': [\"http.get/get on 'https://api.example.invalid/v1/resource.json' is achievable\"], 'events': [AuditEvent(kind='task.created', task_id...\n[+2 more lines; full report in element text]",
+          "node_id": "test_a22_d6_inverted_status_range_250_to_200_and_extra_arg_rejected"
+        }
+      ],
+      "junit": "round5-58gate-5c505a41.junit.xml",
+      "label": "58-gate ordinary pytest suite",
+      "module": "tests/independent/agent-22/test_issue45_http_verification_validator.py"
+    },
+    {
+      "counts": {
+        "collected": 10,
+        "error": 0,
+        "exit_implied": 1,
+        "failed": 8,
+        "passed": 2,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failures": [
+        {
+          "message": "AssertionError: containment-escape error carries raw target URL tokens ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']: redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT' (initial 'https://allowed.example')\nassert not ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']",
+          "node_id": "test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: policy-boundary error carries raw target URL tokens ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']: redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT' (initial 'https://allowed.example')\nassert not ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']",
+          "node_id": "test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: redirect-limit error carries raw initial URL tokens ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']: too many redirects (>5) for 'https://allowed.example/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT'\nassert not ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']",
+          "node_id": "test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: containment-escape refusal persisted target query/fragment: [\"jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')\", \"tasks.snapshot('error', 'steps[0].error')\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']\n[+1 more line; full report in element text]",
+          "node_id": "test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: policy-boundary refusal persisted target query/fragment: [\"jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')\", \"tasks.snapshot('error', 'steps[0].error')\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']\n[+1 more line; full report in element text]",
+          "node_id": "test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: redirect-limit abort persisted initial query/fragment: [\"jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')\", \"tasks.snapshot('error', 'steps[0].error')\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']\n[+1 more line; full report in element text]",
+          "node_id": "test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: malformed-URL error carries raw URL tokens ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']: malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'\nassert not ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']",
+          "node_id": "test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment"
+        },
+        {
+          "message": "AssertionError: transport-failure error carries request URL tokens ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT\nassert not ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']",
+          "node_id": "test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment"
+        }
+      ],
+      "junit": "round5-redirect-redaction-5c505a41.junit.xml",
+      "label": "10-gate redirect redaction suite",
+      "module": "tests/independent/agent-22/test_round5_http_redirect_redaction.py"
+    },
+    {
+      "counts": {
+        "collected": 199,
+        "error": 0,
+        "exit_implied": 0,
+        "failed": 0,
+        "passed": 199,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failures": [],
+      "junit": "round5-shipped-control-5c505a41.junit.xml",
+      "label": "shipped HTTP/verification/presentation control",
+      "module": "11 unmodified shipped tests/test_*.py modules"
+    },
+    {
+      "counts": {
+        "collected": 76,
+        "error": 0,
+        "exit_implied": 1,
+        "failed": 19,
+        "passed": 57,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "failures": [
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_d169a92b89b0', description='fetch https://api.example.test/v1/items.json', source='cli', status=<GoalSta... last_replan_reason=None, created_at='2026-12-06T09:56:47.622807+00:00', updated_at='2026-12-06T09:56:47.680832+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m02a_http200_invalid_utf8_bytes_fails_closed"
+        },
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_c9556aaf519a', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:47.755612+00:00', updated_at='2026-12-06T09:56:47.809862+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m02b_http200_with_none_body_fails_closed"
+        },
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_f4ce4b636cab', description='fetch https://api.example.test/v1/items.json', source='cli', status=<GoalSta... last_replan_reason=None, created_at='2026-12-06T09:56:48.080979+00:00', updated_at='2026-12-06T09:56:48.134568+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m04d_redirect_json_to_html_sso_wall_fails_closed"
+        },
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_803f158ecb4e', description='fetch http://127.0.0.1:37061/items.json', source='cli', status=<GoalStatus.C... last_replan_reason=None, created_at='2026-12-06T09:56:48.675543+00:00', updated_at='2026-12-06T09:56:48.729771+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m07a_truncated_http200_content_length_mismatch_fails_closed"
+        },
+        {
+          "message": "Failed: DID NOT RAISE CapabilityError",
+          "node_id": "test_m07c_oversized_http500_stdlib_enforces_max_bytes"
+        },
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_a6ffd579e6b1', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:49.818652+00:00', updated_at='2026-12-06T09:56:49.875106+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1]"
+        },
+        {
+          "message": "AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>\n +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_7d5fcd57714e', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:49.957292+00:00', updated_at='2026-12-06T09:56:50.018868+00:00').status\n +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED",
+          "node_id": "test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2]"
+        },
+        {
+          "message": "AssertionError: assert 'completed' != 'completed'",
+          "node_id": "test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch"
+        },
+        {
+          "message": "assert 17 <= 16",
+          "node_id": "test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity"
+        },
+        {
+          "message": "AssertionError: assert 'timed out' in (('verification failed'))",
+          "node_id": "test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error"
+        },
+        {
+          "message": "AssertionError: assert 'completed' != 'completed'",
+          "node_id": "test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification"
+        },
+        {
+          "message": "arion.intelligence.errors.PlanSchemaValidationError: step 0 verification: policy 'schema_keys' requires a non-empty args.keys (a requirement that checks nothing is not a requirement)",
+          "node_id": "test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded"
+        },
+        {
+          "message": "arion.intelligence.errors.PlanSchemaValidationError: step 0 verification: policy 'schema_keys' requires a non-empty args.keys (a requirement that checks nothing is not a requirement)",
+          "node_id": "test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound"
+        },
+        {
+          "message": "AssertionError: assert 'completed' != 'completed'",
+          "node_id": "test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history"
+        },
+        {
+          "message": "AssertionError: assert 'write' == 'filesystem.write'\n  \n  - filesystem.write\n  + write",
+          "node_id": "test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource"
+        },
+        {
+          "message": "AssertionError: assert ['success_fal...status_error'] == []\n  \n  Left contains 2 more items, first extra item: 'success_false'\n  Use -v to get more diff",
+          "node_id": "test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification"
+        },
+        {
+          "message": "assert True is False",
+          "node_id": "test_vf21_unexpected_verification_parameters_must_fail_closed"
+        },
+        {
+          "message": "AssertionError: assert {'stale_attempt': 1, 'payload': 'OUTDATED_SNAPSHOT'} is None",
+          "node_id": "test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots"
+        },
+        {
+          "message": "AssertionError: assert 'completed' != 'completed'",
+          "node_id": "test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify"
+        }
+      ],
+      "junit": "round5-agent22-contract-gates-5c505a41.junit.xml",
+      "label": "Agent 22 contract gates after strict-xfail removal",
+      "module": "tests/test_agent22_http_verification_authority.py + tests/test_agent22_verification_contract.py"
+    }
+  ],
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "source_sha12": "5c505a413de8"
+}
