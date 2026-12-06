@@ -63,3 +63,25 @@
 - **Verdict:** **`DEFER`** (`arion/resource/**` kept isolated and out of candidate); escalated `R4-RG-U1..U4` to Agents 1, 6, 19, 23, and 27.
 - **Round 4 Report Commit SHA:** `25850b4b6ed9cbff9a8863187dfa1cd884f4ebf1`
 - **Issue #61 Direct Comment Attempt (`gh issue comment 61`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — GitHub App token lacks write access to Issue #61). Per Issue #61 Rule 7, the complete Round 4 response is published in PR #56 (`coordination/30-agent-work-orders-2026-12-05`) and PR #29 conversations and committed here.
+
+---
+
+## Round 5 Phase A Addendum — Issue #78 Read-Only Retry & Declaration Audit (`2026-12-06T10:15Z`)
+
+- **Directive:** Issue #78 (`Round 5 — Phase A: confirm and specify`): *"Agent 11: read-only audit of retry/declaration metadata only; no resource-governor implementation or reliability-candidate resource subsystem changes. Coordinate with Fresh-11."*
+- **Report:** `docs/coordination/agent-reports/agent-11-round5-issue78-retry-declaration-audit.md`
+- **Evidence (`docs/coordination/agent-evidence/agent-11/round5-2026-12-06/`):**
+  - `run_round5_phase_a_audit.py`
+  - `test_agent11_round5_retry_declaration_audit.py`
+  - `round5-phase-a-summary.json`
+  - `pytest-frozen-5c505a4-fresh11-13cases.txt`
+  - `pytest-frozen-5c505a4-fresh11-18cases.txt`
+  - `pytest-frozen-5c505a4-agent11-round5.txt`
+- **Frozen Validation SHA Tested:** `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2` (tree `5410763bd0b46dab426bc28cceed0862cefd1d25`, `arion/` `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`, `tests/` `bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335`, full clone `is_shallow_repository=false`, `61` ahead / `0` behind `main@77dad38ed05e4992a471f86c205a626e96ab81a0`, `13` ahead / `0` behind `d03f4b02d8dc68efe589f5f86d23d4f84091a235`, `0` CI checks).
+- **Write-Boundary Compliance:** `0` production/memory/shared-gate edits; `0` changes to `arion/resource/**` (`c677dea132e3f0180a9fe16822999f6c346c16ca`); `0` `arion/resource` files on `5c505a4`.
+- **Measured Results (`CPython 3.11.2`, `pytest 9.2.0` — LOCAL SANDBOX, NOT CI; separate runs, never pooled):**
+  1. Fresh-11 canonical 13-case suite (`@ 7bc4f8f438c88ae3fdf03ee8938d0c8c667c4691`) on `5c505a4` → `exit 1`, **13 collected: 9 passed, 4 failed, 0 skipped, 0 xfailed** (`T-02`, `T-06`, `R-02*`, `R-03` **REPRODUCED**).
+  2. Fresh-11 Phase-A 18-case suite (`@ 26df9db369e6f14897f662ef304e3b5e6c62c668`) on `5c505a4` → `exit 1`, **18 collected: 10 passed, 8 failed, 0 skipped, 0 xfailed** (`L-18` reconciled: `retry_safe => idempotent`, `irreversible => not retry_safe and not reversible`, and explicit `effect-free + reversible_declared => reversible` are **REPRODUCED / SOUND**, whereas blanket bans on `(mutating, idempotent=True, retry_safe=True)` and `(mutating, reversible=True)` are **CONTRADICTED** by `ADR-010`/`ADR-064` and `11` shipped gate definitions across `9` files including protected `tests/test_round3_release_gates.py:788, 1258`).
+  3. Agent 11 Round-5 10-case audit suite on `5c505a4` → `exit 1`, **10 collected: 6 passed (positive controls), 4 failed (open defects), 0 skipped, 0 xfailed** — proving patching `engine.py:5899` alone leaves `:5964` verification-failure retry duplication (`A11-R5-02a`) and `max_attempts=1` missing `IN_DOUBT` / recovery fencing (`A11-R5-03a`, `:5782/:6005/:6034`) open, and measuring that `AC-R5-11-1` (`idempotent/retry_safe/reversible -> False` when `UNDECLARED`) passes **972 / 976** tests across all `64` `ActionSpec`-bearing test files (`0` protected shared-gate edits; only `tests/test_semantics.py:44,130` and `tests/test_round21_outcome_truth.py:914` need explicit kwargs).
+- **Published Specification:** `AC-R5-11-1 .. AC-R5-11-5` for Agent 6 (Phase B) and Phase C revalidation criteria on the next designated immutable candidate SHA. Current release posture: **`HOLD / NOT READY`** (`arion/resource` **`DEFER`**).
+
