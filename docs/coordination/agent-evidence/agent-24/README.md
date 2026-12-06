@@ -93,3 +93,24 @@ Logs: `logs/issue61_{base_d03f4b0,cand_83f42ce,pr62head_5c505a4}_{runxfail,plain
 
 CI: **`NOT RUN`** — the repository has no `.github/` workflows; all evidence is local
 clean-venv output, never GitHub Actions.
+
+---
+
+## Round 5 Phase A (Issue #78) — frozen-SHA confirmation
+
+Added 2026-12-06. Frozen ref verified: `candidate/reliability-2026-12-05` = `5c505a41…` (not moved).
+
+- **Fresh-08 suite rerun (unmodified, isolated export):** 19 collected → **5 passed / 14 failed**, exit 1;
+  **19/19 node-identical** to Fresh-08's published frozen log. Base `d03f4b0` same; PR #54 `3f4c711` 13/6.
+- **Agent 24 suite (67 gates), frozen SHA:** **50 passed / 17 failed** (`--runxfail`); base 24/43.
+- **New acceptance gates:** `tests/independent/agent-24/test_agent24_round5_acceptance_gates.py`
+  (`R5-CTRL-01` control + `P24-23` all-polarity write gate, `P24-24` Rule 2, `P24-25` Rule 4,
+  `P24-26` fabricated episode provenance). They make both Fresh-08 partial-fix pitfalls fail loudly.
+- **In-tree masking check:** frozen in-tree suite `1 failed / 2793 passed / 3 skipped`, then
+  `2794 passed / 3 skipped` on repeat (concurrency flake, not reproduced; no defect claim).
+
+Report: [`../../agent-reports/agent-24-round5-phase-a-memory-integrity-confirmation.md`](../../agent-reports/agent-24-round5-phase-a-memory-integrity-confirmation.md)
+Registry: [`round5-phase-a-registry-entry.md`](round5-phase-a-registry-entry.md)
+Logs: `logs/issue78_*`
+
+CI: **`NOT RUN`** — no `.github/` on the frozen SHA.

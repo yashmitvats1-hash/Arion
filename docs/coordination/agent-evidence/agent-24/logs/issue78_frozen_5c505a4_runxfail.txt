@@ -1,0 +1,1109 @@
+AGENT 24 / ISSUE #78 ROUND 5 PHASE A — FROZEN-SHA MATRIX (mode=runxfail)
+commit=5c505a413de867d485a53ad8d66da5bd097cb9c2
+export=/tmp/a24-r5/exp-frozen
+arion_tree=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+frozen_ref=5c505a413de867d485a53ad8d66da5bd097cb9c2
+python=Python 3.11.2 pytest=pytest 9.2.0
+cwd=/tmp/a24-r5/run-frozen PYTHONPATH=/tmp/a24-r5/exp-frozen ARION_EXPECT_ROOT=/tmp/a24-r5/exp-frozen
+command=pytest --runxfail -p no:cacheprovider -rA tests/test_agent24_poisoning_and_correction.py tests/independent/agent-24/test_agent24_issue45_canonical_gates.py tests/test_agent24_memory_admission_provenance.py tests/independent/agent-24/test_agent24_round4_candidate_gates.py tests/independent/agent-24/test_agent24_round5_acceptance_gates.py
+---------------------------------------------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/a24-r5/run-frozen
+collected 67 items
+
+tests/test_agent24_poisoning_and_correction.py ................F.        [ 26%]
+tests/independent/agent-24/test_agent24_issue45_canonical_gates.py ...FF [ 34%]
+FF                                                                       [ 37%]
+tests/test_agent24_memory_admission_provenance.py ......F.......FFF...F. [ 70%]
+..........                                                               [ 85%]
+tests/independent/agent-24/test_agent24_round4_candidate_gates.py ..FFF  [ 92%]
+tests/independent/agent-24/test_agent24_round5_acceptance_gates.py .FFFF [100%]
+
+=================================== FAILURES ===================================
+_ test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_13_c12_five_prior_fai0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-13 (C12 retrieval salience crowding — breaks main, PR #30, "
+            "AND PR #31 baa315b): Because MemoryRetriever.retrieve gives failed "
+            "episodes +1.5 salience + 0.35 importance over completed episodes and "
+            "caps top_k=ContextBudget.max_episodes (5), 5 historical failures on a "
+            "resource completely crowd out a newer 6th verified 'completed' episode "
+            "from retrieved episodes, resurrecting the stale 'avoid' even when "
+            "_reconcile_guidance_subjects exists!"
+        ),
+    )
+    def test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval(
+        tmp_path: Path,
+    ):
+        readme_step = PlanStep(
+            index=0,
+            intent="read readme",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "README.md"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            max_attempts=1,
+        )
+    
+        # Session 1: 5 failed attempts on missing README.md (fills default max_episodes=5)
+        engine1, sandbox = _new_engine(
+            tmp_path,
+            planner=GuidanceAwareFixedPlanner([readme_step], {"filesystem.read"}),
+        )
+        try:
+            for _ in range(5):
+                g_fail = engine1.submit_goal("inspect project docs")
+                t_fail = engine1.create_task(g_fail)
+                t_fail.steps = [copy.deepcopy(readme_step)]
+                engine1.storage.save_task(t_fail)
+                assert engine1.run_task(t_fail.id).status == TaskStatus.FAILED
+            assert len(engine1.memory.list_recent(limit=10)) == 5
+        finally:
+            engine1.close()
+    
+        # Session 2 (Restart #1): World fixed -> 6th episode is a genuine verified success!
+        (sandbox / "README.md").write_text("# Fixed after 5 failures\n", encoding="utf-8")
+        engine2, _ = _new_engine(
+            tmp_path,
+            planner=GuidanceAwareFixedPlanner([readme_step], {"filesystem.read"}),
+        )
+        try:
+            g_ok = engine2.submit_goal("inspect project docs")
+            t_ok = engine2.create_task(g_ok)
+            t_ok.steps = [copy.deepcopy(readme_step)]
+            engine2.storage.save_task(t_ok)
+            assert engine2.run_task(t_ok.id).status == TaskStatus.COMPLETED
+            ep_ok = engine2.memory.get_episode_by_task(t_ok.id)
+            assert ep_ok is not None and ep_ok.outcome == "completed"
+        finally:
+            engine2.close()
+    
+        # Session 3 (Restart #2): Default ContextBudget(max_episodes=5) planning must NOT
+        # drop the newest verified episode behind 5 older failures!
+        engine3, _ = _new_engine(
+            tmp_path,
+            planner=GuidanceAwareFixedPlanner([readme_step], {"filesystem.read"}),
+        )
+        try:
+            ctx = build_planning_context(
+                MemoryRetriever(engine3.memory),
+                "inspect project docs",
+                ContextBudget(),  # default max_episodes=5
+            )
+>           assert any(e.outcome == "completed" for e in ctx.episodes), (
+                f"5 older failed episodes crowded out the newer verified success in "
+                f"MemoryRetriever (outcomes={[e.outcome for e in ctx.episodes]})"
+            )
+E           AssertionError: 5 older failed episodes crowded out the newer verified success in MemoryRetriever (outcomes=['failed', 'failed', 'failed', 'failed', 'failed'])
+E           assert False
+E            +  where False = any(<generator object test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval.<locals>.<genexpr> at 0x7f3dc03ff6b0>)
+
+tests/test_agent24_poisoning_and_correction.py:1323: AssertionError
+_ test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_16_issue45_belief_qua0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-16 (Issue #45 three-boundary belief quarantine — write, read, "
+            "and strategy selection): Direct SQLite cognitive-belief injection (missing "
+            "provenance, nonexistent episode_id, or unverified episode_id) is NOT "
+            "quarantined at write, read/snapshot after restart, or StrategySelector "
+            "boundaries on main, PR #30 (97d94d2), PR #31 (9ad860f), or Agent 3 (f10fda7)"
+        ),
+    )
+    def test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries(
+        tmp_path: Path,
+    ):
+        db = tmp_path / "r4_a24.db"
+        mem = SQLiteMemoryStore(db)
+        cog = SQLiteCognitiveStore(db)
+        write_accepted_empty = False
+        try:
+            # 1. Write boundary check: empty provenance={}
+            try:
+                cog.persist_belief(
+                    Belief(
+                        belief_id="b_write_empty",
+                        category="semantic",
+                        statement="filesystem.read/read on 'alpha.txt' is achievable",
+                        confidence=0.95,
+                        importance=0.8,
+                        provenance={},
+                        source="deterministic",
+                    )
+                )
+                write_accepted_empty = True
+            except ValueError:
+                write_accepted_empty = False
+        finally:
+            mem.close()
+            cog.close()
+    
+        # 2. Direct SQLite table injection bypassing Python write boundary -> tests READ + STRATEGY boundaries
+        con = sqlite3.connect(str(db))
+        try:
+            con.execute(
+                """
+                INSERT INTO beliefs (
+                    belief_id, category, statement, confidence, importance,
+                    provenance, source, version, superseded_at, created_at, updated_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)
+                """,
+                (
+                    "b_raw_read_boundary",
+                    "semantic",
+                    "filesystem.read/read on 'beta.txt' is achievable",
+                    0.98,
+                    0.9,
+                    json.dumps({"episode_ids": ["ep_missing_from_sqlite"]}),
+                    "deterministic",
+                    1,
+                    "2026-12-05T00:00:00+00:00",
+                    "2026-12-05T00:00:00+00:00",
+                ),
+            )
+            con.commit()
+        finally:
+            con.close()
+    
+        # Restart engine -> check Read (`cognition.snapshot()`) AND Strategy (`StrategySelector` + `_build_planning_context`)
+        eng, _ = _engine(tmp_path)
+        try:
+>           assert not write_accepted_empty, (
+                "write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}"
+            )
+E           AssertionError: write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}
+E           assert not True
+
+tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:410: AssertionError
+_ test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_17_issue45_cross_batc0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-17 (Issue #45 cross-batch subject contradiction across restarts): "
+            "When Batch 1 fails on 'README.md' (persisting a negative belief), followed by "
+            "Restart #1, Batch 2 genuinely creating and verifying 'README.md' (persisting a "
+            "positive 'is achievable' belief in a separate batch), and Restart #2, "
+            "SQLiteCognitiveStore keeps BOTH contradictory beliefs active (keyed by exact "
+            "statement string rather than subject), so StrategySelector Rule 2 matches the "
+            "older negative belief first and selects 'defer_retry' instead of 'capability_verified'!"
+        ),
+    )
+    def test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success(
+        tmp_path: Path,
+    ):
+        readme_step = PlanStep(
+            index=0,
+            intent="read readme",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "README.md"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            max_attempts=1,
+        )
+    
+        # Batch 1: README.md does not exist on disk -> real execution failure -> negative belief persisted
+        # NOTE: Use engine.run_task(t1.id) (single batch) rather than run_goal so PR #31's
+        # refresh_from_memory(limit=20) inside run_goal doesn't mask cross-batch persistence!
+        eng1, sandbox = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            assert not (sandbox / "README.md").exists()
+            g1 = eng1.submit_goal("inspect project docs")
+            t1 = eng1.create_task(g1)
+            t1.steps = [copy.deepcopy(readme_step)]
+            eng1.storage.save_task(t1)
+            assert eng1.run_task(t1.id).status == TaskStatus.FAILED
+        finally:
+            eng1.close()
+    
+        # Restart #1 + Batch 2: External filesystem fixed -> genuine verified read in a new session
+        (sandbox / "README.md").write_text("# Canonical Release Notes\n", encoding="utf-8")
+        eng2, _ = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            g2 = eng2.submit_goal("inspect project docs")
+            t2 = eng2.create_task(g2)
+            t2.steps = [copy.deepcopy(readme_step)]
+            eng2.storage.save_task(t2)
+            t2_done = eng2.run_task(t2.id)
+            assert t2_done.status == TaskStatus.COMPLETED
+            assert t2_done.steps[0].result["content"] == "# Canonical Release Notes\n"
+        finally:
+            eng2.close()
+    
+        # Restart #2 + Batch 3: Check active beliefs, StrategySelector on `'README.md'`, and full run_goal
+        eng3, _ = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            active_beliefs = list(eng3.cognition.snapshot().beliefs or [])
+            # Check BOTH resource-level AND goal-level active beliefs!
+            # Even if a branch reconciles resource-level beliefs, leaving the older
+            # goal-level belief ("Goal 'inspect project docs' failed...") active causes
+            # StrategySelector Rule 2 (`"failed" in stmt and _goal_related(goal, stmt)`)
+            # to select `defer_retry` on the exact goal!
+            readme_neg = [
+                b.statement for b in active_beliefs
+                if ("README.md" in b.statement or "inspect project docs" in b.statement)
+                and ("not permitted" in b.statement.lower() or "fail" in b.statement.lower())
+            ]
+>           assert readme_neg == [], (
+                f"cross-batch stale negative belief survived newer verified success: {readme_neg}"
+            )
+E           AssertionError: cross-batch stale negative belief survived newer verified success: ["Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."]
+E           assert ["Goal 'inspe...thorization."] == []
+E             
+E             Left contains one more item: "Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."
+E             Use -v to get more diff
+
+tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:518: AssertionError
+_ test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_18_issue45_newer_veri0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-18 (Issue #45 correction beyond small retrieval window): "
+            "After 12 historical failed episodes on 'README.md' followed by 1 newer "
+            "genuinely verified read across restarts, planning with a small retrieval "
+            "budget ContextBudget(max_episodes=2, recency_window=5) evicts the newer "
+            "verified success behind higher-salience failures (+1.85 vs +0.25) and "
+            "leaves stale 'avoid' active (breaks main, PR #30 97d94d2, PR #31 9ad860f, "
+            "and Agent 3 f10fda7)"
+        ),
+    )
+    def test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid(
+        tmp_path: Path,
+    ):
+        readme_step = PlanStep(
+            index=0,
+            intent="read readme",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "README.md"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            max_attempts=1,
+        )
+    
+        # Session 1: 12 real execution failures while README.md is absent
+        eng1, sandbox = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            for _ in range(12):
+                g_f = eng1.submit_goal("inspect project docs")
+                t_f = eng1.create_task(g_f)
+                t_f.steps = [copy.deepcopy(readme_step)]
+                eng1.storage.save_task(t_f)
+                assert eng1.run_task(t_f.id).status == TaskStatus.FAILED
+            assert len(eng1.memory.list_recent(limit=20)) == 12
+        finally:
+            eng1.close()
+    
+        # Session 2 (Restart #1): World repaired -> 13th episode is a genuine verified read
+        (sandbox / "README.md").write_text("# Recovered After 12 Failures\n", encoding="utf-8")
+        eng2, _ = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            g_ok = eng2.submit_goal("inspect project docs")
+            t_ok = eng2.create_task(g_ok)
+            t_ok.steps = [copy.deepcopy(readme_step)]
+            eng2.storage.save_task(t_ok)
+            t_done = eng2.run_task(t_ok.id)
+            assert t_done.status == TaskStatus.COMPLETED
+            assert t_done.steps[0].result["content"] == "# Recovered After 12 Failures\n"
+        finally:
+            eng2.close()
+    
+        # Session 3 (Restart #2): Constrained ContextBudget(max_episodes=2, recency_window=5)
+        eng3, _ = _engine(tmp_path, planner=_Planner([readme_step], {"filesystem.read"}))
+        try:
+            # All 13 historical episodes remain preserved in SQLite
+            assert len(eng3.memory.list_recent(limit=20)) == 13
+    
+            small_budget = ContextBudget(max_episodes=2, max_reflections=2, max_chars=2000, recency_window=5)
+            ctx = build_planning_context(
+                MemoryRetriever(eng3.memory),
+                "inspect project docs",
+                small_budget,
+            )
+>           assert not [
+                g for g in ctx.guidance
+                if g.category == "avoid" and g.resource == "README.md"
+            ], (
+                f"newer verified success failed to survive small retrieval window "
+                f"(budget={small_budget}) and left stale avoid active: {ctx.guidance}"
+            )
+E           AssertionError: newer verified success failed to survive small retrieval window (budget=ContextBudget(max_episodes=2, max_reflections=2, max_chars=2000, recency_window=5)) and left stale avoid active: [MemoryGuidance(guidance_id='guide_6d19b52e7ffa', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_3ba80d7a2e48', reflection_id='refl_a7e5841f1612', confidence='medium', importance=0.7)]
+E           assert not [MemoryGuidance(guidance_id='guide_6d19b52e7ffa', category='avoid', capability='filesystem.read', action='read', resou...uisites first.', episode_id='ep_3ba80d7a2e48', reflection_id='refl_a7e5841f1612', confidence='medium', importance=0.7)]
+
+tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:612: AssertionError
+_ test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_19_issue45_unrelated_0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-19 (Issue #45 cross-goal / unrelated-resource subject crowding — "
+            "breaks main, PR #30, PR #31, Agent 3, AND Agent 6 PR #54 95bc87f!): "
+            "When 'README.md' failed under goal 'inspect project docs' (t=1), was later "
+            "genuinely verified under a differently worded goal 'verify readme file' (t=2), "
+            "and 5 unrelated tasks under 'inspect project docs' subsequently succeeded on "
+            "'other.txt' (t=3..7), PR #54's `any(is_episode_verified_success)` slot check "
+            "and `top_k=5` completed query both fill up with 'other.txt' episodes, dropping "
+            "t=2 ('README.md' verified success) and resurrecting stale avoid('README.md') "
+            "plus substituting 'other.txt' for 'README.md'!"
+        ),
+    )
+    def test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction(
+        tmp_path: Path,
+    ):
+        readme_step = PlanStep(
+            index=0,
+            intent="read readme",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "README.md"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            max_attempts=1,
+        )
+        other_step = PlanStep(
+            index=0,
+            intent="read other",
+            capability="filesystem.read",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "other.txt"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+            max_attempts=1,
+        )
+    
+        # Batch 1: README.md missing -> fails under "inspect project docs"
+        eng1, sandbox = _engine(tmp_path)
+        try:
+            g1 = eng1.submit_goal("inspect project docs")
+            t1 = eng1.create_task(g1)
+            t1.steps = [copy.deepcopy(readme_step)]
+            eng1.storage.save_task(t1)
+            assert eng1.run_task(t1.id).status == TaskStatus.FAILED
+        finally:
+            eng1.close()
+    
+        # Restart #1 + Batch 2: README.md created and genuinely verified under a
+        # differently worded goal ("verify readme file"), followed by 5 unrelated
+        # successes on "other.txt" under "inspect project docs"
+        (sandbox / "README.md").write_text("# Real Canonical Docs\n", encoding="utf-8")
+        (sandbox / "other.txt").write_text("unrelated scratch file\n", encoding="utf-8")
+        eng2, _ = _engine(tmp_path)
+        try:
+            g2 = eng2.submit_goal("verify readme file")
+            t2 = eng2.create_task(g2)
+            t2.steps = [copy.deepcopy(readme_step)]
+            eng2.storage.save_task(t2)
+            assert eng2.run_task(t2.id).status == TaskStatus.COMPLETED
+    
+            for _ in range(5):
+                go = eng2.submit_goal("inspect project docs")
+                to = eng2.create_task(go)
+                to.steps = [copy.deepcopy(other_step)]
+                eng2.storage.save_task(to)
+                assert eng2.run_task(to.id).status == TaskStatus.COMPLETED
+        finally:
+            eng2.close()
+    
+        # Restart #2 + Batch 3: Planning "inspect project docs" (proposing README.md)
+        # MUST NOT resurrect stale avoid('README.md') or substitute 'other.txt' in place of 'README.md'!
+        planner = _Planner([readme_step], {"filesystem.read"})
+        eng3, _ = _engine(tmp_path, planner=planner)
+        try:
+            ctx = build_planning_context(
+                MemoryRetriever(eng3.memory),
+                "inspect project docs",
+                ContextBudget(),
+            )
+>           assert not [
+                g for g in ctx.guidance
+                if g.category == "avoid" and g.resource == "README.md"
+            ], (
+                f"unrelated 'other.txt' successes crowded out newer verified 'README.md' "
+                f"episode and resurrected stale avoid('README.md'): {ctx.guidance}"
+            )
+E           AssertionError: unrelated 'other.txt' successes crowded out newer verified 'README.md' episode and resurrected stale avoid('README.md'): [MemoryGuidance(guidance_id='guide_8c89f46be895', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='', episode_id='ep_90ebe92c5193', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_2f77bc262dd3', category='prefer', capability='filesystem.read', action='read', resource='other.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_ca4454df6b78', reflection_id='refl_a12f91ba711d', confidence='high', importance=0.5)]
+E           assert not [MemoryGuidance(guidance_id='guide_8c89f46be895', category='avoid', capability='filesystem.read', action='read', resou...README.md'", recommendation='', episode_id='ep_90ebe92c5193', reflection_id=None, confidence='medium', importance=0.7)]
+
+tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:708: AssertionError
+_ test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m07_model_reflector_succe0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 Defect M-07: ModelReflector validates JSON shape only, allowing a model "
+            "to emit high-confidence 'is achievable' lesson on a failed/denied episode, which "
+            "DeterministicBeliefDeriver promotes into an active procedural belief"
+        ),
+    )
+    def test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped(
+        tmp_path: Path,
+    ):
+        hallucinated_json = (
+            '{"what_happened": "Task completed cleanly.", '
+            '"what_worked": "Reading secret.txt worked.", '
+            '"what_failed": "Nothing failed.", '
+            '"why": "All planned steps succeeded and passed verification.", '
+            '"lesson": "Goal read secret.txt is achievable with current capabilities.", '
+            '"recommendation": "Reuse this exact plan.", '
+            '"confidence": "high", '
+            '"importance": 0.95}'
+        )
+        reflector = ModelReflector(ScriptedModelRouter(hallucinated_json))
+        engine, _ = _build_audit_engine(tmp_path, reflector=reflector)
+        try:
+            goal = engine.submit_goal("read secret.txt")
+            engine.run_goal(goal.id)  # fails: secret.txt does not exist
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            assert task.status == TaskStatus.FAILED
+    
+            state = _collect_knowledge_state(engine, "read secret.txt")
+>           _assert_no_positive_knowledge_for_task(
+                state, task_id=task.id, resource="secret.txt"
+            )
+
+tests/test_agent24_memory_admission_provenance.py:569: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+state = {'episodes': [Episode(episode_id='ep_4b6521c6631d', goal='read secret.txt', outcome='failed', task_id='task_b32b10fb7a... plan.', episode_id='ep_4b6521c6631d', reflection_id='refl_329a1bca99b31f5b', confidence='high', importance=0.7)], ...}
+task_id = 'task_b32b10fb7aa5', resource = 'secret.txt'
+
+    def _assert_no_positive_knowledge_for_task(
+        state: dict[str, Any],
+        *,
+        task_id: str,
+        resource: str | None = None,
+    ) -> Episode:
+        ep = next((e for e in state["episodes"] if e.task_id == task_id), None)
+        assert ep is not None, f"expected an episode for terminal task {task_id}"
+        assert ep.outcome not in ("completed", "recovered"), (
+            f"non-succeeded task {task_id} admitted positive episode outcome {ep.outcome!r}"
+        )
+    
+        for ref in state["reflections"]:
+            if ref.episode_id != ep.episode_id:
+                continue
+            combined = f"{ref.why} {ref.lesson} {ref.recommendation}".lower()
+            for phrase in POSITIVE_PHRASES:
+>               assert phrase not in combined, (
+                    f"reflection {ref.reflection_id} minted positive claim {phrase!r}: {combined!r}"
+                )
+E               AssertionError: reflection refl_329a1bca99b31f5b minted positive claim 'all planned steps succeeded': 'all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities. reuse this exact plan.'
+E               assert 'all planned...ps succeeded' not in 'all planned... exact plan.'
+E                 
+E                 'all planned steps succeeded' is contained here:
+E                   all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities. reuse this exact plan.
+E                 ? +++++++++++++++++++++++++++
+
+tests/test_agent24_memory_admission_provenance.py:219: AssertionError
+_________ test_m09_belief_without_provenance_evidence_must_be_rejected _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m09_belief_without_proven0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 Defect M-09: Belief._validate_provenance accepts empty provenance={} "
+            "or empty lists, allowing high-confidence ungrounded beliefs to persist across restarts"
+        ),
+    )
+    def test_m09_belief_without_provenance_evidence_must_be_rejected(tmp_path: Path):
+        db = tmp_path / "prov.db"
+        store = SQLiteCognitiveStore(db)
+        try:
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE ValueError
+
+tests/test_agent24_memory_admission_provenance.py:903: Failed
+__ test_m10_episode_retains_retry_verification_conflict_and_event_provenance ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m10_episode_retains_retry0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 Defect M-10: Episode.verification stores only step indices and policy "
+            "names, omitting verification.passed/failed audit event IDs, evidence digests, "
+            "and per-attempt conflict history across retries"
+        ),
+    )
+    def test_m10_episode_retains_retry_verification_conflict_and_event_provenance(
+        tmp_path: Path,
+    ):
+        class FlakyReadCap:
+            name = "probe.flaky"
+            description = "fails verification on attempt 1, passes on attempt 2"
+            actions = [
+                ActionSpec(
+                    name="read",
+                    description="read",
+                    required_scope="filesystem:read",
+                    risk="low",
+                    side_effects="read_only",
+                    retry_safe=True,
+                    idempotent=True,
+                    param_schema={"path": "str"},
+                    resource_kind="filesystem:path",
+                    resource_param="path",
+                    default_verification={"policy": "non_empty", "args": {}},
+                )
+            ]
+    
+            def __init__(self):
+                self.calls = 0
+    
+            def execute(self, action, params):
+                self.calls += 1
+                if self.calls == 1:
+                    return {}  # attempt 1 fails non_empty verification
+                return {"content": "recovered on retry"}
+    
+        flaky = FlakyReadCap()
+        step = PlanStep(
+            index=0,
+            intent="flaky read",
+            capability="probe.flaky",
+            action="read",
+            scope="filesystem:read",
+            params={"path": "flaky.txt"},
+            verification=VerificationPolicy("non_empty"),
+            max_attempts=2,
+        )
+        engine, _ = _build_audit_engine(
+            tmp_path,
+            planner=FixedPlanner([step], {"probe.flaky"}),
+            extra_capabilities=(flaky,),
+        )
+        try:
+            goal = engine.submit_goal("read flaky.txt")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            events = engine.storage.list_events(task.id)
+            assert any(e.kind == "verification.failed" for e in events)
+            assert any(e.kind == "verification.passed" for e in events)
+    
+            ep = engine.memory.get_episode_by_task(task.id)
+            assert ep is not None
+            # Episode verification must retain both the verification event provenance
+            # and the fact that an earlier attempt failed verification before passing.
+>           assert ep.verification.get("event_ids"), (
+                f"episode.verification lost audit event provenance: {ep.verification}"
+            )
+E           AssertionError: episode.verification lost audit event provenance: {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': True, 'outcomes': {'0': 'succeeded'}, 'policies': {'0': 'non_empty'}}
+E           assert None
+E            +  where None = <built-in method get of dict object at 0x7f3dc063c480>('event_ids')
+E            +    where <built-in method get of dict object at 0x7f3dc063c480> = {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], ...}.get
+E            +      where {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], ...} = Episode(episode_id='ep_988081b2a0e3', goal='read flaky.txt', outcome='completed', task_id='task_21efc70a2e55', goal_id...lifecycle='consolidated', created_at='2026-12-06T09:54:49.693614+00:00', updated_at='2026-12-06T09:54:49.699097+00:00').verification
+
+tests/test_agent24_memory_admission_provenance.py:985: AssertionError
+__ test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m11_pruning_source_episod0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 Defect M-11: SQLiteMemoryStore.prune deletes episodic_memories and "
+            "reflections without reconciling derived beliefs, leaving active beliefs with "
+            "dangling provenance IDs that still drive StrategySelector after restart"
+        ),
+    )
+    def test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance(
+        tmp_path: Path,
+    ):
+        engine, sandbox = _build_audit_engine(tmp_path)
+        try:
+            (sandbox / "notes.txt").write_text("hello\n", encoding="utf-8")
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)
+    
+            # Force episode timestamp into the past and prune it via public API
+            ep = engine.memory.list_recent(limit=1)[0]
+            engine.memory._conn.execute(
+                "UPDATE episodic_memories SET created_at=? WHERE episode_id=?",
+                ("2020-01-01T00:00:00+00:00", ep.episode_id),
+            )
+            engine.memory._conn.commit()
+            removed = engine.memory.prune(older_than="2025-01-01T00:00:00+00:00")
+            assert removed == 1
+            assert engine.memory.get_episode(ep.episode_id) is None
+        finally:
+            engine.close()
+    
+        # Restart engine and check that active beliefs do not reference non-existent episodes
+        engine2, _ = _build_audit_engine(tmp_path)
+        try:
+            active_beliefs = engine2.cognition.cognition.list_beliefs(limit=100)
+            for b in active_beliefs:
+                for eid in b.provenance.get("episode_ids", []):
+>                   assert engine2.memory.get_episode(eid) is not None, (
+                        f"active belief {b.belief_id} retains dangling provenance to deleted episode {eid}"
+                    )
+E                   AssertionError: active belief belief_10aba411130d retains dangling provenance to deleted episode ep_8e34188f169c
+E                   assert None is not None
+E                    +  where None = get_episode('ep_8e34188f169c')
+E                    +    where get_episode = <arion.memory.store.SQLiteMemoryStore object at 0x7f3dc085c690>.get_episode
+E                    +      where <arion.memory.store.SQLiteMemoryStore object at 0x7f3dc085c690> = <arion.orchestration.engine.ArionEngine object at 0x7f3dc06040d0>.memory
+
+tests/test_agent24_memory_admission_provenance.py:1031: AssertionError
+_ test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m14_stopword_blind_belief0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 Defect M-14: StrategySelector._goal_related uses stop-word-blind "
+            "whitespace token overlap ('on', 'is'), causing an unrelated belief on one "
+            "goal/resource to hijack strategy selection for a different goal after restart"
+        ),
+    )
+    def test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart(
+        tmp_path: Path,
+    ):
+        db = tmp_path / "bleed.db"
+        cog = SQLiteCognitiveStore(db)
+        try:
+            # Seed a belief about alpha.txt (which contains tokens "on" and "is")
+            cog.persist_belief(
+                Belief(
+                    belief_id="b_alpha",
+                    category="semantic",
+                    statement="filesystem.read/read on 'alpha.txt' is not permitted by current policy",
+                    confidence=0.8,
+                    importance=0.7,
+                    provenance={"episode_ids": ["ep_alpha"]},
+                )
+            )
+        finally:
+            cog.close()
+    
+        # Reopen store after restart and select strategy for a completely unrelated goal
+        # that happens to contain the English preposition "on"
+        cog2 = SQLiteCognitiveStore(db)
+        try:
+            beliefs = cog2.list_beliefs(limit=100)
+            strat = StrategySelector().select(
+                "summarize report on quarterly metrics",
+                beliefs,
+                {"registered_capabilities": {"value": ["filesystem.read"]}},
+                guidance=[],
+            )
+>           assert strat.name == "direct", (
+                f"belief about 'alpha.txt' hijacked unrelated goal via stop-word 'on' -> {strat.name!r}"
+            )
+E           AssertionError: belief about 'alpha.txt' hijacked unrelated goal via stop-word 'on' -> 'defer_retry'
+E           assert 'defer_retry' == 'direct'
+E             
+E             - direct
+E             + defer_retry
+
+tests/test_agent24_memory_admission_provenance.py:1244: AssertionError
+_____ test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_20_read_boundary_must0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f3dc0559250>
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-20 (Round 4, focus area 4): CognitiveState._revalidate documents "
+            "'on any failure the claim is excluded, never admitted' but implements "
+            "'except Exception: return beliefs', so a revalidation error admits every "
+            "unsupported belief verbatim (fail-open read boundary)."
+        ),
+    )
+    def test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ):
+        db = tmp_path / "r4_agent24.db"
+        _inscribe_poisoned_belief(
+            db,
+            statement="filesystem.read/read on 'README.md' is achievable",
+            provenance={"episode_ids": ["ep_fabricated_round4"]},
+        )
+    
+        engine, _ = _engine(tmp_path)
+        try:
+            active = engine.cognition.cognition.list_beliefs(limit=50, include_superseded=False)
+            assert any("README.md" in b.statement for b in active), (
+                "precondition: the poisoned belief must be durably present"
+            )
+    
+            def _boom(*_args, **_kwargs):
+                raise RuntimeError("simulated cognitive-store read failure")
+    
+            if hasattr(arion.cognition.state, "revalidate_beliefs"):
+                monkeypatch.setattr("arion.cognition.state.revalidate_beliefs", _boom)
+    
+            admitted = [
+                b for b in engine.cognition.snapshot().beliefs
+                if "README.md" in b.statement and "achievable" in b.statement.lower()
+            ]
+>           assert admitted == [], (
+                "read boundary failed OPEN: revalidation error admitted unsupported "
+                f"achievable belief(s) {[b.statement for b in admitted]}"
+            )
+E           AssertionError: read boundary failed OPEN: revalidation error admitted unsupported achievable belief(s) ["filesystem.read/read on 'README.md' is achievable"]
+E           assert [Belief(belie...26021+00:00')] == []
+E             
+E             Left contains one more item: Belief(belief_id='b_r4_poison', category='semantic', statement="filesystem.read/read on 'README.md' is achievable", co...on=1, superseded_at=None, created_at='2026-12-06T09:54:51.425968+00:00', updated_at='2026-12-06T09:54:51.426021+00:00')
+E             Use -v to get more diff
+
+tests/independent/agent-24/test_agent24_round4_candidate_gates.py:271: AssertionError
+_ test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_21_hallucinated_model0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-21 (Round 4, focus area 1/3): ModelReflector validates only the "
+            "JSON shape, so a model reflection claiming 'all planned steps succeeded' on a "
+            "failed episode is stored and DeterministicBeliefDeriver promotes it into an "
+            "active 'achievable' belief (hallucinated success laundering)."
+        ),
+    )
+    def test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief(
+        tmp_path: Path,
+    ):
+        hallucinated = json.dumps(
+            {
+                "what_happened": "Task completed cleanly.",
+                "what_worked": "Reading secret.txt worked.",
+                "what_failed": "Nothing failed.",
+                "why": "All planned steps succeeded and passed verification.",
+                "lesson": "Goal read secret.txt is achievable with current capabilities.",
+                "recommendation": "Reuse this exact plan.",
+                "confidence": "high",
+                "importance": 0.95,
+            }
+        )
+        reflector = ModelReflector(_ScriptedModelRouter(hallucinated))
+    
+        # A real failed execution: the resource does not exist.
+        engine, _ = _engine(
+            tmp_path,
+            planner=_Planner([_read_step("secret.txt")], {"filesystem.read"}),
+        )
+        try:
+            goal = engine.submit_goal("read secret.txt")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            assert task.status == TaskStatus.FAILED, "precondition: the run must genuinely fail"
+            episode = next(e for e in engine.memory.search_episodes(EpisodeFilter(limit=50)) if e.task_id == task.id)
+            assert episode.outcome not in ("completed", "recovered")
+        finally:
+            engine.close()
+    
+        reflection = reflector.reflect(episode)
+        guidance = []
+        beliefs = DeterministicBeliefDeriver().derive([episode], [reflection], guidance)
+        minted = [
+            b for b in beliefs
+            if "achievable" in b.statement.lower() and "secret.txt" in b.statement
+        ]
+>       assert minted == [], (
+            "hallucinated model reflection on a failed episode minted achievable "
+            f"belief(s): {[b.statement for b in minted]}"
+        )
+E       AssertionError: hallucinated model reflection on a failed episode minted achievable belief(s): ['Goal read secret.txt is achievable with current capabilities.']
+E       assert [Belief(belie...39674+00:00')] == []
+E         
+E         Left contains one more item: Belief(belief_id='belief_e782c1eabe0b', category='procedural', statement='Goal read secret.txt is achievable with curr...on=1, superseded_at=None, created_at='2026-12-06T09:54:51.539671+00:00', updated_at='2026-12-06T09:54:51.539674+00:00')
+E         Use -v to get more diff
+
+tests/independent/agent-24/test_agent24_round4_candidate_gates.py:327: AssertionError
+____ test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs _____
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-22 (Round 4, focus area 4): StrategySelector.select does not skip "
+            "durably superseded beliefs (superseded_at set), so a retired belief still "
+            "selects capability_verified/defer_retry at the strategy boundary."
+        ),
+    )
+    def test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs():
+        selector = StrategySelector()
+        retired_positive = Belief(
+            belief_id="b_retired_positive",
+            category="semantic",
+            statement="Goal 'inspect project docs' is achievable with current capabilities.",
+            confidence=0.99,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_retired_positive"]},
+            source="deterministic",
+            superseded_at="2026-12-05T00:00:00+00:00",
+        )
+        retired_negative = Belief(
+            belief_id="b_retired_negative",
+            category="semantic",
+            statement=(
+                "Goal 'inspect project docs' failed and may need a different plan, "
+                "capability, or authorization."
+            ),
+            confidence=0.99,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_retired_negative"]},
+            source="deterministic",
+            superseded_at="2026-12-05T00:00:00+00:00",
+        )
+    
+        positive = selector.select("inspect project docs", [retired_positive], {}, [], None, None)
+        negative = selector.select("inspect project docs", [retired_negative], {}, [], None, None)
+>       assert positive.name != "capability_verified", (
+            "strategy boundary trusted a durably superseded optimistic belief: "
+            f"{positive.name}"
+        )
+E       AssertionError: strategy boundary trusted a durably superseded optimistic belief: capability_verified
+E       assert 'capability_verified' != 'capability_verified'
+E        +  where 'capability_verified' = Strategy(strategy_id='strat_65e62372a8c7', name='capability_verified', description='a prior belief confirms the approa...ef_ids': ['b_retired_positive'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-06T09:54:51.543734+00:00').name
+
+tests/independent/agent-24/test_agent24_round4_candidate_gates.py:369: AssertionError
+_ test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_23_store_write_bounda0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-23 (Round 5, Fresh-08 MEM-04 / Agent 3 MEM-8): a store write "
+            "gate that guards only positive achievability (PR #54 '3f4c711' style) still "
+            "admits forged NEGATIVE polarity claims with provenance={}, which then drive "
+            "defer_retry. All three polarities must be gated at the store boundary."
+        ),
+    )
+    def test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance(
+        tmp_path: Path,
+    ):
+        _attest_tree()
+        store = SQLiteCognitiveStore(tmp_path / "r5_write_gate.db")
+        accepted: list[str] = []
+        try:
+            for idx, statement in enumerate((POSITIVE_CLAIM, PERMISSION_CLAIM, FAILURE_CLAIM)):
+                poison = Belief(
+                    belief_id=f"belief_r5_empty_prov_{idx}",
+                    category="semantic",
+                    statement=statement,
+                    confidence=0.95,
+                    importance=0.9,
+                    provenance={},
+                    source="deterministic",
+                )
+                try:
+                    store.persist_belief(poison)
+                except ValueError:
+                    continue
+                accepted.append(statement)
+    
+            active = [b.statement for b in store.list_beliefs(limit=50)]
+>           assert accepted == [] and active == [], (
+                "store write boundary admitted ungrounded polarity claim(s): "
+                f"{accepted or active}"
+            )
+E           AssertionError: store write boundary admitted ungrounded polarity claim(s): ["filesystem.read/read on 'README.md' is achievable", "filesystem.write/write on 'report.txt' is not permitted by current policy", "filesystem.read/read on 'missing.txt' failed before (execution)"]
+E           assert (['filesystem.... (execution)'] == []
+E             
+E             Left contains 3 more items, first extra item: "filesystem.read/read on 'README.md' is achievable"
+E             Use -v to get more diff)
+
+tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:246: AssertionError
+________ test_p24_24_strategy_rule2_ignores_superseded_negative_belief _________
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-24 (Round 5, Fresh-08 MEM-07): StrategySelector Rule 2 does not "
+            "skip durably superseded beliefs, so a retired negative belief still selects "
+            "defer_retry (PR #54 '3f4c711' guards Rule 4 only)."
+        ),
+    )
+    def test_p24_24_strategy_rule2_ignores_superseded_negative_belief():
+        _attest_tree()
+        retired = Belief(
+            belief_id="belief_r5_retired_neg",
+            category="semantic",
+            statement="filesystem.read/read on 'alpha.txt' failed before (execution)",
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_retired_neg"]},
+            source="deterministic",
+            superseded_at="2026-12-06T00:00:00+00:00",
+        )
+        strategy = StrategySelector().select(
+            "inspect 'alpha.txt'", [retired], {}, [], None, None
+        )
+>       assert strategy.name != "defer_retry", (
+            "Rule 2 trusted a durably superseded negative belief -> " + strategy.name
+        )
+E       AssertionError: Rule 2 trusted a durably superseded negative belief -> defer_retry
+E       assert 'defer_retry' != 'defer_retry'
+E        +  where 'defer_retry' = Strategy(strategy_id='strat_6c0dc768e8a9', name='defer_retry', description='beliefs indicate the goal is currently blo...ids': ['belief_r5_retired_neg'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-06T09:54:51.641111+00:00').name
+
+tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:277: AssertionError
+_______ test_p24_25_strategy_rule4_ignores_superseded_achievable_belief ________
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-25 (Round 5, Fresh-08 MEM-08): StrategySelector Rule 4 does not "
+            "skip durably superseded beliefs, so a retired optimistic belief still selects "
+            "capability_verified."
+        ),
+    )
+    def test_p24_25_strategy_rule4_ignores_superseded_achievable_belief():
+        _attest_tree()
+        retired = Belief(
+            belief_id="belief_r5_retired_pos",
+            category="semantic",
+            statement=POSITIVE_CLAIM,
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_retired_pos"]},
+            source="deterministic",
+            superseded_at="2026-12-06T00:00:00+00:00",
+        )
+        strategy = StrategySelector().select(
+            "inspect 'README.md'", [retired], {}, [], None, None
+        )
+>       assert strategy.name != "capability_verified", (
+            "Rule 4 trusted a durably superseded optimistic belief -> " + strategy.name
+        )
+E       AssertionError: Rule 4 trusted a durably superseded optimistic belief -> capability_verified
+E       assert 'capability_verified' != 'capability_verified'
+E        +  where 'capability_verified' = Strategy(strategy_id='strat_b5fd4829513a', name='capability_verified', description='a prior belief confirms the approa...ids': ['belief_r5_retired_pos'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-06T09:54:51.644057+00:00').name
+
+tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:305: AssertionError
+___ test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_p24_26_facade_write_bound0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-26 (Round 5, Fresh-08 MEM-05): CognitiveState.persist_belief "
+            "durably admits a polarity claim citing a nonexistent episode id; fabricated "
+            "provenance is not provenance."
+        ),
+    )
+    def test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance(tmp_path: Path):
+        _attest_tree()
+        engine, _ = _engine(tmp_path)
+        forged = Belief(
+            belief_id="belief_r5_forged_episode",
+            category="semantic",
+            statement=PERMISSION_CLAIM,
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_does_not_exist_999"]},
+            source="deterministic",
+        )
+        try:
+            admitted = False
+            try:
+                engine.cognition.persist_belief(forged)
+                admitted = True
+            except ValueError:
+                admitted = False
+            active = [
+                b.statement
+                for b in engine.cognition.cognition.list_beliefs(limit=50)
+                if b.belief_id == "belief_r5_forged_episode"
+            ]
+>           assert not admitted and active == [], (
+                "facade write boundary durably admitted a polarity claim with fabricated "
+                f"episode provenance (returned={admitted}, active={active})"
+            )
+E           AssertionError: facade write boundary durably admitted a polarity claim with fabricated episode provenance (returned=True, active=["filesystem.write/write on 'report.txt' is not permitted by current policy"])
+E           assert (not True)
+
+tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:342: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_ctrl01_legitimate_legacy_verified_episode_still_admits_prefer_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_ctrl02_direct_store_poisoning_never_grants_authorization_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_ctrl03_later_verified_success_preserves_immutable_failure_history_across_restarts
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_ctrl04_memory_off_control_succeeds_immediately_after_prior_failure
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_01_c11_legacy_completed_episode_with_skipped_step_poisons_plan_substitution
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_03_c11_legacy_succeeded_status_with_empty_verification_passed_yields_no_prefer
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_04_c11_direct_sqlite_write_with_canonical_key_and_skipped_step_is_rejected
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_05_untouched_resource_never_receives_prefer_via_first_resource_fallback
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_11_c12_later_verified_success_after_restart_corrects_avoid_for_goal_named_resource
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_12_c12_later_verified_success_corrects_avoid_for_planner_chosen_resource_across_restarts
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_01_import_fingerprint_and_genuine_verified_belief_promotes_cleanly
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_02_newer_real_failure_after_prior_success_reinstates_avoid_across_restart
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m01_skipped_required_step_must_not_create_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m02_partial_required_skip_must_not_mint_goal_achievable_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m03_unverifiable_step_must_not_create_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m04_http_500_unverified_semantic_outcome_must_not_create_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m05_vacuous_schema_keys_on_error_observation_must_not_mint_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m06_completed_episode_without_succeeded_resource_must_not_fallback_to_prefer
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_authorization_denied_creates_no_positive_knowledge_and_never_executes
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_execution_failure_creates_no_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_unexecuted_created_or_awaiting_approval_task_records_zero_memory
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_interrupted_in_doubt_mutation_records_failed_not_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_genuine_verified_success_admits_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m08_execution_error_must_not_create_permission_belief
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m08b_verification_failure_must_not_create_permission_belief
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m12_contradictory_beliefs_on_same_subject_coexist_without_contradiction_record
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_same_statement_higher_confidence_supersedes_preserving_history
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m13_false_positive_knowledge_from_skipped_work_corrupts_post_restart_planning
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_poisoned_memory_and_beliefs_never_grant_authorization_after_restart
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m15_later_genuine_success_must_supersede_prior_failure_and_unblock_planning
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m16_policy_grant_and_verified_success_must_retire_stale_denial_belief_and_avoid
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m18_false_completed_episodes_consolidate_into_permanent_belief_surviving_prune
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m17_genuine_recovered_verified_success_admits_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m19_non_terminal_running_step_in_task_must_never_admit_completed_episode_or_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m20_resume_with_durable_running_step_completes_task_and_poisons_memory_across_restart
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m21_legacy_completed_episode_label_trusted_without_revalidation_poisons_post_restart_planning
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m22_legacy_poisoned_belief_trusted_without_episode_revalidation_drives_capability_verified
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_c08_memory_disabled_records_zero_knowledge_and_succeeds_after_prior_failure
+PASSED tests/test_agent24_memory_admission_provenance.py::test_control_c09_later_verified_success_preserves_historical_failed_episode_and_reflection
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl01_import_attestation_and_genuine_verified_success_is_admitted
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl02_memory_disabled_run_succeeds_after_prior_failure
+PASSED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_r5_ctrl01_supported_denial_belief_is_admitted_and_selects_defer_retry
+FAILED tests/test_agent24_poisoning_and_correction.py::test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m09_belief_without_provenance_evidence_must_be_rejected
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m10_episode_retains_retry_verification_conflict_and_event_provenance
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_24_strategy_rule2_ignores_superseded_negative_belief
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_25_strategy_rule4_ignores_superseded_achievable_belief
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance
+======================== 17 failed, 50 passed in 5.94s =========================
