@@ -1,0 +1,165 @@
+# Fresh-09 — documented-claim ledger (read-only scan of docs/**/*.md)
+# Captured: 2026-12-06T04:40:16Z (UTC)   Source SHA: 77dad38ed05e4992a471f86c205a626e96ab81a0
+# Script: docs/coordination/agent-evidence/fresh-agent-09/doc_claim_scan.py
+# Command: python3 docs/coordination/agent-evidence/fresh-agent-09/doc_claim_scan.py .
+
+markdown files scanned under docs/: 81
+claim-bearing lines:                137
+  hex SHA on the same line:         13
+  hex SHA within +/-3 lines:     36
+  no SHA anywhere in the window:    101
+files contributing claims:          52
+
+claim lines with no SHA within +/-3 lines  (file:line | text)
+  docs/adr/ADR-014-cognitive-state-world-model.md:107 | - Baseline suite re-run: **1003 passed, 2 skipped**.
+  docs/adr/ADR-015-world-state-and-long-horizon-goals.md:119 | suite **1178 passed, 2 skipped**; ADR-015 focused suite 118 ×3 stable;
+  docs/adr/ADR-015-world-state-and-long-horizon-goals.md:133 | - **Baseline suite: 1075 passed, 2 skipped** (exit 0) — exact match with
+  docs/adr/ADR-016-durable-goal-management.md:267 | suite 118 passed.
+  docs/adr/ADR-016-durable-goal-management.md:669 | - Full suite: **1239 passed, 2 skipped** (exit 0).
+  docs/adr/ADR-018-approval-queue-and-url-boundary.md:135 | - All previous suites remain green (372 passed, 2 skipped); DoD demos pass
+  docs/adr/ADR-024-in-process-concurrency.md:181 | - Full suite: 572 passed / 2 skipped; all ADR-016..023 demos still pass.
+  docs/adr/ADR-026-cross-process-scheduler.md:222 | - Full suite: 691 passed / 2 skipped (baseline 646); all ADR-016..026
+  docs/adr/ADR-027-weighted-goal-shares.md:225 | - Full suite: 755 passed / 2 skipped (baseline 693); all demos
+  docs/adr/ADR-029-per-goal-capacity-reservation.md:296 | Baseline at ADR-028: **790 passed, 2 skipped**.
+  docs/adr/ADR-030-reservation-aware-capacity-planning.md:263 | restart, repeated stability runs. Baseline at ADR-029: **866 passed,
+  docs/adr/ADR-031-per-goal-concurrency-ceiling.md:251 | telemetry-authority regressions). Baseline at ADR-030: **915 passed,
+  docs/adr/ADR-032-runtime-lifecycle-consolidation.md:162 | - Before implementation: **1,297 passed, 2 skipped**.
+  docs/adr/ADR-032-runtime-lifecycle-consolidation.md:164 | - Focused lifecycle, scheduler, memory, and CLI regressions: **182 passed**
+  docs/adr/ADR-032-runtime-lifecycle-consolidation.md:166 | - Complete suite after implementation: **1,304 passed, 2 skipped**.
+  docs/adr/ADR-033-event-contract-consolidation.md:12 | before this ADR was **1,304 passed, 2 skipped**.
+  docs/adr/ADR-033-event-contract-consolidation.md:180 | - Before implementation: **1,304 passed, 2 skipped**.
+  docs/adr/ADR-033-event-contract-consolidation.md:183 | and sink-failure regressions: **196 passed**.
+  docs/adr/ADR-033-event-contract-consolidation.md:184 | - Complete suite after implementation: **1,318 passed, 2 skipped**.
+  docs/adr/ADR-034-sensitive-error-boundary.md:173 | - Verified combined Phase 24/25 baseline: **1,318 passed, 2 skipped**.
+  docs/adr/ADR-034-sensitive-error-boundary.md:176 | and memory regression run: **156 passed, 1 skipped**.
+  docs/adr/ADR-034-sensitive-error-boundary.md:177 | - Complete suite after implementation: **1,327 passed, 2 skipped**.
+  docs/adr/ADR-035-capability-observation-retention.md:167 | - Before implementation: **1,327 passed, 2 skipped**.
+  docs/adr/ADR-035-capability-observation-retention.md:170 | and error-boundary regressions: **139 passed, 1 skipped**.
+  docs/adr/ADR-035-capability-observation-retention.md:171 | - Complete suite after implementation: **1,335 passed, 2 skipped**.
+  docs/adr/ADR-036-bounded-full-checkpoint-retention.md:152 | - Before implementation: **1,335 passed, 2 skipped**.
+  docs/adr/ADR-036-bounded-full-checkpoint-retention.md:155 | mutation-recovery regressions: **130 passed**.
+  docs/adr/ADR-036-bounded-full-checkpoint-retention.md:156 | - Complete suite after implementation: **1,340 passed, 2 skipped**.
+  docs/adr/ADR-037-resource-presentation-boundary.md:157 | - Before implementation: **1,340 passed, 2 skipped**.
+  docs/adr/ADR-037-resource-presentation-boundary.md:160 | plan persistence, recovery, and lock regressions: **232 passed**.
+  docs/adr/ADR-037-resource-presentation-boundary.md:161 | - Complete suite after implementation: **1,347 passed, 2 skipped**.
+  docs/adr/ADR-038-atomic-approval-decisions.md:165 | - Before implementation: **1,347 passed, 2 skipped**.
+  docs/adr/ADR-038-atomic-approval-decisions.md:168 | fingerprint, and restart regressions: **165 passed**.
+  docs/adr/ADR-038-atomic-approval-decisions.md:169 | - Complete suite after implementation: **1,358 passed, 2 skipped**.
+  docs/adr/ADR-039-mutation-lock-lease-ownership.md:176 | - Before implementation: **1,358 passed, 2 skipped**.
+  docs/adr/ADR-039-mutation-lock-lease-ownership.md:179 | non-retry-safe recovery, and approval regressions: **175 passed**.
+  docs/adr/ADR-039-mutation-lock-lease-ownership.md:180 | - Complete suite after implementation: **1,363 passed, 2 skipped**.
+  docs/adr/ADR-040-task-lifecycle-revision-fencing.md:14 | The Phase 32 baseline was **1,363 passed, 2 skipped**. A read-only audit traced:
+  docs/adr/ADR-040-task-lifecycle-revision-fencing.md:220 | - Read-only baseline: **1,363 passed, 2 skipped**.
+  docs/adr/ADR-040-task-lifecycle-revision-fencing.md:223 | and concurrency group: **322 passed**.
+  docs/adr/ADR-040-task-lifecycle-revision-fencing.md:224 | - Complete suite after implementation: **1,374 passed, 2 skipped**.
+  docs/adr/ADR-041-persistence-crash-consistency.md:227 | - Read-only baseline: **1,374 passed, 2 skipped**.
+  docs/adr/ADR-041-persistence-crash-consistency.md:230 | concurrency, and restart regressions: **316 passed**.
+  docs/adr/ADR-041-persistence-crash-consistency.md:231 | - Complete suite after implementation: **1,383 passed, 2 skipped**.
+  docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:168 | - Read-only baseline: **1,383 passed, 2 skipped**.
+  docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:171 | cross-process, task, lock, approval, and recovery regressions: **360 passed**.
+  docs/adr/ADR-042-atomic-scheduler-lease-transitions.md:172 | - Complete suite after implementation: **1,392 passed, 2 skipped**.
+  docs/adr/ADR-043-atomic-recovery-acknowledgement.md:165 | - Read-only baseline: **1,392 passed, 2 skipped**.
+  docs/adr/ADR-043-atomic-recovery-acknowledgement.md:168 | write, and append regressions: **153 passed**.
+  docs/adr/ADR-043-atomic-recovery-acknowledgement.md:169 | - Complete suite after implementation: **1,397 passed, 2 skipped**.
+  docs/adr/ADR-044-approval-compatibility-fencing.md:162 | - Read-only baseline: **1,397 passed, 2 skipped**.
+  docs/adr/ADR-044-approval-compatibility-fencing.md:165 | and crash-consistency regressions: **153 passed**.
+  docs/adr/ADR-044-approval-compatibility-fencing.md:166 | - Complete suite after implementation: **1,405 passed, 2 skipped**.
+  docs/adr/ADR-045-per-goal-run-lease.md:158 | - Read-only baseline: **1,405 passed, 2 skipped**.
+  docs/adr/ADR-045-per-goal-run-lease.md:161 | checkpoint, subprocess restart/FIFO, and event regressions: **295 passed**.
+  docs/adr/ADR-045-per-goal-run-lease.md:162 | - Complete suite after implementation: **1,408 passed, 2 skipped**.
+  docs/adr/ADR-046-task-resume-goal-ownership.md:141 | - Read-only baseline: **1,408 passed, 2 skipped**.
+  docs/adr/ADR-046-task-resume-goal-ownership.md:144 | recovery, checkpoint, CLI, and event regressions: **256 passed**.
+  docs/adr/ADR-046-task-resume-goal-ownership.md:145 | - Complete suite after implementation: **1,411 passed, 2 skipped**.
+  docs/adr/ADR-047-paused-goal-execution-boundary.md:156 | - Read-only baseline: **1,411 passed, 2 skipped**.
+  docs/adr/ADR-047-paused-goal-execution-boundary.md:159 | approval, recovery, checkpoint, and event regressions: **247 passed**.
+  docs/adr/ADR-047-paused-goal-execution-boundary.md:160 | - Complete suite after implementation: **1,415 passed, 2 skipped**.
+  docs/adr/ADR-048-latest-plan-completion-authority.md:151 | - Read-only baseline: **1,415 passed, 2 skipped**.
+  docs/adr/ADR-048-latest-plan-completion-authority.md:155 | **224 passed**.
+  docs/adr/ADR-048-latest-plan-completion-authority.md:156 | - Complete suite after implementation: **1,419 passed, 2 skipped**.
+  docs/adr/ADR-049-latest-plan-execution-authority.md:150 | - Read-only baseline: **1,419 passed, 2 skipped**.
+  docs/adr/ADR-049-latest-plan-execution-authority.md:154 | **286 passed**.
+  docs/adr/ADR-049-latest-plan-execution-authority.md:155 | - Complete suite after implementation: **1,423 passed, 2 skipped**.
+  docs/adr/ADR-050-plan-task-publication-ordering.md:150 | - Read-only baseline: **1,423 passed, 2 skipped**.
+  docs/adr/ADR-050-plan-task-publication-ordering.md:154 | **307 passed**.
+  docs/adr/ADR-050-plan-task-publication-ordering.md:155 | - Complete suite after implementation: **1,427 passed, 2 skipped**.
+  docs/adr/ADR-051-exact-plan-task-claim.md:169 | - Read-only baseline: **1,427 passed, 2 skipped**.
+  docs/adr/ADR-051-exact-plan-task-claim.md:173 | fingerprint, recovery, checkpoint, and event regressions: **488 passed**.
+  docs/adr/ADR-051-exact-plan-task-claim.md:174 | - Complete suite after implementation: **1,432 passed, 2 skipped**.
+  docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:190 | - Read-only baseline: **1,432 passed, 2 skipped**.
+  docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:194 | pause/cancel, and bulk regressions: **402 passed**.
+  docs/adr/ADR-052-goal-run-lease-ownership-fencing.md:195 | - Complete suite after implementation: **1,438 passed, 2 skipped**.
+  docs/adr/ADR-053-latest-plan-coordination-authority.md:204 | - Complete suite after implementation: **1,444 passed, 2 skipped**.
+  docs/adr/ADR-054-plan-version-fenced-goal-completion.md:189 | - Complete suite after implementation: **1,449 passed, 2 skipped**.
+  docs/adr/ADR-055-plan-version-fenced-goal-failure.md:120 | - Complete suite after implementation: **1,453 passed, 2 skipped**.
+  docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md:219 | - Complete suite (including Category-B additions): **1,458 passed, 2 skipped**.
+  docs/adr/ADR-062-capability-declaration-contract.md:286 | - The suite is green again: **2042 collected, 2040 passed, 2 skipped, 0 failed,
+  docs/adr/ADR-062-capability-declaration-contract.md:438 | - Full suite at M9-B.2 HEAD: **2042 collected, 2040 passed, 2 skipped, 0 failed,
+  docs/architecture.md:1704 | - **Suite:** 2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0. The 16
+  docs/m0-completion-report-2026-08-29.md:53 | 1478 passed, 2 skipped in 174.44s (exit 0)
+  docs/m0-completion-report-2026-08-29.md:56 | (Previously 1,459 passed, 2 skipped. The 2 skips are unchanged and benign:
+  docs/m0-completion-report-2026-08-29.md:61 | scheduler): **216 passed**.
+  docs/m0-completion-report-2026-08-29.md:143 | | Targeted regression tests | 216 passed |
+  docs/m0-completion-report-2026-08-29.md:144 | | Full test suite | 1,478 passed, 2 skipped, exit 0 |
+  docs/m1-completion-report-2026-08-29.md:6 | - **Baseline (M0, accepted):** 1,478 passed / 2 skipped / 23 demos / 87%
+  docs/m1-completion-report-2026-08-29.md:77 | | 2. Complete authoritative suite | **1,532 passed, 2 skipped, exit 0** (~160–200 s). First full run captured verbatim: `1531 passed, 2 skipped in 160
+  docs/m2-completion-report-2026-08-29.md:6 | - **Baseline (M1, accepted):** 1,532 passed / 2 skipped / 21 demos / 87%
+  docs/m2-completion-report-2026-08-29.md:93 | | 2. Complete authoritative suite | **1,614 passed, 2 skipped, exit 0** (1,616 collected; +78 vs M1's 1,534). First run captured exit 0 with the same 
+  docs/m3-completion-report-2026-08-29.md:7 | - **Baseline (M2, accepted):** 1,614 passed / 2 skipped / 21 demos / 87%
+  docs/m4-completion-report-2026-08-30.md:7 | - **Baseline (M3, accepted):** 1,646 passed / 2 skipped / 21 demos / 87%
+  docs/m4-completion-report-2026-08-30.md:119 | | Model-path/reflection/security suites (19 files incl. poisoning, memory security, guidance authority, belief invariant, cognition authority, consoli
+  docs/m5-completion-report-2026-08-30.md:157 | | M1–M4/model-path suites (20 files: model_backed_planner, model_config, model_fallback, model_output_limits, model_planner, model_router, model_refle
+  docs/m9b.1-completion.md:74 | model planner). Suite at M9-B.2 HEAD: **2042 collected, 2040 passed, 2 skipped,
+  docs/m9b.2-completion.md:100 | | Full suite green at M9-B.2 HEAD (0 failed, 0 errors, exit 0) | **2042 / 2040 passed / 2 skipped / exit 0** |
+  docs/phase-transition-audit-2026-08-29.md:17 | Approved & implemented**, the full test suite is green (**1,459 passed, 2 skipped,
+  docs/phase-transition-audit-2026-08-29.md:69 | | Collected / passed | **1,459 passed** (1,419 test functions across 157 files incl. smoke) |
+
+==============================================================================
+## Case study: docs/architecture.md:1704 — the canonical architecture document's
+## only quantitative suite claim, measured against the tree that carries it.
+
+Claim text (docs/architecture.md:1704, inside the ADR-062 section; the same figure
+is repeated at docs/adr/ADR-062-capability-declaration-contract.md:286 and :438):
+  `search` are reachable only via an explicit/model-produced plan, which is why
+  the transit tests inject one-step plans.
+- **Suite:** 2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0. The 16
+  baseline failures were resolved by a two-file fix; **no pre-existing test was
+  modified**, and all 8 original `test_search.py` tests pass unchanged.
+
+No commit SHA appears on that line or within +/-3 lines (see ledger above).
+Where the figure came from, per the repo's own records:
+  $ grep -n "2042" docs/m9b.2-completion.md docs/m9b.1-completion.md docs/m9b.2-architecture-proposal.md
+docs/m9b.2-completion.md:7:- **HEAD:** **2042 collected, 2040 passed, 2 skipped, 0 failed, 0 errors, exit 0**
+docs/m9b.2-completion.md:100:| Full suite green at M9-B.2 HEAD (0 failed, 0 errors, exit 0) | **2042 / 2040 passed / 2 skipped / exit 0** |
+docs/m9b.1-completion.md:74:model planner). Suite at M9-B.2 HEAD: **2042 collected, 2040 passed, 2 skipped,
+docs/m9b.2-architecture-proposal.md:9:**2042/2040 passed/2 skipped/0 failed, exit 0**. §8's **M9-B.3 slice
+
+  -> m9b.2-completion.md:7 attributes 2042/2040/2 to 'HEAD' of the M9-B.2 work and:6
+     attributes '1979 collected, 1961 passed, 16 FAILED' to baseline 27a144b.
+     So the number was true for some earlier M9-B.2 HEAD, none of which is named on
+     architecture.md:1704, and main has moved on since (63 ADR files present today).
+
+Measured instead, at THIS tree (77dad38), with the README's documented setup
+(python3 -m venv; pip install -e ".[dev]"), CPython 3.11.2, pytest 9.2.0, 2 vCPU:
+  $ python -m pytest -o addopts="" -q -p no:cacheprovider -rsxX --tb=no tests
+  2063 passed, 2 skipped, 12 xfailed in 198.29s   (exit 0)   [2077 collected]
+
+Differences from the documented claim, stated as measured facts:
+  * collected:             2042 -> 2077   (+35; the tree grew, the doc did not)
+  * passed:                2040 -> 2063
+  * skipped:                  2 -> 2       (same count, but see below)
+  * xfailed:   not mentioned -> 12        (12 strict xfails are unresolved defects,
+                                           i.e. the doc's '0 failed, exit 0' reads as
+                                           green while 12 gates are known-broken)
+  * failed:                   0 -> 0       (in the installed configuration only;
+                                           see the F10 control file, where a
+                                           non-installed configuration gives 1 failed)
+
+The skip count matching at 2 is not agreement: the docs describe the two skips as
+benign ('live-provider smoke', 'symlink platform skip' - docs/m2-completion-report-
+2026-08-29.md:93). The second is a FALSE skip: symlinks work here and the test never
+runs (see false-skip-symlink-2026-12-06.txt). A documented 'benign skip' is therefore
+a security test that has never executed.
+
+Not claimed here: that the 2042 figure was wrong when written, or that any earlier
+tree failed. Only that (a) it is unpinned, (b) it does not describe this tree, and
+(c) it omits xfail accounting that the project's own rules treat as blocking.

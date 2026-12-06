@@ -1,0 +1,81 @@
+# Fresh-09 — F10 gate: environment-dependence control pair
+# Captured: 2026-12-06T04:39:58Z (UTC)
+# Source SHA under test: 77dad38ed05e4992a471f86c205a626e96ab81a0  (main; working tree contains only docs/coordination/** additions)
+# Question: does the strict-xfail F10 gate report the SAME verdict for the SAME SHA in two
+#           environments that differ only in whether the SUBPROCESS CHILD can import 'arion'?
+
+## The gate (source excerpt, tests/test_issue18_audit_regressions.py:45-54)
+
+@pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
+@pytest.mark.parametrize("probe,finding,invariant", DEFECT_GATES)
+def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
+    result = probe(_root(tmp_path))
+    if result.get("skipped"):
+        pytest.skip(result["skipped"])
+    assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
+
+
+
+## The probe under test (scripts/audit_issue18_repro.py:340-381, crash_append_duplicate)
+   Spawns: [sys.executable, <repo>/scripts/audit_issue18_repro.py, --case, _crash_child]
+   Treats child.returncode != 86 as reproduced:false.
+
+==================== CONTROL A: 'arion' not importable BY THE CHILD ====================
+   The parent runs from the repo root, so its own 'import arion' resolves via cwd.
+   The child runs a script under scripts/, so its sys.path[0] is <repo>/scripts, not the root.
+
+$ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider -rxX tests/test_issue18_audit_regressions.py
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F07-approval-payload] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F08-redirect-boundary] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F09-provider-read-bound] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 failed, 10 passed, 11 xfailed in 1.52s
+pytest exit code: 1
+
+$ direct probe call (prints the probe's own result dict; child stderr last line only)
+{
+  "reproduced": false,
+  "child_returncode": 1,
+  "child_stdout": [],
+  "child_stderr": [
+    "ModuleNotFoundError: No module named 'arion'"
+  ]
+}
+
+==================== CONTROL B: 'arion' importable from THIS tree (editable install) ====================
+$ /tmp/avenv/bin/python -c 'import arion; print(arion.__file__)'
+/home/user/Arion/arion/__init__.py
+
+$ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider -rxX tests/test_issue18_audit_regressions.py
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+10 passed, 12 xfailed in 1.71s
+
+$ direct probe call
+{
+  "reproduced": true,
+  "child_returncode": 86,
+  "after_crash": "BASEA",
+  "after_restart": "BASEAA",
+  "goal_status": "completed",
+  "resumed_task_status": "completed",
+  "task_status": "completed",
+  "append_attempts_total": 2,
+  "recovery_records": 0
+}
+
+==================== FACTS AND INTERPRETATION ====================
+A: child exit 1 + ModuleNotFoundError -> probe returns reproduced:false -> strict xfail XPASSes
+   -> pytest reports the F10 gate as FAILED with the message
+      'Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR'.
+B: child exit 86, journal becomes BASEAA (double append), goal 'completed' -> defect IS present
+   -> gate XFAILs, i.e. F10 is recorded as an unresolved defect.
+Same SHA, same test file, same command. The only difference is whether the child process
+resolves 'arion' — an environment property, not a property of the source tree.
+
+Consequence: in environment A the gate's own failure message instructs a reader to delete the
+strict xfail, i.e. a setup/import failure reads as 'the defect is fixed'. This is the class of
+defect Agent 29 registers as SG-01/SG-03 and Agent 1 found on PR #30. Fresh-09 reproduces it
+independently at main@77dad38 and adds the control pair showing F10 is environment-dependent.
