@@ -38,8 +38,14 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from arion.memory.models import Episode, NON_EXECUTION_FAILURE_CATEGORIES, Reflection
-from arion.state.models import PlanStep, new_id
+from arion.memory.models import Episode, Reflection
+from arion.memory.promotion import (
+    execution_failure_for,
+    has_denial_for,
+    is_execution_failure,
+    promotion_verdict,
+)
+from arion.state.models import PlanStep, StepStatus, new_id
 
 GUIDANCE_CATEGORIES = ("avoid", "prefer", "informational")
 
@@ -148,8 +154,18 @@ def _informational_for_redacted_resource(
 
 
 def _first_successful_resource(episode: Episode) -> dict | None:
+    """The first SUCCEEDED step's resource - REQUIRED steps only.
+
+    An optional step's outcome is never promoted: its success is not the
+    reason a plan is reusable, so it can never be the source of ``prefer``.
+    """
+    optional = {
+        entry.get("index") for entry in episode.plan_summary
+        if isinstance(entry, dict) and entry.get("optional")
+    }
     for r in episode.resources:
-        if r.get("status") == "succeeded" and r.get("resource"):
+        if (r.get("status") == "succeeded" and r.get("resource")
+                and r.get("step") not in optional):
             return r
     return None
 
@@ -179,7 +195,18 @@ def _capability_action(episode: Episode) -> tuple[str | None, str | None]:
 
 
 def build_guidance_for_episode(episode: Episode, reflection: Reflection | None = None) -> MemoryGuidance | None:
-    """Deterministic mapping: episode (+reflection) -> one guidance entry."""
+    """Deterministic mapping: episode (+reflection) -> one guidance entry.
+
+    Evidence rules (canonical knowledge-promotion contract):
+
+    * ``prefer`` requires an ACHIEVED episode with at least one verified step
+      (K1-K3). A completed episode with no verified step, or with skipped /
+      unverifiable / in-doubt required work, never produces positive guidance.
+    * ``avoid`` (authorization) requires a recorded denial for the resource.
+    * ``avoid`` (execution) requires a real step-level execution failure.
+    * skipped, not-run, unverifiable and in-doubt work produces NO guidance:
+      it is a fact about this attempt, not about the resource.
+    """
     cap, act = _capability_action(episode)
     rec = reflection.recommendation if reflection else ""
     base = dict(
@@ -191,11 +218,19 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
     )
 
     if episode.outcome == "denied":
-        resource = _denied_resource(episode) or _first_resource(episode)
+        denials = episode.authorization.get("denials") or []
+        if not denials:
+            return None  # a denial outcome without a denial record proves nothing
+        # The decision names a resource only when the capability declares one.
+        # Without it the guidance stays at the ACTION level (resource=None):
+        # a fact about this capability/action under this scope, never a claim
+        # about some resource, and inert for re-targeting (which needs a
+        # resource to re-target).
+        resource = _denied_resource(episode)
         entry = _entry_for_resource(episode, resource) if resource else None
         cap = entry.get("capability") if entry else cap
         act = entry.get("action") if entry else act
-        reasons = [d.get("reason", "") for d in episode.authorization.get("denials", [])]
+        reasons = [d.get("reason", "") for d in denials]
         reason = "; ".join(str(r) for r in reasons if r)[:300] or "authorization denied"
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, reason, base
@@ -214,23 +249,21 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
         )
 
     if episode.outcome == "failed":
-        # Work that never happened (skipped) or was never established
-        # (unverified) proves nothing about the resource: it must teach
-        # NEITHER `avoid` NOR `prefer`. Only a real execution failure does.
-        real = [f for f in episode.failures
-                if f.get("category") not in NON_EXECUTION_FAILURE_CATEGORIES]
-        if episode.failures and not real:
-            return None
-        # target the resource of the step that actually FAILED
-        failed_step = next((f.get("step") for f in real if f.get("step") is not None), None)
-        entry = _entry_for_step(episode, failed_step) if failed_step is not None else None
+        # target the resource of a step that really FAILED during execution.
+        # Typed non-execution records (skipped_work / unverified) are audit
+        # facts about this attempt, never evidence about the resource.
+        failure = next(
+            (f for f in episode.failures if is_execution_failure(f)), None
+        )
+        if failure is None:
+            return None  # skipped / not-run / unverifiable / in-doubt: no belief
+        failed_step = failure.get("step")
+        entry = _entry_for_step(episode, failed_step)
         resource = entry.get("resource") if entry else _first_resource(episode)
         cap = entry.get("capability") if entry else cap
         act = entry.get("action") if entry else act
-        category = next((f.get("category") for f in real if f.get("category")), "execution")
-        reason = f"prior failure ({category}): " + (
-            next((f.get("error", "") for f in real), "")[:200]
-        )
+        category = failure.get("category") or "execution"
+        reason = f"prior failure ({category}): " + str(failure.get("error", ""))[:200]
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, reason, base
         )
@@ -247,18 +280,15 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
             **base,
         )
 
-    if episode.outcome == "completed":
-        # Defence in depth for episodes built outside build_episode_from_task:
-        # a "completed" episode that still names skipped or unverifiable work
-        # is not a success and must never become `prefer` guidance.
-        v = episode.verification or {}
-        if v.get("skipped") or v.get("unverifiable"):
-            return None
-        # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
+    if promotion_verdict(episode).promotable:
+        # prefer the first SUCCEEDED REQUIRED step's resource (skip 'list .'
+        # noise). No required success, no positive guidance.
         entry = _first_successful_resource(episode)
-        resource = entry.get("resource") if entry else _first_resource(episode)
-        cap = entry.get("capability") if entry else cap
-        act = entry.get("action") if entry else act
+        if entry is None:
+            return None
+        resource = entry.get("resource")
+        cap = entry.get("capability") or cap
+        act = entry.get("action") or act
         informational = _informational_for_redacted_resource(
             episode, entry, cap, act, "prior success on redacted resource", base
         )
@@ -274,19 +304,37 @@ def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =
             **base,
         )
 
-    return None  # recovered or no useful signal
+    return None  # not achieved, not verified, or no useful signal
 
 
 class DeterministicMemoryGuidance:
     """Converts retrieved episodes + reflections into bounded, deduplicated guidance."""
 
     def build(self, episodes: list[Episode], reflections: list[Reflection]) -> list[MemoryGuidance]:
+        """Guidance for the next plan, with contradictions resolved.
+
+        For one subject (capability, action, resource) ``prefer`` and ``avoid``
+        are mutually exclusive. The NEWEST episode that carries evidence about
+        a subject decides it: a later verified success withdraws an older
+        ``avoid``; a later verified failure or denial withdraws an older
+        ``prefer``. Older episodes stay in memory as history.
+        """
         ref_by_ep = {r.episode_id: r for r in reflections}
         guidance: list[MemoryGuidance] = []
+        newest: dict[tuple, tuple[tuple, MemoryGuidance]] = {}
         for ep in episodes:
             g = build_guidance_for_episode(ep, ref_by_ep.get(ep.episode_id))
-            if g is not None:
-                guidance.append(g)
+            if g is None:
+                continue
+            if g.category in ("prefer", "avoid") and g.capability and g.action and g.resource:
+                key = (g.capability, g.action, g.resource)
+                order = (str(ep.created_at or ""), str(ep.episode_id))
+                prior = newest.get(key)
+                if prior is None or order >= prior[0]:
+                    newest[key] = (order, g)
+                continue
+            guidance.append(g)
+        guidance.extend(g for _order, g in newest.values())
         # Deduplicate deterministically: keep the highest-importance entry per
         # (category, capability, action, resource); stable by guidance order.
         best: dict[tuple, MemoryGuidance] = {}
@@ -348,12 +396,14 @@ def apply_guidance_to_steps(
                                  (NEVER silently deleted - the engine treats
                                  SKIPPED as an explicit terminal state)
 
-    EXPLICITLY REQUESTED WORK IS NEVER SUBSTITUTED AWAY. When `goal_description`
-    names the avoided resource itself ("read notes.txt"), doing something else
-    (another resource, or another action such as `list .`) cannot satisfy the
-    goal, and a goal that then completed would report success for work that was
-    never done. Such a step goes straight to strategy 3 (SKIPPED), which F03
-    turns into a durable `work_skipped` blocker instead of a completion.
+    EXPLICITLY REQUESTED WORK IS NEVER SUBSTITUTED AWAY. When
+    ``goal_description`` names the avoided resource itself ("read notes.txt"),
+    doing something else (another resource, or another action such as
+    ``list .``) cannot satisfy the goal, and a goal that then completed would
+    report success for work that was never done. Such a step goes straight to
+    strategy 3 (SKIPPED), which the engine turns into a durable ``work_skipped``
+    blocker instead of a completion. Memory may re-target or skip work; it may
+    never change whether a step is required (checked before returning).
 
     FAIL-CLOSED RESOLUTION: resource resolution must come from the capability
     registry (ActionSpec.resource_param). If NO resolver is provided, the
@@ -483,8 +533,6 @@ def apply_guidance_to_steps(
         # The step is retained in the plan with status SKIPPED and its
         # provenance, so the orchestrator always has a terminal task state and
         # the action is never silently deleted.
-        from arion.state.models import StepStatus
-
         provenance = {
             "category": "step_skipped",
             "capability": step.capability,
@@ -508,5 +556,16 @@ def apply_guidance_to_steps(
         s.guidance.append(provenance)
         decisions.append({"step_index": step.index, **provenance})
         transformed.append(s)
+
+    # Invariant: memory guidance may re-target or skip work, it may NEVER
+    # change whether a step is required. Optionality is trusted planning
+    # metadata; inventing it here would let memory turn required work into
+    # skippable work. Fail closed rather than return such a plan.
+    for before, after in zip(original, transformed):
+        if bool(getattr(before, "optional", False)) != bool(getattr(after, "optional", False)):
+            raise ValueError(
+                "apply_guidance_to_steps must not change a step's optionality "
+                f"(step {before.index})"
+            )
 
     return PlanTransformation(original=original, transformed=transformed, decisions=decisions)

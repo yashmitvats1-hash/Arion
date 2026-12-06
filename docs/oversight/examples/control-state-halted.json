@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T19:04:11.250000+00:00",
+  "generation": 42,
+  "installation": {
+    "state": "halted",
+    "since": "2026-12-03T19:04:11+00:00",
+    "by": "user:owner",
+    "reason": "A write went somewhere I did not expect. Stopping everything until I understand it.",
+    "command_id": "ctl_0a1b2c3d4e5f",
+    "halt": {
+      "active": true,
+      "set_at": "2026-12-03T19:04:11+00:00",
+      "set_by": "user:owner",
+      "reason": "A write went somewhere I did not expect. Stopping everything until I understand it.",
+      "command_id": "ctl_0a1b2c3d4e5f",
+      "cleared_at": null,
+      "cleared_by": null,
+      "clear_reason": null
+    },
+    "sentinel": {
+      "path": "arion_data/HALT",
+      "present": true,
+      "observed_at": "2026-12-03T19:04:11.200000+00:00",
+      "note": null
+    },
+    "lease": {
+      "required": false,
+      "lease_seconds": null,
+      "expires_at": null,
+      "last_renewed_at": null,
+      "last_renewed_by": null
+    }
+  },
+  "goals": [
+    {
+      "goal_id": "goal_07640f04f471",
+      "state": "active",
+      "since": "2026-12-03T16:57:00+00:00",
+      "by": null,
+      "reason": null,
+      "command_id": null,
+      "pending_approvals": 0,
+      "suspended_approval_ids": [],
+      "paused_by_attention": null
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "task_dbce6327f5d4",
+      "goal_id": "goal_07640f04f471",
+      "state": "running",
+      "since": "2026-12-03T16:57:00+00:00",
+      "by": null,
+      "reason": null,
+      "command_id": null
+    }
+  ],
+  "policy_version": 1,
+  "policy_digest": "sha256:9a523266e3177fcb629463b8a0f63bf87938f253b80e8d6899609b258f93ec3d",
+  "state_digest": "sha256:39f56ec90d16d2ef48975172e15c5d93d28a92fbcc0e3a2116b122b1fc409680"
+}

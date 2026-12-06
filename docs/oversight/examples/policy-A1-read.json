@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "policy_id": "owner-default",
+  "description": "Read-only inspection inside the repository sandbox. This is the policy bootstrap.py builds today, expressed as a versioned document: five read actions allowed, writes and network denied by the class ceiling.",
+  "principal": {
+    "owner": "user:owner",
+    "agents": ["agent:arion"],
+    "require_human_principal_for_consequences": true
+  },
+  "autonomy": {
+    "level": "A1",
+    "execution_mode": "execute"
+  },
+  "ceiling": {
+    "classes": {
+      "side_effects_allow": ["none", "read_only"],
+      "risk_allow": ["none", "low", "medium"],
+      "egress_allow": ["none"]
+    },
+    "scopes": {
+      "allow": ["filesystem:read", "git:read"],
+      "deny": []
+    },
+    "risk": {
+      "approve": ["medium"],
+      "deny": ["high"]
+    },
+    "side_effects": {
+      "approve": [],
+      "deny": ["mutating", "irreversible"]
+    },
+    "egress": {
+      "approve": [],
+      "first_use_approval": true
+    },
+    "boundaries": {
+      "filesystem:path": {
+        "kind": "relative_path"
+      }
+    },
+    "sensitive": {
+      "filesystem:path": [
+        ".env",
+        ".env.*",
+        "**/.ssh/**",
+        "**/secrets/**",
+        "**/*.pem",
+        "**/*.key"
+      ]
+    }
+  },
+  "approvals": {
+    "ttl_seconds": 900,
+    "approved_grace_seconds": 3600,
+    "max_pending": 25,
+    "max_requests_per_goal_per_hour": 20,
+    "decision_actor_kinds": ["user"],
+    "forbid_self_approval": true,
+    "require_fingerprint_echo": true,
+    "reason_required_on": []
+  },
+  "grants": {
+    "enabled": false,
+    "max_ttl_seconds": 3600,
+    "max_uses": 1,
+    "allow_irreversible": false,
+    "suspend_on_uncertainty": true
+  },
+  "budgets": {
+    "mutations_per_hour": { "soft": 0, "hard": 0 },
+    "bytes_written_per_day": { "soft": 0, "hard": 0 },
+    "network_requests_per_hour": { "soft": 0, "hard": 0 }
+  },
+  "controls": {
+    "emergency_sentinel_path": "arion_data/HALT",
+    "control_poll_interval_ms": 1000,
+    "fail_closed_on_control_read_error": true,
+    "human_liveness_lease_seconds": null
+  },
+  "uncertainty": {
+    "suspend_grants": true,
+    "force_approval_for_mutations": true,
+    "block_completion_on_shape_only": true,
+    "world_staleness_seconds": 3600
+  },
+  "denial_memory": {
+    "scope": "goal",
+    "cooldown_seconds": 86400
+  },
+  "notifications": {
+    "read_only_severity": "digest",
+    "mutating_severity": "attention",
+    "irreversible_severity": "urgent",
+    "attention_escalation_seconds": 1800,
+    "unacknowledged_attention_pauses_goal": false,
+    "digest_interval_seconds": 3600
+  }
+}

@@ -47,6 +47,72 @@ from arion.state.models import PlanStep, StepStatus, TaskStatus, VerificationPol
 OFFLINE_MODEL_CONFIG = SimpleNamespace(enabled=False, fallback_enabled=False, reflection_enabled=False)
 FS = "filesystem:path"
 
+_REPO = Path(__file__).resolve().parent.parent
+
+
+def _child_env():
+    """Deterministic import environment for a crash child.
+
+    The child runs this file as a script, so ``sys.path[0]`` is ``scripts/``
+    and ``arion`` is importable only through the environment.  Pin the
+    repository root explicitly instead of inheriting whatever ``PYTHONPATH``
+    and working directory the caller happens to have (Appendix E step 2;
+    Agent 29 SG-01).  Without this the child cannot import the candidate at
+    all under a plain ``pytest`` run and the probe reports
+    ``reproduced: false`` for the wrong reason.
+    """
+    env = dict(os.environ)
+    existing = env.get("PYTHONPATH")
+    env["PYTHONPATH"] = str(_REPO) if not existing else str(_REPO) + os.pathsep + existing
+    return env
+
+
+def _attest_child_tree(root, child):
+    """Fail closed unless the child proves it imported the tree under test.
+
+    A missing attestation file means the child died before it could import
+    ``arion`` (import/setup failure); a different path means it imported
+    another checkout.  Neither is a product result, so neither may be
+    reported as ``reproduced: false`` (Agent 29 SG-01/SG-05).
+    """
+    import arion as _arion
+
+    parent_tree = Path(_arion.__file__).resolve()
+    harness_tree = (_REPO / "arion" / "__init__.py").resolve()
+    marker = root / "child-import.txt"
+    diagnostic = {
+        "child_returncode": child.returncode,
+        "child_stdout": child.stdout[-1000:],
+        "child_stderr": child.stderr[-1000:],
+        "parent_tree": str(parent_tree),
+    }
+    if not marker.exists():
+        raise RuntimeError(
+            "crash child did not attest its import (import/setup failure): "
+            + json.dumps(diagnostic)
+        )
+    child_tree = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+    if child_tree != parent_tree or child_tree != harness_tree:
+        diagnostic["child_tree"] = str(child_tree)
+        diagnostic["harness_tree"] = str(harness_tree)
+        raise RuntimeError(
+            "crash child imported another tree: " + json.dumps(diagnostic)
+        )
+
+
+def _require_intended_crash(root, child):
+    """The child must die at the injected crash point, not somewhere else."""
+    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
+        raise RuntimeError(
+            "crash child did not reach the intended crash point: "
+            + json.dumps({
+                "child_returncode": child.returncode,
+                "crash_signal": (root / "crash-signal.txt").exists(),
+                "child_stdout": child.stdout[-1000:],
+                "child_stderr": child.stderr[-1000:],
+            })
+        )
+
 
 def _policy(*, write=False, origins=None):
     scopes = {"filesystem:read", "git:read"}
@@ -333,20 +399,11 @@ class CrashAfterAppend(FilesystemAppendCapability):
 
 
 def _crash_child(root):
-    """Run the crash scenario and attest WHICH arion package executed.
+    import arion  # attest the tree this child actually imported
 
-    Agent 29 (F10 harness integrity): a child that imports a foreign tree, or
-    that fails to start at all, must not be reported as "the defect did not
-    reproduce". The child therefore prints a machine-readable attestation
-    before doing anything else; the parent compares it to the expected
-    candidate tree and fails the gate on a mismatch.
-    """
-    import arion  # imported here so the attestation is about the REAL module
-    print("ARION_ATTEST " + json.dumps({
-        "arion_file": str(Path(arion.__file__).resolve()),
-        "python": sys.executable,
-        "cwd": str(Path.cwd()),
-    }), flush=True)
+    (root / "child-import.txt").write_text(
+        str(Path(arion.__file__).resolve()), encoding="utf-8"
+    )
     signal = root / "crash-signal.txt"
     planner = FixedPlanner([_append_step()], {"filesystem.append"})
     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
@@ -354,32 +411,6 @@ def _crash_child(root):
     goal_id = (root / "goal-id.txt").read_text(encoding="utf-8")
     engine.run_goal(goal_id)
     raise AssertionError("child should have exited inside capability")
-
-
-def _child_attestation(child, expected_root: Path):
-    """Parse the child's self-attestation; return (attestation, harness_error).
-
-    The gate fails when the child imported no arion, imported one outside the
-    expected candidate tree, or never printed an attestation at all.
-    """
-    marker = "ARION_ATTEST "
-    line = next((row for row in child.stdout.splitlines() if row.startswith(marker)), None)
-    if line is None:
-        return None, (
-            "child printed no import attestation (returncode=%s); "
-            "stderr tail: %s" % (child.returncode, child.stderr[-400:]))
-    try:
-        attestation = json.loads(line[len(marker):])
-    except json.JSONDecodeError as exc:
-        return None, f"child attestation was not valid JSON: {exc}"
-    arion_file = Path(attestation.get("arion_file", "")).resolve()
-    try:
-        arion_file.relative_to(expected_root.resolve())
-    except ValueError:
-        return attestation, (
-            f"child imported arion from a foreign tree: {arion_file} "
-            f"(expected under {expected_root.resolve()})")
-    return attestation, None
 
 
 def crash_append_duplicate(root):
@@ -393,31 +424,13 @@ def crash_append_duplicate(root):
         engine.run_goal(goal.id)
         req = engine.approval_store.list_requests()[0]
         engine.resolve_approval_request(req.approval_id, ApprovalOutcome.APPROVED, actor="user:auditor")
-    # F10 harness integrity (Agent 29): the child must import THIS candidate
-    # tree. Without an explicit PYTHONPATH a plain `python3 script.py` child
-    # resolves no `arion` at all, dies with ModuleNotFoundError, and the old
-    # harness read that as "did not reproduce" - a silent false green.
-    repo_root = Path(__file__).resolve().parents[1]
-    child_env = dict(os.environ)
-    child_env["PYTHONPATH"] = os.pathsep.join(
-        [str(repo_root), child_env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
     child = subprocess.run(
         [sys.executable, str(Path(__file__).resolve()), "--case", "_crash_child", "--workdir", str(root)],
-        capture_output=True, text=True, timeout=30, env=child_env,
+        capture_output=True, text=True, timeout=30, cwd=str(_REPO), env=_child_env(),
     )
+    _attest_child_tree(root, child)
+    _require_intended_crash(root, child)
     after_crash = (sandbox / "journal.txt").read_text()
-    attestation, harness_error = _child_attestation(child, repo_root)
-    if harness_error is not None:
-        # A setup failure is NOT evidence about the product: report it as a
-        # harness error so the gate fails loudly instead of passing.
-        return {"reproduced": False, "harness_error": harness_error,
-                "child_returncode": child.returncode,
-                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
-    if child.returncode != 86 or not (root / "crash-signal.txt").exists():
-        return {"reproduced": False, "harness_error": "child did not reach the crash point",
-                "attestation": attestation,
-                "child_returncode": child.returncode,
-                "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
     future = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
     with closing(_build(root, planner=planner, policy=policy, approval=PendingApprovalHandler())) as engine:
         engine.storage.reclaim_expired(now=future)
@@ -440,8 +453,6 @@ def crash_append_duplicate(root):
             "task_status": _status(task.status),
             "append_attempts_total": attempts,
             "recovery_records": len(recoveries),
-            "attestation": attestation,
-            "crash_marker": (root / "crash-signal.txt").exists(),
         }
 
 

@@ -122,6 +122,12 @@ def test_retry_then_success(engine, storage):
                 raise CapabilityError("temporary failure")
             return {"content": "ok", "path": params.get("path")}
 
+        def observe_read(self, action, params, reported):
+            """Separate, read-only re-observation (Round 2.2): the engine never
+            accepts a read's own report as evidence; this re-derives the
+            observation for the requested resource and compares it."""
+            return reported == {"content": "ok", "path": params.get("path")}
+
     engine.registry.register(FlakyCapability())
     goal = engine.submit_goal("read the file")
     task = engine.create_task(goal)

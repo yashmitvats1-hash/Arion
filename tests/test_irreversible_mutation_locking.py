@@ -119,6 +119,33 @@ class TouchCapability:
             raise CapabilityError("failed after the side effect")
         return {"touched": True, "path": str(rel)}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2), used when the
+        taxonomy classifies this action as a read."""
+        try:
+            target = (self.sandbox_root / params["path"]).resolve()
+            target.relative_to(self.sandbox_root)
+            marker = (target.is_file()
+                      and target.read_text(encoding="utf-8") == "touched\n")
+        except (OSError, ValueError, KeyError):
+            return None
+        return marker and reported == {"touched": True, "path": params["path"]}
+
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The engine never accepts ``execute``'s own report as evidence for a
+        mutation. The planned effect here is not "bytes at a path" (the step
+        carries no ``content``), so the engine asks for this observation
+        instead of reading the resource back itself.
+        """
+        try:
+            target = (self.sandbox_root / params["path"]).resolve()
+            target.relative_to(self.sandbox_root)
+            return target.is_file() and target.read_text(encoding="utf-8") == "touched\n"
+        except (OSError, ValueError, KeyError):
+            return None
+
 
 class TouchPlanner:
     """Emits one or more `touch` steps (the deterministic planner cannot reach

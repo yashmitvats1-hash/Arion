@@ -242,21 +242,23 @@ def test_run_goal_with_a_run_action_is_accepted_even_when_read_only(tmp_path):
     assert [s.capability for s in steps] == ["test.runner"]
 
 
-@pytest.mark.parametrize("goal", [
-    "read notes.txt",
-    "summarize this repository",
-    "inspect this repository",
-    "inspect git history of this repository",
-    "show the change log in docs/CHANGELOG.md",
-    "what changed in the last release",
-    "what has been changed in the last release",
-    "which files were deleted",
-    "show the files that were deleted from notes.txt",
-    "summarize the report, updated last week",
-    "show the latest commit, merged yesterday",
+@pytest.mark.parametrize("goal, path", [
+    ("read notes.txt", "notes.txt"),
+    ("summarize this repository", "notes.txt"),
+    ("inspect this repository", "notes.txt"),
+    ("inspect git history of this repository", "notes.txt"),
+    # FS-2: a goal that names a resource needs a plan for THAT resource; the
+    # plan below therefore reads the path the goal names.
+    ("show the change log in docs/CHANGELOG.md", "docs/CHANGELOG.md"),
+    ("what changed in the last release", "notes.txt"),
+    ("what has been changed in the last release", "notes.txt"),
+    ("which files were deleted", "notes.txt"),
+    ("show the files that were deleted from notes.txt", "notes.txt"),
+    ("summarize the report, updated last week", "notes.txt"),
+    ("show the latest commit, merged yesterday", "notes.txt"),
 ])
-def test_inspection_goals_are_never_refused(tmp_path, goal):
-    router = _Router(_read("notes.txt"))
+def test_inspection_goals_are_never_refused(tmp_path, goal, path):
+    router = _Router(_read(path))
     steps = _plan(router, goal, _registry(tmp_path, [WRITE]))
     assert steps
 
@@ -272,6 +274,72 @@ def test_inspection_goal_with_a_mutating_step_is_not_refused(tmp_path):
 
 
 # --------------------------------------------------------------------------
+# FS-2: a plan for other resources is not the goal's implementation
+# --------------------------------------------------------------------------
+
+
+def test_plan_for_another_resource_is_rejected(tmp_path):
+    """Reading other.txt is not an implementation of 'read notes.txt'."""
+    router = _Router(_read("other.txt"))
+    with pytest.raises(PlanCapabilityValidationError, match="names 'notes.txt'"):
+        _plan(router, "read notes.txt", _registry(tmp_path))
+
+
+def test_plan_that_reads_the_named_resource_is_accepted(tmp_path):
+    router = _Router(_read("notes.txt"))
+    assert _plan(router, "read notes.txt", _registry(tmp_path))
+
+
+def test_every_named_resource_must_be_acted_on(tmp_path):
+    router = _Router(_read("a.txt"))
+    with pytest.raises(PlanCapabilityValidationError, match="names 'b.txt'"):
+        _plan(router, "read a.txt and b.txt", _registry(tmp_path))
+
+
+def test_plan_for_a_child_of_a_named_directory_is_accepted(tmp_path):
+    router = _Router(_read("docs/guide.md"))
+    assert _plan(router, "summarize docs/", _registry(tmp_path))
+
+
+def test_a_listing_of_the_containing_directory_covers_a_named_path(tmp_path):
+    router = _Router(StructuredStep(
+        intent="list archive", capability="filesystem.read", action="list",
+        params={"path": "archive"}, verification=VerificationPolicy("non_empty"),
+    ))
+    assert _plan(router, "is archive/notes.txt present?", _registry(tmp_path))
+
+
+def test_a_negated_resource_is_not_required(tmp_path):
+    router = _Router(_read("notes.txt"))
+    assert _plan(router, "read notes.txt without touching .env", _registry(tmp_path))
+
+
+def test_an_action_that_declares_no_resource_leaves_the_plan_undecided(tmp_path):
+    """Documented limit: the registry does not say what `mailer.send` touches,
+    so it is not held against the plan."""
+    router = _Router(_read("other.txt"), _step("mailer.send", "send", {"to": "ops"}))
+    assert _plan(router, "read notes.txt", _registry(tmp_path, [MAILER]))
+
+
+FETCHER = _Capability("http.get", [ActionSpec(
+    name="get", description="get", required_scope="http:get",
+    side_effects="read_only", reversible=True, idempotent=True, retry_safe=True,
+    resource_kind="url", resource_param="url",
+    param_schema={"url": {"type": "string", "required": True}},
+)])
+
+
+def test_plan_fetching_another_url_is_rejected(tmp_path):
+    router = _Router(_step("http.get", "get", {"url": "https://b.example.invalid/other"}))
+    with pytest.raises(PlanCapabilityValidationError, match="a.example.invalid/data"):
+        _plan(router, "fetch https://a.example.invalid/data", _registry(tmp_path, [FETCHER]))
+
+
+def test_plan_fetching_the_named_url_is_accepted(tmp_path):
+    router = _Router(_step("http.get", "get", {"url": "https://a.example.invalid/data/"}))
+    assert _plan(router, "fetch https://a.example.invalid/data", _registry(tmp_path, [FETCHER]))
+
+
 # direct unit tests of the coverage check
 # --------------------------------------------------------------------------
 

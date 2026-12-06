@@ -77,11 +77,143 @@ class TaskStateError(RuntimeError):
 
 
 class StepStatus(str, Enum):
+    """Canonical per-step outcome (Round 2.2).
+
+    A step's outcome is derived from EVIDENCE about the world, never from a
+    summary, a non-empty result or a "handled" flag:
+
+      SUCCEEDED     executed, and an authoritative verification established
+                    the requested outcome
+      SKIPPED       deliberately not executed by an explicit decision (plan,
+                    operator, memory guidance) - never success
+      DENIED        authorization refused (policy boundary, risk, human) - a
+                    decision, not an error
+      FAILED        executed and the capability raised / returned an error, or
+                    verification contradicted the intended outcome
+      UNVERIFIABLE  executed, but nothing authoritative established the
+                    requested outcome (no declared evidence)
+      IN_DOUBT      a non-retry-safe mutation was attempted and its outcome is
+                    not durably established - never repeated automatically
+      NOT_RUN       never dispatched (blocked by an unsatisfied prerequisite,
+                    or the task stopped before it)
+    """
+
     PENDING = "pending"
     RUNNING = "running"
     SUCCEEDED = "succeeded"
     FAILED = "failed"
     SKIPPED = "skipped"  # deliberately not executed (e.g. memory-driven guidance)
+    DENIED = "denied"
+    UNVERIFIABLE = "unverifiable"
+    IN_DOUBT = "in_doubt"
+    NOT_RUN = "not_run"
+
+
+class StepOutcome(str, Enum):
+    """What actually became of one step attempt (canonical outcome truth).
+
+    ``StepStatus`` is the persisted lifecycle label; this is the canonical,
+    evidence-derived classification consumers use to decide what was
+    accomplished, what was verified and what may be learned. A step is
+    SUCCEEDED only when it executed AND an authoritative verification
+    established the requested outcome on the current attempt.
+
+    NOT_RUN       execution never started (pending, refused before invocation,
+                  interrupted, lock never acquired)
+    SKIPPED       deliberately not executed (guidance), with provenance
+    DENIED        a genuine authorization decision refused it (policy/approval)
+    FAILED        the capability was invoked and raised, or verification
+                  contradicted the requested outcome
+    UNVERIFIABLE  the capability returned but nothing authoritative established
+                  the outcome (absent/unknown policy, shape-only evidence for
+                  an effect nobody declared trusted)
+    IN_DOUBT      a mutation was attempted and its outcome is unknown; never
+                  automatically repeated
+    SUCCEEDED     executed, and authoritative verification passed
+    """
+
+    NOT_RUN = "not_run"
+    SKIPPED = "skipped"
+    DENIED = "denied"
+    FAILED = "failed"
+    UNVERIFIABLE = "unverifiable"
+    IN_DOUBT = "in_doubt"
+    SUCCEEDED = "succeeded"
+
+
+STEP_OUTCOMES: tuple[str, ...] = tuple(o.value for o in StepOutcome)
+
+
+class Achievement(str, Enum):
+    """Task-level verdict derived from the outcomes of the REQUIRED steps."""
+
+    ACHIEVED = "achieved"            # every required step SUCCEEDED
+    PARTIAL = "partial"              # some required work succeeded, some did not
+    NOT_ACHIEVED = "not_achieved"    # no required work succeeded
+    UNVERIFIED = "unverified"        # required work ran but was not established
+    IN_DOUBT = "in_doubt"            # a required mutation's outcome is unknown
+
+
+# A step that will not change state again on its own.
+STEP_TERMINAL_STATUSES = frozenset({
+    StepStatus.SUCCEEDED,
+    StepStatus.FAILED,
+    StepStatus.SKIPPED,
+    StepStatus.DENIED,
+    StepStatus.UNVERIFIABLE,
+    StepStatus.IN_DOUBT,
+    StepStatus.NOT_RUN,
+})
+
+# Terminal outcomes that are NOT success. A required step in any of these
+# states means the task did not achieve its plan.
+STEP_UNACHIEVED_STATUSES = STEP_TERMINAL_STATUSES - {StepStatus.SUCCEEDED}
+
+
+def task_required_steps(task: "Task") -> list["PlanStep"]:
+    """Every step of the plan that is not explicitly marked optional."""
+    return [s for s in task.steps if not getattr(s, "optional", False)]
+
+
+def task_unachieved_steps(task: "Task") -> list["PlanStep"]:
+    """REQUIRED steps whose outcome is not SUCCEEDED."""
+    return [s for s in task_required_steps(task)
+            if s.status != StepStatus.SUCCEEDED]
+
+
+def step_verification_named(step: "PlanStep") -> bool:
+    """Whether the step records the verification policy that established it.
+
+    A SUCCEEDED status with no verification policy is a claim with no
+    evidence: the executor's own report is never verification (T2/T3). The
+    engine never produces this shape, but a hand-built or legacy task can,
+    and it must not be able to mint an achieved task or a success episode.
+    """
+    verification = getattr(step, "verification", None)
+    return verification is not None and bool(getattr(verification, "policy", None))
+
+
+def task_achieved(task: "Task") -> bool:
+    """Canonical completion predicate (P0, P1 and P2).
+
+    P0  the plan declares at least one REQUIRED step. A plan with no required
+        work (empty, or every step marked optional) cannot be "achieved" by
+        vacuous truth: "no pending steps" is not success.
+    P1  every REQUIRED step is SUCCEEDED and names the verification policy
+        that established it
+    P2  no step is IN_DOUBT (an unsettled non-retry-safe mutation)
+
+    A task that fails P0, P1 or P2 did not achieve its plan, whatever its
+    status flag says. The engine and the memory layer share this one
+    definition.
+    """
+    if any(s.status == StepStatus.IN_DOUBT for s in task.steps):
+        return False
+    required = task_required_steps(task)
+    if not required:
+        return False
+    return all(s.status == StepStatus.SUCCEEDED and step_verification_named(s)
+               for s in required)
 
 
 @dataclass
@@ -109,6 +241,10 @@ class PlanStep:
     depends_on: list[int] = field(default_factory=list)  # indices of prerequisite steps
     guidance: list[dict[str, Any]] = field(default_factory=list)  # memory-driven transformation provenance (informational)
     skipped_reason: str | None = None  # why this step was deliberately skipped (guidance)
+    # Every step is REQUIRED unless the plan explicitly marks it optional. A
+    # required step that is not SUCCEEDED blocks task completion; an optional
+    # step never blocks it and is never promoted to positive knowledge.
+    optional: bool = False
     # ADR-060 D5: True when this step was rehydrated from a stored plan that
     # carried NO verification at all, as opposed to one that explicitly asked
     # for `non_empty`. The two are indistinguishable once the historical
@@ -117,6 +253,20 @@ class PlanStep:
     # is honoured. Deliberately NOT serialized by `to_dict` - it is a property
     # of one rehydration, not of the plan, so no schema change is implied.
     verification_absent: bool = False
+    # Canonical outcome truth (port of the reference contract).
+    #
+    # required: the plan author's EXPLICIT declaration. True (the default)
+    #   means the requested outcome depends on this step; only then does a
+    #   non-SUCCEEDED outcome prevent the task from being completed. False
+    #   means "explicitly optional": the task may still be achieved without
+    #   it, but the step must be reported as not done. `optional` above is the
+    #   compatibility spelling of the same fact and is honoured at the
+    #   boundary (`step_is_required`).
+    # outcome: the canonical StepOutcome, written by the engine when the step
+    #   reaches a terminal state. Absent on rows written before this contract;
+    #   `arion.state.outcomes.step_outcome` derives it from durable evidence.
+    required: bool = True
+    outcome: str | None = None
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -126,7 +276,15 @@ class PlanStep:
             "action": self.action,
             "scope": self.scope,
             "params": self.params,
-            "verification": {"policy": self.verification.policy, "args": self.verification.args},
+            # A step that declared NO evidence stays "absent" across a
+            # save/load roundtrip. Writing the historical `non_empty`
+            # fallback here would silently promote "nothing was declared"
+            # into "non_empty was requested" - the exact confusion this flag
+            # exists to prevent (canonical outcome contract T3).
+            "verification": (
+                None if self.verification_absent
+                else {"policy": self.verification.policy, "args": self.verification.args}
+            ),
             "status": self.status.value,
             "attempts": self.attempts,
             "max_attempts": self.max_attempts,
@@ -139,6 +297,12 @@ class PlanStep:
             d["guidance"] = self.guidance
         if self.skipped_reason:
             d["skipped_reason"] = self.skipped_reason
+        if self.optional:
+            d["optional"] = True
+        if self.required is False:
+            d["required"] = False
+        if self.outcome:
+            d["outcome"] = self.outcome
         return d
 
     @classmethod
@@ -166,6 +330,11 @@ class PlanStep:
             depends_on=list(d.get("depends_on", []) or []),
             guidance=list(d.get("guidance", []) or []),
             skipped_reason=d.get("skipped_reason"),
+            optional=bool(d.get("optional", False)),
+            # Fail closed: anything that is not an explicit boolean is
+            # REQUIRED, and an unknown outcome label is dropped (derived).
+            required=(d.get("required", True) if isinstance(d.get("required", True), bool) else True),
+            outcome=(d.get("outcome") if d.get("outcome") in STEP_OUTCOMES else None),
         )
 
 

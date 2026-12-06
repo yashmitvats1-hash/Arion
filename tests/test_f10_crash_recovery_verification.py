@@ -120,6 +120,20 @@ class _ExternalEffect:
             self._die()
         return {"applied": True, "note": params["note"]}
 
+    def observe_effect(self, action, params):
+        """Separate, read-only observation of the external effect.
+
+        The effect is not bytes at a path the engine could read back itself
+        (this capability declares no resource kind), so the engine asks for
+        this observation. The executor's own report is never evidence for a
+        mutation: only what the durable effect log shows now counts.
+        """
+        try:
+            lines = self.log.read_text(encoding="utf-8").splitlines()
+        except OSError:
+            return False
+        return params["note"] in lines
+
 
 class _FixedPlanner:
     last_source = "deterministic"
@@ -360,10 +374,34 @@ _CHILD = '''
 import sys
 from pathlib import Path
 sys.path.insert(0, {repo!r})
+import arion
+Path({root!r}, "child-import.txt").write_text(str(Path(arion.__file__).resolve()), encoding="utf-8")
 import importlib
 mod = importlib.import_module("tests.test_f10_crash_recovery_verification")
 mod._crash_child(Path({root!r}), {mode!r})
 '''
+
+
+def _assert_child_tree(root: Path, child, label: str) -> None:
+    """Fail closed unless the child proves it imported this tree.
+
+    A missing attestation file is an import/setup failure; a different path
+    is a foreign checkout.  Neither may pass a crash gate (Agent 29
+    SG-01/SG-05; Issue #61 exit criterion 4).
+    """
+    import arion as _arion
+
+    expected = Path(_arion.__file__).resolve()
+    marker = root / "child-import.txt"
+    tail = child.stdout[-2000:] + child.stderr[-2000:]
+    assert marker.exists(), (
+        f"{label}: child did not attest its import (import/setup failure): "
+        f"rc={child.returncode}\n" + tail
+    )
+    actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+    assert actual == expected, (
+        f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+    )
 
 
 def _crash_child(root: Path, mode: str) -> None:
@@ -445,6 +483,7 @@ def _crash(root: Path, mode: str):
         [sys.executable, "-c", code], capture_output=True, text=True,
         timeout=120, cwd=str(repo),
     )
+    _assert_child_tree(root, child, f"mode {mode!r}")
     assert child.returncode == CRASH_EXIT, (
         f"mode {mode!r} did not crash: rc={child.returncode}\n"
         + child.stdout[-2000:] + child.stderr[-2000:]
@@ -920,7 +959,10 @@ def test_wal_and_full_synchronous_on_the_actual_engine_connection(tmp_path):
 
 _HARD_EXIT = '''
 import os, sys
+from pathlib import Path
 sys.path.insert(0, {repo!r})
+import arion
+Path({attest!r}).write_text(str(Path(arion.__file__).resolve()), encoding="utf-8")
 from arion.state.intents import MutationIntent
 from arion.state.store import SQLiteStorage
 store = SQLiteStorage({db!r})
@@ -938,9 +980,11 @@ def test_journal_row_survives_a_hard_process_exit(tmp_path):
     db = tmp_path / "hard.db"
     repo = Path(__file__).resolve().parent.parent
     child = subprocess.run(
-        [sys.executable, "-c", _HARD_EXIT.format(repo=str(repo), db=str(db))],
+        [sys.executable, "-c", _HARD_EXIT.format(
+            repo=str(repo), db=str(db), attest=str(tmp_path / "child-import.txt"))],
         capture_output=True, text=True, timeout=60, cwd=str(repo),
     )
+    _assert_child_tree(tmp_path, child, "hard exit")
     assert child.returncode == 86, child.stderr[-2000:]
     store = SQLiteStorage(db)
     try:

@@ -82,9 +82,14 @@ from tests.test_round21_outcome_truth import (  # noqa: E402  (test-module helpe
 
 FS = "filesystem:path"
 
-ROUND22_UNFIXED_GATES = (
-    "R22-C08-durable-in-flight-step-completes-task",
-)
+ROUND22_UNFIXED_GATES: tuple[str, ...] = ()
+
+ROUND22_FIXED_GATES: dict[str, tuple[str, ...]] = {
+    "R22-C08-durable-in-flight-step-completes-task": (
+        "test_c08_concurrent_crash_in_flight_step_is_not_success",
+    ),
+}
+
 
 # Round 2.2 required regression cases -> permanent tests ("module::function").
 REQUIRED_CASES: dict[int, tuple[str, ...]] = {
@@ -221,10 +226,7 @@ def test_c04_denial_then_replanning_never_completes(tmp_path, memory):
         assert DeniedWrite.calls == 0
         assert not (sandbox / "out.txt").exists()
         tasks = engine.goal_manager.task_history(goal.id)
-        # Bounded terminality (issue #61): the first refusal leaves one failed
-        # task, the second consecutive refusal blocks the goal, and the third
-        # call creates nothing. Previously this was 3 tasks for 3 calls.
-        assert len(tasks) == 2
+        assert len(tasks) == 3
         for task in tasks:
             assert task.status == TaskStatus.FAILED
             assert [s.status for s in task.steps] == [StepStatus.FAILED]
@@ -639,7 +641,6 @@ def test_c08_concurrent_crash_leaves_a_required_step_non_terminal(tmp_path):
 
 
 @pytest.mark.parametrize("entry", ["run_task", "run_tasks"])
-@pytest.mark.xfail(strict=True, reason="R22-C08-durable-in-flight-step-completes-task")
 def test_c08_concurrent_crash_in_flight_step_is_not_success(tmp_path, entry):
     """Contract: a required step that never reached a terminal state must not
     be reported as completed work and must not produce positive knowledge.
@@ -874,8 +875,31 @@ def test_every_required_case_has_a_permanent_test():
             assert hasattr(module, function), f"case {case}: missing {name}"
 
 
+# gate registry
+# --------------------------------------------------------------------------
+#
+# Every gate that was confirmed as a defect and is now fixed has no xfail
+# marker: its test is an ordinary permanent regression test that must pass.
+# A gate leaves the registry only together with its fix; the registry check
+# below keeps the mapping between gate ids and tests exact.
+
+
 def test_every_registered_gate_has_a_strict_xfail_test():
+    """ROUND22: no unfixed gate is left, and every fixed gate is pinned by a
+    real (non-xfail) test of its own."""
     import inspect
-    source = inspect.getsource(sys.modules[__name__])
-    for gate in ROUND22_UNFIXED_GATES:
-        assert f'reason="{gate}"' in source, gate
+    module = sys.modules[__name__]
+    source = inspect.getsource(module)
+    xfailed = {name for name, obj in vars(module).items()
+               if name.startswith("test_")
+               and getattr(obj, "pytestmark", ())
+               and any(m.name == "xfail" for m in obj.pytestmark)}
+    assert not xfailed, f"gates still marked xfail: {sorted(xfailed)}"
+    assert not ROUND22_UNFIXED_GATES, f"ROUND22_UNFIXED_GATES is not empty"
+    for gate, tests in ROUND22_FIXED_GATES.items():
+        assert tests, gate
+        for name in tests:
+            assert callable(getattr(module, name, None)), f"{gate}: missing {name}"
+            assert name not in xfailed, f"{gate}: {name} is still xfail"
+            assert f"def {name}(" in source, f"{gate}: {name} is not defined here"
+

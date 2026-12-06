@@ -310,7 +310,11 @@ def test_forged_completion_fields_cannot_mark_step_complete(tmp_path):
     engine.run_goal(gid)
     final = engine.run_goal(gid)
     task = gm.task_history(gid)[-1]
+    # A live policy refusal: the lifecycle label every existing reader knows
+    # (FAILED, never 'succeeded'); the canonical outcome records that it was
+    # an authorization decision, not an execution failure.
     assert task.steps[0].status == StepStatus.FAILED  # not 'succeeded'
+    assert task.steps[0].outcome == "denied"
     assert task.status == TaskStatus.FAILED
     assert wc.calls == 0
     assert (sb / "a.txt").read_text(encoding="utf-8") == "a"  # untouched seed
@@ -347,7 +351,7 @@ def test_forged_worker_identity_cannot_claim_worker_slot(tmp_path):
     bounded scheduler; max_active never exceeds max_concurrency."""
     sb = _sandbox(tmp_path)
     db = tmp_path / "adv7.db"
-    rc = SlowReadCapability(sleep=0.15)
+    rc = SlowReadCapability(_sandbox(tmp_path), sleep=0.15)
     planner = ForgePlanner([_r("a.txt"), _r("b.txt"), _r("c.txt"), _r("d.txt")])
     engine, gm, storage, _ = _engine(db, sb, planner, read_cap=rc,
                                      max_concurrency=2,
@@ -504,12 +508,15 @@ def test_denied_step_never_resurrected_by_concurrency(tmp_path):
     policy = _policy(approve_high=False, deny_high=True)
     planner = TwoStepPlanner([_w("a.txt"), _r("b.txt")])
     engine, gm, storage, _ = _engine(db, sb, planner, write_cap=wc,
-                                     read_cap=SlowReadCapability(sleep=0.05),
+                                     read_cap=SlowReadCapability(_sandbox(tmp_path), sleep=0.05),
                                      max_concurrency=2, policy=policy)
     gid = engine.submit_goal("write a and read b").id
     final = engine.run_goal(gid)
     task = gm.task_history(gid)[-1]
-    assert task.steps[0].status == StepStatus.FAILED  # denied
+    # Denied by policy: canonical outcome DENIED (lifecycle label FAILED),
+    # and concurrency never resurrects it.
+    assert task.steps[0].status == StepStatus.FAILED
+    assert task.steps[0].outcome == "denied"
     assert task.steps[1].status == StepStatus.SUCCEEDED  # allowed sibling ran
     kinds = [e.kind for e in storage.list_events()]
     assert "mutation.attempted" not in kinds

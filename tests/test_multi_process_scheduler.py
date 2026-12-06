@@ -33,10 +33,11 @@ from arion.state.store import SQLiteStorage
 from tests.test_cross_goal_concurrency import (
     SlowReadCapability,
     TwoStepPlanner,
+    _env,
     _read_step,
+    _sandbox,
     _submit,
     _task_for,
-    _env,
 )
 
 WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_scheduler_multi_worker.py")
@@ -85,7 +86,7 @@ def test_two_engines_share_one_registry(tmp_path):
 def test_global_capacity_enforced_across_engines(tmp_path):
     """Two engines, local max_concurrency=2 each, durable global cap=2:
     total active executions never exceed 2 (not 2+2)."""
-    shared_cap = SlowReadCapability(sleep=0.15)
+    shared_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.15)
     env_a = _env(tmp_path, TwoStepPlanner(
         lambda d: [_read_step("a.txt") if "a" in d else _read_step("b.txt")]),
         max_concurrency=2, read_cap=shared_cap, db_name="cap.db")
@@ -333,7 +334,7 @@ def test_fair_admission_across_processes_no_starvation(tmp_path):
     running CONCURRENTLY: fair-share admission (ceil(cap/active) per
     scheduler) guarantees B's step claims the next free slot within the
     first round - A can never monopolize all capacity. Both complete."""
-    shared_cap = SlowReadCapability(sleep=0.1)
+    shared_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.1)
     env_a = _env(tmp_path, TwoStepPlanner(
         lambda d: ([_read_step(f"f{i}.txt") for i in range(8)]
                    if "many" in d else [_read_step("b.txt")])),

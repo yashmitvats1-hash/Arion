@@ -77,12 +77,18 @@ class _RetrySafeProbe:
         reversible=True,
         idempotent=True,
         retry_safe=True,
+        # The effect is bytes at a declared filesystem resource: the engine
+        # reads them back itself after the call, so the probe's own report is
+        # never the evidence for the mutation.
+        resource_kind=FS,
+        resource_param="path",
         param_schema={"path": {"type": "string", "required": True},
                       "content": {"type": "string", "required": True}},
     )]
 
     def __init__(self, sandbox):
         self.sandbox = sandbox
+        self.sandbox_root = sandbox
         self.calls = 0
 
     def execute(self, action, params):

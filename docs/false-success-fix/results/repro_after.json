@@ -1,0 +1,1244 @@
+{
+  "tree": "/home/user/Arion",
+  "label": "after",
+  "violations": 0,
+  "observations": 25,
+  "results": {
+    "01_all_required_skipped": [
+      {
+        "what": "case 1 (unnamed): all required steps skipped",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [
+              0,
+              1
+            ],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0,
+              1
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "alpha.txt",
+            "reason": "prior failure (execution): not a file: 'alpha.txt'"
+          },
+          {
+            "category": "avoid",
+            "resource": "beta.txt",
+            "reason": "prior failure (execution): not a file: 'beta.txt'"
+          }
+        ],
+        "beliefs": [
+          "filesystem.read/read on 'beta.txt' failed before (execution)",
+          "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'alpha.txt' failed before (execution)"
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 1 (named): all required steps skipped",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "not a file: 'alpha.txt'"
+          },
+          {
+            "index": 1,
+            "status": "not_run",
+            "optional": false,
+            "error": "not run: the task stopped before this step"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [
+              1
+            ],
+            "required": [
+              0,
+              1
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read alpha.txt and beta.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "alpha.txt",
+            "reason": "prior failure (execution): not a file: 'alpha.txt'"
+          },
+          {
+            "category": "avoid",
+            "resource": "beta.txt",
+            "reason": "prior failure (execution): not a file: 'beta.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read alpha.txt and beta.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'beta.txt' failed before (execution)",
+          "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'alpha.txt' failed before (execution)"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "02_some_required_skipped": [
+      {
+        "what": "case 2 (unnamed): some required steps skipped",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [],
+            "skipped": [
+              1
+            ],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0,
+              1
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "absent.txt",
+            "reason": "prior failure (execution): not a file: 'absent.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'absent.txt' failed before (execution)"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 2 (named): some required steps skipped",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "optional": false,
+            "error": "not a file: 'absent.txt'"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [
+              1
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0,
+              1
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read present.txt and absent.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "absent.txt",
+            "reason": "prior failure (execution): not a file: 'absent.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read present.txt and absent.txt' failed and may need a different plan, capability, or authorization.",
+          "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'absent.txt' failed before (execution)"
+        ],
+        "executed": 2,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "03_optional_skip": [
+      {
+        "what": "case 3: optional skip, required verified",
+        "task_status": "completed",
+        "goal_status": "completed",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "optional": true,
+            "error": "not a file: 'absent.txt'"
+          }
+        ],
+        "episode": {
+          "outcome": "completed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [
+              1
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [
+              1
+            ],
+            "achieved": true,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "All required steps succeeded and their outcomes were verified.",
+        "reflection_lesson": "Goal 'read present.txt and absent.txt' is achievable with the current capability set.",
+        "guidance": [
+          {
+            "category": "prefer",
+            "resource": "present.txt",
+            "reason": "prior success"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read present.txt and absent.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'present.txt' is achievable"
+        ],
+        "executed": 2,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "04_denial_then_replan": [
+      {
+        "what": "case 4: denial then replanning",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "denied",
+            "optional": false,
+            "error": "scope 'filesystem:write' not permitted by policy"
+          }
+        ],
+        "episode": {
+          "outcome": "denied",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [],
+            "denied": [
+              0
+            ],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "write_verified"
+            }
+          }
+        },
+        "reflection_why": "Task was blocked by authorization (scopes: ['filesystem:write']).",
+        "reflection_lesson": "This goal requires authorization the current policy does not grant.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "denied.txt",
+            "reason": "scope 'filesystem:write' not permitted by policy"
+          }
+        ],
+        "beliefs": [
+          "This goal requires authorization the current policy does not grant.",
+          "filesystem.write/write on 'denied.txt' is not permitted by current policy"
+        ],
+        "executed": 0,
+        "denial_recorded": true,
+        "violations": []
+      }
+    ],
+    "05_failure_then_replan": [
+      {
+        "what": "case 5: capability failure then replanning",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "capability raised unexpected error: RuntimeError('upstream timeout after 10s')"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read data.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "data.txt",
+            "reason": "prior failure (execution): capability raised unexpected error: RuntimeError('ups"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read data.txt' failed and may need a different plan, capability, or authorization.",
+          "probe.timeout/read on 'data.txt' failed before (execution)"
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "06_http_500": [
+      {
+        "what": "case 6 (memory=on): HTTP 500",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "verification failed"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "schema_keys"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'fetch https://allowed.example.invalid/data' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "https://allowed.example.invalid/data",
+            "reason": "prior failure (execution): verification failed"
+          }
+        ],
+        "beliefs": [
+          "Goal 'fetch https://allowed.example.invalid/data' failed and may need a different plan, capability, or authorization.",
+          "http.get/get on 'https://allowed.example.invalid/data' failed before (execution)"
+        ],
+        "executed": 2,
+        "denial_recorded": false,
+        "violations": [],
+        "http_status": 500
+      }
+    ],
+    "07_unverifiable": [
+      {
+        "what": "case 7a (memory=on): no declared evidence",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "unverifiable",
+            "optional": false,
+            "error": "outcome unverifiable: no authoritative evidence established the requested outcome"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [
+              0
+            ],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "unverifiable"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read absent.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [],
+        "beliefs": [
+          "Goal 'read absent.txt' failed and may need a different plan, capability, or authorization."
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 7b (memory=on): self-reported mutation",
+        "task_status": "failed",
+        "goal_status": "blocked",
+        "steps": [
+          {
+            "index": 0,
+            "status": "in_doubt",
+            "optional": false,
+            "error": "outcome unverifiable: no authoritative evidence established the requested outcome"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [
+              0
+            ],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "write_verified"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'write report.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [],
+        "beliefs": [
+          "Goal 'write report.txt' failed and may need a different plan, capability, or authorization.",
+          "Goal 'read absent.txt' failed and may need a different plan, capability, or authorization."
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "08_interrupted_before_step": [
+      {
+        "what": "case 8 (memory=on): interrupted before a required step",
+        "task_status": "completed",
+        "goal_status": "completed",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "completed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": true,
+            "policies": {
+              "0": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "All required steps succeeded and their outcomes were verified.",
+        "reflection_lesson": "Goal 'read data.txt' is achievable with the current capability set.",
+        "guidance": [
+          {
+            "category": "prefer",
+            "resource": "data.txt",
+            "reason": "prior success"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read data.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'data.txt' is achievable"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "09_in_doubt_after_crash": [
+      {
+        "what": "case 9 (memory=on): crash after a non-retry-safe append",
+        "task_status": "failed",
+        "goal_status": "blocked",
+        "steps": [
+          {
+            "index": 0,
+            "status": "in_doubt",
+            "optional": false,
+            "error": "mutation outcome in doubt: the attempt was durably recorded but no outcome was; the side effect may or may not have appl"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [
+              0
+            ],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "append_verified"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'append A once' failed and may need a different plan, capability, or authorization.",
+        "guidance": [],
+        "beliefs": [
+          "Goal 'append A once' failed and may need a different plan, capability, or authorization."
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": [],
+        "journal_after_crash": "BASEA",
+        "journal_after_recovery": "BASEA"
+      }
+    ],
+    "10_conflicting_outcomes": [
+      {
+        "what": "case 10: conflicting outcomes across attempts",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "capability raised unexpected error: RuntimeError('upstream timeout after 10s')"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read data.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "data.txt",
+            "reason": "prior failure (execution): capability raised unexpected error: RuntimeError('ups"
+          }
+        ],
+        "beliefs": [
+          "probe.flaky/read on 'data.txt' failed before (execution)",
+          "Goal 'read data.txt' failed and may need a different plan, capability, or authorization."
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "11_poisoned_positive_guidance": [
+      {
+        "what": "case 11a: poisoned success episode (no verified step)",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "not a file: 'ghost.txt'"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "schema_keys"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "ghost.txt",
+            "reason": "prior failure (execution): not a file: 'ghost.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'ghost.txt' failed before (execution)"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 11b: poisoned success episode (claims a verified step)",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "not a file: 'ghost.txt'"
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [
+              0
+            ],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "schema_keys"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "ghost.txt",
+            "reason": "prior failure (execution): not a file: 'ghost.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'ghost.txt' failed before (execution)"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 11c: poisoned prefer beside a real avoid",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [],
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "ghost.txt",
+            "reason": "prior failure (execution): not a file: 'ghost.txt'"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'ghost.txt' failed before (execution)"
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": [],
+        "planned_targets": [],
+        "note": "plan was not redirected"
+      }
+    ],
+    "12_later_success_corrects": [
+      {
+        "what": "case 12a: later genuine success corrects a false failure",
+        "task_status": "completed",
+        "goal_status": "completed",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "completed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": true,
+            "policies": {
+              "0": "schema_keys"
+            }
+          }
+        },
+        "reflection_why": "All required steps succeeded and their outcomes were verified.",
+        "reflection_lesson": "Goal 'read report.txt' is achievable with the current capability set.",
+        "guidance": [
+          {
+            "category": "prefer",
+            "resource": "report.txt",
+            "reason": "prior success"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read report.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'report.txt' is achievable"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 12b: later genuine success corrects an earlier failure",
+        "task_status": "completed",
+        "goal_status": "completed",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "completed",
+          "verification": {
+            "passed": [
+              0
+            ],
+            "failed": [],
+            "skipped": [],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0
+            ],
+            "optional": [],
+            "achieved": true,
+            "policies": {
+              "0": "schema_keys"
+            }
+          }
+        },
+        "reflection_why": "All required steps succeeded and their outcomes were verified.",
+        "reflection_lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+        "guidance": [
+          {
+            "category": "prefer",
+            "resource": "notes.txt",
+            "reason": "prior success"
+          },
+          {
+            "category": "prefer",
+            "resource": "report.txt",
+            "reason": "prior success"
+          }
+        ],
+        "beliefs": [
+          "Goal 'read notes.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'notes.txt' is achievable",
+          "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+          "Goal 'read report.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'report.txt' is achievable"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": [],
+        "historical_failures_retained": 2
+      }
+    ],
+    "13_memory_disabled": [
+      {
+        "what": "case 13a (memory off): all required steps skipped",
+        "task_status": "failed",
+        "goal_status": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "not a file: 'alpha.txt'"
+          },
+          {
+            "index": 1,
+            "status": "not_run",
+            "optional": false,
+            "error": "not run: the task stopped before this step"
+          }
+        ],
+        "guidance": [],
+        "beliefs": [],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 13b (memory off): denial",
+        "task_status": "failed",
+        "goal_status": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "denied",
+            "optional": false,
+            "error": "scope 'filesystem:write' not permitted by policy"
+          }
+        ],
+        "guidance": [],
+        "beliefs": [],
+        "executed": 0,
+        "denial_recorded": true,
+        "violations": []
+      },
+      {
+        "what": "case 6 (memory=off): HTTP 500",
+        "task_status": "failed",
+        "goal_status": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "failed",
+            "optional": false,
+            "error": "verification failed"
+          }
+        ],
+        "guidance": [],
+        "beliefs": [],
+        "executed": 2,
+        "denial_recorded": false,
+        "violations": [],
+        "http_status": 500
+      },
+      {
+        "what": "case 7a (memory=off): no declared evidence",
+        "task_status": "failed",
+        "goal_status": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "unverifiable",
+            "optional": false,
+            "error": "outcome unverifiable: no authoritative evidence established the requested outcome"
+          }
+        ],
+        "guidance": [],
+        "beliefs": [],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      },
+      {
+        "what": "case 7b (memory=off): self-reported mutation",
+        "task_status": "failed",
+        "goal_status": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "in_doubt",
+            "optional": false,
+            "error": "outcome unverifiable: no authoritative evidence established the requested outcome"
+          }
+        ],
+        "guidance": [],
+        "beliefs": [],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "14_restart_and_recovery": [
+      {
+        "what": "case 14: restart, then a new goal with poisoned memory",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [],
+            "failed": [],
+            "skipped": [
+              0,
+              1
+            ],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0,
+              1
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "alpha.txt",
+            "reason": "prior failure (execution): not a file: 'alpha.txt'"
+          },
+          {
+            "category": "avoid",
+            "resource": "beta.txt",
+            "reason": "prior failure (execution): not a file: 'beta.txt'"
+          }
+        ],
+        "beliefs": [
+          "filesystem.read/read on 'beta.txt' failed before (execution)",
+          "Goal 'read the two input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'alpha.txt' failed before (execution)"
+        ],
+        "executed": 0,
+        "denial_recorded": false,
+        "violations": []
+      }
+    ],
+    "15_multi_cycle_skip": [
+      {
+        "what": "case 15: earlier failure leads to a later skip",
+        "task_status": "failed",
+        "goal_status": "active",
+        "steps": [
+          {
+            "index": 0,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "optional": false,
+            "error": ""
+          },
+          {
+            "index": 2,
+            "status": "skipped",
+            "optional": false,
+            "error": ""
+          }
+        ],
+        "episode": {
+          "outcome": "failed",
+          "verification": {
+            "passed": [
+              1
+            ],
+            "failed": [],
+            "skipped": [
+              0,
+              2
+            ],
+            "denied": [],
+            "unverifiable": [],
+            "in_doubt": [],
+            "not_run": [],
+            "required": [
+              0,
+              1,
+              2
+            ],
+            "optional": [],
+            "achieved": false,
+            "policies": {
+              "0": "non_empty",
+              "1": "non_empty",
+              "2": "non_empty"
+            }
+          }
+        },
+        "reflection_why": "Step(s) failed during execution. Categories: ['execution'].",
+        "reflection_lesson": "Goal 'read the three input files' failed and may need a different plan, capability, or authorization.",
+        "guidance": [
+          {
+            "category": "avoid",
+            "resource": "absent.txt",
+            "reason": "prior failure (execution): not a file: 'absent.txt'"
+          },
+          {
+            "category": "avoid",
+            "resource": "absent2.txt",
+            "reason": "prior failure (execution): not a file: 'absent2.txt'"
+          }
+        ],
+        "beliefs": [
+          "filesystem.read/read on 'absent2.txt' failed before (execution)",
+          "Goal 'read the three input files' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'absent.txt' failed before (execution)"
+        ],
+        "executed": 1,
+        "denial_recorded": false,
+        "violations": [],
+        "cycle_history": [
+          [
+            "failed",
+            "not_run",
+            "not_run"
+          ],
+          [
+            "skipped",
+            "succeeded",
+            "failed"
+          ],
+          [
+            "skipped",
+            "succeeded",
+            "skipped"
+          ],
+          [
+            "skipped",
+            "succeeded",
+            "skipped"
+          ]
+        ]
+      }
+    ]
+  }
+}

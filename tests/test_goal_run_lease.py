@@ -55,6 +55,18 @@ class _AppendOnce:
                 handle.write(f"effect-{self.calls}\n")
             return {"appended": True, "call": self.calls}
 
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The engine never accepts ``execute``'s own report as evidence for a
+        mutation: it asks for this observation after the fact, or - for bytes
+        at a filesystem path - reads the resource back itself.
+        """
+        try:
+            return self.effects.exists() and self.effects.stat().st_size > 0
+        except OSError:
+            return None
+
 
 class _BlockingPlanner:
     def __init__(self, *, block: bool = False, forbidden: bool = False) -> None:

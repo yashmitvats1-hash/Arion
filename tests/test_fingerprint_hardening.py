@@ -56,6 +56,12 @@ class TransformCapability:
         self.calls.append(dict(params))
         return {"output": "ok", "path": params.get("path")}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"output": "ok", "path": params.get("path")}
+
 
 class TransformPlanner:
     def plan(self, goal_description, task_id, registry, context=None):

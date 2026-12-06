@@ -108,8 +108,9 @@ def test_dependency_failure_prevents_dependents(engine, storage):
     assert result.status == TaskStatus.FAILED
     assert result.error and "not a file" in result.error
     assert result.steps[1].status == StepStatus.FAILED
-    # the DEPENDENT step never executed (step 1 itself ran and failed)
-    assert result.steps[2].status == StepStatus.PENDING
+    # the DEPENDENT step never executed (step 1 itself ran and failed), so it
+    # is NOT_RUN - never dispatched (canonical outcome contract T12)
+    assert result.steps[2].status == StepStatus.NOT_RUN
     executed = _executed_steps(engine, task.id)
     assert "step_2" not in executed
     assert "step_1" in executed  # the failed step's attempt is still audited

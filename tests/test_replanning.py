@@ -69,10 +69,11 @@ def _engine(db_path, sandbox):
 
 def test_replan_after_failure_cycle(tmp_path, sandbox):
     """Cycle 1: plan v1 fails on the binary read. Cycle 2: goal reevaluated,
-    memory guidance re-targets the read (explicit SKIPPED with provenance),
-    plan v2 generated; the task reaches a terminal state.  The goal is NOT
-    completed - the required read was skipped, never performed (F03) - it is
-    durably BLOCKED with a work_skipped blocker.  Plan v1 immutable."""
+    memory guidance re-targets the read (explicit SKIPPED with provenance) and
+    plan v2 is generated - but a skipped REQUIRED step is not success
+    (canonical outcome contract T4/T6), so the task fails and the goal is
+    durably BLOCKED with a work_skipped blocker (never a replan loop).
+    Plan v1 immutable."""
     _binary_sandbox(sandbox)
     db = tmp_path / "replan.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -84,8 +85,8 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # (one long-horizon cycle per call; the failure is persisted, not hidden).
     after_c1 = engine.run_goal(gid)
     assert after_c1.status_value == "active"
-    # Cycle 2: reevaluation replans (avoid known failure); the task is
-    # terminal, but skipped work is not completed work.
+    # Cycle 2: reevaluation replans (avoid known failure); the skip is
+    # recorded with provenance and is NOT a completion - the goal blocks.
     final = engine.run_goal(gid)
     assert final.status_value == "blocked"
     assert [b.get("key") or b.get("type") for b in final.blockers] == ["work_skipped"]
@@ -109,11 +110,13 @@ def test_replan_after_failure_cycle(tmp_path, sandbox):
     # plan v1 remains immutable (unchanged from what was recorded)
     assert history[0]["plan_summary"] == gm.plan_history(gid)[0]["plan_summary"]
 
-    # failure persisted; the replanned task is NOT a success - its required
-    # read was skipped, so it too is terminal FAILED (issue #61).
+    # failure persisted; the replanned task is not completed either
     tasks = gm.task_history(gid)
     assert any(t.status == TaskStatus.FAILED for t in tasks)
     assert not any(t.status == TaskStatus.COMPLETED for t in tasks)
+    replanned = tasks[-1]
+    assert replanned.status is TaskStatus.FAILED
+    assert "required_step_skipped" in (replanned.error or "")
 
     # audit: goal.replanned emitted with the new version
     replans = [e for e in storage.list_events() if e.kind == "goal.replanned"]
@@ -298,9 +301,9 @@ def test_max_replans_fails_goal(tmp_path, sandbox):
 
 
 def test_step_skipped_within_goal_plan(tmp_path, sandbox):
-    """A plan whose steps are all skipped (no safe alternative) reaches a
-    terminal TASK state, but goal evaluation must NOT treat skipped as
-    handled (F03): the goal is blocked with a work_skipped blocker."""
+    """A plan whose steps are all skipped (no safe alternative) does NOT
+    complete its task and does NOT complete the goal: a skip is never success
+    (canonical outcome contract T4/T6)."""
     _binary_sandbox(sandbox)
     db = tmp_path / "skip.db"
     engine, gm, storage, _ = _engine(db, sandbox)
@@ -317,7 +320,9 @@ def test_step_skipped_within_goal_plan(tmp_path, sandbox):
     task.steps = [s0, s1]
     engine.storage.save_task(task)
     gm.record_plan_version(gid, "direct", [s0.to_dict(), s1.to_dict()], reason="initial_plan")
-    engine.run_task(task.id)
+    failed = engine.run_task(task.id)
+    assert failed.status is TaskStatus.FAILED
+    assert "required_step_skipped" in (failed.error or "")
     # goal evaluation: 2 skipped steps, 0 succeeded -> skipped_work
     result, _ = gm.evaluate(gid)
     assert result.next_action == "skipped_work"
@@ -361,9 +366,9 @@ def test_completed_task_yields_prefer_guidance(tmp_path, sandbox):
 def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     """Full escalation through the engine loop: direct (v1, fails on binary) ->
     avoid_known_failures (v2, race: preferred resource turns binary mid-goal,
-    fails) -> world change -> defer_retry (v3, skips known-bad reads).  v3
-    skips required work, so the goal ends BLOCKED (work_skipped, F03) rather
-    than completed.  Previous plans stay immutable; versions monotonic."""
+    fails) -> world change -> defer_retry (v3, skips known-bad reads - which
+    is not a completion under the canonical outcome contract). Previous plans
+    stay immutable; versions monotonic."""
     _binary_sandbox(sandbox)
     db = tmp_path / "escalate.db"
     engine, gm, storage, world_monitor = _engine(db, sandbox)
@@ -400,8 +405,11 @@ def test_strategy_escalation_reaches_defer_retry(tmp_path, sandbox):
     engine.registry.register(ClockCap())
     world_monitor.observe("registered_capabilities", sorted(engine.registry.list()), source="system")
     final = engine.run_goal(gid)
+    # skipped required work is not success: the task failed and the goal is
+    # durably BLOCKED with a work_skipped blocker (never a replan loop)
     assert final.status_value == "blocked"
     assert [b.get("key") or b.get("type") for b in final.blockers] == ["work_skipped"]
+    assert gm.task_history(gid)[-1].status is TaskStatus.FAILED
     assert final.blockers[0]["plan_version"] == 3
 
     history = gm.plan_history(gid)

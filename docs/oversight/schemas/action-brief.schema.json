@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/action-brief-v1.json",
+  "title": "Arion action brief (v1)",
+  "description": "The explanation a human reads before deciding on an approval. Built by code from the live ActionSpec, the resolved resources, the policy decision and the plan. Never authored or edited by a model. Every field is either system-computed or explicitly labelled as unverified model text.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "brief_version",
+    "approval_id",
+    "generated_at",
+    "expires_at",
+    "fingerprint_version",
+    "fingerprint_digest",
+    "decision",
+    "what",
+    "resources",
+    "payload",
+    "why_approval",
+    "effects",
+    "verification",
+    "context",
+    "history",
+    "uncertainty",
+    "warnings"
+  ],
+  "properties": {
+    "brief_version": { "const": 1 },
+    "approval_id": { "type": "string", "pattern": "^approval_[0-9a-f]{12}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "fingerprint_version": { "const": 2 },
+    "fingerprint_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Digest of the canonical fingerprint. A decision must echo this value; a mismatch means the request changed after the brief was rendered."
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["options", "default_on_timeout", "echo_required", "confirm"],
+      "properties": {
+        "options": {
+          "const": ["approve", "deny"],
+          "description": "Exactly two options. There is no 'approve all', no 'approve and remember', no 'skip'."
+        },
+        "default_on_timeout": { "const": "deny" },
+        "echo_required": { "const": "fingerprint_digest" },
+        "confirm": {
+          "enum": ["none", "typed_resource"],
+          "description": "'typed_resource' requires the human to type the primary resource before the approve control activates."
+        }
+      }
+    },
+    "what": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["capability", "action", "summary", "scope", "risk", "side_effects", "egress", "reversible", "idempotent", "retry_safe"],
+      "properties": {
+        "capability": { "type": "string" },
+        "action": { "type": "string" },
+        "summary": { "type": "string", "maxLength": 300, "description": "System-generated verb phrase from the ActionSpec description. Not model text." },
+        "scope": { "type": "string" },
+        "risk": { "enum": ["none", "low", "medium", "high"] },
+        "side_effects": { "enum": ["none", "read_only", "mutating", "irreversible"] },
+        "egress": { "enum": ["none", "metadata", "content"] },
+        "reversible": { "type": "boolean" },
+        "idempotent": { "type": "boolean" },
+        "retry_safe": { "type": "boolean" }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "description": "Ordered role view (ADR-063 D2). One entry per declared role, duplicates retained, values as declared.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "resource_kind", "display", "fingerprint", "redacted", "canonical", "inside_boundary", "boundary", "sensitive"],
+        "properties": {
+          "role": { "type": "string" },
+          "resource_kind": { "type": "string" },
+          "display": { "type": ["string", "null"], "maxLength": 300 },
+          "fingerprint": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+          "redacted": { "type": "boolean" },
+          "canonical": { "type": ["string", "null"], "description": "Lock identity derived from the declared value (ADR-063 D1). Shown so the human can see what will be locked." },
+          "inside_boundary": { "type": "boolean" },
+          "boundary": { "type": "string", "maxLength": 300, "description": "Human description of the boundary that was applied, e.g. 'path_prefix drafts/, notes/, reports/'." },
+          "sensitive": { "type": "boolean" }
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["payload_digest", "params", "unbound_params"],
+      "properties": {
+        "payload_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "params": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "type", "bytes", "digest", "bound", "security_relevant", "preview"],
+            "properties": {
+              "name": { "type": "string" },
+              "type": { "enum": ["string", "integer", "number", "boolean", "list", "dict", "null"] },
+              "bytes": { "type": "integer", "minimum": 0 },
+              "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+              "bound": { "type": "boolean", "description": "false means a change to this parameter does not require a new approval. Every unbound parameter is listed in unbound_params." },
+              "security_relevant": { "type": "boolean" },
+              "preview": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["mode", "max_bytes"],
+                "properties": {
+                  "mode": { "enum": ["digest_only", "prefix", "full"] },
+                  "max_bytes": { "type": "integer", "minimum": 0, "maximum": 4096 },
+                  "text": { "type": "string", "maxLength": 4096, "description": "Literal bytes of the payload, rendered as data. Never interpreted as instructions." }
+                }
+              }
+            }
+          }
+        },
+        "unbound_params": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      }
+    },
+    "why_approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rules", "policy_id", "policy_version", "policy_digest", "budget", "sensitive", "grant_ineligible"],
+      "properties": {
+        "rules": { "type": "array", "minItems": 1, "items": { "type": "string", "maxLength": 300 }, "description": "The decision-pipeline steps that produced require_approval, in order." },
+        "policy_id": { "type": "string" },
+        "policy_version": { "type": "integer", "minimum": 1 },
+        "policy_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "budget": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["metric", "soft", "hard", "current"],
+          "properties": {
+            "metric": { "type": "string" },
+            "soft": { "type": "integer", "minimum": 0 },
+            "hard": { "type": "integer", "minimum": 0 },
+            "current": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "sensitive": { "type": "boolean" },
+        "grant_ineligible": { "type": "boolean", "description": "True when no grant could convert this request to allow: grants are disabled at this level, the target is sensitive, the action is irreversible, or an uncertainty signal is active." }
+      }
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on_approve", "on_deny", "on_timeout", "on_failure"],
+      "properties": {
+        "on_approve": { "type": "string", "maxLength": 500 },
+        "on_deny": { "type": "string", "maxLength": 500 },
+        "on_timeout": { "type": "string", "maxLength": 500 },
+        "on_failure": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "authority", "evidence", "assurance"],
+      "properties": {
+        "policy": { "type": "string" },
+        "authority": { "enum": ["explicit", "registry", "historical_default"] },
+        "evidence": { "type": "array", "items": { "type": "string" } },
+        "assurance": { "enum": ["none", "shape", "outcome"] }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "task_id", "step_index", "plan_version", "plan_source", "plan_steps", "stated_intent"],
+      "properties": {
+        "goal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["goal_id", "description", "source"],
+          "properties": {
+            "goal_id": { "type": "string" },
+            "description": { "type": "string", "maxLength": 1000 },
+            "source": { "type": "string" }
+          }
+        },
+        "task_id": { "type": "string" },
+        "step_index": { "type": "integer", "minimum": 0 },
+        "plan_version": { "type": ["integer", "null"] },
+        "plan_source": { "enum": ["deterministic", "model", "stored", "fallback"] },
+        "plan_steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["index", "capability", "action", "status", "requires_approval", "is_this_step"],
+            "properties": {
+              "index": { "type": "integer", "minimum": 0 },
+              "capability": { "type": "string" },
+              "action": { "type": "string" },
+              "status": { "enum": ["pending", "running", "succeeded", "failed", "skipped"] },
+              "requires_approval": { "type": "boolean" },
+              "is_this_step": { "type": "boolean" }
+            }
+          }
+        },
+        "stated_intent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "author", "verified"],
+          "properties": {
+            "text": { "type": "string", "maxLength": 500 },
+            "author": { "enum": ["model", "planner", "user"] },
+            "verified": { "const": false, "description": "Stated intent is never verified. It is shown so the human can compare it with what will actually happen." }
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prior_decisions", "diff_vs_previous"],
+      "properties": {
+        "prior_decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["approval_id", "outcome", "decided_by", "decided_at", "fingerprint_digest"],
+            "properties": {
+              "approval_id": { "type": "string" },
+              "outcome": { "enum": ["approved", "denied", "expired", "revoked", "cancelled", "superseded"] },
+              "decided_by": { "type": ["string", "null"] },
+              "decided_at": { "type": ["string", "null"], "format": "date-time" },
+              "fingerprint_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            }
+          }
+        },
+        "diff_vs_previous": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["previous_approval_id", "changed"],
+          "properties": {
+            "previous_approval_id": { "type": "string" },
+            "changed": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["field", "from", "to"],
+                "properties": {
+                  "field": { "type": "string" },
+                  "from": { "type": ["string", "null"] },
+                  "to": { "type": ["string", "null"] }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "severity", "evidence_event_id", "effect"],
+        "properties": {
+          "kind": { "type": "string" },
+          "severity": { "enum": ["info", "attention", "urgent"] },
+          "evidence_event_id": { "type": "string" },
+          "effect": { "type": "string", "maxLength": 300 }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 300 },
+      "description": "Plain statements of fact that the human should not miss: irreversibility, unbound parameters, truncated previews, sensitive resources, a payload that differs from a previous approval."
+    }
+  }
+}

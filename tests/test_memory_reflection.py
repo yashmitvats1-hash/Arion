@@ -9,6 +9,10 @@ from arion.state.models import utcnow
 
 
 def _episode(outcome, failures=None, denials=None, task_id="task_1", importance=0.6):
+    # A "recovered" episode is a resumed SUCCESS: its steps succeeded and are
+    # named as passed. An episode whose verification block says otherwise can
+    # never be promoted (canonical knowledge-promotion contract K1-K3).
+    succeeded = outcome in ("completed", "recovered")
     return Episode(
         episode_id=f"ep_{task_id}",
         task_id=task_id,
@@ -16,12 +20,12 @@ def _episode(outcome, failures=None, denials=None, task_id="task_1", importance=
         goal="inspect the repository",
         plan_summary=[
             {"index": 0, "intent": "read", "capability": "filesystem.read", "action": "read",
-             "status": "succeeded" if outcome == "completed" else "failed", "params_keys": ["path"]},
+             "status": "succeeded" if succeeded else "failed", "params_keys": ["path"]},
         ],
         actions=[{"capability": "filesystem.read", "action": "read",
-                  "status": "succeeded" if outcome == "completed" else "failed", "attempts": 1}],
+                  "status": "succeeded" if succeeded else "failed", "attempts": 1}],
         outcome=outcome,
-        verification={"passed": [0] if outcome == "completed" else [], "failed": [] if outcome == "completed" else [0]},
+        verification={"passed": [0] if succeeded else [], "failed": [] if succeeded else [0]},
         failures=failures or [],
         authorization={"denials": denials or [], "approvals_required": False},
         recovery={"resumed": outcome == "recovered"},

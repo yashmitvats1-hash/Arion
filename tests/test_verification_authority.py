@@ -18,6 +18,7 @@ from arion.capabilities.registry import (
     CapabilityRegistry,
     HISTORICAL_DEFAULT_POLICY,
     KNOWN_VERIFICATION_POLICIES,
+    NO_EVIDENCE_POLICY,
     VerificationResolutionError,
     is_mutating,
     resolve_verification_policy,
@@ -56,11 +57,16 @@ def test_registry_default_applies_when_read_only_request_missing():
     assert args == {"keys": ["x"]}
 
 
-def test_read_only_missing_everything_falls_back_to_history():
-    """The historical default survives for reads - M7 fixes MUTATIONS only."""
+def test_read_only_missing_everything_is_no_evidence_not_history():
+    """Canonical outcome contract (Round 2.2, T3): a read that declares no
+    evidence anywhere does NOT inherit the historical `non_empty` shape check.
+    It resolves to NO_EVIDENCE_POLICY, which is deliberately not a member of
+    the known policies and whose outcome can only be UNVERIFIABLE."""
     policy, args, authority = resolve_verification_policy(_spec(), None)
-    assert policy == HISTORICAL_DEFAULT_POLICY
-    assert authority == "historical_default"
+    assert policy == NO_EVIDENCE_POLICY
+    assert authority == "no_evidence"
+    assert policy not in KNOWN_VERIFICATION_POLICIES
+    assert policy != HISTORICAL_DEFAULT_POLICY
 
 
 def test_read_only_unknown_policy_is_left_for_verify_to_fail():

@@ -32,6 +32,7 @@ import pytest
 
 from arion.state.locks import LockWaiterStatus, canonical_resource
 from arion.state.models import GoalStatus, StepStatus, TaskStatus
+from arion.state.recovery import RecoveryStatus
 from arion.state.scheduler_work import SchedulerWorkStatus
 from arion.state.store import SQLiteStorage
 from tests.test_cross_goal_concurrency import (
@@ -82,7 +83,7 @@ def test_death_while_queued_abandons_foreign_queue_and_reruns(tmp_path):
     probe.close()
 
     # engine B (restart) on the same DB
-    read_cap = SlowReadCapability(sleep=0.01)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.01)
     env2 = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                 max_concurrency=1, read_cap=read_cap, db_name="q1.db")
     dead_row = env2.engine.scheduler_registry.get_work(row.work_id)
@@ -213,7 +214,7 @@ def test_one_abandoned_task_recovered_while_other_goal_continues(tmp_path):
     env.engine.storage.close()
     time.sleep(1.1)
 
-    read_cap = SlowReadCapability(sleep=0.05)
+    read_cap = SlowReadCapability(_sandbox(tmp_path), sleep=0.05)
     env2 = _env(tmp_path, TwoStepPlanner(lambda d: [_read_step("a.txt")]),
                 max_concurrency=2, read_cap=read_cap, db_name="q5.db")
     assert env2.engine.scheduler_registry.get_work(row.work_id).status == \
@@ -321,17 +322,9 @@ def test_abandoned_work_requires_fresh_authorization(tmp_path):
 # --------------------------------------------------------------------------- #
 
 
-def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
-    # the parent engine's sandbox lives at tmp_path/"wsandbox" (see _env);
-    # the child uses the SAME directory so the rerun mutates the same file
-    sb = tmp_path / "wsandbox"
-    sb.mkdir()
-    (sb / "a.txt").write_text("a", encoding="utf-8")
-    db = str(tmp_path / "sub.db")
-
-    # the child acquires the mutation lock, marks its work RUNNING, then
-    # dies inside the capability (before mutating, before persisting)
-    proc = subprocess.run([sys.executable, WORKER, "crash-running",
+def _crash_worker(mode, tmp_path, db, sb):
+    """Run the worker subprocess and wait for its leases to expire."""
+    proc = subprocess.run([sys.executable, WORKER, mode,
                            "--db", db, "--sandbox", str(sb), "--lease", "1.0"],
                           capture_output=True, text=True, timeout=120)
     assert proc.returncode == 1, f"worker should have died: {proc.stdout[-800:]}"
@@ -346,12 +339,8 @@ def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
     assert st.reclaim_stale(now=_iso_future(60)) == [running[0].work_id]
     st.close()
 
-    # fresh engine: the in-doubt non-retry-safe mutation must NOT be blindly
-    # replayed (issue #23 / F10). The child died INSIDE capability dispatch
-    # after its mutation intent was journaled - whether the side effect
-    # applied is UNCERTAIN - so the reclaimed step re-enters the pipeline and
-    # fences into recovery instead of re-executing (ADR-020 restart
-    # guarantee: each task attempts its mutation at most once).
+
+def _fresh_env(tmp_path):
     from tests.test_cross_goal_concurrency import _env as _env2
     from tests.test_cross_goal_concurrency import _write_step as _ws
 
@@ -361,28 +350,62 @@ def test_subprocess_crash_running_reclaims_and_reruns_exactly_once(tmp_path):
     # the task persisted by the child is loaded by goal_id
     goals = env.gm.list_goals() if hasattr(env.gm, "list_goals") else []
     assert len(goals) == 1
-    results = env.engine.run_goals([goals[0].id])
-    assert results[goals[0].id].status == GoalStatus.BLOCKED
-    # no blind replay: still exactly one dispatch attempt (the child's), and
-    # the uncertain mutation is fenced into a REQUIRED recovery record
-    attempted = [e for e in env.storage.list_events() if e.kind == "mutation.attempted"]
-    assert len(attempted) == 1
-    assert (sb / "a.txt").read_text(encoding="utf-8") == "a"
-    from arion.state.recovery import RecoveryStatus
-    recoveries = env.engine.recovery_store.list_recoveries(goal_id=goals[0].id)
-    assert len(recoveries) == 1
-    assert recoveries[0].status == RecoveryStatus.REQUIRED
+    return env, goals[0].id
 
-    # explicit operator acknowledgement unblocks the goal; the fresh plan is
-    # a NEW task with its own live authorization and runs the mutation
-    # exactly once - the eventual outcome is still exactly-once, now behind
-    # the recovery gate instead of a blind replay.
-    env.engine.acknowledge_recovery(recoveries[0].recovery_id, actor="operator")
-    results = env.engine.run_goals([goals[0].id])
-    assert results[goals[0].id].status == GoalStatus.COMPLETED
+
+def test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once(tmp_path):
+    # the parent engine's sandbox lives at tmp_path/"wsandbox" (see _env);
+    # the child uses the SAME directory so the rerun mutates the same file
+    sb = tmp_path / "wsandbox"
+    sb.mkdir()
+    (sb / "a.txt").write_text("a", encoding="utf-8")
+    db = str(tmp_path / "sub.db")
+
+    # the child acquires the mutation lock, marks its work RUNNING, then
+    # dies immediately BEFORE the write-ahead mutation intent is recorded,
+    # so the capability was provably never invoked
+    _crash_worker("crash-before-attempt", tmp_path, db, sb)
+
+    # fresh engine: run the goal to completion - exactly one mutation.
+    env, goal_id = _fresh_env(tmp_path)
+    results = env.engine.run_goals([goal_id])
+    assert results[goal_id].status == GoalStatus.COMPLETED
     assert (sb / "a.txt").read_text(encoding="utf-8") == "x"
-    # the child died mid-attempt (its attempt never succeeded); the rerun is
-    # the only SUCCEEDED mutation - no duplicate, no blind replay
+    # the child never reached the capability; the rerun is the only attempt
+    # and the only SUCCEEDED mutation - no duplicate
+    attempted = [e for e in env.storage.list_events() if e.kind == "mutation.attempted"]
     succeeded = [e for e in env.storage.list_events() if e.kind == "mutation.succeeded"]
+    assert len(attempted) == 1
     assert len(succeeded) == 1
+    env.engine.storage.close()
+
+
+def test_subprocess_crash_inside_a_mutation_is_fenced_and_never_replayed(tmp_path):
+    """A crash INSIDE a mutation leaves the outcome unknown. The shipped
+    write action is mutating and non-retry-safe, so the restarted engine
+    fences the step IN_DOUBT with a REQUIRED recovery record and never
+    dispatches it again - across a real process boundary."""
+    sb = tmp_path / "wsandbox"
+    sb.mkdir()
+    (sb / "a.txt").write_text("a", encoding="utf-8")
+    db = str(tmp_path / "sub.db")
+
+    # the child dies inside the capability, after the write-ahead intent
+    _crash_worker("crash-running", tmp_path, db, sb)
+
+    env, goal_id = _fresh_env(tmp_path)
+    results = env.engine.run_goals([goal_id])
+    assert results[goal_id].status == GoalStatus.BLOCKED
+    task = _task_for(env, goal_id)
+    assert task.status == TaskStatus.FAILED
+    assert task.steps[0].status == StepStatus.IN_DOUBT
+    assert "recovery required" in (task.steps[0].error or "")
+    required = [r for r in env.engine.recovery_store.list_recoveries(goal_id=goal_id)
+                if r.status == RecoveryStatus.REQUIRED]
+    assert len(required) == 1
+    # the effect was never re-applied and nothing was written
+    assert (sb / "a.txt").read_text(encoding="utf-8") == "a"
+    assert not [e for e in env.storage.list_events() if e.kind == "mutation.succeeded"]
+    attempted = [e for e in env.storage.list_events() if e.kind == "mutation.attempted"]
+    assert len(attempted) == 1  # only the dead child's intent
     env.engine.storage.close()

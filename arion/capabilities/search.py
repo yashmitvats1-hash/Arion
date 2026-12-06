@@ -134,3 +134,17 @@ class FilesystemSearchCapability:
             "pattern": pattern,
             "max_results": max_results,
         }
+
+    def observe_read(self, action: str, params: dict, reported: dict) -> bool | None:
+        """Separate, read-only re-observation of a search (Round 2.2).
+
+        The engine does not accept a read's own report as evidence. A search
+        is a pure function of the directory tree, so the engine asks for this
+        second observation and compares it with what was reported. The search
+        is deterministic, so a mismatch means the tree changed under the
+        observation - never a formatting difference.
+        """
+        try:
+            return self.execute(action, params) == reported
+        except Exception:
+            return None

@@ -302,8 +302,9 @@ def test_skipped_work_never_becomes_success_or_knowledge(tmp_path):
 
         assert final.status.value == "blocked"
         tasks = engine.goal_manager.task_history(goal.id)
-        # Candidate fix (issue #61): a skipped REQUIRED step no longer
-        # completes the task - both cycles are failures, and the goal blocks.
+        # Canonical outcome contract: a task with a skipped REQUIRED step is
+        # FAILED, never COMPLETED (PR #30 kept the task COMPLETED and blocked
+        # only the goal). The goal blocker above is unchanged.
         assert [t.status.value for t in tasks] == ["failed", "failed"]
         skipped_task = tasks[-1]
         assert [s.status for s in skipped_task.steps] == [StepStatus.SKIPPED]
