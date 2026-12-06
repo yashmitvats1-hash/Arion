@@ -20,6 +20,9 @@ Scope label: **candidate-specific local evidence only**. The pin is `candidate/r
 (`check-runs` total 0; combined status `pending`, 0 statuses), so nothing here is CI evidence. No result from `main`, PR #54 or an earlier
 PR #62 commit is mixed in. Report: `docs/coordination/agent-reports/fresh-agent-06-candidate-subprocess-validation.md`.
 
+**Report commit:** `b11aee591d4efe464a1bd93b3f1be0c7e07d50d3` (adds the report and every phase-2 file listed below). This line was added in
+the commit that follows it, so the report's own SHA is the one above.
+
 | File | What it is |
 |---|---|
 | `candidate-run-log-summaries.md` | Every executed case (C1–C3, P1–P3, D0–D2, E0–E1, F0–F1, G1–G2, H0–H1b, A1–A3, I1–I2c, J1–J2): tree, environment, exact command, exit code, elapsed, pytest final line, skip lines, failure headers, log excerpts, and the sabotage diffs. |
