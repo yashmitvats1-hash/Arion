@@ -222,6 +222,6 @@ No production code was changed by Fresh-11; these are advisory:
 | `false-skip-probe-canonical-5c505a4.txt` | `3d01ab50ae33b15a9a94d9d0df106f9d2463dd12d5b1d34ce306b309f3063935` |
 | `test_retry_safety_declaration_audit.py` (unchanged) | `ad10b6e2de235d32c8aafe5bb9a2075433149639b86d16c2c63368435f95f7c0` |
 | `test_retry_safety_runtime.py` (unchanged) | `64ebef846526ec01e6411a4f28e22e170a210ec125d554d8370c4fe2ee7a711c` |
-| **Evidence commit (stable pin)** | `7bc4f8f438c88ae3fdf03ee8938d0c8c667c4691` |
+| **Evidence commit (stable pin)** | `7bc4f8f438c88ae3fdf03ee8938d0c8c667c4691` (results); later commits on this branch are docs-only — verify with `git diff --stat 7bc4f8f HEAD -- docs/coordination/agent-evidence tests/independent` (empty) |
 
 The two test files are byte-identical to the ones used in the baseline run, so baseline and canonical verdicts are directly comparable: **only the tested tree changed.**
