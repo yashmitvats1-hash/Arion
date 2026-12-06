@@ -1,0 +1,53 @@
+# Fresh-07 source snapshot (generated 2026-12-06T04:38:27Z)
+
+$ git rev-parse HEAD
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+
+$ git branch --show-current
+arena/ee8993ae-arion
+
+$ git log --oneline -3
+a4e3fa4 docs(coordination): require direct GitHub agent submissions
+621d3e6 docs(coordination): add 30-agent reliability work orders
+77dad38 Merge pull request #21 from yashmitvats1-hash/arena/82c68d7f-arion
+
+$ git ls-remote --heads origin | awk ... (only non-arena refs shown; 48 arena/* session branches omitted)
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	main
+9909988c45c4603d7543e4eaa3aa427d5e837ef1	project/2026-10-31-charter-roadmap
+
+$ git ls-remote --heads origin | grep -c 'arena/'
+55
+
+# candidate/reliability-2026-12-05 present?
+0
+
+$ git merge-base --is-ancestor 77dad38 a4e3fa4 && echo main-is-ancestor-of-coordination
+main IS an ancestor of coordination/30-agent-work-orders-2026-12-05
+
+$ git diff --stat main a4e3fa4
+ .../30-agent-work-orders-2026-12-05.md             | 396 +++++++++++++++++++++
+ 1 file changed, 396 insertions(+)
+
+# docs/adr file count on main
+63
+
+# highest ADR number present
+ADR-061-resource-role-declaration-boundary-check.md
+ADR-062-capability-declaration-contract.md
+ADR-063-approval-and-lock-identity-projections.md
+
+$ git ls-tree -r --name-only 77dad38 | grep -E 'arion/(identity|initiative|resource|maintenance|collaboration)/'
+(none on main)
+
+$ ls .github
+ls: cannot access '.github': No such file or directory
+
+$ gh run list --limit 5
+(empty output above = no runs)
+
+$ gh api repos/.../commits/77dad38/check-runs --jq .total_count
+0
+
+$ grep -rn 'G01\|C07\|C11' tests/ | wc -l  (# named reliability-gate IDs present in tests/ on main)
+0

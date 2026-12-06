@@ -1,0 +1,56 @@
+# Fresh-07 read-only probe run against main@77dad38ed05e4992a471f86c205a626e96ab81a0
+# Uses the repository's own harness: scripts/audit_issue18_repro.py
+# Environment: CPython 3.11.2, pytest 9.2.0, `pip install -e . --no-deps` (editable), 2 CPUs
+# NOT GitHub Actions. Local sandbox evidence only.
+
+# imported arion from: /home/user/Arion/arion/__init__.py
+
+# CONDITION B: editable install present (child can import arion)
+
+http_500: reproduced=True
+  {"reproduced": true, "goal_status": "completed", "http_status": 500, "verification_policy": "schema_keys", "requests": ["https://allowed.example.invalid/data"]}
+
+memory_skip: reproduced=True
+  {"reproduced": true, "goal_status": "completed", "task_statuses": ["failed", "completed"], "last_step_statuses": ["skipped"], "skipped_reason": "prior failure (execution): not a file: 'notes.txt'", "capability_executions": 0}
+
+crash_append_duplicate: reproduced=True
+  {"reproduced": true, "child_returncode": 86, "after_crash": "BASEA", "after_restart": "BASEAA", "goal_status": "completed", "resumed_task_status": "completed", "task_status": "completed", "append_attempts_total": 2, "recovery_records": 0}
+
+declaration_taxonomy_fail_open: reproduced=True
+  {"reproduced": true, "unknown_risk_completed_without_approval": true, "unknown_side_effect_completed_without_mutation_lock": true}
+
+observation_non_finite: reproduced=True
+  {"finding": "F12", "reproduced": true, "goal_status": "completed", "task_status": "completed", "persisted_nan": true, "persisted_inf": true, "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity"}
+
+
+# CONDITION A: editable install ABSENT (arion not importable by the child)
+#   $ .venv/bin/pip uninstall -y arion
+  Successfully uninstalled arion-0.1.0
+#   $ .venv/bin/python -m pytest tests/test_issue18_audit_regressions.py -k F10 -rxX -o addopts='' -q -p no:cacheprovider
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_issue18_desired_invariant[F10-crash-append] _______________
+[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 failed, 21 deselected in 0.36s
+pytest exit=0
+#   direct probe (shows the child's actual stderr):
+{"reproduced": false, "child_returncode": 1, "child_stderr": "Traceback (most recent call last):\n  File \"/home/user/Arion/scripts/audit_issue18_repro.py\", line 29, in <module>\n    from arion.bootstrap import build_engine\nModuleNotFoundError: No module named 'arion'\n"}
+#   restore: $ .venv/bin/pip install -e . --no-deps
+arion importable again: /home/user/Arion/arion/__init__.py
+#   $ .venv/bin/python -m pytest tests/test_issue18_audit_regressions.py -k F10 -rxX -o addopts='' -q -p no:cacheprovider
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+21 deselected, 1 xfailed in 0.54s
+pytest exit=0
+
+# CORRECTION TO THIS FILE (added by the same agent, same commit sequence):
+# The "pytest exit=0" lines above are WRONG as pytest exit codes: $? was
+# captured after piping pytest into `tail`, so it reports tail's status, not
+# pytest's. The verdict must be read from the pytest summary lines:
+#   CONDITION A -> "1 failed, 21 deselected"  (strict xpass is a failure)
+#   CONDITION B -> "21 deselected, 1 xfailed" (expected failure, defect reproduced)
+# No claim in the onboarding report depends on the mis-captured exit codes.
+# Exact pytest exit codes, re-measured without piping through tail:
+CONDITION A (no editable install): exit=1  -> 1 failed, 21 deselected in 0.20s
+CONDITION B (editable install):    exit=0  -> 21 deselected, 1 xfailed in 0.32s

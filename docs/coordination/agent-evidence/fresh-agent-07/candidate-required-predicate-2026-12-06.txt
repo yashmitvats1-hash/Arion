@@ -1,0 +1,62 @@
+# Fresh-07: required/optional predicate check on PR #62 head (read-only blob inspection)
+# Generated 2026-12-06T04:39:02Z
+# Command: git fetch -q origin arena/59278080-arion; git show <sha>:<path>
+
+PR #62 head SHA: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+(Agent 21's round-4 report measured e0905fd; this inspection is at the CURRENT PR #62 head, a different SHA.)
+
+## arion/state/models.py: task_required_steps
+STEP_UNACHIEVED_STATUSES = STEP_TERMINAL_STATUSES - {StepStatus.SUCCEEDED}
+
+
+def task_required_steps(task: "Task") -> list["PlanStep"]:
+    """Every step of the plan that is not explicitly marked optional."""
+    return [s for s in task.steps if not getattr(s, "optional", False)]
+
+
+def task_unachieved_steps(task: "Task") -> list["PlanStep"]:
+    """REQUIRED steps whose outcome is not SUCCEEDED."""
+    return [s for s in task_required_steps(task)
+            if s.status != StepStatus.SUCCEEDED]
+
+
+## arion/state/models.py: PlanStep optional field + from_dict coercion
+    # Every step is REQUIRED unless the plan explicitly marks it optional. A
+    # required step that is not SUCCEEDED blocks task completion; an optional
+    # step never blocks it and is never promoted to positive knowledge.
+    optional: bool = False
+    # ADR-060 D5: True when this step was rehydrated from a stored plan that
+            guidance=list(d.get("guidance", []) or []),
+            skipped_reason=d.get("skipped_reason"),
+            optional=bool(d.get("optional", False)),
+            # Fail closed: anything that is not an explicit boolean is
+            # REQUIRED, and an unknown outcome label is dropped (derived).
+            required=(d.get("required", True) if isinstance(d.get("required", True), bool) else True),
+            outcome=(d.get("outcome") if d.get("outcome") in STEP_OUTCOMES else None),
+        )
+
+## arion/state/outcomes.py: step_is_required
+def step_is_required(step: Any) -> bool:
+    """Whether the plan author declared this step REQUIRED.
+
+    `PlanStep.required` is the canonical field (default True). An external
+    planner may instead express optionality as `optional=True`; that is
+    honoured at the boundary and canonicalized by the engine. Anything that is
+    not an explicit declaration is REQUIRED (fail closed).
+    """
+    if bool(getattr(step, "optional", False)):
+        return False
+    required = getattr(step, "required", True)
+    return required if isinstance(required, bool) else True
+
+
+## Engine/memory call sites of the models predicate
+112:    task_required_steps,
+3576:        required = task_required_steps(task)
+3:Pure helper - converts a terminal Task (plus optional audit events) into an
+131:            "optional": bool(getattr(s, "optional", False)),
+189:        "required": [s.index for s in task.steps if not getattr(s, "optional", False)],
+190:        "optional": [s.index for s in task.steps if getattr(s, "optional", False)],
+
+## Non-python-parse check: bool() coercion of a hostile value
+bool("yes") -> True | bool("false") -> True
