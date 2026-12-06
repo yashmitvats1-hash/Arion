@@ -1,0 +1,34 @@
+Fresh-04 onboarding — source snapshot evidence
+Date (UTC): 2026-12-06T04:26:20Z
+Working branch: arena/45eee1b0-arion
+
+$ git rev-parse HEAD
+77dad38ed05e4992a471f86c205a626e96ab81a0
+$ git merge-base HEAD main && git rev-parse main
+77dad38ed05e4992a471f86c205a626e96ab81a0
+77dad38ed05e4992a471f86c205a626e96ab81a0
+
+$ git ls-remote --heads origin | wc -l
+54
+$ git ls-remote --heads origin | grep -iE 'candidate|reliability'   # re-check required by Issue #64 section 3
+(no matching ref — candidate/reliability-2026-12-05 NOT published)
+$ git ls-remote --heads origin coordination/30-agent-work-orders-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+
+$ gh api repos/yashmitvats1-hash/Arion/actions/workflows --jq .total_count
+0
+$ gh api repos/yashmitvats1-hash/Arion/actions/runs --jq .total_count
+0
+
+PR heads inspected (gh pr view --json headRefOid):
+#62 arena/59278080-arion @ 5c505a413de867d485a53ad8d66da5bd097cb9c2 state=OPEN draft=true
+#63 arena/851b650e-arion @ 15a3dd0f2ea6c25288635bbdee08b47f3f089f09 state=OPEN draft=true
+#57 arena/c1c7c4b5-arion @ df20a7a469ed34bc3439b8470cd8d8a77a689f14 state=OPEN draft=false
+#58 arena/10181e62-arion @ fbf115d370623fc09ac2c46aca1e717d31836528 state=OPEN draft=false
+#38 arena/d5a28be7-arion @ d635a517c8ec38233027859b257fa7b59c26a0f7 state=OPEN draft=false
+#59 arena/b5b8fb28-arion @ 16a0095597e82d124e0eb44505342269396c5737 state=OPEN draft=false
+#44 arena/b8381118-arion @ a110737e0c72307d488584d4b5d1a0d7ceb83e2c state=OPEN draft=false
+#40 arena/ab1896cc-arion @ 99d7a35ed2bb340e8a5367dbb60069c75229bf1e state=OPEN draft=false
+
+main README.md SHA256: 7ae2f4a9b216e6f898c08f50ca0b06f122996752b7c2d026b7c7966db4496874
+main docs/architecture.md SHA256: d0e19231216b9b7df3ffe1a58d87c13dbf9f3ffc57ebbf5b173c043b1c2e3a5e
