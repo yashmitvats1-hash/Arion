@@ -1,0 +1,93 @@
+# Fresh-02 — Round 5 release-manifest re-audit evidence log (Issue #78)
+# All runs LOCAL (Linux sandbox). NOT GitHub Actions CI. No production code changed.
+# Date: 2026-12-06
+
+## Environment
+CPython 3.11.2
+pytest 9.2.0 (isolated venv /tmp/arion-venv)
+git 2.39.5, gh 2.23.0
+
+## Frozen ref
+branch: candidate/reliability-2026-12-05
+SHA:    5c505a413de867d485a53ad8d66da5bd097cb9c2
+export: /tmp/arion-audit/canonical (git archive 5c505a41)
+audited manifest/enforcement: PR #38 head d635a517c8ec38233027859b257fa7b59c26a0f7
+  docs/ci/gate-manifest.json  -> /tmp/arion-audit/gate-manifest-pr38.json (22823 bytes)
+  scripts/ci_check_junit_gates.py -> /tmp/ci_check.py
+
+## 1. Full suite on the frozen SHA
+$ cd /tmp/arion-audit/canonical
+$ python -m pytest -ra -p no:cacheprovider --junitxml=/tmp/arion-audit/junit-canonical-full-r5.xml
+  2794 passed, 3 skipped, 0 xfailed, 0 failed, exit 0 (233.04s)
+  skips:
+    tests/smoke/test_live_provider.py:265  (env not set)
+    tests/test_capabilities.py:53  "symlinks not supported on this platform"
+    tests/test_issue18_audit_regressions.py:87  "got empty parameter set"
+
+## 2. Release-gate enforcement on the frozen SHA
+$ GITHUB_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 \
+  GITHUB_REF_NAME=candidate/reliability-2026-12-05 \
+  python /tmp/ci_check.py /tmp/arion-audit/junit-canonical-full-r5.xml \
+    --release-gate \
+    --gate-manifest /tmp/arion-audit/gate-manifest-pr38.json \
+    --allow-skip tests.smoke.test_live_provider::test_live_provider_full_path \
+    --json-out /tmp/arion-audit/release-gate-r5.json
+  EXIT 1 — NOT RELEASE-READY
+  total 2797 | passed 2794 | failed 0 | errors 0 | skipped 3 | unexpected_skips 2 | xfailed 0
+  empty_param_sets: ['tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]']
+  unexpected_skips:
+    tests.test_capabilities::test_escape_via_symlink_blocked
+    tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]
+  manifest: required 59 | passed 40 | not_passed 0 | missing 16 | pending_node_id 3
+  all_required_passed: False
+
+## 3. Empty UNFIXED_GATES (strict-xfail coverage dormant)
+$ python -m pytest tests/test_issue18_audit_regressions.py -ra
+  23 passed, 1 skipped, exit 0
+  SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set
+source: UNFIXED_GATES = []  (tests/test_issue18_audit_regressions.py:75-77)
+frozen full suite: xfailed = 0
+
+## 4. Symlink false-skip + positive controls
+$ python -m pytest "tests/test_capabilities.py::test_escape_via_symlink_blocked" -ra
+  1 skipped, exit 0  — "symlinks not supported on this platform" (FALSE SKIP)
+root cause: tests/conftest.py:67-70 sandbox fixture already creates sandbox/escape.txt;
+  link.symlink_to() raises FileExistsError (subclass of OSError) -> except OSError -> skip.
+
+positive controls (scratch file tests/test_zz_fresh02_positive_controls.py, not committed):
+  test_control_existing_link_name_raises_file_exists  PASS
+  test_control_fresh_link_name_is_blocked            PASS
+  -> 2 passed, exit 0
+
+Agent 27's active replacement at PR #38:
+  tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+  (manifest gate A27-SYMLINK-ACTIVE)
+$ cd /tmp/arion-audit/pr38
+$ python -m pytest \
+    "tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion" \
+    "tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked" -ra
+  2 passed, exit 0
+  BUT the file is absent from the frozen tree -> gate MISSING on 5c505a41.
+
+## 5. Files absent from the frozen tree (verified)
+  tests/test_ci_reproducibility_contract.py
+  tests/test_agent22_http_verification_authority.py
+  tests/harness/
+  tests/independent/
+  docs/ci/  and  scripts/ci_*   (manifest/CI live only on PR #38)
+
+## 6. Manifest skip-policy fields are not consumed by enforcement
+  git grep forbidden_release_patterns @ d635a517 -> only the manifest declaration
+  git grep sole_release_allowed_skip @ d635a517   -> manifest + a contract test asserting
+      it equals the hardcoded ci_check_junit_gates.SOLE_RELEASE_ALLOWED_SKIP
+  evaluate_gate_manifest() reads only data["gates"].
+
+## 7. Provenance checker self-check
+$ python docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/check_evidence_provenance.py \
+    --report docs/coordination/agent-reports/fresh-agent-02-round5-manifest-reaudit.md \
+    --evidence-log docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/evidence-log.txt \
+    --junit docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/junit-canonical-full.xml \
+    --manifest /tmp/arion-audit/gate-manifest-pr38.json \
+    --json-out docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/provenance-selfcheck.json
+  14 checks: 13 PASS, 1 INCONCLUSIVE (node_ids_present_in_junit: the two PR #38 node IDs
+  are intentionally absent from the frozen JUnit), 0 FAIL; exit 0
