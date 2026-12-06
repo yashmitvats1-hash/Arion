@@ -9,12 +9,11 @@ Ownership & boundary discipline (Issue #77 §3, §4):
   - Zero edits to `arion/**`, `tests/**`, `conftest.py`, `.github/**`, `docs/adr/**`,
     or any file owned by Agent 24 (`tests/test_agent24_*`, `tests/independent/agent-24/*`)
     or Agent 3.
-  - Because `candidate/reliability-2026-12-05` is not yet designated/published on
-    `origin` by Agent 1, runs against `main` (`77dad38ed05e4992a471f86c205a626e96ab81a0`),
-    canonical base (`d03f4b02d8dc68efe589f5f86d23d4f84091a235`), or PR #62's interim
-    candidate lineage (`5c505a413de867d485a53ad8d66da5bd097cb9c2` /
-    `83f42cec3f76dac966d966529ddc598dd2990fe1`) are explicitly NON-CANONICAL /
-    INTERIM local validation (never GitHub Actions CI).
+  - Canonical validation pin (published 2026-12-06):
+    `refs/heads/candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2`.
+    Runs are local validation against an isolated export of the pinned SHA (never
+    pooled with `main`, `d03f4b02`, `PR #54`, or earlier PR #62 commits, and never
+    represented as GitHub Actions CI while `.github/workflows/ci.yml` is absent).
 
 Every test below executes as an ORDINARY pytest function (zero `@pytest.mark.xfail`,
 zero `pytest.skip`) so pass/fail counts directly measure invariant satisfaction on
@@ -89,6 +88,8 @@ import inspect
 import json
 import os
 from pathlib import Path
+import subprocess
+import sys
 from types import SimpleNamespace
 from typing import Any
 
@@ -121,7 +122,7 @@ _CONTEXT_BUDGET_FIELDS = getattr(ContextBudget, "__dataclass_fields__", {})
 
 
 def _assert_expected_tree() -> Path:
-    """Attest that `arion` was imported from the exact checkout under test."""
+    """Attest that `arion` was imported from the exact checkout/export under test."""
     actual_file = Path(arion.__file__).resolve()
     actual_root = actual_file.parent.parent
     expected = os.environ.get("ARION_EXPECT_ROOT")
@@ -132,6 +133,68 @@ def _assert_expected_tree() -> Path:
             f"(root={actual_root}) != ARION_EXPECT_ROOT={expected_root}"
         )
     return actual_root
+
+
+def _assert_child_process_import_and_sqlite_readback(
+    expected_root: Path, db_path: Path, sandbox: Path
+) -> dict[str, Any]:
+    """Attest `arion.__file__` in a spawned OS child subprocess + cross-process SQLite readback."""
+    child_code = (
+        "import json, os, sys\n"
+        "from pathlib import Path\n"
+        "from types import SimpleNamespace\n"
+        "import arion\n"
+        "from arion.bootstrap import build_engine\n"
+        "from arion.memory.retrieval import MemoryRetriever, build_planning_context\n"
+        "actual_file = Path(arion.__file__).resolve()\n"
+        "actual_root = actual_file.parent.parent\n"
+        "expect_root = Path(os.environ['ARION_EXPECT_ROOT']).resolve()\n"
+        "if actual_root != expect_root:\n"
+        "    raise SystemExit(f'child foreign-tree import: {actual_file} != {expect_root}')\n"
+        "cfg = SimpleNamespace(enabled=False, fallback_enabled=False, reflection_enabled=False)\n"
+        "eng = build_engine(db_path=Path(sys.argv[1]), sandbox_root=Path(sys.argv[2]), model_config=cfg)\n"
+        "try:\n"
+        "    ctx = build_planning_context(MemoryRetriever(eng.memory), 'inspect repository notes', capabilities={'filesystem.read'})\n"
+        "    prefers = [g.resource for g in ctx.guidance if g.category == 'prefer' and g.capability == 'filesystem.read' and g.action == 'read']\n"
+        "    beliefs = [b.statement for b in eng.cognition.snapshot().beliefs if b.category == 'semantic']\n"
+        "finally:\n"
+        "    eng.shutdown()\n"
+        "print(json.dumps({'child_arion_file': str(actual_file), 'prefers': prefers, 'beliefs': beliefs}))\n"
+    )
+    base_env = {
+        "PATH": os.environ.get("PATH", ""),
+        "PYTHONPATH": str(expected_root),
+        "ARION_EXPECT_ROOT": str(expected_root),
+    }
+    proc = subprocess.run(
+        [sys.executable, "-c", child_code, str(db_path), str(sandbox)],
+        cwd=str(db_path.parent),
+        env=base_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, (
+        f"child-process attestation/readback failed (rc={proc.returncode}): "
+        f"stdout={proc.stdout!r} stderr={proc.stderr!r}"
+    )
+    payload = json.loads(proc.stdout.strip())
+    assert Path(payload["child_arion_file"]).resolve() == (expected_root / "arion" / "__init__.py").resolve()
+
+    # Negative child-process control: mismatched ARION_EXPECT_ROOT must fail closed.
+    bad_env = dict(base_env, ARION_EXPECT_ROOT=str(db_path.parent / "nonexistent-foreign-tree"))
+    bad_proc = subprocess.run(
+        [sys.executable, "-c", child_code, str(db_path), str(sandbox)],
+        cwd=str(db_path.parent),
+        env=bad_env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert bad_proc.returncode != 0 and "child foreign-tree import" in (bad_proc.stderr + bad_proc.stdout), (
+        f"child foreign-tree guard did not fail closed: rc={bad_proc.returncode} stderr={bad_proc.stderr!r}"
+    )
+    return payload
 
 
 def _make_budget(max_episodes: int, max_reflections: int = 2, max_chars: int = 3000) -> ContextBudget:
@@ -361,8 +424,8 @@ def _make_failed_episode(
 def test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart(
     tmp_path: Path,
 ) -> None:
-    """Positive control: real verified execution promotes `prefer` + `is achievable` across restart."""
-    _assert_expected_tree()
+    """Positive control: parent+child import attestation + verified `prefer`/`is achievable` across restart."""
+    actual_root = _assert_expected_tree()
     sandbox = tmp_path / "sandbox"
     sandbox.mkdir()
     (sandbox / "notes.md").write_text("verified notes payload\n", encoding="utf-8")
@@ -409,6 +472,10 @@ def test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_rest
         assert len(achievable) == 1, f"expected active achievable belief after restart, got {snap.beliefs}"
     finally:
         eng2.shutdown()
+
+    child_payload = _assert_child_process_import_and_sqlite_readback(actual_root, db_path, sandbox)
+    assert child_payload["prefers"] == ["notes.md"]
+    assert "filesystem.read/read on 'notes.md' is achievable" in child_payload["beliefs"]
 
 
 def test_f08_ctrl02_later_real_failure_reinstates_avoid_over_older_success_across_restart(

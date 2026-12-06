@@ -3,3 +3,9 @@ command: gh issue comment 77 --repo yashmitvats1-hash/Arion --body <Fresh-08 fol
 exit_code: 1
 stderr: Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
 fallback_per_issue_77_rule_9: Published complete Fresh-08 Issue #77 registry entry and follow-on validation report in open PR #71 (https://github.com/yashmitvats1-hash/Arion/pull/71) conversation and PR description on branch arena/a7c9d791-arion.
+---
+timestamp_utc: 2026-12-06T06:12:00Z
+command: gh issue comment 77 --repo yashmitvats1-hash/Arion --body <Fresh-08 canonical candidate/reliability-2026-12-05 (5c505a41) validation update>
+exit_code: 1
+stderr: Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+fallback_per_issue_77_rule_9: Published complete Fresh-08 canonical same-SHA validation report (5c505a413de867d485a53ad8d66da5bd097cb9c2: 19 collected, 5 passed, 14 failed, 0 skipped, 0 xfailed, exit code 1) in open PR #71 conversation on branch arena/a7c9d791-arion.
