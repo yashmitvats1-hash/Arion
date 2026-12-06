@@ -327,4 +327,15 @@ Candidate `5c505a4` adds a sentinel (`UNDECLARED`) plus `side_effects_declared` 
 
 **Pin-churn note:** a report cannot contain its own commit SHA. The stable, checkable pin is therefore the **audit/evidence commit** `a58f337…`; every later commit on this branch is docs-only, and `git diff --stat a58f3374e20be73e017a34126fd07df7d303da35 HEAD -- docs/coordination/agent-evidence tests/independent` is empty. The branch head is reported separately (PR #69).
 
-Publication: report + evidence + tests committed on `arena/5cbf3b71-arion` and pushed to the existing PR #69 (base `coordination/30-agent-work-orders-2026-12-05`), **kept open and unmerged**. Issue #77 assignment acknowledgement and this report's summary were published in the PR #69 conversation, with the exact Issue #64 comment permission error (`Resource not accessible by integration`) recorded in the onboarding report §5.
+## 11. Publication record and exact permission errors
+
+| Action | Target | Result |
+|---|---|---|
+| Push report/evidence/tests (audit commit `a58f337…`, docs-only pins after) | `origin/arena/5cbf3b71-arion` | **pushed**; PR #69 head advanced, PR remains **OPEN / unmerged**, base `coordination/30-agent-work-orders-2026-12-05` |
+| Publish full follow-on summary | PR #69 conversation | **success** — https://github.com/yashmitvats1-hash/Arion/pull/69#issuecomment-7452089248 |
+| Post assignment-registry entry | Issue **#77** comment | **BLOCKED** — `gh issue comment 77` returned `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (2026-12-06) |
+| Post onboarding-registry entry | Issue **#64** comment | **BLOCKED** — same error (`Resource not accessible by integration`), recorded in `fresh-agent-11-onboarding.md` §5 |
+
+Per Issue #77 §3.9, the blocked issue-comment content is published in full in the PR #69 conversation instead. No other channel (chat, external site, repo owner) was used as a relay.
+
+**Final state of this deliverable:** report + evidence + test-only proposal published, PR open and unmerged, no production change, candidate rerun **NOT RUN** pending Agent 1's canonical branch + immutable SHA.
