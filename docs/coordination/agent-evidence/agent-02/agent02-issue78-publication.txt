@@ -22,3 +22,6 @@ exit=1
 - Issue #78 section 5 asks for an open, unmerged PR against coordination/30-agent-work-orders-2026-12-05. This session is pinned to arena/01f52669-arion (PR #30, base main); a second branch cannot be created, so publication is by PR comment.
 - The report does not contain its own commit SHA; the SHA is recorded here and in the announcing PR #30 comment (Fresh-01 section 7).
 - No production, test, shared-gate, manifest or CI file was changed; no ref was moved; no merge.
+
+## correction (third commit)
+The report's publication paragraph first said that comments on Issues #32/#45/#61/#78 were all denied. Issue #61 was never attempted (see agent02-issue61-publication.txt). The sentence was corrected in the report and in the PR #30 comment (edited in place, same URL): #32 and #45 (earlier rounds) and #78 (this phase) were denied; #61 was not attempted.

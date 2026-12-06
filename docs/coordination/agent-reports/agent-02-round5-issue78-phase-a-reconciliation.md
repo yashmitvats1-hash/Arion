@@ -17,7 +17,7 @@
 | Edits | this report and files under `docs/coordination/agent-evidence/agent-02/` only. No production code, no test, no shared gate, no manifest, no CI file, no other agent's file |
 | Verdict | **HOLD / NOT READY** (unchanged; Agent 28 owns the release verdict) |
 
-**Publication.** This session is pinned to `arena/01f52669-arion` (PR #30, base `main`). Issue #78 §5 asks each agent to publish through an open, unmerged PR against `coordination/30-agent-work-orders-2026-12-05`; a second branch cannot be created from a pinned session, so the report is published as a PR #30 comment with pointer comments on PR #62 (candidate), PR #63 (Agent 1), PR #72 (Fresh-02) and PR #73 (Fresh-01). Direct comments on Issues #32/#45/#61/#78 were denied for this integration with `Resource not accessible by integration` (HTTP 403); that is recorded, not retried.
+**Publication.** This session is pinned to `arena/01f52669-arion` (PR #30, base `main`). Issue #78 §5 asks each agent to publish through an open, unmerged PR against `coordination/30-agent-work-orders-2026-12-05`; a second branch cannot be created from a pinned session, so the report is published as a PR #30 comment with pointer comments on PR #62 (candidate), PR #63 (Agent 1), PR #72 (Fresh-02) and PR #73 (Fresh-01). Direct comments on Issues #32 and #45 (earlier rounds) and on Issue #78 (this phase; exit 1, `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`) were denied for this integration; Issue #61 was not attempted. The denial is recorded, not retried.
 
 ## 1. What is new since my Round-5 report, and two corrections of my own
 
