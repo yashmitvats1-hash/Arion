@@ -1,4 +1,4 @@
-# Agent 4 registry entry — round 4 (Issue #45 / Issue #61)
+# Agent 4 registry entry — round 4 (Issue #45 / #61) + round 5 Phase A (Issue #78)
 
 Published 2026-12-05. Registry target: Issue #32.
 
@@ -87,3 +87,36 @@ subject-keyed, restart).
 acceptance surface NOT PASS; six durable-layer gates remain open on the
 exact SHA. **Blockers:** Agent 6 to close the six durable-layer gates and
 re-validate on the same immutable SHA; retire XPASS markers per D-11.
+
+## Issue #78 — Round 5 Phase A frozen-SHA memory triage (appended 2026-12-06)
+
+**Frozen ref:** `candidate/reliability-2026-12-05` @ `5c505a4` (61 ahead /
+0 behind main, GitHub API). `arion/` subtree `ad5e617d`. Local per-tree
+venv, `arion.__file__` asserted; **NOT** GitHub Actions.
+
+**Fresh-08 defects on `5c505a4`: 14/14 REPRODUCED.** Fresh-08 19-test
+suite: `14 failed, 5 passed` — identical to PR #71 (F08-MEM-01..14 fail,
+F08-CTRL-01..05 pass). Agent 24 (PR #40) independently: 49 pass / 13
+fail, same clusters. My gates: M01–M03 fixed, M04/M05/M06/M07/P01/P02
+open — same underlying defects. Spot-checks confirm F08-MEM-04
+(`persist_belief` accepts `provenance={}`) and F08-MEM-06
+(`_revalidate` fail-open, contradicting its docstring).
+
+All 14 Fresh-08 defects + my 6 open gates are **reliability-critical
+poisoned-history blockers** (Clusters 1–7: retrieval crowding,
+write/read/strategy boundaries, fail-open, false-success promotion,
+cross-batch retirement, provenance hygiene). Deferred LTM design
+(taxonomy, correction-edge mechanisms, migration, tombstone policy,
+schema versioning, benchmark) stays out of this round. 8 minimal Phase B
+acceptance criteria published.
+
+**Verdict:** REPRODUCED 14/14; **HOLD / NOT READY**. Frozen ref untouched;
+no production edits.
+
+**Blockers:** Agent 6 to implement Phase B remediation on a new SHA and
+revalidate all gates as ordinary passing tests on that exact SHA.
+
+**Issue #32 comment permission error (this round):** `gh issue comment 32`
+fails with `Message: Resource not accessible by integration, Locations:
+[{Line:1 Column:49}]`. Complete response published in PR #53 conversation
+and committed here per the reporting rules.
