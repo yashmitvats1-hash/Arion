@@ -17,7 +17,7 @@ release-manifest audit with Agents 2/27* (Phase A — confirm and specify)
 | Frozen branch | `candidate/reliability-2026-12-05` |
 | **Frozen SHA** | **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** |
 | Report branch | `arena/d0367177-arion` |
-| Report commit | `<pending>` (pinned by the follow-up SHA-pin commit) |
+| Report commit | `e1a13da073bcd894b3ac05a2c8bc80f9eeae7d9b` (content commit; the PR head is the SHA-pin commit that follows it) |
 | Audited artifact | `docs/ci/gate-manifest.json` @ Agent 27 `arena/d5a28be7-arion` `d635a517c8ec38233027859b257fa7b59c26a0f7` |
 | Enforcement script | `scripts/ci_check_junit_gates.py` @ same PR #38 head |
 | Environment | CPython 3.11.2, pytest 9.2.0 (isolated venv), Linux sandbox |
