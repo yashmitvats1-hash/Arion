@@ -1,5 +1,7 @@
 # Agent 6 — reliability candidate: per-gate report
 
+> **Round 5 addendum (2026-12-06, Issue #78):** `docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md` — Fresh-11 Phase A verdicts and the scoped retry-declaration remediation on `958511d` (one commit on top of `5c505a4` on `arena/59278080-arion`). The Round 4 text below is unchanged. Release decision unchanged: HOLD / NOT READY.
+
 ## Identity
 
 | field | value |

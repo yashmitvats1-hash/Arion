@@ -1,0 +1,242 @@
+FFFFFFFFF.....FFF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs0-False] _
+
+kwargs = {}, expected = False
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs1-False] _
+
+kwargs = {'retry_safe': True}, expected = False
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs2-False] _
+
+kwargs = {'idempotent': True}, expected = False
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs3-False] _
+
+kwargs = {'retry_safe': False, 'idempotent': True}, expected = False
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs4-False] _
+
+kwargs = {'retry_safe': True, 'idempotent': False}, expected = False
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+_ test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs5-True] _
+
+kwargs = {'retry_safe': True, 'idempotent': True}, expected = True
+
+    @pytest.mark.parametrize("kwargs, expected", [
+        ({}, False),                                        # nothing declared
+        ({"retry_safe": True}, False),                      # idempotent omitted
+        ({"idempotent": True}, False),                      # retry_safe omitted
+        ({"retry_safe": False, "idempotent": True}, False),
+        ({"retry_safe": True, "idempotent": False}, False),
+        ({"retry_safe": True, "idempotent": True}, True),
+    ])
+    def test_is_declared_retry_safe_requires_both_explicit_declarations(kwargs, expected):
+>       assert is_declared_retry_safe is not None, (
+            "arion.capabilities.registry does not expose is_declared_retry_safe")
+E       AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe
+E       assert None is not None
+
+tests/test_round5_retry_declaration_gates.py:293: AssertionError
+____________ test_undeclared_mutation_is_journaled_before_dispatch _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_undeclared_mutation_is_jo0')
+
+    def test_undeclared_mutation_is_journaled_before_dispatch(tmp_path):
+        """The durable fence is written BEFORE the effect for an undeclared
+        mutation (Round 5: `engine._execute_step` journals unless the action is
+        explicitly declared retry-safe)."""
+        sb = _sandbox(tmp_path)
+        cap = EffectCapability(sb, _mutation_spec(), fail_times=0)
+        engine, gm, storage = _engine(
+            tmp_path / "j.db", sb, FixedPlanner([_apply_step()], {CAPABILITY}), cap)
+        cap.storage = storage
+        try:
+            goal = engine.submit_goal("append a line")
+            engine.run_goal(goal.id)
+            assert cap.calls == 1
+>           assert cap.saw_intent_before_effect == [True], (
+                "no in-flight mutation intent existed when the effect was applied")
+E               AssertionError: no in-flight mutation intent existed when the effect was applied
+E               assert [False] == [True]
+E                 
+E                 At index 0 diff: False != True
+E                 Use -v to get more diff
+
+tests/test_round5_retry_declaration_gates.py:316: AssertionError
+________ test_undeclared_mutation_failure_is_not_retried_and_is_fenced _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_undeclared_mutation_failu0')
+
+    def test_undeclared_mutation_failure_is_not_retried_and_is_fenced(tmp_path):
+        """REGRESSION (reproduced on 5c505a4: 2 calls, 'hello world world')."""
+        cap, task, recoveries, intents, content = _run_mutation(tmp_path, _mutation_spec())
+>       assert cap.calls == 1, f"undeclared mutation attempted {cap.calls}x"
+E       AssertionError: undeclared mutation attempted 2x
+E       assert 2 == 1
+E        +  where 2 = <test_round5_retry_declaration_gates.EffectCapability object at 0x7f49a064b1d0>.calls
+
+tests/test_round5_retry_declaration_gates.py:328: AssertionError
+____________ test_retry_safe_true_without_idempotent_is_not_retried ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_retry_safe_true_without_i0')
+
+    def test_retry_safe_true_without_idempotent_is_not_retried(tmp_path):
+        """`retry_safe=True` alone does not authorise repetition: a retry
+        re-dispatches the same invocation, so idempotence must be declared too."""
+        cap, task, recoveries, _intents, content = _run_mutation(
+            tmp_path, _mutation_spec(retry_safe=True))
+>       assert cap.calls == 1
+E       assert 2 == 1
+E        +  where 2 = <test_round5_retry_declaration_gates.EffectCapability object at 0x7f49a0594d50>.calls
+
+tests/test_round5_retry_declaration_gates.py:344: AssertionError
+__________ test_authz_fingerprint_changes_with_each_retry_declaration __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_authz_fingerprint_changes0')
+
+    def test_authz_fingerprint_changes_with_each_retry_declaration(tmp_path):
+        engine, _gm, _storage, cap = _approval_engine(tmp_path)
+        try:
+            spec = cap.actions[0]
+            base = engine._authz_fingerprint(_request(engine, spec))
+            assert engine._authz_fingerprint(_request(engine, spec)) == base  # control
+    
+            spec.retry_safe = False
+            changed = engine._authz_fingerprint(_request(engine, spec))
+            spec.retry_safe = True
+>           assert changed != base, "fingerprint ignores retry_safe"
+E           AssertionError: fingerprint ignores retry_safe
+E           assert {'capability': 'probe.look', 'action': 'look', 'scope': 'filesystem:read', 'risk': 'low', ...} != {'capability': 'probe.look', 'action': 'look', 'scope': 'filesystem:read', 'risk': 'low', ...}
+
+tests/test_round5_retry_declaration_gates.py:535: AssertionError
+_______ test_stored_approval_does_not_survive_a_retry_declaration_change _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_stored_approval_does_not_0')
+
+    def test_stored_approval_does_not_survive_a_retry_declaration_change(tmp_path):
+        """An approval granted for retry_safe=True must not authorise the same
+        step after the declaration is withdrawn (Fresh-03 F03-02)."""
+        engine, gm, _storage, cap = _approval_engine(tmp_path)
+        try:
+            goal = engine.submit_goal("read a file")
+            engine.run_goal(goal.id)
+            requests = engine.approval_store.list_requests()
+            assert len(requests) == 1 and cap.calls == 0
+            engine.resolve_approval_request(requests[0].approval_id,
+                                            ApprovalOutcome.APPROVED, actor="user:alice")
+    
+            # Withdraw the retry declaration BEFORE the approved step executes.
+            cap.actions[0].retry_safe = False
+            engine.run_goal(goal.id)
+>           assert cap.calls == 0, "stale approval authorised execution after the change"
+E           AssertionError: stale approval authorised execution after the change
+E           assert 1 == 0
+E            +  where 1 = <test_round5_retry_declaration_gates.ReadCapability object at 0x7f49a05f6490>.calls
+
+tests/test_round5_retry_declaration_gates.py:565: AssertionError
+___________ test_action_spec_to_dict_reports_declaration_provenance ____________
+
+    def test_action_spec_to_dict_reports_declaration_provenance():
+        declared = _mutation_spec(retry_safe=False, idempotent=False).to_dict()
+>       assert declared["retry_safe"] is False and declared["retry_safe_declared"] is True
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'retry_safe_declared'
+
+tests/test_round5_retry_declaration_gates.py:587: KeyError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_round5_retry_declaration_gates.py::test_declared_non_retry_safe_mutation_is_not_retried
+PASSED tests/test_round5_retry_declaration_gates.py::test_declared_retry_safe_idempotent_mutation_is_still_retried
+PASSED tests/test_round5_retry_declaration_gates.py::test_non_mutating_action_with_undeclared_retry_safe_is_still_retried
+PASSED tests/test_round5_retry_declaration_gates.py::test_non_mutating_action_declared_not_retry_safe_is_not_retried
+PASSED tests/test_round5_retry_declaration_gates.py::test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs0-False]
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs1-False]
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs2-False]
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs3-False]
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs4-False]
+FAILED tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs5-True]
+FAILED tests/test_round5_retry_declaration_gates.py::test_undeclared_mutation_is_journaled_before_dispatch
+FAILED tests/test_round5_retry_declaration_gates.py::test_undeclared_mutation_failure_is_not_retried_and_is_fenced
+FAILED tests/test_round5_retry_declaration_gates.py::test_retry_safe_true_without_idempotent_is_not_retried
+FAILED tests/test_round5_retry_declaration_gates.py::test_authz_fingerprint_changes_with_each_retry_declaration
+FAILED tests/test_round5_retry_declaration_gates.py::test_stored_approval_does_not_survive_a_retry_declaration_change
+FAILED tests/test_round5_retry_declaration_gates.py::test_action_spec_to_dict_reports_declaration_provenance
+EXIT=1

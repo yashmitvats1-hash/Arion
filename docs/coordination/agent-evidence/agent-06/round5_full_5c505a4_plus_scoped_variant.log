@@ -1,0 +1,1062 @@
+.F.........F.F..F.....s................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+...................................................s.................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................F............... [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+...............................................FFFFFFFFF................ [ 43%]
+s....................................................................... [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_______________ test_minimal_actionspec_defaults_are_fail_closed _______________
+
+    def test_minimal_actionspec_defaults_are_fail_closed():
+        """REQUIRED: omitted retry fields must be UNKNOWN/unsafe, not True."""
+        spec = ActionSpec(name="x", description="x", required_scope="s:read")
+>       assert spec.retry_safe is False, f"omitted retry_safe defaults to {spec.retry_safe!r} (permissive)"
+E       AssertionError: omitted retry_safe defaults to True (permissive)
+E       assert True is False
+E        +  where True = ActionSpec(name='x', description='x', required_scope='s:read', params={}, risk='low', side_effects='read_only', revers...None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=()).retry_safe
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py:61: AssertionError
+___________ test_retry_safe_mutation_without_idempotence_is_refused ____________
+
+    def test_retry_safe_mutation_without_idempotence_is_refused():
+        """REQUIRED: a mutating action may not be retry-safe unless it is idempotent."""
+        spec = ActionSpec(name="a", description="a", required_scope="s:write", risk="high",
+                          side_effects="mutating", reversible=False,
+                          idempotent=True, retry_safe=True)
+        try:
+            _register(spec)
+        except Exception:
+            return
+>       assert False, ("side_effects='mutating' + retry_safe=True accepted; replay_declared "
+                       "is False, so restart fences it while the mid-run path retries it")
+E       AssertionError: side_effects='mutating' + retry_safe=True accepted; replay_declared is False, so restart fences it while the mid-run path retries it
+E       assert False
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py:200: AssertionError
+____________ test_reversible_false_on_effect_free_action_is_refused ____________
+
+    def test_reversible_false_on_effect_free_action_is_refused():
+        """REQUIRED: reversible=False on a non-mutating action is an inconsistent declaration."""
+        spec = ActionSpec(name="a", description="a", required_scope="s:read", risk="low",
+                          side_effects="read_only", reversible=False,
+                          idempotent=True, retry_safe=True)
+        try:
+            _register(spec)
+        except Exception:
+            return
+>       assert False, "side_effects='read_only' + reversible=False accepted"
+E       AssertionError: side_effects='read_only' + reversible=False accepted
+E       assert False
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py:225: AssertionError
+____________ test_string_retry_safe_false_causes_retry_of_mutation _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_string_retry_safe_false_c0')
+
+    def test_string_retry_safe_false_causes_retry_of_mutation(tmp_path):
+        """DEFECT: retry_safe='false' (truthy string) retries a mutation."""
+        cap = _DeclaredAppend(_sandbox(tmp_path), _spec(retry_safe="false"))
+>       task, recoveries, sb = _run(tmp_path, cap)
+                               ^^^^^^^^^^^^^^^^^^^
+
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:120: in _run
+    engine, gm, storage = _engine(tmp_path / "t.db", sb, cap)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:94: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='append', description='append', required_scope='filesystem:write', params={}, risk='high', side_effect...None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=())
+capability = 'filesystem.append'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.append' action 'append' declares retry_safe='false'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+
+arion/capabilities/registry.py:397: ActionDeclarationError
+___________ test_crash_mid_flight_restart_resumes_without_duplicate ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_crash_mid_flight_restart_0')
+
+    def test_crash_mid_flight_restart_resumes_without_duplicate(tmp_path):
+        sb = _sandbox(tmp_path)
+        db = tmp_path / "q.db"
+    
+        class CrashSleeper:
+            """Real clock; first sleep advances, second raises (simulated crash
+            while step1 is durably waiting on the lock)."""
+    
+            def __init__(self):
+                self.n = 0
+    
+            def __call__(self, seconds):
+                self.n += 1
+                if self.n > 1:
+                    raise RuntimeError("simulated crash while waiting for mutation lock")
+                time.sleep(seconds)
+    
+        # step0 (write a) is independent; step1 (write b) contends on a foreign
+        # holder, enters the durable FIFO queue, then the sleeper crashes the run.
+        holder = SQLiteStorage(db)
+        holder_lock = holder.acquire(FS, canonical_resource(FS, "b.txt"),
+                                     "filesystem.write", "write", "proc-holder",
+                                     3600.0, now=None)
+        planner = TwoStepPlanner([
+            ("write a", "filesystem.write", "write", "filesystem:write",
+             {"path": "a.txt", "content": "x", "overwrite": True},
+             VerificationPolicy("write_verified")),
+            ("write b", "filesystem.write", "write", "filesystem:write",
+             {"path": "b.txt", "content": "y", "overwrite": True},
+             VerificationPolicy("write_verified")),
+        ])
+        write_cap = SlowWriteCapability(sb, sleep=0.05)
+        engine, gm, storage, _ = _engine(db, sb, planner, write_cap=write_cap,
+                                         max_concurrency=2, sleeper=CrashSleeper(),
+                                         approve_required=False)
+        engine.lock_wait_max_seconds = 30.0
+        engine.lock_wait_backoff_base = 0.01
+        engine.lock_wait_backoff_max = 0.02
+        gid = engine.submit_goal("write a and b").id
+        with pytest.raises(RuntimeError, match="simulated crash"):
+            engine.run_goal(gid)
+        # durable per-step state: step0 SUCCEEDED (its mutation happened exactly
+        # once), step1 still PENDING with bounded lock_wait metadata
+        task = gm.task_history(gid)[-1]
+        assert task.steps[0].status == StepStatus.SUCCEEDED
+        assert task.steps[1].status == StepStatus.PENDING
+>       assert task.lock_wait is not None and task.lock_wait["resource"] == "b.txt"
+E       AssertionError: assert (None is not None)
+E        +  where None = Task(id='task_6264fe5f8d5f', goal_id='goal_379f110f4b9c', description='write a and b', status=<TaskStatus.RUNNING: 'ru...=None, created_at='2026-12-06T10:12:11.578965+00:00', updated_at='2026-12-06T10:12:11.713350+00:00', completed_at=None).lock_wait
+
+tests/test_concurrency_model.py:722: AssertionError
+_______ test_irreversible_action_holds_a_mutation_lock_while_it_mutates ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_irreversible_action_holds0')
+
+    def test_irreversible_action_holds_a_mutation_lock_while_it_mutates(tmp_path):
+        """The baseline measurement this reverses: `irreversible` mutated the world
+        with zero lock rows and zero lock events."""
+        sb = _sandbox(tmp_path)
+>       engine, gm, storage, cap = _engine(tmp_path / "p0.db", sb,
+                                           side_effects="irreversible")
+
+tests/test_irreversible_mutation_locking.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+____________ test_irreversible_emits_the_mutation_event_vocabulary _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_irreversible_emits_the_mu0')
+
+    def test_irreversible_emits_the_mutation_event_vocabulary(tmp_path):
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, _ = _engine(tmp_path / "p0b.db", sb,
+                                        side_effects="irreversible")
+
+tests/test_irreversible_mutation_locking.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+__________ test_lock_acquired_exactly_when_is_mutating_says_so[none] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_lock_acquired_exactly_whe0')
+side_effects = 'none'
+
+    @pytest.mark.parametrize("side_effects", TAXONOMY)
+    def test_lock_acquired_exactly_when_is_mutating_says_so(tmp_path, side_effects):
+        """The engine's coordination decision and `registry.is_mutating()` are now
+        the SAME decision. Read-only classifications must still take no lock."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / f"tax-{side_effects}.db", sb,
+                                          side_effects=side_effects)
+
+tests/test_irreversible_mutation_locking.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+________ test_lock_acquired_exactly_when_is_mutating_says_so[read_only] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_lock_acquired_exactly_whe1')
+side_effects = 'read_only'
+
+    @pytest.mark.parametrize("side_effects", TAXONOMY)
+    def test_lock_acquired_exactly_when_is_mutating_says_so(tmp_path, side_effects):
+        """The engine's coordination decision and `registry.is_mutating()` are now
+        the SAME decision. Read-only classifications must still take no lock."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / f"tax-{side_effects}.db", sb,
+                                          side_effects=side_effects)
+
+tests/test_irreversible_mutation_locking.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+________ test_lock_acquired_exactly_when_is_mutating_says_so[mutating] _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_lock_acquired_exactly_whe2')
+side_effects = 'mutating'
+
+    @pytest.mark.parametrize("side_effects", TAXONOMY)
+    def test_lock_acquired_exactly_when_is_mutating_says_so(tmp_path, side_effects):
+        """The engine's coordination decision and `registry.is_mutating()` are now
+        the SAME decision. Read-only classifications must still take no lock."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / f"tax-{side_effects}.db", sb,
+                                          side_effects=side_effects)
+
+tests/test_irreversible_mutation_locking.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+______ test_lock_acquired_exactly_when_is_mutating_says_so[irreversible] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_lock_acquired_exactly_whe3')
+side_effects = 'irreversible'
+
+    @pytest.mark.parametrize("side_effects", TAXONOMY)
+    def test_lock_acquired_exactly_when_is_mutating_says_so(tmp_path, side_effects):
+        """The engine's coordination decision and `registry.is_mutating()` are now
+        the SAME decision. Read-only classifications must still take no lock."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / f"tax-{side_effects}.db", sb,
+                                          side_effects=side_effects)
+
+tests/test_irreversible_mutation_locking.py:268: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+_______ test_irreversible_contends_with_a_held_lock_on_the_same_resource _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_irreversible_contends_wit0')
+
+    def test_irreversible_contends_with_a_held_lock_on_the_same_resource(tmp_path):
+        """Same canonical resource => same lock, regardless of which of the two
+        mutating classifications each side declares. Waiting disabled so contention
+        is immediate and durable (ADR-021 semantics)."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / "contend.db", sb,
+                                          side_effects="irreversible",
+                                          lock_wait_max_seconds=0.0)
+
+tests/test_irreversible_mutation_locking.py:300: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+______ test_irreversible_waits_then_times_out_durably_when_a_lock_is_held ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_irreversible_waits_then_t0')
+
+    def test_irreversible_waits_then_times_out_durably_when_a_lock_is_held(tmp_path):
+        """With bounded waiting configured (ADR-022), an irreversible action joins
+        the wait path instead of bypassing it: it must NOT execute while the lock is
+        held, and deadline expiry must be a durable, explainable failure."""
+        sb = _sandbox(tmp_path)
+>       engine, _, storage, cap = _engine(tmp_path / "wait.db", sb,
+                                          side_effects="irreversible",
+                                          lock_wait_max_seconds=0.2)
+
+tests/test_irreversible_mutation_locking.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+______ test_dispatch_gate_treats_two_irreversible_steps_as_same_resource _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_dispatch_gate_treats_two_0')
+
+    def test_dispatch_gate_treats_two_irreversible_steps_as_same_resource(tmp_path):
+        """`engine.py:3422` — the ADR-024/025 same-resource collision gate. Two
+        irreversible steps on one canonical resource must not both be dispatched in
+        a round when waiting is disabled."""
+        sb = _sandbox(tmp_path)
+>       engine, gm, storage, _ = _engine(tmp_path / "gate.db", sb,
+                                         paths=["marker.txt", "marker.txt"],
+                                         side_effects="irreversible",
+                                         lock_wait_max_seconds=0.0)
+
+tests/test_irreversible_mutation_locking.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_irreversible_mutation_locking.py:176: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:531: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:514: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='touch', description='Write a marker file (classification under test is declared, not observed).', req...}, security_relevant_params=[], resources=[ResourceRole(role='path', kind='filesystem:path')], trusted_verification=())
+capability = 'filesystem.touch'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+            raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+        if (getattr(spec, "retry_safe_declared", False) and spec.retry_safe
+                and getattr(spec, "idempotent_declared", False)
+                and not spec.idempotent):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe=True together with "
+                f"idempotent=False; a retry re-dispatches the same invocation, "
+                f"so an action that is not idempotent cannot be retry-safe "
+                f"(Round 5 / Fresh-11)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.touch' action 'touch' declares retry_safe=True together with idempotent=False; a retry re-dispatches the same invocation, so an action that is not idempotent cannot be retry-safe (Round 5 / Fresh-11).
+
+arion/capabilities/registry.py:405: ActionDeclarationError
+=========================== short test summary info ============================
+FAILED tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_minimal_actionspec_defaults_are_fail_closed
+FAILED tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_retry_safe_mutation_without_idempotence_is_refused
+FAILED tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_reversible_false_on_effect_free_action_is_refused
+FAILED tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_string_retry_safe_false_causes_retry_of_mutation
+FAILED tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+FAILED tests/test_irreversible_mutation_locking.py::test_irreversible_action_holds_a_mutation_lock_while_it_mutates
+FAILED tests/test_irreversible_mutation_locking.py::test_irreversible_emits_the_mutation_event_vocabulary
+FAILED tests/test_irreversible_mutation_locking.py::test_lock_acquired_exactly_when_is_mutating_says_so[none]
+FAILED tests/test_irreversible_mutation_locking.py::test_lock_acquired_exactly_when_is_mutating_says_so[read_only]
+FAILED tests/test_irreversible_mutation_locking.py::test_lock_acquired_exactly_when_is_mutating_says_so[mutating]
+FAILED tests/test_irreversible_mutation_locking.py::test_lock_acquired_exactly_when_is_mutating_says_so[irreversible]
+FAILED tests/test_irreversible_mutation_locking.py::test_irreversible_contends_with_a_held_lock_on_the_same_resource
+FAILED tests/test_irreversible_mutation_locking.py::test_irreversible_waits_then_times_out_durably_when_a_lock_is_held
+FAILED tests/test_irreversible_mutation_locking.py::test_dispatch_gate_treats_two_irreversible_steps_as_same_resource
+EXIT=1

@@ -1,0 +1,11 @@
+# Crash-window probe on the UNPATCHED candidate 5c505a4 (2026-12-06)
+# scenario: undeclared mutating action applies its effect, then os._exit(86) before any outcome is persisted
+# shows the resume path already fenced via the durable mutation.attempted event (no intent row)
+child rc 86  
+content after child: 'hello\nX\n'
+before resume: task TaskStatus.PLANNED step StepStatus.PENDING None attempts 0
+intents: []
+after resume: task TaskStatus.FAILED step StepStatus.IN_DOUBT in_doubt attempts 0 err mutation outcome in doubt: the attempt was durably recorded but no outcome was; the side effect may or may not have applied; recovery required
+content: 'hello\nX\n'
+recoveries: [(<RecoveryStatus.REQUIRED: 'required'>, 'mutation outcome in doubt: the attempt was durably recorded but no outcome was; the side effect may or may not have applied; recovery required')]
+events: ['goal.submitted', 'goal.run.claimed', 'progress.evaluated', 'goal.evaluated', 'task.created', 'task.planning', 'plan.versioned', 'plan.produced', 'checkpoint.persisted', 'task.resumed', 'step.started', 'capability.discovered', 'permission.checked', 'mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'goal.run.claimed', 'task.resumed', 'mutati

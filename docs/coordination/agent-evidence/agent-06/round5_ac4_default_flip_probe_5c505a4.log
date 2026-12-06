@@ -1,0 +1,23 @@
+...F.....s....                                                           [100%]
+=================================== FAILURES ===================================
+_________________ test_capability_metadata_available_to_engine _________________
+
+db_path = '/tmp/pytest-of-user/pytest-15/test_capability_metadata_avail0/arion.db'
+
+    def test_capability_metadata_available_to_engine(db_path):
+        cap = FlakyCapability("meta.cap", retry_safe=True)
+        engine = _engine_with_capability(db_path, cap)
+        spec = engine.registry.action_spec("meta.cap", "run")
+        assert spec is not None
+        assert spec.required_scope == "filesystem:read"
+        assert spec.risk == "low"
+        assert spec.side_effects == "read_only"
+        assert spec.reversible is True
+>       assert spec.idempotent is True
+E       AssertionError: assert False is True
+E        +  where False = ActionSpec(name='run', description='run', required_scope='filesystem:read', params={}, risk='low', side_effects='read_...None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=()).idempotent
+
+tests/test_semantics.py:131: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_semantics.py::test_capability_metadata_available_to_engine
+EXIT=1
