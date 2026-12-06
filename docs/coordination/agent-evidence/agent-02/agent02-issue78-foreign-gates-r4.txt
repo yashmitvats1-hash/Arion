@@ -1,0 +1,27 @@
+# Agent 2 evidence - manifest gates that are absent from the frozen candidate, executed against the frozen production code (Issue #78 Phase A)
+# tree=/tmp/wt-f78-indep python=3.11.2 pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>`
+# every file below was copied from the owner's branch into the disposable worktree and removed again
+
+## A06R4  ref=origin/arena/493ae8e6-arion head=3f4c711377d9baafd85168ccdae8bb055b924346 committed=2026-12-05T11:00:24+00:00
+### manifest node ids: exit=4 elapsed=0.3s :: 1 error in 0.06s
+    ERROR        ::tests.test_round4_reliability_regressions  :: collection failure
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_verification_schema_rejects_bool_bounds_and_blank_keys
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_http_json_rejects_html_and_truncated_or_error_shaped_body
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_f07b_multirole_approval_retarget_rejected_and_positive_control
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_obs1_conflicting_read_observations_demote_to_unverifiable
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_vauth5_persisted_outcome_may_only_demote_and_mem1_rederives
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_goal9_postcondition_blocks_or_replans_when_external_state_unsatisfied
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_sg01_crash_repro_attests_child_arion_tree
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_agent24_belief_write_boundary_and_prefer_supersedes_avoid
+### worktree after cleanup: CLEAN
+
+## A19F07B  ref=origin/arena/10181e62-arion head=f822a5e82f8ad4c4cc60bde8e37d0c738eeab243 committed=2026-12-06T10:02:10+00:00
+### manifest node ids: exit=1 elapsed=0.7s :: 1 failed, 3 passed in 0.49s
+    PASSED       tests.test_agent19_approval_resource_binding::test_legitimate_approval_still_executes
+    PASSED       tests.test_agent19_approval_resource_binding::test_retargeted_destination_is_not_authorised
+    FAILED       tests.test_agent19_approval_resource_binding::test_operator_sees_every_resource_role  :: AssertionError: ApprovalRequest has no `resources`: the operator cannot see which resources the approval covers
+    PASSED       tests.test_agent19_approval_resource_binding::test_retargeted_destination_outside_sandbox_still_fails_closed
+### extra node ids: exit=0 elapsed=0.3s :: 1 passed in 0.05s
+    PASSED       tests.test_capabilities_a19::test_escape_via_symlink_blocked
+### worktree after cleanup: CLEAN
+

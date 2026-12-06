@@ -1,0 +1,51 @@
+# Agent 2 evidence - nodes of the candidate's four gate files that Agent 27's manifest does not name
+# frozen SHA 5c505a413de867d485a53ad8d66da5bd097cb9c2; source: JUnit XML of the full suite on that SHA
+# gate-file nodes: 87; named by the manifest: 40; not named: 47
+
+PASSED       tests.test_issue18_audit_regressions::test_audit_control_default_policy_still_denies_writes
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_deep_nesting]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_extra_param]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_forbidden_authority_field]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_omitted_resource]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_oversized_param]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_cyclic]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_finite]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_mapping]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_string_key]
+PASSED       tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_oversize]
+SKIPPED      tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]
+PASSED       tests.test_round21_outcome_truth::test_c01_all_required_steps_skipped_memory_off
+PASSED       tests.test_round21_outcome_truth::test_c02_some_required_steps_skipped_blocks[False]
+PASSED       tests.test_round21_outcome_truth::test_c04_authorization_denied_is_not_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c04_authorization_denied_is_not_success[True]
+PASSED       tests.test_round21_outcome_truth::test_c05_capability_failure_is_not_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c05_capability_failure_is_not_success[True]
+PASSED       tests.test_round21_outcome_truth::test_c06_error_status_is_not_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c06_error_status_is_not_success[True]
+PASSED       tests.test_round21_outcome_truth::test_c08_interrupted_before_execution_is_not_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c09_in_doubt_mutation_is_never_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c10_conflicting_failed_attempts_never_become_success[False]
+PASSED       tests.test_round21_outcome_truth::test_c10_conflicting_failed_attempts_never_become_success[True]
+PASSED       tests.test_round21_outcome_truth::test_c12_later_genuine_success_is_recorded_as_positive_knowledge
+PASSED       tests.test_round21_outcome_truth::test_c12_without_memory_the_corrected_world_completes
+PASSED       tests.test_round21_outcome_truth::test_every_registered_gate_has_a_strict_xfail_test
+PASSED       tests.test_round22_false_success_loop::test_c04_denial_then_replanning_never_completes[False]
+PASSED       tests.test_round22_false_success_loop::test_c04_denial_then_replanning_never_completes[True]
+PASSED       tests.test_round22_false_success_loop::test_c05_failure_then_replanning_skips_and_blocks[False]
+PASSED       tests.test_round22_false_success_loop::test_c05_failure_then_replanning_skips_and_blocks[True]
+PASSED       tests.test_round22_false_success_loop::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+PASSED       tests.test_round22_false_success_loop::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+PASSED       tests.test_round22_false_success_loop::test_c07_plan_schema_refuses_an_unknown_policy
+PASSED       tests.test_round22_false_success_loop::test_c07_unknown_verification_policy_fails_closed[False]
+PASSED       tests.test_round22_false_success_loop::test_c07_unknown_verification_policy_fails_closed[True]
+PASSED       tests.test_round22_false_success_loop::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+PASSED       tests.test_round22_false_success_loop::test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+PASSED       tests.test_round22_false_success_loop::test_c09_in_doubt_second_restart_stays_fenced[False]
+PASSED       tests.test_round22_false_success_loop::test_c10_conflicting_terminal_outcomes_are_both_retained
+PASSED       tests.test_round22_false_success_loop::test_c12_later_success_does_not_erase_the_historical_failure
+PASSED       tests.test_round22_false_success_loop::test_c13_memory_disabled_records_no_knowledge
+PASSED       tests.test_round22_false_success_loop::test_c15_multi_cycle_failure_skip_never_completes[False]
+PASSED       tests.test_round22_false_success_loop::test_c15_multi_cycle_failure_skip_never_completes[True]
+PASSED       tests.test_round22_false_success_loop::test_every_registered_gate_has_a_strict_xfail_test
+PASSED       tests.test_round22_false_success_loop::test_every_required_case_has_a_permanent_test
+PASSED       tests.test_round3_coordination_gates::test_every_registered_gate_has_a_strict_xfail_test

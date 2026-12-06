@@ -1,0 +1,76 @@
+# Agent 2 evidence (Issue #78 Phase A) - ancestry counts measured on a FULL clone
+# clone state: false (git fetch --unshallow origin was run in this session; no ref was moved)
+# date_utc: 2026-12-06T10:48:10Z
+$ git rev-parse 5c505a4^{tree}
+    5410763bd0b46dab426bc28cceed0862cefd1d25
+    exit=0
+$ git rev-parse 5c505a4:arion
+    ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+    exit=0
+$ git rev-parse 5c505a4:tests
+    bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+    exit=0
+$ git rev-parse 5c505a4^1
+    2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6
+    exit=0
+$ git rev-parse 5c505a4^2
+    8ba63203e23cff5d7526536d614249ae5067d75b
+    exit=0
+$ git merge-base 77dad38 5c505a4
+    77dad38ed05e4992a471f86c205a626e96ab81a0
+    exit=0
+$ git merge-base --is-ancestor 77dad38 5c505a4
+    exit=0
+$ git merge-base --is-ancestor d03f4b0 5c505a4
+    exit=0
+$ git merge-base --is-ancestor 5c505a4 77dad38
+    exit=0
+$ git rev-list --left-right --count 77dad38...5c505a4
+    0	61
+    exit=0
+$ git rev-list --count 77dad38..5c505a4
+    61
+    exit=0
+$ git rev-list --count --first-parent 77dad38..5c505a4
+    6
+    exit=0
+$ git rev-list --count --no-merges 77dad38..5c505a4
+    59
+    exit=0
+$ git rev-list --count --ancestry-path 77dad38..5c505a4
+    59
+    exit=0
+$ git rev-list --left-right --count d03f4b0...5c505a4
+    0	13
+    exit=0
+$ git rev-list --count d03f4b0..5c505a4
+    13
+    exit=0
+$ git rev-list --count --first-parent d03f4b0..5c505a4
+    6
+    exit=0
+$ git rev-list --count --no-merges d03f4b0..5c505a4
+    11
+    exit=0
+$ git rev-list --count --ancestry-path d03f4b0..5c505a4
+    11
+    exit=0
+$ git rev-list --count 8959ba23..5c505a4
+    5
+    exit=0
+$ git rev-list --count 5c505a4..8959ba23
+    0
+    exit=0
+$ git diff --stat 8ba6320 5c505a4
+     .../agent-06/registry-entry-2026-12-05.md          | 67 ++++++++++++++++++++++
+     1 file changed, 67 insertions(+)
+    exit=0
+$ git ls-tree -r --name-only 5c505a4 -- .github | wc -l
+    0
+    exit=0
+$ git ls-tree -r --name-only 5c505a4 -- arion/resource | wc -l
+    0
+    exit=0
+$ git diff --name-only e0905fd 5c505a4 -- arion | wc -l
+    0
+    exit=0

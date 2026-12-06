@@ -1,0 +1,22 @@
+# Agent 2 evidence (Issue #78 Phase A) - CI status of the frozen SHA and the remote refs, re-checked
+# date_utc: 2026-12-06T10:48:27Z
+$ gh api repos/yashmitvats1-hash/Arion/commits/5c505a4.../check-runs
+{"total_count":0,"check_runs":[]}
+$ gh api repos/yashmitvats1-hash/Arion/commits/5c505a4.../status
+{'state': 'pending', 'total_count': 0, 'sha': '5c505a413de867d485a53ad8d66da5bd097cb9c2'}
+$ gh run list --limit 5 (empty output = no workflow run)
+(end of gh run list)
+$ gh api repos/yashmitvats1-hash/Arion/actions/workflows
+total_count: 0
+$ git ls-remote --heads origin <refs of interest>
+b2b3b63616e858cbdfbd2cb4e73b426eceb5b4f2	refs/heads/arena/01f52669-arion
+f822a5e82f8ad4c4cc60bde8e37d0c738eeab243	refs/heads/arena/10181e62-arion
+b7445c98dcbf940a8573cad04552a8b422faa974	refs/heads/arena/6f0ef84a-arion
+bec39592bda67c0ffe0ccdee8216439d09c2ddc0	refs/heads/arena/b5b8fb28-arion
+324faaa94f30e847d2f7a89a9738e7bae404169b	refs/heads/arena/c1c7c4b5-arion
+ef484618403d5d2f3f91d178dc2c1174699d5859	refs/heads/arena/d0367177-arion
+d635a517c8ec38233027859b257fa7b59c26a0f7	refs/heads/arena/d5a28be7-arion
+d27b8c800f64206dbf319987f3ba5ae3e170c366	refs/heads/arena/e7152d99-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main

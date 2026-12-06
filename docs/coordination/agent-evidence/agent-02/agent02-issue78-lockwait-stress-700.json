@@ -1,0 +1,162 @@
+{
+  "runs": 700,
+  "cpu_hogs": 0,
+  "elapsed_s": 259.3,
+  "runs_with_no_durable_lock_wait": 2,
+  "runs_with_swallowed_persist_error": 0,
+  "runs_with_bad_resume": 0,
+  "runs_with_other_deviation": 0,
+  "details_no_lock_wait": [
+    {
+      "run": 427,
+      "raised": "simulated crash while waiting for mutation lock",
+      "task_status": "running",
+      "steps": [
+        "succeeded",
+        "pending"
+      ],
+      "lock_wait": null,
+      "persist_errors": [],
+      "trace": [
+        "in-memory lock_wait=None by=MainThread caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_task_step_is_current:5007",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-0 caller=_task_step_is_current:5007",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=2 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=3 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_lock_wait_cancelled:1296",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=_acquire_mutation_lock:1521",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+        "save rev=4 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "load rev=5 lock_wait=None by=arion-step-worker-0 caller=_run_step_worker:5147",
+        "save rev=5 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150",
+        "in-memory lock_wait=None by=MainThread caller=__init__:13"
+      ],
+      "waiter_rows_before_resume": [
+        [
+          "waiter_c284e02dfc78",
+          "queued",
+          2,
+          1,
+          "2026-12-06T10:22:58.745794+00:00"
+        ],
+        [
+          "waiter_91f6eca76132",
+          "acquired",
+          0,
+          1,
+          "2026-12-06T10:22:58.775926+00:00"
+        ]
+      ],
+      "resume": "completed",
+      "waiter_rows_after_resume": [
+        [
+          "waiter_c284e02dfc78",
+          "cancelled",
+          2,
+          1,
+          "2026-12-06T10:22:58.745794+00:00"
+        ],
+        [
+          "waiter_91f6eca76132",
+          "acquired",
+          0,
+          1,
+          "2026-12-06T10:22:58.775926+00:00"
+        ]
+      ],
+      "attempts": 2
+    },
+    {
+      "run": 665,
+      "raised": "simulated crash while waiting for mutation lock",
+      "task_status": "running",
+      "steps": [
+        "succeeded",
+        "pending"
+      ],
+      "lock_wait": null,
+      "persist_errors": [],
+      "trace": [
+        "in-memory lock_wait=None by=MainThread caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_task_step_is_current:5007",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-0 caller=_task_step_is_current:5007",
+        "in-memory lock_wait=None by=arion-step-worker-1 caller=__init__:13",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=2 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=3 lock_wait=set by=arion-step-worker-0 caller=_lock_wait_cancelled:1296",
+        "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=3 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=_acquire_mutation_lock:1521",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+        "save rev=4 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "in-memory lock_wait=None by=arion-step-worker-0 caller=__init__:13",
+        "load rev=5 lock_wait=None by=arion-step-worker-0 caller=_run_step_worker:5147",
+        "save rev=5 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150",
+        "in-memory lock_wait=None by=MainThread caller=__init__:13"
+      ],
+      "waiter_rows_before_resume": [
+        [
+          "waiter_fb7a78e7b68a",
+          "queued",
+          2,
+          1,
+          "2026-12-06T10:24:54.782741+00:00"
+        ],
+        [
+          "waiter_cef3d66408e6",
+          "acquired",
+          0,
+          1,
+          "2026-12-06T10:24:54.806140+00:00"
+        ]
+      ],
+      "resume": "completed",
+      "waiter_rows_after_resume": [
+        [
+          "waiter_fb7a78e7b68a",
+          "cancelled",
+          2,
+          1,
+          "2026-12-06T10:24:54.782741+00:00"
+        ],
+        [
+          "waiter_cef3d66408e6",
+          "acquired",
+          0,
+          1,
+          "2026-12-06T10:24:54.806140+00:00"
+        ]
+      ],
+      "attempts": 2
+    }
+  ],
+  "control_trace_last_saves": [
+    "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+    "save rev=2 lock_wait=set steps=['running', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+    "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+    "save rev=3 lock_wait=set steps=['running', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+    "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+    "save rev=4 lock_wait=set steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+    "load rev=5 lock_wait=set by=arion-step-worker-0 caller=_run_step_worker:5147",
+    "save rev=5 lock_wait=set steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150"
+  ],
+  "details_persist_error": [],
+  "details_bad_resume": [],
+  "details_other": []
+}

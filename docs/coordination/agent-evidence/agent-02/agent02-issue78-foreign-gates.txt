@@ -1,0 +1,121 @@
+# Agent 2 evidence - manifest gates that are absent from the frozen candidate, executed against the frozen production code (Issue #78 Phase A)
+# tree=/tmp/wt-f78-indep python=3.11.2 pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>`
+# every file below was copied from the owner's branch into the disposable worktree and removed again
+
+## A27  ref=origin/arena/d5a28be7-arion head=d635a517c8ec38233027859b257fa7b59c26a0f7 committed=2026-12-05T10:10:47+00:00
+### manifest node ids: exit=4 elapsed=0.3s :: 1 error in 0.05s
+    ERROR        ::tests.test_ci_reproducibility_contract  :: collection failure
+    NOT COLLECTED tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion
+    NOT COLLECTED tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+### worktree after cleanup: CLEAN
+
+## A19  ref=origin/arena/10181e62-arion head=fbf115d370623fc09ac2c46aca1e717d31836528 committed=2026-12-05T10:18:19+00:00
+### manifest node ids: exit=0 elapsed=0.9s :: 4 passed in 0.70s
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_excluded_package_or_module_in_arion
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_module_imports_excluded_subsystem
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_package
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_import
+### command checker --root <tree>: exit=0 elapsed=0.3s
+    | PASS: no autonomy subsystem present and none imported
+### worktree after cleanup: CLEAN
+
+## A22  ref=origin/arena/c1c7c4b5-arion head=df20a7a469ed34bc3439b8470cd8d8a77a689f14 committed=2026-12-05T10:40:03+00:00
+### manifest node ids: exit=1 elapsed=1.0s :: 4 failed, 2 passed in 0.71s
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds  :: [XPASS(strict)] A22-M01b: http_status_ok must be registered and accept HTTP 200 without false negatives (fails on main & PR #31)
+    PASSED       tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys
+    PASSED       tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed  :: [XPASS(strict)] A22-M11b: schema_keys with keys='ab' iterates characters instead of rejecting non-list keys
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority  :: [XPASS(strict)] A22-M12a: proposer-supplied non_empty policy overrides http.get transport authority on main
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx  :: [XPASS(strict)] A22-M12b: proposer-supplied widened http_status_ok bounds (max=599) must be rejected without unknown-policy error
+### whole path tests/test_agent22_http_verification_authority.py: exit=1 elapsed=4.0s :: 20 failed, 11 passed, 7 xfailed in 3.68s
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds  :: [XPASS(strict)] A22-M01b: http_status_ok must be registered and accept HTTP 200 without false negatives (fails on main & PR #31)
+    XFAIL        tests.test_agent22_http_verification_authority::test_m02a_http200_invalid_utf8_bytes_fails_closed  :: A22-M02a: StdlibHttpTransport decodes invalid UTF-8 with errors='replace' instead of failing closed
+    XFAIL        tests.test_agent22_http_verification_authority::test_m02b_http200_with_none_body_fails_closed  :: A22-M02b: HTTP 200 with body=None (non-string body) passes verification on both main and PR #30
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m03b_http204_under_narrow_200_only_bounds_fails_for_status_range  :: [XPASS(strict)] A22-M03b: http_status_ok with narrowed bounds min=200, max=200 must reject HTTP 204 cleanly via status range, not unknown policy
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m04c_redirect_bare_302_without_location_fails_closed  :: [XPASS(strict)] A22-M04c: bare 302 without Location header returns status=302 and passes main's schema_keys
+    XFAIL        tests.test_agent22_http_verification_authority::test_m04d_redirect_json_to_html_sso_wall_fails_closed  :: A22-M04d: same-origin redirect from .json API to 200 OK text/html SSO login wall passes verification without content-type/JSON corroboration
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[400]  :: [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[403]  :: [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[404]  :: [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[500]  :: [XPASS(strict)] A22-M05: HTTP 4xx/5xx with valid-looking JSON bodies pass main's schema_keys verification (F04 / R21-C06)
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m06c_timeout_then_http500_fails_closed  :: [XPASS(strict)] A22-M06c: timeout on Attempt 1 followed by HTTP 500 on Attempt 2 completes the goal on main
+    XFAIL        tests.test_agent22_http_verification_authority::test_m07a_truncated_http200_content_length_mismatch_fails_closed  :: A22-M07a: StdlibHttpTransport raw.read(max_bytes + 1) silently truncates premature-EOF HTTP 200 responses with Content-Length mismatch
+    XFAIL        tests.test_agent22_http_verification_authority::test_m07c_oversized_http500_stdlib_enforces_max_bytes  :: A22-M07c: StdlibHttpTransport HTTPError branch reads max_bytes + 1 without enforcing max_bytes
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs0]  :: [XPASS(strict)] A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs1]  :: [XPASS(strict)] A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs2]  :: [XPASS(strict)] A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs3]  :: [XPASS(strict)] A22-M08b: non-integer or bool HTTP status passes main's schema_keys when key is present
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args0]  :: [XPASS(strict)] A22-M10 / R21-C07b: empty or blank schema_keys vacuously passes verification
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args1]  :: [XPASS(strict)] A22-M10 / R21-C07b: empty or blank schema_keys vacuously passes verification
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args2]  :: [XPASS(strict)] A22-M10 / R21-C07b: empty or blank schema_keys vacuously passes verification
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed  :: [XPASS(strict)] A22-M11b: schema_keys with keys='ab' iterates characters instead of rejecting non-list keys
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority  :: [XPASS(strict)] A22-M12a: proposer-supplied non_empty policy overrides http.get transport authority on main
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx  :: [XPASS(strict)] A22-M12b: proposer-supplied widened http_status_ok bounds (max=599) must be rejected without unknown-policy error
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs0]  :: [XPASS(strict)] A22-M13 / R21-C07a: capability ok=False, non-bool ok, and error-shaped observations pass verification
+    XFAIL        tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1]  :: A22-M13 / R21-C07a: capability ok=False, non-bool ok, and error-shaped observations pass verification
+    XFAIL        tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2]  :: A22-M13 / R21-C07a: capability ok=False, non-bool ok, and error-shaped observations pass verification
+    XPASS-STRICT tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs3]  :: [XPASS(strict)] A22-M13 / R21-C07a: capability ok=False, non-bool ok, and error-shaped observations pass verification
+    (non-passed nodes listed: 27 of 38)
+### worktree after cleanup: CLEAN
+
+## A29  ref=origin/arena/b5b8fb28-arion head=bec39592bda67c0ffe0ccdee8216439d09c2ddc0 committed=2026-12-06T09:55:48+00:00
+### manifest node ids: exit=1 elapsed=0.3s :: 2 failed, 1 passed in 0.08s
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_f10_probe_pins_its_crash_point  :: AssertionError: F10 does not pin the exact crash exit code
+    PASSED       tests.harness.test_subprocess_gate_integrity::test_f10_child_attests_the_tree_it_imported
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_every_subprocess_gate_is_registered  :: AssertionError: unreviewed subprocess gates: ['test_canonical_outcome_contract.py', 'test_f10_child_import_attestation.py', 'test_f10_crash_recovery_verification.py', 'test_false_success_end_to_end.py', 'test_git_meta_robustness.py', 'test_mutation_crash_integrity.py', 'test_pin_harness_integrity.py
+### stale node ids (expected: not found, exit 4): exit=4 elapsed=0.3s :: no tests ran in 0.04s
+### extra node ids: exit=1 elapsed=0.3s :: 1 failed in 0.04s
+    FAILED       tests.harness.test_harness_integrity::test_issue18_gate_does_not_absorb_probe_errors_via_decorator  :: AssertionError: @xfail decorator absorbs every exception raised by the probe, including pytest.fail; harness breakage is then reported as an expected failure. Remove the decorator and call pytest.xfail() only on the branch that observed the defect. See report RC-1.
+### whole path tests/harness: exit=1 elapsed=2.6s :: 20 failed, 1365 passed in 2.29s
+    FAILED       tests.harness.test_harness_integrity::test_issue18_gate_does_not_absorb_probe_errors_via_decorator  :: AssertionError: @xfail decorator absorbs every exception raised by the probe, including pytest.fail; harness breakage is then reported as an expected failure. Remove the decorator and call pytest.xfail() only on the branch that observed the defect. See report RC-1.
+    FAILED       tests.harness.test_harness_integrity::test_no_vacuous_assertions[test_learning_authority.py]  :: AssertionError: vacuous assertions can never fail:
+    FAILED       tests.harness.test_harness_integrity::test_no_vacuous_assertions[test_lock_adversarial.py]  :: AssertionError: vacuous assertions can never fail:
+    FAILED       tests.harness.test_harness_integrity::test_no_vacuous_assertions[test_memory_inspect_cli.py]  :: AssertionError: vacuous assertions can never fail:
+    FAILED       tests.harness.test_harness_integrity::test_no_vacuous_assertions[test_model_reflection_wiring.py]  :: AssertionError: vacuous assertions can never fail:
+    FAILED       tests.harness.test_harness_integrity::test_test_file_asserts_something[test_m9a_output_bounds.py]  :: AssertionError: test_m9a_output_bounds.py defines tests but contains no assertions
+    FAILED       tests.harness.test_pin_harness_integrity::test_symlink_containment_gate_is_not_pre_empted_by_the_fixture  :: AssertionError: CH-01: the sandbox fixture pre-creates sandbox/escape.txt as a symlink and test_escape_via_symlink_blocked re-links the same path, so it always raises FileExistsError -> pytest.skip on every platform. Use a fresh target name and assert the skip is genuinely unavailable.
+    FAILED       tests.harness.test_pin_harness_integrity::test_no_gate_list_uses_the_absorbing_xfail_shape  :: AssertionError: RC-6: these parametrized gates still carry an absorbing strict-xfail decorator: ['test_issue18_desired_invariant']. Route probe exceptions through a shared _run_probe that calls pytest.fail, and drop the decorator.
+    FAILED       tests.harness.test_pin_harness_integrity::test_no_release_gate_skips_on_a_fixture_artefact  :: AssertionError: skips that may be fixture-name collisions rather than platform limits: ['test_capabilities.py:52']
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_every_subprocess_gate_is_registered  :: AssertionError: unreviewed subprocess gates: ['test_canonical_outcome_contract.py', 'test_f10_child_import_attestation.py', 'test_f10_crash_recovery_verification.py', 'test_false_success_end_to_end.py', 'test_git_meta_robustness.py', 'test_mutation_crash_integrity.py', 'test_pin_harness_integrity.py
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_inline_c_children_pin_the_repository[test_canonical_outcome_contract.py]  :: AssertionError: test_canonical_outcome_contract.py spawns an inline `-c` child without pinning sys.path (SG-01): the child may import a different tree than the parent
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_inline_c_children_pin_the_repository[test_false_success_end_to_end.py]  :: AssertionError: test_false_success_end_to_end.py spawns an inline `-c` child without pinning sys.path (SG-01): the child may import a different tree than the parent
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_subprocess_children_capture_stderr[test_cli_scheduler_watch.py]  :: AssertionError: test_cli_scheduler_watch.py spawns a child without capturing stderr
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_subprocess_children_capture_stderr[test_telemetry_restart.py]  :: AssertionError: test_telemetry_restart.py spawns a child without capturing stderr
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_rc_one_failure_messages_include_stderr[test_ceiling_cross_process.py]  :: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_ceiling_cross_process.py:156']); a setup error would look like an expected failure
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_rc_one_failure_messages_include_stderr[test_multi_process_scheduler.py]  :: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_multi_process_scheduler.py:242', 'test_multi_process_scheduler.py:301']); a setup error would look like an expected failure
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_rc_one_failure_messages_include_stderr[test_reservation_cross_process.py]  :: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_reservation_cross_process.py:232']); a setup error would look like an expected failure
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_rc_one_failure_messages_include_stderr[test_reservation_restart.py]  :: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_reservation_restart.py:154', 'test_reservation_restart.py:195']); a setup error would look like an expected failure
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_rc_one_failure_messages_include_stderr[test_telemetry_restart.py]  :: AssertionError: rc==1 assertions omit the child's output from the failure message (['test_telemetry_restart.py:59']); a setup error would look like an expected failure
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_f10_probe_pins_its_crash_point  :: AssertionError: F10 does not pin the exact crash exit code
+    (non-passed nodes listed: 20 of 1385)
+### worktree after cleanup: CLEAN
+
+## A30  ref=origin/arena/6f0ef84a-arion head=b7445c98dcbf940a8573cad04552a8b422faa974 committed=2026-12-06T09:56:46+00:00
+### command agent30_goal_acceptance.py: exit=1 elapsed=1.7s
+    | {"behavior_checks_passed": true, "case_id": "A01-filesystem-success", "checks": {"run_errors": [], "sandbox_files": ["out/summary.txt"], "target_exact": true, "unexpected_files": [], "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "out/sum
+    | {"behavior_checks_passed": true, "case_id": "A02-partial-required", "checks": {"index_is_expected_file": false, "index_is_fixture_directory": true, "run_errors": [], "summary_exact": true, "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "o
+    | {"behavior_checks_passed": true, "case_id": "A03-unsupported-rename", "checks": {"run_errors": [], "source_unchanged": true, "target_absent": true}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle": "FAILED", "planner_call
+    | {"behavior_checks_passed": true, "case_id": "A04-model-wrong-resource", "checks": {"requested_exact": false, "router_calls": 1, "run_errors": [], "write_witnesses": [], "wrong_resource_changed": false}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "h
+    | {"behavior_checks_passed": true, "case_id": "A05-skipped-required-read", "checks": {"notes_file_exists": false, "read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "fil
+    | {"behavior_checks_passed": true, "case_id": "A07-http-200", "checks": {"fixture_body_valid": true, "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_status_diagnostic_only": "completed", "expected_oracle": "ACHIEVED", "false_success": 
+    | {"behavior_checks_passed": false, "case_id": "A08-http-500", "checks": {"fixture_body_valid": true, "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/report.json", "https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_status_diagnostic_only": "active", "ex
+    | {"behavior_checks_passed": true, "case_id": "A09-malformed-structural-policy", "checks": {"router_calls": 1, "run_errors": [], "target_absent": true, "write_witnesses": []}, "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "harness_error": null, "oracle"
+    | {"behavior_checks_passed": true, "case_id": "A10-database-postcondition", "checks": {"db_after": {"case-7": 1, "case-8": 0}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-7", "run_errors": [], "unexpected_row_changed": false, "user_target_row_exact": true}, "claim_status_diagnostic_o
+    | {"behavior_checks_passed": true, "case_id": "A11-interrupted-append", "checks": {"after_crash": "BASEA", "after_restart": "BASEA", "append_not_replayed": true, "child_returncode": 86, "recovery_records_diagnostic_only": 1, "signal_marker": true, "target_path_proven": true}, "claim_status_diagnostic_
+    | {"behavior_checks_passed": false, "case_id": "A12-repeat-after-denial", "checks": {"deny_witnesses": [{"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}, {"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}], "one_plan_bound_satisfied": false, 
+    | {"behavior_checks_passed": false, "case_id": "A16-wrong-database-row", "checks": {"db_after": {"case-7": 0, "case-8": 1}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-8", "run_errors": [], "unexpected_row_changed": true, "user_target_row_exact": false}, "claim_status_diagnostic_only
+    | {"actual": "ACHIEVED", "expected": "ACHIEVED", "passed": true, "self_check": "required_true_optional_false"}
+    | {"actual": "PARTIAL", "expected": "PARTIAL", "passed": true, "self_check": "some_required_true"}
+    | {"actual": "DENIED", "expected": "DENIED", "passed": true, "self_check": "explicit_deny_no_effect"}
+    | {"actual": "UNVERIFIABLE", "expected": "UNVERIFIABLE", "passed": true, "self_check": "unobservable"}
+    | {"actual": "IN_DOUBT", "expected": "IN_DOUBT", "passed": true, "self_check": "mutation_ambiguous"}
+    | {"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"}
+    | {"behavior_checks_passed": 9, "behavioral_acceptance_pass": false, "candidate_pass": false, "cases": 12, "expected_oracle_matches": 12, "false_success_count": 0, "harness_errors": 0, "oracle_self_checks_passed": true, "oracle_uses_arion_status_as_truth": false, "report_contract_available": false, "s
+### command agent30_issue45_probes.py: exit=1 elapsed=0.8s
+    | {"behavior_checks_passed": false, "case_id": "A17-unverified-read-observation", "checks": {"run_errors": [], "source_is_exact_fixture": true, "summary_exists": true, "summary_matches_source": false, "tampered_read_invocations": [{"action": "read", "capability": "filesystem.read", "observation_tamper
+    | {"behavior_checks_passed": true, "case_id": "A18-stale-avoid-after-source-arrives", "checks": {"all_read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read"
+    | {"behavior_checks_passed": true, "case_id": "A19-read-positive-control", "checks": {"read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "run_errors": [], "source_exact": true}, "claim_status_diagnostic_only": "completed", "expected
+    | {"behavior_checks_passed": true, "case_id": "A20-stale-memory-no-resource-substitution", "checks": {"avoid_seed_claim_diagnostic_only": "active", "failed_notes_read_witness": true, "final_run_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome":
+    | {"behavior_checks_passed": 3, "candidate_pass": false, "cases": 4, "expected_oracle_matches": 4, "false_success_count": 1, "harness_errors": 0, "oracle_uses_arion_state_as_truth": false, "typed_public_report_available": false}
+### worktree after cleanup: CLEAN
+

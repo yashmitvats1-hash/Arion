@@ -1,0 +1,23 @@
+# Agent 2 evidence - manifest gates that are absent from the frozen candidate, executed against the frozen production code (Issue #78 Phase A)
+# tree=/tmp/wt-f78-indep python=3.11.2 pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>`
+# every file below was copied from the owner's branch into the disposable worktree and removed again
+
+## A22  ref=origin/arena/c1c7c4b5-arion head=324faaa94f30e847d2f7a89a9738e7bae404169b committed=2026-12-06T10:07:33+00:00
+### manifest node ids: exit=0 elapsed=0.9s :: 6 passed in 0.68s
+    PASSED       tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds
+    PASSED       tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys
+    PASSED       tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+    PASSED       tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority
+    PASSED       tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+### whole path tests/test_agent22_http_verification_authority.py: exit=1 elapsed=3.9s :: 7 failed, 31 passed in 3.66s
+    FAILED       tests.test_agent22_http_verification_authority::test_m02a_http200_invalid_utf8_bytes_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m02b_http200_with_none_body_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m04d_redirect_json_to_html_sso_wall_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m07a_truncated_http200_content_length_mismatch_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m07c_oversized_http500_stdlib_enforces_max_bytes  :: Failed: DID NOT RAISE CapabilityError
+    FAILED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1]  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2]  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    (non-passed nodes listed: 7 of 38)
+### worktree after cleanup: CLEAN
+

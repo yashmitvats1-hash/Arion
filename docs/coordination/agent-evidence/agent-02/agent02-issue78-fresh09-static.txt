@@ -1,0 +1,20 @@
+# Agent 2 evidence (Issue #78 Phase A) - Fresh-09 documentation claims re-checked statically at the frozen SHA
+# date_utc: 2026-12-06T10:48:29Z  tree=/tmp/wt-frozen (detached worktree at 5c505a413de867d485a53ad8d66da5bd097cb9c2)
+$ git cat-file -t 6d8e477
+fatal: Not a valid object name 6d8e477
+$ git cat-file -t 7f3fd7f
+fatal: Not a valid object name 7f3fd7f
+$ sed -n 1704p docs/architecture.md
+- **Suite:** 2042 collected, 2040 passed, 2 skipped, 0 failed, exit 0. The 16
+$ sed -n 145p docs/architecture.md
+- `docs/adr/ADR-001..018` — approved architecture decisions.
+$ ls docs/adr | wc -l
+64
+$ grep -n "arion goal rollback" docs/adr/ADR-053-latest-plan-coordination-authority.md
+27:`GoalManager.readopt_plan` (the documented `arion goal rollback` funnel, ADR-016)
+$ grep -n "arion approvals resolve" docs/adr/058-m6a-authenticated-approval-api.md
+8:Arion operates with a strict default-deny posture for high-risk actions (e.g., `filesystem.write`). If a plan requires a write, it enters a `PENDING` state in the durable queue (`ApprovalStore`). Cu
+$ grep -n "docs/design.md" docs/adr/ADR-016-durable-goal-management.md
+229:  approves each step; the task hits a RACE (docs/design.md turned binary) and
+$ git log --all --oneline -- docs/design.md | wc -l
+0

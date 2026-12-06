@@ -1,0 +1,60 @@
+# Agent 2 evidence - Fresh-07 environment dependence, reproduced on the frozen SHA (Issue #78 Phase A)
+# export=/tmp/f78/cand venv=/tmp/f78/venv-f07 python=Python 3.11.2 pytest=pytest 9.2.0
+# target=tests/test_f10_child_import_attestation.py
+# command in both modes: (cd /tmp/f78/cand && env -u PYTHONPATH /tmp/f78/venv-f07/bin/python -m pytest -q -o addopts= -p no:cacheprovider -rA tests/test_f10_child_import_attestation.py)
+
+## mode A - clean (arion not installed)
+parent arion.__file__ = /tmp/f78/cand/arion/__init__.py
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_issue18_gate
+PASSED tests/test_f10_child_import_attestation.py::test_f10_import_failure_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_that_misses_the_crash_point_fails_the_probe
+7 passed in 1.50s
+exit_code_A=0
+
+## install step
+pip_exit=0
+
+## mode B - editable install of the same export
+parent arion.__file__ = /tmp/f78/cand/arion/__init__.py
+child  arion.__file__ = /tmp/f78/cand/arion/__init__.py
+..F....                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_f10_standalone_script_that_cannot_import_fails_loudly __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-72/test_f10_standalone_script_tha0')
+
+    def test_f10_standalone_script_that_cannot_import_fails_loudly(tmp_path):
+        """A standalone run that cannot import the candidate must not print a verdict."""
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        out = subprocess.run(
+            [sys.executable, str(REPO / "scripts" / "audit_issue18_repro.py"),
+             "--case", "crash_append_duplicate"],
+            capture_output=True, text=True, timeout=180, cwd=str(tmp_path), env=env,
+        )
+        assert out.returncode != 0
+>       assert "reproduced" not in out.stdout
+E       assert 'reproduced' not in '{"after_cra... "failed"}\n'
+E         
+E         'reproduced' is contained here:
+E           rds": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+E         ?           ++++++++++
+
+tests/test_f10_child_import_attestation.py:89: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_issue18_gate
+PASSED tests/test_f10_child_import_attestation.py::test_f10_import_failure_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_that_misses_the_crash_point_fails_the_probe
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+1 failed, 6 passed in 1.83s
+exit_code_B=1

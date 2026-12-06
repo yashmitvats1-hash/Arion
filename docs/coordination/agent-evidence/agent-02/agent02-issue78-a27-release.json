@@ -1,0 +1,146 @@
+{
+  "allowed_skips": [
+    {
+      "kind": "skip",
+      "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.",
+      "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path"
+    }
+  ],
+  "branch": "HEAD",
+  "commit_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "empty_param_sets": [
+    "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]"
+  ],
+  "error_entries": [],
+  "errors": 0,
+  "failed": 0,
+  "failures": [],
+  "manifest_summary": {
+    "all_required_passed": false,
+    "manifest_path": "a27/gate-manifest.json",
+    "missing": [
+      {
+        "gate_id": "A27-AUTONOMY-EXCL",
+        "junit_id": "tests.test_ci_reproducibility_contract::test_autonomy_excluded_subsystems_absent_from_arion",
+        "status": "present_on_pr38"
+      },
+      {
+        "gate_id": "A27-SYMLINK-ACTIVE",
+        "junit_id": "tests.test_ci_reproducibility_contract::test_filesystem_read_symlink_escape_actively_blocked",
+        "status": "present_on_pr38"
+      },
+      {
+        "gate_id": "A19-AUTONOMY-PKG",
+        "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_excluded_package_or_module_in_arion",
+        "status": "pending_port_from_pr58"
+      },
+      {
+        "gate_id": "A19-AUTONOMY-IMP",
+        "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_module_imports_excluded_subsystem",
+        "status": "pending_port_from_pr58"
+      },
+      {
+        "gate_id": "A19-AUTONOMY-PLANTED-PKG",
+        "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_package",
+        "status": "pending_port_from_pr58"
+      },
+      {
+        "gate_id": "A19-AUTONOMY-PLANTED-IMP",
+        "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_import",
+        "status": "pending_port_from_pr58"
+      },
+      {
+        "gate_id": "A22-M01B-HTTP200",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A22-M08A-MISSING-STATUS",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A22-M09-UNKNOWN-POLICY",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A22-M11B-SCHEMA-NON-LIST",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A22-M12A-NO-OVERRIDE",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A22-M12B-NO-WIDEN-5XX",
+        "junit_id": "tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx",
+        "status": "pending_port_from_pr57"
+      },
+      {
+        "gate_id": "A29-SG-F10-CRASH-PIN",
+        "junit_id": "tests.harness.test_subprocess_gate_integrity::test_f10_probe_pins_its_crash_point",
+        "status": "pending_port_from_pr59"
+      },
+      {
+        "gate_id": "A29-SG-F10-CHILD-ATTEST",
+        "junit_id": "tests.harness.test_subprocess_gate_integrity::test_f10_child_attests_the_tree_it_imported",
+        "status": "pending_port_from_pr59"
+      },
+      {
+        "gate_id": "A29-SG-REGISTERED",
+        "junit_id": "tests.harness.test_subprocess_gate_integrity::test_every_subprocess_gate_is_registered",
+        "status": "pending_port_from_pr59"
+      },
+      {
+        "gate_id": "A29-SG-ISSUE18-ERRORS",
+        "junit_id": "tests.harness.test_harness_integrity::test_issue18_gate_reports_probe_errors_explicitly",
+        "status": "pending_port_from_pr59"
+      }
+    ],
+    "missing_count": 16,
+    "not_passed": [],
+    "not_passed_count": 0,
+    "passed_count": 40,
+    "pending_node_id": [
+      {
+        "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+        "note": "Issue #61 tasks Agent 19 with authoring adversarial F07b dest=A->dest=B retargeting test; intentionally fails release gate until exact node ID exists and passes.",
+        "status": "pending_authoring_by_agent19"
+      },
+      {
+        "gate_id": "A30-GOAL-ACCEPTANCE",
+        "note": "Standalone probe script (not test_*.py / def test_*); wrap in pytest test_*.py module when porting so JUnit captures exact node IDs.",
+        "status": "pending_pytest_wrapper_from_pr52"
+      },
+      {
+        "gate_id": "A30-ISSUE45-PROBES",
+        "note": "Standalone probe script (not test_*.py / def test_*); wrap in pytest test_*.py module when porting so JUnit captures exact node IDs.",
+        "status": "pending_pytest_wrapper_from_pr52"
+      }
+    ],
+    "pending_node_id_count": 3,
+    "required_count": 59
+  },
+  "passed": 2794,
+  "python_version": "3.11.2",
+  "release_ready": false,
+  "skipped": 3,
+  "total": 2797,
+  "unexpected_skips": [
+    {
+      "kind": "skip",
+      "message": "symlinks not supported on this platform",
+      "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked"
+    },
+    {
+      "kind": "skip",
+      "message": "got empty parameter set for (probe, finding, invariant)",
+      "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]"
+    }
+  ],
+  "xfailed": 0,
+  "xfails": []
+}

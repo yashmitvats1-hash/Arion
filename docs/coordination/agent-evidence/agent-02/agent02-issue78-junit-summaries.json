@@ -1,0 +1,199 @@
+{
+ "frozen-full (5c505a4, PYTHONPATH=/tmp/wt-frozen, clean import)": {
+  "counts": {
+   "PASSED": 2794,
+   "SKIPPED": 3
+  },
+  "non_passed": [
+   {
+    "node": "tests.smoke.test_live_provider::test_live_provider_full_path",
+    "outcome": "SKIPPED",
+    "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+   },
+   {
+    "node": "tests.test_capabilities::test_escape_via_symlink_blocked",
+    "outcome": "SKIPPED",
+    "message": "symlinks not supported on this platform"
+   },
+   {
+    "node": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+    "outcome": "SKIPPED",
+    "message": "got empty parameter set for (probe, finding, invariant)"
+   }
+  ]
+ },
+ "foreign-child-full (5c505a4 export; venv has an editable install of main's arion; PYTHONPATH removed)": {
+  "counts": {
+   "PASSED": 2794,
+   "SKIPPED": 3
+  },
+  "non_passed": [
+   {
+    "node": "tests.smoke.test_live_provider::test_live_provider_full_path",
+    "outcome": "SKIPPED",
+    "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+   },
+   {
+    "node": "tests.test_capabilities::test_escape_via_symlink_blocked",
+    "outcome": "SKIPPED",
+    "message": "symlinks not supported on this platform"
+   },
+   {
+    "node": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+    "outcome": "SKIPPED",
+    "message": "got empty parameter set for (probe, finding, invariant)"
+   }
+  ]
+ },
+ "f06-c2 (29 spawning files; children-only foreign finder on PYTHONPATH; venv with editable install of main)": {
+  "counts": {
+   "PASSED": 350,
+   "FAILED": 12
+  },
+  "non_passed": [
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'record_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'cap_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'cap_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle2_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle2_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit",
+    "outcome": "FAILED",
+    "message": "AssertionError: hard exit: child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_git_meta_robustness::test_append_to_fifo_never_blocks",
+    "outcome": "FAILED",
+    "message": "subprocess.TimeoutExpired: Command '['/home/user/Arion/.venv/bin/python', '-c', '\\nimport sys\\nsys.path.insert(0, \\'/tmp/f78/cand\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import Fi"
+   },
+   {
+    "node": "tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking",
+    "outcome": "FAILED",
+    "message": "subprocess.TimeoutExpired: Command '['/home/user/Arion/.venv/bin/python', '-c', '\\nimport os, sys\\nsys.path.insert(0, \\'/tmp/f78/cand\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append impor"
+   },
+   {
+    "node": "tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once",
+    "outcome": "FAILED",
+    "message": "AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>"
+   }
+  ]
+ },
+ "f06-c2c (29 spawning files; children-only foreign finder via .pth in site-packages; clean venv)": {
+  "counts": {
+   "PASSED": 347,
+   "FAILED": 15
+  },
+  "non_passed": [
+   {
+    "node": "tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point",
+    "outcome": "FAILED",
+    "message": "RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/f78/cand/scripts/audit_issue18_repro.py\\"
+   },
+   {
+    "node": "tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point",
+    "outcome": "FAILED",
+    "message": "IndexError: list index out of range"
+   },
+   {
+    "node": "tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe",
+    "outcome": "FAILED",
+    "message": "assert '/tmp/pytest-of-user/pytest-77/test_f10_foreign_tree_child_fa0/foreign' in 'crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recen"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'record_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'cap_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'cap_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle2_before': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+    "outcome": "FAILED",
+    "message": "AssertionError: mode 'settle2_after': child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit",
+    "outcome": "FAILED",
+    "message": "AssertionError: hard exit: child imported another tree: /tmp/f78/main-export/arion/__init__.py != /tmp/f78/cand/arion/__init__.py"
+   },
+   {
+    "node": "tests.test_git_meta_robustness::test_append_to_fifo_never_blocks",
+    "outcome": "FAILED",
+    "message": "subprocess.TimeoutExpired: Command '['/tmp/f78/venv-f06/bin/python', '-c', '\\nimport sys\\nsys.path.insert(0, \\'/tmp/f78/cand\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import Filesys"
+   },
+   {
+    "node": "tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking",
+    "outcome": "FAILED",
+    "message": "subprocess.TimeoutExpired: Command '['/tmp/f78/venv-f06/bin/python', '-c', '\\nimport os, sys\\nsys.path.insert(0, \\'/tmp/f78/cand\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import Fil"
+   },
+   {
+    "node": "tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once",
+    "outcome": "FAILED",
+    "message": "AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>"
+   }
+  ]
+ }
+}

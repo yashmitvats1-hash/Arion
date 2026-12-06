@@ -1,0 +1,631 @@
+# Agent 2 evidence - production source attribution for named gates (Issue #78 Phase A)
+# tree=/tmp/wt-frozen python=3.11.2
+# runner: agent02_issue78_gate_sources.py; per target: `python -m coverage run --context=<id> --source=arion --branch -m pytest -q -o addopts= -p no:cacheprovider <target>` with PYTHONPATH=<tree>
+# coverage is PARENT-PROCESS ONLY: a child process spawned by the node is not measured
+# 'files' lists the arion/ modules the node executed, most statements first; 'locator' is the first executed line of that module
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]
+exit=0 elapsed=0.9s outcome=1 passed arion_statements_executed=5195 arion_files_executed=73
+      753 stmts  arion/state/store.py:1
+      699 stmts  arion/orchestration/engine.py:1
+      239 stmts  arion/state/models.py:1
+      199 stmts  arion/cognition/store.py:1
+      144 stmts  arion/capabilities/registry.py:1
+      127 stmts  arion/cognition/goals.py:1
+      119 stmts  arion/memory/store.py:1
+      116 stmts  arion/bootstrap.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=5382 arion_files_executed=73
+      753 stmts  arion/state/store.py:1
+      699 stmts  arion/orchestration/engine.py:1
+      239 stmts  arion/state/models.py:1
+      199 stmts  arion/cognition/store.py:1
+      190 stmts  arion/capabilities/registry.py:1
+      132 stmts  arion/memory/models.py:1
+      127 stmts  arion/cognition/goals.py:1
+      114 stmts  arion/bootstrap.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]
+exit=0 elapsed=0.7s outcome=1 passed arion_statements_executed=7523 arion_files_executed=73
+     1413 stmts  arion/orchestration/engine.py:1
+     1038 stmts  arion/state/store.py:1
+      309 stmts  arion/cognition/store.py:1
+      305 stmts  arion/state/models.py:1
+      247 stmts  arion/memory/store.py:1
+      236 stmts  arion/cognition/goals.py:1
+      205 stmts  arion/cognition/progress.py:1
+      180 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7149 arion_files_executed=73
+     1381 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      273 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      165 stmts  arion/cognition/goals.py:1
+      165 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6822 arion_files_executed=73
+     1253 stmts  arion/orchestration/engine.py:1
+     1030 stmts  arion/state/store.py:1
+      289 stmts  arion/state/models.py:1
+      273 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      167 stmts  arion/capabilities/registry.py:1
+      144 stmts  arion/orchestration/authz.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7760 arion_files_executed=73
+     1675 stmts  arion/orchestration/engine.py:1
+     1197 stmts  arion/state/store.py:1
+      304 stmts  arion/state/models.py:1
+      303 stmts  arion/cognition/store.py:1
+      239 stmts  arion/cognition/goals.py:1
+      237 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      169 stmts  arion/cognition/progress.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6705 arion_files_executed=73
+     1400 stmts  arion/orchestration/engine.py:1
+     1109 stmts  arion/state/store.py:1
+      297 stmts  arion/state/models.py:1
+      257 stmts  arion/cognition/store.py:1
+      246 stmts  arion/cognition/goals.py:1
+      171 stmts  arion/observability/events.py:1
+      165 stmts  arion/capabilities/registry.py:1
+      158 stmts  arion/cognition/progress.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7084 arion_files_executed=73
+     1340 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      273 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      165 stmts  arion/cognition/goals.py:1
+      165 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]
+exit=0 elapsed=0.5s outcome=1 passed arion_statements_executed=3597 arion_files_executed=72
+      437 stmts  arion/state/store.py:1
+      275 stmts  arion/orchestration/engine.py:1
+      190 stmts  arion/state/models.py:1
+      112 stmts  arion/capabilities/registry.py:1
+      111 stmts  arion/notifications/models.py:1
+      109 stmts  arion/intelligence/providers/openai_compat.py:1
+      106 stmts  arion/state/scheduler_work.py:1
+      106 stmts  arion/cognition/store.py:1
+    ... 64 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=7477 arion_files_executed=73
+     1568 stmts  arion/orchestration/engine.py:1
+     1210 stmts  arion/state/store.py:1
+      300 stmts  arion/state/models.py:1
+      295 stmts  arion/cognition/store.py:1
+      260 stmts  arion/cognition/goals.py:1
+      237 stmts  arion/memory/store.py:1
+      174 stmts  arion/cognition/progress.py:1
+      171 stmts  arion/observability/events.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=4263 arion_files_executed=73
+      559 stmts  arion/state/store.py:1
+      388 stmts  arion/orchestration/engine.py:1
+      192 stmts  arion/state/models.py:1
+      186 stmts  arion/cognition/store.py:1
+      150 stmts  arion/capabilities/registry.py:1
+      114 stmts  arion/bootstrap.py:1
+      111 stmts  arion/notifications/models.py:1
+      106 stmts  arion/state/scheduler_work.py:1
+    ... 65 more files
+
+## tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6877 arion_files_executed=73
+     1326 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      271 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      170 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=5396 arion_files_executed=73
+      882 stmts  arion/orchestration/engine.py:1
+      841 stmts  arion/state/store.py:1
+      297 stmts  arion/state/models.py:1
+      216 stmts  arion/cognition/store.py:1
+      214 stmts  arion/cognition/goals.py:1
+      200 stmts  arion/cognition/progress.py:1
+      152 stmts  arion/capabilities/registry.py:1
+      116 stmts  arion/observability/events.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5408 arion_files_executed=73
+      787 stmts  arion/state/store.py:1
+      726 stmts  arion/orchestration/engine.py:1
+      284 stmts  arion/state/models.py:1
+      241 stmts  arion/memory/store.py:1
+      239 stmts  arion/cognition/store.py:1
+      155 stmts  arion/capabilities/registry.py:1
+      127 stmts  arion/cognition/goals.py:1
+      120 stmts  arion/memory/models.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6912 arion_files_executed=73
+     1302 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      300 stmts  arion/state/models.py:1
+      274 stmts  arion/cognition/store.py:1
+      242 stmts  arion/memory/store.py:1
+      170 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=5431 arion_files_executed=73
+      884 stmts  arion/orchestration/engine.py:1
+      834 stmts  arion/state/store.py:1
+      297 stmts  arion/state/models.py:1
+      233 stmts  arion/cognition/progress.py:1
+      230 stmts  arion/cognition/goals.py:1
+      216 stmts  arion/cognition/store.py:1
+      152 stmts  arion/capabilities/registry.py:1
+      111 stmts  arion/notifications/models.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7126 arion_files_executed=73
+     1334 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      276 stmts  arion/cognition/store.py:1
+      247 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5281 arion_files_executed=73
+      787 stmts  arion/state/store.py:1
+      726 stmts  arion/orchestration/engine.py:1
+      284 stmts  arion/state/models.py:1
+      218 stmts  arion/memory/store.py:1
+      215 stmts  arion/cognition/store.py:1
+      155 stmts  arion/capabilities/registry.py:1
+      127 stmts  arion/cognition/goals.py:1
+      119 stmts  arion/memory/lifecycle.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7534 arion_files_executed=73
+     1413 stmts  arion/orchestration/engine.py:1
+     1041 stmts  arion/state/store.py:1
+      309 stmts  arion/cognition/store.py:1
+      305 stmts  arion/state/models.py:1
+      247 stmts  arion/memory/store.py:1
+      236 stmts  arion/cognition/goals.py:1
+      205 stmts  arion/cognition/progress.py:1
+      180 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7585 arion_files_executed=73
+     1413 stmts  arion/orchestration/engine.py:1
+     1038 stmts  arion/state/store.py:1
+      357 stmts  arion/cognition/store.py:1
+      305 stmts  arion/state/models.py:1
+      247 stmts  arion/memory/store.py:1
+      236 stmts  arion/cognition/goals.py:1
+      205 stmts  arion/cognition/progress.py:1
+      180 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7245 arion_files_executed=73
+     1433 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      305 stmts  arion/state/models.py:1
+      274 stmts  arion/cognition/store.py:1
+      242 stmts  arion/memory/store.py:1
+      214 stmts  arion/cognition/goals.py:1
+      203 stmts  arion/cognition/progress.py:1
+      171 stmts  arion/observability/events.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7452 arion_files_executed=73
+     1428 stmts  arion/orchestration/engine.py:1
+     1070 stmts  arion/state/store.py:1
+      306 stmts  arion/state/models.py:1
+      306 stmts  arion/cognition/store.py:1
+      247 stmts  arion/memory/store.py:1
+      233 stmts  arion/cognition/goals.py:1
+      177 stmts  arion/cognition/progress.py:1
+      171 stmts  arion/observability/events.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7054 arion_files_executed=73
+     1270 stmts  arion/orchestration/engine.py:1
+     1051 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      301 stmts  arion/memory/store.py:1
+      279 stmts  arion/cognition/store.py:1
+      174 stmts  arion/capabilities/registry.py:1
+      171 stmts  arion/observability/events.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6901 arion_files_executed=73
+     1318 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      274 stmts  arion/cognition/store.py:1
+      242 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7171 arion_files_executed=73
+     1407 stmts  arion/orchestration/engine.py:1
+     1070 stmts  arion/state/store.py:1
+      304 stmts  arion/cognition/store.py:1
+      303 stmts  arion/state/models.py:1
+      242 stmts  arion/memory/store.py:1
+      233 stmts  arion/cognition/goals.py:1
+      171 stmts  arion/observability/events.py:1
+      169 stmts  arion/cognition/progress.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7419 arion_files_executed=73
+     1425 stmts  arion/orchestration/engine.py:1
+     1070 stmts  arion/state/store.py:1
+      303 stmts  arion/state/models.py:1
+      303 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      233 stmts  arion/cognition/goals.py:1
+      171 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6979 arion_files_executed=73
+     1363 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      274 stmts  arion/cognition/store.py:1
+      242 stmts  arion/memory/store.py:1
+      170 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=6918 arion_files_executed=73
+     1360 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      274 stmts  arion/cognition/store.py:1
+      242 stmts  arion/memory/store.py:1
+      170 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=5957 arion_files_executed=73
+     1210 stmts  arion/orchestration/engine.py:1
+     1036 stmts  arion/state/store.py:1
+      296 stmts  arion/state/models.py:1
+      216 stmts  arion/cognition/store.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      167 stmts  arion/observability/events.py:1
+      165 stmts  arion/cognition/goals.py:1
+      133 stmts  arion/orchestration/authz.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]
+exit=0 elapsed=0.7s outcome=1 passed arion_statements_executed=6508 arion_files_executed=73
+     1143 stmts  arion/orchestration/engine.py:1
+      962 stmts  arion/state/store.py:1
+      290 stmts  arion/state/models.py:1
+      242 stmts  arion/cognition/store.py:1
+      232 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      169 stmts  arion/capabilities/registry.py:1
+      144 stmts  arion/orchestration/authz.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5797 arion_files_executed=73
+      828 stmts  arion/state/store.py:1
+      784 stmts  arion/orchestration/engine.py:1
+      297 stmts  arion/state/models.py:1
+      238 stmts  arion/cognition/store.py:1
+      232 stmts  arion/memory/store.py:1
+      173 stmts  arion/cognition/goals.py:1
+      153 stmts  arion/capabilities/registry.py:1
+      150 stmts  arion/cognition/progress.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7134 arion_files_executed=73
+     1409 stmts  arion/orchestration/engine.py:1
+     1070 stmts  arion/state/store.py:1
+      303 stmts  arion/state/models.py:1
+      301 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      233 stmts  arion/cognition/goals.py:1
+      170 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=4505 arion_files_executed=73
+      559 stmts  arion/state/store.py:1
+      388 stmts  arion/orchestration/engine.py:1
+      207 stmts  arion/cognition/store.py:1
+      192 stmts  arion/state/models.py:1
+      170 stmts  arion/memory/store.py:1
+      146 stmts  arion/capabilities/registry.py:1
+      119 stmts  arion/bootstrap.py:1
+      111 stmts  arion/notifications/models.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+exit=0 elapsed=0.5s outcome=1 passed arion_statements_executed=4541 arion_files_executed=73
+      559 stmts  arion/state/store.py:1
+      388 stmts  arion/orchestration/engine.py:1
+      229 stmts  arion/cognition/store.py:1
+      192 stmts  arion/state/models.py:1
+      157 stmts  arion/memory/store.py:1
+      146 stmts  arion/capabilities/registry.py:1
+      119 stmts  arion/bootstrap.py:1
+      111 stmts  arion/notifications/models.py:1
+    ... 65 more files
+
+## tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+exit=0 elapsed=0.7s outcome=1 passed arion_statements_executed=7853 arion_files_executed=73
+     1509 stmts  arion/orchestration/engine.py:1
+     1071 stmts  arion/state/store.py:1
+      316 stmts  arion/cognition/store.py:1
+      303 stmts  arion/state/models.py:1
+      301 stmts  arion/memory/store.py:1
+      233 stmts  arion/cognition/goals.py:1
+      174 stmts  arion/memory/guidance.py:1
+      172 stmts  arion/cognition/progress.py:1
+    ... 65 more files
+
+## tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5408 arion_files_executed=73
+      787 stmts  arion/state/store.py:1
+      726 stmts  arion/orchestration/engine.py:1
+      284 stmts  arion/state/models.py:1
+      241 stmts  arion/memory/store.py:1
+      239 stmts  arion/cognition/store.py:1
+      155 stmts  arion/capabilities/registry.py:1
+      127 stmts  arion/cognition/goals.py:1
+      120 stmts  arion/memory/models.py:1
+    ... 65 more files
+
+## tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5529 arion_files_executed=73
+      822 stmts  arion/state/store.py:1
+      812 stmts  arion/orchestration/engine.py:1
+      284 stmts  arion/state/models.py:1
+      241 stmts  arion/memory/store.py:1
+      239 stmts  arion/cognition/store.py:1
+      155 stmts  arion/capabilities/registry.py:1
+      127 stmts  arion/cognition/goals.py:1
+      120 stmts  arion/memory/models.py:1
+    ... 65 more files
+
+## tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5883 arion_files_executed=73
+      833 stmts  arion/state/store.py:1
+      794 stmts  arion/orchestration/engine.py:1
+      297 stmts  arion/state/models.py:1
+      262 stmts  arion/cognition/store.py:1
+      232 stmts  arion/memory/store.py:1
+      191 stmts  arion/cognition/goals.py:1
+      179 stmts  arion/cognition/progress.py:1
+      153 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work
+exit=0 elapsed=0.6s outcome=1 passed arion_statements_executed=7094 arion_files_executed=73
+     1334 stmts  arion/orchestration/engine.py:1
+     1037 stmts  arion/state/store.py:1
+      301 stmts  arion/state/models.py:1
+      273 stmts  arion/cognition/store.py:1
+      237 stmts  arion/memory/store.py:1
+      171 stmts  arion/observability/events.py:1
+      170 stmts  arion/capabilities/registry.py:1
+      165 stmts  arion/cognition/goals.py:1
+    ... 65 more files
+
+## tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=7637 arion_files_executed=73
+     1415 stmts  arion/orchestration/engine.py:1
+     1041 stmts  arion/state/store.py:1
+      357 stmts  arion/cognition/store.py:1
+      305 stmts  arion/state/models.py:1
+      252 stmts  arion/cognition/goals.py:1
+      247 stmts  arion/memory/store.py:1
+      238 stmts  arion/cognition/progress.py:1
+      180 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_round3_release_gates.py
+exit=0 elapsed=6.8s outcome=56 passed arion_statements_executed=9365 arion_files_executed=73
+     2266 stmts  arion/orchestration/engine.py:1
+     1186 stmts  arion/state/store.py:1
+      368 stmts  arion/cognition/store.py:1
+      343 stmts  arion/cognition/goals.py:1
+      310 stmts  arion/state/models.py:1
+      300 stmts  arion/memory/store.py:1
+      260 stmts  arion/cognition/progress.py:1
+      248 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_canonical_outcome_contract.py
+exit=0 elapsed=5.1s outcome=32 passed arion_statements_executed=9482 arion_files_executed=73
+     2248 stmts  arion/orchestration/engine.py:1
+     1359 stmts  arion/state/store.py:1
+      369 stmts  arion/cognition/store.py:1
+      338 stmts  arion/cognition/goals.py:1
+      310 stmts  arion/state/models.py:1
+      301 stmts  arion/memory/store.py:1
+      244 stmts  arion/cognition/progress.py:1
+      239 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_false_success_end_to_end.py
+exit=0 elapsed=3.4s outcome=21 passed arion_statements_executed=9537 arion_files_executed=73
+     2075 stmts  arion/orchestration/engine.py:1
+     1252 stmts  arion/state/store.py:1
+      363 stmts  arion/cognition/store.py:1
+      339 stmts  arion/cognition/goals.py:1
+      308 stmts  arion/state/models.py:1
+      301 stmts  arion/memory/store.py:1
+      247 stmts  arion/cognition/progress.py:1
+      244 stmts  arion/memory/guidance.py:1
+    ... 65 more files
+
+## tests/test_f10_child_import_attestation.py
+exit=0 elapsed=2.4s outcome=7 passed arion_statements_executed=7477 arion_files_executed=73
+     1568 stmts  arion/orchestration/engine.py:1
+     1210 stmts  arion/state/store.py:1
+      300 stmts  arion/state/models.py:1
+      295 stmts  arion/cognition/store.py:1
+      260 stmts  arion/cognition/goals.py:1
+      237 stmts  arion/memory/store.py:1
+      174 stmts  arion/cognition/progress.py:1
+      171 stmts  arion/observability/events.py:1
+    ... 65 more files
+
+## tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=6861 arion_files_executed=73
+     1491 stmts  arion/orchestration/engine.py:1
+     1221 stmts  arion/state/store.py:1
+      339 stmts  arion/cognition/goals.py:1
+      296 stmts  arion/state/models.py:1
+      264 stmts  arion/cognition/store.py:1
+      192 stmts  arion/cognition/progress.py:1
+      168 stmts  arion/observability/events.py:1
+      165 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+exit=0 elapsed=2.6s outcome=1 passed arion_statements_executed=3976 arion_files_executed=75
+      560 stmts  arion/state/store.py:1
+      346 stmts  arion/orchestration/engine.py:1
+      192 stmts  arion/state/models.py:1
+      158 stmts  arion/cognition/store.py:1
+      143 stmts  arion/capabilities/registry.py:1
+      111 stmts  arion/notifications/models.py:1
+      106 stmts  arion/state/scheduler_work.py:1
+      103 stmts  arion/orchestration/authz.py:1
+    ... 67 more files
+
+## tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order
+exit=0 elapsed=3.7s outcome=1 passed arion_statements_executed=3640 arion_files_executed=72
+      499 stmts  arion/state/store.py:1
+      275 stmts  arion/orchestration/engine.py:1
+      191 stmts  arion/state/models.py:1
+      112 stmts  arion/capabilities/registry.py:1
+      111 stmts  arion/notifications/models.py:1
+      108 stmts  arion/state/locks.py:1
+      106 stmts  arion/state/scheduler_work.py:1
+      106 stmts  arion/cognition/store.py:1
+    ... 64 more files
+
+## tests/test_mutation_crash_integrity.py::test_crash_window_no_blind_replay_and_recovery_fences
+exit=0 elapsed=0.8s outcome=1 passed arion_statements_executed=5917 arion_files_executed=73
+      848 stmts  arion/state/store.py:1
+      822 stmts  arion/orchestration/engine.py:1
+      297 stmts  arion/state/models.py:1
+      238 stmts  arion/cognition/store.py:1
+      219 stmts  arion/memory/store.py:1
+      211 stmts  arion/cognition/goals.py:1
+      165 stmts  arion/cognition/progress.py:1
+      150 stmts  arion/capabilities/registry.py:1
+    ... 65 more files
+
+## summary
+    1 passed exit=0    0.9s stmts=  5195  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]
+    1 passed exit=0    0.6s stmts=  5382  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]
+    1 passed exit=0    0.7s stmts=  7523  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]
+    1 passed exit=0    0.6s stmts=  7149  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]
+    1 passed exit=0    0.6s stmts=  6822  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+    1 passed exit=0    0.6s stmts=  7760  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]
+    1 passed exit=0    0.6s stmts=  6705  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]
+    1 passed exit=0    0.6s stmts=  7084  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]
+    1 passed exit=0    0.5s stmts=  3597  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]
+    1 passed exit=0    0.8s stmts=  7477  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+    1 passed exit=0    0.6s stmts=  4263  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]
+    1 passed exit=0    0.6s stmts=  6877  tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]
+    1 passed exit=0    0.6s stmts=  5396  tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+    1 passed exit=0    0.8s stmts=  5408  tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim
+    1 passed exit=0    0.6s stmts=  6912  tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence
+    1 passed exit=0    0.6s stmts=  5431  tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state
+    1 passed exit=0    0.6s stmts=  7126  tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event
+    1 passed exit=0    0.8s stmts=  5281  tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+    1 passed exit=0    0.6s stmts=  7534  tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on
+    1 passed exit=0    0.6s stmts=  7585  tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart
+    1 passed exit=0    0.6s stmts=  7245  tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]
+    1 passed exit=0    0.6s stmts=  7452  tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+    1 passed exit=0    0.6s stmts=  7054  tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt
+    1 passed exit=0    0.6s stmts=  6901  tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision
+    1 passed exit=0    0.6s stmts=  7171  tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success
+    1 passed exit=0    0.6s stmts=  7419  tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy
+    1 passed exit=0    0.6s stmts=  6979  tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on
+    1 passed exit=0    0.6s stmts=  6918  tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success
+    1 passed exit=0    0.6s stmts=  5957  tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off
+    1 passed exit=0    0.7s stmts=  6508  tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]
+    1 passed exit=0    0.8s stmts=  5797  tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+    1 passed exit=0    0.6s stmts=  7134  tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable
+    1 passed exit=0    0.6s stmts=  4505  tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance
+    1 passed exit=0    0.5s stmts=  4541  tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy
+    1 passed exit=0    0.7s stmts=  7853  tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid
+    1 passed exit=0    0.8s stmts=  5408  tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+    1 passed exit=0    0.8s stmts=  5529  tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+    1 passed exit=0    0.8s stmts=  5883  tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+    1 passed exit=0    0.6s stmts=  7094  tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work
+    1 passed exit=0    0.8s stmts=  7637  tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked
+   56 passed exit=0    6.8s stmts=  9365  tests/test_round3_release_gates.py
+   32 passed exit=0    5.1s stmts=  9482  tests/test_canonical_outcome_contract.py
+   21 passed exit=0    3.4s stmts=  9537  tests/test_false_success_end_to_end.py
+    7 passed exit=0    2.4s stmts=  7477  tests/test_f10_child_import_attestation.py
+    1 passed exit=0    0.8s stmts=  6861  tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+    1 passed exit=0    2.6s stmts=  3976  tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+    1 passed exit=0    3.7s stmts=  3640  tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order
+    1 passed exit=0    0.8s stmts=  5917  tests/test_mutation_crash_integrity.py::test_crash_window_no_blind_replay_and_recovery_fences

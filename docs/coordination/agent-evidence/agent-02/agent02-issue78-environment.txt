@@ -1,0 +1,45 @@
+# Agent 2 evidence (Issue #78 Phase A) - environment and import attestation
+# date_utc: 2026-12-06T10:48:43Z
+uname: Linux 6.1.158+
+nproc: 2
+git: git version 2.39.5
+python (venv used for every run): Python 3.11.2
+pytest: pytest 9.2.0
+coverage: Coverage.py, version 7.18.0 with C extension
+sqlite: 3.40.1
+
+## venv
+/home/user/Arion/.venv - created in this session with 'python3 -m venv'; 'pip install pytest==9.2.0'; 'pip install -e .' (editable install of the SESSION branch arena/01f52669-arion, i.e. main's arion tree 86d8375181a48b37d31b2167cd1058ca0ef905b8); 'pip install coverage==7.18.0'
+consequence: a run started from the session checkout imports /home/user/Arion/arion even with PYTHONPATH set (cwd precedes PYTHONPATH for 'python -c' and 'python -m'). Every frozen-tree run therefore started with cwd = the frozen worktree/export, or from /tmp with PYTHONPATH=<frozen tree>; see agent02-issue78-f07-install-mode.txt for the install-mode sensitivity.
+
+## worktrees
+/home/user/Arion      b2b3b63 [arena/01f52669-arion]
+/tmp/arion-canonical  5c505a4 (detached HEAD)
+/tmp/wt-f78-indep     5c505a4 (detached HEAD)
+/tmp/wt-frozen        5c505a4 (detached HEAD)
+
+## import attestation (cwd=/tmp so that PYTHONPATH decides)
+$ cd /tmp && PYTHONPATH=/tmp/wt-frozen /home/user/Arion/.venv/bin/python -c "import arion; print(arion.__file__)"
+/tmp/wt-frozen/arion/__init__.py
+$ cd /tmp && PYTHONPATH=/tmp/wt-f78-indep /home/user/Arion/.venv/bin/python -c "import arion; print(arion.__file__)"
+/tmp/wt-f78-indep/arion/__init__.py
+$ cd /tmp && PYTHONPATH=/tmp/arion-canonical /home/user/Arion/.venv/bin/python -c "import arion; print(arion.__file__)"
+/tmp/arion-canonical/arion/__init__.py
+$ cd /tmp/wt-frozen && PYTHONPATH=/tmp/wt-frozen ... -m pytest --collect-only -q -p no:cacheprovider | tail -1
+
+$ cd /tmp/wt-frozen && ... -m pytest -q -p no:cacheprovider tests/test_f10_child_import_attestation.py (positive control that the frozen tree is the one under test)
+7 passed in 1.92s
+
+## configured pytest options at the pin
+24:testpaths = ["tests"]
+25:addopts = "-q --strict-markers --strict-config"
+
+## corrections (the two commands above re-run from /tmp/wt-frozen; their output is recorded here verbatim)
+$ cd /tmp/wt-frozen && PYTHONPATH=/tmp/wt-frozen ... -m pytest --collect-only -q -p no:cacheprovider | tail -3
+tests/test_write_result_semantics.py: 2
+tests/test_write_tempfile_safety.py: 12
+(blank line; rc=0 - with -q the per-file counts are printed and the collected total is not repeated on the last line; the JUnit XML of the full run contains 2797 testcase elements)
+$ cd /tmp/wt-frozen && PYTHONPATH=/tmp/wt-frozen ... -m pytest -q -o addopts= -p no:cacheprovider tests/test_f10_child_import_attestation.py
+.......                                                                  [100%]
+7 passed in 1.93s
+rc=0

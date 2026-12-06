@@ -1,0 +1,127 @@
+# Agent 2 evidence - candidate gate files that Agent 27's manifest does not reference at all
+# frozen SHA 5c505a413de867d485a53ad8d66da5bd097cb9c2
+
+## tests.test_round3_release_gates: 56 nodes; outcomes: PASSED
+    PASSED   tests.test_round3_release_gates::test_blocked_goal_does_not_replan_in_a_loop
+    PASSED   tests.test_round3_release_gates::test_c03_goal_evaluator_does_not_complete_an_all_optional_plan
+    PASSED   tests.test_round3_release_gates::test_c03_memory_guidance_never_changes_optionality
+    PASSED   tests.test_round3_release_gates::test_c03_model_plan_cannot_declare_a_step_optional
+    PASSED   tests.test_round3_release_gates::test_c03_optional_skip_does_not_block_verified_required_work
+    PASSED   tests.test_round3_release_gates::test_c03_plan_without_required_work_is_refused
+    PASSED   tests.test_round3_release_gates::test_c03_stored_plan_without_required_work_never_completes
+    PASSED   tests.test_round3_release_gates::test_c05_capability_error_never_becomes_a_permission_belief
+    PASSED   tests.test_round3_release_gates::test_c05_permission_belief_requires_the_exact_scope
+    PASSED   tests.test_round3_release_gates::test_c05_real_denial_is_a_permission_belief
+    PASSED   tests.test_round3_release_gates::test_c05_scope_denial_without_a_resource_is_not_attributed_to_a_target
+    PASSED   tests.test_round3_release_gates::test_c05_uncertainty_and_missing_capability_produce_no_resource_belief
+    PASSED   tests.test_round3_release_gates::test_c07_empty_or_malformed_schema_keys_is_not_a_requirement
+    PASSED   tests.test_round3_release_gates::test_c07_error_shaped_response_cannot_pass_a_structural_policy[BareErrorShaped-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_error_shaped_response_cannot_pass_a_structural_policy[ErrorShaped-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_error_status_is_a_contradiction_even_when_re_observed
+    PASSED   tests.test_round3_release_gates::test_c07_execution_success_is_not_verification_success
+    PASSED   tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[False-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[True-succeeded]
+    PASSED   tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[https://example.invalid/other-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_http_status_is_authoritative[200]
+    PASSED   tests.test_round3_release_gates::test_c07_http_status_is_authoritative[500]
+    PASSED   tests.test_round3_release_gates::test_c07_mutating_capability_with_unusable_default_is_refused_before_execution
+    PASSED   tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[False-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[None-failed]
+    PASSED   tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[True-succeeded]
+    PASSED   tests.test_round3_release_gates::test_c07_plan_schema_refuses_empty_schema_keys
+    PASSED   tests.test_round3_release_gates::test_c07_real_http_capability_binds_the_requested_url
+    PASSED   tests.test_round3_release_gates::test_c07_unknown_policy_fails_closed
+    PASSED   tests.test_round3_release_gates::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+    PASSED   tests.test_round3_release_gates::test_c08_every_ambiguous_attempt_is_fenced
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_mutation_without_recorded_attempt_runs_exactly_once
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_retry_safe_mutation_with_recorded_attempt_is_fenced
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_task]
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_tasks]
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_step_that_fails_on_retry_fails_the_task
+    PASSED   tests.test_round3_release_gates::test_c08_interrupted_undeclared_action_is_fenced_not_replayed
+    PASSED   tests.test_round3_release_gates::test_c08_real_crash_inside_an_undeclared_action_is_never_replayed
+    PASSED   tests.test_round3_release_gates::test_c08_run_tasks_never_replays_an_interrupted_mutation
+    PASSED   tests.test_round3_release_gates::test_c11_episode_claiming_success_over_a_skipped_step_is_not_promoted
+    PASSED   tests.test_round3_release_gates::test_c11_genuine_achievable_belief_survives_revalidation
+    PASSED   tests.test_round3_release_gates::test_c11_legacy_episode_is_revalidated_not_trusted
+    PASSED   tests.test_round3_release_gates::test_c11_poisoned_achievable_belief_is_retired_and_cannot_verify_a_strategy
+    PASSED   tests.test_round3_release_gates::test_c11_poisoned_denial_belief_is_retired
+    PASSED   tests.test_round3_release_gates::test_c12_later_verified_success_corrects_the_earlier_avoid
+    PASSED   tests.test_round3_release_gates::test_evaluator_blocks_on_skipped_required_steps
+    PASSED   tests.test_round3_release_gates::test_evaluator_optional_skip_does_not_block_and_duplicate_cannot_rescue
+    PASSED   tests.test_round3_release_gates::test_evaluator_real_execution_failure_still_triggers_a_replan
+    PASSED   tests.test_round3_release_gates::test_evaluator_skip_only_failure_is_skipped_work_not_a_replan_trigger
+    PASSED   tests.test_round3_release_gates::test_evaluator_work_skipped_blocker_is_a_mirror
+    PASSED   tests.test_round3_release_gates::test_goal_blocks_on_skipped_required_work
+    PASSED   tests.test_round3_release_gates::test_goal_named_avoided_resource_is_skipped_and_never_substituted
+    PASSED   tests.test_round3_release_gates::test_newer_plan_version_clears_the_stale_blocker_and_completes
+    PASSED   tests.test_round3_release_gates::test_shared_goal_loop_blocks_on_skipped_work
+    PASSED   tests.test_round3_release_gates::test_skipped_work_is_a_typed_failure_record_not_success
+    PASSED   tests.test_round3_release_gates::test_success_without_a_verification_policy_is_unverified_not_passed
+
+## tests.test_canonical_outcome_contract: 32 nodes; outcomes: PASSED
+    PASSED   tests.test_canonical_outcome_contract::test_c01_all_required_steps_skipped_is_not_completion
+    PASSED   tests.test_canonical_outcome_contract::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]
+    PASSED   tests.test_canonical_outcome_contract::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]
+    PASSED   tests.test_canonical_outcome_contract::test_c01_memory_off_a_real_failure_stays_a_failure
+    PASSED   tests.test_canonical_outcome_contract::test_c01b_goal_named_required_work_is_skipped_explicitly_and_blocks
+    PASSED   tests.test_canonical_outcome_contract::test_c02_skipped_prerequisite_does_not_release_a_required_dependent
+    PASSED   tests.test_canonical_outcome_contract::test_c02_some_required_steps_skipped_is_partial_not_completion
+    PASSED   tests.test_canonical_outcome_contract::test_c03_memory_off_failed_optional_step_does_not_block_completion
+    PASSED   tests.test_canonical_outcome_contract::test_c03_optional_step_skipped_does_not_block_or_poison_completion
+    PASSED   tests.test_canonical_outcome_contract::test_c04_authorization_denial_stays_denied
+    PASSED   tests.test_canonical_outcome_contract::test_c04_memory_off_a_denial_stays_denied
+    PASSED   tests.test_canonical_outcome_contract::test_c05_execution_failure_is_failed_not_denied
+    PASSED   tests.test_canonical_outcome_contract::test_c05_memory_off_an_execution_failure_stays_failed
+    PASSED   tests.test_canonical_outcome_contract::test_c06_http_error_status_is_not_success
+    PASSED   tests.test_canonical_outcome_contract::test_c06_memory_off_http_error_status_is_not_success
+    PASSED   tests.test_canonical_outcome_contract::test_c07_fabricated_read_is_not_verified_success
+    PASSED   tests.test_canonical_outcome_contract::test_c07_memory_off_fabricated_read_is_not_verified_success
+    PASSED   tests.test_canonical_outcome_contract::test_c07_memory_off_mutation_is_not_validated_by_self_report
+    PASSED   tests.test_canonical_outcome_contract::test_c07_memory_off_unverifiable_read_is_not_verified_success
+    PASSED   tests.test_canonical_outcome_contract::test_c07_mutation_is_not_validated_by_the_executors_self_report
+    PASSED   tests.test_canonical_outcome_contract::test_c07_unverifiable_read_is_not_verified_success
+    PASSED   tests.test_canonical_outcome_contract::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success
+    PASSED   tests.test_canonical_outcome_contract::test_c08_task_interrupted_before_execution_is_not_run_and_not_success
+    PASSED   tests.test_canonical_outcome_contract::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated
+    PASSED   tests.test_canonical_outcome_contract::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated
+    PASSED   tests.test_canonical_outcome_contract::test_c10_conflicting_observations_do_not_coexist
+    PASSED   tests.test_canonical_outcome_contract::test_c10_memory_off_conflicting_observations_status_only
+    PASSED   tests.test_canonical_outcome_contract::test_c11_false_negative_guidance_blocks_until_later_evidence_corrects_it
+    PASSED   tests.test_canonical_outcome_contract::test_c11_false_success_episode_does_not_become_knowledge
+    PASSED   tests.test_canonical_outcome_contract::test_c11_memory_off_no_knowledge_no_skip
+    PASSED   tests.test_canonical_outcome_contract::test_c12_later_verified_success_corrects_earlier_failure
+    PASSED   tests.test_canonical_outcome_contract::test_c12_memory_off_later_success_runs
+
+## tests.test_false_success_end_to_end: 21 nodes; outcomes: PASSED
+    PASSED   tests.test_false_success_end_to_end::test_approval_authorizes_exactly_one_payload
+    PASSED   tests.test_false_success_end_to_end::test_beliefs_about_one_resource_do_not_contradict
+    PASSED   tests.test_false_success_end_to_end::test_crash_in_doubt_window_does_not_duplicate_append
+    PASSED   tests.test_false_success_end_to_end::test_declaration_outside_the_closed_vocabulary_is_refused
+    PASSED   tests.test_false_success_end_to_end::test_episode_verification_names_steps_that_were_not_established
+    PASSED   tests.test_false_success_end_to_end::test_failed_work_is_recorded_as_failure_not_success
+    PASSED   tests.test_false_success_end_to_end::test_false_prefer_does_not_redirect_work
+    PASSED   tests.test_false_success_end_to_end::test_false_success_knowledge_does_not_survive_restart
+    PASSED   tests.test_false_success_end_to_end::test_http_error_status_is_not_a_successful_fetch
+    PASSED   tests.test_false_success_end_to_end::test_human_denial_does_not_become_completion_or_achievable_knowledge
+    PASSED   tests.test_false_success_end_to_end::test_model_plan_that_cannot_implement_the_goal_is_refused
+    PASSED   tests.test_false_success_end_to_end::test_non_finite_observation_is_not_accepted
+    PASSED   tests.test_false_success_end_to_end::test_plan_for_another_resource_does_not_complete_the_goal
+    PASSED   tests.test_false_success_end_to_end::test_policy_denial_does_not_become_completion_or_achievable_knowledge
+    PASSED   tests.test_false_success_end_to_end::test_provider_response_is_read_within_the_configured_bound
+    PASSED   tests.test_false_success_end_to_end::test_redirect_hop_outside_the_policy_boundary_is_not_fetched
+    PASSED   tests.test_false_success_end_to_end::test_retargeted_step_does_not_complete_the_goal
+    PASSED   tests.test_false_success_end_to_end::test_skipped_required_work_does_not_complete_task_or_goal
+    PASSED   tests.test_false_success_end_to_end::test_skipped_required_work_is_not_recorded_as_completed_knowledge
+    PASSED   tests.test_false_success_end_to_end::test_unsupported_goal_is_not_completed_by_a_read
+    PASSED   tests.test_false_success_end_to_end::test_unverified_read_is_not_recorded_as_verified_success
+
+## tests.test_f10_child_import_attestation: 7 nodes; outcomes: PASSED
+    PASSED   tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+    PASSED   tests.test_f10_child_import_attestation::test_f10_child_that_misses_the_crash_point_fails_the_probe
+    PASSED   tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_issue18_gate
+    PASSED   tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe
+    PASSED   tests.test_f10_child_import_attestation::test_f10_import_failure_fails_the_probe
+    PASSED   tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point
+    PASSED   tests.test_f10_child_import_attestation::test_f10_standalone_script_that_cannot_import_fails_loudly
+

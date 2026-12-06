@@ -1,0 +1,14 @@
+# Agent 2 evidence - manifest gates that are absent from the frozen candidate, executed against the frozen production code (Issue #78 Phase A)
+# tree=/tmp/wt-f78-indep python=3.11.2 pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>`
+# every file below was copied from the owner's branch into the disposable worktree and removed again
+
+## A25  ref=origin/arena/cfefba98-arion head=896db6d3449071180542861077714a4dfeb6fb61 committed=2026-12-06T09:59:31+00:00
+### whole path tests/independent/agent-25/test_agent25_round5_multicycle_replay.py: exit=1 elapsed=2.2s :: 5 failed, 6 passed in 1.88s
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_execution_failure_and_restart  :: AssertionError: {'case': 'R5-execution', 'goal_id': 'goal_a46dc49d3788', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'fa...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_verification_failure_and_restart  :: AssertionError: {'case': 'R5-verify', 'goal_id': 'goal_7352e1a47230', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'faile...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_policy_denial_and_restart  :: AssertionError: {'case': 'R5-deny', 'goal_id': 'goal_6de244a08709', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'failed'...s': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_approval_denial_and_restart  :: AssertionError: {'case': 'R5-approval_denied', 'goal_id': 'goal_14f73273d537', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_statu...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_approval_expiry_and_restart  :: AssertionError: {'case': 'R5-approval_expired', 'goal_id': 'goal_0a8efa81350c', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_stat...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+    (non-passed nodes listed: 5 of 11)
+### worktree after cleanup: CLEAN
+

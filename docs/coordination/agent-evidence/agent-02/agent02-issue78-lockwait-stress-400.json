@@ -1,0 +1,80 @@
+{
+  "runs": 400,
+  "cpu_hogs": 0,
+  "elapsed_s": 115.7,
+  "runs_with_no_durable_lock_wait": 2,
+  "runs_with_swallowed_persist_error": 0,
+  "runs_with_bad_resume": 0,
+  "runs_with_other_deviation": 0,
+  "details_no_lock_wait": [
+    {
+      "run": 197,
+      "raised": "simulated crash while waiting for mutation lock",
+      "task_status": "running",
+      "steps": [
+        "succeeded",
+        "pending"
+      ],
+      "lock_wait": null,
+      "persist_errors": [],
+      "trace": [
+        "save rev=0 lock_wait=None steps=[] by=MainThread caller=create_task:2125",
+        "load rev=2 lock_wait=None by=MainThread caller=_run_task_owned:3635",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_task_step_is_current:5007",
+        "load rev=2 lock_wait=None by=arion-step-worker-0 caller=_task_step_is_current:5007",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=2 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "load rev=3 lock_wait=set by=arion-step-worker-0 caller=_lock_wait_cancelled:1296",
+        "save rev=3 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+        "save rev=4 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+        "load rev=5 lock_wait=None by=arion-step-worker-0 caller=_run_step_worker:5147",
+        "save rev=5 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150"
+      ],
+      "resume": "completed",
+      "attempts": 2
+    },
+    {
+      "run": 385,
+      "raised": "simulated crash while waiting for mutation lock",
+      "task_status": "running",
+      "steps": [
+        "succeeded",
+        "pending"
+      ],
+      "lock_wait": null,
+      "persist_errors": [],
+      "trace": [
+        "save rev=0 lock_wait=None steps=[] by=MainThread caller=create_task:2125",
+        "load rev=2 lock_wait=None by=MainThread caller=_run_task_owned:3635",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_task_step_is_current:5007",
+        "load rev=2 lock_wait=None by=arion-step-worker-0 caller=_task_step_is_current:5007",
+        "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=2 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+        "save rev=3 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_lock_wait_cancelled:1296",
+        "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+        "save rev=4 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+        "load rev=5 lock_wait=None by=arion-step-worker-0 caller=_run_step_worker:5147",
+        "save rev=5 lock_wait=None steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150"
+      ],
+      "resume": "completed",
+      "attempts": 2
+    }
+  ],
+  "control_trace_last_saves": [
+    "load rev=2 lock_wait=None by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+    "save rev=2 lock_wait=set steps=['pending', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+    "load rev=3 lock_wait=set by=arion-step-worker-1 caller=_lock_wait_cancelled:1296",
+    "save rev=3 lock_wait=set steps=['running', 'pending'] by=arion-step-worker-1 caller=_persist_lock_wait:1629",
+    "load rev=4 lock_wait=set by=arion-step-worker-0 caller=_execute_with_retries:5729",
+    "save rev=4 lock_wait=set steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_execute_with_retries:5734",
+    "load rev=5 lock_wait=set by=arion-step-worker-0 caller=_run_step_worker:5147",
+    "save rev=5 lock_wait=set steps=['succeeded', 'pending'] by=arion-step-worker-0 caller=_run_step_worker:5150"
+  ],
+  "details_persist_error": [],
+  "details_bad_resume": [],
+  "details_other": []
+}

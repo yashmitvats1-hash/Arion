@@ -1,0 +1,14 @@
+# Agent 2 evidence - manifest gates that are absent from the frozen candidate, executed against the frozen production code (Issue #78 Phase A)
+# tree=/tmp/arion-canonical python=3.11.2 pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>`
+# every file below was copied from the owner's branch into the disposable worktree and removed again
+
+## F05  ref=origin/arena/7a576b79-arion head=2d2ea0d919142e089c475721d022d921bf97f0bb committed=2026-12-06T10:02:19+00:00
+### whole path docs/coordination/agent-evidence/fresh-agent-05/test_durability.py: exit=1 elapsed=0.3s :: 3 failed, 7 passed in 0.12s
+    FAILED       docs.coordination.agent-evidence.fresh-agent-05.test_durability::test_w_dur_01_write_staging_fsync_before_publish  :: AssertionError: W-DUR-01 FAIL: no os.fsync call on any fd during write. Tier 2 (power-loss-safe) not satisfied — staging content is not durably synced before publish.
+    FAILED       docs.coordination.agent-evidence.fresh-agent-05.test_durability::test_w_dur_02_write_parent_dir_fsync_after_publish  :: AssertionError: W-DUR-02 FAIL: no os.fsync call after publish. Tier 2 (power-loss-safe) not satisfied — directory entry is not durably synced after the name swap.
+    FAILED       docs.coordination.agent-evidence.fresh-agent-05.test_durability::test_a_dur_01_append_fsync_after_write  :: AssertionError: A-DUR-01 FAIL: no os.fsync call on the append fd. Tier 2 (power-loss-safe) not satisfied — appended data is not durably synced.
+    (non-passed nodes listed: 3 of 10)
+### whole path docs/coordination/agent-evidence/fresh-agent-05/test_guarantees.py: exit=0 elapsed=0.4s :: 5 passed in 0.21s
+    (non-passed nodes listed: 0 of 5)
+### worktree after cleanup: CLEAN
+
