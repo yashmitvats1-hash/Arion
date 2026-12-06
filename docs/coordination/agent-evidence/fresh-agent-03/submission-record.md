@@ -149,3 +149,60 @@ url: https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7452937574
 - `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` (this follow-up update; fast-forward commit, no force-push)
 
 PR #74 remains **open, draft and unmerged**.
+
+---
+
+# Round 5 — Issue #78 Phase A follow-on submission record
+
+Captured: 2026-12-06T10:22:25Z (frozen ref & CI state re-verified `2026-12-06T10:13:31Z`).
+Purpose: pin the Round-5 Phase-A report commit SHA, 41-case gate blob, clean-venv reproduction, peer coordination comments, and Phase-C blocker.
+
+## Round-5 submission identifiers
+
+| Field | Value |
+|---|---|
+| Assignment | Issue #78 §3 — Fresh-03 approval-boundary adversarial tests with Agents 14/19 (+ HTTP redirect secret persistence with Agents 18/22) |
+| Frozen validation ref / SHA | `candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (unchanged; `arion/` tree `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`) |
+| Round-5 report file | `docs/coordination/agent-reports/fresh-agent-03-round5-phase-a-triage.md` (linked from top banner of `fresh-agent-03-approval-boundary-adversarial.md`) |
+| **Round-5 report commit SHA** | **`e51c3e044f91507b6081a35b552f2d710a8ca3c9`** (normal fast-forward `6d156c9a017a9abc3ee760bcb8a407562e4fa400..e51c3e044f91507b6081a35b552f2d710a8ca3c9`; 13 Fresh-03 files, +5,801/−61; no force-push) |
+| Test module / blob | `tests/independent/fresh-03/test_approval_boundary_adversarial.py` @ **`ed333d7f46a1d1355c27a7d549588a7f22b658d6`** (41 cases; strict superset 34→38→41, 0 test defs modified; adds `s10`×3 credited to Agent 18 `s10–s12` & Agent 22 `A22R5-09/10`) |
+| Isolated runner / blob | `run_isolated_validation.py` @ `f3ad47db8a2f7389912f0704ea6daf9539c0bf05` (unchanged) |
+| Clean environment | Fresh `/tmp/fresh03-venv` (CPython 3.11.2, SQLite 3.40.1, Linux glibc 2.36); `pip install --no-cache-dir pytest==9.2.0`; freeze: `iniconfig==2.3.1`, `packaging==26.4`, `pluggy==1.7.0`, `Pygments==2.21.0`, `pytest==9.2.0`; **`arion` NOT installed** in venv |
+| R5-1 clean-venv check (frozen `5c505a41`, 38-case `312cccb0…`) | exit 1 — 38 collected: 16 passed, 22 failed, 0 errors/skips/xfails (5.427s); 38/38 node verdicts identical to Round 3 |
+| **R5-2 Phase-A gate (frozen `5c505a41`, 41-case `ed333d7f…`)** | **exit 1 — 41 collected: 16 passed, 25 failed, 0 errors/skips/xfails** (5.09s pytest / 5.487s runner); all 38 prior node verdicts unchanged |
+| R5-3 unfrozen Phase-B feedback (`3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf`, 7 HTTP cases only) | exit 1 — 5 passed, 2 failed, 34 deselected (0.91s): `s07a/b`, `s08`, `s09`, `s10[malformed]` PASS; `s10[transport_wrapped_oserror]` & `s10[transport_capability_error]` still FAIL (all 8 sinks). **NOT a candidate run; not pooled.** |
+| Peer status on `5c505a41` | Agent 18 (`5b3d8d3`) & Agent 22 (`106df190`) independently reproduced F03-07; Agent 19 (`f822a5e`) confirmed F03-02 (F19-17) & F03-04 (F19-15/16) and recommends REJECT + Fresh-03's 3–4-role matrix as release gate; Agent 28 (`10c93f56`) keeps HOLD |
+| Phase C (new candidate SHA) | **NOT RUN — BLOCKED**: Agent 1 has not designated a new immutable candidate SHA; Agent 6 Phase B in progress |
+| Production code changed | **NONE** |
+| Release state | **HOLD / NOT READY** |
+
+## Git / sandbox note (transparency)
+
+On session resume, the sandbox working tree preserved all Fresh-03 files but local `.git/HEAD` pointed at graft base `77dad38` while `origin/arena/4d945d75-arion` was at `6d156c9a`. An initial local commit (`676d67ae`) on `77dad38` was correctly rejected by `git push` as non-fast-forward (never pushed). Fresh-03 ran `git reset --mixed origin/arena/4d945d75-arion` on the **same branch** (zero working-tree files altered; all 24 historical evidence files verified intact), staged only the 13 Round-5 Fresh-03 files, and committed `e51c3e04` with parent `6d156c9a` as a clean fast-forward. No force-push, branch switch, merge or ref move occurred.
+
+## Documented fallback & peer coordination comments
+
+Issue #78 comments remain blocked for session tokens (`403 Resource not accessible by integration`); no permission change or owner relay was requested.
+
+```text
+PR #74 full Round-5 registry entry (pins e51c3e044f91507b6081a35b552f2d710a8ca3c9):
+  https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7455808100  (id 7455808100, 2026-12-06T10:22:23Z)
+PR #62 → Agent 6 Phase-B feedback on 3fd5c037 (?token= regex illusion + 5P/2F + engine.py:5893 fix):
+  https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7455808393  (id 7455808393, 2026-12-06T10:22:24Z)
+PR #58 → Agent 19 (cc Agent 14) one-command reproducers for C9 (v04) & r01–r05/l04–l06/l09:
+  https://github.com/yashmitvats1-hash/Arion/pull/58#issuecomment-7455808626  (id 7455808626, 2026-12-06T10:22:25Z)
+```
+
+## Round-5 committed deliverables (at `e51c3e044f91507b6081a35b552f2d710a8ca3c9`)
+
+- `docs/coordination/agent-reports/fresh-agent-03-round5-phase-a-triage.md` (added)
+- `docs/coordination/agent-reports/fresh-agent-03-approval-boundary-adversarial.md` (modified: Round-5 pointer banner)
+- `tests/independent/fresh-03/test_approval_boundary_adversarial.py` (modified: default-only `transport_override=None` + `s10`×3)
+- `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-matrix.md` (modified: R5 41-case column + `s10` rows; historical/R3 tables kept separate)
+- `docs/coordination/agent-evidence/fresh-agent-03/round5-environment-and-refs.txt` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-r5-cleanvenv-5c505a413de8.{log,json,junit.xml}` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-r5-phase-a-5c505a413de8.{log,json,junit.xml}` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/phase-b-feedback-3fd5c037-http-hygiene.{log,junit.xml}` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` (this follow-up update; fast-forward commit, no force-push)
+
+PR #74 remains **open, draft and unmerged**.
