@@ -100,3 +100,52 @@ complete Issue #77 §6 registry/deliverable entry (pins bb9d3401811b5df1c7e9f8f1
 - `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` (this follow-up update; fast-forward commit, no force-push)
 
 PR #74 remains **open, draft and unmerged**.
+
+---
+
+# Round 3 — Canonical candidate `5c505a41` follow-on submission record
+
+Captured: 2026-12-06T06:22:50Z (live candidate ref & CI state fetched `2026-12-06T06:07:36Z`; report commit pushed before registry comment).
+Purpose: pin the Round-3 report commit SHA, canonical source SHA, and PR #74 permission-fallback registry entry. Supersedes Round 2's "Canonical candidate: NOT RUN — BLOCKED" status.
+
+## Round-3 submission identifiers
+
+| Field | Value |
+|---|---|
+| Assignment | Coordinator Round-3 canonical validation pin (Issue #61 `#7452665606`, Issue #77 `#7452666731`) — Critical Priority #1: approval integrity & credential leakage |
+| Canonical source ref / SHA | `candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (commit tree `5410763bd0b46dab426bc28cceed0862cefd1d25`; `arion/` tree `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709`) |
+| Report file | `docs/coordination/agent-reports/fresh-agent-03-approval-boundary-adversarial.md` (top supersession banner + §12 Round-3 addendum; §§0–11 preserved as Round-2 historical record) |
+| **Round-3 report commit SHA** | **`c9cca525a0a7851c5047e094f0088da372e016b7`** (normal fast-forward commit `29c9bf6d7fd3f55538bb048af5e54c100bb5218b..c9cca525a0a7851c5047e094f0088da372e016b7`; 9 Fresh-03 files, +2,890/−46; no force-push) |
+| Test module / blob | `tests/independent/fresh-03/test_approval_boundary_adversarial.py` @ git blob **`312cccb0ecf49046698537ee0a8cc7b1405dd07d`** (38 tests; strict superset of `b9f3aea75ede490159b919ab1023607a291032c7` — 0 original top-level defs changed/removed; added `s07a`, `s07b`, `s08`, `s09` + 2 helpers) |
+| Isolated runner / blob | `docs/coordination/agent-evidence/fresh-agent-03/run_isolated_validation.py` @ git blob `f3ad47db8a2f7389912f0704ea6daf9539c0bf05` (unchanged) |
+| Fresh-03 canonical result (LOCAL pytest, pre-CI) | **exit 1 — 38 collected: 16 passed, 22 failed, 0 errors, 0 skipped, 0 xfailed** (5.19s pytest / 5.602s runner). Initial 34-case replay on `5c505a41` = 15 passed / 19 failed (4.558s); all 34 original node verdicts identical in both runs. |
+| Shipped-suite control (pure `5c505a41` export, NO Fresh-03 overlay) | **exit 0 — 171 collected: 171 passed, 0 failed, 0 errors/skips/xfails** across 14 shipped approval/F07/F08/presentation/boundary test files (14.11s) |
+| Import & tree attestation | 78/78 `arion/` blob OIDs verified vs `git ls-tree -r 5c505a41 -- arion`; pre-pytest child probe + per-test autouse `arion.__file__` guard (38/38) + `s09` spawned grandchild interpreter check all resolved `/tmp/fresh03-candidate-5c505a41-5c505a413de8-u83xlvk4/src/arion/__init__.py` |
+| GitHub Actions / checks on `5c505a41` | Actions runs `0`; commit statuses `0` (`pending`); check-runs `0`. Local pytest ≠ CI. |
+| New confirmed finding | **F03-07** (`s07a`, `s07b`, `s08` FAIL; `s09` PASS): redirect `CapabilityError` at `http.py:250-252`, `:258-261`, `:266` + `engine.py:5889-5893` persists raw target/initial URL query names, query values and fragments in step/task errors, JSONL, audit, scheduler, episodic memory and reflections. Refused hop is never fetched (containment holds). |
+| Production code changed | **NONE** |
+| Release state | **HOLD / NOT READY** |
+
+## Documented fallback — published in PR #74 conversation
+
+Issue comments (#61/#64/#77) remain blocked by `403 Resource not accessible by integration`; no retries on Issues #61/#77 were attempted in Round 3, no permission changes were requested, and no relay was asked of the owner.
+
+```text
+$ gh api repos/yashmitvats1-hash/Arion/issues/74/comments -F body=@/tmp/arion-round3/pr74-round3-registry.md
+exit code: 0
+comment id: 7452937574
+created_at: 2026-12-06T06:22:50Z
+url: https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7452937574
+```
+
+## Round-3 committed deliverables (at `c9cca525a0a7851c5047e094f0088da372e016b7`)
+
+- `docs/coordination/agent-reports/fresh-agent-03-approval-boundary-adversarial.md` (modified: banner + §12 addendum)
+- `tests/independent/fresh-03/test_approval_boundary_adversarial.py` (modified: 4 appended cases/helpers only)
+- `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-matrix.md` (modified: canonical column + separate canonical/control tables; historical rows preserved)
+- `docs/coordination/agent-evidence/fresh-agent-03/round3-live-ref-check.txt` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-5c505a413de8.{log,json,junit.xml}` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/candidate-5c505a41-shipped-approval-suites.{log,junit.xml}` (added)
+- `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` (this follow-up update; fast-forward commit, no force-push)
+
+PR #74 remains **open, draft and unmerged**.
