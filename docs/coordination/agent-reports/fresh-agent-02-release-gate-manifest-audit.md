@@ -15,7 +15,7 @@
 | Item | Value |
 |---|---|
 | Report branch | `arena/d0367177-arion` |
-| Report commit | `<pending>` (pinned by a follow-up commit) |
+| Report commit | `f2eae97ab4fda2fde5f9154d980727588ecf1b24` (content commit; the PR head is the SHA-pin commit that follows it) |
 | Audited artifact | `docs/ci/gate-manifest.json` on Agent 27's `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7` |
 | Manifest snapshot | `docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/gate-manifest-snapshot.json` |
 | `main` | `77dad38ed05e4992a471f86c205a626e96ab81a0` |
