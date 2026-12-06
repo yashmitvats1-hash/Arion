@@ -205,3 +205,23 @@ No production code was changed by Fresh-11; these are advisory:
 | `false-skip-probe-canonical-5c505a4.txt` | false-skip root cause, positive + negative controls |
 | `pytest-baseline-77dad38-all.txt`, `pytest-runtime-77dad38.txt`, `pytest-existing-*.txt`, `audit-77dad38-output.txt` | baseline comparison set (unchanged) |
 | `pytest-noncanonical-5c505a4-all.txt` | earlier PR #62-tree run, retained only for history — **superseded by the canonical files above** |
+
+---
+
+## 9. SHA pin for this report
+
+**Tested source:** `5c505a413de867d485a53ad8d66da5bd097cb9c2` (tree `5410763bd0b46dab426bc28cceed0862cefd1d25`)
+
+| Artifact | SHA-256 |
+|---|---|
+| `lineage-canonical-5c505a4.txt` | `556b1ac784af0926df2c510b4e77b5fa588564f135c9621e0b77fa957264c1c1` |
+| `pytest-canonical-5c505a4-fullsuite.txt` | `635f1167ff48bb65b0ef126facae2755e397c83bd7aef6a6adb0fa422ea8e451` |
+| `pytest-canonical-5c505a4-fullsuite-skip-reasons.txt` | `9ed94b2ab79e29e2ec1d8319b9d6a24a6fe2284ea52202271c9e941df3c1d897` |
+| `pytest-canonical-5c505a4-fresh11.txt` | `7ad36a3b5083617f202f4f61c5e81d280e7a158784aa6af8b1353badf2871a8b` |
+| `audit-canonical-5c505a4-output.txt` | `d7e66674e21f04aba82ffa4a956ff245f6940f9392bafdc0537b7052295f15e8` |
+| `false-skip-probe-canonical-5c505a4.txt` | `3d01ab50ae33b15a9a94d9d0df106f9d2463dd12d5b1d34ce306b309f3063935` |
+| `test_retry_safety_declaration_audit.py` (unchanged) | `ad10b6e2de235d32c8aafe5bb9a2075433149639b86d16c2c63368435f95f7c0` |
+| `test_retry_safety_runtime.py` (unchanged) | `64ebef846526ec01e6411a4f28e22e170a210ec125d554d8370c4fe2ee7a711c` |
+| **Evidence commit (stable pin)** | `7bc4f8f438c88ae3fdf03ee8938d0c8c667c4691` |
+
+The two test files are byte-identical to the ones used in the baseline run, so baseline and canonical verdicts are directly comparable: **only the tested tree changed.**
