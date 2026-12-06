@@ -1,0 +1,77 @@
+# Fresh-03 read-only local baseline — 2026-12-06
+# NOTICE: LOCAL SANDBOX RUN ONLY — NOT GitHub Actions CI. Not a candidate or release verdict.
+
+## Git source identity
+branch: arena/4d945d75-arion
+HEAD: 77dad38ed05e4992a471f86c205a626e96ab81a0
+origin/main: 77dad38ed05e4992a471f86c205a626e96ab81a0
+git --version: git version 2.39.5
+git diff --stat HEAD (pre-run): [clean working tree at 77dad38]
+
+## Environment & import attestation
+python: 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+platform: Linux-6.1.158+-x86_64-with-glibc2.36
+sqlite: 3.40.1
+pytest: 9.2.0
+cpus: 2
+arion.__file__: /home/user/Arion/arion/__init__.py
+import_attestation: OK (intended source tree)
+venv setup: python3 -m venv /tmp/fresh03-venv && /tmp/fresh03-venv/bin/pip install -q 'pytest>=8.0' (arion has no runtime deps; imported from checkout via PYTHONPATH)
+
+## Full-suite command (read-only flags: no bytecode, no cacheprovider)
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/user/Arion /tmp/fresh03-venv/bin/python -m pytest -ra -p no:cacheprovider /home/user/Arion/tests
+started:  2026-12-06T04:27:24Z
+finished: 2026-12-06T04:30:52Z
+exit code: 0
+counts: 2063 passed, 2 skipped, 12 xfailed, 0 failed (total 2077 executed; wall time 207.11s)
+
+## Pytest stdout/stderr
+....s................................................................... [  3%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+.s...................................................................... [ 13%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 31%]
+................................................................xxxxxxxx [ 34%]
+xxxx.................................................................... [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 62%]
+........................................................................ [ 65%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 97%]
+.............................................................            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F02-model-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F03-memory-skip] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F04-http-500] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F05-git-dotgit-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F06-write-temp-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F07-approval-payload] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F08-redirect-boundary] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F09-provider-read-bound] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+2063 passed, 2 skipped, 12 xfailed in 207.11s (0:03:27)
+
+## Post-run workspace cleanliness check
+$ git status --short --ignored=no
+[empty output — zero tracked or untracked changes]
