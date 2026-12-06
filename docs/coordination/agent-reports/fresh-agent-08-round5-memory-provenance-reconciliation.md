@@ -4,6 +4,7 @@
 
 - **Fresh-Agent ID:** `Fresh-08` ([Issue #78](https://github.com/yashmitvats1-hash/Arion/issues/78), [Issue #77](https://github.com/yashmitvats1-hash/Arion/issues/77))
 - **Report branch & PR:** `arena/a7c9d791-arion` → open report-only [PR #71](https://github.com/yashmitvats1-hash/Arion/pull/71) targeting `coordination/30-agent-work-orders-2026-12-05` (**kept open and unmerged**)
+- **Round 5 suite/log/report commit SHA:** `a8daba32d0ae0203d1e2d0eb2ae190334805b0a7` (followed by this SHA-receipt commit on `arena/a7c9d791-arion`; Issue #78 `403` permission log recorded at `docs/coordination/agent-evidence/fresh-agent-08/issue78-comment-permission-log.txt`)
 - **Frozen `main` SHA:** `77dad38ed05e4992a471f86c205a626e96ab81a0`
 - **Frozen validation ref & SHA:** `refs/heads/candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (untouched, unmoved)
   - Root tree SHA: `5410763bd0b46dab426bc28cceed0862cefd1d25`
