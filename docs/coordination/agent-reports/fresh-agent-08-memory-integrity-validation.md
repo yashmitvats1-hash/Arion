@@ -14,7 +14,7 @@
 - **Fresh-08 test/report commit lineage on `arena/a7c9d791-arion`:**
   - Onboarding: `cf002056297e425a9f7894884d7d166bdb1851e2` → `fb4d152b319958f6ce61e9baf14df8490594597c`
   - Interim pre-pin validation: `e5cc96fedef5d291baef8fb398241e0d91d0f48c` → `ad156036d5dcd66b085a652d0ec5cbf512c8e18e`
-  - Canonical same-SHA validation commit: recorded in the receipt commit & PR #71 conversation immediately upon push
+  - Canonical same-SHA validation suite/log/report commit: `a9819ae64fcf952d03ddb2bb0d7aa285d3034695` (followed by this SHA-receipt commit on `arena/a7c9d791-arion`)
 - **Fresh-08 Memory-Integrity Lane Verdict on `5c505a413de867d485a53ad8d66da5bd097cb9c2`:** **`FAIL` — `HOLD / NOT READY`**
   - **Canonical run result (unpooled, single-SHA):** **`19` collected: `5 passed` (`F08-CTRL-01..05`), `14 failed` (`F08-MEM-01..14`), `0 skipped`, `0 xfailed`, exit code `1`.**
 
