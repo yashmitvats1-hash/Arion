@@ -1,0 +1,27 @@
+# Agent 28 — attempt to comment on Issue #78 (permission blocked)
+
+- **When:** 2026-12-06 UTC, immediately after pushing report commit
+  `10c93f56f79f4a7e5578cd1bb81e69b4bb95c9d5`.
+- **Command:**
+
+  ```
+  gh issue comment 78 --body '<Agent 28 Round 5 status>'
+  ```
+
+- **Exit status:** 1
+- **Exact error (stderr, verbatim):**
+
+  ```
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  ```
+
+- **Interpretation:** the GitHub App token used by this session cannot create comments on
+  repository issues. The request was rejected before any comment was posted; no comment exists
+  on Issue #78 from Agent 28. The same error occurred earlier for Issue #32 and Issue #45
+  (see `issue32-comment-attempt.txt`). Pull request conversation comments are writable.
+
+- **Fallback taken (Issue #78 §5):** the complete entry is published in the Agent 28 report PR
+  conversation (https://github.com/yashmitvats1-hash/Arion/pull/55) and committed as
+  `docs/coordination/agent-reports/agent-28-issue78-entry.md`.
+
+No token, credential or secret is included in this record.
