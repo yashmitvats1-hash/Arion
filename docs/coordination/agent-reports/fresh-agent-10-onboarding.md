@@ -93,8 +93,8 @@
 
 **This submission:** report file committed on `arena/e7506226-arion`; report-only PR opened against `coordination/30-agent-work-orders-2026-12-05`; Issue #64 comment attempted (result recorded below).
 
-- Report commit SHA: (filled after push — see PR description)
-- Issue #64 comment result: (filled after attempt — see PR description)
+- Report commit SHA: `9ecc9e2c5b9185f8fd68e8ba8c913fa59de4c504` (initial report commit; this fallback note is a follow-up commit on the same branch — see PR #68 for the current head SHA)
+- Issue #64 comment result: **BLOCKED** — `gh issue comment 64 --body-file /tmp/issue64-comment.md` returned `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (exit code 1). Per Issue #64 §5 fallback, the complete report is published in the PR #68 conversation and this exact error is recorded here. No report was routed through the repository owner.
 
 ## 6. Workstream fit
 
