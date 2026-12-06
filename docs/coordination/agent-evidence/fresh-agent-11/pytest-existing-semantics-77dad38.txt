@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 35 items
+
+tests/test_semantics.py ....                                             [ 11%]
+tests/test_capabilities.py .....s....                                    [ 40%]
+tests/test_write_capability.py ..........                                [ 68%]
+tests/test_append_capability.py ...........                              [100%]
+
+======================== 34 passed, 1 skipped in 0.28s =========================
