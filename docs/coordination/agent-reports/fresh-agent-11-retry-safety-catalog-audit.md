@@ -28,7 +28,7 @@
 |---|---|---|---|
 | **Tested source (baseline)** | `main` | `77dad38ed05e4992a471f86c205a626e96ab81a0` | audited tree |
 | **Tested source (inspection only, non-canonical)** | PR #62 head `arena/59278080-arion` | `5c505a413de867d485a53ad8d66da5bd097cb9c2` | extracted read-only to `/tmp`, not fetched into the branch |
-| Report branch head (this report) | `arena/5cbf3b71-arion` | `416514a45b989c132aee3b6359a0dd09a73f6d4b` → **superseded by the commit that adds this file** (pinned in §10) | report/evidence/tests only |
+| Report branch head (this report) | `arena/5cbf3b71-arion` | `a58f3374e20be73e017a34126fd07df7d303da35` (this report; parent `416514a4…`) | report/evidence/tests only |
 | PR base | `coordination/30-agent-work-orders-2026-12-05` | `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb` | — |
 | Coordinate: Agent 11 | PR #56 head `arena/9ec54f5d-arion` | `4d818da40532a7185e4e9c7f34d8797f71340a31` (OPEN) | `arion/resource/**` |
 | Coordinate: Agent 23 | PR #35 head `arena/ef6bf8d5-arion` | `6d9020013b2027d0dea2734cc5870cd701072615` (OPEN) | crash/recovery validation |
@@ -316,7 +316,12 @@ Candidate `5c505a4` adds a sentinel (`UNDECLARED`) plus `side_effects_declared` 
 | `tests/independent/fresh-agent-11/test_retry_safety_runtime.py` | `64ebef846526ec01e6411a4f28e22e170a210ec125d554d8370c4fe2ee7a711c` |
 | `docs/coordination/agent-evidence/fresh-agent-11/audit_retry_safety.py` | `b1b661fbb7379c1a3e75ed3770a7393f91642ee4ad419ef5d9d93807a50fa778` |
 | `docs/coordination/agent-evidence/fresh-agent-11/audit-77dad38-output.txt` | `01c2283e60beeba9a481fbfb09ade3c544d4be3a8f55c256cdb1229e7f91a8dc` |
-| `docs/coordination/agent-evidence/fresh-agent-11/pytest-baseline-77dad38-all.txt` | see commit (file added same commit) |
-| Report commit | pinned in the follow-up docs-only commit on `arena/5cbf3b71-arion`; PR #69 head |
+| `docs/coordination/agent-evidence/fresh-agent-11/pytest-baseline-77dad38-all.txt` | `4f4c70e414064c6fcde0f574e5a8e2f21043cb5c161299fc44c11fc3375f543a` |
+| `docs/coordination/agent-evidence/fresh-agent-11/pytest-noncanonical-5c505a4-all.txt` | `1a75ffa8aa83d3a521bbb3392d12c75f11ebc222721b298ffde6cf8d4576f0fb` |
+| `docs/coordination/agent-evidence/fresh-agent-11/pytest-existing-control-77dad38.txt` | `542406277ea93e699823d7a930eeb53178b47308c7f85a54664aa2f98476619e` |
+| `docs/coordination/agent-evidence/fresh-agent-11/pytest-existing-semantics-77dad38.txt` | `bf06d4b252ca78ca74e375d64bcb56f22f33e5fadbb1edbec3b63595436311ad` |
+| `docs/coordination/agent-evidence/fresh-agent-11/pytest-runtime-77dad38.txt` | `c14593b92472e916bb685a28d8251414ae2826b7551124ea0679184e3ea7dfa1` |
+| `docs/coordination/agent-evidence/fresh-agent-11/audit-5c505a4-output-NONCANONICAL.txt` | `4a4a17b6ba381a7be554441625ddd3c1f4ecd85480a393467d7ae3b2ae545aae` |
+| Report commit | `a58f3374e20be73e017a34126fd07df7d303da35` on `arena/5cbf3b71-arion`; PR #69 head |
 
 Publication: report + evidence + tests committed on `arena/5cbf3b71-arion` and pushed to the existing PR #69 (base `coordination/30-agent-work-orders-2026-12-05`), **kept open and unmerged**. Issue #77 assignment acknowledgement and this report's summary were published in the PR #69 conversation, with the exact Issue #64 comment permission error (`Resource not accessible by integration`) recorded in the onboarding report §5.
