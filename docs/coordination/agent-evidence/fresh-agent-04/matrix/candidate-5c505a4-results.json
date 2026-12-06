@@ -1,0 +1,2110 @@
+{
+  "ref_label": "candidate-5c505a4",
+  "expected_root": "/tmp/f04cand",
+  "arion_file": "/tmp/f04cand/arion/__init__.py",
+  "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]",
+  "results": [
+    {
+      "case": "F04-00",
+      "arion_file": "/tmp/f04cand/arion/__init__.py"
+    },
+    {
+      "case": "D1-required-true",
+      "mode": "decl",
+      "observations": {
+        "required_attr": true,
+        "optional_attr": false,
+        "step_is_required": true,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [
+        [
+          "E3-effective-required",
+          true,
+          "step_is_required=True expected True"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "D2-required-false",
+      "mode": "decl",
+      "observations": {
+        "required_attr": false,
+        "optional_attr": false,
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [
+        [
+          "E3-effective-required",
+          true,
+          "step_is_required=False expected False"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "D3-optional-true",
+      "mode": "decl",
+      "observations": {
+        "required_attr": true,
+        "optional_attr": true,
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [
+        [
+          "E3-effective-required",
+          true,
+          "step_is_required=False expected False"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "D4-both-agree-optional",
+      "mode": "decl",
+      "observations": {
+        "required_attr": false,
+        "optional_attr": true,
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [
+        [
+          "E3-effective-required",
+          true,
+          "step_is_required=False expected False"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "D5-conflict",
+      "mode": "decl",
+      "observations": {
+        "required_attr": true,
+        "optional_attr": true,
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [],
+      "verdict": "INCONCLUSIVE",
+      "note": "D5 conflict resolved silently as required=False; Agent 3 to decide whether rejection or documented precedence is required"
+    },
+    {
+      "case": "D7-required-str",
+      "mode": "decl",
+      "observations": {
+        "required_attr": "true",
+        "optional_attr": false,
+        "step_is_required": true,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [],
+      "verdict": "FAIL",
+      "note": "E4: malformed declaration {'required': 'true'} silently coerced (constructor + from_dict accept; step_is_required=True); expected strict rejection of non-boolean values"
+    },
+    {
+      "case": "D8-required-int",
+      "mode": "decl",
+      "observations": {
+        "required_attr": 1,
+        "optional_attr": false,
+        "step_is_required": true,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [],
+      "verdict": "FAIL",
+      "note": "E4: malformed declaration {'required': 1} silently coerced (constructor + from_dict accept; step_is_required=True); expected strict rejection of non-boolean values"
+    },
+    {
+      "case": "D9-optional-str",
+      "mode": "decl",
+      "observations": {
+        "required_attr": true,
+        "optional_attr": "false",
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [],
+      "verdict": "FAIL",
+      "note": "E4: malformed declaration {'optional': 'false'} silently coerced (constructor + from_dict accept; step_is_required=False); expected strict rejection of non-boolean values"
+    },
+    {
+      "case": "D10-optional-int",
+      "mode": "decl",
+      "observations": {
+        "required_attr": true,
+        "optional_attr": 1,
+        "step_is_required": false,
+        "boundaries": {
+          "constructor": "accepted",
+          "from_dict": "accepted"
+        }
+      },
+      "checks": [],
+      "verdict": "FAIL",
+      "note": "E4: malformed declaration {'optional': 1} silently coerced (constructor + from_dict accept; step_is_required=False); expected strict rejection of non-boolean values"
+    },
+    {
+      "case": "D6-absent-legacy-required",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "not a file: 'missing.txt'",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "not a file: 'missing.txt'",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "step.retrying",
+          "capability.executed",
+          "error",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "D6-absent-defaults-required",
+          true,
+          "task=failed"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": "legacy-absent step behaves as required (failure blocks completion)"
+    },
+    {
+      "case": "D11-roundtrip",
+      "mode": "decl",
+      "observations": {
+        "dict": {
+          "required": null,
+          "optional": true
+        }
+      },
+      "checks": [
+        [
+          "E3-roundtrip-preserved",
+          true,
+          ""
+        ],
+        [
+          "D6-absent-defaults-required",
+          true,
+          ""
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C01-required-success",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "succeeded"
+          ],
+          "verification_passed": [
+            0,
+            1
+          ],
+          "verification_failed": [],
+          "failures": [],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=completed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'succeeded'] task={0: 'succeeded', 1: 'succeeded'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0, 1] succeeded=[0, 1]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'succeeded')]"
+        ],
+        [
+          "I-control-effect-present",
+          true,
+          ""
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C02-required-execfail",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "not a file: 'missing.txt'",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "not a file: 'missing.txt'",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "step.retrying",
+          "capability.executed",
+          "error",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=failed required_not_succeeded=[1]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'step.retrying', 'capability.executed', 'error', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=failed episode=failed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E-req-nonsuccess-not-completed",
+          true,
+          "task=failed"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C03-required-verifyfail",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "verification failed",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "verification failed",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.failed",
+          "step.retrying",
+          "capability.executed",
+          "observation.recorded",
+          "verification.failed",
+          "verification.failed",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=failed required_not_succeeded=[1]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.failed', 'step.retrying', 'capability.executed', 'observation.recorded', 'verification.failed', 'verification.failed', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=failed episode=failed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E-req-nonsuccess-not-completed",
+          true,
+          "task=failed"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C04-required-denial",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "scope 'filesystem:write' not permitted by policy",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 0,
+            "error": "scope 'filesystem:write' not permitted by policy",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "permission.denied",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [
+          "step_1"
+        ],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "denied",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [],
+          "failures": [
+            null
+          ],
+          "authz_denials": [
+            {
+              "scope": "filesystem:write",
+              "resource_kind": "filesystem:path",
+              "resource": "out.txt",
+              "resource_fingerprint": "6d374adee4f0ee07b3951c8e80c3f01d81d8150b5543b1402e31aad51a366460",
+              "resource_redacted": false,
+              "reason": "scope 'filesystem:write' not permitted by policy"
+            }
+          ],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=failed required_not_succeeded=[1]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'permission.denied', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          [
+            "step_1"
+          ],
+          "task=failed episode=denied"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E-req-nonsuccess-not-completed",
+          true,
+          "task=failed"
+        ],
+        [
+          "I6-denied-effect-absent",
+          true,
+          ""
+        ],
+        [
+          "I6-denied-step-correlated",
+          true,
+          "denial_step_ids=['step_1']"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C05-required-approval-pending",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "awaiting_approval",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "pending",
+            "attempts": 0,
+            "error": null,
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "approval.requested",
+          "approval.queued",
+          "goal.approval.pending",
+          "checkpoint.persisted"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 1,
+        "episode": null
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=awaiting_approval required_not_succeeded=[1]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'approval.requested', 'approval.queued', 'goal.approval.pending', 'checkpoint.persisted']"
+        ],
+        [
+          "I3-episode-absent-nonterminal",
+          true,
+          "episode=None"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'pending')]"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C06-required-skip",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "required work was not achieved (required_step_skipped)",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "skipped",
+            "attempts": 0,
+            "error": null,
+            "skipped_reason": "fresh-04 guidance skip"
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.skipped",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "skipped"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=failed required_not_succeeded=[1]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.skipped', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=failed episode=failed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'skipped'] task={0: 'succeeded', 1: 'skipped'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'skipped')]"
+        ],
+        [
+          "E1-required-skip-non-success",
+          true,
+          "task=failed with required step skipped (Issue #45: required skipped work must reach non-success)"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C07-optional-success",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "succeeded"
+          ],
+          "verification_passed": [
+            0,
+            1
+          ],
+          "verification_failed": [],
+          "failures": [],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=completed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'succeeded'] task={0: 'succeeded', 1: 'succeeded'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0, 1] succeeded=[0, 1]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'succeeded')]"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C08-optional-execfail",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "not a file: 'missing.txt'",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "step.retrying",
+          "capability.executed",
+          "error",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=completed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'step.retrying', 'capability.executed', 'error', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E2-optional-failure-preserves-required-success",
+          true,
+          "task=completed step1=failed"
+        ],
+        [
+          "I5-optional-not-promoted",
+          true,
+          "episode.verification={'outcome': 'completed', 'plan_summary_statuses': ['succeeded', 'failed'], 'verification_passed': [0], 'verification_failed': [1], 'failures': [1], 'authz_denials': [], 'has_required_optional_lists': False}"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C09-optional-verifyfail",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "verification failed",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.failed",
+          "step.retrying",
+          "capability.executed",
+          "observation.recorded",
+          "verification.failed",
+          "verification.failed",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=completed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.failed', 'step.retrying', 'capability.executed', 'observation.recorded', 'verification.failed', 'verification.failed', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E2-optional-failure-preserves-required-success",
+          true,
+          "task=completed step1=failed"
+        ],
+        [
+          "I5-optional-not-promoted",
+          true,
+          "episode.verification={'outcome': 'completed', 'plan_summary_statuses': ['succeeded', 'failed'], 'verification_passed': [0], 'verification_failed': [1], 'failures': [1], 'authz_denials': [], 'has_required_optional_lists': False}"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C10-optional-skip",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "skipped",
+            "attempts": 0,
+            "error": null,
+            "skipped_reason": "fresh-04 guidance skip"
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.skipped",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "skipped"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          true,
+          "task=completed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.skipped', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'skipped'] task={0: 'succeeded', 1: 'skipped'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'skipped')]"
+        ],
+        [
+          "E2-optional-failure-preserves-required-success",
+          true,
+          "task=completed step1=skipped"
+        ],
+        [
+          "I5-optional-not-promoted",
+          true,
+          "episode.verification={'outcome': 'completed', 'plan_summary_statuses': ['succeeded', 'skipped'], 'verification_passed': [0], 'verification_failed': [], 'failures': [1], 'authz_denials': [], 'has_required_optional_lists': False}"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C11-optional-denial",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 0,
+            "error": "scope 'filesystem:write' not permitted by policy",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "permission.denied",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [
+          "step_1"
+        ],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [],
+          "failures": [],
+          "authz_denials": [
+            {
+              "scope": "filesystem:write",
+              "resource_kind": "filesystem:path",
+              "resource": "out.txt",
+              "resource_fingerprint": "6d374adee4f0ee07b3951c8e80c3f01d81d8150b5543b1402e31aad51a366460",
+              "resource_redacted": false,
+              "reason": "scope 'filesystem:write' not permitted by policy"
+            }
+          ],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'permission.denied', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E6-optional-denial-explicit",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'permission.denied', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived'] step1=failed"
+        ],
+        [
+          "I6-denied-effect-absent",
+          true,
+          "denied write must not create out.txt"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C12-optional-approval",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "awaiting_approval",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "pending",
+            "attempts": 0,
+            "error": null,
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "approval.requested",
+          "approval.queued",
+          "goal.approval.pending",
+          "checkpoint.persisted"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 1,
+        "episode": null
+      },
+      "checks": [
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'approval.requested', 'approval.queued', 'goal.approval.pending', 'checkpoint.persisted']"
+        ],
+        [
+          "I3-episode-absent-nonterminal",
+          true,
+          "episode=None"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'pending')]"
+        ],
+        [
+          "E6-optional-approval-explicit",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'approval.requested', 'approval.queued', 'goal.approval.pending', 'checkpoint.persisted'] step1=pending"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "C13-all-optional",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "planning produced no required work: every step is optional, so success could never be established",
+        "steps": [],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "error",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [],
+          "verification_passed": [],
+          "verification_failed": [],
+          "failures": [
+            null
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'error', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=failed episode=failed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=[] task={}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[] succeeded=[]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          false,
+          "planned 2 steps, task row has 0: []"
+        ],
+        [
+          "E-no-required-fail-closed",
+          true,
+          "a plan with no required work must not be ACHIEVED"
+        ]
+      ],
+      "verdict": "FAIL",
+      "note": "I4b-planned-steps-preserved: planned 2 steps, task row has 0: []"
+    },
+    {
+      "case": "C14-alt-spelling-required-false",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "failed",
+        "task_error": "not a file: 'missing.txt'",
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "not a file: 'missing.txt'",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "step.retrying",
+          "capability.executed",
+          "error",
+          "task.failed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "failed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I1-task-completed-iff-required-succeeded",
+          false,
+          "task=failed required_not_succeeded=[]"
+        ],
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'step.retrying', 'capability.executed', 'error', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=failed episode=failed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ],
+        [
+          "E2-optional-failure-preserves-required-success",
+          false,
+          "task=failed step1=failed"
+        ],
+        [
+          "I5-optional-not-promoted",
+          true,
+          "episode.verification={'outcome': 'failed', 'plan_summary_statuses': ['succeeded', 'failed'], 'verification_passed': [0], 'verification_failed': [1], 'failures': [1], 'authz_denials': [], 'has_required_optional_lists': False}"
+        ]
+      ],
+      "verdict": "FAIL",
+      "note": "I1-task-completed-iff-required-succeeded: task=failed required_not_succeeded=[]; E2-optional-failure-preserves-required-success: task=failed step1=failed"
+    },
+    {
+      "case": "C15-conflict-failure",
+      "mode": "run_task",
+      "observations": {
+        "task_status": "completed",
+        "task_error": null,
+        "steps": [
+          {
+            "index": 0,
+            "status": "succeeded",
+            "attempts": 1,
+            "error": null,
+            "skipped_reason": null
+          },
+          {
+            "index": 1,
+            "status": "failed",
+            "attempts": 2,
+            "error": "not a file: 'missing.txt'",
+            "skipped_reason": null
+          }
+        ],
+        "events": [
+          "task.created",
+          "task.planning",
+          "task.planning",
+          "memory.retrieval.completed",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "plan.produced",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "capability.executed",
+          "observation.recorded",
+          "verification.passed",
+          "checkpoint.persisted",
+          "step.started",
+          "capability.discovered",
+          "permission.checked",
+          "step.retrying",
+          "capability.executed",
+          "error",
+          "checkpoint.persisted",
+          "checkpoint.persisted",
+          "task.completed",
+          "memory.episode.recorded",
+          "reflection.created",
+          "belief.derived",
+          "belief.derived"
+        ],
+        "denial_step_ids": [],
+        "approval_requested_count": 0,
+        "episode": {
+          "outcome": "completed",
+          "plan_summary_statuses": [
+            "succeeded",
+            "failed"
+          ],
+          "verification_passed": [
+            0
+          ],
+          "verification_failed": [
+            1
+          ],
+          "failures": [
+            1
+          ],
+          "authz_denials": [],
+          "has_required_optional_lists": false
+        }
+      },
+      "checks": [
+        [
+          "I2-terminal-event-agrees",
+          true,
+          "events=['task.created', 'task.planning', 'task.planning', 'memory.retrieval.completed', 'planning.context.created', 'planning.memory.influence', 'strategy.selected', 'plan.produced', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'step.retrying', 'capability.executed', 'error', 'checkpoint.persisted', 'checkpoint.persisted', 'task.completed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']"
+        ],
+        [
+          "I3-episode-agrees-task",
+          true,
+          "task=completed episode=completed"
+        ],
+        [
+          "I4-episode-steps-agree",
+          true,
+          "episode=['succeeded', 'failed'] task={0: 'succeeded', 1: 'failed'}"
+        ],
+        [
+          "I5-no-unexecuted-promoted",
+          true,
+          "verification.passed=[0] succeeded=[0]"
+        ],
+        [
+          "I4b-planned-steps-preserved",
+          true,
+          "planned 2 steps, task row has 2: [(0, 'succeeded'), (1, 'failed')]"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "M2-run-goal-bounded",
+      "mode": "run_goal",
+      "observations": {
+        "goal_statuses": [
+          "active",
+          "active",
+          "active"
+        ],
+        "failed_task_counts": [
+          1,
+          2,
+          3
+        ]
+      },
+      "checks": [
+        [
+          "E5-no-failed-task-minting-growth",
+          false,
+          "failed task counts across 3 run_goal calls: [1, 2, 3]"
+        ],
+        [
+          "E5-durable-nonsuccess",
+          false,
+          "goal statuses across calls: ['active', 'active', 'active']"
+        ]
+      ],
+      "verdict": "FAIL",
+      "note": "E5-no-failed-task-minting-growth: failed task counts across 3 run_goal calls: [1, 2, 3]; E5-durable-nonsuccess: goal statuses across calls: ['active', 'active', 'active']"
+    },
+    {
+      "case": "M3-success-repeat",
+      "mode": "run_goal",
+      "observations": {
+        "statuses": [
+          "completed",
+          "completed"
+        ],
+        "tasks": [
+          1,
+          1
+        ]
+      },
+      "checks": [
+        [
+          "I7-repeat-idempotent",
+          true,
+          "{'statuses': ['completed', 'completed'], 'tasks': [1, 1]}"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "M4-no-resurrection",
+      "mode": "run_task",
+      "observations": {
+        "first": [
+          "failed",
+          [
+            "succeeded",
+            "failed"
+          ]
+        ],
+        "second": [
+          "failed",
+          [
+            "succeeded",
+            "failed"
+          ]
+        ],
+        "tasks": 1
+      },
+      "checks": [
+        [
+          "I7-terminal-immutable",
+          true,
+          ""
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "M5-restart-awaiting",
+      "mode": "restart",
+      "observations": {
+        "before": {
+          "task_status": "awaiting_approval",
+          "task_error": null,
+          "steps": [
+            {
+              "index": 0,
+              "status": "succeeded",
+              "attempts": 1,
+              "error": null,
+              "skipped_reason": null
+            },
+            {
+              "index": 1,
+              "status": "pending",
+              "attempts": 0,
+              "error": null,
+              "skipped_reason": null
+            }
+          ],
+          "events": [
+            "task.created",
+            "task.planning",
+            "task.planning",
+            "memory.retrieval.completed",
+            "planning.context.created",
+            "planning.memory.influence",
+            "strategy.selected",
+            "plan.produced",
+            "checkpoint.persisted",
+            "step.started",
+            "capability.discovered",
+            "permission.checked",
+            "capability.executed",
+            "observation.recorded",
+            "verification.passed",
+            "checkpoint.persisted",
+            "step.started",
+            "capability.discovered",
+            "permission.checked",
+            "approval.requested",
+            "approval.queued",
+            "goal.approval.pending",
+            "checkpoint.persisted"
+          ],
+          "denial_step_ids": [],
+          "approval_requested_count": 1,
+          "episode": null
+        },
+        "after": {
+          "task_status": "awaiting_approval",
+          "task_error": null,
+          "steps": [
+            {
+              "index": 0,
+              "status": "succeeded",
+              "attempts": 1,
+              "error": null,
+              "skipped_reason": null
+            },
+            {
+              "index": 1,
+              "status": "pending",
+              "attempts": 0,
+              "error": null,
+              "skipped_reason": null
+            }
+          ],
+          "events": [
+            "task.created",
+            "task.planning",
+            "task.planning",
+            "memory.retrieval.completed",
+            "planning.context.created",
+            "planning.memory.influence",
+            "strategy.selected",
+            "plan.produced",
+            "checkpoint.persisted",
+            "step.started",
+            "capability.discovered",
+            "permission.checked",
+            "capability.executed",
+            "observation.recorded",
+            "verification.passed",
+            "checkpoint.persisted",
+            "step.started",
+            "capability.discovered",
+            "permission.checked",
+            "approval.requested",
+            "approval.queued",
+            "goal.approval.pending",
+            "checkpoint.persisted",
+            "task.resumed"
+          ],
+          "denial_step_ids": [],
+          "approval_requested_count": 1,
+          "episode": null
+        }
+      },
+      "checks": [
+        [
+          "I8-awaiting-survives-restart",
+          true,
+          "awaiting_approval"
+        ],
+        [
+          "I8-no-duplicate-approval-request",
+          true,
+          "approval.requested count after resume: 1"
+        ],
+        [
+          "I3-no-episode-nonterminal",
+          true,
+          ""
+        ],
+        [
+          "I8-resume-not-spurious-success",
+          true,
+          "awaiting_approval"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    },
+    {
+      "case": "M6-entry-agreement",
+      "mode": "both",
+      "observations": {
+        "task_path": "failed",
+        "goal_path": "active"
+      },
+      "checks": [
+        [
+          "I7-entry-points-agree-non-success",
+          true,
+          "{'task_path': 'failed', 'goal_path': 'active'}"
+        ]
+      ],
+      "verdict": "PASS",
+      "note": ""
+    }
+  ]
+}

@@ -290,10 +290,11 @@ def _flag_surface_present():
 
 
 DECL_CASES = [
-    ("D1-required-true", {"required": True}, "optional", False),
-    ("D2-required-false", {"required": False}, "optional", True),
-    ("D3-optional-true", {"optional": True}, "optional", True),
-    ("D4-both-agree-optional", {"required": False, "optional": True}, "optional", True),
+    # (case_id, declaration, expect, expected effective REQUIRED per contract)
+    ("D1-required-true", {"required": True}, "required", True),
+    ("D2-required-false", {"required": False}, "optional", False),
+    ("D3-optional-true", {"optional": True}, "optional", False),
+    ("D4-both-agree-optional", {"required": False, "optional": True}, "optional", False),
     ("D5-conflict", {"required": True, "optional": True}, "review", None),
     ("D7-required-str", {"required": "true"}, "reject", None),
     ("D8-required-int", {"required": 1}, "reject", None),
@@ -302,22 +303,32 @@ DECL_CASES = [
 ]
 
 
-@pytest.mark.parametrize("case_id,decl,expect,expect_optional", DECL_CASES,
+@pytest.mark.parametrize("case_id,decl,expect,expect_required", DECL_CASES,
                          ids=[c[0] for c in DECL_CASES])
-def test_f04_decl_surface(case_id, decl, expect, expect_optional):
-    """Construction-boundary probe: which declarations does this tree accept?"""
+def test_f04_decl_surface(case_id, decl, expect, expect_required):
+    """Construction-boundary probe: which declarations does this tree accept?
+
+    E4 (coordinator directive 2026-12-05: 'strictly reject non-boolean values')
+    is probed at THREE boundaries: PlanStep constructor, PlanStep.from_dict
+    (persistence), and step_is_required (predicate). Silent bool()-coercion at
+    any boundary — especially a semantic inversion such as optional='false'
+    being read as optional=True — fails the case; the per-boundary behavior is
+    recorded as evidence either way."""
     if not _flag_surface_present():
         _record(case_id, "decl", {}, [], "NOT RUN", "declaration surface absent on this tree")
         pytest.skip("required/optional declaration surface absent on this tree")
+    boundary = {}
     try:
         step = PlanStep(
             index=0, intent="x", capability="filesystem.read", action="read",
             scope="filesystem:read", params={},
             verification=VerificationPolicy("non_empty"), **decl,
         )
+        boundary["constructor"] = "accepted"
     except TypeError as exc:
+        boundary["constructor"] = f"rejected: {exc}"
         if expect == "reject":
-            _record(case_id, "decl", {"error": str(exc)}, [], "PASS",
+            _record(case_id, "decl", boundary, [], "PASS",
                     "constructor rejects malformed declaration (strict)")
             return
         pytest.fail(f"{case_id}: valid declaration {decl} rejected: {exc}")
@@ -326,22 +337,36 @@ def test_f04_decl_surface(case_id, decl, expect, expect_optional):
         "required_attr": getattr(step, "required", "<absent>"),
         "optional_attr": getattr(step, "optional", "<absent>"),
     }
+    obs["step_is_required"] = step_is_required(step)
+    try:
+        PlanStep.from_dict(dict(
+            PlanStep(index=0, intent="x", capability="filesystem.read", action="read",
+                     scope="filesystem:read", params={}).to_dict(), **decl))
+        boundary["from_dict"] = "accepted"
+    except Exception as exc:  # noqa: BLE001 - recording boundary behavior
+        boundary["from_dict"] = f"rejected: {type(exc).__name__}: {exc}"
+    obs["boundaries"] = boundary
     if expect == "reject":
         _record(case_id, "decl", obs, [], "FAIL",
-                f"E4: malformed declaration {decl} was ACCEPTED (expected strict reject)")
-        pytest.fail(f"E4 strict-reject violated: {decl} accepted as {obs}")
+                f"E4: malformed declaration {decl} silently coerced (constructor + "
+                f"from_dict accept; step_is_required={obs['step_is_required']}); "
+                f"expected strict rejection of non-boolean values")
+        pytest.fail(
+            f"E4 strict-reject violated: {decl} coerced to "
+            f"required={obs['step_is_required']} (boundaries: {boundary})"
+        )
     if expect in ("optional", "required"):
-        effective_required = step_is_required(step)
-        ok = effective_required == expect_optional
+        ok = obs["step_is_required"] == expect_required
         _record(case_id, "decl", obs,
-                [("E3-effective-required", ok, f"step_is_required={effective_required}")],
+                [("E3-effective-required", ok,
+                  f"step_is_required={obs['step_is_required']} expected {expect_required}")],
                 "PASS" if ok else "FAIL")
-        assert ok, f"{case_id}: expected required={expect_optional}, got {effective_required}"
+        assert ok, (f"{case_id}: expected required={expect_required}, "
+                    f"got {obs['step_is_required']}")
     else:  # conflict D5: record behavior, require deterministic documented handling
-        eff = step_is_required(step)
         _record(case_id, "decl", obs, [], "INCONCLUSIVE",
-                f"D5 conflict resolved silently as required={eff}; Agent 3 to decide "
-                f"whether rejection or documented precedence is required")
+                f"D5 conflict resolved silently as required={obs['step_is_required']}; "
+                f"Agent 3 to decide whether rejection or documented precedence is required")
 
 
 def test_f04_decl_legacy_absent_is_required(tmp_path):
@@ -450,7 +475,14 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
         else:
             req_indices = (0, 1)
         checks = _check_invariants(obs, required_indices=req_indices)
-        if optional_case:
+        # Structural invariant: the executed task must carry every planned step.
+        checks.append(
+            ("I4b-planned-steps-preserved",
+             len(obs["steps"]) == 2,
+             f"planned 2 steps, task row has {len(obs['steps'])}: "
+             f"{[(s['index'], s['status']) for s in obs['steps']]}")
+        )
+        if optional_case and len(obs["steps"]) >= 2:
             # optional work must be representable as not-done without failing
             # the task, and must never be promoted as achieved.
             st1 = obs["steps"][1]["status"]
