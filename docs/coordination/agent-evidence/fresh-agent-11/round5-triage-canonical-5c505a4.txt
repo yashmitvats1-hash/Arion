@@ -1,0 +1,33 @@
+# Fresh-11 Round 5 (Issue #78) — Phase A triage of the retry-safety finding
+# executed 2026-12-06T09:56:01Z
+# tested source: 5c505a413de867d485a53ad8d66da5bd097cb9c2 (frozen validation SHA)
+
+=== Issue #78 section 2.3 statement under test ===
+  '4/13 focused cases failed. A mid-run retry path reportedly reads bare spec.retry_safe
+   while crash replay uses declaration-aware logic, permitting a duplicate mutation;
+   omitted declarations and approval-fingerprint drift also need review.'
+
+=== GATE ASYMMETRY: two gates, one declaration ===
+--- crash/replay gate (declaration-aware) ---
+        replayable: list[PlanStep] = []
+        fenced: list[tuple[PlanStep, Any]] = []
+        for step in stuck:
+            spec = self.registry.action_spec(step.capability, step.action)
+            if spec is not None and getattr(spec, "replay_declared", False):
+                replayable.append(step)
+            elif (attempted is not None and spec is not None
+                  and is_mutating(spec) and _step_id(step) not in attempted):
+                replayable.append(step)  # provably never invoked
+--- mid-run retry gate (bare resolved value) ---
+                if step.attempts >= step.max_attempts or not spec.retry_safe:
+
+=== INTERNAL CONSISTENCY: any cross-field rule enforced on the pin? ===
+declaration                                  registration is_mutating replay_declared
+retry_safe=True + idempotent=False           ACCEPTED   True        False
+retry_safe=True + side_effects=mutating      ACCEPTED   True        False
+irreversible + retry_safe=True               ACCEPTED   True        False
+reversible=False + side_effects=read_only    ACCEPTED   False       True
+
+CONCLUSION: the pin enforces per-field TYPE + TAXONOMY only (F11-2 closed).
+It enforces NO cross-field consistency: a self-contradictory declaration is
+ACCEPTED, and the mid-run retry gate then acts on the contradictory field.

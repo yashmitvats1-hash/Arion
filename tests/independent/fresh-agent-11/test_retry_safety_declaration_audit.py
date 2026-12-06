@@ -157,3 +157,88 @@ def test_planstep_max_attempts_bounded():
     s = PlanStep(index=0, intent="i", capability="c", action="a", scope="s")
     assert s.max_attempts == 2
     assert s.attempts == 0
+
+
+# ---------------------------------------------------------------------------
+# Round 5 (Issue #78) additions — INTERNAL CONSISTENCY of an explicit declaration.
+#
+# Added after the canonical-pin run. The candidate (5c505a4) validates that each
+# field is well-typed and in-taxonomy, but performs NO cross-field consistency
+# check: a declaration that explicitly contradicts itself is accepted, and the
+# retry gate then acts on the contradiction. These cases are NEW and do not
+# modify any previously published verdict.
+# ---------------------------------------------------------------------------
+
+def _register(spec):
+    reg = CapabilityRegistry()
+    reg.register(FakeCap(spec))
+    return reg
+
+
+def test_retry_safe_with_idempotent_false_is_refused():
+    """REQUIRED: retry_safe=True + idempotent=False is self-contradictory."""
+    spec = ActionSpec(name="a", description="a", required_scope="s:write", risk="high",
+                      side_effects="mutating", reversible=False,
+                      idempotent=False, retry_safe=True)
+    try:
+        _register(spec)
+    except Exception:
+        return  # refused = safe
+    assert False, ("retry_safe=True with idempotent=False accepted; the retry gate "
+                   "reads retry_safe, so a non-idempotent mutation is auto-retried")
+
+
+def test_retry_safe_mutation_without_idempotence_is_refused():
+    """REQUIRED: a mutating action may not be retry-safe unless it is idempotent."""
+    spec = ActionSpec(name="a", description="a", required_scope="s:write", risk="high",
+                      side_effects="mutating", reversible=False,
+                      idempotent=True, retry_safe=True)
+    try:
+        _register(spec)
+    except Exception:
+        return
+    assert False, ("side_effects='mutating' + retry_safe=True accepted; replay_declared "
+                   "is False, so restart fences it while the mid-run path retries it")
+
+
+def test_irreversible_with_retry_safe_true_is_refused():
+    """REQUIRED: an irreversible action can never be declared retry-safe."""
+    spec = ActionSpec(name="a", description="a", required_scope="s:write", risk="high",
+                      side_effects="irreversible", reversible=False,
+                      idempotent=False, retry_safe=True)
+    try:
+        _register(spec)
+    except Exception:
+        return
+    assert False, "side_effects='irreversible' + retry_safe=True accepted"
+
+
+def test_reversible_false_on_effect_free_action_is_refused():
+    """REQUIRED: reversible=False on a non-mutating action is an inconsistent declaration."""
+    spec = ActionSpec(name="a", description="a", required_scope="s:read", risk="low",
+                      side_effects="read_only", reversible=False,
+                      idempotent=True, retry_safe=True)
+    try:
+        _register(spec)
+    except Exception:
+        return
+    assert False, "side_effects='read_only' + reversible=False accepted"
+
+
+def test_every_shipped_spec_is_internally_consistent():
+    """Positive control: the 8 shipped specs satisfy the consistency rules."""
+    eng = _engine()
+    reg = eng.registry
+    checked = 0
+    for cap_name in reg.list():
+        for spec in reg.get(cap_name).actions:
+            checked += 1
+            if spec.retry_safe:
+                assert spec.idempotent is True, f"{cap_name}.{spec.name}: retry_safe but not idempotent"
+                assert spec.side_effects in ("none", "read_only"), \
+                    f"{cap_name}.{spec.name}: retry_safe on {spec.side_effects}"
+            if spec.side_effects in ("mutating", "irreversible"):
+                assert spec.reversible is False, f"{cap_name}.{spec.name}: {spec.side_effects} but reversible"
+            if spec.side_effects in ("none", "read_only"):
+                assert spec.reversible is True, f"{cap_name}.{spec.name}: {spec.side_effects} but not reversible"
+    assert checked == 8
