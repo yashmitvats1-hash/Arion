@@ -98,7 +98,13 @@ class _TwoRoleCopy:
                 "source": {"type": "string", "required": True},
                 "dest": {"type": "string", "required": True},
             },
-            default_verification={"policy": "non_empty"},
+            # `write_verified` is a SEMANTIC policy: classify_verification only
+            # lets a mutating action reach SUCCEEDED under a policy its
+            # capability declares trusted. Declaring `non_empty` here makes the
+            # write succeed but the outcome UNVERIFIABLE (finding F19-13), which
+            # would make the positive control fail for a reason unrelated to
+            # approval binding.
+            default_verification={"policy": "write_verified"},
         )
     ]
 
@@ -152,7 +158,7 @@ def _copy_step(dest: str, source: str = "a.txt", index: int = 0) -> PlanStep:
         action="copy",
         scope="filesystem:write",
         params={"source": source, "dest": dest},
-        verification=VerificationPolicy("non_empty"),
+        verification=VerificationPolicy("write_verified"),
     )
 
 
@@ -207,8 +213,20 @@ def test_legitimate_approval_still_executes(tmp_path):
         assert (sandbox / "notes.txt").read_text(encoding="utf-8") == "PUBLIC", (
             "positive control failed: an approved, untargeted write did not happen"
         )
+        # Scope: this control governs APPROVAL BINDING, not terminality.
+        # Whether the task may be reported `completed` is the outcome/
+        # verification contract (Agent 3, outcomes.py) and differs between
+        # trees - asserting it here would make this gate fail for a reason
+        # unrelated to what it tests. What must hold is that the approval
+        # authorised the work and was consumed.
         task = engine.goal_manager.task_history(goal.id)[-1]
-        assert task.status.value == "completed"
+        assert task.steps[0].status.value not in ("pending", "awaiting_approval"), (
+            f"the approved step did not proceed: {task.steps[0].status.value}"
+        )
+        assert not [
+            r for r in engine.approval_store.list_requests()
+            if r.status.value == "pending" and r.task_id == task.id
+        ], "the approval is still pending after being consumed"
     finally:
         engine.close()
 
