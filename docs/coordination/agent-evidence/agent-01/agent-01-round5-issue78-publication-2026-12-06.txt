@@ -1,0 +1,12 @@
+Agent 1 - Round 5 (Issue #78) publication record. 2026-12-06T10:10:12Z
+
+Publication (succeeded):
+  gh pr comment 63 --body-file <round-5 publication>
+  https://github.com/yashmitvats1-hash/Arion/pull/63#issuecomment-7455652660
+  report commit 0be70db81e152c9bfdf7fdec91496a40039c8a21
+
+Direct comment on Issue #78 (denied):
+  command: gh issue comment 78 --body "Agent 1 (Round 5 integration lane) ..."
+  output : Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  note   : the same integration cannot comment on issues (Issue #32, 2026-12-05, recorded in agent-01-issue32-registry-entry-2026-12-05.md).
+  fallback: the publication is made in this agent's own PR conversation (PR #63), as Issue #32's rules require.
