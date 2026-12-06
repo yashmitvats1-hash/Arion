@@ -1,0 +1,169 @@
+# Fresh-11 suites (blobs 79247314635981176e6532ed826c9dba638f5b39, 775c4ca8f07f90f6f4edc77875881e518fea1f05) re-run by Agent 3 on pin 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# command: cd /tmp/r5pin && /tmp/r5venv/bin/python -m pytest tests/independent/fresh-agent-11 -p no:cacheprovider -o addopts="" -v
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /tmp/r5venv/bin/python
+rootdir: /tmp/r5pin
+configfile: pyproject.toml
+collecting ... collected 13 items
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_shipped_catalog_all_explicit_and_valid PASSED [  7%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_minimal_actionspec_defaults_are_fail_closed FAILED [ 15%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_string_retry_safe_false_is_refused PASSED [ 23%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_none_retry_safe_is_refused PASSED [ 30%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_case_mismatched_side_effects_is_refused PASSED [ 38%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_authz_fingerprint_sensitive_to_retry_safe FAILED [ 46%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_authz_fingerprint_sensitive_to_side_effects PASSED [ 53%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_capabilities_summary_exposes_retry_fields PASSED [ 61%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_plan_schema_forbids_model_setting_retry_fields PASSED [ 69%]
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_planstep_max_attempts_bounded PASSED [ 76%]
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_control_well_declared_mutation_is_attempted_once_with_recovery PASSED [ 84%]
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_string_retry_safe_false_causes_retry_of_mutation FAILED [ 92%]
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_omitted_retry_safe_on_mutation_causes_retry FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_minimal_actionspec_defaults_are_fail_closed _______________
+
+    def test_minimal_actionspec_defaults_are_fail_closed():
+        """REQUIRED: omitted retry fields must be UNKNOWN/unsafe, not True."""
+        spec = ActionSpec(name="x", description="x", required_scope="s:read")
+>       assert spec.retry_safe is False, f"omitted retry_safe defaults to {spec.retry_safe!r} (permissive)"
+E       AssertionError: omitted retry_safe defaults to True (permissive)
+E       assert True is False
+E        +  where True = ActionSpec(name='x', description='x', required_scope='s:read', params={}, risk='low', side_effects='read_only', reversible=True, idempotent=True, retry_safe=True, resource_kind=None, resource_param=None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=()).retry_safe
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py:61: AssertionError
+________________ test_authz_fingerprint_sensitive_to_retry_safe ________________
+
+    def test_authz_fingerprint_sensitive_to_retry_safe():
+        """REQUIRED: approval fingerprint must change when retry_safe changes."""
+        eng = _engine()
+        spec = eng.registry.action_spec("filesystem.read", "read")
+        def req():
+            return AuthorizationRequest(actor=Actor.user("u"), task_id="t", step_index=0,
+                capability="filesystem.read", action="read", scope=spec.required_scope,
+                params={"path": "README.md"}, resource="README.md", resource_kind="filesystem:path",
+                risk=spec.risk, side_effects=spec.side_effects,
+                idempotent=spec.idempotent, retry_safe=spec.retry_safe)
+        base = eng._authz_fingerprint(req())
+        orig = spec.retry_safe
+        spec.retry_safe = False
+        try:
+            changed = eng._authz_fingerprint(req())
+        finally:
+            spec.retry_safe = orig
+>       assert changed != base, "fingerprint identical after retry_safe True->False (approval survives declaration change)"
+E       AssertionError: fingerprint identical after retry_safe True->False (approval survives declaration change)
+E       assert {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...} != {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...}
+
+tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py:116: AssertionError
+____________ test_string_retry_safe_false_causes_retry_of_mutation _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_string_retry_safe_false_c0')
+
+    def test_string_retry_safe_false_causes_retry_of_mutation(tmp_path):
+        """DEFECT: retry_safe='false' (truthy string) retries a mutation."""
+        cap = _DeclaredAppend(_sandbox(tmp_path), _spec(retry_safe="false"))
+>       task, recoveries, sb = _run(tmp_path, cap)
+                               ^^^^^^^^^^^^^^^^^^^
+
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:120: in _run
+    engine, gm, storage = _engine(tmp_path / "t.db", sb, cap)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:94: in _engine
+    registry.register(cap)
+arion/capabilities/registry.py:517: in register
+    validate_capability_declaration(capability)
+arion/capabilities/registry.py:500: in validate_capability_declaration
+    validate_action_declaration(action, capability=name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+spec = ActionSpec(name='append', description='append', required_scope='filesystem:write', params={}, risk='high', side_effect...None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=())
+capability = 'filesystem.append'
+
+    def validate_action_declaration(spec: Any, *, capability: str | None = None) -> None:
+        """Fail closed on an ActionSpec whose declared vocabulary is unknown.
+    
+        The policy compares ``spec.risk`` against ``risk_deny`` / ``risk_approve``
+        by exact membership, and containment (mutation lock, durable mutation
+        intent, replan guard, goal-coverage) reads ``spec.side_effects`` through
+        ``is_mutating``. An unknown value therefore falls through every gate:
+        ``risk="critical"`` matches neither set and executes with no approval, and
+        ``side_effects="Mutating"`` is not ``"mutating"`` so the write runs with
+        no mutation lock. Both were reproduced (issue #22 F11).
+    
+        Checked at REGISTRATION (``CapabilityRegistry.register``), so an action
+        with an unknown value never becomes visible to authorization, planning,
+        containment or the CLI. Use ``validate_action_declaration`` directly for
+        an ActionSpec that is constructed outside a registry.
+        """
+        if not isinstance(spec, ActionSpec):
+            return  # the caller's own isinstance check reports this
+    
+        where = f"action {spec.name!r}"
+        if capability is not None:
+            where = f"capability {capability!r} {where}"
+    
+        if spec.risk not in RISK_LEVELS:
+            raise ActionDeclarationError(
+                f"{where} declares risk={spec.risk!r}, which is outside the closed "
+                f"risk taxonomy {sorted(RISK_LEVELS)}. The policy decides by exact "
+                f"membership in risk_deny/risk_approve, so an unknown level would "
+                f"match neither and run with no decision (ADR-062 D2)."
+            )
+        if spec.side_effects not in SIDE_EFFECTS:
+            raise ActionDeclarationError(
+                f"{where} declares side_effects={spec.side_effects!r}, which is "
+                f"outside the closed side-effect taxonomy {sorted(SIDE_EFFECTS)}. "
+                f"Containment reads this value through is_mutating(), so an unknown "
+                f"value would skip the mutation lock and the durable mutation "
+                f"intent (ADR-062 D2)."
+            )
+        if not isinstance(spec.reversible, bool):
+            raise ActionDeclarationError(
+                f"{where} declares reversible={spec.reversible!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.idempotent, bool):
+            raise ActionDeclarationError(
+                f"{where} declares idempotent={spec.idempotent!r}; a non-bool is "
+                f"read as truthy by every gate that tests it (ADR-062 D2)."
+            )
+        if not isinstance(spec.retry_safe, bool):
+>           raise ActionDeclarationError(
+                f"{where} declares retry_safe={spec.retry_safe!r}; a non-bool is "
+                f"read as truthy by every gate that tests it, so a partial effect "
+                f"could be retried (ADR-062 D2)."
+            )
+E           arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.append' action 'append' declares retry_safe='false'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+
+arion/capabilities/registry.py:392: ActionDeclarationError
+_______________ test_omitted_retry_safe_on_mutation_causes_retry _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_omitted_retry_safe_on_mut0')
+
+    def test_omitted_retry_safe_on_mutation_causes_retry(tmp_path):
+        """DEFECT: omitting retry_safe defaults to True and retries a mutation."""
+        spec = ActionSpec(name="append", description="append",
+                          required_scope="filesystem:write", risk="high",
+                          side_effects="mutating", reversible=False, idempotent=False)
+        cap = _DeclaredAppend(_sandbox(tmp_path), spec)
+        task, recoveries, sb = _run(tmp_path, cap)
+>       assert cap.calls == 1, (
+            f"mutating append attempted {cap.calls}x with retry_safe omitted "
+            f"(default={spec.retry_safe!r}); notes.txt="
+            f"{(sb / 'notes.txt').read_text(encoding='utf-8')!r}"
+        )
+E       AssertionError: mutating append attempted 2x with retry_safe omitted (default=True); notes.txt='hello world world'
+E       assert 2 == 1
+E        +  where 2 = <test_retry_safety_runtime._DeclaredAppend object at 0x7f5600208c10>.calls
+
+tests/independent/fresh-agent-11/test_retry_safety_runtime.py:165: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_minimal_actionspec_defaults_are_fail_closed
+FAILED tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py::test_authz_fingerprint_sensitive_to_retry_safe
+FAILED tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_string_retry_safe_false_causes_retry_of_mutation
+FAILED tests/independent/fresh-agent-11/test_retry_safety_runtime.py::test_omitted_retry_safe_on_mutation_causes_retry
+========================= 4 failed, 9 passed in 0.53s ==========================
+# exit code: 1

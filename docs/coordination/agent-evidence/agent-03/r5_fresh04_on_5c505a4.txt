@@ -1,0 +1,520 @@
+# Fresh-04 matrix (blob a71ee2f77af295ca6a30056175a03c7c803878b0) re-run by Agent 3 on pin 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# export /tmp/r5pin; python 3.11.2, pytest pytest 9.2.0
+# command: cd /tmp/r5pin && F04_EXPECTED_ROOT=/tmp/r5pin F04_REF_LABEL=agent3-rerun-5c505a4 F04_MATRIX_OUT=/tmp/r5out/fresh04_results.json /tmp/r5venv/bin/python -m pytest fresh04_consistency_matrix.py -v
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/r5pin
+configfile: pyproject.toml
+collected 32 items
+
+fresh04_consistency_matrix.py ......FFFF..............FF.F....           [100%]
+
+=================================== FAILURES ===================================
+____________________ test_f04_decl_surface[D7-required-str] ____________________
+
+case_id = 'D7-required-str', decl = {'required': 'true'}, expect = 'reject'
+expect_required = None
+
+    @pytest.mark.parametrize("case_id,decl,expect,expect_required", DECL_CASES,
+                             ids=[c[0] for c in DECL_CASES])
+    def test_f04_decl_surface(case_id, decl, expect, expect_required):
+        """Construction-boundary probe: which declarations does this tree accept?
+    
+        E4 (coordinator directive 2026-12-05: 'strictly reject non-boolean values')
+        is probed at THREE boundaries: PlanStep constructor, PlanStep.from_dict
+        (persistence), and step_is_required (predicate). Silent bool()-coercion at
+        any boundary — especially a semantic inversion such as optional='false'
+        being read as optional=True — fails the case; the per-boundary behavior is
+        recorded as evidence either way."""
+        if not _flag_surface_present():
+            _record(case_id, "decl", {}, [], "NOT RUN", "declaration surface absent on this tree")
+            pytest.skip("required/optional declaration surface absent on this tree")
+        boundary = {}
+        try:
+            step = PlanStep(
+                index=0, intent="x", capability="filesystem.read", action="read",
+                scope="filesystem:read", params={},
+                verification=VerificationPolicy("non_empty"), **decl,
+            )
+            boundary["constructor"] = "accepted"
+        except TypeError as exc:
+            boundary["constructor"] = f"rejected: {exc}"
+            if expect == "reject":
+                _record(case_id, "decl", boundary, [], "PASS",
+                        "constructor rejects malformed declaration (strict)")
+                return
+            pytest.fail(f"{case_id}: valid declaration {decl} rejected: {exc}")
+        from arion.state.outcomes import step_is_required
+        obs = {
+            "required_attr": getattr(step, "required", "<absent>"),
+            "optional_attr": getattr(step, "optional", "<absent>"),
+        }
+        obs["step_is_required"] = step_is_required(step)
+        try:
+            PlanStep.from_dict(dict(
+                PlanStep(index=0, intent="x", capability="filesystem.read", action="read",
+                         scope="filesystem:read", params={}).to_dict(), **decl))
+            boundary["from_dict"] = "accepted"
+        except Exception as exc:  # noqa: BLE001 - recording boundary behavior
+            boundary["from_dict"] = f"rejected: {type(exc).__name__}: {exc}"
+        obs["boundaries"] = boundary
+        if expect == "reject":
+            _record(case_id, "decl", obs, [], "FAIL",
+                    f"E4: malformed declaration {decl} silently coerced (constructor + "
+                    f"from_dict accept; step_is_required={obs['step_is_required']}); "
+                    f"expected strict rejection of non-boolean values")
+>           pytest.fail(
+                f"E4 strict-reject violated: {decl} coerced to "
+                f"required={obs['step_is_required']} (boundaries: {boundary})"
+            )
+E           Failed: E4 strict-reject violated: {'required': 'true'} coerced to required=True (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+
+fresh04_consistency_matrix.py:354: Failed
+____________________ test_f04_decl_surface[D8-required-int] ____________________
+
+case_id = 'D8-required-int', decl = {'required': 1}, expect = 'reject'
+expect_required = None
+
+    @pytest.mark.parametrize("case_id,decl,expect,expect_required", DECL_CASES,
+                             ids=[c[0] for c in DECL_CASES])
+    def test_f04_decl_surface(case_id, decl, expect, expect_required):
+        """Construction-boundary probe: which declarations does this tree accept?
+    
+        E4 (coordinator directive 2026-12-05: 'strictly reject non-boolean values')
+        is probed at THREE boundaries: PlanStep constructor, PlanStep.from_dict
+        (persistence), and step_is_required (predicate). Silent bool()-coercion at
+        any boundary — especially a semantic inversion such as optional='false'
+        being read as optional=True — fails the case; the per-boundary behavior is
+        recorded as evidence either way."""
+        if not _flag_surface_present():
+            _record(case_id, "decl", {}, [], "NOT RUN", "declaration surface absent on this tree")
+            pytest.skip("required/optional declaration surface absent on this tree")
+        boundary = {}
+        try:
+            step = PlanStep(
+                index=0, intent="x", capability="filesystem.read", action="read",
+                scope="filesystem:read", params={},
+                verification=VerificationPolicy("non_empty"), **decl,
+            )
+            boundary["constructor"] = "accepted"
+        except TypeError as exc:
+            boundary["constructor"] = f"rejected: {exc}"
+            if expect == "reject":
+                _record(case_id, "decl", boundary, [], "PASS",
+                        "constructor rejects malformed declaration (strict)")
+                return
+            pytest.fail(f"{case_id}: valid declaration {decl} rejected: {exc}")
+        from arion.state.outcomes import step_is_required
+        obs = {
+            "required_attr": getattr(step, "required", "<absent>"),
+            "optional_attr": getattr(step, "optional", "<absent>"),
+        }
+        obs["step_is_required"] = step_is_required(step)
+        try:
+            PlanStep.from_dict(dict(
+                PlanStep(index=0, intent="x", capability="filesystem.read", action="read",
+                         scope="filesystem:read", params={}).to_dict(), **decl))
+            boundary["from_dict"] = "accepted"
+        except Exception as exc:  # noqa: BLE001 - recording boundary behavior
+            boundary["from_dict"] = f"rejected: {type(exc).__name__}: {exc}"
+        obs["boundaries"] = boundary
+        if expect == "reject":
+            _record(case_id, "decl", obs, [], "FAIL",
+                    f"E4: malformed declaration {decl} silently coerced (constructor + "
+                    f"from_dict accept; step_is_required={obs['step_is_required']}); "
+                    f"expected strict rejection of non-boolean values")
+>           pytest.fail(
+                f"E4 strict-reject violated: {decl} coerced to "
+                f"required={obs['step_is_required']} (boundaries: {boundary})"
+            )
+E           Failed: E4 strict-reject violated: {'required': 1} coerced to required=True (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+
+fresh04_consistency_matrix.py:354: Failed
+____________________ test_f04_decl_surface[D9-optional-str] ____________________
+
+case_id = 'D9-optional-str', decl = {'optional': 'false'}, expect = 'reject'
+expect_required = None
+
+    @pytest.mark.parametrize("case_id,decl,expect,expect_required", DECL_CASES,
+                             ids=[c[0] for c in DECL_CASES])
+    def test_f04_decl_surface(case_id, decl, expect, expect_required):
+        """Construction-boundary probe: which declarations does this tree accept?
+    
+        E4 (coordinator directive 2026-12-05: 'strictly reject non-boolean values')
+        is probed at THREE boundaries: PlanStep constructor, PlanStep.from_dict
+        (persistence), and step_is_required (predicate). Silent bool()-coercion at
+        any boundary — especially a semantic inversion such as optional='false'
+        being read as optional=True — fails the case; the per-boundary behavior is
+        recorded as evidence either way."""
+        if not _flag_surface_present():
+            _record(case_id, "decl", {}, [], "NOT RUN", "declaration surface absent on this tree")
+            pytest.skip("required/optional declaration surface absent on this tree")
+        boundary = {}
+        try:
+            step = PlanStep(
+                index=0, intent="x", capability="filesystem.read", action="read",
+                scope="filesystem:read", params={},
+                verification=VerificationPolicy("non_empty"), **decl,
+            )
+            boundary["constructor"] = "accepted"
+        except TypeError as exc:
+            boundary["constructor"] = f"rejected: {exc}"
+            if expect == "reject":
+                _record(case_id, "decl", boundary, [], "PASS",
+                        "constructor rejects malformed declaration (strict)")
+                return
+            pytest.fail(f"{case_id}: valid declaration {decl} rejected: {exc}")
+        from arion.state.outcomes import step_is_required
+        obs = {
+            "required_attr": getattr(step, "required", "<absent>"),
+            "optional_attr": getattr(step, "optional", "<absent>"),
+        }
+        obs["step_is_required"] = step_is_required(step)
+        try:
+            PlanStep.from_dict(dict(
+                PlanStep(index=0, intent="x", capability="filesystem.read", action="read",
+                         scope="filesystem:read", params={}).to_dict(), **decl))
+            boundary["from_dict"] = "accepted"
+        except Exception as exc:  # noqa: BLE001 - recording boundary behavior
+            boundary["from_dict"] = f"rejected: {type(exc).__name__}: {exc}"
+        obs["boundaries"] = boundary
+        if expect == "reject":
+            _record(case_id, "decl", obs, [], "FAIL",
+                    f"E4: malformed declaration {decl} silently coerced (constructor + "
+                    f"from_dict accept; step_is_required={obs['step_is_required']}); "
+                    f"expected strict rejection of non-boolean values")
+>           pytest.fail(
+                f"E4 strict-reject violated: {decl} coerced to "
+                f"required={obs['step_is_required']} (boundaries: {boundary})"
+            )
+E           Failed: E4 strict-reject violated: {'optional': 'false'} coerced to required=False (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+
+fresh04_consistency_matrix.py:354: Failed
+___________________ test_f04_decl_surface[D10-optional-int] ____________________
+
+case_id = 'D10-optional-int', decl = {'optional': 1}, expect = 'reject'
+expect_required = None
+
+    @pytest.mark.parametrize("case_id,decl,expect,expect_required", DECL_CASES,
+                             ids=[c[0] for c in DECL_CASES])
+    def test_f04_decl_surface(case_id, decl, expect, expect_required):
+        """Construction-boundary probe: which declarations does this tree accept?
+    
+        E4 (coordinator directive 2026-12-05: 'strictly reject non-boolean values')
+        is probed at THREE boundaries: PlanStep constructor, PlanStep.from_dict
+        (persistence), and step_is_required (predicate). Silent bool()-coercion at
+        any boundary — especially a semantic inversion such as optional='false'
+        being read as optional=True — fails the case; the per-boundary behavior is
+        recorded as evidence either way."""
+        if not _flag_surface_present():
+            _record(case_id, "decl", {}, [], "NOT RUN", "declaration surface absent on this tree")
+            pytest.skip("required/optional declaration surface absent on this tree")
+        boundary = {}
+        try:
+            step = PlanStep(
+                index=0, intent="x", capability="filesystem.read", action="read",
+                scope="filesystem:read", params={},
+                verification=VerificationPolicy("non_empty"), **decl,
+            )
+            boundary["constructor"] = "accepted"
+        except TypeError as exc:
+            boundary["constructor"] = f"rejected: {exc}"
+            if expect == "reject":
+                _record(case_id, "decl", boundary, [], "PASS",
+                        "constructor rejects malformed declaration (strict)")
+                return
+            pytest.fail(f"{case_id}: valid declaration {decl} rejected: {exc}")
+        from arion.state.outcomes import step_is_required
+        obs = {
+            "required_attr": getattr(step, "required", "<absent>"),
+            "optional_attr": getattr(step, "optional", "<absent>"),
+        }
+        obs["step_is_required"] = step_is_required(step)
+        try:
+            PlanStep.from_dict(dict(
+                PlanStep(index=0, intent="x", capability="filesystem.read", action="read",
+                         scope="filesystem:read", params={}).to_dict(), **decl))
+            boundary["from_dict"] = "accepted"
+        except Exception as exc:  # noqa: BLE001 - recording boundary behavior
+            boundary["from_dict"] = f"rejected: {type(exc).__name__}: {exc}"
+        obs["boundaries"] = boundary
+        if expect == "reject":
+            _record(case_id, "decl", obs, [], "FAIL",
+                    f"E4: malformed declaration {decl} silently coerced (constructor + "
+                    f"from_dict accept; step_is_required={obs['step_is_required']}); "
+                    f"expected strict rejection of non-boolean values")
+>           pytest.fail(
+                f"E4 strict-reject violated: {decl} coerced to "
+                f"required={obs['step_is_required']} (boundaries: {boundary})"
+            )
+E           Failed: E4 strict-reject violated: {'optional': 1} coerced to required=False (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+
+fresh04_consistency_matrix.py:354: Failed
+___________________ test_f04_outcome_case[C13-all-optional] ____________________
+
+case_id = 'C13-all-optional'
+step1 = {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'params': {'path': 'missing.txt'}, ...}
+decl = {'optional': True}, policy = None, handler = None, kind = 'all-optional'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_f04_outcome_case_C13_all_0')
+
+    @pytest.mark.parametrize(
+        "case_id,step1,decl,policy,handler,kind",
+        OUTCOME_CASES, ids=[c[0] for c in OUTCOME_CASES],
+    )
+    def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path):
+        decl = _decl_or_skip(decl)
+        spec1 = dict(step1, decl=decl) if decl else step1
+        spec0 = READ_OK
+        if case_id == "C13-all-optional":  # BOTH steps optional: no required work at all
+            spec0 = dict(READ_OK, decl={"optional": True})
+        try:
+            engine, sandbox = _engine(tmp_path, [spec0, spec1], policy, handler)
+        except SurfaceAbsent as exc:
+            pytest.skip(f"declaration surface absent on this tree: {exc}")
+        try:
+            task = engine.execute_goal(f"fresh04 {case_id}")
+            obs = _observe(engine, task)
+            optional_case = bool(decl) and decl != {"required": True}
+            if case_id in ("C13-all-optional", "C15-conflict-failure",
+                           "C11-optional-denial", "C12-optional-approval"):
+                req_indices = None  # task-level verdict under Agent 3 review
+            elif optional_case:
+                req_indices = (0,)
+            else:
+                req_indices = (0, 1)
+            checks = _check_invariants(obs, required_indices=req_indices)
+            # Structural invariant: the executed task must carry every planned step.
+            checks.append(
+                ("I4b-planned-steps-preserved",
+                 len(obs["steps"]) == 2,
+                 f"planned 2 steps, task row has {len(obs['steps'])}: "
+                 f"{[(s['index'], s['status']) for s in obs['steps']]}")
+            )
+            if optional_case and len(obs["steps"]) >= 2:
+                # optional work must be representable as not-done without failing
+                # the task, and must never be promoted as achieved.
+                st1 = obs["steps"][1]["status"]
+                if kind == "norm-E2-opt":
+                    checks.append(
+                        ("E2-optional-failure-preserves-required-success",
+                         obs["task_status"] == "completed",
+                         f"task={obs['task_status']} step1={st1}")
+                    )
+                    ep = obs["episode"]
+                    checks.append(
+                        ("I5-optional-not-promoted",
+                         ep is None or 1 not in set(ep["verification_passed"]),
+                         f"episode.verification={ep}")
+                    )
+                if kind == "norm-E6":
+                    if "denial" in case_id:
+                        checks.append(
+                            ("E6-optional-denial-explicit",
+                             ("permission.denied" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+                        checks.append(
+                            ("I6-denied-effect-absent",
+                             not (sandbox / "out.txt").exists(),
+                             "denied write must not create out.txt")
+                        )
+                    else:  # approval-pending must be explicit, never silently done
+                        checks.append(
+                            ("E6-optional-approval-explicit",
+                             ("approval.requested" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+            else:
+                if kind == "norm-E1":
+                    checks.append(
+                        ("E1-required-skip-non-success",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']} with required step skipped "
+                         f"(Issue #45: required skipped work must reach non-success)")
+                    )
+                if kind == "norm-E2-req":
+                    checks.append(
+                        ("E-req-nonsuccess-not-completed",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']}")
+                    )
+                if case_id == "C04-required-denial":
+                    checks.append(("I6-denied-effect-absent",
+                                   not (sandbox / "out.txt").exists(), ""))
+                    checks.append(("I6-denied-step-correlated",
+                                   len(obs["denial_step_ids"]) == 1
+                                   and str(obs["denial_step_ids"][0]) in ("step_1", "1"),
+                                   f"denial_step_ids={obs['denial_step_ids']}"))
+                if case_id == "C01-required-success":
+                    checks.append(("I-control-effect-present",
+                                   obs["task_status"] == "completed", ""))
+            if case_id == "C13-all-optional":
+                checks.append(("E-no-required-fail-closed",
+                               obs["task_status"] != "completed",
+                               "a plan with no required work must not be ACHIEVED"))
+            failed = [c for c in checks if not c[1]]
+            verdict = "PASS" if not failed else "FAIL"
+            _record(case_id, "run_task", obs, checks, verdict,
+                    "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+>           assert not failed, f"{case_id} failed checks: {failed}"
+E           AssertionError: C13-all-optional failed checks: [('I4b-planned-steps-preserved', False, 'planned 2 steps, task row has 0: []')]
+E           assert not [('I4b-planned-steps-preserved', False, 'planned 2 steps, task row has 0: []')]
+
+fresh04_consistency_matrix.py:551: AssertionError
+____________ test_f04_outcome_case[C14-alt-spelling-required-false] ____________
+
+case_id = 'C14-alt-spelling-required-false'
+step1 = {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'params': {'path': 'missing.txt'}, ...}
+decl = {'required': False}, policy = None, handler = None, kind = 'norm-E2-opt'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_f04_outcome_case_C14_alt_0')
+
+    @pytest.mark.parametrize(
+        "case_id,step1,decl,policy,handler,kind",
+        OUTCOME_CASES, ids=[c[0] for c in OUTCOME_CASES],
+    )
+    def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path):
+        decl = _decl_or_skip(decl)
+        spec1 = dict(step1, decl=decl) if decl else step1
+        spec0 = READ_OK
+        if case_id == "C13-all-optional":  # BOTH steps optional: no required work at all
+            spec0 = dict(READ_OK, decl={"optional": True})
+        try:
+            engine, sandbox = _engine(tmp_path, [spec0, spec1], policy, handler)
+        except SurfaceAbsent as exc:
+            pytest.skip(f"declaration surface absent on this tree: {exc}")
+        try:
+            task = engine.execute_goal(f"fresh04 {case_id}")
+            obs = _observe(engine, task)
+            optional_case = bool(decl) and decl != {"required": True}
+            if case_id in ("C13-all-optional", "C15-conflict-failure",
+                           "C11-optional-denial", "C12-optional-approval"):
+                req_indices = None  # task-level verdict under Agent 3 review
+            elif optional_case:
+                req_indices = (0,)
+            else:
+                req_indices = (0, 1)
+            checks = _check_invariants(obs, required_indices=req_indices)
+            # Structural invariant: the executed task must carry every planned step.
+            checks.append(
+                ("I4b-planned-steps-preserved",
+                 len(obs["steps"]) == 2,
+                 f"planned 2 steps, task row has {len(obs['steps'])}: "
+                 f"{[(s['index'], s['status']) for s in obs['steps']]}")
+            )
+            if optional_case and len(obs["steps"]) >= 2:
+                # optional work must be representable as not-done without failing
+                # the task, and must never be promoted as achieved.
+                st1 = obs["steps"][1]["status"]
+                if kind == "norm-E2-opt":
+                    checks.append(
+                        ("E2-optional-failure-preserves-required-success",
+                         obs["task_status"] == "completed",
+                         f"task={obs['task_status']} step1={st1}")
+                    )
+                    ep = obs["episode"]
+                    checks.append(
+                        ("I5-optional-not-promoted",
+                         ep is None or 1 not in set(ep["verification_passed"]),
+                         f"episode.verification={ep}")
+                    )
+                if kind == "norm-E6":
+                    if "denial" in case_id:
+                        checks.append(
+                            ("E6-optional-denial-explicit",
+                             ("permission.denied" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+                        checks.append(
+                            ("I6-denied-effect-absent",
+                             not (sandbox / "out.txt").exists(),
+                             "denied write must not create out.txt")
+                        )
+                    else:  # approval-pending must be explicit, never silently done
+                        checks.append(
+                            ("E6-optional-approval-explicit",
+                             ("approval.requested" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+            else:
+                if kind == "norm-E1":
+                    checks.append(
+                        ("E1-required-skip-non-success",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']} with required step skipped "
+                         f"(Issue #45: required skipped work must reach non-success)")
+                    )
+                if kind == "norm-E2-req":
+                    checks.append(
+                        ("E-req-nonsuccess-not-completed",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']}")
+                    )
+                if case_id == "C04-required-denial":
+                    checks.append(("I6-denied-effect-absent",
+                                   not (sandbox / "out.txt").exists(), ""))
+                    checks.append(("I6-denied-step-correlated",
+                                   len(obs["denial_step_ids"]) == 1
+                                   and str(obs["denial_step_ids"][0]) in ("step_1", "1"),
+                                   f"denial_step_ids={obs['denial_step_ids']}"))
+                if case_id == "C01-required-success":
+                    checks.append(("I-control-effect-present",
+                                   obs["task_status"] == "completed", ""))
+            if case_id == "C13-all-optional":
+                checks.append(("E-no-required-fail-closed",
+                               obs["task_status"] != "completed",
+                               "a plan with no required work must not be ACHIEVED"))
+            failed = [c for c in checks if not c[1]]
+            verdict = "PASS" if not failed else "FAIL"
+            _record(case_id, "run_task", obs, checks, verdict,
+                    "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+>           assert not failed, f"{case_id} failed checks: {failed}"
+E           AssertionError: C14-alt-spelling-required-false failed checks: [('I1-task-completed-iff-required-succeeded', False, 'task=failed required_not_succeeded=[]'), ('E2-optional-failure-preserves-required-success', False, 'task=failed step1=failed')]
+E           assert not [('I1-task-completed-iff-required-succeeded', False, 'task=failed required_not_succeeded=[]'), ('E2-optional-failure-preserves-required-success', False, 'task=failed step1=failed')]
+
+fresh04_consistency_matrix.py:551: AssertionError
+___________________ test_f04_M2_run_goal_bounded_repetition ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_f04_M2_run_goal_bounded_r0')
+
+    def test_f04_M2_run_goal_bounded_repetition(tmp_path):
+        """E5 (coordinator directive 2026-12-05): required failure must reach a
+        durable non-success state without creating a fresh failed task on every
+        repeated run_goal call."""
+        engine, _ = _engine(tmp_path, [READ_OK, READ_MISS])
+        try:
+            goal = engine.submit_goal("fresh04 M2 failing goal")
+            counts = []
+            statuses = []
+            for _ in range(3):
+                g = engine.run_goal(goal.id)
+                statuses.append(g.status.value)
+                counts.append(
+                    sum(1 for t in engine.storage.list_tasks()
+                        if t.status == TaskStatus.FAILED)
+                )
+            obs = {"goal_statuses": statuses, "failed_task_counts": counts}
+            checks = [
+                ("E5-no-failed-task-minting-growth", counts[-1] <= 1,
+                 f"failed task counts across 3 run_goal calls: {counts}"),
+                ("E5-durable-nonsuccess", statuses[-1] not in ("active",),
+                 f"goal statuses across calls: {statuses}"),
+            ]
+            failed = [c for c in checks if not c[1]]
+            _record("M2-run-goal-bounded", "run_goal", obs, checks,
+                    "PASS" if not failed else "FAIL",
+                    "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+>           assert not failed, f"M2: {failed}"
+E           AssertionError: M2: [('E5-no-failed-task-minting-growth', False, 'failed task counts across 3 run_goal calls: [1, 2, 3]'), ('E5-durable-nonsuccess', False, "goal statuses across calls: ['active', 'active', 'active']")]
+E           assert not [('E5-no-failed-task-minting-growth', False, 'failed task counts across 3 run_goal calls: [1, 2, 3]'), ('E5-durable-nonsuccess', False, "goal statuses across calls: ['active', 'active', 'active']")]
+
+fresh04_consistency_matrix.py:584: AssertionError
+=========================== short test summary info ============================
+FAILED fresh04_consistency_matrix.py::test_f04_decl_surface[D7-required-str]
+FAILED fresh04_consistency_matrix.py::test_f04_decl_surface[D8-required-int]
+FAILED fresh04_consistency_matrix.py::test_f04_decl_surface[D9-optional-str]
+FAILED fresh04_consistency_matrix.py::test_f04_decl_surface[D10-optional-int]
+FAILED fresh04_consistency_matrix.py::test_f04_outcome_case[C13-all-optional]
+FAILED fresh04_consistency_matrix.py::test_f04_outcome_case[C14-alt-spelling-required-false]
+FAILED fresh04_consistency_matrix.py::test_f04_M2_run_goal_bounded_repetition
+========================= 7 failed, 25 passed in 3.24s =========================
+# exit code: 1
