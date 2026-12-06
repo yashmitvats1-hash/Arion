@@ -1,0 +1,316 @@
+.........................FFF.........FFFFFF.....................         [100%]
+=================================== FAILURES ===================================
+__ test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure] ___
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_repeated_run_goal_is_dura1')
+
+    @pytest.mark.parametrize("outcome", ["skip", "failure", "denial", "unverifiable"])
+    def test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks(outcome, tmp_path):
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+    
+        returned, counts, actions = [], [], []
+        for _ in range(4):                        # bounded: never an unbounded loop
+            with _reopen(db, sandbox, steps) as engine:
+                returned.append(engine.run_goal(goal_id).status.value)
+                counts.append(len(engine.goal_manager.task_history(goal_id)))
+                actions.append(engine.goal_manager.evaluate(goal_id)[0].next_action)
+    
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+        work_performed = all(s == "succeeded" for s in row["step_statuses"])
+>       assert work_performed or set(returned) <= DURABLE_NON_SUCCESS, (
+            f"{outcome}: required work was never performed (steps="
+            f"{row['step_statuses']} attempts={row['step_attempts']}) yet run_goal "
+            f"returned {returned}")
+E       AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E       assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+E         
+E         Extra items in the left set:
+E         'active')
+
+terminal-state-probe-64.py:348: AssertionError
+___ test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial] ___
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_repeated_run_goal_is_dura2')
+
+    @pytest.mark.parametrize("outcome", ["skip", "failure", "denial", "unverifiable"])
+    def test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks(outcome, tmp_path):
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+    
+        returned, counts, actions = [], [], []
+        for _ in range(4):                        # bounded: never an unbounded loop
+            with _reopen(db, sandbox, steps) as engine:
+                returned.append(engine.run_goal(goal_id).status.value)
+                counts.append(len(engine.goal_manager.task_history(goal_id)))
+                actions.append(engine.goal_manager.evaluate(goal_id)[0].next_action)
+    
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+        work_performed = all(s == "succeeded" for s in row["step_statuses"])
+>       assert work_performed or set(returned) <= DURABLE_NON_SUCCESS, (
+            f"{outcome}: required work was never performed (steps="
+            f"{row['step_statuses']} attempts={row['step_attempts']}) yet run_goal "
+            f"returned {returned}")
+E       AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E       assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+E         
+E         Extra items in the left set:
+E         'active')
+
+terminal-state-probe-64.py:348: AssertionError
+_ test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable] _
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_repeated_run_goal_is_dura3')
+
+    @pytest.mark.parametrize("outcome", ["skip", "failure", "denial", "unverifiable"])
+    def test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks(outcome, tmp_path):
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+    
+        returned, counts, actions = [], [], []
+        for _ in range(4):                        # bounded: never an unbounded loop
+            with _reopen(db, sandbox, steps) as engine:
+                returned.append(engine.run_goal(goal_id).status.value)
+                counts.append(len(engine.goal_manager.task_history(goal_id)))
+                actions.append(engine.goal_manager.evaluate(goal_id)[0].next_action)
+    
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+        work_performed = all(s == "succeeded" for s in row["step_statuses"])
+>       assert work_performed or set(returned) <= DURABLE_NON_SUCCESS, (
+            f"{outcome}: required work was never performed (steps="
+            f"{row['step_statuses']} attempts={row['step_attempts']}) yet run_goal "
+            f"returned {returned}")
+E       AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E       assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+E         
+E         Extra items in the left set:
+E         'active')
+
+terminal-state-probe-64.py:348: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_task] _
+
+outcome = 'optional_failure', entry = 'run_task'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n0')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_failure', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_tasks] _
+
+outcome = 'optional_failure', entry = 'run_tasks'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n1')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_failure', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_goal] _
+
+outcome = 'optional_failure', entry = 'run_goal'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n2')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_failure', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_task] _
+
+outcome = 'optional_skip', entry = 'run_task'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n3')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_skip', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_tasks] _
+
+outcome = 'optional_skip', entry = 'run_tasks'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n4')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_skip', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+_ test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_goal] _
+
+outcome = 'optional_skip', entry = 'run_goal'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_optional_unsuccess_does_n5')
+
+    @pytest.mark.parametrize("entry", ENTRIES)
+    @pytest.mark.parametrize("outcome", sorted(OPTIONAL_SCENARIOS))
+    def test_optional_unsuccess_does_not_erase_verified_required_success(
+            outcome, entry, tmp_path):
+        """Optional work that fails or is skipped must be represented and scoped to
+        the optional step, and must not erase verified required success."""
+        db, sandbox, goal_id, task_id, steps = _scenario(tmp_path, outcome)
+        _drive(db, sandbox, goal_id, task_id, entry, steps)
+        row = _durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_required"] == [True, False], (outcome, row)
+        assert row["step_statuses"][0] == "succeeded", (outcome, row)
+        assert row["step_attempts"][0] >= 1 and row["step_results"][0] is True, row
+        assert "verification.passed" in row["event_kinds"], row
+    
+        if outcome == "optional_failure":
+            assert row["step_statuses"][1] == "failed", (outcome, row)
+            assert row["step_attempts"][1] >= 1, (outcome, row)
+            assert row["step_errors"][1], "an optional failure left no step-level error"
+        else:
+            assert row["step_statuses"][1] == "skipped", (outcome, row)
+            assert row["step_attempts"][1] == 0, (outcome, row)
+    
+        # verified required success survives ...
+>       assert row["task_status"] == "completed", (outcome, entry, row)
+E       AssertionError: ('optional_skip', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+terminal-state-probe-64.py:489: AssertionError
+9 failed, 55 passed in 9.17s
+terminal-state-probe-64 EXIT=1

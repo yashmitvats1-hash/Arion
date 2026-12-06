@@ -1,0 +1,2091 @@
+{
+ "tree": "/tmp/agent21-frozen",
+ "arion": "/tmp/agent21-frozen/arion/__init__.py",
+ "probe_module": "/tmp/agent21-probe/terminal-state-probe-64.py",
+ "calls": 9,
+ "accounting": "invocation 1 is the FIRST run_goal; a durable snapshot is taken after every invocation, before the next one",
+ "scenarios": {
+  "skip": {
+   "after_first_call": {
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "goal_status": "active",
+    "goal_blockers": [],
+    "event_kinds": [
+     "belief.derived",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.skipped",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ],
+    "episode_outcomes": [
+     "failed"
+    ]
+   },
+   "invocations": [
+    {
+     "invocation": 1,
+     "view": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 2,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 3,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 4,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 5,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 6,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 7,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 8,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 9,
+     "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "evaluate_goal_status": "blocked",
+      "evaluate_goal_blockers": [
+       "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "skipped"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+       "work_skipped"
+      ],
+      "event_kinds": [
+       "belief.derived",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.skipped",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    }
+   ]
+  },
+  "failure": {
+   "after_first_call": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "goal_status": "active",
+    "goal_blockers": [],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ],
+    "episode_outcomes": [
+     "failed"
+    ]
+   },
+   "invocations": [
+    {
+     "invocation": 1,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 2,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 3,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 3,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 4,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 4,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 5,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 5,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 6,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 7,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 8,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 9,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "error",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    }
+   ]
+  },
+  "denial": {
+   "after_first_call": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     0
+    ],
+    "goal_status": "active",
+    "goal_blockers": [],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "permission.denied",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.normalized"
+    ],
+    "episode_outcomes": [
+     "denied"
+    ]
+   },
+   "invocations": [
+    {
+     "invocation": 1,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 2,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 3,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 3,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 4,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 4,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 5,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 5,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 6,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 7,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 8,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    },
+    {
+     "invocation": 9,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       0
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "permission.checked",
+       "permission.denied",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.normalized"
+      ],
+      "episode_outcomes": [
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied",
+       "denied"
+      ]
+     }
+    }
+   ]
+  },
+  "unverifiable": {
+   "after_first_call": {
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ],
+    "step_attempts": [
+     2
+    ],
+    "goal_status": "active",
+    "goal_blockers": [],
+    "event_kinds": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "observation.recorded",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed",
+     "verification.failed"
+    ],
+    "episode_outcomes": [
+     "failed"
+    ]
+   },
+   "invocations": [
+    {
+     "invocation": 1,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 2,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 3,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 3,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 4,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 4,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 5,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 5,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 6,
+     "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "evaluate_goal_status": "active",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 7,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 8,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    },
+    {
+     "invocation": 9,
+     "view": {
+      "returned": "failed",
+      "next_action": "none",
+      "reason": null,
+      "evaluate_goal_status": "failed",
+      "evaluate_goal_blockers": [],
+      "task_count": 6,
+      "task_statuses": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     },
+     "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+       "failed"
+      ],
+      "step_attempts": [
+       2
+      ],
+      "goal_status": "failed",
+      "goal_blockers": [],
+      "event_kinds": [
+       "belief.derived",
+       "capability.discovered",
+       "capability.executed",
+       "checkpoint.persisted",
+       "memory.episode.recorded",
+       "memory.retrieval.completed",
+       "observation.recorded",
+       "permission.checked",
+       "plan.produced",
+       "planning.context.created",
+       "planning.memory.influence",
+       "reflection.created",
+       "step.retrying",
+       "step.started",
+       "strategy.selected",
+       "task.created",
+       "task.failed",
+       "task.planning",
+       "task.resumed",
+       "verification.failed"
+      ],
+      "episode_outcomes": [
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed",
+       "failed"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

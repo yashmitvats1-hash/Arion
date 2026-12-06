@@ -1,0 +1,16 @@
+skip          desc=specific    extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=blocked   blockers=['work_skipped'] tasks=1
+skip          desc=specific    extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=blocked   blockers=['work_skipped'] tasks=1
+skip          desc=MIXED_GOAL  extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=blocked   blockers=['work_skipped'] tasks=1
+skip          desc=MIXED_GOAL  extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=blocked   blockers=['work_skipped'] tasks=1
+failure       desc=specific    extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+failure       desc=specific    extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+failure       desc=MIXED_GOAL  extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+failure       desc=MIXED_GOAL  extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+denial        desc=specific    extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+denial        desc=specific    extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+denial        desc=MIXED_GOAL  extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+denial        desc=MIXED_GOAL  extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+unverifiable  desc=specific    extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+unverifiable  desc=specific    extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+unverifiable  desc=MIXED_GOAL  extra_file=False | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2
+unverifiable  desc=MIXED_GOAL  extra_file=True  | after 1 call: goal=active    blockers=[] task=failed    | after 2 calls: goal=active    blockers=[] tasks=2

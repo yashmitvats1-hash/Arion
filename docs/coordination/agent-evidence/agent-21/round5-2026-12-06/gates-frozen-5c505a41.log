@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/agent21-frozen
+configfile: pyproject.toml
+collected 61 items
+
+tests/test_issue18_audit_regressions.py ............s...........         [ 39%]
+tests/test_f10_child_import_attestation.py .......                       [ 50%]
+tests/test_f10_crash_recovery_verification.py .......................... [ 93%]
+....                                                                     [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+======================== 60 passed, 1 skipped in 7.74s =========================
+GATES_EXIT=0

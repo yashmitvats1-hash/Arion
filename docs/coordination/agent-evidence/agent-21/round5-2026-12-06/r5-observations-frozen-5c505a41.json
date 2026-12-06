@@ -1,0 +1,4566 @@
+[
+  {
+    "check": "A1_pin_fingerprint",
+    "imported_from": "/tmp/agent21-frozen/arion/__init__.py",
+    "file_count": 78,
+    "inventory_md5": "a5c8328f5b6b90ef678eb0b46266edb9",
+    "expected_inventory_md5": "a5c8328f5b6b90ef678eb0b46266edb9",
+    "frozen_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "arion_subtree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+    "tests_subtree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335"
+  },
+  {
+    "check": "B1_first_call_terminality",
+    "outcome": "failure",
+    "call": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B1_first_call_terminality",
+    "outcome": "denial",
+    "call": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B1_first_call_terminality",
+    "outcome": "unverifiable",
+    "call": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B1_first_call_terminality",
+    "outcome": "skip",
+    "call": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    },
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B2_repeated_calls",
+    "outcome": "failure",
+    "calls": 5,
+    "invocation_accounting": "P._drive is invocation 1; the series entries are invocations 2..6",
+    "task_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "task_statuses": [
+      [
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ]
+    ],
+    "blockers": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "goal_states": [
+      "active",
+      "active",
+      "active",
+      "active",
+      "active"
+    ],
+    "next_actions": [
+      "replan",
+      "replan",
+      "replan",
+      "replan",
+      "replan"
+    ]
+  },
+  {
+    "check": "B2_repeated_calls",
+    "outcome": "denial",
+    "calls": 5,
+    "invocation_accounting": "P._drive is invocation 1; the series entries are invocations 2..6",
+    "task_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "task_statuses": [
+      [
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ]
+    ],
+    "blockers": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "goal_states": [
+      "active",
+      "active",
+      "active",
+      "active",
+      "active"
+    ],
+    "next_actions": [
+      "replan",
+      "replan",
+      "replan",
+      "replan",
+      "replan"
+    ]
+  },
+  {
+    "check": "B2_repeated_calls",
+    "outcome": "unverifiable",
+    "calls": 5,
+    "invocation_accounting": "P._drive is invocation 1; the series entries are invocations 2..6",
+    "task_counts": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "task_statuses": [
+      [
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ],
+      [
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed",
+        "failed"
+      ]
+    ],
+    "blockers": [
+      [],
+      [],
+      [],
+      [],
+      []
+    ],
+    "goal_states": [
+      "active",
+      "active",
+      "active",
+      "active",
+      "active"
+    ],
+    "next_actions": [
+      "replan",
+      "replan",
+      "replan",
+      "replan",
+      "replan"
+    ]
+  },
+  {
+    "check": "B2_repeated_calls",
+    "outcome": "skip",
+    "calls": 5,
+    "invocation_accounting": "P._drive is invocation 1; the series entries are invocations 2..6",
+    "task_counts": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "task_statuses": [
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ]
+    ],
+    "blockers": [
+      [
+        "work_skipped"
+      ],
+      [
+        "work_skipped"
+      ],
+      [
+        "work_skipped"
+      ],
+      [
+        "work_skipped"
+      ],
+      [
+        "work_skipped"
+      ]
+    ],
+    "goal_states": [
+      "blocked",
+      "blocked",
+      "blocked",
+      "blocked",
+      "blocked"
+    ],
+    "next_actions": [
+      "resolve_blocker",
+      "resolve_blocker",
+      "resolve_blocker",
+      "resolve_blocker",
+      "resolve_blocker"
+    ]
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "success",
+    "planned": 1,
+    "persisted": 1,
+    "step_statuses": [
+      "succeeded"
+    ],
+    "step_resources": [
+      "agent21-present.txt"
+    ],
+    "task_status": "completed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "failure",
+    "planned": 1,
+    "persisted": 1,
+    "step_statuses": [
+      "failed"
+    ],
+    "step_resources": [
+      "agent21-absent.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "skip",
+    "planned": 1,
+    "persisted": 1,
+    "step_statuses": [
+      "skipped"
+    ],
+    "step_resources": [
+      "agent21-absent.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "denial",
+    "planned": 1,
+    "persisted": 1,
+    "step_statuses": [
+      "failed"
+    ],
+    "step_resources": [
+      "agent21-present.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "unverifiable",
+    "planned": 1,
+    "persisted": 1,
+    "step_statuses": [
+      "failed"
+    ],
+    "step_resources": [
+      "agent21-present.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "optional_failure",
+    "planned": 2,
+    "persisted": 2,
+    "step_statuses": [
+      "succeeded",
+      "failed"
+    ],
+    "step_resources": [
+      "agent21-present.txt",
+      "agent21-absent.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B3_planned_steps_preserved",
+    "outcome": "optional_skip",
+    "planned": 2,
+    "persisted": 2,
+    "step_statuses": [
+      "succeeded",
+      "skipped"
+    ],
+    "step_resources": [
+      "agent21-present.txt",
+      "agent21-absent.txt"
+    ],
+    "task_status": "failed"
+  },
+  {
+    "check": "B4_no_false_success",
+    "outcome": "failure",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B4_no_false_success",
+    "outcome": "denial",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B4_no_false_success",
+    "outcome": "unverifiable",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B4_no_false_success",
+    "outcome": "skip",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B5a_denial_blocker_call1",
+    "invocation": 1,
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B5b_denial_blocker_convergence",
+    "calls": 3,
+    "goal_states": [
+      "active",
+      "active",
+      "active"
+    ],
+    "blockers": [
+      [],
+      [],
+      []
+    ],
+    "denial_cued": []
+  },
+  {
+    "check": "B6a_skip_blocker_call1",
+    "invocation": 1,
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B6b_skip_convergence",
+    "calls": 3,
+    "goal_states": [
+      "active",
+      "blocked",
+      "blocked"
+    ],
+    "blockers": [
+      [],
+      [
+        "work_skipped"
+      ],
+      [
+        "work_skipped"
+      ]
+    ],
+    "task_counts": [
+      1,
+      1,
+      1
+    ],
+    "task_statuses": [
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ],
+      [
+        "failed"
+      ]
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "success",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "completed"
+        ],
+        "task_status": "completed",
+        "step_statuses": [
+          "succeeded"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          true
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.completed",
+          "task.created",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "completed",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 1,
+        "task_statuses": [
+          "completed"
+        ],
+        "task_status": "completed",
+        "step_statuses": [
+          "succeeded"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          true
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.completed",
+          "task.created",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "completed",
+        "goal_blockers": []
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "failure",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "error",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 2,
+        "task_statuses": [
+          "failed",
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "error",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "skip",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "skipped"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.skipped",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "skipped"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.skipped",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "blocked",
+        "goal_blockers": [
+          "work_skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "denial",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "permission.denied",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.normalized"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 2,
+        "task_statuses": [
+          "failed",
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "permission.denied",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.normalized"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "unverifiable",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          true
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.failed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 2,
+        "task_statuses": [
+          "failed",
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          true
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.failed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "optional_failure",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "succeeded",
+          "failed"
+        ],
+        "step_count": 2,
+        "step_resources": [
+          "agent21-present.txt",
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          true,
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "error",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 2,
+        "task_statuses": [
+          "failed",
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "succeeded",
+          "failed"
+        ],
+        "step_count": 2,
+        "step_resources": [
+          "agent21-present.txt",
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          true,
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "error",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    ]
+  },
+  {
+    "check": "B7_invocation_accounting",
+    "outcome": "optional_skip",
+    "reads": [
+      {
+        "invocation": 1,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "step_count": 2,
+        "step_resources": [
+          "agent21-present.txt",
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          true,
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.skipped",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      },
+      {
+        "invocation": 2,
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "task_status": "failed",
+        "step_statuses": [
+          "succeeded",
+          "skipped"
+        ],
+        "step_count": 2,
+        "step_resources": [
+          "agent21-present.txt",
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          true,
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.skipped",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.passed"
+        ],
+        "goal_status": "blocked",
+        "goal_blockers": [
+          "work_skipped"
+        ]
+      }
+    ]
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "success",
+    "view": {
+      "returned": "completed",
+      "next_action": "none",
+      "reason": null,
+      "durable_goal_status": "completed",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "completed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "failure",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "skip",
+    "view": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "denial",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "unverifiable",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "optional_failure",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8a_active_goal_is_actionable",
+    "outcome": "optional_skip",
+    "view": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "success",
+    "view": {
+      "returned": "completed",
+      "next_action": "none",
+      "reason": null,
+      "durable_goal_status": "completed",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "completed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "failure",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "skip",
+    "view": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "denial",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "unverifiable",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "optional_failure",
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B8b_active_with_terminal_tasks",
+    "outcome": "optional_skip",
+    "view": {
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "success",
+    "first": {
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "failure",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "skip",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "denial",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "unverifiable",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "optional_failure",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B9_restart_stability",
+    "outcome": "optional_skip",
+    "first": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "second": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B10_entry_path_sensitivity",
+    "outcome": "failure",
+    "pre_planned": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "plain_run_goal": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B10_entry_path_sensitivity",
+    "outcome": "denial",
+    "pre_planned": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "plain_run_goal": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B10_entry_path_sensitivity",
+    "outcome": "unverifiable",
+    "pre_planned": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "plain_run_goal": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B10_entry_path_sensitivity",
+    "outcome": "skip",
+    "pre_planned": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    "plain_run_goal": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ]
+    }
+  },
+  {
+    "check": "B11_plain_run_goal_first_call",
+    "outcome": "failure",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B11_plain_run_goal_first_call",
+    "outcome": "denial",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B11_plain_run_goal_first_call",
+    "outcome": "unverifiable",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "B11_plain_run_goal_first_call",
+    "outcome": "skip",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ]
+    }
+  },
+  {
+    "check": "B12_persisted_snapshot_vs_rows",
+    "outcome": "failure",
+    "snapshot": {
+      "goal_id": "goal_4b081b44a489",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "continue",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 1,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "reason": "resume_pending",
+        "resume_task_id": "task_3a5f2c6a3613"
+      }
+    },
+    "summarize_tasks": 1,
+    "durable_task_count": 1,
+    "durable_task_statuses": [
+      "failed"
+    ],
+    "live_evaluation": {
+      "goal_id": "goal_4b081b44a489",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "replan",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [
+          0
+        ],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "latest_plan_failed": 1,
+        "latest_plan_attempted_failures": 1,
+        "reason": "task_failed"
+      }
+    }
+  },
+  {
+    "check": "B12_persisted_snapshot_vs_rows",
+    "outcome": "denial",
+    "snapshot": {
+      "goal_id": "goal_9fe9447872b2",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "continue",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 1,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "reason": "resume_pending",
+        "resume_task_id": "task_d113b943f36b"
+      }
+    },
+    "summarize_tasks": 1,
+    "durable_task_count": 1,
+    "durable_task_statuses": [
+      "failed"
+    ],
+    "live_evaluation": {
+      "goal_id": "goal_9fe9447872b2",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "replan",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [
+          0
+        ],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "latest_plan_failed": 1,
+        "latest_plan_attempted_failures": 1,
+        "reason": "task_failed"
+      }
+    }
+  },
+  {
+    "check": "B12_persisted_snapshot_vs_rows",
+    "outcome": "unverifiable",
+    "snapshot": {
+      "goal_id": "goal_79f4a1e87a32",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "continue",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 0,
+        "skipped": 0,
+        "pending": 1,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "reason": "resume_pending",
+        "resume_task_id": "task_139c711e6510"
+      }
+    },
+    "summarize_tasks": 1,
+    "durable_task_count": 1,
+    "durable_task_statuses": [
+      "failed"
+    ],
+    "live_evaluation": {
+      "goal_id": "goal_79f4a1e87a32",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "replan",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "pending": 0,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 0,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 0,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [
+          0
+        ],
+        "latest_handled_steps": 0,
+        "latest_skipped_only_steps": 0,
+        "latest_plan_failed": 1,
+        "latest_plan_attempted_failures": 1,
+        "reason": "task_failed"
+      }
+    }
+  },
+  {
+    "check": "B12_persisted_snapshot_vs_rows",
+    "outcome": "skip",
+    "snapshot": {
+      "goal_id": "goal_95600a66ad0b",
+      "progress": 0.0,
+      "status": "active",
+      "blockers": [],
+      "next_action": "continue",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 0,
+        "skipped": 1,
+        "pending": 1,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 1,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 1,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [
+          0
+        ],
+        "latest_handled_steps": 1,
+        "latest_skipped_only_steps": 1,
+        "reason": "resume_pending",
+        "resume_task_id": "task_fcad999cf6c2"
+      }
+    },
+    "summarize_tasks": 1,
+    "durable_task_count": 1,
+    "durable_task_statuses": [
+      "failed"
+    ],
+    "live_evaluation": {
+      "goal_id": "goal_95600a66ad0b",
+      "progress": 0.0,
+      "status": "blocked",
+      "blockers": [
+        {
+          "type": "work_skipped",
+          "plan_version": 1,
+          "steps": [
+            {
+              "step_index": 0,
+              "capability": "filesystem.read",
+              "action": "read",
+              "reason": "prior failure (execution): not a file"
+            }
+          ],
+          "detail": "1 required step(s) of plan v1 were skipped (memory guidance) and never succeeded; the goal's work was not performed"
+        }
+      ],
+      "next_action": "skipped_work",
+      "evidence": {
+        "goal_version": 1,
+        "tasks": 1,
+        "completed": 0,
+        "failed": 1,
+        "skipped": 1,
+        "pending": 0,
+        "awaiting_approval": 0,
+        "waiting_for_lock": 0,
+        "plan_versions": 1,
+        "world_changes": [],
+        "latest_plan_version": 1,
+        "latest_plan_tasks": 1,
+        "succeeded_steps": 0,
+        "skipped_steps_total": 1,
+        "latest_succeeded_steps": 0,
+        "latest_skipped_steps": 1,
+        "latest_required_steps": 1,
+        "latest_unachieved_steps": [
+          0
+        ],
+        "latest_handled_steps": 1,
+        "latest_skipped_only_steps": 1,
+        "latest_plan_failed": 1,
+        "latest_plan_attempted_failures": 0,
+        "reason": "work_skipped",
+        "skipped_steps": [
+          {
+            "step_index": 0,
+            "capability": "filesystem.read",
+            "action": "read",
+            "reason": "prior failure (execution): not a file"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "check": "C1_optional_does_not_erase_required",
+    "spelling": "required_false",
+    "case": "optional_failure",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C1_optional_does_not_erase_required",
+    "spelling": "required_false",
+    "case": "optional_skip",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C1_optional_does_not_erase_required",
+    "spelling": "optional_true",
+    "case": "optional_failure",
+    "durable": {
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C1_optional_does_not_erase_required",
+    "spelling": "optional_true",
+    "case": "optional_skip",
+    "durable": {
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C2_predicate_agreement",
+    "spelling": "required_false",
+    "predicates": {
+      "arion.state.models.task_required_steps": [
+        0,
+        1
+      ],
+      "arion.state.outcomes.step_is_required": [
+        0
+      ],
+      "arion.state.outcomes.evaluate_completion.required": [
+        0
+      ]
+    },
+    "raw_flags": {
+      "flag required==True": [
+        0
+      ],
+      "flag optional==False": [
+        0,
+        1
+      ]
+    }
+  },
+  {
+    "check": "C2_predicate_agreement",
+    "spelling": "optional_true",
+    "predicates": {
+      "arion.state.models.task_required_steps": [
+        0
+      ],
+      "arion.state.outcomes.step_is_required": [
+        0
+      ],
+      "arion.state.outcomes.evaluate_completion.required": [
+        0
+      ]
+    },
+    "raw_flags": {
+      "flag required==True": [
+        0,
+        1
+      ],
+      "flag optional==False": [
+        0
+      ]
+    }
+  },
+  {
+    "check": "C3_persisted_flags",
+    "spelling": "required_false",
+    "persisted": [
+      {
+        "index": 0,
+        "required": true,
+        "optional": false
+      },
+      {
+        "index": 1,
+        "required": false,
+        "optional": false
+      }
+    ]
+  },
+  {
+    "check": "C3_persisted_flags",
+    "spelling": "optional_true",
+    "persisted": [
+      {
+        "index": 0,
+        "required": true,
+        "optional": false
+      },
+      {
+        "index": 1,
+        "required": true,
+        "optional": true
+      }
+    ]
+  },
+  {
+    "check": "C4a_all_optional_not_completed",
+    "spelling": "required_false",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C4a_all_optional_not_completed",
+    "spelling": "optional_true",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [],
+      "step_count": 0,
+      "step_resources": [],
+      "step_results": [],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C4b_all_optional_steps_preserved",
+    "spelling": "required_false",
+    "planned": 2,
+    "persisted": 2,
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C4b_all_optional_steps_preserved",
+    "spelling": "optional_true",
+    "planned": 2,
+    "persisted": 0,
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [],
+      "step_count": 0,
+      "step_resources": [],
+      "step_results": [],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C5_required_unverified_still_fails",
+    "spelling": "required_false",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed",
+        "not_run"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-second.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C5_required_unverified_still_fails",
+    "spelling": "optional_true",
+    "durable": {
+      "task_status": "failed",
+      "step_statuses": [
+        "failed",
+        "not_run"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-second.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.failed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "'false'",
+    "refused": null,
+    "optional": true,
+    "required": true,
+    "demoted": true
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "'no'",
+    "refused": null,
+    "optional": true,
+    "required": true,
+    "demoted": true
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "'0'",
+    "refused": null,
+    "optional": true,
+    "required": true,
+    "demoted": true
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "'1'",
+    "refused": null,
+    "optional": true,
+    "required": true,
+    "demoted": true
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "'yes'",
+    "refused": null,
+    "optional": true,
+    "required": true,
+    "demoted": true
+  },
+  {
+    "check": "C6_junk_optional_declaration",
+    "flag": "''",
+    "refused": null,
+    "optional": false,
+    "required": true,
+    "demoted": false
+  },
+  {
+    "check": "C7_legacy_required",
+    "required": true,
+    "optional": false
+  },
+  {
+    "check": "C8_conflicting_declaration",
+    "defaults": {
+      "optional": false,
+      "required": true
+    },
+    "persisted_required": true,
+    "persisted_optional": true,
+    "resolved": {
+      "step_is_required": false,
+      "task_required_steps_index": null
+    },
+    "predicates": {
+      "arion.state.models.task_required_steps": [],
+      "arion.state.outcomes.step_is_required": [],
+      "arion.state.outcomes.evaluate_completion.required": []
+    },
+    "to_dict": {
+      "index": 0,
+      "intent": "read agent21-present.txt",
+      "capability": "filesystem.read",
+      "action": "read",
+      "scope": "filesystem:read",
+      "params": {
+        "path": "agent21-present.txt"
+      },
+      "verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "content"
+          ]
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "result": null,
+      "error": null,
+      "optional": true
+    },
+    "round_trip": {
+      "required": true,
+      "optional": true
+    },
+    "verdict": "INCONCLUSIVE"
+  },
+  {
+    "check": "C9_round_trip",
+    "spelling": "required_false",
+    "before": {
+      "required": false,
+      "optional": false
+    },
+    "payload": {
+      "index": 0,
+      "intent": "read agent21-present.txt",
+      "capability": "filesystem.read",
+      "action": "read",
+      "scope": "filesystem:read",
+      "params": {
+        "path": "agent21-present.txt"
+      },
+      "verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "content"
+          ]
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "result": null,
+      "error": null,
+      "required": false
+    },
+    "after": {
+      "required": false,
+      "optional": false
+    }
+  },
+  {
+    "check": "C9_round_trip",
+    "spelling": "optional_true",
+    "before": {
+      "required": true,
+      "optional": true
+    },
+    "payload": {
+      "index": 0,
+      "intent": "read agent21-present.txt",
+      "capability": "filesystem.read",
+      "action": "read",
+      "scope": "filesystem:read",
+      "params": {
+        "path": "agent21-present.txt"
+      },
+      "verification": {
+        "policy": "schema_keys",
+        "args": {
+          "keys": [
+            "content"
+          ]
+        }
+      },
+      "status": "pending",
+      "attempts": 0,
+      "max_attempts": 2,
+      "result": null,
+      "error": null,
+      "optional": true
+    },
+    "after": {
+      "required": true,
+      "optional": true
+    }
+  },
+  {
+    "check": "D1_store_agreement",
+    "outcome": "success",
+    "completed_row": true,
+    "completed_event": true,
+    "completed_goal": true,
+    "positive_episodes": [
+      "completed"
+    ],
+    "durable": {
+      "goal_description": "read agent21-present.txt and agent21-absent.txt",
+      "step_required": [
+        true
+      ],
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_errors": [
+        false
+      ],
+      "episode_verification": [
+        {
+          "passed": [
+            0
+          ],
+          "failed": [],
+          "skipped": [],
+          "denied": [],
+          "unverifiable": [],
+          "in_doubt": [],
+          "not_run": [],
+          "required": [
+            0
+          ],
+          "optional": [],
+          "achieved": true,
+          "outcomes": {
+            "0": "succeeded"
+          },
+          "policies": {
+            "0": "schema_keys"
+          }
+        }
+      ],
+      "episode_full": [
+        "Episode(episode_id='ep_52c994c23db4', goal='read agent21-present.txt and agent21-absent.txt', outcome='completed', task_id='task_45dd9a080d37', goal_id='goal_d458bb749104', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'succeeded', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'succeeded', 'attempts': 1}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'succeeded'}], verification={'passed': [0], 'failed': [], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': True, 'outcomes': {'0': 'succeeded'}, 'policies': {'0': 'schema_keys'}}, failures=[], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['filesystem.read', 'outcome:completed'], importance=0.5, reflection_id='refl_222f5e9f7963', lifecycle='consolidated', created_at='2026-12-06T10:30:40.433441+00:00', updated_at='2026-12-06T10:30:40.440783+00:00')"
+      ],
+      "prefer_guidance": [
+        [
+          "filesystem.read",
+          "read",
+          "agent21-present.txt"
+        ]
+      ],
+      "achievability_beliefs": [
+        "Goal 'read agent21-present.txt and agent21-absent.txt' is achievable with the current capability set.",
+        "filesystem.read/read on 'agent21-present.txt' is achievable"
+      ],
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded"
+      ],
+      "step_attempts": [
+        1
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": [],
+      "episode_outcomes": [
+        "completed"
+      ]
+    }
+  },
+  {
+    "check": "D1_store_agreement",
+    "outcome": "failure",
+    "completed_row": false,
+    "completed_event": false,
+    "completed_goal": false,
+    "positive_episodes": [],
+    "durable": {
+      "goal_description": "read agent21-present.txt and agent21-absent.txt",
+      "step_required": [
+        true
+      ],
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_errors": [
+        true
+      ],
+      "episode_verification": [
+        {
+          "passed": [],
+          "failed": [
+            0
+          ],
+          "skipped": [],
+          "denied": [],
+          "unverifiable": [],
+          "in_doubt": [],
+          "not_run": [],
+          "required": [
+            0
+          ],
+          "optional": [],
+          "achieved": false,
+          "outcomes": {
+            "0": "failed"
+          },
+          "policies": {
+            "0": "schema_keys"
+          }
+        }
+      ],
+      "episode_full": [
+        "Episode(episode_id='ep_864fc9eff5b1', goal='read agent21-present.txt and agent21-absent.txt', outcome='failed', task_id='task_a2747e76c238', goal_id='goal_1f8511ce15a4', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [0], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'failed'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_7195ee2c5b71', lifecycle='consolidated', created_at='2026-12-06T10:30:40.555842+00:00', updated_at='2026-12-06T10:30:40.563138+00:00')"
+      ],
+      "prefer_guidance": [],
+      "achievability_beliefs": [],
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_attempts": [
+        2
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "episode_outcomes": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D1_store_agreement",
+    "outcome": "skip",
+    "completed_row": false,
+    "completed_event": false,
+    "completed_goal": false,
+    "positive_episodes": [],
+    "durable": {
+      "goal_description": "read agent21-present.txt and agent21-absent.txt",
+      "step_required": [
+        true
+      ],
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_errors": [
+        false
+      ],
+      "episode_verification": [
+        {
+          "passed": [],
+          "failed": [],
+          "skipped": [
+            0
+          ],
+          "denied": [],
+          "unverifiable": [],
+          "in_doubt": [],
+          "not_run": [],
+          "required": [
+            0
+          ],
+          "optional": [],
+          "achieved": false,
+          "outcomes": {
+            "0": "skipped"
+          },
+          "policies": {
+            "0": "schema_keys"
+          }
+        }
+      ],
+      "episode_full": [
+        "Episode(episode_id='ep_1650c858c252', goal='read agent21-present.txt and agent21-absent.txt', outcome='failed', task_id='task_95c79b157196', goal_id='goal_c6731d0dddee', plan_summary=[{'index': 0, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'skipped', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'skipped', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'skipped'}], verification={'passed': [], 'failed': [], 'skipped': [0], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'skipped'}, 'policies': {'0': 'schema_keys'}}, failures=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'error': 'prior failure (execution): not a file', 'category': 'skipped_work'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:skipped_work', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_f4b328116ffd', lifecycle='consolidated', created_at='2026-12-06T10:30:40.655215+00:00', updated_at='2026-12-06T10:30:40.662180+00:00')"
+      ],
+      "prefer_guidance": [],
+      "achievability_beliefs": [],
+      "task_status": "failed",
+      "step_statuses": [
+        "skipped"
+      ],
+      "step_attempts": [
+        0
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "episode_outcomes": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D1_store_agreement",
+    "outcome": "denial",
+    "completed_row": false,
+    "completed_event": false,
+    "completed_goal": false,
+    "positive_episodes": [],
+    "durable": {
+      "goal_description": "read agent21-present.txt and agent21-absent.txt",
+      "step_required": [
+        true
+      ],
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_errors": [
+        true
+      ],
+      "episode_verification": [
+        {
+          "passed": [],
+          "failed": [],
+          "skipped": [],
+          "denied": [
+            0
+          ],
+          "unverifiable": [],
+          "in_doubt": [],
+          "not_run": [],
+          "required": [
+            0
+          ],
+          "optional": [],
+          "achieved": false,
+          "outcomes": {
+            "0": "denied"
+          },
+          "policies": {
+            "0": "write_verified"
+          }
+        }
+      ],
+      "episode_full": [
+        "Episode(episode_id='ep_0ff2dcff1e20', goal='read agent21-present.txt and agent21-absent.txt', outcome='denied', task_id='task_029fd781dbf7', goal_id='goal_efe8c8fc85f5', plan_summary=[{'index': 0, 'intent': 'write agent21-present.txt', 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.write', 'action': 'write', 'status': 'failed', 'attempts': 0}], resources=[{'step': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [], 'failed': [], 'skipped': [], 'denied': [0], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': False, 'outcomes': {'0': 'denied'}, 'policies': {'0': 'write_verified'}}, failures=[{'step': None, 'error': \"scope 'filesystem:write' not permitted by policy\", 'category': 'execution'}], authorization={'denials': [{'scope': 'filesystem:write', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'reason': \"scope 'filesystem:write' not permitted by policy\"}], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['authorization:denied', 'category:execution', 'filesystem.write', 'outcome:denied'], importance=0.65, reflection_id='refl_b92fc54f468b', lifecycle='consolidated', created_at='2026-12-06T10:30:40.767820+00:00', updated_at='2026-12-06T10:30:40.775244+00:00')"
+      ],
+      "prefer_guidance": [],
+      "achievability_beliefs": [],
+      "task_status": "failed",
+      "step_statuses": [
+        "failed"
+      ],
+      "step_attempts": [
+        0
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "permission.denied",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.normalized"
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "episode_outcomes": [
+        "denied"
+      ]
+    }
+  },
+  {
+    "check": "D1_store_agreement",
+    "outcome": "optional_failure",
+    "completed_row": false,
+    "completed_event": false,
+    "completed_goal": false,
+    "positive_episodes": [],
+    "durable": {
+      "goal_description": "read agent21-present.txt and agent21-absent.txt",
+      "step_required": [
+        true,
+        false
+      ],
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_errors": [
+        false,
+        true
+      ],
+      "episode_verification": [
+        {
+          "passed": [
+            0
+          ],
+          "failed": [
+            1
+          ],
+          "skipped": [],
+          "denied": [],
+          "unverifiable": [],
+          "in_doubt": [],
+          "not_run": [],
+          "required": [
+            0,
+            1
+          ],
+          "optional": [],
+          "achieved": false,
+          "outcomes": {
+            "0": "succeeded",
+            "1": "failed"
+          },
+          "policies": {
+            "0": "schema_keys",
+            "1": "schema_keys"
+          }
+        }
+      ],
+      "episode_full": [
+        "Episode(episode_id='ep_bca9583d465c', goal='read agent21-present.txt and agent21-absent.txt', outcome='failed', task_id='task_f37a15191832', goal_id='goal_9f20228e3449', plan_summary=[{'index': 0, 'intent': 'read agent21-present.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'succeeded', 'params_keys': ['path'], 'optional': False}, {'index': 1, 'intent': 'read agent21-absent.txt', 'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'status': 'failed', 'params_keys': ['path'], 'optional': False}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'succeeded', 'attempts': 1}, {'capability': 'filesystem.read', 'action': 'read', 'status': 'failed', 'attempts': 2}], resources=[{'step': 0, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False, 'status': 'succeeded'}, {'step': 1, 'capability': 'filesystem.read', 'action': 'read', 'resource_kind': 'filesystem:path', 'resource': 'agent21-absent.txt', 'resource_fingerprint': '1ba0584beda13dfc5ae96e73ccfa66afe7790536f3908a25d600438d31a2e314', 'resource_redacted': False, 'status': 'failed'}], verification={'passed': [0], 'failed': [1], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0, 1], 'optional': [], 'achieved': False, 'outcomes': {'0': 'succeeded', '1': 'failed'}, 'policies': {'0': 'schema_keys', '1': 'schema_keys'}}, failures=[{'step': 1, 'capability': 'filesystem.read', 'action': 'read', 'error': \"not a file: 'agent21-absent.txt'\", 'category': 'execution'}], authorization={'denials': [], 'approvals_required': False}, recovery={'resumed': False, 'plan_only_resume': True}, tags=['category:execution', 'filesystem.read', 'outcome:failed'], importance=0.7, reflection_id='refl_478a3bee464a', lifecycle='consolidated', created_at='2026-12-06T10:30:40.892622+00:00', updated_at='2026-12-06T10:30:40.898617+00:00')"
+      ],
+      "prefer_guidance": [],
+      "achievability_beliefs": [],
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_attempts": [
+        1,
+        2
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": [],
+      "episode_outcomes": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D2_episode_multiplicity",
+    "outcome": "failure",
+    "episodes_before": 1,
+    "episodes_after": 2,
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D2_episode_multiplicity",
+    "outcome": "denial",
+    "episodes_before": 1,
+    "episodes_after": 2,
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D2_episode_multiplicity",
+    "outcome": "unverifiable",
+    "episodes_before": 1,
+    "episodes_after": 2,
+    "view": {
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "D2_episode_multiplicity",
+    "outcome": "skip",
+    "episodes_before": 1,
+    "episodes_after": 1,
+    "view": {
+      "returned": "blocked",
+      "next_action": "resolve_blocker",
+      "reason": "blocked",
+      "durable_goal_status": "blocked",
+      "goal_blockers": [
+        "work_skipped"
+      ],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ]
+    }
+  },
+  {
+    "check": "E1_pending_approval_is_not_executed",
+    "pending": 1,
+    "first": {
+      "task_status": "awaiting_approval",
+      "step_statuses": [
+        "pending"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "approval.queued",
+        "approval.requested",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "goal.approval.pending",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+        "approval_pending"
+      ]
+    },
+    "after": {
+      "task_status": "awaiting_approval",
+      "step_statuses": [
+        "pending"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "approval.queued",
+        "approval.requested",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "goal.approval.pending",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "blocked",
+      "goal_blockers": [
+        "approval_pending"
+      ]
+    },
+    "views": [
+      {
+        "returned": "blocked",
+        "next_action": "await_approval",
+        "reason": "awaiting_approval",
+        "durable_goal_status": "blocked",
+        "goal_blockers": [
+          "approval_pending"
+        ],
+        "task_count": 1,
+        "task_statuses": [
+          "awaiting_approval"
+        ]
+      },
+      {
+        "returned": "blocked",
+        "next_action": "await_approval",
+        "reason": "awaiting_approval",
+        "durable_goal_status": "blocked",
+        "goal_blockers": [
+          "approval_pending"
+        ],
+        "task_count": 1,
+        "task_statuses": [
+          "awaiting_approval"
+        ]
+      },
+      {
+        "returned": "blocked",
+        "next_action": "await_approval",
+        "reason": "awaiting_approval",
+        "durable_goal_status": "blocked",
+        "goal_blockers": [
+          "approval_pending"
+        ],
+        "task_count": 1,
+        "task_statuses": [
+          "awaiting_approval"
+        ]
+      }
+    ]
+  },
+  {
+    "check": "E2_cancellation_terminal",
+    "reads": [
+      {
+        "task_status": "planned",
+        "step_statuses": [
+          "pending"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "checkpoint.persisted",
+          "memory.retrieval.completed",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "task.created",
+          "task.planning"
+        ],
+        "goal_status": "cancelled",
+        "goal_blockers": []
+      },
+      {
+        "task_status": "planned",
+        "step_statuses": [
+          "pending"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "checkpoint.persisted",
+          "memory.retrieval.completed",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "strategy.selected",
+          "task.created",
+          "task.planning"
+        ],
+        "goal_status": "cancelled",
+        "goal_blockers": []
+      }
+    ],
+    "views": [
+      {
+        "returned": "cancelled",
+        "next_action": "none",
+        "reason": null,
+        "durable_goal_status": "cancelled",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "planned"
+        ]
+      },
+      {
+        "returned": "cancelled",
+        "next_action": "none",
+        "reason": null,
+        "durable_goal_status": "cancelled",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "planned"
+        ]
+      }
+    ],
+    "invocation_error": null,
+    "final": {
+      "task_status": "planned",
+      "step_statuses": [
+        "pending"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "checkpoint.persisted",
+        "memory.retrieval.completed",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "strategy.selected",
+        "task.created",
+        "task.planning"
+      ],
+      "goal_status": "cancelled",
+      "goal_blockers": []
+    }
+  },
+  {
+    "check": "E3_cancel_with_pending_approval",
+    "pending_before": 1,
+    "pending_after_cancel": 1,
+    "expired_by_call": [],
+    "pending_after_expiry_call": 1,
+    "final": {
+      "task_status": "awaiting_approval",
+      "step_statuses": [
+        "pending"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        false
+      ],
+      "event_kinds": [
+        "approval.queued",
+        "approval.requested",
+        "capability.discovered",
+        "checkpoint.persisted",
+        "goal.approval.pending",
+        "memory.retrieval.completed",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.planning",
+        "task.resumed"
+      ],
+      "goal_status": "cancelled",
+      "goal_blockers": [
+        "approval_pending"
+      ]
+    }
+  },
+  {
+    "check": "E4_bootstrap_approval_ttl",
+    "ttl": null,
+    "approval_store_wired": true,
+    "build_engine_exposes_ttl": false,
+    "engine_constructor_exposes_ttl": true
+  },
+  {
+    "check": "E5_expiry_positive_control",
+    "pending_before": 1,
+    "expired": [
+      "approval_38fbe19e810b"
+    ],
+    "pending_after": 0,
+    "note": "ttl set post-hoc; production build_engine cannot set it"
+  },
+  {
+    "check": "E6_terminal_closure_attribution",
+    "refusal": "ApprovalError: approval approval_4404a3dec2cb cannot revive a terminal goal",
+    "row_status": "denied",
+    "decision_actor": "system:terminal_goal",
+    "decided_by_field_present": false,
+    "decided_at": "2026-12-06T10:30:42.261562+00:00",
+    "row_fields": [
+      "action",
+      "actor_chain",
+      "approval_id",
+      "capability",
+      "created_at",
+      "decided_at",
+      "decision_actor",
+      "expired_at",
+      "fingerprint",
+      "goal_id",
+      "params_keys",
+      "requester_actor",
+      "resource",
+      "resource_kind",
+      "risk",
+      "scope",
+      "side_effects",
+      "status",
+      "step_index",
+      "summary",
+      "task_id",
+      "updated_at"
+    ],
+    "still_pending": [],
+    "sandbox_contents": [
+      "agent21-present.txt",
+      "agent21-second.txt"
+    ],
+    "goal_state": "blocked"
+  },
+  {
+    "check": "F1_symlink_containment_reachable",
+    "fixture_targets": [
+      "escape.txt"
+    ],
+    "test_targets": [
+      "blob.bin",
+      "escape.txt"
+    ],
+    "collision": [
+      "escape.txt"
+    ],
+    "skip_reasons": [
+      "symlinks not supported on this platform"
+    ]
+  },
+  {
+    "check": "F2_symlink_positive_control",
+    "fresh_target": "agent21-escape-c420d9d1.txt",
+    "containment": "REFUSED escaping symlink, allowed in-sandbox read"
+  },
+  {
+    "check": "F3_issue18_gate_coverage",
+    "fixed": [
+      "F01",
+      "F02",
+      "F03",
+      "F04",
+      "F05",
+      "F06",
+      "F07",
+      "F08",
+      "F09",
+      "F10",
+      "F11",
+      "F12"
+    ],
+    "unfixed": [],
+    "missing": [],
+    "strict_xfail_present": true,
+    "fail_closed_probe_wrapper": true
+  },
+  {
+    "check": "F4_child_import_attestation",
+    "script_has_child_env": true,
+    "script_has_attestation_helper": true,
+    "attestation_call_sites": 2,
+    "dedicated_test_file": true,
+    "dedicated_test_file_size": 6882
+  },
+  {
+    "check": "F5_probe_modules_inert",
+    "report": {
+      "test_agent21_30_terminal_state_proposal.py": {
+        "exists": true,
+        "guarded": true,
+        "test_functions": 12
+      },
+      "test_agent21_61_candidate_terminality_checks.py": {
+        "exists": true,
+        "guarded": true,
+        "test_functions": 14
+      },
+      "test_agent21_78_candidate_terminality_checks.py": {
+        "exists": true,
+        "guarded": true,
+        "test_functions": 39
+      }
+    }
+  }
+]
