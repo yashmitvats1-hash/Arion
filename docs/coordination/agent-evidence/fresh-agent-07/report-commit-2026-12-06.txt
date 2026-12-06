@@ -1,0 +1,12 @@
+Fresh-07 commit lineage on branch arena/ee8993ae-arion (base a4e3fa4b8a6de86d5f56903e54281d2ca54950eb)
+
+report commit (introduces the onboarding report + first evidence files):
+  d7de9e8219016f9b31abd5cd039ce433c1017b42
+  "docs(fresh-07): onboarding report for Issue #64 + read-only evidence"
+
+follow-up commits on the same branch add only evidence/registry files
+(registry-submission, registry-entry, this file) and never rewrite the report commit.
+Recorded by:
+  git rev-parse d7de9e8
+This file is intentionally a separate commit: a file cannot contain the hash of the
+tree that first added it (see report §1, "Report commit").
