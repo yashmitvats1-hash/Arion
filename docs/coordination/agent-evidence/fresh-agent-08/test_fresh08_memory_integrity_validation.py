@@ -79,6 +79,21 @@ Coverage map (5 controls + 14 defect gates across all 7 Issue #77 failure cluste
       F08-MEM-14   [Cluster 7c / M-14] `StrategySelector` subject/goal matching must
                    not bleed across unrelated goals via stop-words (`on`, `in`, `to`,
                    `for`) to force `defer_retry` on a distinct target resource.
+      F08-MEM-15   [Round 5 / R3-M07, R4-P01, R4-P02] Cross-batch & cross-restart
+                   `persist_belief` must reconcile opposite-polarity semantic claims
+                   by subject `(capability, action, resource)` rather than leaving
+                   contradictory `"is not permitted"` and `"is achievable"` active.
+      F08-MEM-16   [Round 5 / R3-M05] Corrupt JSON cell in one `episodic_memories`
+                   row must be quarantined per-row without raising out of
+                   `search_episodes` or wiping healthy verified provenance.
+      F08-MEM-17   [Round 5 / R3-M06] Unknown/drifted `outcome` vocabulary in a
+                   stored episode row must be quarantined per-row and never count
+                   as supporting provenance for an `"is achievable"` belief.
+      F08-MEM-18   [Round 5 / New Provenance Seam] `procedural` polarity beliefs
+                   (`"Goal '...' failed..."` / `"... is achievable..."`) with
+                   missing/nonexistent `episode_ids` must not bypass
+                   `revalidate_beliefs` (`deriver.py:194,239`) to trigger
+                   `StrategySelector` Rule 2 `defer_retry` (`strategy.py:250`).
 """
 
 from __future__ import annotations
@@ -1289,3 +1304,306 @@ def test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelate
         f"stop-word token overlap ('on') caused belief about 'alpha.txt' to hijack unrelated goal on 'beta.txt' -> {strat.to_dict()}"
     )
     assert strat.name == "direct"
+
+
+# ===========================================================================
+# ROUND 5 (ISSUE #78) MEMORY-PROVENANCE & CROSS-STORE RECONCILIATION GATES
+# (Coordinated with Agent 24 PR #40, Agent 4 PR #53, and Agent 3 PR #60)
+# ===========================================================================
+
+
+def test_f08_mem15_cross_batch_persist_belief_supersedes_opposite_subject_polarity_across_restart(
+    tmp_path: Path,
+) -> None:
+    """Round 5 (R3-M07 / R4-P01 / R4-P02): subject-keyed polarity supersession at `persist_belief` across restarts."""
+    _assert_expected_tree()
+    from arion.cognition.deriver import DeterministicBeliefDeriver
+    from arion.memory.guidance import DeterministicMemoryGuidance
+    from arion.memory.reflector import DeterministicReflector
+
+    db_path = tmp_path / "arion.db"
+
+    denied_ep = Episode(
+        episode_id="ep_denied_ledger",
+        task_id="task_denied_ledger",
+        goal_id="goal_denied_ledger",
+        goal="inspect 'ledger.txt'",
+        outcome="denied",
+        plan_summary=[
+            {
+                "index": 0,
+                "intent": "read ledger.txt",
+                "capability": "filesystem.read",
+                "action": "read",
+                "scope": "filesystem:read",
+                "status": "denied",
+                "params_keys": ["path"],
+                "optional": False,
+            }
+        ],
+        actions=[{"capability": "filesystem.read", "action": "read", "status": "denied", "attempts": 0}],
+        resources=[
+            {
+                "step": 0,
+                "capability": "filesystem.read",
+                "action": "read",
+                "resource_kind": "filesystem:path",
+                "resource": "ledger.txt",
+                "resource_redacted": False,
+                "status": "denied",
+            }
+        ],
+        verification={"passed": [], "failed": [], "skipped": [], "denied": [0], "unverifiable": []},
+        failures=[],
+        authorization={
+            "denials": [{"scope": "filesystem:read", "resource": "ledger.txt", "reason": "not permitted by policy"}],
+            "approvals_required": False,
+        },
+        recovery={"resumed": False, "plan_only_resume": False},
+        tags=["filesystem.read", "outcome:denied"],
+        importance=0.65,
+        created_at="2026-12-06T00:01:00+00:00",
+        updated_at="2026-12-06T00:01:00+00:00",
+    )
+
+    verified_ep = _make_verified_episode(
+        episode_id="ep_ok_ledger",
+        goal="inspect 'ledger.txt'",
+        resource="ledger.txt",
+        created_at="2026-12-06T00:02:00+00:00",
+    )
+
+    # Process 1: learn and persist the denial belief via persist_belief.
+    mem1 = SQLiteMemoryStore(db_path)
+    cog1 = SQLiteCognitiveStore(db_path)
+    try:
+        mem1.record_episode(denied_ep)
+        ref1 = DeterministicReflector().reflect(denied_ep)
+        g1 = DeterministicMemoryGuidance().build([denied_ep], [ref1])
+        for b in DeterministicBeliefDeriver().derive([denied_ep], [ref1], g1):
+            cog1.persist_belief(b)
+    finally:
+        cog1.close()
+        mem1.close()
+
+    # Process 2 (post-restart): learn and persist the verified success via persist_belief.
+    mem2 = SQLiteMemoryStore(db_path)
+    cog2 = SQLiteCognitiveStore(db_path)
+    try:
+        mem2.record_episode(verified_ep)
+        ref2 = DeterministicReflector().reflect(verified_ep)
+        g2 = DeterministicMemoryGuidance().build([verified_ep], [ref2])
+        for b in DeterministicBeliefDeriver().derive([verified_ep], [ref2], g2):
+            cog2.persist_belief(b)
+    finally:
+        cog2.close()
+        mem2.close()
+
+    # Process 3 (post-restart read + strategy): stale negative belief must be superseded.
+    mem3 = SQLiteMemoryStore(db_path)
+    cog3 = SQLiteCognitiveStore(db_path)
+    try:
+        active = [b for b in cog3.list_beliefs(limit=100) if "ledger.txt" in b.statement]
+        neg = [b.statement for b in active if "not permitted" in b.statement or "failed" in b.statement]
+        pos = [b.statement for b in active if b.statement.rstrip().endswith("is achievable")]
+        assert pos and not neg, (
+            f"persist_belief left contradictory active subject beliefs across restart: neg={neg} pos={pos}"
+        )
+        strat = StrategySelector().select("inspect 'ledger.txt'", beliefs=active, environment={}, guidance=[])
+        assert strat.name == "capability_verified", (
+            f"expected capability_verified after cross-restart verified correction, got {strat.to_dict()}"
+        )
+    finally:
+        cog3.close()
+        mem3.close()
+
+
+def test_f08_mem16_corrupt_json_episode_row_quarantined_without_wiping_healthy_provenance(
+    tmp_path: Path,
+) -> None:
+    """Round 5 (R3-M05): one corrupt JSON cell in `episodic_memories` must not crash `search_episodes` or wipe healthy provenance."""
+    _assert_expected_tree()
+    from arion.memory.models import EpisodeFilter
+
+    db_path = tmp_path / "arion.db"
+    store = SQLiteMemoryStore(db_path)
+    try:
+        healthy = _make_verified_episode(
+            episode_id="ep_healthy_good",
+            goal="inspect good.md",
+            resource="good.md",
+            created_at="2026-12-06T00:05:00+00:00",
+        )
+        store.record_episode(healthy)
+        store._conn.execute(
+            "INSERT INTO episodic_memories (episode_id, task_id, goal_id, goal,"
+            " plan_summary, actions, resources, outcome, verification, failures,"
+            " authorization, recovery, tags, importance, reflection_id, lifecycle,"
+            " created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "ep_corrupt_json",
+                None,
+                None,
+                "inspect good.md",
+                "[]",
+                "[]",
+                "[]",
+                "completed",
+                "{}",
+                "[]",
+                "{}",
+                "{}",
+                "{not valid json",
+                0.5,
+                None,
+                "recorded",
+                "2026-12-06T00:06:00+00:00",
+                "2026-12-06T00:06:00+00:00",
+            ),
+        )
+        store._conn.commit()
+
+        rows = store.search_episodes(EpisodeFilter())
+        assert [r.episode_id for r in rows] == ["ep_healthy_good"], (
+            f"expected corrupt JSON row quarantined and healthy row preserved, got {[r.episode_id for r in rows]}"
+        )
+        ctx = build_planning_context(
+            MemoryRetriever(store),
+            "inspect good.md",
+            capabilities={"filesystem.read"},
+        )
+        prefers = [g for g in ctx.guidance if g.category == "prefer" and g.resource == "good.md"]
+        assert len(prefers) == 1 and prefers[0].episode_id == "ep_healthy_good", (
+            f"healthy verified provenance wiped by sibling corrupt row: {ctx.guidance}"
+        )
+    finally:
+        store.close()
+
+
+def test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance(
+    tmp_path: Path,
+) -> None:
+    """Round 5 (R3-M06): unknown `outcome` vocabulary row must be quarantined on read and rejected as achievability provenance."""
+    _assert_expected_tree()
+    from arion.memory.models import EpisodeFilter
+
+    db_path = tmp_path / "arion.db"
+    mem = SQLiteMemoryStore(db_path)
+    cog = SQLiteCognitiveStore(db_path)
+    try:
+        healthy = _make_verified_episode(
+            episode_id="ep_healthy_ok",
+            goal="inspect ok.md",
+            resource="ok.md",
+            created_at="2026-12-06T00:07:00+00:00",
+        )
+        mem.record_episode(healthy)
+        mem._conn.execute(
+            "INSERT INTO episodic_memories (episode_id, task_id, goal_id, goal,"
+            " plan_summary, actions, resources, outcome, verification, failures,"
+            " authorization, recovery, tags, importance, reflection_id, lifecycle,"
+            " created_at, updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "ep_unknown_outcome",
+                "task_unknown",
+                "goal_unknown",
+                "inspect mystery.md",
+                "[]",
+                "[]",
+                "[]",
+                "teleported",
+                "{}",
+                "[]",
+                "{}",
+                "{}",
+                "[]",
+                0.5,
+                None,
+                "recorded",
+                "2026-12-06T00:08:00+00:00",
+                "2026-12-06T00:08:00+00:00",
+            ),
+        )
+        mem._conn.commit()
+
+        rows = mem.search_episodes(EpisodeFilter())
+        assert [r.episode_id for r in rows] == ["ep_healthy_ok"], (
+            f"unknown-outcome row should be quarantined without raising, got {[r.episode_id for r in rows]}"
+        )
+
+        # Even if a belief citing ep_unknown_outcome was injected into SQLite, snapshot() must quarantine it.
+        cog._conn.execute(
+            "INSERT INTO beliefs (belief_id, category, statement, confidence, importance,"
+            " provenance, source, version, superseded_at, created_at, updated_at)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "belief_from_unknown_outcome",
+                "semantic",
+                "filesystem.read/read on 'mystery.md' is achievable",
+                0.9,
+                0.7,
+                json.dumps({"episode_ids": ["ep_unknown_outcome"]}),
+                "deterministic",
+                1,
+                None,
+                "2026-12-06T00:09:00+00:00",
+                "2026-12-06T00:09:00+00:00",
+            ),
+        )
+        cog._conn.commit()
+
+        snap = CognitiveState(mem, cog).snapshot()
+        leaked = [b for b in snap.beliefs if b.belief_id == "belief_from_unknown_outcome"]
+        assert not leaked, f"belief backed by unknown-outcome row leaked into snapshot(): {leaked}"
+    finally:
+        cog.close()
+        mem.close()
+
+
+def test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy(
+    tmp_path: Path,
+) -> None:
+    """Round 5 (New Provenance Seam): `procedural` polarity claims (`deriver.py:194,239`) with nonexistent `episode_ids` must not survive `snapshot()` to trigger `StrategySelector` Rule 2 `defer_retry` (`strategy.py:250`)."""
+    _assert_expected_tree()
+    db_path = tmp_path / "arion.db"
+    mem = SQLiteMemoryStore(db_path)
+    cog = SQLiteCognitiveStore(db_path)
+    try:
+        # Inject an unbacked procedural failure claim citing a nonexistent/pruned episode.
+        cog._conn.execute(
+            "INSERT INTO beliefs (belief_id, category, statement, confidence, importance,"
+            " provenance, source, version, superseded_at, created_at, updated_at)"
+            " VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            (
+                "belief_ghost_proc_fail",
+                "procedural",
+                "Goal 'inspect repository notes' failed and may need a revised plan.",
+                0.85,
+                0.8,
+                json.dumps({"episode_ids": ["ep_nonexistent_ghost_999"]}),
+                "deterministic",
+                1,
+                None,
+                "2026-12-06T00:10:00+00:00",
+                "2026-12-06T00:10:00+00:00",
+            ),
+        )
+        cog._conn.commit()
+
+        state = CognitiveState(mem, cog)
+        snap = state.snapshot()
+        ghost_active = [b for b in snap.beliefs if b.belief_id == "belief_ghost_proc_fail"]
+        strat = StrategySelector().select(
+            "inspect repository notes",
+            beliefs=snap.beliefs,
+            environment={},
+            guidance=[],
+        )
+        assert not ghost_active and strat.name == "direct", (
+            f"unbacked procedural polarity belief bypassed revalidate_beliefs (deriver.py:194,239) "
+            f"and hijacked StrategySelector Rule 2 (strategy.py:250): ghost_active={ghost_active}, strat={strat.to_dict()}"
+        )
+    finally:
+        cog.close()
+        mem.close()
+
