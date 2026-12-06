@@ -219,9 +219,14 @@ PYTHONPATH=/tmp/cand5c python3 probe_engine_truth.py probe_engine_truth.json
 
 ## 9. Publication record
 
-* commit: `PENDING`
-* pushed to `arena/b976ac2b-arion`: `PENDING`
-* PR #48 conversation: `PENDING`
-* Issue #78 comment: expected to be blocked for this token (the Issue-comment
-  permission failed in rounds 4 and 5 for #32/#61/#64/#77); the fallback is the
-  PR conversation plus `docs/coordination/agent-evidence/agent-10/registry-round5-2026-12-06.md`.
+* evidence + report commit: `ea5ab63` ("Agent 10 (round 5): revision 3
+  challenge + Fresh-04 checks on 5c505a4")
+* pushed to `arena/b976ac2b-arion`: yes (`8863b4e..ea5ab63`); PR #48 stays open
+  and unmerged
+* PR #48 conversation: comment `7455491485` (round-5 return)
+* Issue #78 comment: **blocked**, exit 1 —
+  `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`
+  (same permission as #32/#61). Fallback in force: the PR comment above plus
+  `docs/coordination/agent-evidence/agent-10/registry-round5-2026-12-06.md`
+* this publication-record edit is a follow-up commit; the report body it records
+  is the one committed in `ea5ab63`.
