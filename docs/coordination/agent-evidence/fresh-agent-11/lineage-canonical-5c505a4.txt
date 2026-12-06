@@ -1,0 +1,31 @@
+# Fresh-11 lineage verification, executed 2026-12-06T06:19:47Z
+# repo: yashmitvats1-hash/Arion
+
+canonical branch : candidate/reliability-2026-12-05
+resolved SHA     : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree SHA         : 5410763bd0b46dab426bc28cceed0862cefd1d25
+main             : 77dad38ed05e4992a471f86c205a626e96ab81a0
+
+commits ahead of main (all)        : 159
+commits ahead of main (first-parent): 38
+commits ahead of main (no merges)  : 144
+commits behind main                : 0
+main is ancestor of pin            : YES
+
+canonical base d03f4b02            : d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  on main?                         : NO
+  ancestor of pin?                 : YES
+  ahead/behind main                : 48 / 0
+  commits from d03f4b02 to pin     : 111
+
+=== NOTE on the coordinator's '61 ahead / 13 after d03f4b02' ===
+Raw rev-list on this clone gives 159 ahead (all commits, incl. merge side-branches)
+and 111 from d03f4b02. 38 is the first-parent count. None of these is 61/13.
+The quoted figures are therefore NOT reproducible by raw rev-list on a full clone.
+They are reported as NOT REPRODUCED (lineage arithmetic), without disputing that
+the pin is the intended validation tree.
+
+=== .github present at pin? ===
+files under .github: 0
+=== arion/resource at pin? ===
+files under arion/resource: 0

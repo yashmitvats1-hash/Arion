@@ -1,0 +1,31 @@
+# Fresh-11 false-skip probe on canonical pin 5c505a4, executed 2026-12-06T06:20Z
+# Question: is the 3rd skip ("symlinks not supported on this platform") truthful
+# on THIS platform, i.e. a real product skip or a harness artefact?
+
+$ cd /tmp/canon && python3 -m pytest "tests/test_capabilities.py::test_escape_via_symlink_blocked" -p no:cacheprovider -o addopts="" -v -rs
+tests/test_capabilities.py::test_escape_via_symlink_blocked SKIPPED      [100%]
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+1 skipped in 0.30s
+
+# Positive control: raw symlink creation DOES work on this platform
+$ python3 -c "create t -> l symlink in a tmpdir"
+symlink created OK -> True target readable: x
+
+# Root cause: the shared `sandbox` fixture already creates repo/escape.txt as a
+# symlink (tests/conftest.py:62-70). The test body then calls link.symlink_to()
+# on that SAME path, which raises FileExistsError (a subclass of OSError), and the
+# `except OSError` branch converts it into pytest.skip("symlinks not supported").
+$ python3  (fixture logic replayed verbatim)
+1) raw symlink to existing target: OK
+2) fixture's exact call (relative Path inside repo): OK
+3) test body's call (sandbox/escape.txt -> outside): OSError: FileExistsError [Errno 17] File exists
+
+# Negative control: with a FRESH link path the boundary assertion still holds,
+# so product behaviour is fine - only the test's skip verdict is false.
+$ python3  (fresh link name, shipped FilesystemReadCapability)
+BOUNDARY HELD: CapabilityError -> path escapes sandbox: 'escape.txt'
+
+CONCLUSION: skip #3 is a FALSE SKIP on this platform. The sandbox-escape guard is
+verified PASSED by the negative control, but the shipped test does not assert it.
+A skip is not a pass: reported PASS-by-control / SKIP-by-suite.
+Agrees with existing Agent 19 (F19-10) and Fresh-07; re-derived independently here.

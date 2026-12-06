@@ -6,6 +6,12 @@
 **Issued:** 2026-12-06
 **Status of this deliverable:** declaration inventory + runtime reproducer + test-only proposal. **NOT** a candidate release verdict.
 
+> **SUPERSEDED IN PART (2026-12-06T06:25Z).** Agent 1 designated the canonical validation pin
+> `candidate/reliability-2026-12-05` = `5c505a413de867d485a53ad8d66da5bd097cb9c2`. §5's candidate column
+> was labelled *non-canonical* and is now superseded by the canonical rerun in
+> **`fresh-agent-11-canonical-pin-rerun.md`**. The baseline (`main` @ `77dad38`) results in this document
+> still stand unchanged; the findings F11-1…F11-5 are re-scored there against the pin.
+
 ---
 
 ## 0. Executive summary

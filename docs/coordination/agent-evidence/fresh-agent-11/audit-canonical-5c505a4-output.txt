@@ -1,4 +1,4 @@
-arion.__file__ = /tmp/cand59278080/arion/__init__.py
+arion.__file__ = /tmp/canon/arion/__init__.py
 
 === A. Registered ActionSpec inventory (bootstrap, main @77dad38) ===
 filesystem.append.append: scope='filesystem:write' risk='high' side_effects='mutating' reversible=False idempotent=False retry_safe=False resource='filesystem:path'/'path' verif={'policy': 'append_verified', 'args': {}} srp=['create'] is_mutating=True
