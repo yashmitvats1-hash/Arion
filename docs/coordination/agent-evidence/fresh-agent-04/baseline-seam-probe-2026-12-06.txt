@@ -1,0 +1,98 @@
+Traceback (most recent call last):
+  File "/tmp/f04probe/probe.py", line 65, in observe
+    task = eng.execute_goal(f"probe {tag}")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/arion/orchestration/engine.py", line 1686, in execute_goal
+    self.run_task(task.id)
+  File "/home/user/Arion/arion/orchestration/engine.py", line 2821, in run_task
+    return self._run_task_owned(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/arion/orchestration/engine.py", line 3067, in _run_task_owned
+    self.scheduler.run_until_done()
+  File "/home/user/Arion/arion/orchestration/scheduler.py", line 210, in run_until_done
+    raise exc
+  File "/home/user/Arion/arion/orchestration/scheduler.py", line 249, in _worker_loop
+    item.fn()
+  File "/home/user/Arion/arion/orchestration/engine.py", line 3617, in <lambda>
+    self._run_step_worker(
+  File "/home/user/Arion/arion/orchestration/engine.py", line 4241, in _run_step_worker
+    self._execute_step(
+  File "/home/user/Arion/arion/orchestration/engine.py", line 4395, in _execute_step
+    if not self._handle_approval(task, step, request, decision):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/arion/orchestration/engine.py", line 4475, in _handle_approval
+    outcome = self.approval_handler.request(request, decision)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'PendHandler' object has no attribute 'request'
+
+=== 1 exec-failure (required) ===
+task: failed | error: not a file: 'missing.txt'
+  step0 read: status=succeeded attempts=1 err=None result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  step1 read: status=failed attempts=2 err="not a file: 'missing.txt'" result='None'
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'verification.passed', 'permission.checked', 'task.failed']
+  episode: failed | verification: {'passed': [0], 'failed': [1], 'policies': {'0': 'schema_keys', '1': 'schema_keys'}, 'unverifiable': []} | plan_summary statuses: ['succeeded', 'failed']
+
+=== 2 verification-failure (required) ===
+task: failed | error: verification failed
+  step0 read: status=succeeded attempts=1 err=None result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  step1 read: status=failed attempts=2 err='verification failed' result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'verification.passed', 'permission.checked', 'verification.failed', 'verification.failed', 'verification.failed', 'task.failed']
+  episode: failed | verification: {'passed': [0], 'failed': [1], 'policies': {'0': 'schema_keys', '1': 'schema_keys'}, 'unverifiable': []} | plan_summary statuses: ['succeeded', 'failed']
+
+=== 3 exists-policy on missing (unverifiable?) ===
+task: failed | error: not a file: 'missing.txt'
+  step0 read: status=succeeded attempts=1 err=None result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  step1 read: status=failed attempts=2 err="not a file: 'missing.txt'" result='None'
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'verification.passed', 'permission.checked', 'task.failed']
+  episode: failed | verification: {'passed': [0], 'failed': [1], 'policies': {'0': 'schema_keys', '1': 'exists'}, 'unverifiable': []} | plan_summary statuses: ['succeeded', 'failed']
+
+=== 4 pre-skipped step + required success ===
+task: completed | error: None
+  step0 read: status=succeeded attempts=1 err=None result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  step1 read: status=skipped attempts=0 err=None result='None'
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'verification.passed', 'task.completed']
+  episode: completed | verification: {'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys', '1': 'schema_keys'}, 'unverifiable': []} | plan_summary statuses: ['succeeded', 'skipped']
+
+=== 5 denial (write under read-only policy) ===
+task: failed | error: scope 'filesystem:write' not permitted by policy
+  step0 read: status=succeeded attempts=1 err=None result="{'action': 'read', 'capability': 'filesystem.read', 'path': "
+  step1 write: status=failed attempts=0 err="scope 'filesystem:write' not permitted by policy" result='None'
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'verification.passed', 'permission.checked', 'permission.denied', 'task.failed']
+  episode: denied | verification: {'passed': [0], 'failed': [1], 'policies': {'0': 'schema_keys', '1': 'write_verified'}, 'unverifiable': []} | plan_summary statuses: ['succeeded', 'failed']
+
+=== 6 approval-pending (write, risk_approve=high) ===
+
+=== 7 run_goal terminality on required failure ===
+goal: active | blockers: []
+tasks: ['failed']
+after repeat -> goal: active | tasks: ['failed', 'failed']
+
+=== 8 run_goal terminality on success ===
+goal: completed | blockers: []
+tasks: ['completed']
+after repeat -> goal: completed | tasks: ['completed']
+
+=== 9 PlanStep flag surface ===
+  REJECTED {'required': False}: PlanStep.__init__() got an unexpected keyword argument 'required'
+  REJECTED {'optional': True}: PlanStep.__init__() got an unexpected keyword argument 'optional'
+  REJECTED {'required': 'true'}: PlanStep.__init__() got an unexpected keyword argument 'required'
+  REJECTED {'optional': 1}: PlanStep.__init__() got an unexpected keyword argument 'optional'
+
+=== 10 to_dict/from_dict roundtrip ===
+  keys: ['action', 'attempts', 'capability', 'error', 'index', 'intent', 'max_attempts', 'params', 'result', 'scope', 'status', 'verification']
+  from_dict: PlanStep
+=== 6a approval-pending (run_task path, PendingApprovalHandler) ===
+task: awaiting_approval | error: None
+  step0 read: succeeded err=None
+  step1 write: pending err=None
+  events: ['task.created', 'task.planning', 'task.planning', 'permission.checked', 'permission.checked', 'approval.requested', 'approval.queued', 'goal.approval.pending']
+  episode: NONE | authz: None
+=== 6b approval-pending (run_goal path: goal blockers) ===
+goal: blocked | blockers: [{'type': 'approval_pending', 'task_id': 'task_938133b56b33', 'step_index': 0, 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'resource': 'out.txt', 'resource_fingerprint': '6d374adee4f0ee07b3951c8e80c3f01d81d8150b5543b1402e31aad51a366460', 'resource_redacted': False, 'approval_id': 'approval_b05c45687d8f', 'reason': "risk level 'high' requires approval", 'key': 'approval_pending', 'added_at': '2026-12-06T05:11:45.713008+00:00'}]
+tasks: ['awaiting_approval']
+after repeat -> goal: blocked | blockers: [{'type': 'approval_pending', 'task_id': 'task_938133b56b33', 'step_index': 0, 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'resource': 'out.txt', 'resource_fingerprint': '6d374adee4f0ee07b3951c8e80c3f01d81d8150b5543b1402e31aad51a366460', 'resource_redacted': False, 'approval_id': 'approval_b05c45687d8f', 'reason': "risk level 'high' requires approval", 'key': 'approval_pending', 'added_at': '2026-12-06T05:11:45.713008+00:00'}] | tasks: ['awaiting_approval']
+=== 11 restart-separated: flags/list consistency + resume of awaiting task ===
+reloaded task: awaiting_approval | step statuses: ['succeeded', 'pending']
+episode after restart: NONE
+re-run after restart: awaiting_approval | steps: ['succeeded', 'pending']
+events: ['task.created', 'task.planning', 'task.planning', 'approval.requested', 'approval.queued', 'goal.approval.pending', 'task.resumed']
