@@ -1,0 +1,33 @@
+Agent 25 Round 5 run record (local isolated-export evidence; not CI)
+
+Candidate ref: candidate/reliability-2026-12-05
+Candidate SHA: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Source root/arion/tests trees: 5410763bd0b46dab426bc28cceed0862cefd1d25 / ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 / bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+Runtime: Linux; CPython 3.11.2; pytest 9.2.0; pluggy 1.7.0
+Isolation: clean `env -i`; source from git-archive export without .git; test and harness files copied to /tmp/arion-r5-runner; ARION_EXPECT_ROOT and ARION_EXPECT_SHA enforced by an ordinary test.
+
+Source export command:
+`git archive refs/remotes/origin/candidate/reliability-2026-12-05 | tar -x -C /tmp/arion-r5-export`
+
+Copied to isolated runner:
+- `scripts/agent25_redteam_repro.py` (shared Agent 25 test-only engine builder)
+- `scripts/agent25_round5_composition.py`
+- `tests/independent/agent-25/test_agent25_round5_multicycle_replay.py`
+
+Harness command (cwd `/tmp/arion-r5-runner`):
+`env -i PATH="/tmp/venv-agent25-r5/bin:/usr/bin:/bin" HOME="$HOME" PYTHONPATH="/tmp/arion-r5-export:/tmp/arion-r5-runner" ARION_EXPECT_ROOT=/tmp/arion-r5-export ARION_EXPECT_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 PYTHONDONTWRITEBYTECODE=1 /tmp/venv-agent25-r5/bin/python -m scripts.agent25_round5_composition --output /home/user/Arion/docs/coordination/agent-evidence/agent-25/round5/multicycle-case-results.json`
+Harness summary: `composition_cases=5`, `positive_controls=5`, `replayed_effects=5`, `controls_once=5`; exit code 0 (the runner records observations; pytest asserts the expected invariant separately).
+
+Pytest command (same cwd and environment):
+`env -i PATH="/tmp/venv-agent25-r5/bin:/usr/bin:/bin" HOME="$HOME" PYTHONPATH="/tmp/arion-r5-export:/tmp/arion-r5-runner" ARION_EXPECT_ROOT=/tmp/arion-r5-export ARION_EXPECT_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 PYTHONDONTWRITEBYTECODE=1 /tmp/venv-agent25-r5/bin/python -m pytest -c /tmp/arion-r5-export/pyproject.toml -o addopts='' -q -rxX /tmp/arion-r5-runner/tests/test_agent25_round5_multicycle_replay.py --disable-warnings`
+Pytest: 11 collected; 6 passed (source import attestation + 5 positive controls); 5 failed (one per replay case); 0 skipped; 0 xfailed; exit code 1; 2.20s. Full output is in `pytest-round5-multicycle.log`.
+
+An initial non-isolated attempt was discarded after the import-attestation assertion showed `arion.__file__` resolving to `/home/user/Arion` (the working branch), not the frozen candidate. No result from that attempt is included in the candidate verdict. The isolated archive rerun passed the import attestation.
+
+GitHub evidence check during the same pass: candidate/main compare 61 ahead / 0 behind; candidate/work-order base compare 13 ahead / 0 behind; commit status API 0 statuses; check-runs API 0; no Actions/CI claim.
+
+SHA-256 (local files as run):
+- runner: `1c1ad96b67cce1056144fd7ca337d0e3c86cb6bada9a6a7a5cffd964f0439145` (`scripts/agent25_round5_composition.py`)
+- pytest source: `6a5edff479ca37926e1c5773a947e27d8844c775ca6cefc7354aa650271adb86` (`tests/independent/agent-25/test_agent25_round5_multicycle_replay.py`)
+- JSON traces: `7935f7f1832f5dcf919e6dcd7e14247c1ce8b8c59074f1d4eb279c01389c49c1` (`multicycle-case-results.json`)
+- pytest log: `59382f780aaf8a9e7f3552b8efbd622d3f17472d9f4da3991d75a181ce8641de` (`pytest-round5-multicycle.log`)
