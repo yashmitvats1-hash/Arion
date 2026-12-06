@@ -22,12 +22,12 @@
 | GitHub Actions | `actions/runs total_count = 0`; `gh run list` empty; `.github/workflows` = HTTP 404 on `main` |
 | Environment | CPython 3.11.2, git 2.39.5, gh 2.23.0, Linux sandbox |
 | Report branch | `arena/d0367177-arion` (fixed session branch; fast-forwarded to the coordination tip, then report-only commits) |
-| Report commit | `<pending>` (pinned by a second commit — see §1.1) |
+| Report commit | `2fb493f5c9501add363815bdc09175fe437c9498` (content commit; the PR head is the SHA-pin commit that follows it — see §1.1) |
 
 ### 1.1 Report commit
 
-- Content commit: `<pending>`
-- Final HEAD (SHA-pin commit): `<pending>`
+- Content commit: `2fb493f5c9501add363815bdc09175fe437c9498`
+- Final HEAD (SHA-pin commit): recorded in the PR conversation. A file cannot contain its own commit id, so the PR head is the commit that pins this field; the report content is the commit above.
 
 ### 1.2 Sources read (exact refs)
 
