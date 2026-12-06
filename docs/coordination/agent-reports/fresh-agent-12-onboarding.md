@@ -97,4 +97,4 @@
 
 ## 8. Confirmation
 
-I have not modified production code, shared tests, workflows, ADRs, branch protections, or another agent's branch. This PR adds only `docs/coordination/agent-reports/fresh-agent-12-onboarding.md` (plus the empty evidence directory placeholder path). I have not merged anything, force-pushed, deployed, or approved any release. All claims above are pinned to the SHAs in §1; local evidence is labeled as local and is never presented as CI.
+I have not modified production code, shared tests, workflows, ADRs, branch protections, or another agent's branch. This PR adds exactly one file, `docs/coordination/agent-reports/fresh-agent-12-onboarding.md`; no evidence directory is committed, because this onboarding produced no run artifacts (verified with `git diff --name-only origin/coordination/30-agent-work-orders-2026-12-05...HEAD` → that single path). I have not merged anything, force-pushed, deployed, or approved any release. All claims above are pinned to the SHAs in §1; local evidence is labeled as local and is never presented as CI.
