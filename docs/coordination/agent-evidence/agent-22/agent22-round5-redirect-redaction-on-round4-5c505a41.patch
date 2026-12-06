@@ -1,0 +1,165 @@
+diff --git a/arion/capabilities/http.py b/arion/capabilities/http.py
+index 972c04b..d501c35 100644
+--- a/arion/capabilities/http.py
++++ b/arion/capabilities/http.py
+@@ -29,7 +29,7 @@ from urllib.parse import urljoin, urlsplit
+ 
+ from arion.capabilities.redirects import current_redirect_authorizer
+ from arion.capabilities.registry import ActionSpec, CapabilityError
+-from arion.resource_identifiers import present_resource
++from arion.resource_identifiers import present_resource, scrub_urls
+ 
+ _MAX_REDIRECTS = 5
+ _MAX_RETAINED_HEADER_BYTES = 1024
+@@ -184,7 +184,7 @@ class StdlibHttpTransport:
+         except CapabilityError:
+             raise
+         except Exception as exc:
+-            raise CapabilityError(f"http get failed: {exc}") from exc
++            raise CapabilityError(scrub_urls(f"http get failed: {exc}")) from exc
+ 
+ 
+ class FakeTransport:
+@@ -259,6 +259,17 @@ class UrlBoundary:
+ # --------------------------------------------------------------------------- #
+ 
+ 
++def _malformed_url_text(url: str) -> str:
++    """Bounded, query/fragment-free rendering of a URL that has no valid origin."""
++    displayed = present_resource("url", url).display
++    if displayed and not displayed.startswith("url:[invalid"):
++        return displayed
++    head = str(url).split("?", 1)[0].split("#", 1)[0]
++    if "?" in str(url) or "#" in str(url):
++        head += "?[query omitted]#[fragment omitted]"
++    return head[:120]
++
++
+ class HttpGetCapability:
+     """Read-only HTTP GET: fetches one URL, bounded and origin-contained."""
+ 
+@@ -309,14 +320,16 @@ class HttpGetCapability:
+             except CapabilityError:
+                 raise
+             except Exception as exc:
+-                raise CapabilityError(f"http get failed: {exc}") from exc
++                raise CapabilityError(scrub_urls(f"http get failed: {exc}")) from exc
+             location = (resp.headers or {}).get("location")
+             if resp.status in (301, 302, 303, 307, 308) and location:
+                 target = urljoin(current, location)
+                 self._validate_url(target)
+                 if not self._redirect_allowed(initial_origin, target):
+                     raise CapabilityError(
+-                        f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"
++                        "redirect escaped allowed origin: "
++                        f"{present_resource('url', target).display!r} "
++                        f"(initial {initial_origin!r})"
+                     )
+                 # F08: the capability's own containment is NOT the policy.
+                 # Every hop must also satisfy the authorization layer's 'url'
+@@ -325,13 +338,17 @@ class HttpGetCapability:
+                 if authorizer is not None and not authorizer(url, target):
+                     raise CapabilityError(
+                         "redirect target rejected by the policy url boundary: "
+-                        f"{target!r} (initial {initial_origin!r})"
++                        f"{present_resource('url', target).display!r} "
++                        f"(initial {initial_origin!r})"
+                     )
+                 current = target
+                 continue
+             break
+         else:
+-            raise CapabilityError(f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}")
++            raise CapabilityError(
++                f"too many redirects (>{_MAX_REDIRECTS}) for "
++                f"{present_resource('url', url).display!r}"
++            )
+ 
+         if not isinstance(resp.body, str):
+             raise CapabilityError("HTTP response body must be a string")
+@@ -403,7 +420,7 @@ class HttpGetCapability:
+         if scheme and scheme not in ("http", "https"):
+             raise CapabilityError(f"unsupported scheme {scheme!r} (http/https only)")
+         if _origin_of(url) is None:
+-            raise CapabilityError(f"malformed URL: {url!r}")
++            raise CapabilityError(f"malformed URL: {_malformed_url_text(url)!r}")
+ 
+     def _redirect_allowed(self, initial_origin: str | None, target: str) -> bool:
+         target_origin = _origin_of(target)
+diff --git a/arion/orchestration/engine.py b/arion/orchestration/engine.py
+index 3f78998..feefee2 100644
+--- a/arion/orchestration/engine.py
++++ b/arion/orchestration/engine.py
+@@ -75,6 +75,7 @@ from arion.observability.events import (
+ from arion.resource_identifiers import (
+     present_resource,
+     present_resource_reason,
++    scrub_urls,
+ )
+ from arion.runtime.lifecycle import (
+     ComponentHealth,
+@@ -5890,7 +5891,7 @@ class ArionEngine:
+                 # Capability messages combine system templates with resource,
+                 # OS, or transport text. Keep useful diagnostics, but redact
+                 # credential conventions and bound them before any durable use.
+-                exec_error = sanitize_error_text(exc, max_length=500)
++                exec_error = scrub_urls(sanitize_error_text(exc, max_length=500))
+                 step.result = None
+                 if mutating:
+                     self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
+@@ -5912,10 +5913,10 @@ class ArionEngine:
+                 in_doubt = mutating and not spec.retry_safe
+                 step.status = (StepStatus.IN_DOUBT if in_doubt
+                                else StepStatus.FAILED)
+-                step.error = sanitize_error_text(
++                step.error = scrub_urls(sanitize_error_text(
+                     f"capability raised unexpected error: {exc!r}",
+                     max_length=500,
+-                )
++                ))
+                 if mutating:
+                     self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
+                                success=False, detail={"error": step.error, "attempt": step.attempts,
+diff --git a/arion/resource_identifiers.py b/arion/resource_identifiers.py
+index 0fa4f88..270f5f7 100644
+--- a/arion/resource_identifiers.py
++++ b/arion/resource_identifiers.py
+@@ -8,6 +8,7 @@ memory, cognition, and other destinations that must not execute the resource.
+ from __future__ import annotations
+ 
+ import hashlib
++import re
+ from dataclasses import dataclass
+ from urllib.parse import urlsplit, urlunsplit
+ 
+@@ -109,3 +110,30 @@ def present_resource_reason(
+     if exact and presentation.display is not None:
+         value = value.replace(exact, presentation.display)
+     return _bound(value, max_chars)
++
++
++_URL_TOKEN = re.compile(r"https?://[^\s'\"<>\\]+", re.IGNORECASE)
++_URL_TRAILING = ".,;:!?)]}'\""
++
++
++def scrub_urls(text: str) -> str:
++    """Replace every absolute http(s) URL in free text with its ADR-037 display.
++
++    Diagnostics may combine system templates with transport or resource text the
++    capability never controls (ADR-037: query names, query values and fragments
++    must not reach a non-execution sink, regardless of parameter name).  This is
++    the single control used at every text boundary that can carry a URL.
++    """
++    if not isinstance(text, str) or not text:
++        return text
++
++    def _replace(match: re.Match[str]) -> str:
++        raw = match.group(0)
++        trailing = ""
++        while raw and raw[-1] in _URL_TRAILING:
++            trailing = raw[-1] + trailing
++            raw = raw[:-1]
++        displayed = present_resource("url", raw).display or "url:[omitted]"
++        return displayed + trailing
++
++    return _URL_TOKEN.sub(_replace, text)

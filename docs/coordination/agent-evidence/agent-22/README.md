@@ -14,6 +14,7 @@
   - `tests/test_agent22_http_verification_authority.py` / `tests/test_agent22_verification_contract.py` — all **42** `xfail(strict=True)` markers removed (Fresh-02 F-02-03); ordinary verdicts only
   - `round5-gate-matrix.json` — machine-readable counts/node IDs/failure messages; `round5_summarize.py` regenerates it from the JUnit XML
   - `round5-redirect-probe-5c505a41.json` + `round5_redirect_probe.py` — per-case sink lists with masked secrets
+  - **Proposal patch (Agent 6 port artifact, not canonical):** `agent22-round5-redirect-redaction-5c505a41.patch` (frozen tree, 3 files +56/−10) and `agent22-round5-redirect-redaction-on-round4-5c505a41.patch` (same change reconciled on top of `agent22-minimal-twofile-candidate-e0905fd.patch`). Local proof on the combined tree: redirect `10/10`, combined `68/68`, audit `38/38`, shipped control `199/199`, full suite `2927 passed / 11 failed` (all 11 are Agent 22's own still-open contract gates) — **no shipped regression**
 - **Standalone Patch Artifacts for Agent 6:**
   - `agent22-minimal-twofile-pr30-d03f4b0.patch` (`arion/capabilities/http.py` + `arion/orchestration/engine.py` against `PR #30 @ 97d94d2` / canonical base `d03f4b0`)
   - `agent22-minimal-twofile-candidate-e0905fd.patch` (`arion/capabilities/http.py` + `arion/orchestration/engine.py` adapted cleanly to Agent 6's PR #62 candidate `e0905fd` / `8959ba2`)
@@ -35,6 +36,7 @@
 | Frozen SHA — Round 5 redirect gates | same SHA | — | **`2 passed, 8 failed`** (`0` skips, `0` xfails) | `1` | **`FAIL` (F03-07 reproduced)** |
 | Frozen SHA — Agent 22 contract gates (xfail removed) | same SHA | — | **`57 passed, 19 failed`** (`0` xfails) | `1` | **`FAIL` (honest)** |
 | Frozen SHA — shipped control (11 modules) | same SHA | — | **`199 passed, 0 failed`** | `0` | control green |
+| *Proposal proof: frozen + Round 4 patch + redirect patch* | `5c505a41` + `agent22-round5-redirect-redaction-5c505a41.patch` | `38/38 PASS` | **`68 passed, 0 failed`** | `0` | *local satisfiability proof — NOT canonical* |
 
 ## Reproducer Commands
 

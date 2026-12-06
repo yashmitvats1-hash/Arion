@@ -42,7 +42,13 @@ observations; include the redirect error-redaction finding with Agent 18/Fresh-0
    **57 passed / 19 failed / 0 xfailed / 0 skipped** (76 items).
 4. **Phase A deliverable:** six minimal acceptance criteria (§7) with the exact gates that prove each,
    ready for Agent 6 to implement and for Agent 18/Fresh-03 to re-run.
-5. `POST /repos/.../issues/78/comments` is **not permitted** for this integration
+5. **My Round 4 two-file patch does not close F03-07** — measured, not assumed. With that patch applied
+   to the frozen tree the 18 HTTP gates turn green but all 8 redirect gates stay red, so the redirect
+   finding needs its own production change. I therefore publish a **3-file, +56/−10 proposal patch**
+   (two variants, §9) and prove it locally: redirect **10/10**, combined **68/68**, audit **38/38**,
+   shipped control **199/199**, full suite **2927 passed / 11 failed** where every failure is one of my
+   own still-open contract gates — **no shipped regression**. Agent 6 remains the only production writer.
+6. `POST /repos/.../issues/78/comments` is **not permitted** for this integration
    (`HTTP 403: Resource not accessible by integration`); the full registry entry is published as a
    PR #57 conversation comment and in `docs/coordination/agent-evidence/agent-22/registry-submission.md`.
 
@@ -322,7 +328,67 @@ SHA. Local passes are not CI and not a release decision (Agent 27/28 own those).
 
 ---
 
-## 9. Out-of-lane observations (recorded, not claimed as my verdict)
+## 9. Proposal patch for Agent 6 (local satisfiability proof — **not canonical**)
+
+### 9.1 Why a separate patch is needed
+
+Applying my Round 4 artifact `agent22-minimal-twofile-candidate-e0905fd.patch` to the frozen tree and
+re-running both suites gives **60 passed / 8 failed**: the 18 HTTP gates close, and **all 8 redirect
+gates stay red**. The redirect finding is therefore an independent production change, not a side effect
+of the Round 4 hardening. Evidence: `round5-proposal-round4-only-5c505a41.log`.
+
+### 9.2 Artifacts (proposal only — Agent 6 owns the implementation)
+
+| Artifact | Applies to | `git apply --check` | sha256 |
+| --- | --- | --- | --- |
+| `agent22-round5-redirect-redaction-5c505a41.patch` | pristine frozen `5c505a41` (`e0905fd`/`8ba6320` share `arion` tree `ad5e617d`) | **clean** | `2d36a0b57aa676c9b0739b2ca335d75b2d825a8115afdb79972afd1c23588184` |
+| `agent22-round5-redirect-redaction-on-round4-5c505a41.patch` | frozen `5c505a41` **with** `agent22-minimal-twofile-candidate-e0905fd.patch` already applied (3-way reconciled) | **clean** | `0553c1e503b454e2dd709e2b325de635c5f989e9d99318e25afb0b4cc0c9b809` |
+
+Both are `3 files changed, 56 insertions(+), 10 deletions(-)`.
+
+### 9.3 The change (minimal, three files)
+
+1. **`arion/resource_identifiers.py` — additive `scrub_urls(text)`.** Replaces every absolute `http(s)`
+   URL token in free text with `present_resource("url", …).display` (`origin+path?[query omitted]#[fragment omitted]`),
+   preserving trailing punctuation. One control usable at *any* text boundary, including text a
+   capability never composed itself.
+2. **`arion/capabilities/http.py`.** The containment-escape, F08 policy-boundary and redirect-limit
+   branches render `target`/`url` through `present_resource("url", …)`; the malformed-URL branch uses a
+   bounded, query/fragment-free rendering (`_malformed_url_text`); both `http get failed: {exc}` wraps
+   (capability at `:244` and `StdlibHttpTransport` at `:119`) pass through `scrub_urls`, so a transport
+   that echoes the request URL cannot leak it.
+3. **`arion/orchestration/engine.py`.** The `CapabilityError` boundary becomes
+   `scrub_urls(sanitize_error_text(exc, max_length=500))`, and the unexpected-error branch is scrubbed
+   too — so *any* capability message is covered, not only `http.get`'s own raise sites. `step.params`
+   still keeps the exact URL (ADR-037).
+
+### 9.4 Local proof on the combined tree (frozen + Round 4 + this patch)
+
+| Check | Result | Exit |
+| --- | --- | --- |
+| 10 redirect gates | **10 passed / 0 failed** (`0` skip, `0` xfail) | 0 |
+| 58-gate ordinary suite | **58 passed / 0 failed** | 0 |
+| 38-case Issue #45 audit | **38 PASS / 0 false-positive / 0 false-negative** | 0 |
+| Shipped HTTP/verification/presentation control (11 modules) | **199 passed / 0 failed** | 0 |
+| **Full suite** `pytest tests` | **2927 passed / 11 failed / 3 skipped** | 1 |
+
+All 11 full-suite failures are **Agent 22's own still-open contract gates** on this tree —
+`VF-03, VF-04, VF-06, VF-08, VF-09, VF-11, VF-13, VF-17, VF-20, VF-21, VF-23` — i.e. behaviors the patch
+does not claim to fix (transport bounds/UTF-8, retry state, provenance binding, contradictory values,
+unexpected verification args). **No shipped test regressed.** Log:
+`round5-proposal-combined-fullsuite-5c505a41.log`.
+
+### 9.5 Boundaries
+
+- The patch was applied **only** to throwaway `/tmp` exports; `arion/**` on `arena/c1c7c4b5-arion` is
+  untouched (`0` production edits this round).
+- It is a proposal for Agent 6's remediation branch. Adoption, splitting, renaming or rejection is
+  Agent 6's decision, and any adopted form must be re-validated on a **new immutable SHA** — these local
+  numbers are a satisfiability proof, not a candidate verdict and not CI.
+
+---
+
+## 10. Out-of-lane observations (recorded, not claimed as my verdict)
 
 1. **Goal remains `ACTIVE` after a terminally failed task** in all three redirect scenarios
    (`goal_status = "active"`, `tasks` all `failed`, zero queued work). That matches Fresh-04's
@@ -337,7 +403,7 @@ SHA. Local passes are not CI and not a release decision (Agent 27/28 own those).
 
 ---
 
-## 10. Submission record, permission errors and blockers
+## 11. Submission record, permission errors and blockers
 
 | Action | Result |
 | --- | --- |
@@ -354,7 +420,7 @@ the moment a new immutable SHA is frozen.
 
 ---
 
-## 11. Files changed in this round (test-only, all Agent 22's own)
+## 12. Files changed in this round
 
 | Path | Change |
 | --- | --- |
@@ -364,6 +430,8 @@ the moment a new immutable SHA is frozen.
 | `docs/coordination/agent-evidence/agent-22/round5_summarize.py` | **new** — deterministic JUnit/audit → gate-matrix summarizer |
 | `docs/coordination/agent-evidence/agent-22/round5_redirect_probe.py` | **new** — independent redirect probe (sink list per case, masked text) |
 | `docs/coordination/agent-evidence/agent-22/round5-gate-matrix.json` | **new** — machine-readable counts, node IDs, failure messages |
+| `docs/coordination/agent-evidence/agent-22/agent22-round5-redirect-redaction-5c505a41.patch` | **new** — proposal patch (frozen tree), 3 files +56/−10 |
+| `docs/coordination/agent-evidence/agent-22/agent22-round5-redirect-redaction-on-round4-5c505a41.patch` | **new** — same change reconciled on top of the Round 4 two-file patch |
 | `docs/coordination/agent-evidence/agent-22/round5-*.{log,junit.xml,json}` | **new** — raw runs (§3, §8) and `round5-audit-5c505a41.json` |
 | `docs/coordination/agent-evidence/agent-22/README.md`, `registry-submission.md` | Round 5 entries and exact permission-error text |
 | `docs/coordination/agent-reports/agent-22-round5-http-semantics-and-redirect-redaction.md` | this report |

@@ -1,0 +1,170 @@
+FFFFFF..FF..........................................................     [100%]
+=================================== FAILURES ===================================
+___ test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment ___
+
+    def test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment():
+        target = f"https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT"
+        error = _direct_get_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED},
+        )
+        assert "redirect escaped allowed origin" in error, error
+        tokens = ("a22r5akey", "A22_R5A_QSECRET", "A22_R5A_FRAGMENT")
+        present = [token for token in tokens if token in error]
+>       assert not present, f"containment-escape error carries raw target URL tokens {present}: {error}"
+E       AssertionError: containment-escape error carries raw target URL tokens ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']: redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:266: AssertionError
+____ test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment _____
+
+    def test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment():
+        target = f"https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT"
+        error = _direct_get_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED, "https://cdn.example"},
+            authorizer=lambda initial, hop: False,
+        )
+        assert "policy url boundary" in error, error
+        tokens = ("a22r5bkey", "A22_R5B_QSECRET", "A22_R5B_FRAGMENT")
+        present = [token for token in tokens if token in error]
+>       assert not present, f"policy-boundary error carries raw target URL tokens {present}: {error}"
+E       AssertionError: policy-boundary error carries raw target URL tokens ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']: redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:280: AssertionError
+_____ test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment _____
+
+    def test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment():
+        initial = f"{ALLOWED}/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT"
+        routes = {
+            initial: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+            f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+        }
+        error = _direct_get_error(initial, routes, allowed_origins={ALLOWED})
+        assert "too many redirects" in error, error
+        tokens = ("a22r5ckey", "A22_R5C_QSECRET", "A22_R5C_FRAGMENT")
+        present = [token for token in tokens if token in error]
+>       assert not present, f"redirect-limit error carries raw initial URL tokens {present}: {error}"
+E       AssertionError: redirect-limit error carries raw initial URL tokens ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']: too many redirects (>5) for 'https://allowed.example/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT'
+E       assert not ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:293: AssertionError
+______ test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-20/test_a22r5_04_engine_containme0')
+
+    def test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment(tmp_path):
+        target = "https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial,
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")},
+            policy_origins={ALLOWED}, capability_origins={ALLOWED},
+        )
+        assert final.status != "completed" or final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert set(transport.calls) == {initial}, "refused hop must never be fetched"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5akey", "A22_R5A_QSECRET", "A22_R5A_FRAGMENT"))
+>       assert not leaks, f"containment-escape refusal persisted target query/fragment: {leaks}"
+E       AssertionError: containment-escape refusal persisted target query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:313: AssertionError
+_______ test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-20/test_a22r5_05_engine_policy_bo0')
+
+    def test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment(tmp_path):
+        _require_f08_authorizer()
+        target = "https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial,
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")},
+            policy_origins={ALLOWED},
+            capability_origins={ALLOWED, "https://cdn.example"},
+        )
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert set(transport.calls) == {initial}, "policy-refused hop must never be fetched"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5bkey", "A22_R5B_QSECRET", "A22_R5B_FRAGMENT"))
+>       assert not leaks, f"policy-boundary refusal persisted target query/fragment: {leaks}"
+E       AssertionError: policy-boundary refusal persisted target query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:330: AssertionError
+________ test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-20/test_a22r5_06_engine_redirect_0')
+
+    def test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment(tmp_path):
+        initial = f"{ALLOWED}/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT"
+        routes = {
+            initial: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+            f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+        }
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial, routes,
+            policy_origins={ALLOWED}, capability_origins={ALLOWED},
+        )
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert transport.calls[0] == initial and len(transport.calls) >= 2
+        assert tasks[-1].steps[0].params["url"] == initial, "execution param must retain the exact URL"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5ckey", "A22_R5C_QSECRET", "A22_R5C_FRAGMENT"))
+>       assert not leaks, f"redirect-limit abort persisted initial query/fragment: {leaks}"
+E       AssertionError: redirect-limit abort persisted initial query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:348: AssertionError
+_____ test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment ______
+
+    def test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment():
+        raw = "not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT"
+        error = _direct_get_error(raw, {}, allowed_origins={ALLOWED})
+        assert "malformed URL" in error, error
+        tokens = ("a22r5fkey", "A22_R5F_QSECRET", "A22_R5F_FRAGMENT")
+        present = [token for token in tokens if token in error]
+>       assert not present, f"malformed-URL error carries raw URL tokens {present}: {error}"
+E       AssertionError: malformed-URL error carries raw URL tokens ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']: malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'
+E       assert not ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:400: AssertionError
+_______ test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment ________
+
+    def test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment():
+        initial = f"{ALLOWED}/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT"
+    
+        class _UrlEchoingTransport:
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+    
+            def get(self, url: str, timeout: float, max_bytes: int):
+                self.calls.append(url)
+                raise OSError(f"connection reset while fetching {url}")
+    
+        capability = HttpGetCapability(transport=_UrlEchoingTransport(), allowed_origins={ALLOWED})
+        with pytest.raises(CapabilityError) as raised:
+            capability.execute("get", {"url": initial})
+        error = str(raised.value)
+        assert "http get failed" in error, error
+        tokens = ("a22r5gkey", "A22_R5G_QSECRET", "A22_R5G_FRAGMENT")
+        present = [token for token in tokens if token in error]
+>       assert not present, f"transport-failure error carries request URL tokens {present}: {error}"
+E       AssertionError: transport-failure error carries request URL tokens ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT
+E       assert not ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:421: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment
+8 failed, 60 passed in 8.09s
