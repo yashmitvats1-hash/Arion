@@ -1,0 +1,72 @@
+[
+  {
+    "check": "source_sha_declared",
+    "status": "PASS",
+    "detail": "9 40-hex SHA(s): ['5410763bd0b46dab426bc28cceed0862cefd1d25', '5c505a413de867d485a53ad8d66da5bd097cb9c2', '77dad38ed05e4992a471f86c205a626e96ab81a0', 'a4e3fa4b8a6de86d5f56903e54281d2ca54950eb']"
+  },
+  {
+    "check": "report_sha_declared",
+    "status": "PASS",
+    "detail": "report commit SHA present"
+  },
+  {
+    "check": "files_inspected",
+    "status": "PASS",
+    "detail": "files-inspected section found"
+  },
+  {
+    "check": "commands_recorded",
+    "status": "PASS",
+    "detail": "shell/pytest command recorded"
+  },
+  {
+    "check": "environment_runtime",
+    "status": "PASS",
+    "detail": "interpreter/pytest version recorded"
+  },
+  {
+    "check": "exit_code_recorded",
+    "status": "PASS",
+    "detail": "exit code recorded"
+  },
+  {
+    "check": "counts_declared",
+    "status": "PASS",
+    "detail": "declared counts: {'passed': 2794, 'failed': 0, 'skipped': 3, 'xfailed': 0, 'errors': 0}"
+  },
+  {
+    "check": "exact_node_ids",
+    "status": "PASS",
+    "detail": "67 distinct node ID(s)"
+  },
+  {
+    "check": "positive_negative_controls",
+    "status": "PASS",
+    "detail": "both control kinds named"
+  },
+  {
+    "check": "verdict_vocabulary",
+    "status": "PASS",
+    "detail": "PASS/FAIL/INCONCLUSIVE/NOT RUN present"
+  },
+  {
+    "check": "permission_errors_recorded",
+    "status": "PASS",
+    "detail": "permission error recorded exactly"
+  },
+  {
+    "check": "counts_match_junit",
+    "status": "PASS",
+    "detail": "junit={'total': 2797, 'passed': 2794, 'failed': 0, 'errors': 0, 'skipped': 3, 'xfailed': 0}"
+  },
+  {
+    "check": "node_ids_present_in_junit",
+    "status": "INCONCLUSIVE",
+    "detail": "22 node ID(s) not found in JUnit: ['arion/capabilities/registry.py::resolve_verification_policy', 'arion/capabilities/registry.py::validate_action_declaration', 'arion/orchestration/engine.py::_persist_mutation_intent', 'docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import', 'docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package']"
+  },
+  {
+    "check": "manifest_readable",
+    "status": "PASS",
+    "detail": "59 gates"
+  }
+]

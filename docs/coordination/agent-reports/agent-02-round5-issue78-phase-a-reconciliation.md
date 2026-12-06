@@ -19,6 +19,26 @@
 
 **Publication.** This session is pinned to `arena/01f52669-arion` (PR #30, base `main`). Issue #78 §5 asks each agent to publish through an open, unmerged PR against `coordination/30-agent-work-orders-2026-12-05`; a second branch cannot be created from a pinned session, so the report is published as a PR #30 comment with pointer comments on PR #62 (candidate), PR #63 (Agent 1), PR #72 (Fresh-02) and PR #73 (Fresh-01). Direct comments on Issues #32 and #45 (earlier rounds) and on Issue #78 (this phase; exit 1, `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`) were denied for this integration; Issue #61 was not attempted. The denial is recorded, not retried.
 
+### 0.1 Counts of the primary claim, and files inspected
+
+**C-01, full suite at the pin:** 2797 collected, 2794 passed, 0 failed, 3 skipped, 0 xfailed, 0 errors, exit code 0. Every other count in this report belongs to the claim that states it (§2) and is never added to this one.
+
+**Files inspected** (paths read or executed; refs in §0):
+
+| Ref | Paths |
+| --- | --- |
+| frozen `5c505a4` | `pyproject.toml`; `tests/conftest.py`; `tests/test_issue18_audit_regressions.py`; `tests/test_round21_outcome_truth.py`; `tests/test_round22_false_success_loop.py`; `tests/test_round3_coordination_gates.py`; `tests/test_round3_release_gates.py`; `tests/test_canonical_outcome_contract.py`; `tests/test_false_success_end_to_end.py`; `tests/test_f10_child_import_attestation.py`; `tests/test_f10_crash_recovery_verification.py`; `tests/test_capabilities.py`; `tests/test_concurrency_model.py`; `tests/test_git_meta_robustness.py`; `tests/test_scheduler_restart.py`; `scripts/audit_issue18_repro.py`; `arion/orchestration/engine.py`; `arion/state/approvals.py`; `arion/capabilities/{write,append,dirfs,http,registry}.py`; `arion/memory/*`; `arion/cognition/*`; `docs/architecture.md`; `docs/adr/*` |
+| Agent 27 `d635a51` | `docs/ci/ci.yml`; `docs/ci/gate-manifest.json`; `scripts/ci_check_junit_gates.py`; `scripts/ci_run_focused_suites.py`; `tests/test_ci_reproducibility_contract.py` |
+| Agent 19 `f822a5e` | `tests/test_agent19_approval_resource_binding.py`; `tests/test_capabilities.py`; `docs/coordination/agent-evidence/agent-19/{test_agent19_autonomy_exclusion.py,check_agent19_autonomy_exclusion.py}`; `docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md` |
+| Agent 22 `df20a7a`, `324faaa` | `tests/test_agent22_http_verification_authority.py` |
+| Agent 29 `bec3959` | `tests/harness/{f10_child_attestation_contract.py,test_f10_child_attestation.py,test_harness_integrity.py,test_pin_harness_integrity.py,test_subprocess_gate_integrity.py}`; `docs/coordination/agent-reports/agent-29-round5-harness-false-green.md` |
+| Agent 30 `b7445c9` | `tests/acceptance/agent30_{baseline_probe,goal_acceptance,issue45_probes}.py` |
+| Agent 25 `896db6d` | `tests/independent/agent-25/test_agent25_round5_multicycle_replay.py`; `scripts/agent25_round5_composition.py`; `scripts/agent25_redteam_repro.py`; `docs/coordination/agent-reports/agent-25-round5-multicycle-composition.md` |
+| Agent 6 PR #54 `3f4c711` | `tests/test_round4_reliability_regressions.py`; `arion/state/approvals.py`; `arion/orchestration/engine.py` |
+| Agent 1 `87a985e`; Agent 11 `4ed5389` | `docs/coordination/agent-reports/agent-01-round5-canonical-integration-record-2026-12-06.md`; `docs/coordination/agent-reports/agent-11-round5-issue78-retry-declaration-audit.md` |
+| Fresh-01 `d27b8c8`; Fresh-02 `ef48461` | `fresh-agent-01-round5-provenance.md`; `round5/audit-5c505a4.csv`; `fresh-agent-02-round5-manifest-reaudit.md`; `release-gate-manifest-audit/check_evidence_provenance.py` |
+| Fresh-03 `c6468db`; Fresh-04 `ad36995`; Fresh-05 `2d2ea0d`; Fresh-06 `ad8de4a`; Fresh-07 `7f71aa0`; Fresh-08 `710b38a`; Fresh-09 `ef8389a`; Fresh-11 `f5cbba7`; Fresh-12 `c7ab16d` | their Round-5 reports under `docs/coordination/agent-reports/` and the suites named in §5 |
+
 ## 1. What is new since my Round-5 report, and two corrections of my own
 
 1. **The sandbox was re-cloned; the local branch pointer was restored.** At the start of this phase the checkout was a fresh shallow clone with `arena/01f52669-arion` pointing at its base commit `8e490ef` and every Round-4/Round-5 file present but untracked. Before touching anything I verified that all 505 blobs tracked by the pushed head `b2b3b63` existed on disk and were byte-identical, then restored the local pointer with `git reset --mixed origin/arena/01f52669-arion`. No remote ref was moved; the branch now equals its pushed head again.
@@ -61,6 +81,8 @@ Every foreign file was copied from its owner's branch into a disposable detached
 | C-27 | CI status of the pin | `5c505a4` | `gh api …/check-runs`, `…/status`, `gh run list`, `gh api …/actions/workflows` | 0 | 0 / 0 / 0 / 0 | — | NO CI | `agent02-issue78-ci-status.txt` |
 
 All node ids of every non-passing node are in the evidence files; the tables below name the requirement-level ids.
+
+**Fresh-02's provenance linter on this report.** `python check_evidence_provenance.py --report <this file> --evidence-log agent02-issue78-native-frozen.log --junit agent02-issue78-junit-frozen-full.xml --manifest <docs/ci/gate-manifest.json @ d635a51>` → exit 0; 14 of 14 checks PASS, 0 FAIL (`agent02-issue78-provenance-selfcheck.json`). The one INCONCLUSIVE is `node_ids_present_in_junit`: this report deliberately names foreign-owner node ids (A22, A29, Fresh-03/04/05/08/11/12, Agent 25) that are not in the pin's JUnit, and its node-id pattern also matches the `path::symbol` entries of the implementation column.
 
 ## 3. The 59 manifest rows on the frozen SHA
 
