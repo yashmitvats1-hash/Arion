@@ -1,0 +1,43 @@
+--- a/tests/test_capabilities.py
++++ b/tests/test_capabilities.py
+@@ -46,11 +46,16 @@
+ def test_escape_via_symlink_blocked(sandbox, tmp_path):
+     outside = tmp_path / "outside.txt"
+     outside.write_text("secret", encoding="utf-8")
+-    link = sandbox / "escape.txt"
++    # Fresh name: the `sandbox` fixture already created sandbox/escape.txt as a
++    # symlink, so re-linking that path raised FileExistsError and was caught as
++    # "symlinks unsupported" -> the gate skipped on every platform (CH-01).
++    link = sandbox / "escape-fresh-target.txt"
+     try:
+         link.symlink_to(outside)
+-    except OSError:
+-        pytest.skip("symlinks not supported on this platform")
++    except (OSError, NotImplementedError) as exc:
++        if link.exists():
++            raise
++        pytest.skip(f"symlinks not supported on this platform: {exc}")
+     cap = FilesystemReadCapability(sandbox)
+     with pytest.raises(CapabilityError):
+         cap.execute("read", {"path": "escape.txt"})
+--- a/tests/test_issue18_audit_regressions.py
++++ b/tests/test_issue18_audit_regressions.py
+@@ -84,13 +84,16 @@
+     assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
+ 
+ 
+-@pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
+ @pytest.mark.parametrize("probe,finding,invariant", UNFIXED_GATES)
+ def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
++    """Confirmed-open defects. An imperative xfail on the reproduction branch
++    only: the @xfail decorator absorbed pytest.fail and re-created the
++    false-green it was meant to remove (RC-6)."""
+     result = _run_probe(probe, finding, _root(tmp_path))
+     if result.get("skipped"):
+         pytest.skip(result["skipped"])
+-    assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
++    if result.get("reproduced"):
++        pytest.xfail(f"{finding}: baseline defect observed ({invariant})")
+ 
+ 
+ def test_audit_control_default_policy_still_denies_writes(tmp_path):
