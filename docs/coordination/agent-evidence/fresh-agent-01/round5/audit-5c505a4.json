@@ -1,0 +1,611 @@
+{
+  "manifest": "docs/coordination/agent-evidence/fresh-agent-01/round5/gate-manifest-snapshot-d635a517.json",
+  "expect_pin": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "counts": {
+    "ABSENT_AT_PIN": 16,
+    "NODE_OUTSIDE_TESTPATHS": 4,
+    "PENDING": 17,
+    "NODE_MISSING": 3,
+    "CLAIMED_PRESENT_BUT_ABSENT": 2
+  },
+  "manifest_findings": [
+    "CANONICAL_HEAD_STALE: pr62_canonical_candidate_measured=8959ba233e3599e70ecf3f85a27967a2dc8a36ce != frozen pin 5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "REF_ABBREVIATED (4): pr58_agent19=cdfd4985, pr57_agent22=7fdb1b95, pr59_agent29=85f2eda4, pr52_agent30=caf85af9",
+    "NO_EXECUTION_FIELDS: no row or manifest field can hold command / exit code / environment / accounting / run id, so no row can carry its own evidence",
+    "NO_GENERATED_FROM_SHA: the manifest does not state the tree it was generated against",
+    "FORBIDDEN_SKIP_OBSERVED: tests/test_capabilities.py::test_escape_via_symlink_blocked matches ['tests.test_capabilities::test_escape_via_symlink_blocked']",
+    "FORBIDDEN_SKIP_OBSERVED: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] matches ['*[NOTSET]*']"
+  ],
+  "rows": [
+    {
+      "gate_id": "F01",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F02",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F03",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F04",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F05",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F06",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F07",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F08",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F09",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F10",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F11",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "F12",
+      "group": "issue18_fixed",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G01",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G02",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G03",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G04",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G05",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R3-G06",
+      "group": "round3_coordination",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C01-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C01-restart",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C02-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C03",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C04-mem-auth",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C05-perm-belief",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C06-http-200",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C07-no-policy",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C07-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C07-empty-policy",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C07-mem-off",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C08-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C09-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C10-conflict",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C11-legacy-episode",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C11-poisoned-belief",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R21-C12-correct-avoid",
+      "group": "round21_outcome_truth",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R22-C08-run_task",
+      "group": "round22_false_success",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R22-C08-run_tasks",
+      "group": "round22_false_success",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R22-C09-second-restart-on",
+      "group": "round22_false_success",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R22-C11-poisoned-prefer",
+      "group": "round22_false_success",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "R22-C14-restart-skip",
+      "group": "round22_false_success",
+      "status": "present_on_pr62",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+      "node_state": "collected",
+      "verdict": "OK",
+      "static_state": "DEF-PRESENT"
+    },
+    {
+      "gate_id": "A27-AUTONOMY-EXCL",
+      "group": "agent27_ci_contract",
+      "status": "present_on_pr38",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion",
+      "node_state": "absent",
+      "verdict": "ABSENT_AT_PIN;CLAIMED_PRESENT_BUT_ABSENT",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A27-SYMLINK-ACTIVE",
+      "group": "agent27_ci_contract",
+      "status": "present_on_pr38",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked",
+      "node_state": "absent",
+      "verdict": "ABSENT_AT_PIN;CLAIMED_PRESENT_BUT_ABSENT",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PKG",
+      "group": "agent19_safety",
+      "status": "pending_port_from_pr58",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion",
+      "node_state": "absent",
+      "verdict": "NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-IMP",
+      "group": "agent19_safety",
+      "status": "pending_port_from_pr58",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem",
+      "node_state": "absent",
+      "verdict": "NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-PKG",
+      "group": "agent19_safety",
+      "status": "pending_port_from_pr58",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package",
+      "node_state": "absent",
+      "verdict": "NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-IMP",
+      "group": "agent19_safety",
+      "status": "pending_port_from_pr58",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import",
+      "node_state": "absent",
+      "verdict": "NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+      "group": "agent19_safety",
+      "status": "pending_authoring_by_agent19",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "node_state": "missing",
+      "verdict": "NODE_MISSING;PENDING",
+      "static_state": "NO-NODE"
+    },
+    {
+      "gate_id": "A22-M01B-HTTP200",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A22-M08A-MISSING-STATUS",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A22-M09-UNKNOWN-POLICY",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A22-M11B-SCHEMA-NON-LIST",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A22-M12A-NO-OVERRIDE",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A22-M12B-NO-WIDEN-5XX",
+      "group": "agent22_http_verification",
+      "status": "pending_port_from_pr57",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A29-SG-F10-CRASH-PIN",
+      "group": "agent29_harness_integrity",
+      "status": "pending_port_from_pr59",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A29-SG-F10-CHILD-ATTEST",
+      "group": "agent29_harness_integrity",
+      "status": "pending_port_from_pr59",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A29-SG-REGISTERED",
+      "group": "agent29_harness_integrity",
+      "status": "pending_port_from_pr59",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A29-SG-ISSUE18-ERRORS",
+      "group": "agent29_harness_integrity",
+      "status": "pending_port_from_pr59",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly",
+      "node_state": "absent",
+      "verdict": "PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING",
+      "static_state": "FILE-ABSENT"
+    },
+    {
+      "gate_id": "A30-GOAL-ACCEPTANCE",
+      "group": "agent30_external_state",
+      "status": "pending_pytest_wrapper_from_pr52",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "node_state": "missing",
+      "verdict": "NODE_MISSING;PENDING",
+      "static_state": "NO-NODE"
+    },
+    {
+      "gate_id": "A30-ISSUE45-PROBES",
+      "group": "agent30_external_state",
+      "status": "pending_pytest_wrapper_from_pr52",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "node_state": "missing",
+      "verdict": "NODE_MISSING;PENDING",
+      "static_state": "NO-NODE"
+    }
+  ]
+}
