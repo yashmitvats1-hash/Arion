@@ -1,0 +1,34 @@
+# Fresh-01 — live remote state captured from the GitHub API and git, 2026-12-06
+utc=2026-12-06T04:35:11Z
+
+## refs (git ls-remote --heads origin, filtered)
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+
+candidate/canonical/reliability refs:
+(no output above = the named candidate ref does not exist)
+
+## GitHub Actions (API)
+actions/runs total_count: 0
+actions/workflows total_count: 0
+.github/ entries in main tree: 0
+
+## open draft/unmerged report PRs inspected (API)
+PR #63 draft=true head=15a3dd0f2ea6c25288635bbdee08b47f3f089f09 base=coordination/30-agent-work-orders-2026-12-05@a4e3fa4 files=null
+PR #62 draft=true head=5c505a413de867d485a53ad8d66da5bd097cb9c2 base=coordination/30-agent-work-orders-2026-12-05@a4e3fa4 files=null
+PR #59 draft=false head=16a0095597e82d124e0eb44505342269396c5737 base=coordination/30-agent-work-orders-2026-12-05@a4e3fa4 files=null
+PR #58 draft=false head=fbf115d370623fc09ac2c46aca1e717d31836528 base=coordination/30-agent-work-orders-2026-12-05@a4e3fa4 files=null
+PR #57 draft=false head=df20a7a469ed34bc3439b8470cd8d8a77a689f14 base=coordination/30-agent-work-orders-2026-12-05@a4e3fa4 files=null
+PR #38 draft=false head=d635a517c8ec38233027859b257fa7b59c26a0f7 base=main@77dad38 files=null
+
+## Fresh-agent ID collision scan (docs/coordination/agent-reports on every remote branch)
+arena/45eee1b0-arion -> fresh-agent-04-onboarding.md
+arena/5cbf3b71-arion -> fresh-agent-11-onboarding.md
+arena/7a576b79-arion -> fresh-agent-05-onboarding.md
+arena/a7c9d791-arion -> fresh-agent-08-onboarding.md
+arena/c68b5f0a-arion -> fresh-agent-06-onboarding.md
+arena/cf5f5ac2-arion -> fresh-agent-12-onboarding.md
+arena/d0367177-arion -> fresh-agent-02-onboarding.md
+arena/e7506226-arion -> fresh-agent-10-onboarding.md
+arena/f7f9c14c-arion -> agent-26-issue45-conflict-adr-refresh.md
+scan complete
