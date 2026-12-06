@@ -1,0 +1,18 @@
+# Agent 10 round 5 - rev3 self-check
+# subject: contract_model_rev3.py sha256=8eb1a4045d2805dae834a58bbf280c4fba73eb0eba2a1e55331acef0334e4425
+# rev2 sha256=55acc7295a4949cc7047df42876843d90ac9d862217217eb04a892ad7b2b853a
+# source commit: 8f1879fba37b85b909993ef9e2c86afc38d10ffd (PR #60 head)
+
+$ pytest test_contract_model_rev3.py -q
+.............................................................            [100%]
+61 passed in 0.05s
+pytest_exit=0
+
+$ python3 contract_model_rev3.py /tmp/a3r5/out
+rows: decision=140 step=39 approval=9 authorization=11 bounded=12 postcondition=6 correction=9
+disagreements: 0 []
+model_exit=0
+
+# regenerated vs committed
+decision_table_rev3.md: identical
+decision_table_rev3.json: identical
