@@ -1,0 +1,40 @@
+# Fresh-07 — candidate pin verification and status — 2026-12-06T06:16:52Z
+# Every command below was run in this sandbox against the live remote.
+
+## 1. The ref exists and points at the pinned SHA
+$ git ls-remote --heads origin 'candidate/*'
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+
+## 2. Status checks on the pinned SHA (release criterion 6)
+$ gh api repos/.../commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/check-runs --jq .total_count
+0
+$ gh api repos/.../commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/status --jq '.state, .total_count'
+pending
+0
+# NOTE: combined status 'pending' with total_count 0 is how GitHub reports 'no statuses at all'.
+#       It is not a queued/running check. Read it as ZERO CI evidence.
+$ git ls-tree -r --name-only 5c505a413de867d485a53ad8d66da5bd097cb9c2 .github | wc -l
+0
+# (0 workflow files exist at the pinned SHA)
+
+## 3. Lineage, measured several ways (the coordinator's figures do not all reproduce)
+coordinator statement            | measured value
+61 commits ahead of main         | rev-list main..C = 159  | first-parent = 38  | GitHub compare ahead_by = 61
+0 commits behind main            | rev-list C..main = 0
+13 commits after d03f4b02        | rev-list d03f4b02..C = 111  | --first-parent = 38
+9 commits after e0905fd          | rev-list e0905fd..C = 107  | --first-parent = 38
+'no arion/** changes after e0905fd' | files changed in arion/ = 0   <-- SUBSTANCE CONFIRMED
+'...test/harness changes after e0905fd' | files changed in tests/ = 3
+    tests/test_f10_child_import_attestation.py
+    tests/test_f10_crash_recovery_verification.py
+    tests/test_issue18_audit_regressions.py
+
+ancestry: d03f4b02 is an ancestor: YES
+          e0905fd is an ancestor: YES
+merge commits in C not in main: 15
+
+## 4. Tree identity of the pinned SHA (what every validator is now testing)
+commit: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree:   5410763bd0b46dab426bc28cceed0862cefd1d25
+arion/: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests/: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335

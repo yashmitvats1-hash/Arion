@@ -36,6 +36,7 @@ BASE_SHA = "77dad38ed05e4992a471f86c205a626e96ab81a0"   # main, the baseline for
 FOREIGN_SHA = "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b"  # PR #30 tree (different code, same repo)
 F10_NODE = "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]"
 GATE_FILE = "tests/test_issue18_audit_regressions.py"
+ATTEST_FILE = "tests/test_f10_child_import_attestation.py"
 
 MARK_VAR = "FRESH07_MARK"
 
@@ -274,6 +275,12 @@ def main() -> int:
     ap.add_argument("--out-dir", default="/home/user/Arion/docs/coordination/agent-evidence/fresh-agent-07/hermetic")
     ap.add_argument("--work", default="/tmp/fresh07-matrix")
     ap.add_argument("--json-name", default="matrix-2026-12-06.json")
+    ap.add_argument("--base-sha", default=BASE_SHA, help="tree to test (default: main baseline)")
+    ap.add_argument("--foreign-sha", default=FOREIGN_SHA, help="different-code tree for shadowing cases")
+    ap.add_argument("--f10-node", default=F10_NODE,
+                    help="exact F10 node ID to target (it moved from desired_ to fixed_ on the candidate)")
+    ap.add_argument("--keep-old-node-case", action="store_true",
+                    help="also run the pre-candidate node ID to prove it no longer collects")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
@@ -289,12 +296,13 @@ def main() -> int:
     (attest_dir / "sitecustomize.py").write_text(SITECUSTOMIZE, encoding="utf-8")
     (attest_dir / "fresh07_probe_plugin.py").write_text(PROBE_PLUGIN, encoding="utf-8")
 
+    base_sha, foreign_sha = args.base_sha, args.foreign_sha
     result = {
         "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "harness": "fresh-agent-07/hermetic/run_environment_matrix.py",
         "repo": str(repo),
-        "base_sha": BASE_SHA,
-        "foreign_sha": FOREIGN_SHA,
+        "base_sha": base_sha,
+        "foreign_sha": foreign_sha,
         "evidence_level": "LOCAL SANDBOX — not GitHub Actions, not a canonical candidate SHA",
         "python": sys.version.split()[0],
         "platform": sys.platform,
@@ -308,9 +316,9 @@ def main() -> int:
     tree_a = work / "tree-main"
     tree_f = work / "tree-foreign-same-sha"
     tree_p30 = work / "tree-pr30"
-    result["trees"]["tree-main"] = extract(repo, BASE_SHA, tree_a)
-    result["trees"]["tree-foreign-same-sha"] = extract(repo, BASE_SHA, tree_f)
-    result["trees"]["tree-pr30"] = extract(repo, FOREIGN_SHA, tree_p30)
+    result["trees"]["tree-main"] = extract(repo, base_sha, tree_a)
+    result["trees"]["tree-foreign-same-sha"] = extract(repo, base_sha, tree_f)
+    result["trees"]["tree-pr30"] = extract(repo, foreign_sha, tree_p30)
 
     # inert sentinel in the foreign same-SHA tree: proves WHICH copy ran, without
     # changing behaviour (same SHA elsewhere => same test outcome).
@@ -327,7 +335,7 @@ def main() -> int:
 
     trees = {"tree-main": tree_a, "foreign-same-sha": tree_f, "tree-pr30": tree_p30,
              "mutated-tree": tree_m}
-    result["trees"]["tree-mutated"] = {"sha": BASE_SHA + "+sentinel", "dest": str(tree_m)}
+    result["trees"]["tree-mutated"] = {"sha": base_sha + "+sentinel", "dest": str(tree_m)}
 
     # ---- venvs -------------------------------------------------------------
     py_none = make_venv(work / "venv-none")
@@ -339,9 +347,10 @@ def main() -> int:
         {"mode": "wheel", **pip_install(py_wheel, tree_a, "wheel")},
     ]
 
-    def case(cid, label, install, py, *, target=F10_NODE, cwd=None,
+    def case(cid, label, install, py, *, target=None, cwd=None,
              cwd_label="tree", target_tree="tree-main",
              pythonpath_tree=None, pythonpath_label="unset", timeout=300):
+        target = args.f10_node if target is None else target
         resolved = Path(cwd) if cwd is not None else trees["tree-main"]
         # a relative pytest argument only resolves when cwd is inside target_tree
         if resolved == trees[target_tree]:
@@ -378,7 +387,22 @@ def main() -> int:
         case("F2", "gate FILE, no install, no PYTHONPATH", "none", py_none, target=GATE_FILE),
         case("F3", "gate FILE, no install, PYTHONPATH=tree", "none", py_none, target=GATE_FILE,
              pythonpath_tree="tree-main", pythonpath_label="tree-main"),
+        # --- Agent 29's oracle for the F10 attestation (candidate-era) ---------
+        case("A1", "F10 node, PYTHONPATH=foreign SAME-SHA copy (shadow attempt)", "editable", py_edit,
+             pythonpath_tree="foreign-same-sha", pythonpath_label="foreign-same-sha"),
+        case("A2", "F10 node, PYTHONPATH=PR #30 tree (Agent 29 oracle: must FAIL)", "editable", py_edit,
+             pythonpath_tree="tree-pr30", pythonpath_label="tree-pr30"),
+        case("A3", "attestation controls FILE, editable", "editable", py_edit,
+             target=ATTEST_FILE),
+        case("A4", "attestation controls FILE, no install, PYTHONPATH unset", "none", py_none,
+             target=ATTEST_FILE),
     ]
+
+    if args.keep_old_node_case:
+        cases.append(case("X1", "PRE-CANDIDATE node ID (must collect 0 tests on this tree)",
+                          "editable", py_edit, target=F10_NODE))
+        cases.append(case("X2", "CANDIDATE node ID (fixed_invariant, ordinary test)",
+                          "editable", py_edit, target=args.f10_node))
 
     for c in cases:
         py = c.pop("py")
@@ -448,7 +472,9 @@ def main() -> int:
         par = ",".join(sorted({a["arion"] for a in c["attest_parent"]})) or "-"
         chi = ",".join(sorted({a["arion"] for a in c["attest_child"]})) or "-"
         summ = ",".join(f"{k}={v}" for k, v in c["summary"].items()) or "(none printed)"
-        tgt = "F10 node" if c["target"].endswith("F10-crash-append]") else "gate file (22)"
+        tgt = ("F10 node" if c["target"].endswith("F10-crash-append]")
+               else "attest file" if c["target"].endswith("test_f10_child_import_attestation.py")
+               else "gate file")
         lines.append(f"{c['id']:<5}{c['install']:<10}{c['pythonpath']:<18}{c['cwd']:<20}{tgt:<22}{summ:<34}{c['exit_code']:<5}{par:<16}{chi:<16}")
     lines += ["", "## pytest invocation / count-flag probe", ""]
     for row in result["count_flag_probe"]:

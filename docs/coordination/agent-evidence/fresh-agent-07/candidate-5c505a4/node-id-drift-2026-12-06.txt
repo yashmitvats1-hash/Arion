@@ -1,0 +1,44 @@
+# Fresh-07 — node-ID drift at the pinned candidate — 2026-12-06T06:16:59Z
+# tree: isolated export of 5c505a413de867d485a53ad8d66da5bd097cb9c2, editable install
+
+## Pre-candidate node ID named in Issues #45/#61 and in agent reports
+$ python -m pytest "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]" -o addopts="" -q -p no:cacheprovider
+ERROR: not found: /tmp/cand/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant
+(no match in any of [<Module test_issue18_audit_regressions.py>])
+
+
+no tests ran in 0.02s
+pytest exit = 4  (pytest usage error: the node does not exist)
+
+## Node ID that exists on this SHA
+$ python -m pytest "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]" -o addopts="" -q -p no:cacheprovider
+.                                                                        [100%]
+1 passed in 0.25s
+pytest exit = 0
+
+## Collection census of the gate module
+$ python -m pytest tests/test_issue18_audit_regressions.py --collect-only -o addopts="" -q -p no:cacheprovider | tail -2
+tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]
+
+24 tests collected in 0.02s
+
+## Where the IDs are defined on this SHA
+11:``FIXED_GATES`` and run as ordinary passing regression tests; the remaining
+12:open defects (tracked by issue #22) stay in ``UNFIXED_GATES`` as strict
+49:# FIXED_GATES: defects remediated on this branch.  These run as ORDINARY
+52:FIXED_GATES = [
+67:# UNFIXED_GATES: strict expected failures for confirmed defects that are
+75:UNFIXED_GATES = [
+79:@pytest.mark.parametrize("probe,finding,invariant", FIXED_GATES)
+80:def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
+88:@pytest.mark.parametrize("probe,finding,invariant", UNFIXED_GATES)
+89:def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
+
+## Why this matters
+Per Issue #77 rule 7 and Issue #61 exit criterion 2, an uncollected or missing node is not a pass.
+A release manifest that still names test_issue18_desired_invariant[F10-crash-append] collects nothing
+at this SHA (pytest exit 4) and must fail release mode rather than silently skip.
+
+# CORRECTION (same author, same round): an earlier version of this file printed `exit=0` for the first
+# command because `$?` was captured after a pipe to `tail`. Re-measured without a pipe: the pre-candidate
+# node ID exits 4 (usage error / no tests ran), the candidate node ID exits 0.

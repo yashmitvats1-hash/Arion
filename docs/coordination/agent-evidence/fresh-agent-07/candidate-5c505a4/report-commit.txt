@@ -1,0 +1,8 @@
+Report: docs/coordination/agent-reports/fresh-agent-07-candidate-5c505a4-hermeticity-2026-12-06.md
+Tested source SHA: 5c505a413de867d485a53ad8d66da5bd097cb9c2 (candidate/reliability-2026-12-05)
+Branch: arena/ee8993ae-arion
+The commit that introduces the report is recorded in the PR #75 description and in
+`git log --oneline -- docs/coordination/agent-reports/fresh-agent-07-candidate-5c505a4-hermeticity-2026-12-06.md`
+(a file cannot contain the hash of the tree that first added it).
+Round-2 artifacts that remain valid for main@77dad38 are unchanged; the round-3 report carries a dated
+correction for the F10 node ID (see §6 of the round-3 report).

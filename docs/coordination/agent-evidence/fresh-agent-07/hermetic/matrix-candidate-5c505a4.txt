@@ -1,0 +1,40 @@
+# Fresh-07 hermetic environment matrix — 2026-12-06T06:12:30Z
+# base SHA (non-canonical baseline): 77dad38ed05e4992a471f86c205a626e96ab81a0   foreign SHA (PR #30): 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+# local sandbox, CPython 3.11.2, NOT GitHub Actions
+
+case install   PYTHONPATH        cwd                 target                summary                           exit parent imports  child imports   
+------------------------------------------------------------------------------------------------------------------------------------------------------
+C1   editable  unset             tree                F10 node              passed=1                          0    tree-main       tree-main       
+C2   none      unset             tree                F10 node              passed=1                          0    tree-main       tree-main       
+C3   none      tree-main         tree                F10 node              passed=1                          0    tree-main       tree-main       
+C4   none      foreign-same-sha  tree                F10 node              passed=1                          0    tree-main       tree-main       
+C5   editable  foreign-same-sha  tree                F10 node              passed=1                          0    tree-main       tree-main       
+C6   wheel     unset             /tmp (outside tree) F10 node              failed=1                          1    site-packages   tree-main       
+C7   wheel     unset             mutated tree        F10 node              passed=1                          0    mutated-tree    mutated-tree    
+C8   editable  unset             /tmp (outside tree) F10 node              passed=1                          0    tree-main       tree-main       
+C9   none      tree-pr30         tree                F10 node              passed=1                          0    tree-main       tree-main       
+F1   editable  unset             tree                gate file             passed=23,skipped=1               0    tree-main       tree-main       
+F2   none      unset             tree                gate file             passed=23,skipped=1               0    tree-main       tree-main       
+F3   none      tree-main         tree                gate file             passed=23,skipped=1               0    tree-main       tree-main       
+A1   editable  foreign-same-sha  tree                F10 node              passed=1                          0    tree-main       tree-main       
+A2   editable  tree-pr30         tree                F10 node              passed=1                          0    tree-main       tree-main       
+A3   editable  unset             tree                attest file           failed=1,passed=6                 1    tree-main       -               
+A4   none      unset             tree                attest file           passed=7                          0    tree-main       -               
+X1   editable  unset             tree                F10 node              (none printed)                    4    tree-main       -               
+X2   editable  unset             tree                F10 node              passed=1                          0    tree-main       tree-main       
+
+## pytest invocation / count-flag probe
+
+- default addopts (-q from pyproject) + no extra flag: counts printed = True {'passed': 23, 'skipped': 1} exit=0
+    ['23 passed, 1 skipped in 1.48s']
+- extra -q on top of addopts -q  => -qq: counts printed = False {} exit=0
+    ['............s...........                                                 [100%]']
+- addopts cleared (-o addopts=) + no -q: counts printed = True {'passed': 23, 'skipped': 1} exit=0
+    ['======================== 23 passed, 1 skipped in 1.35s =========================']
+- addopts cleared + single -q: counts printed = True {'passed': 23, 'skipped': 1} exit=0
+    ['23 passed, 1 skipped in 1.50s']
+
+## symlink / fixture precondition
+
+- {'passed': 9, 'skipped': 1} exit=0
+  SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
