@@ -1,0 +1,6148 @@
+{
+ "claims": [
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:31",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "artifact",
+   "line": 31,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:708b9a6b1",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:47",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "suite-run",
+   "line": 47,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9ad181faa",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:48",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "suite-run",
+   "line": 48,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6677b28ed",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:49",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "case-run",
+   "line": 49,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:81eed6560",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:50",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "case-run",
+   "line": 50,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:72ccb7d5d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:53",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "gate-result",
+   "line": 53,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a9b8c8dbc",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:56",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 56,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7786dc27f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:66",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 66,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:37b25dabe",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:69",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "artifact",
+   "line": 69,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6ff1fd170",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:70",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 70,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:afc1147c1",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:71",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 71,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0a15b83a2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:73",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 73,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c39a49a52",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:87",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "artifact",
+   "line": 87,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c6e79284c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:114",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 114,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b7d06da68",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:142",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 142,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:af9898b11",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:146",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 146,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9703706d6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:148",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 148,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:65a530f7e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:163",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "ci-run",
+   "line": 163,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6326da17e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:176",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "case-run",
+   "line": 176,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1852590e7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:196",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "case-run",
+   "line": 196,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:700efa749",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:219",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 219,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:35c3ec23c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:227",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 227,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5e1afc1a5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:231",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "static-fact",
+   "line": 231,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8338038d0",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:239",
+   "codes": [
+    "E002",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "artifact",
+   "line": 239,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:50bff2c79",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "ent-reports-fresh-agent-01-onboarding-md:258",
+   "codes": [
+    "E003",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md",
+   "kind": "ci-run",
+   "line": 258,
+   "pin_strength": "explicit",
+   "pins": [
+    "86d8375181a4",
+    "7b1603ffe915"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dc6f988b8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:44",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 44,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fff0c9e91",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:67",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 67,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9857ef33f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:99",
+   "codes": [
+    "E003",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 99,
+   "pin_strength": "explicit",
+   "pins": [
+    "d03f4b02d8dc",
+    "22121b00ed3a",
+    "906776843295"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:583a4dce0",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:120",
+   "codes": [
+    "E003",
+    "E010",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 120,
+   "pin_strength": "section",
+   "pins": [
+    "906776843295"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7ed7fbca7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:155",
+   "codes": [
+    "E003",
+    "E006",
+    "E007",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 155,
+   "pin_strength": "section",
+   "pins": [
+    "906776843295"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fa68b0829",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:167",
+   "codes": [
+    "E003",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 167,
+   "pin_strength": "section",
+   "pins": [
+    "906776843295"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d5ac3fd14",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:181",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "artifact",
+   "line": 181,
+   "pin_strength": "section",
+   "pins": [
+    "906776843295"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:32230bf9a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:199",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 199,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cccec0302",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:205",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 205,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e7e30d33d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:211",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 211,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:27000e681",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:212",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 212,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8c57d92d6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:214",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 214,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2c870c18e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:220",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 220,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a9ab88c76",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:244",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 244,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:89a200891",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:292",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 292,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:831db051a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:293",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 293,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e5a26a2ed",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:294",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 294,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dcb38c3b3",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:295",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 295,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cd0f31b0a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:296",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 296,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e0bff550f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:299",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 299,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ef4e6c945",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:300",
+   "codes": [
+    "E006",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 300,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5b270bfd6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:301",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 301,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d9259231b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:302",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 302,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:278d6cc3e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:303",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 303,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:34c1362bf",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:304",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 304,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:233bf9dae",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:305",
+   "codes": [
+    "E006",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 305,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:03559df2c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:306",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 306,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:bef04ea31",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:307",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 307,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:12c407cb9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:308",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 308,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3408801ce",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:309",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 309,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:debfd3357",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:310",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 310,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d49de66f6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:311",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 311,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1da95bc10",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:312",
+   "codes": [
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 312,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:94a7a4c17",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:313",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 313,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:add87dd13",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:314",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "suite-run",
+   "line": 314,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1b2d362de",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:315",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 315,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a9c9c6268",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:316",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 316,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c093da8e2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:333",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "gate-result",
+   "line": 333,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:398799e4f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:385",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "static-fact",
+   "line": 385,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:aeb979585",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:389",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "ci-run",
+   "line": 389,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:25c977d3e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:463",
+   "codes": [
+    "E006",
+    "E010",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "case-run",
+   "line": 463,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:61c012ff3",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "eports-agent-06-reliability-candidate-md:485",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-06-reliability-candidate.md",
+   "kind": "ci-run",
+   "line": 485,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9be21a579",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:22",
+   "codes": [
+    "E007",
+    "E009",
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "suite-run",
+   "line": 22,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:67638d004",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:44",
+   "codes": [
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "ci-run",
+   "line": 44,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ab362dca2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:59",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 59,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6451099f3",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:60",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 60,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:39dd7337f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:61",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 61,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f049827f3",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:62",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 62,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:23e8494f2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:63",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 63,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dfd1f8dc4",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:64",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 64,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9f1bc5871",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:65",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 65,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:92f19d42e",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:66",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 66,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ffb27d622",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:67",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 67,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e98d0cadf",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:68",
+   "codes": [
+    "E007",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 68,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:479f05b20",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:69",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 69,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7840dc8d1",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:70",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 70,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8909b42c2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:71",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 71,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c0196855b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:77",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "gate-result",
+   "line": 77,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dd7335ff2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:79",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 79,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7ea9bbcb9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:80",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 80,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0007cd579",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:82",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "gate-result",
+   "line": 82,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1c115abd4",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:84",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 84,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5f117c31e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:85",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 85,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a1eb5cf88",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:88",
+   "codes": [
+    "E006",
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 88,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3e7a5b9d4",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:89",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "gate-result",
+   "line": 89,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ec19a9fb0",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:91",
+   "codes": [
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 91,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:98fadf272",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:97",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 97,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a49c3df53",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:98",
+   "codes": [
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 98,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d17ee73bd",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:100",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 100,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:688187f54",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:101",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 101,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e27d4aa03",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:102",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 102,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:555a881bf",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:103",
+   "codes": [
+    "E006",
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "ci-run",
+   "line": 103,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:66f74c954",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:104",
+   "codes": [
+    "E008",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "artifact",
+   "line": 104,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7b15bd81c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:105",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 105,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c9064170f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:121",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 121,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b785ab06b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:127",
+   "codes": [
+    "E006",
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "gate-result",
+   "line": 127,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:b1974f8bb",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:140",
+   "codes": [
+    "E009",
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 140,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:116a48ff5",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:153",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "gate-result",
+   "line": 153,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:113f6ee7a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:164",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 164,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f89cb9701",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:168",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 168,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:168f49796",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:191",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 191,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:16887e1c2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:198",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 198,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:48c0fb5f8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:210",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 210,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e9deb4732",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:211",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 211,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2a3f68b8e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:213",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 213,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:89cec7142",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:214",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 214,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:64ea1182a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:215",
+   "codes": [
+    "E006",
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 215,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7b6b0c856",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:216",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 216,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:110972425",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:217",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 217,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cfe38e5e1",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:218",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 218,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9c9011e19",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:219",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 219,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4b1de8635",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:220",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 220,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:692127f33",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:221",
+   "codes": [
+    "E006",
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 221,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3c29474d7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:222",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 222,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:927999ddf",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:223",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 223,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:82083d3a7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:227",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 227,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dd1d8bcb6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:235",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 235,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d7d2f6492",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:239",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 239,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:61bc38ab8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:240",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 240,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:aeca7834d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:244",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 244,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6fefbfc45",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:249",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 249,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f75a95d3a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:255",
+   "codes": [
+    "E006",
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 255,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:233048d2d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:280",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 280,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0645a7b56",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:293",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 293,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5902d9471",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:294",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 294,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6c6897f4b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:296",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 296,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d67521616",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:297",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 297,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:708a61964",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:298",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 298,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d663a4ddf",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:315",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 315,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:29e5b6fc3",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:325",
+   "codes": [
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 325,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1de6ab2ed",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:342",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 342,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e09d09697",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:356",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "static-fact",
+   "line": 356,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:68e9b4970",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:375",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 375,
+   "pin_strength": "explicit",
+   "pins": [
+    "50ec55751b7d"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1c2883b63",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:377",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 377,
+   "pin_strength": "section",
+   "pins": [
+    "50ec55751b7d"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a4ccb8e86",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "t-02-round5-release-gate-traceability-md:378",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md",
+   "kind": "case-run",
+   "line": 378,
+   "pin_strength": "section",
+   "pins": [
+    "50ec55751b7d"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b845e6513",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:37",
+   "codes": [
+    "E007",
+    "E009",
+    "E010",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 37,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d1d92c737",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:76",
+   "codes": [
+    "E003",
+    "E010",
+    "E011",
+    "E012"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 76,
+   "pin_strength": "explicit",
+   "pins": [
+    "22121b00ed3a"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5fa5e2b66",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:92",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 92,
+   "pin_strength": "section",
+   "pins": [
+    "22121b00ed3a"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:d2e9c1e2f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:120",
+   "codes": [
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "case-run",
+   "line": 120,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:356639c4d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:140",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 140,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c92471848",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:141",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 141,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:03b5fac24",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:166",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 166,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cfa78cbc4",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:167",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 167,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e9adf84ce",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:168",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 168,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:df07a320c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:169",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 169,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:20848ed1d",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:170",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 170,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:10fa78e16",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:171",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 171,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:91bdc07aa",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:172",
+   "codes": [
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 172,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e0875d09f",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:173",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 173,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8d1620b2b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:174",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 174,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7c6790a63",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:175",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 175,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:faa4268d5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:176",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 176,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4cd1ec5f6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:177",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "case-run",
+   "line": 177,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d78afb1b2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:178",
+   "codes": [
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 178,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b2b542c23",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:179",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 179,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b53c75acb",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:181",
+   "codes": [
+    "E006",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 181,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a7f81e6b0",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:206",
+   "codes": [
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 206,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fd763f114",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:248",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 248,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:832c6cc9f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:279",
+   "codes": [
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 279,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:da00b1245",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:285",
+   "codes": [
+    "E010",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 285,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fc9ac2aa1",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:289",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "ci-run",
+   "line": 289,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:1f364d59d",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:315",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 315,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b0fb9af25",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:316",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 316,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2c6191b9f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:317",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 317,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:70c1d6fe4",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:318",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 318,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fa372d977",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:319",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 319,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0dc23b48f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:320",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 320,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:579b2fa3e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:321",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 321,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:56d1bcd70",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:322",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 322,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:842612920",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:323",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 323,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5146056fe",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:324",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 324,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:caf271920",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:343",
+   "codes": [
+    "E009",
+    "E010",
+    "E011",
+    "E012"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 343,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:bcbe32164",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:366",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "case-run",
+   "line": 366,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:168e37c03",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:373",
+   "codes": [
+    "E006",
+    "E007"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 373,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b6cfc5001",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:383",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 383,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1aab56741",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:409",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "gate-result",
+   "line": 409,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:186273846",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:413",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 413,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:65c8c0cb4",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:456",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 456,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b40469f1a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:457",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "static-fact",
+   "line": 457,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6a7515174",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:461",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "case-run",
+   "line": 461,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9bfb70906",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "t-21-terminal-state-validation-round4-md:464",
+   "codes": [
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md",
+   "kind": "suite-run",
+   "line": 464,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "c847b021bc77"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9cd6a848a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:15",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 15,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0b82ec2e6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:36",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 36,
+   "pin_strength": "explicit",
+   "pins": [
+    "83f42cec3f76",
+    "ad5e617d0d3b",
+    "bba9a3b9de93"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2636c5902",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:42",
+   "codes": [
+    "E002",
+    "E003",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 42,
+   "pin_strength": "explicit",
+   "pins": [
+    "64c259c8b7ba"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c93fd67b2",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:51",
+   "codes": [
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "suite-run",
+   "line": 51,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:84e3d3b07",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:82",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 82,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:09af93953",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:83",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 83,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:34addb832",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:84",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 84,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9226ff4be",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:87",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 87,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:27390503a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:89",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 89,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3b03001e7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:102",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 102,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:46b5ff61a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:103",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 103,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:61a4e7803",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:104",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 104,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c863079a9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:105",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 105,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3bc750191",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:106",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 106,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a519c3c7f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:107",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 107,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:da4e50c7f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:108",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 108,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f1b50410a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:109",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 109,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cd1e4731f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:110",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 110,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:818ded40d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:111",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 111,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d23eba63d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:112",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 112,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:79cec267c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:113",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 113,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ffc37df80",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:114",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 114,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:330f07039",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:115",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 115,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0032c914d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:116",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 116,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:df93051f8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:117",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 117,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4ea1b8e6a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:118",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 118,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9f56f7c96",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:119",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 119,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2a3897419",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:129",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 129,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:270b6db34",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:130",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 130,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:498181494",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:131",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 131,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:45949ce83",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:132",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 132,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:26e42cd32",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:133",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 133,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dd78c5664",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:134",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 134,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:52adbf231",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:135",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 135,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2145af93f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:148",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 148,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f141d59e9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:149",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 149,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:41c1c8a9e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:150",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 150,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0efdb2db8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:151",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 151,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:117108ad8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:152",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 152,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6f33017b2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:153",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 153,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:94fdd2d83",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:154",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 154,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:37a544392",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:155",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 155,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9a70b5cad",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:156",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 156,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:09ba4a491",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:157",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 157,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:758dc23dd",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:158",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 158,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7c8bbc1e4",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:159",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 159,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0be5a9bd8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:160",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 160,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e70fbc641",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:161",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 161,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:27353cbb2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:162",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 162,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:918cb52b5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:163",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 163,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:260f6f650",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:164",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 164,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cd98ef4f8",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:165",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 165,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:bf5cfa72b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:166",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 166,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c61d818c5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:167",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 167,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5475cc21c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:168",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 168,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f4867e0a9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:169",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 169,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:bcb2676df",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:170",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 170,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7672c4c14",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:184",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 184,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dca11bf87",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:185",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 185,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2e764586a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:186",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 186,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ea1f93175",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:187",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 187,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2f9d54a43",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:188",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 188,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c17823700",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:227",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 227,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a0f6fbba2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:228",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 228,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:354a88a21",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:232",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 232,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a2490146c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:249",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "gate-result",
+   "line": 249,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dc6d7fd85",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:261",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 261,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c219a5dfa",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:262",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 262,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c449f41fb",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:263",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 263,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:644aa1248",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:264",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 264,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3431b9912",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:265",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 265,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9f90fa579",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:266",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 266,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:2e89a0f1e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:268",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "artifact",
+   "line": 268,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:08fd13027",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:276",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 276,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a5f44e901",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "round4-canonical-candidate-validation-md:311",
+   "codes": [
+    "E003",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 311,
+   "pin_strength": "section",
+   "pins": [
+    "5c505a413de8"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3deebba6f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:17",
+   "codes": [
+    "E002",
+    "E003",
+    "E004"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "suite-run",
+   "line": 17,
+   "pin_strength": "explicit",
+   "pins": [
+    "97d94d2cc78e",
+    "d03f4b02d8dc",
+    "906776843295",
+    "e0905fdc2b15",
+    "8959ba233e35",
+    "ad5e617d0d3b",
+    "d03f4b02d8dc",
+    "e0905fdc2b15"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:8d5b07cc8",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:41",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 41,
+   "pin_strength": "explicit",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6c1545ab9",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:42",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 42,
+   "pin_strength": "explicit",
+   "pins": [
+    "97d94d2cc78e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7ad04cf92",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:43",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 43,
+   "pin_strength": "explicit",
+   "pins": [
+    "d03f4b02d8dc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6249fbc11",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:44",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 44,
+   "pin_strength": "explicit",
+   "pins": [
+    "85ac43aa51b0"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:80a382a6e",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:45",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 45,
+   "pin_strength": "explicit",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:eaefd8f2d",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:46",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 46,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e75f09a2e",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:47",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 47,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:fa783ad5a",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:48",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 48,
+   "pin_strength": "section",
+   "pins": [
+    "e0905fdc2b15"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0f633bc58",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:55",
+   "codes": [
+    "E003",
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "static-fact",
+   "line": 55,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "97d94d2cc78e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a3ea1a4e2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "cation-patch-and-candidate-validation-md:125",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md",
+   "kind": "gate-result",
+   "line": 125,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "97d94d2cc78e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1dc9dbfe7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:3",
+   "codes": [],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "artifact",
+   "line": 3,
+   "pin_strength": "explicit",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4f38f00b1",
+   "verdict": "PASS"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:17",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 17,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:4de57f957",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:48",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 48,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:7bbb28c88",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:55",
+   "codes": [
+    "E007",
+    "E009",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 55,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:dc527c8e7",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:67",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 67,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:295d6a64c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:76",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "artifact",
+   "line": 76,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e45bfc915",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:89",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 89,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:226091c86",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:90",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "case-run",
+   "line": 90,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d993ffbf6",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:91",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "suite-run",
+   "line": 91,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:c1037d350",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:92",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 92,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:20a342b89",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:93",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 93,
+   "pin_strength": "explicit",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:0f0e9063e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:94",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "case-run",
+   "line": 94,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e9543ea0d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:95",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 95,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f7cfc9044",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:96",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 96,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f08536450",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:97",
+   "codes": [
+    "E003",
+    "E010",
+    "E011",
+    "E012"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "suite-run",
+   "line": 97,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:73a3f369c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:98",
+   "codes": [
+    "E003",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 98,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cb36091cb",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:99",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 99,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:3e9f86e5f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:100",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 100,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:4d047bb56",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:101",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 101,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:da251d18d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:102",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "static-fact",
+   "line": 102,
+   "pin_strength": "section",
+   "pins": [
+    "8959ba233e35"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f90b0251f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:154",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 154,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f25e5307b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ts-agent-27-round4-strict-ci-manifest-md:171",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md",
+   "kind": "ci-run",
+   "line": 171,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "77dad38ed05e"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:2d4c819ef",
+   "verdict": "FAIL"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:33",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 33,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:7ba364af5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:34",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 34,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:41d98a033",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:77",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 77,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:534cf4f71",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:119",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "gate-result",
+   "line": 119,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:c37e2b1ae",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:130",
+   "codes": [
+    "E001",
+    "E006",
+    "E011",
+    "E012"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "suite-run",
+   "line": 130,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:387674336",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:135",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 135,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:082079d4a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:141",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "gate-result",
+   "line": 141,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:006312dd0",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:157",
+   "codes": [
+    "E001",
+    "E010",
+    "E011"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "case-run",
+   "line": 157,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:b9add2ae7",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:165",
+   "codes": [
+    "E001",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "artifact",
+   "line": 165,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:d6cca025e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:188",
+   "codes": [
+    "E001",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "artifact",
+   "line": 188,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:375ff5b19",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:199",
+   "codes": [
+    "E001",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 199,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:e0092ab1a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:210",
+   "codes": [
+    "E001",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 210,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:c1b5c49ef",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:224",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "artifact",
+   "line": 224,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:002bdfaff",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:232",
+   "codes": [
+    "E001",
+    "E006"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "artifact",
+   "line": 232,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:211ab2037",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "gent-19-round5-f07b-and-stop-controls-md:270",
+   "codes": [
+    "E001"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md",
+   "kind": "static-fact",
+   "line": 270,
+   "pin_strength": "none",
+   "pins": [],
+   "release_critical": false,
+   "text_digest_16": "sha256:afef5efa5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:33",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "gate-result",
+   "line": 33,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:5390fc835",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:47",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "artifact",
+   "line": 47,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5735f990c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:99",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "case-run",
+   "line": 99,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3d26b5528",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:114",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "case-run",
+   "line": 114,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:bd7194066",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:127",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "case-run",
+   "line": 127,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:817357724",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:128",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 128,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9a530578d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:129",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 129,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:eaf83ae72",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:130",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 130,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f6c78ddaa",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:138",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 138,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a346b6eda",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:148",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 148,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b2d00e34c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:150",
+   "codes": [
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "case-run",
+   "line": 150,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:344bd4708",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:154",
+   "codes": [
+    "E006",
+    "E007",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "static-fact",
+   "line": 154,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ab941c40e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:177",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "artifact",
+   "line": 177,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cae2b4eaa",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:210",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "gate-result",
+   "line": 210,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:c82b85147",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "agent-29-round4-f10-child-attestation-md:235",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md",
+   "kind": "gate-result",
+   "line": 235,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "85f2eda42afc"
+   ],
+   "release_critical": true,
+   "text_digest_16": "sha256:a00de4f93",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:31",
+   "codes": [
+    "E006",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 31,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8b005e32e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:32",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "case-run",
+   "line": 32,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7288278bb",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:33",
+   "codes": [
+    "E006",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 33,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f96832f00",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:34",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "case-run",
+   "line": 34,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:9a59c7e14",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:35",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "case-run",
+   "line": 35,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:592b39c37",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:36",
+   "codes": [
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 36,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8d93e01e9",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:37",
+   "codes": [
+    "E006",
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 37,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1cfa3e3bc",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:45",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 45,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d45edf515",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:53",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 53,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:03cf3be2f",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:57",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 57,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:a9a213281",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:83",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 83,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e7c2d043c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:98",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 98,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:32993f875",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:244",
+   "codes": [
+    "E010",
+    "E011",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 244,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b1d434eec",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:299",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 299,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:b8d7c141c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:308",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 308,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:cd6d04862",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:315",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 315,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:abb788741",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:319",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 319,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4aa41bbc5",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:328",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 328,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:06430879e",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:336",
+   "codes": [
+    "E006",
+    "E010",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 336,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:7a4f3e61a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:354",
+   "codes": [
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 354,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f0bad6977",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:355",
+   "codes": [
+    "E006",
+    "E010",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 355,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4c295f2b2",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:357",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 357,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:e9a1e913d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:358",
+   "codes": [
+    "E006",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 358,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:17316024a",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:359",
+   "codes": [
+    "E006",
+    "E011",
+    "E012",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "suite-run",
+   "line": 359,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:1f455778b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "ue61-addendum-truth-tables-2026-12-05-md:369",
+   "codes": [
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 369,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "8e490eff8faf"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:afa1f0446",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:5",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 5,
+   "pin_strength": "explicit",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:afae97b00",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:10",
+   "codes": [
+    "E003"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "ci-run",
+   "line": 10,
+   "pin_strength": "section",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:210f15d44",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:34",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 34,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:3a2d7f63d",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:35",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 35,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:475103eef",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:36",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 36,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:4fecefa0b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:37",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 37,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:dec115b22",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:39",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 39,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:93fa71d08",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:53",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "ci-run",
+   "line": 53,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:5a66ff6ca",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:62",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 62,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:8d3f30b08",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:68",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 68,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:319b2314b",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:69",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 69,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:102772e63",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:70",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 70,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:ce5e47b96",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:71",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 71,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:6d5cd105c",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:72",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "static-fact",
+   "line": 72,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:d74c88875",
+   "verdict": "WARN"
+  },
+  {
+   "claim_id": "-independent-release-judge-2026-12-05-md:73",
+   "codes": [
+    "E003",
+    "E014"
+   ],
+   "doc": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md",
+   "kind": "case-run",
+   "line": 73,
+   "pin_strength": "document-ambiguous",
+   "pins": [
+    "baa315b885c3"
+   ],
+   "release_critical": false,
+   "text_digest_16": "sha256:f15affe4a",
+   "verdict": "WARN"
+  }
+ ],
+ "compact": true,
+ "corpus": "docs/coordination/agent-evidence/fresh-agent-01/evidence_lint/corpus/real-corpus.json",
+ "generated_by": "fresh-01 evidence_lint.py",
+ "summary": {
+  "FAIL": 22,
+  "INFO": 0,
+  "PASS": 12,
+  "WARN": 330,
+  "by_doc": {
+   "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md": {
+    "FAIL": 9,
+    "INFO": 0,
+    "PASS": 3,
+    "WARN": 61
+   },
+   "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md": {
+    "FAIL": 0,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 25
+   },
+   "docs/coordination/agent-reports/agent-06-reliability-candidate.md": {
+    "FAIL": 0,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 42
+   },
+   "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md": {
+    "FAIL": 0,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 15
+   },
+   "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md": {
+    "FAIL": 8,
+    "INFO": 0,
+    "PASS": 1,
+    "WARN": 37
+   },
+   "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md": {
+    "FAIL": 1,
+    "INFO": 0,
+    "PASS": 7,
+    "WARN": 3
+   },
+   "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md": {
+    "FAIL": 1,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 74
+   },
+   "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md": {
+    "FAIL": 2,
+    "INFO": 0,
+    "PASS": 1,
+    "WARN": 19
+   },
+   "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md": {
+    "FAIL": 0,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 15
+   },
+   "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md": {
+    "FAIL": 0,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 15
+   },
+   "docs/coordination/agent-reports/fresh-agent-01-onboarding.md": {
+    "FAIL": 1,
+    "INFO": 0,
+    "PASS": 0,
+    "WARN": 24
+   }
+  },
+  "claims": 364,
+  "codes": {
+   "E001": 15,
+   "E002": 3,
+   "E003": 41,
+   "E004": 1,
+   "E006": 109,
+   "E007": 33,
+   "E008": 11,
+   "E009": 18,
+   "E010": 19,
+   "E011": 45,
+   "E012": 19,
+   "E014": 308
+  }
+ }
+}

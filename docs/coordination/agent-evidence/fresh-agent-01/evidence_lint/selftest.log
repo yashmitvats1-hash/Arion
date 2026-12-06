@@ -1,0 +1,15 @@
+doc                                expected               observed                     verdict
+clean.md                           []                     []                           ok PASS
+seed_e001_no_sha.md                ['E001']               ['E001', 'E010']             ok WARN
+seed_e002_ref_pin.md               ['E002']               ['E001', 'E002', 'E006', 'E010', 'E011'] ok FAIL
+seed_e003_unknown_sha.md           ['E003']               ['E003', 'E010']             ok WARN
+seed_e004_mixed_sha.md             ['E004']               ['E004', 'E010']             ok FAIL
+seed_e005_local_as_ci.md           ['E005']               ['E005']                     ok FAIL
+seed_e006_accounting.md            ['E006']               ['E006']                     ok WARN
+seed_e007_node_id.md               ['E007']               ['E007']                     ok FAIL
+seed_e008_artifact.md              ['E008']               ['E008']                     ok WARN
+seed_e009_skip_as_pass.md          ['E009']               ['E009']                     ok FAIL
+seed_e013_node_not_at_sha.md       ['E013']               ['E013']                     ok WARN
+fp_control.md                      []                     ['E014']                     ok INFO/PASS/WARN
+
+SELFTEST OK: every seeded defect detected; clean and false-positive controls clean.
