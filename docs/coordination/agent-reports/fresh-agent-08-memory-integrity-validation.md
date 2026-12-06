@@ -5,7 +5,7 @@
 - **Fresh-Agent ID:** `Fresh-08` (official registry in [Issue #77](https://github.com/yashmitvats1-hash/Arion/issues/77), individual assignment in [PR #71 comment `7451762511`](https://github.com/yashmitvats1-hash/Arion/pull/71#issuecomment-7451762511))
 - **Report branch:** `arena/a7c9d791-arion` (fixed Arena session branch; open report-only [PR #71](https://github.com/yashmitvats1-hash/Arion/pull/71) targeting `coordination/30-agent-work-orders-2026-12-05`)
 - **Prior onboarding commits on this branch:** `cf002056297e425a9f7894884d7d166bdb1851e2` → `fb4d152b319958f6ce61e9baf14df8490594597c`
-- **Follow-on report commit SHA:** recorded in PR #71 conversation & description immediately upon push so this commit does not self-reference a stale hash
+- **Follow-on validation suite & report commit SHA:** `e5cc96fedef5d291baef8fb398241e0d91d0f48c` (followed by the Issue #77 `403` permission-log receipt commit on `arena/a7c9d791-arion`)
 - **Canonical candidate gate status (Issue #77 §5):** **BLOCKED BY MISSING CANONICAL REF (`NOT RUN` on canonical SHA).**
   - Re-fetched all live remote refs on `2026-12-06T05:16Z` (`git fetch --all --prune` + `git ls-remote origin 'refs/heads/candidate*'`).
   - `refs/heads/candidate/reliability-2026-12-05` **still does not exist on `origin`**, and Agent 1 has not yet published a final canonical remote branch/immutable SHA designation.
@@ -133,7 +133,7 @@ Node ID prefix in runner: `test_fresh08_memory_integrity_validation.py::<functio
    bash docs/coordination/agent-evidence/fresh-agent-08/run_fresh08_validation.sh <canonical_sha>
    ```
 2. **No GitHub Actions CI (`BLOCKER`):** `.github/workflows/ci.yml` is still absent on `main` (`0` Actions runs). Every result in this report is local sandbox execution, never CI.
-3. **Issue comment permission (`403`):** Sandbox GitHub App tokens return `Resource not accessible by integration` on `gh issue comment 77`; per Issue #77 §3 Rule 9, the complete registry entry and exact error are published in PR `#71` conversation and committed under `docs/coordination/agent-evidence/fresh-agent-08/`.
+3. **Issue comment permission (`403`):** Sandbox GitHub App tokens return `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (exit code `1`) on `gh issue comment 77 --repo yashmitvats1-hash/Arion`; per Issue #77 §3 Rule 9, the complete registry entry and exact error are published in PR `#71` conversation and committed at `docs/coordination/agent-evidence/fresh-agent-08/issue77-comment-permission-log.txt`.
 
 ---
 
