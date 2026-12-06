@@ -1,25 +1,27 @@
 # Agent 23 — Crash/restart validation status
 
-**Assignment:** Issue #45, Agent 23 — re-run W0–W9 and C08/F10 on the canonical reliability candidate.
-**Status:** **BLOCKED / NOT RUN on canonical candidate.**
-**Source/test commit exercised for baseline result:** `5202524c95f6ca4775fb0e0da85797897901a69b` (Agent 23 tests/report plus unchanged baseline implementation).
+**Assignment:** Issue #78, Round 5 Agent 23 — same-SHA crash/restart validation.
+**Status:** **PASS for the focused Agent 23 crash/recovery scope** on the frozen candidate SHA below. Full repository suite and GitHub Actions are **NOT RUN**; overall release status remains **HOLD**.
+**Frozen validation ref/SHA:** `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2`.
+**Agent 23 test harness commit used:** `d8dfb6cf88e240f5fcb2891af62e7c535447edf5` (current test changes; no production code).
 **Implementation baseline:** `77dad38ed05e4992a471f86c205a626e96ab81a0`.
 **Current branch:** `arena/ef6bf8d5-arion` (Arena-fixed branch name; PR #35 targets the coordination branch).
 **Report PR:** https://github.com/yashmitvats1-hash/Arion/pull/35
 **Registry:** https://github.com/yashmitvats1-hash/Arion/issues/32
-**Assignment:** https://github.com/yashmitvats1-hash/Arion/issues/45
+**Current assignment:** https://github.com/yashmitvats1-hash/Arion/issues/78
+**Prior follow-up context:** https://github.com/yashmitvats1-hash/Arion/issues/45
 
 ## Round 4 update — Issue #61
 
 Issue #61 supersedes the prior candidate-only follow-up: Agents must validate **one exact canonical SHA**, and Agent 6 is the only production writer. I read the full issue body and comments (none at time of check). It authorizes Agent 6 to create `candidate/reliability-2026-12-05` from PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b`, rebase onto `main` at `77dad38ed05e4992a471f86c205a626e96ab81a0` using the specified `git rebase --onto` command, then have Agent 1 publish/confirm the exact SHA and integration record.
 
-I checked `git ls-remote origin refs/heads/candidate/reliability-2026-12-05`; it returned no ref (empty output, exit 0). Issue #61 also states that no remote candidate branch exists. The candidate-specific same-SHA W0–W9/C08/F10 rerun therefore remains **BLOCKED / NOT RUN** until Agent 6 publishes the branch and Agent 1 confirms its exact SHA. The previously run PR #30/#31 interim checks below are not candidate acceptance evidence. I will not create or modify Agent 6's production branch.
+At the prior Issue #61 check, `git ls-remote origin refs/heads/candidate/reliability-2026-12-05` returned no ref. This was later superseded by Issue #78, which froze the candidate at `5c505a413de867d485a53ad8d66da5bd097cb9c2`. Agent 23 did not create or modify Agent 6's production branch.
 
 The local branch is `arena/ef6bf8d5-arion`; PR #35 is open against `coordination/30-agent-work-orders-2026-12-05`. This report remains on the report PR, not the candidate branch.
 
-## Blocker and scope
+## Earlier candidate-head scope and lineage
 
-The prior Issue #45 follow-up required Agent 1 to publish the canonical integration branch and exact SHA before Agent 6 integrated compatible reliability changes, and explicitly prohibited merging PR #31 wholesale. Issue #61 now supersedes that handoff by authorizing Agent 6 to create the canonical candidate from PR #30@`97d94d2` and have Agent 1 confirm the resulting SHA. Issue #61's candidate branch was not yet published at the time of the live check; therefore no test run is represented as validation of the canonical candidate.
+The prior Issue #45 follow-up required Agent 1 to publish the canonical integration branch and exact SHA before Agent 6 integrated compatible reliability changes, and explicitly prohibited merging PR #31 wholesale. Issue #61 superseded that handoff by authorizing Agent 6 to create a candidate from PR #30@`97d94d2`; Issue #78 subsequently froze the validation ref at `5c505a413de867d485a53ad8d66da5bd097cb9c2`. The report below distinguishes those historical unpinned head checks from the later exact frozen-candidate run.
 
 Issue #45 listed PR #30 at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` and PR #31 at `4346f1fa5223dbbed5c26e135fb01a17b38148c4`. During this retry, PR #30 remained at `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` (base `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7`); PR #31 advanced twice, and the tested snapshot was `9ad860fa1b02ddf68c517257c70806ffd1d8d8e7` (base `77dad38ed05e4992a471f86c205a626e96ab81a0`). These are interim PR heads, not the canonical candidate. Results below are pinned to those exact archived trees and the updated Agent 23 harness commit `4205534804b1ad7e24955a5f6e4e3c17ade42db3`.
 
@@ -76,24 +78,65 @@ PYTHONPATH="$tmp" "$PY" -m pytest -o addopts='' -ra --runxfail \
 
 The command lists are the focused checks, not a full suite. PR #30 is still a C08 failure; PR #31 passed these focused checks at the tested SHA. **Neither result satisfies Issue #45's canonical-candidate gate, and no GitHub Actions run was observed.**
 
-## Required validation after Agent 1 publishes the candidate
+## Round 5 frozen-candidate same-SHA validation
 
-Once the canonical branch and immutable SHA are designated, Agent 23 will record that exact SHA and rerun:
+**Tested source:** `candidate/reliability-2026-12-05` at frozen SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2` (base `77dad38ed05e4992a471f86c205a626e96ab81a0`). I fetched the ref read-only, verified its SHA matched Issue #78, and ran it from a temporary `git archive` tree. GitHub Compare API confirms the frozen candidate is 61 commits ahead and 0 behind main; the candidate ref still resolved to the frozen SHA after testing. The independent Agent 23 subprocess tests from harness commit `d8dfb6cf88e240f5fcb2891af62e7c535447edf5` were copied into that tree; `PYTHONPATH` pointed to the archive. Environment: Linux, Python 3.11.2, pytest 9.2.0.
 
-1. W0–W9 persistence, dispatch, external-effect, settle, recovery, and repeated-restart windows, preserving expected/observed external marker state.
-2. C08 through `run_task`, `run_tasks`, and `run_goal`, including repeated restart-separated resumes and durable task/goal/event outcome assertions.
-3. F10 hard-crash cases: pre-effect dispatch fence, crash after a durable external marker but before capability return, and recovery-registry unavailable. Include two restarts and verify no duplicate marker.
-4. Retry-safe/read-only re-dispatch separately from non-idempotent mutation fencing; no exactly-once external-effects claim.
-5. Child-source integrity: record the imported Arion module path/fingerprint in the subprocess and assert the intended crash marker/exit code, with a positive control. A child import/setup failure is a failed test, never a non-reproduction.
-6. The exact command lines, Python/pytest environment, all ordinary pass/skip/xfail/fail counts, and a bounded conclusion. Local execution will not be called CI; CI evidence must be an actual GitHub Actions run on the exact same SHA.
+### Results
+
+- Focused crash/recovery/persistence suite: **160 passed**, 0 failed, 0 skipped, 0 xfailed. Files: `test_mutation_crash_integrity.py`, `test_mutation_recovery_invariant.py`, `test_f10_crash_recovery_verification.py`, `test_persistence_crash_consistency.py`, `test_task_lifecycle_fencing.py`, `test_recovery_fencing.py`, `test_false_success_end_to_end.py`, `test_false_success_memory_invariant.py`, `test_round22_false_success_loop.py`, `test_mutation_intent_interface.py`, and `test_atomic_recovery_acknowledgement.py`.
+- Independent C08 reproducer: **3 passed** as ordinary tests: SQLite-observed crash precondition plus `run_task` and `run_tasks` resume. Both children assert the actual `arion.__file__` and engine module resolve inside the frozen archive; the child exit and persisted sibling-SUCCEEDED/required-RUNNING snapshot are positive controls. The resumed safe step was actually invoked, returned a result, verified successfully, had its interrupted attempt refunded, and emitted a correlated recovery event.
+- F10 post-effect hard-crash acceptance: **1 passed** as an ordinary test. Child import fingerprint resolved inside the archive, external marker was fsynced before exit code 73, restart fenced rather than replayed the ambiguous effect, and a second independent restart preserved the same single marker and required recovery row without claiming success.
+- Recovery-registry-unavailable acceptance: **1 passed**; no successful task or duplicate external marker was observed across repeated recovery attempts.
+
+### Test correction recorded
+
+The first forced C08 run against this candidate exposed an assertion mismatch in the independent test, not a false-success result: this candidate emits a step-correlated `task.recovered` event with `reason=interrupted_in_flight_step`, rather than the older `step.recovered` event with `decision=retry`. The independent test now accepts either event schema only when `task_id` and `step_id` match and the retry decision/reason is explicit. On the frozen SHA, the corrected C08 test passed **3/3 ordinary cases**; the 160-case official focused suite also passed. No production code was changed.
+
+### Reproduction commands
+
+The archive command was `git archive refs/arena/review/round5-candidate | tar -x -C "$tmp"`; tests were copied from the harness commit above, then:
+
+```bash
+export PYTHONPATH="$tmp"
+PY=/home/user/Arion/.venv/bin/python
+$PY -m pytest -o addopts='' -ra \\
+  tests/test_mutation_crash_integrity.py \\
+  tests/test_mutation_recovery_invariant.py \\
+  tests/test_f10_crash_recovery_verification.py \\
+  tests/test_persistence_crash_consistency.py \\
+  tests/test_task_lifecycle_fencing.py tests/test_recovery_fencing.py \\
+  tests/test_false_success_end_to_end.py \\
+  tests/test_false_success_memory_invariant.py \\
+  tests/test_round22_false_success_loop.py \\
+  tests/test_mutation_intent_interface.py \\
+  tests/test_atomic_recovery_acknowledgement.py
+$PY -m pytest -o addopts='' -ra tests/test_agent23_concurrent_crash_review.py
+$PY -m pytest -o addopts='' -ra tests/test_crash_recovery_at_least_once.py
+$PY -m pytest -o addopts='' -ra tests/test_agent23_recovery_registry_unavailable.py
+```
+
+Collected node IDs are committed at `docs/coordination/agent-evidence/agent-23/round5-nodeids-5c505a4.md` (160 focused suite nodes + 5 independent Agent 23 nodes). GitHub status API returned `state=pending,total_count=0`; check-runs API returned `total_count=0`. These are local archived-tree results only. The full repository suite and external live providers were not tested. The frozen candidate remains a validation baseline, **not** an approved release.
+
+## Remaining validation / release limitations
+
+The Round 5 Agent 23 focused crash/recovery assignment is complete on frozen SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`. Remaining gates outside this focused run:
+
+1. The full repository suite and release gate manifest still need execution/accounting on this SHA; Issue #78 reports no Actions workflow/run/status check, so this local run is not CI.
+2. Candidate-wide cross-store goal/episode/memory and external postcondition reviews remain owned by Agents 3, 4, 13, 15, 21, 24, 25 and 30. Agent 23's independent C08 reproducer exercises `run_task` and `run_tasks`; it does not claim a separate concurrent-crash `run_goal` reproducer.
+3. Fresh-05/06/11 durability, test-harness and retry-safety reviews should be reconciled before release; the F10 subprocess used a local fake capability, not a live provider or filesystem power-loss test.
+4. Agent 28's independent release verdict remains pending. The frozen SHA is an evidence baseline, not release approval.
 
 ## Current disposition
 
-**NOT RUN:** canonical-candidate W0–W9/C08/F10 validation.
-**INTERIM:** latest fetched PR #30 and PR #31 heads were tested at the exact SHAs above; PR #30 C08 remains reproduced, and PR #31's tested focused paths pass.
-**BLOCKER:** Agent 6 has not yet published `candidate/reliability-2026-12-05`, and Agent 1 has not confirmed its exact SHA per Issue #61.
-**Next action:** after publication/confirmation, fetch that exact immutable SHA and run the acceptance matrix against it; publish an incremental report/evidence in this PR and retry updating Issue #32 directly.
-**Safety boundary:** no exactly-once claim, no production edit, no merge/release verdict.
+- **W0–W9-focused crash/recovery/persistence suite:** PASS — 160 collected, 160 passed, no skip/xfail/fail.
+- **C08 independent concurrent-crash contract:** PASS — 3 ordinary tests passed, including both `run_task` and `run_tasks`, imported-tree fingerprints and the durable crash precondition.
+- **F10 post-effect hard crash + restart fencing:** PASS — 1 ordinary test passed with import fingerprint, fsynced effect marker, exact exit code, two independent restarts, no duplicate marker, and no success claim.
+- **Recovery-registry unavailable:** PASS — 1 ordinary test passed.
+- **Full suite / GitHub Actions / release verdict:** NOT RUN / HOLD.
+- **Source:** frozen candidate `5c505a413de867d485a53ad8d66da5bd097cb9c2`; **test harness:** `d8dfb6cf88e240f5fcb2891af62e7c535447edf5`.
+
+No production code was edited; no live-provider reliability or exactly-once external-effect claim is made.
 
 ## Publication record
 
