@@ -1,0 +1,58 @@
+Fresh-05 filesystem durability — evidence snapshot (read-only inspection, 2026-12-06)
+================================================================================
+
+Live refs (re-fetched per Issue #77 rule 5):
+  report branch:      31a9ce84c9e344df73df331a51e7fcb5add1c09d  (arena/7a576b79-arion, PR #66 head)
+  onboarding report:  8c487fa9e59b28b77d142106dd44d274aaada63e
+  coordination base:  a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+  candidate lineage:  5c505a413de867d485a53ad8d66da5bd097cb9c2  (arena/59278080-arion, PR #62 head, NON-CANONICAL)
+  canonical base:     d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  tested source:      c850715082d3618c7617669718ac785f4dec2401
+  candidate tip:      e0905fdc2b150a281cc38bd8b23dd1671e330061
+  main:               77dad38ed05e4992a471f86c205a626e96ab81a0
+
+Candidate branch check: NO candidate/reliability/canonical/integration branch found
+  (gh api repos/.../branches | grep -i candidate|reliability|canonical|integration -> no match)
+  -> Agent 1 has not published a canonical remote branch + immutable SHA
+  -> candidate-specific validation BLOCKED on canonical ref (Issue #77 §5)
+
+CI check:
+  gh run list -> empty
+  gh api .../actions/runs total_count -> 0
+  gh api .../contents/.github/workflows -> 404 Not Found
+
+Key finding: fsync/sync in filesystem write/append/dirfs (candidate tree)
+==========================================================================
+
+$ for f in arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py; do
+    git show origin/arena/59278080-arion:$f | grep -n "fsync\|os.sync\|fdatasync\|flush()" || echo "  (none)";
+  done
+  write.py:   (no fsync/sync/flush found)
+  append.py:  (no fsync/sync/flush found)
+  dirfs.py:   (no fsync/sync/flush found)
+
+$ git grep -n "fsync\|os.sync\|fdatasync" origin/arena/59278080-arion -- arion/
+  arion/state/store.py:393:  # transaction fsync the WAL before commit returns:
+  (only match: SQLite synchronous=FULL comment — Agent 5's lane, not filesystem capability)
+
+Main tree:
+  main arion/capabilities/write.py:   (no fsync/sync/flush found)
+  main arion/capabilities/append.py:  fh.flush()  (Python buffer flush, NOT fsync)
+
+Conclusion: filesystem.write/append have NO fsync of content or directory.
+  Tier 1 (process-crash safe): YES — atomic os.link/os.rename, O_APPEND positioning.
+  Tier 2 (power-loss safe):    NO — no fsync anywhere in write/append/dirfs.
+  SQLite journal (store.py) IS power-loss safe (synchronous=FULL) but does not
+  make the filesystem side effect durable.
+
+Files inspected:
+  main:      arion/capabilities/write.py, arion/capabilities/append.py,
+             docs/adr/ADR-019, ADR-020, ADR-041
+  candidate: arion/capabilities/write.py, arion/capabilities/append.py,
+             arion/capabilities/dirfs.py (new), arion/state/store.py,
+             tests/test_write_tempfile_safety.py, test_write_result_semantics.py,
+             test_path_component_substitution.py, test_sqlite_durability_contract.py,
+             test_mutation_crash_integrity.py, test_f10_crash_recovery_verification.py,
+             test_recovery_fencing.py, test_mutation_lock_engine.py
+
+No pytest run by this report (read-only). No production code modified.
