@@ -13,8 +13,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-import pytest
-
 from arion.capabilities.registry import ActionSpec, CapabilityRegistry
 from arion.intelligence.planner import DeterministicPlanner
 from arion.intelligence.router import DeterministicRouter
@@ -67,10 +65,6 @@ def _engine(db: Path, marker: Path) -> ArionEngine:
     )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="baseline allows replay of an interrupted non-retry-safe mutation",
-)
 def test_hard_crash_after_external_effect_is_not_blindly_replayed(
     tmp_path: Path,
 ) -> None:

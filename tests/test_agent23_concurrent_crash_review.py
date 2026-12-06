@@ -229,7 +229,6 @@ def test_c08_crash_precondition_is_sibling_succeeded_and_required_step_running(
 
 
 @pytest.mark.parametrize("entry", ["run_task", "run_tasks"])
-@pytest.mark.xfail(strict=True, reason="R22-C08: RUNNING required step is completed after restart")
 def test_c08_required_inflight_step_is_not_promoted_to_task_success(
     tmp_path: Path, entry: str,
 ) -> None:
