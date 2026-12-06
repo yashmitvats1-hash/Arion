@@ -2,6 +2,8 @@
 
 **Contract reconciliation (Agent 3 D-1…D-9 × Agent 10 C1…C9 × Agent 19/22/29), PR #30 × PR #31 matrix at `4346f1f`, the four decisions, and the canonical integration record.**
 
+> **Round 5 pointer (2026-12-06).** §1 of this addendum is superseded by `agent-01-round5-canonical-integration-record-2026-12-06.md` (Issue #78): the frozen ref `candidate/reliability-2026-12-05@5c505a413de867d485a53ad8d66da5bd097cb9c2` is verified there, P1–P5 are measured on the canonical base `d03f4b0`, and the six semantic-conflict areas are reviewed against §3 below and Agent 3's normative contract. §3, §4 and §5 of this addendum remain in force.
+
 ## 0. Identity, scope and method
 
 | Field | Value |

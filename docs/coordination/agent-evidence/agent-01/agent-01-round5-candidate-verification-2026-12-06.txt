@@ -1,0 +1,292 @@
+Agent 1 - Round 5 (Issue #78) verification of candidate/reliability-2026-12-05
+generated: 2026-12-06T10:06:35Z   git 2.39.5   repo=/home/user/Arion
+shallow repository: false
+commits reachable from pin: 162   from main: 101
+
+== 1. remote ref resolution
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+remote-tracking ref origin/candidate/reliability-2026-12-05 = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+rev-parse <pin>^{commit} = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+all remote refs named candidate/*: 1
+
+== 2. pin identity
+commit   5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree     5410763bd0b46dab426bc28cceed0862cefd1d25
+parents  2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+author   yashmitvats79-del <293624074+yashmitvats79-del@users.noreply.github.com> 2026-12-05T10:10:50+00:00
+committer yashmitvats79-del <293624074+yashmitvats79-del@users.noreply.github.com> 2026-12-05T10:10:50+00:00
+subject  Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+
+== 3. ancestry (full clone)
+merge-base(main, pin)              = 77dad38ed05e4992a471f86c205a626e96ab81a0
+main is ancestor of pin            : yes
+pin is ancestor of main            : no
+base d03f4b0 is ancestor of pin    : yes
+tip 8ba6320 is ancestor of pin     : yes
+rev-list --left-right --count main...pin     = 0	61  (main ahead / pin ahead)
+rev-list --left-right --count d03f4b0...pin  = 0	13  (base ahead / pin ahead)
+77dad38ed05e4992a471f86c205a626e96ab81a0..5c505a413de867d485a53ad8d66da5bd097cb9c2 total=61   first-parent=6    no-merges=59   ancestry-path=59  
+d03f4b02d8dc68efe589f5f86d23d4f84091a235..5c505a413de867d485a53ad8d66da5bd097cb9c2 total=13   first-parent=6    no-merges=11   ancestry-path=11  
+d03f4b02d8dc68efe589f5f86d23d4f84091a235..8ba63203e23cff5d7526536d614249ae5067d75b total=7    first-parent=7    no-merges=7    ancestry-path=7   
+77dad38ed05e4992a471f86c205a626e96ab81a0..d03f4b02d8dc68efe589f5f86d23d4f84091a235 total=48   first-parent=48   no-merges=48   ancestry-path=48  
+
+== 4. the commits in d03f4b0..pin (13 by plain reachability)
+5c505a413de867d485a53ad8d66da5bd097cb9c2 2538aba 8ba6320 | yashmitvats79-del | 2026-12-05T10:10:50+00:00 | Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8959ba2 | Agent 6 | 2026-12-05T10:10:50+00:00 | Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+8ba63203e23cff5d7526536d614249ae5067d75b e035663 | Agent 6 | 2026-12-05T10:10:50+00:00 | Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+e035663741eb2c155450ca40636cc1238c4a1392 83f42ce | Agent 6 | 2026-12-05T10:10:19+00:00 | Evidence: F10 child-import attestation (pre-fix reproduction on d03f4b0, post-fix on 83f42ce)
+83f42cec3f76dac966d966529ddc598dd2990fe1 e0905fd | Agent 6 | 2026-12-05T10:06:17+00:00 | F10 child-import attestation: fail closed on a foreign tree or an import failure
+8959ba233e3599e70ecf3f85a27967a2dc8a36ce 64c259c | Agent 6 | 2026-12-05T10:00:37+00:00 | Agent 6 registry entry (Issue #45 rule 6 fallback): Issue #32 comment blocked
+e0905fdc2b150a281cc38bd8b23dd1671e330061 0a533a1 | Agent 6 | 2026-12-05T09:59:37+00:00 | Agent 6 report: Round 4 addendum (Issue #61)
+64c259c8b7ba7fb0f64f3b270a395d48c1f19738 a644349 e0905fd | yashmitvats79-del | 2026-12-05T09:59:37+00:00 | Record the canonical candidate lineage (Appendix E step 1 + Agent 6 port)
+a64434927403e0c31cbf10bab8861d77ce9ed9d1 3f8957a | Agent 6 | 2026-12-05T09:59:37+00:00 | Agent 6 report: Round 4 addendum (Issue #61)
+0a533a10b33fde38e85c7cf992fadbfe64f510dd c850715 | Agent 6 | 2026-12-05T09:57:43+00:00 | Evidence: Appendix E step 1 (canonical base d03f4b0) and the Agent 6 port transplant
+c850715082d3618c7617669718ac785f4dec2401 e11dd19 | Agent 6 | 2026-12-05T09:50:21+00:00 | Add Agent 6 report, evidence and dated corrections
+e11dd19c8378a68ff4293fb74c4b3106f8cc586b d03f4b0 | Agent 6 | 2026-12-05T09:50:21+00:00 | Port Agent 6 round-3 reliability work onto the canonical base
+3f8957a2c66e5d0d438542149410292b950860ef 8e490ef | Agent 6 | 2026-12-05T09:41:34+00:00 | Reliability candidate + Agent 6 report (re-committed after a third sandbox reset)
+-- merge commits in main..pin
+5c505a413de867d485a53ad8d66da5bd097cb9c2 2538aba 8ba6320 | Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+64c259c8b7ba7fb0f64f3b270a395d48c1f19738 a644349 e0905fd | Record the canonical candidate lineage (Appendix E step 1 + Agent 6 port)
+
+== 5. subtree hashes
+77dad38ed05e4992a471f86c205a626e96ab81a0
+  tree=386db08da5b612c44089e5772030783464f86ba9
+  arion=86d8375181a48b37d31b2167cd1058ca0ef905b8
+  tests=7b1603ffe91514204f8b2a3c15d95dc562fc8416
+  scripts=41387751657e8ee485b07465b6e3890d9f038d06
+  docs=334294cb7c0d0905d991c5e285f61185b3dc3c04
+  docs/adr=c30338aff51c58da08d6f5881c54124341ab6859
+97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+  tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+  arion=906776843295cac07afa3b498dbe8af851086911
+  tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+  scripts=9190c15e729e2262c05316f5348eedec0daa6129
+  docs=d8693f3c01fcaf7526bd396f73d2b9b9845f5039
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+  arion=906776843295cac07afa3b498dbe8af851086911
+  tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+  scripts=9190c15e729e2262c05316f5348eedec0daa6129
+  docs=d8693f3c01fcaf7526bd396f73d2b9b9845f5039
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+8ba63203e23cff5d7526536d614249ae5067d75b
+  tree=4b8663f44cf2f53bcf1ba1f8acf2c74b15ba4345
+  arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+  tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+  scripts=4d762df6ae3962243160d09f873dfe27d8a3ca35
+  docs=1fdd9d3a53be1ac50a69ba87fcbb95f58d9d5a2d
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree=5410763bd0b46dab426bc28cceed0862cefd1d25
+  arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+  tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+  scripts=4d762df6ae3962243160d09f873dfe27d8a3ca35
+  docs=3d72e5f860507d3bcab899e3f2451b9dce20d3df
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+
+== 6. canonical base d03f4b0 against P1-P5 (PR #63 section 1.2)
+P1 merge-base(main, base) = 77dad38ed05e4992a471f86c205a626e96ab81a0  (expected 77dad38ed05e4992a471f86c205a626e96ab81a0); rev-list --count base..main = 0
+P2 arion   base=906776843295cac07afa3b498dbe8af851086911   PR30=906776843295cac07afa3b498dbe8af851086911
+P2 tests   base=6108f81647cbaa8aee0e4e7901d03a2510893056   PR30=6108f81647cbaa8aee0e4e7901d03a2510893056
+P2 scripts base=9190c15e729e2262c05316f5348eedec0daa6129 PR30=9190c15e729e2262c05316f5348eedec0daa6129
+P2 docs/adr base=cf80a27ba998561c2c41fc2c096180981c7f5d89 PR30=cf80a27ba998561c2c41fc2c096180981c7f5d89
+P3 tree entries under arion/identity/ : 0
+P3 tree entries under arion/initiative/ : 0
+P3 tree entries under arion/resource/ : 0
+P3 tree entries under arion/maintenance/ : 0
+P3 tree entries under arion/collaboration/ : 0
+P3 arion/state/outcome.py present           : no
+P3 tests/test_false_success_regression.py   : no
+P3 docs/adr/ADR-064-autonomous-initiative.md: no
+P3 docs/adr/ADR-065-persistent-identity-continuity.md: no
+P3 arion/interfaces/cli.py base=506bee963ae984c2fd83367ecfa9f9a8b888dc7c main=506bee963ae984c2fd83367ecfa9f9a8b888dc7c
+P4 rev-list --count main..base = 48  (expected 48)
+P4 PR #31 own commits (4346f1f ^ 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7): 10; of those reachable from base: 0
+P5 base tree = 22121b00ed3ad173716c789ac7ab2dfbba47abb5  (expected 22121b00ed3ad173716c789ac7ab2dfbba47abb5)
+
+== 7. the same scope checks at the PIN (P3 paths and cli.py)
+pin tree entries under arion/identity/ : 0
+pin tree entries under arion/initiative/ : 0
+pin tree entries under arion/resource/ : 0
+pin tree entries under arion/maintenance/ : 0
+pin tree entries under arion/collaboration/ : 0
+pin arion/state/outcome.py present            : no
+pin arion/state/outcomes.py present           : yes
+pin arion/memory/promotion.py present         : yes
+pin tests/test_false_success_regression.py    : no
+pin docs/adr/ADR-064-autonomous-initiative.md : no
+pin docs/adr/ADR-065-persistent-identity-continuity.md: no
+pin arion/interfaces/cli.py=2c492630d38efad77d2755d9df42b567d3f8daa4 main=506bee963ae984c2fd83367ecfa9f9a8b888dc7c PR30=506bee963ae984c2fd83367ecfa9f9a8b888dc7c
+-- out-of-scope path changes main -> pin
+-- arion/state/outcomes.py and arion/memory/promotion.py: blob identity
+arion/state/outcomes.py pin=a2bf98a25a4c8791cd4bbe646ea9028df166b6ec PR60=16ff6457a38ff291fa07372e6e9eb77d90c4db0c main=absent PR30=absent
+arion/memory/promotion.py pin=d39afbfdc8df088b80c92a680063f0c9025f242d PR60=9909b9ffee7ade9c4ad13583d8f2891d62259099 main=absent PR30=absent
+
+== 8. net change base d03f4b0 -> pin
+ 193 files changed, 44912 insertions(+), 604 deletions(-)
+by status:     128 A      65 M 
+-- arion / tests / scripts / docs/adr only
+M	arion/capabilities/append.py
+M	arion/capabilities/git.py
+M	arion/capabilities/http.py
+M	arion/capabilities/registry.py
+M	arion/capabilities/search.py
+M	arion/capabilities/write.py
+M	arion/cognition/deriver.py
+M	arion/cognition/progress.py
+M	arion/cognition/state.py
+M	arion/intelligence/goal_coverage.py
+M	arion/intelligence/plan_schema.py
+M	arion/interfaces/cli.py
+M	arion/memory/guidance.py
+M	arion/memory/lifecycle.py
+A	arion/memory/promotion.py
+M	arion/memory/reflector.py
+M	arion/observability/events.py
+M	arion/orchestration/engine.py
+M	arion/state/models.py
+A	arion/state/outcomes.py
+M	scripts/_scheduler_restart_worker.py
+M	scripts/audit_issue18_repro.py
+M	tests/test_approval.py
+M	tests/test_approval_queue.py
+M	tests/test_atomic_approval.py
+M	tests/test_authz.py
+A	tests/test_canonical_outcome_contract.py
+M	tests/test_checkpoint_retention.py
+M	tests/test_cli.py
+M	tests/test_cli_approvals.py
+M	tests/test_cli_scheduler.py
+M	tests/test_cognition_authority.py
+M	tests/test_concurrency_adversarial.py
+M	tests/test_concurrency_model.py
+M	tests/test_cross_goal_concurrency.py
+M	tests/test_dependencies.py
+M	tests/test_f02_goal_plan_coverage.py
+M	tests/test_f03_skipped_work.py
+A	tests/test_f10_child_import_attestation.py
+M	tests/test_f10_crash_recovery_verification.py
+A	tests/test_false_success_end_to_end.py
+M	tests/test_false_success_memory_invariant.py
+M	tests/test_fingerprint_hardening.py
+M	tests/test_goal_approval.py
+M	tests/test_goal_run_lease.py
+M	tests/test_irreversible_mutation_locking.py
+M	tests/test_issue18_audit_regressions.py
+M	tests/test_latest_plan_execution_authority.py
+M	tests/test_memory_reflection.py
+M	tests/test_multi_process_scheduler.py
+M	tests/test_mutation_crash_integrity.py
+M	tests/test_mutation_lock_lease_renewal.py
+M	tests/test_mutation_recovery_invariant.py
+M	tests/test_persistence.py
+M	tests/test_persistence_crash_consistency.py
+M	tests/test_replanning.py
+M	tests/test_resource_presentation.py
+M	tests/test_round21_outcome_truth.py
+M	tests/test_round22_false_success_loop.py
+M	tests/test_round3_coordination_gates.py
+A	tests/test_round3_release_gates.py
+M	tests/test_scheduler_adversarial.py
+M	tests/test_scheduler_restart.py
+M	tests/test_semantics.py
+M	tests/test_state_machine.py
+M	tests/test_step_skipped.py
+M	tests/test_task_lifecycle_fencing.py
+M	tests/test_verification_authority.py
+M	tests/test_verification_engine_authority.py
+M	tests/test_weighted_adversarial.py
+
+== 9. pin versus candidate tip 8ba6320
+A	docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md
+arion/ and tests/ identical to tip: yes
+
+== 10. six semantic-conflict areas: blob identity
+arion/state/models.py
+  pin       5110bc5d95757af752ce027821e19a72cd72c243
+  tip       5110bc5d95757af752ce027821e19a72cd72c243
+  PR30      3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  PR31      73e853e2dfc97841f09fb2f9aa12f188e208540d
+  PR31head  3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  PR54      522467fab9246d06e26b63802193f272fc5e5f7a
+  PR54head  522467fab9246d06e26b63802193f272fc5e5f7a
+  main      a7866a9c25774fc36edb036ad66c10954f1318c8
+arion/capabilities/write.py
+  pin       272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  tip       272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  PR30      02af27f4c7283fb5b02820a4992669e0341293a8
+  PR31      25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  PR31head  02af27f4c7283fb5b02820a4992669e0341293a8
+  PR54      02af27f4c7283fb5b02820a4992669e0341293a8
+  PR54head  02af27f4c7283fb5b02820a4992669e0341293a8
+  main      25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+arion/capabilities/append.py
+  pin       019cfa37312a333643874f5ab50ef00748845b06
+  tip       019cfa37312a333643874f5ab50ef00748845b06
+  PR30      37b42490e9f1bd57e3771abca417bf000dc642a8
+  PR31      98b8cfe80840590171904c138d422a19acb92e4b
+  PR31head  37b42490e9f1bd57e3771abca417bf000dc642a8
+  PR54      37b42490e9f1bd57e3771abca417bf000dc642a8
+  PR54head  37b42490e9f1bd57e3771abca417bf000dc642a8
+  main      98b8cfe80840590171904c138d422a19acb92e4b
+arion/capabilities/http.py
+  pin       0845090736a89cd862e452c6a7eec1bf39f22529
+  tip       0845090736a89cd862e452c6a7eec1bf39f22529
+  PR30      3ce251872a10cb62393c7883c4147fd7754c4df2
+  PR31      18f15e41b85c6bc954c66a673c081f239e21c2ec
+  PR31head  3ce251872a10cb62393c7883c4147fd7754c4df2
+  PR54      3ce251872a10cb62393c7883c4147fd7754c4df2
+  PR54head  c044b2e0afbfd068e694b884d6980308c98ebd66
+  main      6702f7c194a30252d0dc60a3189b2a4c31acce9e
+arion/memory/reflector.py
+  pin       e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  tip       e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  PR30      8f7664ff52bebf2d394aa9010cad93375ba0847c
+  PR31      6ff32a6c2c90928da2931de6f4bd9c308d54c50d
+  PR31head  8f7664ff52bebf2d394aa9010cad93375ba0847c
+  PR54      4d8de6b6805260b2c4310a9cb9b980129164ab4e
+  PR54head  4d8de6b6805260b2c4310a9cb9b980129164ab4e
+  main      880c14d5620c287b3b18423c673169dc49161e0f
+arion/observability/events.py
+  pin       b62321073d25c240873a7f4e30314357644fd2c7
+  tip       b62321073d25c240873a7f4e30314357644fd2c7
+  PR30      b7040118946b29036da46e2413ffd2f538061d1f
+  PR31      d560bceaf03e392113462ed2469f29af9e09dc62
+  PR31head  b7040118946b29036da46e2413ffd2f538061d1f
+  PR54      f2587c161abd6b2bed158c4bd9e953261426ffd3
+  PR54head  132d35ef81faec07ce19e8bfd3d8d30789903d95
+  main      749dc7509d2f514c1fb9d6369b8b968caa7b6355
+-- line counts pin vs PR30
+arion/state/models.py              pin=538   PR30=369   PR31=380   main=369  
+arion/capabilities/write.py        pin=224   PR30=220   PR31=126   main=126  
+arion/capabilities/append.py       pin=187   PR30=183   PR31=126   main=126  
+arion/capabilities/http.py         pin=310   PR30=305   PR31=297   main=288  
+arion/memory/reflector.py          pin=163   PR30=123   PR31=146   main=105  
+arion/observability/events.py      pin=478   PR30=473   PR31=495   main=472  
+
+== 11. ADR inventory (docs/adr)
+main: 63 files; pin: 64 files
+-- main -> pin
+M	docs/adr/ADR-010-execution-semantics.md
+M	docs/adr/ADR-019-write-capability-and-approval-expiry.md
+M	docs/adr/ADR-020-append-and-mutation-recovery.md
+M	docs/adr/ADR-026-cross-process-scheduler.md
+A	docs/adr/ADR-064-in-doubt-mutation-fencing.md
+-- ADR numbers present at pin
+001 002 003 004 005 006 007 008 009 010 011 012 013 014 015 016 017 018 019 020 021 022 023 024 025 026 027 028 029 030 031 032 033 034 035 036 037 038 039 040 041 042 043 044 045 046 047 048 049 050 051 052 053 054 055 056 061 062 063 064 
+
+== 12. CI / commit status at the pin (read-only API queries)
+combined status total_count: 0
+check-runs total_count: 0
+workflow runs listed: 0
+repository workflows: 0
+.github entries in pin tree: 0
+
+== 13. GitHub compare API (for the 61/0 and 13/0 figures)
+base=main ahead_by=61 behind_by=0 total_commits=61 merge_base=77dad38ed05e4992a471f86c205a626e96ab81a0 status=ahead
+base=d03f4b02d8dc68efe589f5f86d23d4f84091a235 ahead_by=13 behind_by=0 total_commits=13 merge_base=d03f4b02d8dc68efe589f5f86d23d4f84091a235 status=ahead
+
+== end
