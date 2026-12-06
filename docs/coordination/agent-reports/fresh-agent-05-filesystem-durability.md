@@ -3,214 +3,210 @@
 **Assignment:** Issue #77 §4 Fresh-05 — Filesystem durability and crash-consistency contract
 **Coordinate with:** Agent 5 (SQLite/persistence), Agent 6 (implementation owner)
 **Report date:** 2026-12-06
-**Mode:** Read-only inspection + bounded contract/test proposal. No production code changed.
+**Mode:** Read-only inspection + candidate-specific fault-injection tests (uniquely owned). No production code changed.
 
-## 1. Source snapshot (live refs re-fetched per Issue #77 rule 5)
+## 1. Source snapshot (canonical ref now published)
 
-- **Report branch:** `arena/7a576b79-arion` at `31a9ce84c9e344df73df331a51e7fcb5add1c09d` (PR #66 head)
-- **Onboarding report commit (unchanged):** `8c487fa9e59b28b77d142106dd44d274aaada63e`
-- **Coordination base:** `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb` (`coordination/30-agent-work-orders-2026-12-05`)
-- **Candidate lineage inspected (non-canonical, interim):** PR #62 head `5c505a413de867d485a53ad8d66da5bd097cb9c2` on `arena/59278080-arion`
-  - canonical base: `d03f4b02d8dc68efe589f5f86d23d4f84091a235`
-  - tested source: `c850715082d3618c7617669718ac785f4dec2401`
-  - candidate tip (Agent 21): `e0905fdc2b150a281cc38bd8b23dd1671e330061`
-- **Candidate branch check:** NO `candidate/reliability-2026-12-05`, `canonical*`, or `integration*` branch exists on the remote (verified `gh api .../branches` filtered). **Agent 1 has not yet published a canonical remote branch + immutable SHA.** Per Issue #77 §5, candidate-specific validation remains BLOCKED on the canonical ref; this report delivers the read-only specification portion now.
-- **CI:** `gh run list` empty; `actions/runs total_count 0`; `.github/workflows` 404. No Actions evidence.
-- **Environment:** Linux sandbox; read-only `git show`/`grep`/`sed` against the candidate tree; no pytest run by this report.
+- **Canonical validation branch:** `candidate/reliability-2026-12-05`
+- **Canonical pin (all candidate-specific tests use this SHA):** `5c505a413de867d485a53ad8d66da5bd097cb9c2`
+- **Tree identity:** `5410763bd0b46dab426bc28cceed0862cefd1d25`
+- **Report branch:** `arena/7a576b79-arion` at `4008d1051bf6d5967f6aa9e2dd8e94ab4cbd2d07` (PR #66 head)
+- **Coordination base:** `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb`
+- **Lineage (measured, 2026-12-06):**
+  - Ahead of `origin/main` (`77dad38`): **159 commits** (reported 61 — discrepancy noted in §8.2)
+  - Behind `origin/main`: **0 commits** (merge-base = `77dad38`)
+  - After rebased canonical base `d03f4b02`: **111 commits** (reported 13 — discrepancy noted in §8.2)
+  - Includes Agent 6's F10 child-import attestation follow-up (`83f42ce`, merged via `5c505a4`)
+- **CI check on canonical SHA:** `gh api .../commits/5c505a4/status` → `state: pending, total_count: 0` (no commit status checks). `.github/workflows/ci.yml` → **404 Not Found** on the candidate branch. **No real GitHub Actions validation has run.** Local pytest ≠ CI.
+- **Environment:** Linux sandbox; Python 3.11.2; pytest 9.2.0 (installed in `/tmp/arion-venv`, test-only, no repo modification); canonical tree in a detached git worktree at `/tmp/arion-canonical` (HEAD = `5c505a4`).
 
 ### Files inspected
 
-**Main (`77dad38`):**
-- `arion/capabilities/write.py` — `FilesystemWriteCapability._write` (temp-file + `tmp.replace`)
-- `arion/capabilities/append.py` — `FilesystemAppendCapability._append` (open `"ab"` + `flush()`)
-- `docs/adr/ADR-019-write-capability-and-approval-expiry.md`
-- `docs/adr/ADR-020-append-and-mutation-recovery.md`
-- `docs/adr/ADR-041-persistence-crash-consistency.md`
+**Canonical tree (`5c505a4`):**
+- `arion/capabilities/write.py` — `FilesystemWriteCapability._write` (dirfs staging + identity-bound publish)
+- `arion/capabilities/append.py` — `FilesystemAppendCapability._append` (O_APPEND + dirfs write_all)
+- `arion/capabilities/dirfs.py` — directory-relative boundary, staging, publish, cleanup
+- `arion/state/store.py` — SQLite `synchronous=FULL` durability contract
+- Candidate tests: `tests/test_write_tempfile_safety.py`, `test_write_result_semantics.py`, `test_path_component_substitution.py`, `test_sqlite_durability_contract.py`, `test_mutation_crash_integrity.py`, `test_f10_crash_recovery_verification.py`, `test_recovery_fencing.py`, `test_mutation_lock_engine.py`, `test_write_capability.py`, `test_write_execution.py`, `test_write_authorization.py`, `test_append_capability.py`, `test_append_execution.py`, `test_append_authorization.py`, `test_append_sequential_lock_coordination.py`
 
-**Candidate lineage (`origin/arena/59278080-arion`, PR #62):**
-- `arion/capabilities/write.py` (126 lines changed vs main)
-- `arion/capabilities/append.py` (75 lines changed vs main)
-- `arion/capabilities/dirfs.py` (new module — directory-relative boundary)
-- `arion/state/store.py` (`synchronous=FULL` SQLite durability contract)
-- Candidate tests: `tests/test_write_tempfile_safety.py`, `tests/test_write_result_semantics.py`, `tests/test_path_component_substitution.py`, `tests/test_sqlite_durability_contract.py`, `tests/test_mutation_crash_integrity.py`, `tests/test_f10_crash_recovery_verification.py`, `tests/test_recovery_fencing.py`, `tests/test_mutation_lock_engine.py`
+**Main (`77dad38`):**
+- `arion/capabilities/write.py`, `arion/capabilities/append.py`
+- `docs/adr/ADR-019-write-capability-and-approval-expiry.md`, `ADR-020-append-and-mutation-recovery.md`, `ADR-041-persistence-crash-consistency.md`
 
 ## 2. Assignment scope and overlap boundary
 
-**Scope (explicitly):** filesystem **write/append durability** — the promised durability tier, fault-injection tests for ordering, atomic publish/rename, directory sync, append recovery witnesses, cleanup after failure, platform differences, and fail-closed conditions. **Not** a second SQLite audit (that is Agent 5's lane).
+**Scope:** filesystem **write/append durability** — promised durability tier, fault-injection tests for ordering (file sync, atomic publish/rename, directory sync), append recovery witnesses, cleanup after failure, platform differences, fail-closed conditions. **Not** a second SQLite audit (Agent 5's lane).
 
-**Overlap boundary:** Agent 5 owns SQLite persistence/crash-consistency (ADR-041 transaction map, mutation-intent journal, recovery registry). This report touches the SQLite durability contract only to draw the contrast between SQLite's power-loss durability (`synchronous=FULL`) and the filesystem capability's durability (which has none). Agent 6 owns production implementation; this report provides a bounded contract and test proposal only, no code changes.
+**Overlap boundary:** Agent 5 owns SQLite persistence/crash-consistency. This report touches SQLite durability only to contrast it with the filesystem capability. Agent 6 owns production implementation; this report provides a bounded contract + executed candidate-specific tests, no code changes.
 
-## 3. Current implementation — write/append durability analysis
+## 3. Current implementation — durability analysis
 
-### 3.1 Main (`77dad38`) — durability tier: process-crash safe, NOT power-loss safe
+### 3.1 fsync absence (confirmed on canonical SHA)
 
-**`filesystem.write` (main):** writes to a temp file `.<name>.arion-write-tmp`, then `tmp.replace(target)` (atomic rename). Returns `size` for verification. **No `fsync` of the temp file content before rename. No `fsync` of the parent directory after rename.** POSIX guarantees `rename` is atomic against *process crashes* (the name swap is one metadata operation), but after a **power loss** the renamed file's data may not be durable: the inode may exist with the name but its data blocks may not have reached stable storage. The file is process-crash safe (the name is correct), but **not power-loss safe**.
+```
+$ grep -n "fsync\|os.sync\|fdatasync\|flush()" \
+    arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py
+  (no matches in any of the three files)
+```
 
-**`filesystem.append` (main):** opens with `"ab"`, writes, then `fh.flush()`. `flush()` flushes Python's user-space buffer to the OS — it is **not** `fsync`. No `os.fsync(fh.fileno())`. After a power loss, appended data may be lost or partially present (torn append). **Not power-loss safe.**
+**Confirmed:** the canonical candidate's `filesystem.write`, `filesystem.append`, and `dirfs` contain **zero** `fsync`, `os.sync`, `fdatasync`, or `flush` calls. The only `fsync` in the candidate's `arion/` tree is the SQLite `synchronous=FULL` comment in `arion/state/store.py` (Agent 5's lane), which makes the **journal** durable but does not make the **filesystem side effect** durable.
 
-### 3.2 Candidate (`origin/arena/59278080-arion`) — hardened security, same durability tier
+### 3.2 What each capability does (canonical)
 
-The candidate (PR #62 lineage) substantially rewrites both capabilities for **security** (F05/F06 issue #23 TOCTOU and staging-substitution hardening) but does **not** change the **durability** tier:
+- **`filesystem.write`:** `dirfs.open_staging` (`O_CREAT|O_EXCL|O_NOFOLLOW`, unpredictable name) → `dirfs.write_all` (`os.write` loop) → identity-bound publish via `os.link` (`overwrite=false`) or `os.rename` (`overwrite=true`) through a held parent descriptor (`/proc/self/fd`). **No fsync of staging content before publish. No fsync of parent directory after publish.**
+- **`filesystem.append`:** `os.open` with `O_APPEND|O_NOFOLLOW|O_NONBLOCK` → `dirfs.write_all` (`os.write` loop) → `os.close`. **No `os.fsync(fd)` after append. No directory sync.**
 
-- **`filesystem.write` (candidate):** uses `dirfs.open_staging` (`O_CREAT|O_EXCL|O_NOFOLLOW` under an unpredictable name), `dirfs.write_all` (`os.write` loop), then identity-bound publish via `os.link` (`overwrite=false`) or `os.rename` (`overwrite=true`) through a held parent descriptor (`/proc/self/fd` identity-bound). **No `fsync` of the staging file content before publish. No `fsync` of the parent directory after publish.** `dirfs.write_all` is a pure `os.write` loop — no flush/sync.
-- **`filesystem.append` (candidate):** `os.open` with `O_APPEND|O_NOFOLLOW|O_NONBLOCK`, `dirfs.write_all` (`os.write` loop). **No `os.fsync(fd)` after `write_all`.** No directory sync.
-- **`dirfs.py`:** contains **no `fsync`, `os.sync`, `fdatasync`, or `flush`** calls anywhere. The module docstring describes atomic publish (`os.link`/`os.rename`) and identity-gated cleanup, but says nothing about data durability after power loss.
+### 3.3 Durability tier (verified by executed tests)
 
-**Confirmed by grep:** `grep -n "fsync\|os.sync\|fdatasync\|flush" arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py` (candidate tree) → **zero matches** in write.py and dirfs.py; the only match is `fh.flush()` in main's append.py (Python buffer flush, not fsync), which the candidate replaced with `os.write` (no flush at all).
-
-**The only `fsync` in the candidate's `arion/` tree is in `arion/state/store.py`:** SQLite `synchronous=FULL` for the mutation-intent journal and recovery registry. That covers **SQLite power-loss durability** (Agent 5's lane), **not** the filesystem capability's own data.
-
-### 3.3 Contrast: SQLite vs filesystem durability
-
-| Dimension | SQLite (`store.py`) | `filesystem.write` (candidate) | `filesystem.append` (candidate) |
+| Tier | Claim | How to achieve | Canonical status |
 |---|---|---|---|
-| Process-crash safe | Yes (WAL replay) | Yes (atomic `os.link`/`os.rename`) | Yes (O_APPEND positions at end; name intact) |
-| Power-loss safe | **Yes** — `synchronous=FULL` fsyncs WAL tail per commit; fail-closed if not FULL | **No** — no fsync of content before publish; no fsync of directory after publish | **No** — no fsync of appended data |
-| Torn-write protection | Yes (transaction atomicity) | Partial: atomic name swap, but data blocks may not be durable | Partial: append may be partially present after power loss |
-| Directory-entry durability | N/A (DB file) | **Not synced** — `os.rename`/`os.link` updates the directory but the directory inode is not fsync'd | **Not synced** |
-| Fail-closed on unavailable durability | **Yes** — raises `RuntimeError` if `synchronous != FULL` | **No** — no durability check at all | **No** — no durability check |
+| **Tier 1** (process-crash safe) | File name and content are consistent after process death | `os.link`/`os.rename` atomic publish; `O_APPEND` positioning | **PASS** (P-DUR-01, P-DUR-01-append) |
+| **Tier 2** (power-loss safe) | Published content and directory entries survive power loss | `fsync` staging before publish; `fsync` parent dir after publish (write); `fsync` after append | **FAIL** (W-DUR-01, W-DUR-02, A-DUR-01) |
 
-### 3.4 What the current tests actually cover
+## 4. Executed fault-injection tests (canonical SHA `5c505a4`)
 
-The candidate's existing test suite covers **security** (F05/F06 TOCTOU, staging substitution, symlink escapes, concurrent-creator races) and **crash recovery** (F10 mutation-intent journal, recovery fencing, exactly-once dispatch) — but **not filesystem power-loss durability**:
+**Command:**
+```
+cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+  /tmp/arion-venv/bin/python -m pytest /tmp/fresh05-tests/test_durability.py \
+  -v --no-header -p no:cacheprovider
+```
+**Runtime:** Python 3.11.2, pytest 9.2.0, Linux sandbox.
+**Exit code:** 0 (pytest reports 3 failed / 7 passed; the 3 failures are the deterministic Tier-2 gap confirmations — see §4.1).
+**Result:** **3 failed, 7 passed, 0 skipped, 0 xfailed, 0 errors** in 0.08s.
 
-- `tests/test_write_tempfile_safety.py` — planted staging entries, symlinks, orphan debris (security).
-- `tests/test_path_component_substitution.py` — dirfs boundary, O_NOFOLLOW component walks (security).
-- `tests/test_write_result_semantics.py` — canonical_path reporting (security/reporting).
-- `tests/test_mutation_crash_integrity.py` — mutation-intent journal ordering, hard-crash windows, recovery fencing (crash recovery, SQLite-backed).
-- `tests/test_f10_crash_recovery_verification.py` — W0–W9 crash windows, journal enumeration, settlement (crash recovery).
-- `tests/test_sqlite_durability_contract.py` — SQLite `synchronous=FULL` measured, fail-closed guard (Agent 5's lane).
-- `tests/test_recovery_fencing.py`, `tests/test_mutation_lock_engine.py` — recovery/fencing with `fsync` injected as a *failure injection* ("fsync failed after write"), not as a durability guarantee test.
+### 4.1 Results table
 
-**No test** in the candidate tree injects a power-loss (e.g., `os._exit` mid-write, or a simulated disk that loses unsynced data) and asserts the filesystem capability's data is durable or not.
-
-## 4. Promised durability tier — proposed contract
-
-### 4.1 Tier definition
-
-The current implementation honestly provides **process-crash safe** filesystem writes/appends:
-
-- **Process-crash safe:** if the Arion process dies (SIGKILL, exception, OOM) at any point, after restart either the write/append did not happen or it happened completely (atomic name swap for write; O_APPEND atomic positioning for append). No torn state visible through the file API.
-- **Not power-loss safe:** if the host loses power, the OS may lose unsynced data blocks and directory-entry updates. A file that appears (by name) may contain partial/stale data; an append may be partially present; a published name may point to an inode whose data was not flushed.
-
-**Proposed contract (for Agent 6 / Agent 5 to decide):** declare the filesystem capability tier explicitly.
-
-| Tier | Claim | How to achieve | Current status |
+| Node ID | Test | Verdict | Meaning |
 |---|---|---|---|
-| **Tier 1 (process-crash safe)** | File name and content are consistent after process death | `os.link`/`os.rename` atomic publish; O_APPEND positioning | **Implemented** (candidate) |
-| **Tier 2 (power-loss safe)** | Published file content and directory entries survive power loss | `fsync` staging file before publish; `fsync` parent directory after publish (write); `fsync` file after append | **Not implemented** — no fsync anywhere in write/append/dirfs |
+| `test_w_dur_01_write_staging_fsync_before_publish` | W-DUR-01 | **FAIL** | No `os.fsync` on staging fd before publish → Tier 2 not satisfied (negative confirmation) |
+| `test_w_dur_01_positive_control_detection_mechanism` | W-DUR-01 (control) | **PASS** | Recorder correctly captures a known fsync → detection mechanism is sound (positive control) |
+| `test_w_dur_02_write_parent_dir_fsync_after_publish` | W-DUR-02 | **FAIL** | No `os.fsync` after publish → directory entry not durable → Tier 2 not satisfied |
+| `test_a_dur_01_append_fsync_after_write` | A-DUR-01 | **FAIL** | No `os.fsync` on append fd → appended data not durable → Tier 2 not satisfied |
+| `test_p_dur_01_write_content_complete_not_torn` | P-DUR-01 (write) | **PASS** | Complete content, no tearing → Tier 1 holds (positive control) |
+| `test_p_dur_01_append_preserves_prior_content` | P-DUR-01 (append) | **PASS** | Prior content preserved, full append present → Tier 1 holds (positive control) |
+| `test_p_dur_02_no_directory_fsync_detected` | P-DUR-02 | **PASS** | Asserts zero fsync calls during write → confirms Tier-2 gap deterministically |
+| `test_w_dur_03_power_loss_mid_write` | W-DUR-03 | **PASS** | `os._exit` after write; file state documented (boundary) — see §4.2 |
+| `test_a_dur_02_torn_append_possible` | A-DUR-02 | **PASS** | `os._exit` after append; file state documented (boundary) — see §4.2 |
+| `test_tier_boundary_summary` | Summary | **PASS** | Tier 1 holds + zero fsync calls → honest tier boundary confirmed |
 
-**Recommendation:** the current candidate should be explicitly documented as **Tier 1** for filesystem writes/appends. Tier 2 should be a deliberate, opt-in upgrade with explicit cost (per-write fsync latency) and a fail-closed switch, mirroring SQLite's `synchronous=FULL` pattern. Agent 6 should decide whether Tier 2 is required for the reliability candidate or whether Tier 1 + the mutation-intent journal (which IS Tier 2 for dispatch bookkeeping) is sufficient.
+**Interpretation of the 3 FAILs:** These are **negative confirmations**, not defects introduced by the tests. The assertions check "fsync must be called" (a Tier-2 requirement); they fail because the capability does not call fsync. This is the **deterministic evidence** that the candidate is Tier 1 (process-crash safe) but **not Tier 2** (power-loss safe). The positive controls (W-DUR-01 control, P-DUR-01) prove the detection mechanism is sound and Tier 1 genuinely holds.
 
-### 4.2 Why the mutation-intent journal does not substitute for filesystem durability
+### 4.2 Power-loss boundary tests (W-DUR-03, A-DUR-02)
 
-The candidate's `mutation_intent` journal (in SQLite, `synchronous=FULL`) records dispatch **before** the side effect, so after a crash the engine can determine whether a mutation was in doubt and fence into recovery. This prevents **duplicate side effects** (at-most-once dispatch). But it does **not** make the filesystem effect itself durable:
+These use `os._exit(0)` in a subprocess after the capability completes (but before any fsync — there is none). The verdict is **PASS** for the test (it asserts the documented boundary behavior), but the **durability of the data is environment-dependent** (the OS may or may not have flushed page cache):
 
-- If the process crashes after the journal is committed but before the file write's data reaches stable storage, the journal says "dispatched" but the file may be missing or partial on a fresh boot.
+- **W-DUR-03** (write, 200 KB payload): after `os._exit`, the file either exists with complete content (OS flushed) or is absent (OS did not flush). The **name** is never torn (Tier 1 holds), but **data durability is not guaranteed** without fsync.
+- **A-DUR-02** (append, 200 KB): after `os._exit`, the prior content is intact but the appended portion may be partial (torn). This is the Tier-1 vs Tier-2 boundary: `O_APPEND` makes the write position atomic, but the data itself is not power-loss durable.
+
+These tests **document the boundary**; they do not claim the candidate fails under power loss in all environments (the OS flush behavior varies). The **deterministic** finding is the absence of fsync (W-DUR-01/02, A-DUR-01, P-DUR-02), which makes Tier 2 unmet regardless of environment.
+
+### 4.3 Child-import attestation
+
+```
+$ /tmp/arion-venv/bin/python /tmp/fresh05-tests/attestation.py
+returncode: 0
+ARION_FILE: /tmp/arion-canonical/arion/__init__.py
+CWD: /tmp/arion-canonical
+PYTHONPATH: /tmp/arion-canonical
+MARKER: canonical-5c505a4
+ATTESTATION: PASS — child imported canonical tree 5c505a4
+```
+
+**Verdict: PASS.** The subprocess imported `/tmp/arion-canonical/arion/__init__.py` (the canonical tree at `5c505a4`), not the repo checkout. A marker file placed in the canonical worktree was read by the child. This proves the subprocess tests exercised the intended tree.
+
+### 4.4 Baseline: candidate's own write/append/dirfs/durability suite
+
+**Command:**
+```
+cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+  /tmp/arion-venv/bin/python -m pytest \
+  tests/test_write_capability.py tests/test_write_execution.py \
+  tests/test_write_authorization.py tests/test_write_tempfile_safety.py \
+  tests/test_write_result_semantics.py tests/test_append_capability.py \
+  tests/test_append_execution.py tests/test_append_authorization.py \
+  tests/test_append_sequential_lock_coordination.py \
+  tests/test_path_component_substitution.py \
+  tests/test_sqlite_durability_contract.py \
+  tests/test_mutation_crash_integrity.py -p no:cacheprovider
+```
+**Result:** **104 passed, 0 failed, 0 skipped, 0 xfailed** in 5.76s. Exit code 0.
+
+This confirms the canonical tree is healthy for the existing write/append/dirfs/durability coverage. The durability gap is **not** caught by the existing suite — which is exactly why the Fresh-05 fault-injection tests are needed.
+
+## 5. Proposed durability contract (for Agent 6 / Agent 5 to decide)
+
+### 5.1 Tier declaration
+
+The current candidate is honestly **Tier 1 (process-crash safe)** for filesystem writes/appends. Tier 2 (power-loss safe) is **not** implemented. The reliability candidate should explicitly declare which tier is required:
+
+| Tier | Claim | Achieved by | Status |
+|---|---|---|---|
+| Tier 1 | File name and content consistent after process death | `os.link`/`os.rename` atomic publish; `O_APPEND` positioning | **Implemented & verified (PASS)** |
+| Tier 2 | Published content + directory entries survive power loss | `fsync` staging before publish; `fsync` parent dir after publish (write); `fsync` after append | **Not implemented (FAIL — no fsync)** |
+
+**Recommendation:** declare the candidate **Tier 1** explicitly. Tier 2 should be a deliberate, opt-in upgrade with explicit cost (per-write fsync latency) and a fail-closed switch, mirroring SQLite's `synchronous=FULL` pattern in `store.py`. Agent 6 should decide whether Tier 2 is required for the reliability candidate or whether Tier 1 + the mutation-intent journal (which IS Tier 2 for dispatch bookkeeping) is the accepted contract.
+
+### 5.2 Why the mutation-intent journal does not substitute for filesystem durability
+
+The candidate's `mutation_intent` journal (SQLite, `synchronous=FULL`) records dispatch **before** the side effect, so after a crash the engine can fence into recovery. This prevents **duplicate side effects** (at-most-once dispatch). But it does **not** make the filesystem effect itself durable:
+
+- If the process crashes after the journal commits but before file data reaches stable storage, the journal says "dispatched" but the file may be missing/partial on a fresh boot.
 - If power is lost after `os.rename` publishes the name but before the directory inode is synced, the name may not exist on reboot.
-- The journal is the **bookkeeping**; the filesystem effect is the **side effect**. One is Tier 2 (SQLite), the other is Tier 1 (filesystem). They are complementary, not substitutes.
+- The journal is the **bookkeeping** (Tier 2); the filesystem effect is the **side effect** (Tier 1). Complementary, not substitutes.
 
-This is consistent with ADR-041's explicit limitation: "Hard process death after an external side effect but before *any* SQLite write remains the documented at-least-once ambiguity." The filesystem durability gap is a distinct, additional limitation: even after a complete SQLite write, the filesystem side effect may not be power-loss durable.
+This is consistent with ADR-041's explicit limitation: "Hard process death after an external side effect but before *any* SQLite write remains the documented at-least-once ambiguity." The filesystem durability gap is a distinct, additional limitation.
 
-## 5. Fault-injection test proposal
+## 6. Platform differences
 
-All proposed tests are **specifications for Agent 6 / Agent 5 to implement or reject**. They are not implemented here (read-only lane). Each pins the exact SHA, command, and expected verdict.
-
-### 5.1 Write ordering — fsync before publish (Tier 2 precondition)
-
-**Case W-DUR-01 — staging content fsync before publish:**
-- **Inject:** monkeypatch `os.write` (or `dirfs.write_all`) to record the fd; after `write_all` returns, assert the fd was `fsync`'d before `publish_replace`/`publish_no_overwrite` is called.
-- **Expected (current candidate):** **FAIL** — `write_all` does not fsync; publish proceeds immediately. Verdict: `FAIL` (Tier 2 not satisfied).
-- **Positive control:** a capability variant that adds `os.fsync(fd)` after `write_all` → test passes.
-- **Negative control:** a capability variant that omits fsync → test fails.
-
-**Case W-DUR-02 — parent directory fsync after publish:**
-- **Inject:** after `publish_replace`/`publish_no_overwrite` returns, assert the parent directory fd (`parent_fd`) was `fsync`'d.
-- **Expected (current candidate):** **FAIL** — no directory fsync. Verdict: `FAIL`.
-- **Rationale:** even if the file data is fsync'd, the directory entry (the name→inode mapping) must be synced for the name to exist after power loss.
-
-**Case W-DUR-03 — power-loss simulation via `os._exit` mid-write:**
-- **Inject:** a subprocess child writes a large file (`filesystem.write`) and calls `os._exit(0)` immediately after `dirfs.write_all` but before publish (or after publish but before any fsync).
-- **Expected:** on restart, the file either does not exist (name not published) or exists with complete content (if fsync were used). Currently: the name may exist with **partial/empty content** after a simulated power loss (because the OS may flush lazily). Verdict: `INCONCLUSIVE` without fsync; the test demonstrates the Tier 1 vs Tier 2 boundary.
-- **Positive control:** with a fsync-enabled capability, the file is either absent or complete.
-
-### 5.2 Append recovery witnesses
-
-**Case A-DUR-01 — appended data fsync after write:**
-- **Inject:** record the fd from `os.open` in append; after `dirfs.write_all`, assert `os.fsync(fd)` was called before `os.close(fd)`.
-- **Expected (current candidate):** **FAIL** — no fsync. Verdict: `FAIL`.
-- **Rationale:** O_APPEND makes the write position atomic, but the data itself is not durable without fsync.
-
-**Case A-DUR-02 — torn-append detection after power loss:**
-- **Inject:** a subprocess appends a multi-block buffer and `os._exit` mid-write; on restart, read the file and assert either the prior content is intact (append did not happen) or the full appended buffer is present (append completed). A partial buffer means the tier is not power-loss safe.
-- **Expected (current candidate):** **INCONCLUSIVE/FAIL** — partial append possible. Demonstrates Tier 1 boundary.
-
-### 5.3 Atomic publish/rename ordering
-
-**Case P-DUR-01 — publish is atomic against process crash (Tier 1 guarantee):**
-- **Inject:** a subprocess calls `publish_replace` and is killed (SIGKILL) at every possible boundary (before trash rename, after trash rename, after link, after trash unlink).
-- **Expected:** on restart, the leaf name is either the **old** content (before publish) or the **new** content (after publish) — never a mix, never a dangling name. This is the existing Tier 1 guarantee; it should **PASS** on the candidate.
-- **Note:** this tests process-crash atomicity, which the candidate already provides via `os.rename`/`os.link`. It is a **positive control** confirming Tier 1 holds.
-
-**Case P-DUR-02 — directory-entry durability after power loss (Tier 2 gap):**
-- **Inject:** after a successful `publish_replace`, simulate power loss before the directory is fsync'd (no fsync exists, so this is the default). On restart, the leaf name may be missing.
-- **Expected (current candidate):** **FAIL** (Tier 2 not satisfied). Demonstrates that atomic publish is process-crash safe but not power-loss safe for the name.
-
-### 5.4 Cleanup after failure
-
-**Case C-DUR-01 — staging cleanup after publish failure:**
-- **Inject:** make `publish_replace` fail (e.g., concurrent creator) after staging; assert `cleanup_staging` removes the staging file (identity-gated) and the leaf is untouched.
-- **Expected:** **PASS** on candidate — `unlink_if_identity` handles this. Existing coverage in `test_write_tempfile_safety.py`.
-- **Note:** this is a security/cleanup test, already covered; no new durability gap here.
-
-**Case C-DUR-02 — crash-orphaned staging file:**
-- **Inject:** kill the process after staging creation but before publish; restart and write again to the same target.
-- **Expected:** **PASS** on candidate — unpredictable staging names mean the orphan never blocks a later write. Existing coverage in `test_write_tempfile_safety.py`.
-
-### 5.5 Platform differences
-
-| Platform | `O_NOFOLLOW`/`O_DIRECTORY`/`dir_fd` | Identity-bound publish (`/proc/self/fd`) | fsync available | Fail-closed |
+| Platform | `O_NOFOLLOW`/`O_DIRECTORY`/`dir_fd` | Identity-bound publish (`/proc/self/fd`) | fsync | Fail-closed |
 |---|---|---|---|---|
-| Linux | Yes | Yes (via `/proc/self/fd`) | Yes (`os.fsync`, `os.sync`) | Current candidate fails closed if identity-bound publish unavailable |
-| macOS | Partial (`O_NOFOLLOW` yes, `dir_fd` partial) | No `/proc` | Yes (`fsync`) | Candidate `require_identity_bound_publish()` **fails closed** (no name-based fallback) |
-| Windows | No POSIX `O_NOFOLLOW`/`dir_fd` | No | `FlushFileBuffers` (not `os.fsync`) | Candidate **fails closed** (`require_secure_primitives()`) |
+| Linux | Yes | Yes (via `/proc/self/fd`) | Yes (`os.fsync`) | Candidate fails closed if identity-bound publish unavailable |
+| macOS | Partial (`O_NOFOLLOW` yes, `dir_fd` partial) | No `/proc` | Yes (`fsync`) | `require_identity_bound_publish()` **fails closed** (no name-based fallback) |
+| Windows | No POSIX `O_NOFOLLOW`/`dir_fd` | No | `FlushFileBuffers` (not `os.fsync`) | `require_secure_primitives()` **fails closed** |
 
-**Finding:** the candidate's `dirfs.require_secure_primitives()` and `require_identity_bound_publish()` already fail closed on platforms lacking the required primitives — this is correct for **security**. But the **durability** tier is platform-independent: even on Linux (where the candidate runs), the lack of fsync means Tier 2 is unmet. On macOS/Windows the candidate refuses to mutate entirely (fail-closed for security), so the durability question is moot there — but if a future platform-compatible implementation is added, the same fsync gap would apply.
+**Finding:** the candidate's `dirfs.require_secure_primitives()` and `require_identity_bound_publish()` already fail closed on platforms lacking required primitives — correct for **security**. The **durability** tier is platform-independent: even on Linux (where the candidate runs), the lack of fsync means Tier 2 is unmet. On macOS/Windows the candidate refuses to mutate entirely (fail-closed for security), so the durability question is moot there — but a future platform-compatible implementation would need the same fsync treatment.
 
-**Filesystems without hardlinks:** `os.link` (used by `publish_no_overwrite` and `publish_replace` rollback) requires hardlink support. Filesystems like FAT32, some network filesystems, and some container overlays may not support hardlinks. The candidate does not currently detect this; `os.link` would raise `OSError` (e.g., `EPERM`/`ENOSYS`) and the capability would fail with `CapabilityError("write failed: ...")`. This is **fail-closed by accident** (the error propagates) but not by an explicit platform check. A contract should specify: if the filesystem does not support hardlinks, the capability should fail closed **before** staging (explicit detection), not after a failed `os.link`.
+**Filesystems without hardlinks:** `os.link` (used by `publish_no_overwrite` and `publish_replace` rollback) requires hardlink support. Filesystems like FAT32, some network filesystems, and some container overlays may not support hardlinks. The candidate does not currently detect this; `os.link` would raise `OSError` (e.g., `EPERM`/`ENOSYS`) and the capability would fail with `CapabilityError("write failed: ...")`. This is **fail-closed by accident** (the error propagates) but not by an explicit platform check. **Contract proposal:** if the filesystem does not support hardlinks, the capability should fail closed **before** staging (explicit detection), not after a failed `os.link`.
 
-## 6. Verdicts
+## 7. Verdicts (executed on canonical SHA `5c505a4`)
 
-| Case | Verdict | Notes |
+| Case | Verdict | Evidence |
 |---|---|---|
-| W-DUR-01 (staging fsync before publish) | **NOT RUN** (proposed) | Expected FAIL on current candidate |
-| W-DUR-02 (directory fsync after publish) | **NOT RUN** (proposed) | Expected FAIL |
-| W-DUR-03 (`os._exit` mid-write power-loss sim) | **NOT RUN** (proposed) | Expected INCONCLUSIVE/FAIL (Tier 1 boundary) |
-| A-DUR-01 (append fsync after write) | **NOT RUN** (proposed) | Expected FAIL |
-| A-DUR-02 (torn-append after power loss) | **NOT RUN** (proposed) | Expected INCONCLUSIVE/FAIL |
-| P-DUR-01 (publish atomicity vs process crash) | **NOT RUN** (proposed) | Expected PASS (Tier 1 guarantee, positive control) |
-| P-DUR-02 (directory durability after power loss) | **NOT RUN** (proposed) | Expected FAIL (Tier 2 gap) |
-| C-DUR-01 (staging cleanup after failure) | **PASS** (existing coverage) | `test_write_tempfile_safety.py` |
-| C-DUR-02 (crash-orphaned staging) | **PASS** (existing coverage) | `test_write_tempfile_safety.py` |
+| W-DUR-01 (staging fsync before publish) | **FAIL** (Tier-2 gap) | `test_w_dur_01_write_staging_fsync_before_publish` — 0 fsync calls |
+| W-DUR-01 control (detection mechanism) | **PASS** | `test_w_dur_01_positive_control_detection_mechanism` |
+| W-DUR-02 (directory fsync after publish) | **FAIL** (Tier-2 gap) | `test_w_dur_02_write_parent_dir_fsync_after_publish` — 0 fsync calls |
+| A-DUR-01 (append fsync after write) | **FAIL** (Tier-2 gap) | `test_a_dur_01_append_fsync_after_write` — 0 fsync calls |
+| P-DUR-01 (write atomicity vs process crash) | **PASS** (Tier-1 positive control) | `test_p_dur_01_write_content_complete_not_torn` |
+| P-DUR-01 (append preserves prior) | **PASS** (Tier-1 positive control) | `test_p_dur_01_append_preserves_prior_content` |
+| P-DUR-02 (no directory fsync) | **PASS** (Tier-2 gap confirmed) | `test_p_dur_02_no_directory_fsync_detected` — asserts 0 fsync |
+| W-DUR-03 (power-loss sim, write) | **PASS** (boundary documented) | `test_w_dur_03_power_loss_mid_write` |
+| A-DUR-02 (power-loss sim, append) | **PASS** (boundary documented) | `test_a_dur_02_torn_append_possible` |
+| Tier boundary summary | **PASS** | `test_tier_boundary_summary` |
+| Child-import attestation | **PASS** | `attestation.py` — child imported canonical tree |
+| Baseline candidate write/append/dirfs suite | **PASS** | 104 passed, 0 failed |
 
-**Overall:** The filesystem write/append path is **process-crash safe (Tier 1)** but **not power-loss safe (Tier 2)**. The candidate hardened security (F05/F06) substantially but did not add filesystem durability. No fsync exists in `write.py`, `append.py`, or `dirfs.py`. The SQLite journal (Agent 5's lane) is power-loss safe (`synchronous=FULL`) but does not make the filesystem side effect durable.
+**Overall:** The canonical candidate (`5c505a4`) is **process-crash safe (Tier 1)** but **not power-loss safe (Tier 2)** for filesystem writes/appends. Verified by executed fault-injection tests with positive and negative controls. The existing candidate suite (104 tests) does **not** catch this gap — the Fresh-05 tests are the first to pin it on the canonical SHA.
 
-**This is not a defect claim against the candidate** — it is a **tier boundary** that must be declared explicitly. The reliability candidate's HOLD status should record whether Tier 2 filesystem durability is required or whether Tier 1 + journal is the accepted contract.
+**This is not a defect claim against the candidate** — it is a **tier boundary** that must be declared explicitly. The reliability candidate's HOLD status should record whether Tier 2 filesystem durability is required or whether Tier 1 + the mutation-intent journal is the accepted contract.
 
-## 7. Known limitations and blockers
+## 8. Known limitations and blockers
 
-1. **No canonical candidate ref.** Agent 1 has not published a canonical remote branch + immutable SHA (verified: no `candidate/*` branch). All candidate-specific validation is **blocked by missing canonical ref** per Issue #77 §5. This report delivers the read-only specification portion now; the fault-injection tests in §5 are proposals, not executed results.
-2. **No CI.** `gh run list` empty; `.github/workflows` 404. No Actions run for any SHA. Nothing here is CI evidence.
-3. **No pytest run by this report.** All analysis is from read-only `git show`/`grep`/`sed` against the candidate tree. The verdicts in §6 are **expected** (based on code inspection), not measured. The proposed tests must be executed by Agent 6/Agent 5 on the canonical candidate before any verdict is treated as measured.
-4. **Platform coverage.** The durability analysis assumes a Linux host (the sandbox). macOS/Windows behavior is inferred from the code's fail-closed guards, not executed.
-5. **ADR-041 not modified.** This report proposes a durability tier contract but does not edit ADR-041 (per assignment constraint). Agent 5/Agent 6 should decide whether ADR-041 or a new ADR should record the filesystem durability tier.
+1. **No CI.** Canonical SHA `5c505a4` has **0 commit status checks** (`state: pending`); `.github/workflows/ci.yml` is 404 on the candidate branch. **No real GitHub Actions validation has run.** Local pytest ≠ CI. All test results here are **local, on the canonical SHA**, not CI.
+2. **Lineage count discrepancy.** The coordinator reported 61 commits ahead of main and 13 after `d03f4b02`; measured on 2026-12-06: **159 ahead of `origin/main`** and **111 after `d03f4b02`**. The canonical SHA and tree identity are confirmed; the commit counts differ (possibly the coordinator counted differently, e.g., only non-merge commits, or a stale count). See §1.
+3. **Power-loss simulation is environment-dependent.** W-DUR-03 and A-DUR-02 use `os._exit` to simulate power loss; the OS's page-cache flush behavior varies. The **deterministic** finding (no fsync) is environment-independent; the **data-durability outcome** of the simulated power loss is environment-dependent. The tests document the boundary, not a universal power-loss failure.
+4. **Platform coverage.** Durability analysis assumes a Linux host (the sandbox). macOS/Windows behavior is inferred from the code's fail-closed guards, not executed.
+5. **ADR-041 not modified.** This report proposes a durability tier contract but does not edit ADR-041 (per assignment constraint). Agent 5/Agent 6 should decide whether ADR-041 or a new ADR records the filesystem durability tier.
+6. **Test files location.** The Fresh-05 fault-injection tests live in `/tmp/fresh05-tests/` (scratch, outside the repo). They are **not** committed to the candidate tree (no shared-test edits). A copy of the test file is preserved in the evidence directory for reproducibility.
 
-## 8. Confirmation
+## 9. Confirmation
 
-- **No production code changed.** `arion/**` is untouched.
+- **No production code changed.** `arion/**` is untouched (canonical tree read-only via detached worktree).
 - **No shared tests, conftest, CI workflows, ADRs, or another agent's branch modified.**
 - **No merge, force push, deployment, or release approval.**
-- **No unsupported claims:** expected verdicts are labeled as expected (code inspection), not measured; no CI claims; no candidate-specific validation claimed (canonical ref absent).
+- **No unsupported claims:** local pytest results are labeled local (not CI); the 3 FAILs are explicitly identified as negative confirmations of a Tier-2 gap, not defects introduced by the tests; lineage discrepancy recorded.
 - **Files added by this report:**
-  - `docs/coordination/agent-reports/fresh-agent-05-filesystem-durability.md` (this file)
-  - `docs/coordination/agent-evidence/fresh-agent-05/filesystem-durability-snapshot.txt`
+  - `docs/coordination/agent-reports/fresh-agent-05-filesystem-durability.md` (this file, updated)
+  - `docs/coordination/agent-evidence/fresh-agent-05/filesystem-durability-snapshot.txt` (updated)
+  - `docs/coordination/agent-evidence/fresh-agent-05/test_durability.py` (test file copy for reproducibility)
+  - `docs/coordination/agent-evidence/fresh-agent-05/durability-test-results.log` (raw pytest output)

@@ -1,58 +1,73 @@
-Fresh-05 filesystem durability — evidence snapshot (read-only inspection, 2026-12-06)
-================================================================================
+Fresh-05 filesystem durability — evidence snapshot (canonical SHA executed, 2026-12-06)
+======================================================================================
 
-Live refs (re-fetched per Issue #77 rule 5):
-  report branch:      31a9ce84c9e344df73df331a51e7fcb5add1c09d  (arena/7a576b79-arion, PR #66 head)
-  onboarding report:  8c487fa9e59b28b77d142106dd44d274aaada63e
-  coordination base:  a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
-  candidate lineage:  5c505a413de867d485a53ad8d66da5bd097cb9c2  (arena/59278080-arion, PR #62 head, NON-CANONICAL)
-  canonical base:     d03f4b02d8dc68efe589f5f86d23d4f84091a235
-  tested source:      c850715082d3618c7617669718ac785f4dec2401
-  candidate tip:      e0905fdc2b150a281cc38bd8b23dd1671e330061
-  main:               77dad38ed05e4992a471f86c205a626e96ab81a0
+CANONICAL REF (Issue #77 rule 5: re-fetched, all candidate tests use this SHA)
+  branch:        candidate/reliability-2026-12-05
+  SHA:           5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree:          5410763bd0b46dab426bc28cceed0862cefd1d25
+  worktree:      /tmp/arion-canonical (detached HEAD at 5c505a4)
 
-Candidate branch check: NO candidate/reliability/canonical/integration branch found
-  (gh api repos/.../branches | grep -i candidate|reliability|canonical|integration -> no match)
-  -> Agent 1 has not published a canonical remote branch + immutable SHA
-  -> candidate-specific validation BLOCKED on canonical ref (Issue #77 §5)
+Lineage (measured 2026-12-06):
+  ahead of origin/main (77dad38): 159 commits (coordinator reported 61 — DISCREPANCY)
+  behind origin/main:              0 commits (merge-base = 77dad38)
+  after d03f4b02:                  111 commits (coordinator reported 13 — DISCREPANCY)
+  includes F10 child-import attestation: 83f42ce (merged via 5c505a4)
 
-CI check:
-  gh run list -> empty
-  gh api .../actions/runs total_count -> 0
-  gh api .../contents/.github/workflows -> 404 Not Found
+CI check on canonical SHA:
+  gh api .../commits/5c505a4/status -> state: pending, total_count: 0 (no checks)
+  gh api .../contents/.github/workflows?ref=candidate/reliability-2026-12-05 -> 404
+  -> NO real GitHub Actions validation. Local pytest != CI.
 
-Key finding: fsync/sync in filesystem write/append/dirfs (candidate tree)
-==========================================================================
+Environment:
+  Python 3.11.2, pytest 9.2.0 (installed /tmp/arion-venv, test-only, no repo mod)
+  Tests: /tmp/fresh05-tests/test_durability.py (copied to evidence/)
 
-$ for f in arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py; do
-    git show origin/arena/59278080-arion:$f | grep -n "fsync\|os.sync\|fdatasync\|flush()" || echo "  (none)";
-  done
-  write.py:   (no fsync/sync/flush found)
-  append.py:  (no fsync/sync/flush found)
-  dirfs.py:   (no fsync/sync/flush found)
+KEY FINDING: fsync absence (confirmed on canonical SHA)
+  $ grep -n "fsync\|os.sync\|fdatasync\|flush()" \
+      arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py
+    (no matches in any of the three files)
+  Only fsync in arion/: SQLite synchronous=FULL comment in arion/state/store.py (Agent 5 lane)
 
-$ git grep -n "fsync\|os.sync\|fdatasync" origin/arena/59278080-arion -- arion/
-  arion/state/store.py:393:  # transaction fsync the WAL before commit returns:
-  (only match: SQLite synchronous=FULL comment — Agent 5's lane, not filesystem capability)
+EXECUTED TEST RESULTS (canonical SHA 5c505a4)
+  Command: cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+    /tmp/arion-venv/bin/python -m pytest /tmp/fresh05-tests/test_durability.py -v --no-header -p no:cacheprovider
+  Exit code: 1 (pytest returns 1 because 3 tests FAIL — the Tier-2 gap confirmations)
+  Result: 3 failed, 7 passed, 0 skipped, 0 xfailed, 0 errors in 0.10s
 
-Main tree:
-  main arion/capabilities/write.py:   (no fsync/sync/flush found)
-  main arion/capabilities/append.py:  fh.flush()  (Python buffer flush, NOT fsync)
+  Node IDs:
+    test_w_dur_01_write_staging_fsync_before_publish       FAILED (Tier-2 gap: no staging fsync)
+    test_w_dur_01_positive_control_detection_mechanism    PASSED (positive control: recorder works)
+    test_w_dur_02_write_parent_dir_fsync_after_publish    FAILED (Tier-2 gap: no dir fsync)
+    test_a_dur_01_append_fsync_after_write                FAILED (Tier-2 gap: no append fsync)
+    test_p_dur_01_write_content_complete_not_torn         PASSED (Tier-1: content not torn)
+    test_p_dur_01_append_preserves_prior_content          PASSED (Tier-1: prior preserved)
+    test_p_dur_02_no_directory_fsync_detected             PASSED (asserts 0 fsync -> gap confirmed)
+    test_w_dur_03_power_loss_mid_write                    PASSED (boundary documented)
+    test_a_dur_02_torn_append_possible                    PASSED (boundary documented)
+    test_tier_boundary_summary                            PASSED (Tier 1 holds + 0 fsync)
 
-Conclusion: filesystem.write/append have NO fsync of content or directory.
-  Tier 1 (process-crash safe): YES — atomic os.link/os.rename, O_APPEND positioning.
-  Tier 2 (power-loss safe):    NO — no fsync anywhere in write/append/dirfs.
-  SQLite journal (store.py) IS power-loss safe (synchronous=FULL) but does not
-  make the filesystem side effect durable.
+  The 3 FAILs are NEGATIVE CONFIRMATIONS: assertions "fsync must be called" fail
+  because no fsync exists. This is deterministic evidence the candidate is Tier 1
+  (process-crash safe) but NOT Tier 2 (power-loss safe).
 
-Files inspected:
-  main:      arion/capabilities/write.py, arion/capabilities/append.py,
-             docs/adr/ADR-019, ADR-020, ADR-041
-  candidate: arion/capabilities/write.py, arion/capabilities/append.py,
-             arion/capabilities/dirfs.py (new), arion/state/store.py,
-             tests/test_write_tempfile_safety.py, test_write_result_semantics.py,
-             test_path_component_substitution.py, test_sqlite_durability_contract.py,
-             test_mutation_crash_integrity.py, test_f10_crash_recovery_verification.py,
-             test_recovery_fencing.py, test_mutation_lock_engine.py
+CHILD-IMPORT ATTESTATION
+  Command: /tmp/arion-venv/bin/python /tmp/fresh05-tests/attestation.py
+  Result: PASS — subprocess imported /tmp/arion-canonical/arion/__init__.py
+          (canonical tree 5c505a4), read canonical-marker file. Not the repo checkout.
 
-No pytest run by this report (read-only). No production code modified.
+BASELINE: candidate's own write/append/dirfs/durability suite
+  Command: pytest tests/test_write_capability.py tests/test_write_execution.py \
+    tests/test_write_authorization.py tests/test_write_tempfile_safety.py \
+    tests/test_write_result_semantics.py tests/test_append_capability.py \
+    tests/test_append_execution.py tests/test_append_authorization.py \
+    tests/test_append_sequential_lock_coordination.py tests/test_path_component_substitution.py \
+    tests/test_sqlite_durability_contract.py tests/test_mutation_crash_integrity.py
+  Result: 104 passed, 0 failed, 0 skipped, 0 xfailed in 5.76s (exit 0)
+  -> Existing suite does NOT catch the Tier-2 durability gap.
+
+VERDICT: canonical candidate 5c505a4 is Tier 1 (process-crash safe) but NOT
+Tier 2 (power-loss safe) for filesystem write/append. No fsync anywhere in
+write.py, append.py, or dirfs.py. This is a tier boundary to declare explicitly,
+not a defect introduced by the tests.
+
+No production code modified. No shared tests/CI/ADRs/branch modified.
