@@ -35,3 +35,20 @@
 | **Critical Semantic Gaps Found on PR `#62`** | `ActionSpec.reversible` still defaults to `True`; `http_status_ok` bounds (`min`/`max`) not clamped to `200..299` (`engine.py:L6486-6493`); `schema_keys` accepts whitespace-only strings (`registry.py:L616`, `engine.py:L6468`); `write_verified` lacks `not isinstance(size, bool)` (`engine.py:L6500`); F07b approval files unchanged vs `PR #30`; `scripts/audit_issue18_repro.py` still `954a403a00` (`PYTHONPATH=False`, no `arion.__file__` attestation); 5 Agent 3 events absent; `64c259c8b7ba` first-parent merge hides rebased lineage behind parent 2 |
 | **Verdict** | **`HOLD` / `NEEDS MORE EVIDENCE`** (same-SHA designation required + release-blocker fixes + real GitHub Actions run); Agent 26 report & proofs **`RETAIN`** |
 | **Issue Comment Permission** | `POST /repos/yashmitvats1-hash/Arion/issues/{32,45,61}/comments` → `HTTP 403: Resource not accessible by integration` (`issues: write` missing); published in PR `#39` conversation via `pull_requests: write` + this committed record per Issue `#61` Rule 7 |
+
+---
+
+## Round 5 Addendum — Issue #78 (`2026-12-06T09:55:28Z`)
+
+| Field | Value |
+|---|---|
+| **Assignment** | [Issue #78 — Round 5: Reactivate original agents and Fresh validators](https://github.com/yashmitvats1-hash/Arion/issues/78) §3 (Agent 26: SHA-pinned matrix for Agent 1) + PR #62/#63 coordinator comments |
+| **Round 5 Report** | `docs/coordination/agent-reports/agent-26-round5-issue78-conflict-adr-map.md` |
+| **Round 5 Evidence** | `docs/coordination/agent-evidence/agent-26/tree-hashes-round5-2026-12-06T09Z.txt` |
+| **Snapshot UTC** | `2026-12-06T09:55:28Z` (**62 remote branches, 48 open PRs, 0 GitHub Actions runs**) |
+| **Frozen Ref Verified** | `candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (created 2026-12-06T06:00:04Z; `ls-remote` exit 0; compare `61/0` vs main, `13/0` vs `d03f4b02`; `arion=ad5e617d0d3b`, `tests=bba9a3b9de93`, `adr=cf80a27ba998` with ADR-064) |
+| **Six-Blob Finding** | All six candidate blobs equal candidate tip `8ba6320` and **NEITHER** PR #30/PR #31/PR #54/main (Fresh-10 PR #68; Agent 26 spot-verified `models.py`/`write.py`). PR #30×PR #31 = 20 both-changed / 11 conflicted / 29 `ort` regions (Agent 1 + Fresh-10 agree). PR #31 live `55c9f768` (six blobs == PR #30, but `arion` differs in 11 files); PR #54 live `3f4c7113` (ADR-064 dropped). Agent 6 remediation branch **BLOCKED** (PR #62 comment `7455422403`) — no new SHA yet |
+| **Static / Git Checks** | **PASS** (subtree OIDs, compare API, blob spot-checks, PR/branch census) |
+| **Dynamic Tests (`pytest`)** | **NOT RUN** (no `pytest` in sandbox `Python 3.11.2`; GitHub Actions runs = `0`) |
+| **Verdict** | **`HOLD / NOT READY`** (frozen SHA = source identity, not release); Agent 26 artifacts **`RETAIN`** |
+| **Issue Comment Permission** | `POST /repos/yashmitvats1-hash/Arion/issues/78/comments` → `HTTP 403: Resource not accessible by integration` (`issues: write` missing); published in PR `#39` conversation via `pull_requests: write` + this committed record per Issue `#78` §5 |

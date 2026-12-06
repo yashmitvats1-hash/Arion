@@ -1,0 +1,70 @@
+Agent 26 — Round 5 (Issue #78) SHA-pinned branch/file/semantic-conflict evidence
+Snapshot UTC: 2026-12-06T09:55:28Z
+Remote branches: 62 | Open PRs: 48 | GitHub Actions runs: 0
+Base main: 77dad38ed05e4992a471f86c205a626e96ab81a0
+Frozen candidate ref: candidate/reliability-2026-12-05 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Candidate root tree: 5410763bd0b46dab426bc28cceed0862cefd1d25
+Candidate parents: 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6, 8ba63203e23cff5d7526536d614249ae5067d75b
+Candidate compare vs main (GitHub API): ahead_by=61 behind_by=0 merge_base=77dad38ed05e4992a471f86c205a626e96ab81a0
+Candidate compare vs d03f4b02 (GitHub API): ahead_by=13 behind_by=0 merge_base=d03f4b02d8dc68efe589f5f86d23d4f84091a235
+Raw git rev-list (different algorithm, do not mix): main...pin 0/159; d03f4b02..pin 111 (includes merged side histories)
+
+=== Subtree OIDs (full 40-char) ===
+main 77dad38ed05e4992a471f86c205a626e96ab81a0 root=386db08da5b612c44089e5772030783464f86ba9
+  arion=86d8375181a48b37d31b2167cd1058ca0ef905b8 tests=7b1603ffe91514204f8b2a3c15d95dc562fc8416 scripts=41387751657e8ee485b07465b6e3890d9f038d06 docs/adr=c30338aff51c58da08d6f5881c54124341ab6859 (63 files, no ADR-064)
+candidate 5c505a413de867d485a53ad8d66da5bd097cb9c2 root=5410763bd0b46dab426bc28cceed0862cefd1d25
+  arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 scripts=4d762df6ae3962243160d09f873dfe27d8a3ca35 docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89 (64 files, has ADR-064) docs/coordination=72be84eb5f9608aa26e8eeeef00690382fffeed9
+d03f4b02d8dc68efe589f5f86d23d4f84091a235 root=22121b00ed3ad173716c789ac7ab2dfbba47abb5 (== PR30 pinned tree)
+  arion=906776843295 tests=6108f81647cb scripts=9190c15e729e docs/adr=cf80a27ba998 (12-char prefixes verified; full arion/tests/scripts match PR30 pinned)
+PR30 pinned 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b root=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+PR30 live head 15a3dd0f2ea6c25288635bbdee08b47f3f089f09 root=f0da028cf6c80df7e1f9551c6fbfef66a49efd00 arion=906776843295 tests=6108f81647cb (== pinned for arion/tests)
+PR31 pinned 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+PR31 live head 55c9f768afa31696134d4c76a9c83fdce5cc943a root=679a60d8b6ff9cc2fb1ae377d823d900d530f4bf arion=94be44c96c6d tests=35ca9e438af9 scripts=7dc078d418db docs/adr=cf80a27ba998 (differs from PR30 in 11 arion/tests files; six-area blobs == PR30)
+PR54 pinned 95bc87f5306503b8d23c8308b84f242378b72202
+PR54 live head 3f4c711377d9baafd85168ccdae8bb055b924346 root=54a724c9e5cefb09c07073f3a7453c33d3816b6b arion=b1569cc455de tests=397ef8bc60d8 docs/adr=c30338aff51c (== main, NO ADR-064)
+A3 PR60 8f1879fba37b85b909993ef9e2c86afc38d10ffd root=4abb889e54e9100ac3c71fd8b2afa9545545bc3c arion=09127767ec54 tests=a424b17bb701 docs/adr=c30338aff51c
+
+=== Six semantic-conflict blobs (Fresh-10 PR #68, Agent 26 spot-verified 2/6) ===
+arion/state/models.py: candidate=5110bc5d95757af752ce027821e19a72cd72c243 PR30=3527cb8d6daefd6771195dcd78e40d07d5a89b3d PR31p=73e853e2dfc97841f09fb2f9aa12f188e208540d PR54p=522467fab9246d06e26b63802193f272fc5e5f7a main=a7866a9c25774fc36edb036ad66c10954f1318c8 => NEITHER (Agent 6 port: StepOutcome + DENIED/UNVERIFIABLE/IN_DOUBT/NOT_RUN)
+arion/capabilities/write.py: candidate=272913c9e4806cef2ae4f2130cfef4423d87c3a3 PR30=02af27f4c7283fb5b02820a4992669e0341293a8 PR31p=25b9f72e57c7d9713dd488bb4acd5a078daeef8e(=main) PR54p=02af27f4c7283fb5b02820a4992669e0341293a8 => NEITHER (PR30 + trusted_verification=("write_verified",))
+arion/capabilities/append.py: candidate=019cfa37312a333643874f5ab50ef00748845b06 PR30=37b42490e9f1bd57e3771abca417bf000dc642a8 PR31p=98b8cfe80840590171904c138d422a19acb92e4b(=main) PR54p=37b42490e9f1bd57e3771abca417bf000dc642a8 => NEITHER (PR30 + trusted_verification=("append_verified",))
+arion/capabilities/http.py: candidate=0845090736a89cd862e452c6a7eec1bf39f22529 PR30=3ce251872a10cb62393c7883c4147fd7754c4df2 PR31p=18f15e41b85c6bc954c66a673c081f239e21c2ec PR54p=3ce251872a10cb62393c7883c4147fd7754c4df2 main=6702f7c194a30252d0dc60a3189b2a4c31acce9e => NEITHER (PR30 + requested_url_fingerprint)
+arion/memory/reflector.py: candidate=e519ea4d7dd01d8f33a68b279365fe06f75bd015 PR30=8f7664ff52bebf2d394aa9010cad93375ba0847c PR31p=6ff32a6c2c90928da2931de6f4bd9c308d54c50d PR54p=4d8de6b6805260b2c4310a9cb9b980129164ab4e main=880c14d5620c287b3b18423c673169dc49161e0f => NEITHER (promotion_verdict import; PR30 imports NON_EXECUTION_FAILURE_CATEGORIES)
+arion/observability/events.py: candidate=b62321073d25c240873a7f4e30314357644fd2c7 PR30=b7040118946b29036da46e2413ffd2f538061d1f PR31p=d560bceaf03e392113462ed2469f29af9e09dc62 PR54p=f2587c161abd6b2bed158c4bd9e953261426ffd3 main=749dc7509d2f514c1fb9d6369b8b968caa7b6355 => NEITHER (belief.retired; goal.work_skipped reorder)
+Agent 26 independent verification (gh api git/trees drill): candidate models.py=5110bc5d... PR30=3527cb8d... PR31p=73e853e2... MATCH Fresh-10; candidate write.py=272913c9... PR30=02af27f4... PR31p=25b9f72e... MATCH Fresh-10. Remaining 4 blobs accepted as Fresh-10 reported (NOT independently re-drilled due to API timeout; see report §5).
+
+=== PR30 x PR31 conflict matrix (Agent 1 PR #63 + Fresh-10 PR #68 re-derivation, AGREE) ===
+Both-changed vs merge-base 8e490eff: 20 | Conflicted: 11 | Auto-merged: 9 | ort regions: 29 | recursive regions: 30 (Agent 1 only, NOT RUN by Fresh-10)
+Conflicted files: arion/cognition/deriver.py, arion/cognition/progress.py, arion/memory/guidance.py, arion/memory/lifecycle.py, arion/memory/reflector.py, arion/orchestration/engine.py, scripts/audit_issue18_controls.py, scripts/audit_issue18_repro.py, tests/test_issue18_audit_regressions.py, tests/test_replanning.py, tests/test_step_skipped.py
+Full-tree shared (Fresh-10): 369 of 458/418 (different definition from "20 both-changed"; do not mix)
+
+=== Open PRs (48) at snapshot ===
+16,25,27,28,29,30,31,33,34,35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,62,63,65,66,67,68,69,70,71,72,73,74,75,76
+Key heads: PR30=15a3dd0f2ea6 (dirty) PR31=55c9f768afa3 (dirty) PR54=3f4c711377d9 (dirty) PR62=5c505a413de8 (clean) PR63=15a3dd0f2ea6 (dirty, same branch as PR30) PR68(Fresh-10)=bc1fc0393b5d
+Duplicate head-branch pairs: 37d122c8(#31/#51), 39a8d010(#28/#47), 774aeba4(#34/#53), 8f8b0796(#36/#55), 9ec54f5d(#29/#56), 851b650e(#30/#63)
+
+=== ADR map ===
+main: 63 ADRs (001-063, no 064) | candidate/PR30/PR31-head: 64 (adds ADR-064-in-doubt-mutation-fencing.md) | PR54-head: 63 (== main, ADR-064 DROPPED)
+Parked lanes (Issue #78): Agents 7,8,9,12,20 (identity/maintenance/self-improvement/collaboration/learning-benchmark) — no new ADR expected; ADR-065..073 remain proposed/draft on parked branches only.
+
+=== Fresh findings mapped to conflict areas (Issue #78 §2, reported — not re-run by Agent 26) ===
+Fresh-03 PR74 (22/38 fail): approval binding, stale approvals, redirect secret persistence -> arion/state/approvals.py, orchestration/authz.py, capabilities/http.py
+Fresh-08 PR71 (14 fail/5 pass): provenance, fail-open revalidation, superseded beliefs, failed-episode guidance -> memory/reflector.py, cognition/state.py, cognition/strategy.py, memory/retrieval.py
+Fresh-11 PR69 (4/13 fail): retry_safe bare read vs declaration-aware replay -> orchestration/engine.py, capabilities/registry.py
+Fresh-04 PR70 (7/32 fail): required/optional demotion, replan minting -> state/models.py, orchestration/engine.py
+Fresh-12 PR67 (6/10 fail): operator state, cancellation, TTL -> interfaces/cli, state/approvals.py
+Fresh-06 PR65 / Fresh-07 PR75: subprocess attestation, env dependence -> tests/, scripts/audit_issue18_repro.py
+Fresh-02 PR72: 59 gates (50 pass, 4 strict xfail, 1 fail, 1 stale, 3 not-run) -> gate manifest
+Fresh-01 PR73: 5 full-suite passes + 1 unexplained concurrency failure (unresolved flake)
+Fresh-10 PR68: six semantic blobs NEITHER side (see above)
+Fresh-05 PR66: O_APPEND != whole-operation atomicity; no fsync evidence
+Fresh-09 PR76: 143/210 claim lines unpinned (report-only lane)
+
+=== Commands (read-only, sandbox) ===
+gh api repos/.../issues/78 ; gh api repos/.../issues/62/comments ; gh api repos/.../issues/63/comments
+git ls-remote origin candidate/reliability-2026-12-05 -> 5c505a413de867d485a53ad8d66da5bd097cb9c2 (exit 0)
+gh api repos/.../compare/77dad38...5c505a4 -> ahead_by=61 behind_by=0
+gh api repos/.../compare/d03f4b02...5c505a4 -> ahead_by=13 behind_by=0
+gh api repos/.../branches?per_page=100 -> 62 ; pulls?state=open&per_page=100 -> 48 ; actions/runs -> total_count=0
+gh api repos/.../commits/<sha> + git/trees drill for subtree OIDs (Agent 26, 2026-12-06T09:55Z)
+pytest: NOT RUN (no pytest in sandbox Python 3.11.2; 0 Actions runs)
