@@ -7,7 +7,29 @@ CPython 3.11.2
 git 2.39.5
 gh 2.23.0
 pytest 9.2.0 (isolated venv /tmp/arion-venv, installed from pypi)
-SQLite (system) 3.40.1
+
+## Canonical validation ref (designated by coordinator, Issue #61 / #77)
+branch: candidate/reliability-2026-12-05
+SHA:    5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree:   5410763bd0b46dab426bc28cceed0862cefd1d25
+arion/: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests/: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+Byte-identical to PR #62 live head 5c505a41 (git diff empty).
+Isolated export: /tmp/arion-audit/canonical (git archive 5c505a41).
+
+## Import attestation (canonical export)
+$ python -c "import arion; print(arion.__file__)"
+arion.__file__ = /tmp/arion-audit/canonical/arion/__init__.py
+sys.executable = /tmp/arion-venv/bin/python
+
+## Lineage (GitHub compare API, authoritative; local clone is shallow at 77dad38)
+compare main...candidate/reliability-2026-12-05   -> ahead_by 61, behind_by 0, total_commits 61
+compare d03f4b02...candidate/reliability-2026-12-05 -> ahead_by 13, behind_by 0
+compare e0905fd...candidate/reliability-2026-12-05  -> ahead_by 9, behind_by 0
+NOTE: `git rev-list --count main..C` in the local sandbox returns 159 because the local
+clone is shallow (`.git/shallow` = 77dad38). GitHub compare uses full history and reports
+61. The coordinator's 61/0/13/9 figures are the GitHub-compare values and are confirmed.
+Production diff e0905fd..C -- arion/ is empty (no production change in the last increment).
 
 ## Audited artifact
 docs/ci/gate-manifest.json @ Agent 27 branch arena/d5a28be7-arion
@@ -15,39 +37,44 @@ docs/ci/gate-manifest.json @ Agent 27 branch arena/d5a28be7-arion
   snapshot: gate-manifest-snapshot.json
   schema_version 1.0, generated 2026-12-05, 59 gates, all required_for_release=true
 
-## Refs used (all fetched from origin, archived read-only to /tmp/arion-audit)
-main                 77dad38ed05e4992a471f86c205a626e96ab81a0
-pr62-measured        8959ba233e3599e70ecf3f85a27967a2dc8a36ce  (manifest's declared PR#62 ref)
-pr62-live            5c505a413de867d485a53ad8d66da5bd097cb9c2  (live PR#62 head)
-pr38                 d635a517c8ec38233027859b257fa7b59c26a0f7  (Agent 27)
-pr58                 fbf115d370623fc09ac2c46aca1e717d31836528  (Agent 19 live; manifest source_sha cdfd4985)
-pr57                 df20a7a469ed34bc3439b8470cd8d8a77a689f14  (Agent 22 live; manifest source_sha 7fdb1b95)
-pr59                 16a0095597e82d124e0eb44505342269396c5737  (Agent 29 live; manifest source_sha 85f2eda4)
-pr52                 b9d75ad1e551e74bdbb12b0cc0c15d74fc717022  (Agent 30 live; manifest source_sha caf85af9)
+## Refs used (fetched from origin, archived read-only to /tmp/arion-audit)
+canonical    5c505a413de867d485a53ad8d66da5bd097cb9c2  (candidate/reliability-2026-12-05)
+pr62-live    5c505a413de867d485a53ad8d66da5bd097cb9c2  (same tree)
+pr38         d635a517c8ec38233027859b257fa7b59c26a0f7  (Agent 27)
+pr58         fbf115d370623fc09ac2c46aca1e717d31836528  (Agent 19 live; manifest source_sha cdfd4985)
+pr57         df20a7a469ed34bc3439b8470cd8d8a77a689f14  (Agent 22 live; manifest source_sha 7fdb1b95)
+pr59         16a0095597e82d124e0eb44505342269396c5737  (Agent 29 live; manifest source_sha 85f2eda4)
+pr52         b9d75ad1e551e74bdbb12b0cc0c15d74fc717022  (Agent 30 live; manifest source_sha caf85af9)
+main         77dad38ed05e4992a471f86c205a626e96ab81a0
 
 ## Commands and results
 
 ### Default-collection inventory (pytest --collect-only, testpaths=["tests"])
-python -m pytest --collect-only -q   (via collection plugin printing session.items)
-  pr62-measured: 2790 collected
-  pr62-live:     2797 collected
-  pr38:          2102 collected
-  pr58:          2161 collected
-  pr57:          2211 collected
-  pr59:          3226 collected
-  pr52:          2077 collected
-  main:          2077 collected
+  canonical: 2797 collected
+  pr38:      2102 collected
+  pr58:      2161 collected
+  pr57:      2211 collected
+  pr59:      3226 collected
+  pr52:      2077 collected
+  main:      2077 collected
 
-### 40 present_on_pr62 gates
-  pr62-measured: 40 passed, exit 0
-  pr62-live:     40 passed, exit 0
-  (all 40 manifest node IDs collected at BOTH refs; no drift)
+### 40 present_on_pr62 gates — CANONICAL SHA 5c505a41
+  pytest -q --junitxml=junit-canonical-40.xml <40 node IDs>
+  -> 40 passed, exit 0
+
+### Full suite — CANONICAL SHA 5c505a41 (non-canonical release baseline; local only)
+  pytest -ra -p no:cacheprovider --junitxml=junit-canonical-full.xml
+  -> 2794 passed, 3 skipped, 0 xfailed, 0 failed, exit 0 (213.51s)
+  skips:
+    tests/smoke/test_live_provider.py::test_live_provider_full_path  (manifest sole_release_allowed_skip)
+    tests/test_capabilities.py::test_escape_via_symlink_blocked       (manifest forbidden pattern)
+    tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] (forbidden *'[NOTSET]*')
 
 ### 2 present_on_pr38 gates (tests/test_ci_reproducibility_contract.py)
-  2 passed, exit 0
+  -> 2 passed, exit 0
 
 ### 6 pending_port_from_pr57 gates (tests/test_agent22_http_verification_authority.py)
-  2 passed, 4 xfailed (strict=True), exit 0
+  -> 2 passed, 4 xfailed (strict=True), exit 0
   xfail: test_m01b..., test_m11b..., test_m12a..., test_m12b...
 
 ### 4 pending_port_from_pr59 gates (tests/harness/*)
@@ -57,6 +84,7 @@ python -m pytest --collect-only -q   (via collection plugin printing session.ite
   test_issue18_gate_reports_probe_errors_explicitly  MISSING at live head 16a00955
       -> exists at manifest source_sha 85f2eda4
       -> renamed at live head to test_issue18_gate_does_not_absorb_probe_errors_via_decorator
+      -> running it: exit 4 (not found)
 
 ### 4 pending_port_from_pr58 gates (docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py)
   NOT in default collection (file is outside testpaths=["tests"])
@@ -66,19 +94,12 @@ python -m pytest --collect-only -q   (via collection plugin printing session.ite
 ### 3 null-node-ID gates
   A19-F07B-RESOURCE-APPROVAL, A30-GOAL-ACCEPTANCE, A30-ISSUE45-PROBES -> NOT RUN
 
-### Full-suite baseline (non-canonical)
-  pr62-live: python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
-             2794 passed, 3 skipped, 0 xfailed, 0 failed
-             skips: tests/smoke/test_live_provider.py::test_live_provider_full_path (manifest sole_release_allowed_skip)
-                    tests/test_capabilities.py::test_escape_via_symlink_blocked (manifest forbidden pattern)
-                    tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] (manifest forbidden pattern *'[NOTSET]*')
-
-### Empty-parameter-set check
+## Empty-parameter-set check
   '[NOTSET]' is the real empty-parameter-set skip (covered by manifest forbidden pattern *'[NOTSET]*').
   The many '[]' node IDs (e.g. test_invalid_weights_rejected[]) are empty-STRING parameter ids
   (parametrize value ""), they PASS; they are not empty parameter sets. No manifest gap.
 
-### CI enforcement path (docs/ci/ci.yml @ pr38)
+## CI enforcement path (docs/ci/ci.yml @ pr38)
   Full suite: python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
   Manifest enforced against pytest-full.xml via scripts/ci_check_junit_gates.py --gate-manifest.
   => docs/-path gates (A19) are NOT in pytest-full.xml (testpaths=["tests"]) => reported missing

@@ -1,4 +1,4 @@
-# Fresh-02 — Independent release-gate manifest audit
+# Fresh-02 — Independent release-gate manifest audit (canonical SHA `5c505a41`)
 
 **Fresh-Agent ID:** Fresh-02 (registered by Issue #77 §2 → PR #72)
 **Date:** 2026-12-06
@@ -6,21 +6,24 @@
 **Coordination:** Agent 2 (release-gate traceability), Agent 27 (CI maintainer-action owner)
 **Production edits:** none. **Manifest/CI edits:** none. **Merges:** none.
 
-> **Status of the canonical ref:** Agent 1 has **not** published a canonical remote branch or
-> immutable SHA. Every result below is therefore labelled **baseline / interim / non-canonical**
-> and pinned to the exact ref actually inspected. Nothing here is GitHub Actions CI.
+> **Canonical ref:** `candidate/reliability-2026-12-05` @
+> **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** (designated in the Issue #61 / #77
+> coordinator updates, 2026-12-06). All candidate-specific results below are pinned to this
+> exact SHA. This is a **validation baseline, not a release approval**; release remains
+> **HOLD / NOT READY**. Nothing here is GitHub Actions CI.
 
 ## 1. Source snapshot
 
 | Item | Value |
 |---|---|
 | Report branch | `arena/d0367177-arion` |
-| Report commit | `f2eae97ab4fda2fde5f9154d980727588ecf1b24` (content commit; the PR head is the SHA-pin commit that follows it) |
+| Report commit | `871ef3d35ca3c567e3b1c14c1dabb643a39da036` (content commit; the PR head is the SHA-pin commit that follows it) |
+| **Canonical branch** | `candidate/reliability-2026-12-05` |
+| **Canonical SHA** | **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** |
+| Canonical tree / `arion/` / `tests/` | `5410763bd0b46dab426bc28cceed0862cefd1d25` / `ad5e617d0d3b5fc1e2b21d57a96d52a850f80709` / `bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335` |
 | Audited artifact | `docs/ci/gate-manifest.json` on Agent 27's `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7` |
 | Manifest snapshot | `docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/gate-manifest-snapshot.json` |
 | `main` | `77dad38ed05e4992a471f86c205a626e96ab81a0` |
-| PR #62 manifest ref | `8959ba233e3599e70ecf3f85a27967a2dc8a36ce` |
-| PR #62 live head | `5c505a413de867d485a53ad8d66da5bd097cb9c2` |
 | PR #38 live head | `d635a517c8ec38233027859b257fa7b59c26a0f7` |
 | PR #58 live head | `fbf115d370623fc09ac2c46aca1e717d31836528` (manifest `source_sha cdfd4985`) |
 | PR #57 live head | `df20a7a469ed34bc3439b8470cd8d8a77a689f14` (manifest `source_sha 7fdb1b95`) |
@@ -28,27 +31,44 @@
 | PR #52 live head | `b9d75ad1e551e74bdbb12b0cc0c15d74fc717022` (manifest `source_sha caf85af9`) |
 | Environment | CPython 3.11.2, git 2.39.5, gh 2.23.0, pytest 9.2.0 (isolated venv), Linux sandbox |
 
+### Lineage verification (independently reproduced)
+GitHub compare API (authoritative; the local sandbox clone is shallow at `77dad38`):
+
+| Compare | ahead_by | behind_by |
+|---|---:|---:|
+| `main...candidate/reliability-2026-12-05` | **61** | 0 |
+| `d03f4b02...candidate/reliability-2026-12-05` | **13** | 0 |
+| `e0905fd...candidate/reliability-2026-12-05` | **9** | 0 |
+
+These match the coordinator's figures. (A local `git rev-list --count main..C` returns 159 only
+because `.git/shallow` truncates history at `77dad38`; GitHub compare uses full history.)
+`git diff e0905fd..C -- arion/` is **empty** — no production change in the last increment.
+The canonical tree is **byte-identical** to the PR #62 live head `5c505a41`.
+
 ### Files / paths inspected
 - `docs/ci/gate-manifest.json`, `docs/ci/ci.yml`, `scripts/ci_check_junit_gates.py`,
-  `scripts/ci_run_focused_suites.py` (all at PR #38 head `d635a517`).
-- Test inventories collected from `main`, PR #62 (`8959ba23`, `5c505a41`), PR #38, #58, #57,
-  #59, #52.
-- Issue #77 (registry + assignments), Issue #61 (acceptance gates), Issue #45 (gate list).
+  `scripts/ci_run_focused_suites.py` (at PR #38 head `d635a517`).
+- Test inventories collected from the canonical export and from PR #38, #58, #57, #59, #52, plus `main`.
+- Issue #77 (registry + assignments + coordinator update), Issue #61 (canonical designation),
+  Issue #45 (gate list).
 
 ### Overlap boundary
 Agent 2 owns release-gate traceability and Agent 27 owns the CI manifest/implementation. This
 report is a **read-only independent audit**. I did not edit `docs/ci/gate-manifest.json`,
 `docs/ci/ci.yml`, `scripts/ci_*.py`, any shared gate file, or another agent's report. The
-row-by-row matrix and evidence are under my own `fresh-agent-02` namespace.
+matrix and evidence are under my own `fresh-agent-02` namespace.
 
 ## 2. Method
 
-1. Fetched the live refs and archived each tree read-only to `/tmp/arion-audit`.
+1. Fetched the canonical branch and the sibling refs; archived each tree read-only to
+   `/tmp/arion-audit` and attested `arion.__file__` in the canonical export
+   (`/tmp/arion-audit/canonical/arion/__init__.py`).
 2. Collected the real pytest inventory at each ref with a collection plugin
    (`pytest --collect-only`, `testpaths=["tests"]`), recording exact node IDs.
 3. Executed every manifest gate that has a node ID, at the ref its `status`/`source_sha` points
-   to, capturing per-node JUnit status.
-4. Ran the full suite at the PR #62 live head as a non-canonical baseline.
+   to, capturing per-node JUnit status. The 40 `present_on_pr62` gates were executed at the
+   **canonical SHA**.
+4. Ran the full suite at the canonical SHA as a validation baseline.
 5. Compared the manifest's declared `reference_heads`/`source_sha` values against live refs.
 
 Reproducible script: `docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/generate_audit_matrix.py`.
@@ -65,7 +85,7 @@ outcome, reproducer, CI job, note) is at:
 
 | Outcome | Count | Gates |
 |---|---:|---|
-| passed | 50 | 40 `present_on_pr62` + 2 `present_on_pr38` + 2 A22 + 2 A29 + 4 A19 |
+| passed | 50 | 40 canonical (`present_on_pr62`) + 2 `present_on_pr38` + 2 A22 + 2 A29 + 4 A19 |
 | xfail (strict) | 4 | `A22-M01B-HTTP200`, `A22-M11B-SCHEMA-NON-LIST`, `A22-M12A-NO-OVERRIDE`, `A22-M12B-NO-WIDEN-5XX` |
 | failed | 1 | `A29-SG-F10-CHILD-ATTEST` |
 | missing (stale node ID) | 1 | `A29-SG-ISSUE18-ERRORS` |
@@ -133,9 +153,9 @@ docs path to the full-suite invocation / manifest enforcement input.
 ### F-02-06 — Manifest `reference_heads` are 6/7 stale — `CONFIRMED`
 Only `main` matches live. `pr30_base_proposal`, `pr62_canonical_candidate_measured`,
 `pr58_agent19`, `pr57_agent22`, `pr59_agent29`, `pr52_agent30` all point at older SHAs than the
-live PR heads. Also, the key `pr62_canonical_candidate_measured` is misleading: **no
-`candidate/reliability-2026-12-05` branch exists**, so `8959ba23` is a PR head, not a designated
-canonical SHA. **Recommended:** rename the key and re-pin after Agent 1's designation.
+live PR heads. Also, the key `pr62_canonical_candidate_measured` is now **misleading**: the
+canonical ref is `candidate/reliability-2026-12-05` @ `5c505a41`, not the PR #62 head key name.
+**Recommended:** rename the key to `canonical_validation_ref` and re-pin to `5c505a41`.
 
 ### F-02-07 — Empty-parameter-set accounting — `CONFIRMED` (no manifest gap, with a clarification)
 The real empty-parameter-set skip is
@@ -146,25 +166,27 @@ covered by the manifest's `forbidden_release_patterns` (`*[NOTSET]*`). The many 
 No additional `[]` forbidden pattern is needed, but the distinction should be recorded so the
 `[]` IDs are not mistaken for empty parameter sets.
 
-### F-02-08 — Positive control: the 40 `present_on_pr62` gates are real and passing — `CONFIRMED`
-All 40 manifest node IDs are collected and **pass** at both the manifest's declared ref
-`8959ba23` and the live PR #62 head `5c505a41` (40 passed, exit 0 at each). This is a genuine
-positive control for the manifest's core.
+### F-02-08 — Positive control: the 40 canonical gates are real and passing — `CONFIRMED`
+All 40 manifest node IDs are collected and **pass** at the canonical SHA `5c505a41`
+(40 passed, exit 0), with the child import attested as
+`/tmp/arion-audit/canonical/arion/__init__.py`. This is a genuine positive control for the
+manifest's core.
 
-### F-02-09 — Non-canonical full-suite baseline — `CONFIRMED` (baseline only)
-At PR #62 live head `5c505a41`: `2794 passed, 3 skipped, 0 xfailed, 0 failed`. The 3 skips are
-exactly the manifest's `sole_release_allowed_skip` (`test_live_provider_full_path`) and its two
-`forbidden_release_patterns` (`test_escape_via_symlink_blocked`, `[NOTSET]`). This is a **local
-baseline, not CI**, and the ref is **not** the canonical SHA.
+### F-02-09 — Canonical full-suite baseline — `CONFIRMED` (baseline only)
+At the canonical SHA `5c505a41`: `2794 passed, 3 skipped, 0 xfailed, 0 failed`, exit 0
+(213.51 s). The 3 skips are exactly the manifest's `sole_release_allowed_skip`
+(`test_live_provider_full_path`) and its two `forbidden_release_patterns`
+(`test_escape_via_symlink_blocked`, `[NOTSET]`). This is a **local baseline, not CI**, and does
+not by itself establish reliability.
 
 ## 5. Requirement coverage vs the named gates (Issues #45 / #61)
 
 | Named requirement | Manifest coverage | Audit result |
 |---|---|---|
-| F05–F12 (issue-18) | `F01`–`F12` (12) | all collected; all pass on PR #62 |
-| G01/G04, G03/G06 | `R3-G01`..`R3-G06` | all pass on PR #62 |
-| C03/C07/C08/C09 | `R21-C03`, `R21-C07`×4, `R21-C08`, `R21-C09` | all pass on PR #62 |
-| C11-poisoned | `R21-C11-poisoned-belief` (+ `R22-C11-poisoned-prefer`) | pass on PR #62 |
+| F05–F12 (issue-18) | `F01`–`F12` (12) | all collected; all pass at canonical SHA |
+| G01/G04, G03/G06 | `R3-G01`..`R3-G06` | all pass at canonical SHA |
+| C03/C07/C08/C09 | `R21-C03`, `R21-C07`×4, `R21-C08`, `R21-C09` | all pass at canonical SHA |
+| C11-poisoned | `R21-C11-poisoned-belief` (+ `R22-C11-poisoned-prefer`) | pass at canonical SHA |
 | F07b resource-set approval | `A19-F07B-RESOURCE-APPROVAL` | **null node ID — NOT RUN** |
 | Agent 22 verification cases | 6 `A22-*` | 2 pass, **4 strict xfail** on PR #57 |
 | Agent 29 child-import control | `A29-SG-F10-CHILD-ATTEST` + 3 others | **1 fail**, 1 stale/missing, 2 pass |
@@ -177,10 +199,10 @@ No named requirement is wholly absent from the manifest; the gaps are **unauthor
 
 ## 6. Positive and negative controls
 
-- **Positive control:** 40/40 `present_on_pr62` gates collected and passing at two refs; 2/2
-  `present_on_pr38` passing; A19 file's 10 cases passing when targeted explicitly.
-- **Negative controls:** the 4 strict-xfail A22 gates (fail-closed reproducers), the failing
-  A29 child-attestation reproducer, the not-found A29 node ID (exit 4), and the 3 null IDs.
+- **Positive control:** 40/40 canonical gates collected and passing; 2/2 `present_on_pr38`
+  passing; A19 file's 10 cases passing when targeted explicitly.
+- **Negative controls:** the 4 strict-xfail A22 gates, the failing A29 child-attestation
+  reproducer, the not-found A29 node ID (exit 4), and the 3 null IDs.
 - **Empty-set control:** `[NOTSET]` skip is caught by the manifest's forbidden pattern; `[]`
   IDs verified to be passing empty-string params, not empty sets.
 
@@ -188,32 +210,32 @@ No named requirement is wholly absent from the manifest; the gaps are **unauthor
 
 | Ref | Command | Result | Exit |
 |---|---|---|---:|
-| pr62-measured | `pytest --collect-only` | 2790 collected | 0 |
-| pr62-live | `pytest --collect-only` | 2797 collected | 0 |
-| pr62-measured | `pytest <40 manifest node IDs>` | 40 passed | 0 |
-| pr62-live | `pytest <40 manifest node IDs>` | 40 passed | 0 |
+| canonical | `python -c "import arion; ..."` | `arion.__file__ = /tmp/arion-audit/canonical/arion/__init__.py` | 0 |
+| canonical | `pytest --collect-only` | 2797 collected | 0 |
+| canonical | `pytest <40 manifest node IDs> --junitxml=...` | 40 passed | 0 |
+| canonical | `pytest -ra --junitxml=junit-canonical-full.xml` | 2794 passed, 3 skipped, 0 xfailed, 0 failed | 0 |
 | pr38 | `pytest <2 node IDs>` | 2 passed | 0 |
 | pr57 | `pytest <6 node IDs>` | 2 passed, 4 xfailed | 0 |
 | pr59 | `pytest <3 valid node IDs>` | 2 passed, 1 failed | 1 |
 | pr59 | `pytest <stale node ID>` | not found | 4 |
 | pr58 | `pytest docs/.../test_agent19_autonomy_exclusion.py` | 10 passed | 0 |
-| pr62-live | `pytest -ra --junitxml=pytest-full.xml` | 2794 passed, 3 skipped, 0 xfailed, 0 failed | 0 |
 
 All runs: CPython 3.11.2, pytest 9.2.0, Linux sandbox. **None is GitHub Actions CI.**
 
 ## 8. Limitations and blockers
 
-1. **Blocker — no canonical SHA.** Agent 1 has not published the canonical remote branch /
-   immutable SHA. This audit is a baseline/interim audit of the manifest proposal and the
-   currently available refs; it is **not** a canonical-candidate verdict.
+1. **Blocker — no GitHub Actions run.** `.github/workflows/ci.yml` is absent and the canonical
+   commit has no reported status checks. All results here are local evidence on the exact SHA;
+   they are not CI and do not lift the HOLD.
 2. The manifest's own `reference_heads`/`source_sha` values are stale (F-02-06), so "pending"
    gates were audited at live PR heads, not at the manifest's pinned SHAs. Both are recorded.
 3. A30's two gates could not be executed (null node IDs; standalone scripts). I did not convert
    them or invent node IDs.
 4. The A19 gates were executed by targeting the docs file explicitly; the default full-suite
    collection does not include them (F-02-05).
-5. Issue #77 reports `comments: 0`; the "12 individual assignment comments" are not visible via
-   the API. I used the assignment text in the Issue #77 body §4. Recorded rather than guessed.
+5. The release gate's strictness (empty sets, forbidden skips, fail-on-xfail, wrong-tree
+   children) is only as good as the manifest's node-ID accuracy; F-02-02 and F-02-05 are concrete
+   ways a gate can be silently missing.
 
 ## 9. Confirmation
 
@@ -221,5 +243,5 @@ I have not modified production code (`arion/**`), shared tests, `conftest.py`, s
 modules, CI workflows, `.github/**`, ADRs, the gate manifest, or another agent's files. My only
 writes are this report and the evidence under
 `docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/` on my own session
-branch `arena/d0367177-arion`. I have not merged, force-pushed, deployed, released, or created a
-candidate branch.
+branch `arena/d0367177-arion`. I have not merged, force-pushed, deployed, released, or moved the
+pinned canonical ref.
