@@ -103,7 +103,7 @@ AC-1…AC-16 in report §6, each tied to the exact node ID(s) that decide it, so
 | COMMENT review, Fresh-12 | PR #67 (head `c7ab16d08cca`, moved from `6a82a29314`; report blob **changed** `a66a822514e5` → `84591be33400`, adding §11) | review **6210137329**, state `COMMENTED`, submitted 2026-12-06T10:42:00Z, anchored to `c7ab16d08ccaeef968ca2bc0b5ebe65812567904` — https://github.com/yashmitvats1-hash/Arion/pull/67#pullrequestreview-6210137329 |
 | Issue comment attempt | issue #78 | **403**, recorded verbatim in §6 |
 
-*Note on the commit SHA placeholder:* a file cannot contain the hash of the commit that adds it. Round 4 solved this by amending, which rewrote a published commit; that is not repeated. `__COMMIT_SHA__` is replaced in a **follow-up commit on the same branch** (no amend, no force-push), so the round-5 evidence commit stays immutable and the registry then names it exactly.
+*Note on the commit SHA placeholder:* a file cannot contain the hash of the commit that adds it. Round 4 solved this by amending, which rewrote a published commit; that is not repeated. The placeholder in the table above was replaced in the **single follow-up commit immediately after `47cbbdfc76f7cd022a029a25ec78fc2987ad1e1f` on this branch** (no amend, no force-push), so the round-5 evidence commit stays immutable and this registry then names it exactly. No literal placeholder token remains anywhere in this file.
 
 ## 8. Addendum, recorded after the evidence commit (heads moved; the frozen ref did not)
 
