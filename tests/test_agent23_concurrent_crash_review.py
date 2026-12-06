@@ -254,8 +254,18 @@ def test_c08_required_inflight_step_is_not_promoted_to_task_success(
             assert task.steps[1].attempts == 1  # interrupted attempt refunded
             task_events = engine.storage.list_events(task.id)
             assert any(event.kind == "verification.passed" for event in task_events)
-            recovered = [event for event in task_events if event.kind == "step.recovered"]
-            assert any(event.detail.get("decision") == "retry" for event in recovered)
+            retry_events = [
+                event for event in task_events
+                if event.task_id == task.id
+                and event.step_id == f"step_{task.steps[1].index}"
+                and (
+                    (event.kind == "step.recovered"
+                     and event.detail.get("decision") == "retry")
+                    or (event.kind == "task.recovered"
+                        and event.detail.get("reason") == "interrupted_in_flight_step")
+                )
+            ]
+            assert retry_events
             if task.status is TaskStatus.COMPLETED:
                 assert all(step.status is StepStatus.SUCCEEDED for step in task.steps)
         else:
