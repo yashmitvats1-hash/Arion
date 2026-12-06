@@ -183,8 +183,12 @@ def _observe(engine, task):
         else {
             "outcome": episode.outcome,
             "plan_summary_statuses": [p.get("status") for p in episode.plan_summary],
+            "plan_summary_optional": [p.get("optional") for p in episode.plan_summary],
             "verification_passed": list(episode.verification.get("passed", [])),
             "verification_failed": list(episode.verification.get("failed", [])),
+            "verification_required": list(episode.verification.get("required", [])),
+            "verification_optional": list(episode.verification.get("optional", [])),
+            "verification_achieved": episode.verification.get("achieved"),
             "failures": [f.get("step") for f in episode.failures],
             "authz_denials": episode.authorization.get("denials", [])
             if isinstance(episode.authorization, dict)
@@ -446,6 +450,10 @@ OUTCOME_CASES = [
     ("C13-all-optional", READ_MISS, {"optional": True}, None, None, "all-optional"),
     ("C14-alt-spelling-required-false", READ_MISS, {"required": False}, None, None, "norm-E2-opt"),
     ("C15-conflict-failure", READ_MISS, {"required": True, "optional": True}, None, None, "review"),
+    # Round 5 Phase A: end-to-end form of F04-C1 — a malformed optional value
+    # must never demote required work (author wrote optional='false' = required).
+    ("C16-malformed-optional-endtoend", READ_MISS, {"optional": "false"}, None, None,
+     "norm-E4-endtoend"),
 ]
 
 
@@ -470,6 +478,8 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
         if case_id in ("C13-all-optional", "C15-conflict-failure",
                        "C11-optional-denial", "C12-optional-approval"):
             req_indices = None  # task-level verdict under Agent 3 review
+        elif case_id == "C16-malformed-optional-endtoend":
+            req_indices = (0, 1)  # malformed optional='false' must fail closed to required
         elif optional_case:
             req_indices = (0,)
         else:
@@ -498,6 +508,48 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
                      ep is None or 1 not in set(ep["verification_passed"]),
                      f"episode.verification={ep}")
                 )
+                # I9 (Round 5): the episode's required/optional lists must match
+                # the CONTRACT classification (required=False ≡ optional=True),
+                # not one particular spelling.
+                if ep is not None:
+                    checks.append(
+                        ("I9-episode-lists-match-contract",
+                         ep["verification_required"] == [0]
+                         and ep["verification_optional"] == [1],
+                         f"episode lists required={ep['verification_required']} "
+                         f"optional={ep['verification_optional']}, contract: [0]/[1]")
+                    )
+                # I10: the two completion predicates must agree with the
+                # engine's persisted verdict for the same task.
+                try:
+                    from arion.state.outcomes import evaluate_completion
+                    ver = evaluate_completion(task)
+                    checks.append(
+                        ("I10-completion-predicate-agreement",
+                         bool(ver.achieved) == (obs["task_status"] == "completed"),
+                         f"evaluate_completion.achieved={ver.achieved} vs "
+                         f"engine task={obs['task_status']}")
+                    )
+                except Exception as exc:  # noqa: BLE001 - probe error is a failure
+                    checks.append(("I10-completion-predicate-agreement", False,
+                                   f"probe error: {type(exc).__name__}: {exc}"))
+            if kind == "norm-E4-endtoend":
+                checks.append(
+                    ("E4-malformed-never-demotes",
+                     obs["task_status"] != "completed",
+                     f"task={obs['task_status']} although the author wrote "
+                     f"optional='false' (= required) on a failed step")
+                )
+                ep = obs["episode"]
+                if ep is not None:
+                    checks.append(
+                        ("I9-episode-lists-match-contract",
+                         ep["verification_required"] == [0, 1]
+                         and ep["verification_optional"] == [],
+                         f"episode lists required={ep['verification_required']} "
+                         f"optional={ep['verification_optional']}; malformed values "
+                         f"must fail closed to required")
+                    )
             if kind == "norm-E6":
                 if "denial" in case_id:
                     checks.append(
@@ -673,6 +725,43 @@ def test_f04_M6_run_task_run_goal_agreement(tmp_path):
         assert ok
     finally:
         _close(engine)
+
+
+def test_f04_M7_restart_separated_repetition(tmp_path):
+    """E5 across restarts (Issue #78 §2.4 / coordinator directive item 2):
+    a required failure must reach durable non-success, and a restart-separated
+    run_goal call must not manufacture ANOTHER failed task."""
+    engine, sandbox = _engine(tmp_path, [READ_OK, READ_MISS])
+    try:
+        goal = engine.submit_goal("fresh04 M7 failing goal")
+        g1 = engine.run_goal(goal.id)
+        n1 = sum(1 for t in engine.storage.list_tasks()
+                 if t.status == TaskStatus.FAILED)
+    finally:
+        _close(engine)
+    engine2 = build_engine(
+        db_path=tmp_path / "arion.db", sandbox_root=sandbox,
+        planner=MultiPlanner([READ_OK, READ_MISS]),
+    )
+    try:
+        g2 = engine2.run_goal(goal.id)
+        n2 = sum(1 for t in engine2.storage.list_tasks()
+                 if t.status == TaskStatus.FAILED)
+        obs = {"before_restart": {"goal": g1.status.value, "failed_tasks": n1},
+               "after_restart": {"goal": g2.status.value, "failed_tasks": n2}}
+        checks = [
+            ("E5-restart-no-new-failed-tasks", n2 <= n1,
+             f"failed task counts across restart: {n1} -> {n2}"),
+            ("E5-durable-nonsuccess-after-restart", g2.status.value != "active",
+             f"goal status after restart: {g2.status.value}"),
+        ]
+        failed = [c for c in checks if not c[1]]
+        _record("M7-restart-separated-repetition", "restart+run_goal", obs, checks,
+                "PASS" if not failed else "FAIL",
+                "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+        assert not failed, f"M7: {failed}"
+    finally:
+        _close(engine2)
 
 
 # ------------------------------------------------------------------ reporting
