@@ -22,9 +22,12 @@ Verified status of each category on the pin (see the round-5 report):
 """
 from __future__ import annotations
 
+import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -35,6 +38,109 @@ PY = sys.executable
 
 def _tests() -> list[Path]:
     return sorted(p for p in (REPO / "tests").rglob("test_*.py") if p.is_file())
+
+
+# --------------------------------------------------------------------------- #
+# Behavioural detectors. Round 5 shipped two gates that matched *source tokens*
+# instead of behaviour: the CH-02 gate matched the word "running" inside a dead
+# ``if False else`` branch, and the CH-03 gate matched the word "deadline" which
+# the defective reader really does contain. Both passed on trees that are worse
+# than the pin. Issue #79 item 7. These helpers execute the gate instead of
+# reading it.
+# --------------------------------------------------------------------------- #
+GREEN, RED, HANG, NO_OP = "GREEN", "RED", "HANG", "NO-OP"
+
+
+def _sandbox(tmp_path: Path) -> Path:
+    """A throw-away copy of this tree plus a visible ``sitecustomize`` that puts
+    it at the head of ``sys.path`` in every child process. The installed
+    ``arion`` is then shadowed, so a defect injected here is the one executed."""
+    root = tmp_path / "tree"
+    root.mkdir()
+    for name in ("arion", "tests", "pyproject.toml"):
+        src = REPO / name
+        if src.is_dir():
+            shutil.copytree(src, root / name)
+        elif src.is_file():
+            shutil.copy2(src, root / name)
+    (root / "sitecustomize.py").write_text(
+        "import sys\nsys.path.insert(0, sys.path[0] or '')\n", encoding="utf-8")
+    return root
+
+
+def _gate_outcome(root: Path, nodeid: str, timeout: float) -> str:
+    env = dict(os.environ, PYTHONPATH=str(root), PYTHONDONTWRITEBYTECODE="1")
+    # NOTE: no ``-q`` here. ``addopts`` already carries one, and a second
+    # would make ``-qq``, which suppresses the summary line this must read.
+    try:
+        proc = subprocess.run([PY, "-m", "pytest", nodeid, "-p", "no:cacheprovider",
+                               "--tb=no", "-ra"], cwd=str(root), env=env,
+                              capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return HANG
+    out = proc.stdout + proc.stderr
+
+    def _count(word: str) -> int:
+        m = re.search(rf"(\d+) {word}", out)
+        return int(m.group(1)) if m else 0
+
+    # A skip is NOT a pass. That conflation is the whole subject of this audit.
+    if _count("failed") + _count("error") >= 1:
+        return RED
+    if _count("skipped") >= 1 and _count("passed") == 0:
+        return "SKIP"
+    if _count("passed") >= 1:
+        return GREEN
+    if _count("xfailed") + _count("xpassed") >= 1:
+        return "XFAIL"
+    return NO_OP
+
+
+def _run_gate_against_mutant(label: str, specs: dict, timeout: float = 180.0) -> str:
+    """Mutate a product file in a sandbox, run the gate, and demand RED.
+
+    A gate that stays GREEN against a deliberately broken child is measuring
+    source text, not behaviour."""
+    root = _sandbox(Path(tempfile.mkdtemp()))
+    for nodeid, (rel, old, new) in specs.items():
+        target = root / rel
+        body = target.read_text(encoding="utf-8")
+        assert old in body, f"{label}: anchor missing in {rel}"
+        target.write_text(body.replace(old, new, 1), encoding="utf-8")
+        outcome = _gate_outcome(root, nodeid, timeout)
+    return outcome
+
+
+def _probe_child_read_cases(timeout: float = 6.0) -> dict:
+    """Run a bounded child reader against all three defect shapes from the P1
+    row: dead-before-marker, dead-after-marker, live-silent-child."""
+    script = Path(tempfile.mkdtemp()) / "probe.py"
+    script.write_text(
+        "import json, subprocess, sys, time\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        "from tests.test_lock_fairness_subprocess import _read_json\n"
+        "code = {'dead_before': 'import sys;sys.exit(0)',\n"
+        "        'dead_after': \"import sys;print('M',flush=True);sys.exit(0)\",\n"
+        "        'live_silent': 'import time;time.sleep(300)'}[sys.argv[2]]\n"
+        "p = subprocess.Popen([sys.executable,'-c',code], stdout=subprocess.PIPE,\n"
+        "                     text=True)\n"
+        "try:\n"
+        "    _read_json(p, timeout=2)\n"
+        "    print('RETURNED')\n"
+        "except BaseException as exc:\n"
+        "    print('RAISED', type(exc).__name__)\n"
+        "finally:\n"
+        "    p.kill()\n", encoding="utf-8")
+    env = dict(os.environ, PYTHONPATH=str(REPO))
+    results = {}
+    for case in ("dead_before", "dead_after", "live_silent"):
+        try:
+            proc = subprocess.run([PY, str(script), str(REPO), case], env=env,
+                                  capture_output=True, text=True, timeout=timeout)
+            results[case] = "RETURNED" if "RETURNED" in proc.stdout else proc.stdout.strip()[:40]
+        except subprocess.TimeoutExpired:
+            results[case] = "HANG"
+    return results
 
 
 # --------------------------------------------------------------------------- #
@@ -94,14 +200,19 @@ def test_scheduler_watch_gate_asserts_the_child_actually_started():
     reports ``1 passed``. The gate must prove the child started before its
     "unchanged state" assertion can mean anything.
     """
-    src = (REPO / "tests" / "test_cli_scheduler_watch.py").read_text(encoding="utf-8")
-    body = src.split("def test_watch_follow_is_read_only", 1)[-1].split("\ndef ", 1)[0]
-    proves_startup = any(tok in body for tok in (
-        "returncode", "poll()", "attestation", "started", "running"))
-    assert proves_startup, (
-        "CH-02: test_watch_follow_is_read_only never proves the CLI child "
-        "started (no exit code, no poll, no marker). A child that fails at "
-        "startup mutates nothing and the gate passes. Issue #78 finding 6.")
+    verdict = _run_gate_against_mutant("CH-02", {
+        "tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only": (
+            "arion/interfaces/cli.py",
+            "def main(argv: list[str] | None = None) -> int:",
+            "def main(argv: list[str] | None = None) -> int:\n"
+            "    raise RuntimeError('CH-02 mutant: CLI cannot start')"),
+    })
+    assert verdict is RED, (
+        "CH-02: with the CLI forced to raise at startup the watch gate still "
+        f"reported {verdict}. A child that dies at startup mutates nothing, so "
+        "'state unchanged' is satisfied vacuously. The gate must prove the child "
+        "started: read its startup banner, assert it is still alive, and assert "
+        "the exit status after terminate.")
 
 
 def test_startup_failure_control_detects_a_dead_child(tmp_path: Path):
@@ -124,12 +235,16 @@ def test_blocking_child_reads_are_bounded():
     to ``proc.wait(timeout=5)``. The hazard is the reverse case: a live child
     that never emits its marker. Gates that read children must bound the whole
     operation, not just the read loop."""
-    src = (REPO / "tests" / "test_lock_fairness_subprocess.py").read_text(encoding="utf-8")
-    assert "_read_json" in src
-    bounded = "deadline" in src or "timeout" in src
-    assert bounded, "CH-03: child stdout reads are unbounded"
-    # and the process must be killed/waited with a timeout on every path
-    assert "timeout" in src
+    verdicts = _probe_child_read_cases()
+    assert verdicts["dead_before"] != "HANG", (
+        "CH-03: reading a child that died before its marker hung")
+    assert verdicts["dead_after"] != "HANG", (
+        "CH-03: reading a child that died after its marker hung")
+    assert verdicts["live_silent"] != "HANG", (
+        f"CH-03: reading a LIVE but silent child returned {verdicts['live_silent']}. "
+        "The pin's _read_json checks its deadline only BETWEEN blocking "
+        "readline() calls, so a child that never writes wedges the gate forever. "
+        "Bound the wait itself (select/poll with a deadline), not just the loop.")
 
 
 # --------------------------------------------------------------------------- #

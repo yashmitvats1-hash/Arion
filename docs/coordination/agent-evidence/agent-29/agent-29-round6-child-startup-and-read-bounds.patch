@@ -1,0 +1,90 @@
+--- a/tests/test_cli_scheduler_watch.py
++++ b/tests/test_cli_scheduler_watch.py
+@@ -102,9 +102,8 @@
+ 
+ 
+ def test_watch_follow_is_read_only(tmp_path):
+-    """--follow must not register/heartbeat/claim or mutate: run it briefly
+-    in a subprocess while an event is appended; the registry state is
+-    unchanged afterwards."""
++    """--follow must not mutate. Round-6: prove the child actually started
++    first, else a child that dies at startup satisfies "state unchanged"."""
+     env = _seed(tmp_path)
+     db = str(env.engine.storage.db_path)
+     st = env.engine.storage
+@@ -116,26 +115,32 @@
+         "events": st.scheduler_event_count(),
+         "instances": st._conn.execute(
+             "SELECT COUNT(*) FROM scheduler_instances").fetchone()[0],
+-        "running": len(st.list_work(status="running")) if False else
+-        len([r for r in st.list_work() if r.status.value == "running"]),
++        "running": len([r for r in st.list_work() if r.status.value == "running"]),
+     }
+     proc = subprocess.Popen(
+         [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+          "--follow", "--db", db],
+         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+         cwd=str(Path(__file__).resolve().parent.parent))
+-    time.sleep(2.0)
+-    proc.terminate()
+     try:
+-        proc.wait(timeout=10)
+-    except subprocess.TimeoutExpired:  # pragma: no cover
+-        proc.kill()
++        banner = proc.stdout.readline()
++        assert "watching scheduler events" in banner, (
++            f"watch child never announced startup; got {banner!r}")
++        assert proc.poll() is None, (
++            f"watch child exited at startup rc={proc.returncode}")
++        time.sleep(1.0)
++        assert proc.poll() is None, (
++            f"watch child died during --follow rc={proc.returncode}")
++    finally:
++        if proc.poll() is None:
++            proc.terminate()
++        rc = proc.wait(timeout=10)
++    assert rc in (-15, 0), f"unexpected watch exit status {rc}"
+     after = {
+         "events": st.scheduler_event_count(),
+         "instances": st._conn.execute(
+             "SELECT COUNT(*) FROM scheduler_instances").fetchone()[0],
+-        "running": len([r for r in st.list_work()
+-                        if r.status.value == "running"]),
++        "running": len([r for r in st.list_work() if r.status.value == "running"]),
+     }
+     assert after == before, (before, after)
+     env.engine.storage.close()
+--- a/tests/test_lock_fairness_subprocess.py
++++ b/tests/test_lock_fairness_subprocess.py
+@@ -37,7 +37,14 @@
+     """Block until the worker prints its final JSON line."""
+     lines = []
+     deadline = time.time() + timeout
++    import selectors
++    sel = selectors.DefaultSelector()
++    sel.register(proc.stdout, selectors.EVENT_READ)
+     while time.time() < deadline:
++        # The deadline must bound the WAIT, not just the loop: proc.stdout is a
++        # buffered pipe, so readline() blocks forever if a live child is silent.
++        if not sel.select(max(0.0, deadline - time.time())):
++            break
+         line = proc.stdout.readline()
+         if not line:
+             break
+@@ -45,7 +52,15 @@
+         if line.startswith("{"):
+             return json.loads(line), lines
+         lines.append(line)
+-    proc.wait(timeout=5)
++    # The child may legitimately still be alive here (live but silent). Clean-up
++    # must not become a second unbounded wait: terminate, then bounded kill.
++    if proc.poll() is None:
++        proc.terminate()
++    try:
++        proc.wait(timeout=5)
++    except subprocess.TimeoutExpired:
++        proc.kill()
++        proc.wait(timeout=5)
+     raise AssertionError(f"worker did not emit JSON; lines={lines}")
+ 
+ 
