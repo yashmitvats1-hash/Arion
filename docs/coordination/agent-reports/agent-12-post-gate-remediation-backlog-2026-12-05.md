@@ -75,3 +75,7 @@ Executed Agent 19's `check_agent19_autonomy_exclusion.py` (`@ef89174`) via `git 
 
 - **Updated Unresolved Strict `xfail` Count:** **`20` unresolved defects** across Agent 12's Round 3–4 audit/backlog suites (`11` in `test_agent12_round4_collaboration_review_probes.py` `X01`–`X11` + `3` in `test_agent12_round4_issue61_backlog_probes.py` `X12`–`X14` + `6` in `test_agent12_round3_adversarial_collaboration.py` `ADV-12`/`28`/`29`/`31`/`32`/`35`), plus `23` historical Round 2.1/2.2 core-baseline `xfail`s = `43` total `xfail`s across `120` tests (`77` ordinary `PASS`, `0` unexpected `FAIL`; GitHub Actions CI = **`NOT RUN`**).
 
+
+## Issue #79 parked-lane addendum
+
+The [Issue #79 status and evidence](agent-12-issue79-collaboration-status.md) supersede this document's historical candidate-ref status and add two **post-gate** probe findings: `F-COL-15` (declaration-aware retry critic; extends `COL-REM-04`) and `F-COL-16` (credential-bearing data in the in-memory evidence ledger; extends `COL-REM-07`). These are isolated collaboration observations, **not** proof that Issue #79's core replay or HTTP defects are closed. Along with the previously recorded 20 collaboration strict xfails, the two new xfails make 22 collaboration-specific outstanding test nodes on the measured collaboration checkout; no cross-SHA pooled release count is implied. Issue #78 parks this lane; no collaboration integration or production implementation is authorized. HOLD / NOT RELEASE READY.
