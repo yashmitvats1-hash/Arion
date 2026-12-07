@@ -2,7 +2,7 @@ Fresh-07 — Round 6 (Issue #79, P1 harness lane) — publication record
 generated: 2026-12-07T08:22:03Z
 
 Report commit (contains the report and all round-6 evidence):
-  7f71aa06e30e537316df5b3868745160abddff4b   (see the follow-up commit that added this file)
+  5551942477f0e09284a98b5428ce4758d22f8572   (see the follow-up commit that added this file)
   docs(fresh-07): round 6 — declared runner mode RSM-1, four-mode matrix, F10 CI-shape finding
 
 source SHA under test (frozen, unmoved): 5c505a413de867d485a53ad8d66da5bd097cb9c2
