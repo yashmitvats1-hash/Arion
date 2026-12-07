@@ -9,6 +9,7 @@
   - **Agent 3** (`PR #60`, `arena/b359d664-arion` @ `1e7121833ae585055185d6a7ca1859dca3856303` / contract commit `84f4525ff1771c87cde50e32181a7dfaab25e4a5`)
   - **Agent 4** (`PR #53`, `arena/774aeba4-arion` @ `71bff5a44878e31b63886f1f1dcb52b41ee4f6d1`)
 - **Owned branch & PR:** `arena/a7c9d791-arion` → open report-only [PR #71](https://github.com/yashmitvats1-hash/Arion/pull/71) targeting `coordination/30-agent-work-orders-2026-12-05` (**kept open and unmerged**)
+- **Round 6 suite & matrix commit SHA:** `bf090befb8553511d6fb69ef8a0d0254a1600742` (zero code changes to `test_fresh08_*.py`, `fresh08-ordered-memory-matrix.json`, or `run_fresh08_validation.sh` after this commit)
 - **Permitted ownership:** Exclusively `docs/coordination/agent-reports/fresh-agent-08-*` and `docs/coordination/agent-evidence/fresh-agent-08/*`. Zero edits to `arion/**`, `tests/**`, `conftest.py`, `.github/**`, `docs/adr/**`, `candidate/reliability-2026-12-05`, or any other agent's files.
 - **Lane & Release Verdict:** **`FAIL` on memory-integrity defect gates (`9 passed, 23 failed, 0 errors, 0 skipped, 0 xfailed`, exit `1`) — `HOLD / NOT READY`.**
 
