@@ -1,0 +1,113 @@
+# Fresh-02 — Issue #79 release-requirement ⇄ node-ID reconciliation evidence log
+# All runs LOCAL (Linux sandbox). NOT GitHub Actions CI. No production code changed.
+# Date: 2026-12-07
+
+## Environment
+CPython 3.11.2
+pytest 9.2.0 (isolated venv /tmp/arion-venv)
+git 2.39.5, gh 2.23.0
+
+## Frozen ref (unchanged)
+branch: candidate/reliability-2026-12-05
+SHA:    5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree:   5410763bd0b46dab426bc28cceed0862cefd1d25
+export: /tmp/arion-audit/canonical
+
+## Live heads used (re-fetched 2026-12-07; manifest reference_heads are stale)
+  candidate  5c505a413de867d485a53ad8d66da5bd097cb9c2
+  pr38       d635a517c8ec38233027859b257fa7b59c26a0f7   (manifest + CI owner)
+  pr57       324faaa94f30e847d2f7a89a9738e7bae404169b   (manifest said 7fdb1b95)
+  pr58       f822a5e82f8ad4c4cc60bde8e37d0c738eeab243   (manifest said cdfd4985)
+  pr59       bec39592bda67c0ffe0ccdee8216439d09c2ddc0   (manifest said 85f2eda4)
+  pr52       63283f63dfa7385fb134dc3a13c0788ce86a1696   (manifest said caf85af9)
+  main       77dad38ed05e4992a471f86c205a626e96ab81a0
+
+## 1. Gate-file inventory on the frozen SHA
+Gate files = the distinct source files referenced by the manifest's 59 gates (10 incl. null).
+Present on 5c505a41 (4):
+  tests/test_round21_outcome_truth.py            32 nodes (15 unnamed)
+  tests/test_issue18_audit_regressions.py        24 nodes (12 unnamed)
+  tests/test_round22_false_success_loop.py       24 nodes (19 unnamed)
+  tests/test_round3_coordination_gates.py         7 nodes  (1 unnamed)
+  => 87 nodes total, 40 named in the manifest, 47 unnamed
+Absent on 5c505a41 (5):
+  tests/test_agent22_http_verification_authority.py
+  docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py
+  tests/harness/test_subprocess_gate_integrity.py
+  tests/test_ci_reproducibility_contract.py
+  tests/harness/test_harness_integrity.py
+
+$ python -m pytest --collect-only -q -p nodump <files>   (plugin dumps item.nodeid)
+  canonical: 87 collected
+
+Outcomes of the 47 unnamed nodes (from the frozen-SHA full-suite JUnit):
+  46 passed, 1 skipped
+  the 1 skip = tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+
+## 2. 59 manifest gates on the frozen SHA
+  40 PASSED
+  16 MISSING (file/node absent on frozen SHA)
+  3  NOT RUN (null node ID): A19-F07B-RESOURCE-APPROVAL, A30-GOAL-ACCEPTANCE, A30-ISSUE45-PROBES
+JUnit used: docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/junit-canonical-full.xml
+  (produced on 5c505a41: 2794 passed, 3 skipped, 0 xfailed, 0 failed, exit 0, 233.04s)
+Manifest junit_id <-> pytest_node_id consistency: 0 mismatches across all 59 gates.
+
+## 3. Live-head re-verification of the pending gates
+### pr57 324faaa9 — 6 A22 gates
+$ python -m pytest -p no:cacheprovider --tb=no -q <6 node IDs>
+  2 passed, 4 failed, exit 1
+  FAILED test_m01b_http200_under_explicit_http_status_ok_succeeds
+  FAILED test_m11b_malformed_schema_keys_non_list_fails_closed
+  FAILED test_m12a_proposer_cannot_override_http_transport_authority
+  FAILED test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+  PASSED test_m08a_missing_status_key_fails_closed_under_schema_keys
+  PASSED test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+NOTE: the 16 xfail(strict=True) markers were REMOVED at Round 5
+  (tests/test_agent22_http_verification_authority.py:366, commits 605995d / 324faaa9).
+  These are now ordinary failures, NOT strict xfails.
+
+### pr58 f822a5e8 — 4 A19 gates
+$ python -m pytest -p no:cacheprovider --tb=no -q <4 node IDs>
+  4 passed, exit 0
+  (file is outside testpaths=['tests']; targeted explicitly here)
+
+### pr59 bec39592 — 4 A29 gates
+$ python -m pytest -p no:cacheprovider --tb=no -q <3 node IDs>
+  1 passed, 2 failed, exit 1
+  PASSED  test_f10_probe_pins_its_crash_point
+  FAILED  test_f10_child_attests_the_tree_it_imported
+  FAILED  test_every_subprocess_gate_is_registered
+          (AssertionError: unreviewed subprocess gates: ['test_pin_harness_integrity.py'])
+  ABSENT  test_issue18_gate_reports_probe_errors_explicitly  (stale manifest node ID)
+          renamed at live head to test_issue18_gate_does_not_absorb_probe_errors_via_decorator
+
+### pr52 63283f63 — 2 A30 gates
+  tests/acceptance/agent30_goal_acceptance.py, agent30_issue45_probes.py
+  collect 0 (standalone scripts, not test_*.py / def test_*). NOT RUN.
+
+## 4. Skip accounting on the frozen SHA (3 IDs)
+  tests.smoke.test_live_provider::test_live_provider_full_path   ALLOWED (sole_release_allowed_skip)
+  tests.test_capabilities::test_escape_via_symlink_blocked       UNEXPECTED (false skip)
+  tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]
+                                                                 UNEXPECTED + empty parameter set
+  xfailed on frozen SHA = 0 (UNFIXED_GATES = [] at tests/test_issue18_audit_regressions.py:75-77)
+
+## 5. Manifest policy fields not consumed by enforcement
+  scripts/ci_check_junit_gates.py evaluate_gate_manifest() reads only data["gates"].
+  forbidden_release_patterns: declared, referenced nowhere in enforcement.
+  sole_release_allowed_skip: asserted equal to the hardcoded SOLE_RELEASE_ALLOWED_SKIP in
+  tests/test_ci_reproducibility_contract.py:240; ci.yml hardcodes the --allow-skip list.
+
+## 6. Reproducers
+  gen_reconciliation.py  -> reconciled-gates.json, gate-inventory-87.json
+  gen_proposal.py        -> gate-inventory-87.md, corrected-manifest-proposal.json
+  check_evidence_provenance.py (release-gate-manifest-audit/) -> provenance-selfcheck.json
+
+## 7. Provenance checker self-check
+$ python docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-audit/check_evidence_provenance.py \
+    --report docs/coordination/agent-reports/fresh-agent-02-issue79-manifest-reconciliation.md \
+    --evidence-log docs/coordination/agent-evidence/fresh-agent-02/issue79-manifest-reconciliation/evidence-log.txt \
+    --junit docs/coordination/agent-evidence/fresh-agent-02/round5-manifest-reaudit/junit-canonical-full.xml \
+    --manifest /tmp/arion-audit/gate-manifest-pr38.json \
+    --json-out docs/coordination/agent-evidence/fresh-agent-02/issue79-manifest-reconciliation/provenance-selfcheck.json
+  (result recorded in provenance-selfcheck.json)

@@ -169,13 +169,29 @@ def check(report_text: str, log_text: str, junit_path: pathlib.Path | None,
 
     if junit_path is not None:
         actual = _junit_counts(junit_path)
-        mismatches = {k: (declared.get(k), actual[k]) for k in actual
-                      if k in declared and declared[k] != actual[k]}
-        rows.append({
-            "check": "counts_match_junit",
-            "status": "PASS" if declared and not mismatches else "FAIL",
-            "detail": f"junit={actual}; mismatches={mismatches}" if mismatches else f"junit={actual}",
-        })
+        # A report legitimately quotes several count sets (full suite, focused runs).
+        # Collect every value claimed per metric and require the JUnit's value to be
+        # among them; a metric the report never mentions is INCONCLUSIVE, not PASS.
+        claimed = {}
+        for key, pat in COUNT_RES.items():
+            vals = {int(m) for m in pat.findall(combined)}
+            if vals:
+                claimed[key] = vals
+        mismatches = {k: (sorted(claimed.get(k, [])), actual[k]) for k in actual
+                      if k in claimed and actual[k] not in claimed[k]}
+        unclaimed = [k for k in actual if k not in claimed]
+        if mismatches:
+            status = "FAIL"
+        elif unclaimed:
+            status = "INCONCLUSIVE"
+        else:
+            status = "PASS"
+        detail = f"junit={actual}; claimed={ {k: sorted(v) for k, v in claimed.items()} }"
+        if mismatches:
+            detail += f"; mismatches={mismatches}"
+        if unclaimed:
+            detail += f"; not declared in report: {unclaimed}"
+        rows.append({"check": "counts_match_junit", "status": status, "detail": detail})
         ids = set(NODE_RE.findall(combined))
         if ids:
             xml = junit_path.read_text(encoding="utf-8", errors="replace")

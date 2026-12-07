@@ -1,0 +1,543 @@
+{
+ "frozen_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+ "gate_files_present": [
+  "tests/test_issue18_audit_regressions.py",
+  "tests/test_round21_outcome_truth.py",
+  "tests/test_round22_false_success_loop.py",
+  "tests/test_round3_coordination_gates.py"
+ ],
+ "gate_files_absent": [
+  "tests/test_agent22_http_verification_authority.py",
+  "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+  "tests/harness/test_subprocess_gate_integrity.py",
+  "tests/test_ci_reproducibility_contract.py",
+  "tests/harness/test_harness_integrity.py"
+ ],
+ "total_nodes": 87,
+ "named": 40,
+ "unnamed": 47,
+ "nodes": [
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "skipped"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+   "source_file": "tests/test_issue18_audit_regressions.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+   "source_file": "tests/test_round21_outcome_truth.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+   "source_file": "tests/test_round22_false_success_loop.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": false,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  },
+  {
+   "node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+   "source_file": "tests/test_round3_coordination_gates.py",
+   "named_in_manifest": true,
+   "frozen_outcome": "passed"
+  }
+ ]
+}
