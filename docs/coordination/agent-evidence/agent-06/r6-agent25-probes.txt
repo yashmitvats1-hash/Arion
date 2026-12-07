@@ -1,0 +1,14 @@
+# Agent 25 PR #50 Round-5 composition probes on THIS tree (3f4c711377d9baafd85168ccdae8bb055b924346)
+# Harness copied read-only from origin/arena/cfefba98-arion (PR #50); no repo change kept.
+
+{"case": "R5-execution", "confirmed_effect_replayed": false, "cycle1_goal": "blocked", "cycle1_marker_lines": 1, "cycle2_goal": "blocked", "cycle2_marker_lines": 1, "tasks": 1}
+{"case": "R5-verify", "confirmed_effect_replayed": false, "cycle1_goal": "blocked", "cycle1_marker_lines": 1, "cycle2_goal": "blocked", "cycle2_marker_lines": 1, "tasks": 1}
+{"case": "R5-deny", "confirmed_effect_replayed": false, "cycle1_goal": "blocked", "cycle1_marker_lines": 1, "cycle2_goal": "blocked", "cycle2_marker_lines": 1, "tasks": 1}
+{"case": "R5-approval_denied", "confirmed_effect_replayed": false, "cycle1_goal": "blocked", "cycle1_marker_lines": 1, "cycle2_goal": "blocked", "cycle2_marker_lines": 1, "tasks": 1}
+{"case": "R5-approval_expired", "confirmed_effect_replayed": false, "cycle1_goal": "blocked", "cycle1_marker_lines": 1, "cycle2_goal": "blocked", "cycle2_marker_lines": 1, "tasks": 1}
+
+CONTROL execution {"control_kept_effect_once": true, "final_goal_status": "completed", "marker_lines": 1}
+CONTROL verify {"control_kept_effect_once": true, "final_goal_status": "completed", "marker_lines": 1}
+CONTROL deny {"control_kept_effect_once": true, "final_goal_status": "completed", "marker_lines": 1}
+CONTROL approval_denied {"control_kept_effect_once": true, "final_goal_status": "completed", "marker_lines": 1}
+CONTROL approval_expired {"control_kept_effect_once": true, "final_goal_status": "completed", "marker_lines": 1}

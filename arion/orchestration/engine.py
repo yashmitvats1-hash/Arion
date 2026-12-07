@@ -24,6 +24,7 @@ Conceptual flow per task:
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import os
@@ -37,6 +38,7 @@ from arion.capabilities.registry import (
     CapabilityError,
     CapabilityRegistry,
     VerificationResolutionError,
+    is_declared_retry_safe,
     is_explicitly_replay_safe,
     is_mutating,
     resolve_verification_policy,
@@ -50,6 +52,11 @@ from arion.state.intents import (
     OUTCOME_FAILED,
     OUTCOME_RECOVERY,
     OUTCOME_SUCCEEDED,
+)
+from arion.state.effects import (
+    EffectReceipt,
+    effect_identity,
+    effect_receipts_from_tasks,
 )
 from arion.state.recovery import MutationRecovery, RecoveryError, RecoveryStatus
 from arion.state.scheduler_work import SchedulerStateError, SchedulerWorkStatus
@@ -3697,6 +3704,11 @@ class ArionEngine:
                 self._record_memory(task)
                 return task
 
+        # Issue #79 P0-1: adopt durable receipts for effects a previous plan
+        # version already completed and verified.  Runs before dispatch, so a
+        # replayed append/write is never sent to the capability again.
+        self._preserve_completed_effects(task)
+
         # ADR-024: dependency-aware concurrent dispatch. The scheduler runs
         # ready steps on bounded workers; every dispatched step still goes
         # through the FULL per-step pipeline (live authorization -> approval
@@ -3934,6 +3946,9 @@ class ArionEngine:
                 raise KeyError(f"task not found: {tid}")
             tasks[tid] = task
         results: dict[str, Task] = {}
+        # Issue #79 P0-1: receipts are consumed at most once per task per
+        # driver call, in plan order - never re-derived on a later round.
+        preserved_tasks: set[str] = set()
         round_no = 0
         self._last_run_progress = False
         while tasks:
@@ -3993,6 +4008,9 @@ class ArionEngine:
                     if task.status == TaskStatus.FAILED:
                         results[tid] = task
                         continue
+                if tid not in preserved_tasks:
+                    preserved_tasks.add(tid)
+                    self._preserve_completed_effects(task)
                 pending = [i for i, st in enumerate(task.steps)
                            if st.status == StepStatus.PENDING]
                 if not pending:
@@ -5291,6 +5309,112 @@ class ArionEngine:
             if persistence_error is not None:
                 raise persistence_error
 
+    def _preserve_completed_effects(self, task: Task) -> int:
+        """Adopt durable verified-effect receipts for this task (Issue #79 P0-1).
+
+        A replan creates a NEW task row whose steps start PENDING.  Without
+        this pass, an effect that already succeeded and was verified in an
+        earlier plan version is dispatched a second time - the external world
+        sees two appends/two writes while the task honestly reports success.
+
+        The receipt set comes from DURABLE task rows of the SAME goal lineage
+        (strictly older plan versions); see `arion.state.effects`.  Only
+        mutating steps are eligible (a read has no external effect to
+        preserve), and the NEW step's verification policy is evaluated against
+        the recorded observation before the step is accepted.  A receipt is
+        consumed once, in plan order, so a plan that legitimately repeats the
+        same effect still dispatches its second occurrence.
+
+        Returns the number of adopted steps.
+        """
+        if self.goal_manager is None or not task.steps:
+            return 0
+        version = getattr(task, "plan_version", None)
+        if not isinstance(version, int):
+            return 0
+        try:
+            history = self.goal_manager.task_history(task.goal_id)
+        except Exception:
+            return 0
+        receipts = effect_receipts_from_tasks(
+            history,
+            newer_than_plan_version=version,
+            exclude_task_id=task.id,
+            spec_resolver=self.registry.action_spec,
+        )
+        if not receipts:
+            return 0
+        pending = [st for st in task.steps if st.status == StepStatus.PENDING]
+        if not pending:
+            return 0
+        adopted = 0
+        changed = False
+        for step in pending:
+            spec = None
+            try:
+                spec = self.registry.action_spec(step.capability, step.action)
+            except Exception:
+                spec = None
+            if spec is None or not is_mutating(spec):
+                continue
+            identity = effect_identity(step.capability, step.action, step.params)
+            bucket = receipts.get(identity)
+            if not bucket:
+                continue
+            receipt: EffectReceipt = bucket.pop(0)
+            step.result = copy.deepcopy(receipt.result)
+            step.error = None
+            step.outcome = None
+            step.status = StepStatus.SUCCEEDED
+            changed = True
+            verified = False
+            try:
+                verified = self._verify(task, step)
+            except Exception:
+                verified = False
+            provenance = dict(receipt.provenance())
+            provenance.update({
+                "capability": step.capability,
+                "action": step.action,
+                "step_index": step.index,
+                "verification_policy": (
+                    step.verification.policy if step.verification else None
+                ),
+            })
+            if verified:
+                step.outcome = StepOutcome.SUCCEEDED.value
+                adopted += 1
+                self._emit(
+                    "effect.preserved", task_id=task.id,
+                    step_id=_step_id(step), success=True, detail=provenance,
+                )
+                continue
+            # The effect EXISTS (durable verified record) but the new plan's
+            # verification contract is not satisfied by it. Re-dispatching
+            # would duplicate the external effect - fence instead.
+            step.status = StepStatus.FAILED
+            step.outcome = StepOutcome.IN_DOUBT.value
+            step.error = (
+                "previously completed effect preserved; the new verification "
+                "contract is not satisfied by the recorded observation "
+                "(not re-dispatched)"
+            )
+            self._emit(
+                "effect.preserved", task_id=task.id, step_id=_step_id(step),
+                success=False,
+                detail={**provenance, "reason": "verification_unsatisfied"},
+            )
+            try:
+                self._record_recovery_required(task, step, spec, step.error)
+            except Exception:
+                pass
+        if changed:
+            try:
+                self.storage.save_task(task)
+            except Exception:
+                pass
+        return adopted
+
     def _execute_step(
         self, task: Task, step: PlanStep, goal_run_claim=None
     ) -> None:
@@ -5678,6 +5802,24 @@ class ArionEngine:
         # parameter - declared security-relevant or not - changes the digest
         # and forces a FRESH approval.
         fp["params_digest"] = self._params_digest(request.params)
+        # Issue #79 P0 (Fresh-03 F03-V02): an approval is bound to the retry /
+        # idempotency / reversibility DECLARATIONS too, so withdrawing or
+        # flipping one invalidates a stored approval instead of silently
+        # surviving it.  Declaration provenance (not only the resolved value)
+        # is part of the binding.
+        try:
+            spec_decl = self.registry.action_spec(request.capability, request.action)
+        except Exception:
+            spec_decl = None
+        if spec_decl is not None:
+            declared = set(getattr(spec_decl, "_declared_fields", ()) or ())
+            fp["declarations"] = {
+                key: {
+                    "value": bool(getattr(spec_decl, key, False)),
+                    "declared": (key in declared) if declared else False,
+                }
+                for key in ("retry_safe", "idempotent", "reversible")
+            }
         return fp
 
     def _resource_role_entries(self, request: AuthorizationRequest) -> list[dict[str, Any]]:
@@ -5875,7 +6017,7 @@ class ArionEngine:
                             self.storage.save_task(task)
                     except Exception as exc:
                         persistence_error = exc
-                        if not getattr(spec, "retry_safe", False):
+                        if not (spec.retry_safe if not mutating else is_declared_retry_safe(spec)):
                             try:
                                 self._record_recovery_required(
                                     task, step, spec,
@@ -5911,6 +6053,15 @@ class ArionEngine:
     ) -> None:
         from arion.state.locks import MutationLockError
 
+        # Issue #79 P0 / Fresh-11: every retry, journal and in-doubt decision
+        # below used the RESOLVED spec.retry_safe.  For a MUTATION that value
+        # can be a fail-closed default or can be True while idempotence stays
+        # unknown.  An automatic retry re-dispatches the same external
+        # invocation, so a mutation is repeatable only on an explicit
+        # retry_safe + idempotent declaration.  Non-mutating actions keep the
+        # historical resolved behaviour.
+        retry_ok = spec.retry_safe if not mutating else is_declared_retry_safe(spec)
+
         while step.attempts < step.max_attempts:
             # Every retry is a new external invocation and therefore needs a
             # fresh exact goal-run ownership decision.
@@ -5919,7 +6070,7 @@ class ArionEngine:
                 return
             step.attempts += 1
             step.status = StepStatus.RUNNING
-            if mutating and not spec.retry_safe:
+            if mutating and not retry_ok:
                 # Issue #23 / F10: durably journal the mutation intent BEFORE
                 # dispatch.  A hard crash after the side effect but before the
                 # outcome is persisted leaves this row open, and the resume
@@ -5978,7 +6129,7 @@ class ArionEngine:
             # explicitly declares retry_safe=False), so a crash inside
             # capability.execute() cannot leave the step PENDING.
             needs_dispatch_record = (
-                (mutating and not getattr(spec, "retry_safe", False))
+                (mutating and not retry_ok)
                 or (
                     not getattr(spec, "retry_safe", False)
                     and "retry_safe" in getattr(spec, "_declared_fields", frozenset())
@@ -6066,7 +6217,7 @@ class ArionEngine:
                     self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
                                success=False, detail={"error": exec_error, "attempt": step.attempts})
                 # retry only if the action is metadata-marked retry-safe
-                if step.attempts >= step.max_attempts or not spec.retry_safe:
+                if step.attempts >= step.max_attempts or not retry_ok:
                     break
                 self._emit(
                     "step.retrying",
@@ -6080,7 +6231,7 @@ class ArionEngine:
                 step.status = StepStatus.FAILED
                 step.outcome = (
                     StepOutcome.IN_DOUBT.value
-                    if (mutating and not spec.retry_safe)
+                    if (mutating and not retry_ok)
                     else StepOutcome.FAILED.value
                 )
                 step.error = sanitize_error_text(
@@ -6093,7 +6244,7 @@ class ArionEngine:
                     self._emit("mutation.requires_recovery", task_id=task.id,
                                step_id=_step_id(step), success=False,
                                detail={"error": step.error})
-                    if not spec.retry_safe:
+                    if not retry_ok:
                         self._record_recovery_required(task, step, spec, step.error)
                 self._emit("error", task_id=task.id, step_id=_step_id(step), success=False, detail={"error": step.error})
                 return
@@ -6119,7 +6270,7 @@ class ArionEngine:
                 return
             verify_failed = True
             step.error = "verification failed"
-            if step.attempts < step.max_attempts and spec.retry_safe:
+            if step.attempts < step.max_attempts and retry_ok:
                 self._emit(
                     "step.retrying",
                     task_id=task.id,
@@ -6131,7 +6282,7 @@ class ArionEngine:
             break
 
         step.status = StepStatus.FAILED
-        if mutating and not spec.retry_safe and exec_error is not None:
+        if mutating and not retry_ok and exec_error is not None:
             # Non-retry-safe mutation failed: the operation may have partially
             # applied. NEVER infer safe-to-repeat from the failure itself; the
             # task fails durably with an explainable recovery-required error
@@ -6160,7 +6311,7 @@ class ArionEngine:
         # (ADR-020). Verification failure of a mutation is a recovery case too
         # (ADR-021 Phase D): the mutation happened, the postcondition is
         # unconfirmed.
-        recovery_needed = mutating and not spec.retry_safe and (exec_error is not None or verify_failed)
+        recovery_needed = mutating and not retry_ok and (exec_error is not None or verify_failed)
         if recovery_needed:
             step.outcome = StepOutcome.IN_DOUBT.value
             self._emit("mutation.requires_recovery", task_id=task.id,

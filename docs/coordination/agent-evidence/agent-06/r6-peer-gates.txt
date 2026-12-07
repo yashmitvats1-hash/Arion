@@ -1,0 +1,17 @@
+# Peer gates re-run against THIS tree (3f4c711377d9baafd85168ccdae8bb055b924346)
+
+== Agent 18 PR #46: 11 HTTP/redirect secret-persistence gates ==
+...........                                                              [100%]
+11 passed in 0.77s
+
+== Agent 22 PR #57: Round-5 redirect-redaction gates ==
+E        +  where False = all(<generator object test_a22r5_08_sanitize_error_text_alone_preserves_query_and_fragment_tokens.<locals>.<genexpr> at 0x7f4813a009e0>)
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:387: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_08_sanitize_error_text_alone_preserves_query_and_fragment_tokens
+1 failed, 9 passed in 0.45s
+
+== Fresh-03 PR #74: HTTP credential-sink cases (s04..s10) ==
+..........                                                               [100%]
+10 passed, 31 deselected in 1.26s

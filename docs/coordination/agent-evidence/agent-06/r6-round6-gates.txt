@@ -1,0 +1,43 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collecting ... collected 35 items
+
+tests/test_round6_http_credential_leaks.py::test_redirect_escape_scrubs_arbitrary_query_and_fragment PASSED [  2%]
+tests/test_round6_http_credential_leaks.py::test_policy_boundary_redirect_scrubs_target_query PASSED [  5%]
+tests/test_round6_http_credential_leaks.py::test_redirect_loop_scrubs_initial_query_and_fragment PASSED [  8%]
+tests/test_round6_http_credential_leaks.py::test_malformed_redirect_target_scrubs_after_authorized_initial PASSED [ 11%]
+tests/test_round6_http_credential_leaks.py::test_transport_wrapped_oserror_scrubs_embedded_url PASSED [ 14%]
+tests/test_round6_http_credential_leaks.py::test_transport_capability_error_scrubs_embedded_url PASSED [ 17%]
+tests/test_round6_http_credential_leaks.py::test_userinfo_in_refused_redirect_target_never_persisted PASSED [ 20%]
+tests/test_round6_http_credential_leaks.py::test_nested_exception_chain_text_is_scrubbed_by_the_trust_boundary PASSED [ 22%]
+tests/test_round6_http_credential_leaks.py::test_http_200_positive_control_completes_scrubs_and_keeps_exact_request PASSED [ 25%]
+tests/test_round6_http_credential_leaks.py::test_url_boundary_still_denies_foreign_origin_after_redaction PASSED [ 28%]
+tests/test_round6_http_credential_leaks.py::test_import_attestation_for_this_gate PASSED [ 31%]
+tests/test_round6_http_credential_leaks.py::test_policy_reason_for_a_non_primary_url_role_scrubs_userinfo PASSED [ 34%]
+tests/test_round6_http_credential_leaks.py::test_authorization_event_detail_scrubs_non_primary_url_userinfo PASSED [ 37%]
+tests/test_round6_effect_replay.py::test_completed_effect_is_not_replayed_after_a_later_failure_and_replan[execution] PASSED [ 40%]
+tests/test_round6_effect_replay.py::test_completed_effect_is_not_replayed_after_a_later_failure_and_replan[verify] PASSED [ 42%]
+tests/test_round6_effect_replay.py::test_completed_effect_is_not_replayed_after_a_later_failure_and_replan[deny] PASSED [ 45%]
+tests/test_round6_effect_replay.py::test_completed_effect_is_not_replayed_after_a_later_failure_and_replan[approval_denied] PASSED [ 48%]
+tests/test_round6_effect_replay.py::test_completed_effect_is_not_replayed_after_a_later_failure_and_replan[approval_expired] PASSED [ 51%]
+tests/test_round6_effect_replay.py::test_one_receipt_is_consumed_once_in_plan_order PASSED [ 54%]
+tests/test_round6_effect_replay.py::test_failed_attempt_is_not_a_receipt PASSED [ 57%]
+tests/test_round6_effect_replay.py::test_different_content_is_a_different_effect_and_is_dispatched PASSED [ 60%]
+tests/test_round6_effect_replay.py::test_different_goal_never_inherits_a_receipt PASSED [ 62%]
+tests/test_round6_effect_replay.py::test_same_plan_version_resume_does_not_adopt_its_own_work PASSED [ 65%]
+tests/test_round6_effect_replay.py::test_strengthened_verification_contract_fences_instead_of_replaying PASSED [ 68%]
+tests/test_round6_effect_replay.py::test_receipt_identity_is_structural PASSED [ 71%]
+tests/test_round6_effect_replay.py::test_receipts_are_derived_from_durable_rows_only PASSED [ 74%]
+tests/test_round6_effect_replay.py::test_effect_preserved_event_is_bounded_and_has_provenance PASSED [ 77%]
+tests/test_round6_effect_replay.py::test_shared_task_driver_preserves_effects_too PASSED [ 80%]
+tests/test_round6_retry_declarations.py::test_explicit_retry_safe_and_idempotent_mutation_is_retried PASSED [ 82%]
+tests/test_round6_retry_declarations.py::test_retry_safe_without_idempotence_is_never_retried PASSED [ 85%]
+tests/test_round6_retry_declarations.py::test_declared_non_idempotent_mutation_is_never_retried PASSED [ 88%]
+tests/test_round6_retry_declarations.py::test_undeclared_retry_safe_mutation_is_journaled_and_fenced PASSED [ 91%]
+tests/test_round6_retry_declarations.py::test_read_only_action_keeps_resolved_retry_behaviour PASSED [ 94%]
+tests/test_round6_retry_declarations.py::test_is_declared_retry_safe_matrix PASSED [ 97%]
+tests/test_round6_retry_declarations.py::test_withdrawing_a_retry_declaration_invalidates_an_approval PASSED [100%]
+
+============================== 35 passed in 3.40s ==============================

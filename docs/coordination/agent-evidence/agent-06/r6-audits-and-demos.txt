@@ -1,0 +1,32 @@
+# Round 6 audits + offline demos on 3f4c711377d9baafd85168ccdae8bb055b924346
+# Generated: 2026-12-07T08:40:46Z
+
+== scripts/audit_issue18_controls.py ==
+exit=0
+controls=10 rejected_true=10
+
+== scripts/audit_issue18_repro.py (exit 1 by design when every defect is prevented) ==
+exit=1
+cases=12 reproduced_true=0 reproduced_false=12
+
+== offline demos (20) ==
+scripts/demo_adr013_learning_loop.py -> exit=0 | ADR-013 demo PASSED (28 checks) - learning loop
+scripts/demo_adr014_cognitive_archival.py -> exit=0 | ADR-014 demo PASSED (32 checks) - archival policy verified
+scripts/demo_adr015_strategy_learning.py -> exit=0 | ADR-015 demo PASSED (33 checks) - strategy learning verified
+scripts/demo_adr016_goal_replan.py -> exit=0 | ADR-016 demo PASSED (43 checks) - 3 cycles, restart, live authz
+scripts/demo_adr016_plan_management.py -> exit=0 | ADR-016 demo PASSED (35 checks) - plan management verified
+scripts/demo_adr019_write_approval.py -> exit=0 | ADR-019 demo PASSED (26 checks) - scenarios A, B, C, D, E
+scripts/demo_adr020_append_recovery.py -> exit=0 | ADR-020 demo PASSED (25 checks) - scenarios A, B, C, D, E
+scripts/demo_adr021_lock_two_process.py -> exit=0 | ADR-021 demo PASSED (24 checks) - two real subprocesses, scenarios A-E
+scripts/demo_adr022_lock_wait.py -> exit=0 | ADR-022 demo PASSED (15 checks) - wait/success, timeout, stale-authz
+scripts/demo_adr023_lock_fairness.py -> exit=0 | ADR-023 demo PASSED (26 checks) - FIFO, restart, timeout, live-authz, adversarial
+scripts/demo_adr024_concurrency.py -> exit=0 | ADR-024 demo PASSED (31 checks) - bounded in-process concurrency
+scripts/demo_adr025_cross_goal_concurrency.py -> exit=0 | ADR-025 demo PASSED (29 checks) - cross-goal durable concurrency
+scripts/demo_adr026_cross_process_scheduler.py -> exit=0 | ADR-026 demo PASSED (33 checks) - cross-process shared scheduler
+scripts/demo_adr027_weighted_scheduler.py -> exit=0 | ADR-027 demo PASSED (31 checks) - weighted fair scheduling
+scripts/demo_adr028_scheduler_observability.py -> exit=0 | ADR-028 demo PASSED (28 checks) - scheduler observability
+scripts/demo_adr029_reserved_capacity.py -> exit=0 | ADR-029 demo PASSED (32 checks) - per-goal reserved capacity
+scripts/demo_adr030_capacity_planning.py -> exit=0 | ADR-030 demo PASSED (35 checks) - capacity planning
+scripts/demo_adr031_goal_ceilings.py -> exit=0 | ADR-031 demo PASSED (32 checks) - per-goal ceilings
+scripts/demo_goal_approval.py -> exit=0 | DEMO PASSED: all checks ok
+scripts/demo_goal_replan.py -> exit=0 | DEMO PASSED: all checks ok

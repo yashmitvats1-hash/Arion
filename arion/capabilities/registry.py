@@ -240,6 +240,9 @@ class ActionSpec:
             "reversible": self.reversible,
             "idempotent": self.idempotent,
             "retry_safe": self.retry_safe,
+            # Round 6 (Issue #79 P0): the resolved values above may come from
+            # a fail-closed default; this names what the author declared.
+            "declared_fields": sorted(getattr(self, "_declared_fields", ()) or ()),
             "resource_kind": self.resource_kind,
             "resource_param": self.resource_param,
             "param_schema": self.param_schema,
@@ -282,6 +285,36 @@ def _actionspec_init(self: ActionSpec, *args: Any, **kwargs: Any) -> None:
 
 
 ActionSpec.__init__ = _actionspec_init  # type: ignore[method-assign]
+
+
+def is_declared_retry_safe(spec: Any) -> bool:
+    """Whether an author EXPLICITLY authorised automatic repetition of an effect.
+
+    Issue #79 P0 / Fresh-11: a mutation must be repeated automatically only
+    when the author declared BOTH ``retry_safe=True`` AND ``idempotent=True``.
+    A resolved value is not a declaration: ``retry_safe`` can hold a
+    fail-closed default, and an action can declare itself retry-safe while
+    leaving idempotence unknown.  Omitted idempotence means "unknown", so the
+    mutation is journaled before dispatch, never repeated mid-run, and fenced
+    as in-doubt when it fails.
+
+    This is a REPETITION permission only.  It is never proof that a prior
+    attempt completed - that is ``arion.state.effects`` (a verified-effect
+    receipt), and the two must not be conflated.
+    """
+    if spec is None:
+        return False
+    if getattr(spec, "retry_safe", None) is not True:
+        return False
+    if getattr(spec, "idempotent", None) is not True:
+        return False
+    declared = getattr(spec, "_declared_fields", None)
+    if declared is not None:
+        declared_set = set(declared)
+        return {"retry_safe", "idempotent"} <= declared_set
+    # Duck-typed doubles without declaration provenance: an explicit True on
+    # both attributes is the only declaration they can express.
+    return True
 
 
 def is_explicitly_replay_safe(spec: Any) -> bool:

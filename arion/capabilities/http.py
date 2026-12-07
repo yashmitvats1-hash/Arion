@@ -27,7 +27,10 @@ from urllib.parse import urljoin, urlsplit
 
 from arion.capabilities.redirects import current_redirect_authorizer
 from arion.capabilities.registry import ActionSpec, CapabilityError
-from arion.resource_identifiers import present_resource
+from arion.resource_identifiers import (
+    present_resource,
+    redact_urls_in_text,
+)
 
 _MAX_REDIRECTS = 5
 _MAX_RETAINED_HEADER_BYTES = 1024
@@ -148,6 +151,23 @@ class FakeTransport:
 # --------------------------------------------------------------------------- #
 
 
+def _safe_url(url: str) -> str:
+    """ADR-037 presentation of a URL for a refusal message.
+
+    A refusal message is an exception: it can be printed by a caller, written
+    to a diagnostic sink or shown to an operator BEFORE the engine's
+    presentation pass.  A redirect target can carry credentials in its query,
+    fragment or userinfo, so the text never embeds the exact value - only the
+    scheme/host/path that tells the operator WHICH target was refused.
+    """
+    return present_resource("url", url).display or "url:[redacted]"
+
+
+def _safe_error_reason(reason: object) -> str:
+    """Scrub every URL token embedded in a transport/exception message."""
+    return redact_urls_in_text(str(reason))
+
+
 def _origin_of(url: str) -> str | None:
     """Normalized origin 'scheme://host[:port]' (default ports dropped), or
     None when the URL is not a valid http(s) URL."""
@@ -245,17 +265,25 @@ class HttpGetCapability:
         for _ in range(_MAX_REDIRECTS):
             try:
                 resp = self.transport.get(current, self.timeout, self.max_bytes)
-            except CapabilityError:
-                raise
+            except CapabilityError as exc:
+                # A transport may raise with the exact URL in its message
+                # (the shipped FakeTransport does: "no route for <url>").
+                # Re-raise with the URL presentation, never the raw value.
+                raise CapabilityError(_safe_error_reason(exc)) from exc
             except Exception as exc:
-                raise CapabilityError(f"http get failed: {exc}") from exc
+                # Wrapped OSError/URLError text routinely embeds the request
+                # URL, including query and fragment (Round 6 P0-2).
+                raise CapabilityError(
+                    _safe_error_reason(f"http get failed: {exc}")
+                ) from exc
             location = (resp.headers or {}).get("location")
             if resp.status in (301, 302, 303, 307, 308) and location:
                 target = urljoin(current, location)
                 self._validate_url(target)
                 if not self._redirect_allowed(initial_origin, target):
                     raise CapabilityError(
-                        f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"
+                        "redirect escaped allowed origin: "
+                        f"{_safe_url(target)!r} (initial {initial_origin!r})"
                     )
                 # F08: the capability's own containment is NOT the policy.
                 # Every hop must also satisfy the authorization layer's 'url'
@@ -264,13 +292,15 @@ class HttpGetCapability:
                 if authorizer is not None and not authorizer(url, target):
                     raise CapabilityError(
                         "redirect target rejected by the policy url boundary: "
-                        f"{target!r} (initial {initial_origin!r})"
+                        f"{_safe_url(target)!r} (initial {initial_origin!r})"
                     )
                 current = target
                 continue
             break
         else:
-            raise CapabilityError(f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}")
+            raise CapabilityError(
+                f"too many redirects (>{_MAX_REDIRECTS}) for {_safe_url(url)!r}"
+            )
 
         if len((resp.body or "").encode("utf-8")) > self.max_bytes:
             raise CapabilityError("response exceeded max_bytes")
@@ -302,7 +332,7 @@ class HttpGetCapability:
         if scheme and scheme not in ("http", "https"):
             raise CapabilityError(f"unsupported scheme {scheme!r} (http/https only)")
         if _origin_of(url) is None:
-            raise CapabilityError(f"malformed URL: {url!r}")
+            raise CapabilityError(f"malformed URL: {_safe_url(url)!r}")
 
     def _redirect_allowed(self, initial_origin: str | None, target: str) -> bool:
         target_origin = _origin_of(target)

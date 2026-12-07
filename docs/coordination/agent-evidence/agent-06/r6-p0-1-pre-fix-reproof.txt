@@ -1,0 +1,33 @@
+# Round 6 negative-control re-proof (pre-fix behaviour, current tree)
+# SHA: 3f4c711377d9baafd85168ccdae8bb055b924346
+# Generated: 2026-12-07T08:36:25Z
+
+== 1. P0-1 replay: ArionEngine._preserve_completed_effects disabled (pre-fix semantics) ==
+execution          marker_lines=2 preserved=0 step0_attempts=1 task=completed
+verify             marker_lines=2 preserved=0 step0_attempts=1 task=completed
+deny               marker_lines=2 preserved=0 step0_attempts=1 task=completed
+approval_denied    marker_lines=2 preserved=0 step0_attempts=1 task=completed
+approval_expired   marker_lines=2 preserved=0 step0_attempts=1 task=completed
+
+== 2. P0-2 HTTP leak: tests/test_round6_http_credential_leaks.py at HEAD~ (pre-fix tree) ==
+(re-run by temporarily reverting the three source files; see report section 3)
+
+== 3. P0 retry declarations: permissive predicate restored (pre-fix semantics) ==
+retry_safe_declared__idempotent_omitted    calls=3 attempts=3 outcome=failed journal_rows=0
+retry_safe_true__idempotent_false          calls=3 attempts=3 outcome=failed journal_rows=0
+retry_safe_and_idempotent_declared         calls=3 attempts=3 outcome=failed journal_rows=0
+
+== 2b. P0-2 HTTP leak on the unmodified pre-fix tree (3f4c711 + this gate only) ==
+# /tmp/prefix6 = git archive 3f4c711377d9baafd85168ccdae8bb055b924346 | tar -x
+# PYTHONPATH=/tmp/prefix6 python3 -m pytest tests/test_round6_http_credential_leaks.py -q
+FAILED test_redirect_escape_scrubs_arbitrary_query_and_fragment
+FAILED test_policy_boundary_redirect_scrubs_target_query
+FAILED test_redirect_loop_scrubs_initial_query_and_fragment
+FAILED test_malformed_redirect_target_scrubs_after_authorized_initial
+FAILED test_transport_wrapped_oserror_scrubs_embedded_url
+FAILED test_transport_capability_error_scrubs_embedded_url
+FAILED test_nested_exception_chain_text_is_scrubbed_by_the_trust_boundary
+FAILED test_policy_reason_for_a_non_primary_url_role_scrubs_userinfo
+FAILED test_authorization_event_detail_scrubs_non_primary_url_userinfo
+# 9 failed, 5 passed (the 5 passes are the controls: redirect boundary still
+# denies, userinfo rejected by UrlBoundary, 200 OK redaction, import attestation)

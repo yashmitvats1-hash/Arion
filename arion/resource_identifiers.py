@@ -8,10 +8,16 @@ memory, cognition, and other destinations that must not execute the resource.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit, urlunsplit
 
 MAX_RESOURCE_DISPLAY_CHARS = 300
+
+#: One absolute http(s) URL embedded in free text.  Quotes, angle brackets and
+#: whitespace terminate the token, so ``'https://h/p?q=1#f'`` and
+#: ``<urlopen error https://h/p?q=1>`` are captured without the delimiters.
+_URL_TOKEN = re.compile(r"(?i)\bhttps?://[^\s<>\"'`\\\x00-\x1f]+")
 
 
 def _one_line(value: str) -> str:
@@ -103,9 +109,39 @@ def present_resource_reason(
     *,
     max_chars: int = 500,
 ) -> str:
-    """Replace an exact resource embedded in a reason with its display value."""
+    """Replace embedded resources in a reason with their display values.
+
+    Two passes, both structural: every absolute http(s) URL token is replaced
+    by its ADR-037 presentation (query/fragment omitted, userinfo dropped), and
+    the caller's exact primary resource - if it is not a URL - is replaced by
+    its display value.  A policy reason may name a NON-PRIMARY role's resource
+    (``... outside boundary for role 'fetch'``), so replacing only the primary
+    value is not enough.
+    """
     presentation = present_resource(kind, exact)
-    value = _one_line(str(reason))
+    value = _one_line(redact_urls_in_text(str(reason)))
     if exact and presentation.display is not None:
         value = value.replace(exact, presentation.display)
     return _bound(value, max_chars)
+
+
+def redact_urls_in_text(text: object) -> str:
+    """Replace every URL token in free text with its ADR-037 presentation.
+
+    Error text is the hostile case: a capability, a transport, ``urllib`` or an
+    arbitrary wrapped ``OSError`` can embed a URL whose query, fragment or
+    userinfo is credential material.  Keyword regexes cannot see this (the
+    query key may be ``receipt`` or anything else), so the URL structure itself
+    is the detector: scheme + authority + path survive, query/fragment are
+    replaced by an explicit omission marker, and userinfo is dropped.
+
+    Non-URL text is returned unchanged.
+    """
+    if not isinstance(text, str):
+        text = str(text)
+
+    def _replace(match: re.Match[str]) -> str:
+        presentation = present_resource("url", match.group(0))
+        return presentation.display or "url:[redacted]"
+
+    return _URL_TOKEN.sub(_replace, text)

@@ -13,6 +13,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Iterable
 
+from arion.resource_identifiers import redact_urls_in_text
+
 
 class ErrorSource(str, Enum):
     """Who controls diagnostic message text at the persistence boundary."""
@@ -74,13 +76,20 @@ def sanitize_error_text(
 ) -> str:
     """Return a bounded one-line diagnostic with conservative redaction.
 
-    Exact caller-known secrets are replaced first.  A deliberately small set
+    URL structure is removed FIRST (ADR-037): a wrapped transport error, a
+    re-raised capability error or any arbitrary exception may embed a URL whose
+    query, fragment or userinfo is credential material, and no sensitive-key
+    regex can recognise an arbitrary query name.  The scheme/host/path survive,
+    so the diagnostic still says which target was involved.
+
+    Exact caller-known secrets are replaced next.  A deliberately small set
     of credential conventions then covers bearer values, OpenAI-style keys,
     and common assignment/header names.  Arbitrary prose and identifiers are
     otherwise retained for trusted/mixed diagnostics.
     """
     text = str(value)
     text = _CONTROL_CHARS.sub(" ", text)
+    text = redact_urls_in_text(text)
     for secret in sorted(
         {secret for secret in secrets if isinstance(secret, str) and secret},
         key=len,

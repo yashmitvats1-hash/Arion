@@ -17,6 +17,7 @@ from threading import RLock
 from typing import Any, Protocol, runtime_checkable
 
 from arion.observability.error_boundary import sanitize_error_text
+from arion.resource_identifiers import redact_urls_in_text
 from arion.resource_identifiers import present_resource, present_resource_reason
 from arion.state.models import new_id, utcnow
 
@@ -103,6 +104,9 @@ EVENT_KINDS = (
     "verification.passed",
     "verification.failed",
     "verification.unverifiable",
+    # Round 6 / Issue #79 P0-1: a completed, verified external effect was
+    # preserved across a replan instead of being dispatched a second time.
+    "effect.preserved",
     # ADR-060 (M7-A): registry-authoritative verification normalization and
     # the fail-closed refusal of a mutation with no usable policy.
     "verification.normalized",
@@ -309,7 +313,7 @@ class AuthorizationEventDetails:
             "schema_version": 2,
             "outcome": self.outcome,
             "reason": present_resource_reason(
-                self.reason, self.resource_kind, self.resource
+                redact_urls_in_text(self.reason), self.resource_kind, self.resource
             ),
             "scope": self.scope,
             "resource": presentation.display,
