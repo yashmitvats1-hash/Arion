@@ -54,3 +54,35 @@ docs/coordination/agent-evidence/agent-18/submission-record.md
 tests/independent/agent-18/test_agent18_redirect_secret_persistence.py   (PROPOSAL, not wired into any gate)
 .gitignore                                                               (ignores the local validation venv)
 ```
+
+---
+
+# Round 6 (Issue #79) submission record
+
+| Field | Value |
+|---|---|
+| Report commit SHA | `9c9399c` |
+| Report | `docs/coordination/agent-reports/agent-18-round6-http-gate.md` |
+| Gate | `docs/coordination/agent-evidence/agent-18/agent18_r6_http_gate.py` |
+| Proposed ordinary tests | `tests/independent/agent-18/test_agent18_redirect_secret_persistence.py` (15 nodes) |
+| Tested SHAs | `5c505a413de867d485a53ad8d66da5bd097cb9c2` (frozen) and `3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf` (Agent 6 unfrozen prototype, ancestor-verified) |
+| Canonical remediation SHA | **none published → same-SHA verdict NOT RUN** |
+
+## Publication attempts and exact results (Round 6)
+
+| Target | Command | Result |
+|---|---|---|
+| PR #46 conversation | `gh pr comment 46` | **SUCCESS** — https://github.com/yashmitvats1-hash/Arion/pull/46#issuecomment-7475979983 |
+| PR #62 conversation (Agent 6) | `gh pr comment 62` | **SUCCESS** — https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7475982547 (first attempt lost inline code spans to shell backtick substitution; re-posted and patched via `gh api -X PATCH`, so the published text is the intended one) |
+| Issue #79 | `gh issue comment 79 -F …` | **FAILED (permission)** — `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` |
+
+## Round 6 results (local, import-attested; not CI)
+
+| Command | Tree | Exit | Result |
+|---|---|---|---|
+| `python agent18_r6_http_gate.py --expect-source <tree>` | `5c505a4` | 1 | `2 PASS / 9 FAIL`; 7 of 8 sinks dirty |
+| same | `3fd5c03` | 1 | `9 PASS / 2 FAIL` (`s10`, `s16`) |
+| `pytest tests/independent/agent-18` | `5c505a4` | 1 | `9 failed, 6 passed` |
+| same | `3fd5c03` | 1 | `2 failed, 13 passed` |
+| `pytest tests/test_round5_http_error_redaction.py tests/test_f08_redirect_policy_boundary.py` | `3fd5c03` | 0 | `21 passed` |
+| `pytest tests -k approval` | `3fd5c03` | 0 | `162 passed, 2657 deselected` (not Fresh-03's 171-node set) |
