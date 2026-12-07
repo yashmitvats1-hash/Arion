@@ -182,9 +182,14 @@ Artifacts: `replay_challenge.py`, `build_challenge_table.py`,
 
 ## 9. Publication record
 
-* commit: `PENDING`
-* pushed to `arena/b976ac2b-arion`: `PENDING`
-* PR #48 conversation: `PENDING`
-* Issue #79 comment: expected blocked (`Resource not accessible by integration`);
-  fallback is the PR conversation plus
-  `docs/coordination/agent-evidence/agent-10/registry-round6-2026-12-07.md`.
+* evidence + report commit: `69fd234` ("Agent 10 (round 6, Issue #79 P0):
+  prior-effect preservation challenge")
+* pushed to `arena/b976ac2b-arion`: yes (`eb2ce50..69fd234`); PR #48 open and
+  unmerged
+* PR #48 conversation: comment `7475890017` (round-6 return)
+* Issue #79 comment: **blocked**, exit 1 —
+  `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]`.
+  Fallback in force: the PR comment plus
+  `docs/coordination/agent-evidence/agent-10/registry-round6-2026-12-07.md`
+* this publication-record edit is a follow-up commit; the report body it records
+  is the one committed in `69fd234`.
