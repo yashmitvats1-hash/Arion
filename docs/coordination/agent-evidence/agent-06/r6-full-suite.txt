@@ -1,3 +1,10 @@
+# Round 6 full-suite run on the committed source SHA
+# source SHA: 8ae0b5176ebe74a6c36329c4752f11303846a79b
+# tree: fea96721e5e81784a74d545acfb1203156b8818e
+# command: python3 -m pytest tests -p no:cacheprovider
+# generated: 2026-12-07T08:49:43Z
+# local Linux / Python 3.11.2 / pytest 9.2.0 - NOT GitHub Actions
+
 ....s................................................................... [  2%]
 ........................................................................ [  5%]
 ........................................................................ [  7%]
@@ -37,5 +44,8 @@
 ........................................................................ [ 97%]
 ........................................................................ [ 99%]
 ...                                                                      [100%]
-=========================== short test summary info ============================
-SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+2738 passed, 1 skipped in 213.89s (0:03:33)
+EXIT=0
+
+# The single skip is environment-gated, not a false green:
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set

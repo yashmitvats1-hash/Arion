@@ -17,7 +17,7 @@
 | This session branch | `arena/493ae8e6-arion`, pre-existing head `3f4c711377d9baafd85168ccdae8bb055b924346` |
 | Merge base of this branch and the frozen baseline | `8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7` |
 | Ancestry: is `5c505a4` an ancestor of this branch? | **NO** (`git merge-base --is-ancestor 5c505a4 3f4c711` → exit 1) |
-| Report/test commit | `f7c0aa68c5f1c0a1f0e0c1bf9a9d0e8f6f1c0aa1` ← **placeholder, see §7** |
+| Report/test commit | `8ae0b5176ebe74a6c36329c4752f11303846a79b` (source tree `fea96721e5e81784a74d545acfb1203156b8818e`) |
 
 This session is pinned by Arena to the branch/PR above and **cannot create, switch to, or push any other branch**. I therefore did **not** create a "verified remediation descendant of `5c505a4`"; doing so here is impossible, and claiming otherwise would disguise a non-descendant branch as canonical. Per Issue #79 §0 ("If an agent session cannot create/use a valid descendant branch, stop production edits and publish a patch/proposal instead"), treat this work as:
 
@@ -337,12 +337,14 @@ main objection to doing it.
 
 ## 7. SHA discipline
 
-* Source tree tested by every command in §3: `3f4c711377d9baafd85168ccdae8bb055b924346`
-  plus the Round-6 working-tree changes listed in §2.
-* Report commit: the commit that contains this file on `arena/493ae8e6-arion`
-  (`git log -1 -- docs/coordination/agent-reports/agent-06-round6-issue79.md`).
-  The source diff of that commit is empty relative to the tested tree — the
-  commit adds only this report and the evidence logs, so the tested source is
-  byte-identical to the report commit's source.
+* Source/tested/test-command SHA: **`8ae0b5176ebe74a6c36329c4752f11303846a79b`**
+  (tree `fea96721e5e81784a74d545acfb1203156b8818e`) on `arena/493ae8e6-arion`,
+  parent `3f4c711377d9baafd85168ccdae8bb055b924346`.
+* Every command in §3 was re-run on that committed tree with a clean worktree;
+  `docs/coordination/agent-evidence/agent-06/r6-full-suite.txt` records the SHA,
+  the tree id and `EXIT=0` next to the summary line.
+* This report file and the evidence logs are added by that same commit; a later
+  documentation-only commit may follow to publish the PR comment reference. The
+  tested SOURCE is `8ae0b51`.
 * Environment: Linux, Python `3.11.2`, `pytest 9.2.0`, no network access used by
   any test (transports are injected fakes), local only.
