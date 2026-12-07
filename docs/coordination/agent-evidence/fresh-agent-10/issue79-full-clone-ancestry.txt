@@ -1,0 +1,12 @@
+Fresh-10 Issue #79 ancestry correction and verification — 2026-12-07
+Environment: git 2.39.5; repository unshallowed with `git fetch --unshallow origin`; `git rev-parse --is-shallow-repository` = false.
+
+$ git rev-list --left-right --count 77dad38ed05e4992a471f86c205a626e96ab81a0...5c505a413de867d485a53ad8d66da5bd097cb9c2
+0	61
+exit=0
+
+$ git rev-list --left-right --count d03f4b02d8dc68efe589f5f86d23d4f84091a235...5c505a413de867d485a53ad8d66da5bd097cb9c2
+0	13
+exit=0
+
+Correction: Fresh-10's earlier 0/159 and 111 raw reachability counts were measured after `--deepen=300`, while the repository remained shallow. They were shallow-boundary artifacts, not alternate full-graph counts. The tree/blob conclusions were unaffected. The earlier report's count-interpretation paragraph is superseded by this evidence.
