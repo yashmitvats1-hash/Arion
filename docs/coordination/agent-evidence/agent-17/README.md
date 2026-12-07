@@ -55,4 +55,5 @@ code or candidate ref was changed; CI and behavioral gates were NOT RUN by this 
 | file | what it establishes |
 |---|---|
 | `issue79-intake-2026-12-07.txt` | refreshed frozen refs, PR #62/#63 state, latest coordination blocker, no tests |
+| `issue79-registry-entry.md` | Issue #32 fallback with response URL and exact known 403 |
 | `docs/coordination/agent-reports/agent-17-issue79-intake-2026-12-07.md` | Agent 17 has no Issue #79 lane; remains report-only pending explicit assignment |
