@@ -76,6 +76,7 @@ from arion.observability.events import (
 from arion.resource_identifiers import (
     present_resource,
     present_resource_reason,
+    scrub_url_tokens,
 )
 from arion.runtime.lifecycle import (
     ComponentHealth,
@@ -5910,7 +5911,14 @@ class ArionEngine:
                 # Capability messages combine system templates with resource,
                 # OS, or transport text. Keep useful diagnostics, but redact
                 # credential conventions and bound them before any durable use.
-                exec_error = sanitize_error_text(exc, max_length=500)
+                # Issue #79 P0: every URL token in that text is reduced to
+                # origin + path FIRST, so no query name, query value, fragment
+                # or userinfo can reach a retry event, a task error, a
+                # scheduler record, an audit event, an episode or a reflection -
+                # whatever the capability, the transport or the OS supplied and
+                # whatever the query parameter is called.
+                exec_error = sanitize_error_text(
+                    scrub_url_tokens(exc), max_length=500)
                 step.result = None
                 if mutating:
                     self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
@@ -5935,7 +5943,7 @@ class ArionEngine:
                 step.status = (StepStatus.IN_DOUBT if in_doubt
                                else StepStatus.FAILED)
                 step.error = sanitize_error_text(
-                    f"capability raised unexpected error: {exc!r}",
+                    scrub_url_tokens(f"capability raised unexpected error: {exc!r}"),
                     max_length=500,
                 )
                 if mutating:

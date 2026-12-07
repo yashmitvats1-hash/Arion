@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 from arion.capabilities.redirects import current_redirect_authorizer
 from arion.capabilities.registry import ActionSpec, CapabilityError
-from arion.resource_identifiers import present_resource
+from arion.resource_identifiers import present_resource, scrub_url_tokens
 
 _MAX_REDIRECTS = 5
 _MAX_RETAINED_HEADER_BYTES = 1024
@@ -226,6 +226,31 @@ class HttpGetCapability:
         self.max_bytes = max_bytes
 
     def execute(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
+        """Run one GET. Every exception that leaves this method is scrubbed.
+
+        Issue #79 P0 (Fresh-03 F03-07 follow-up; Agent 18 A18-R5-01/02; Agent 22
+        A22R5-01..10): a refusal message, a transport exception and a re-raised
+        ``CapabilityError`` can each carry the exact request or redirect URL,
+        including arbitrary query names, values and fragments. An exception
+        escapes the capability before the engine's redaction pass - an operator
+        traceback, a diagnostic sink or a supervisor log sees it first - so the
+        URL tokens are reduced to origin + path HERE, and the cause chain is
+        dropped so a traceback cannot print the raw message either. The reason
+        for the refusal is preserved.
+        """
+        failure: str | None = None
+        try:
+            return self._execute(action, params)
+        except CapabilityError as exc:
+            failure = scrub_url_tokens(str(exc))
+        except Exception as exc:
+            failure = scrub_url_tokens(f"http get failed: {exc}")
+        # Raised OUTSIDE the except block: the new exception then has no
+        # __cause__ and no __context__, so nothing that walks the chain can
+        # recover the raw message.
+        raise CapabilityError(failure)
+
+    def _execute(self, action: str, params: dict[str, Any]) -> dict[str, Any]:
         if action != "get":
             raise CapabilityError(f"unknown action {action!r} for {self.name}")
         url = params.get("url")
@@ -296,7 +321,14 @@ class HttpGetCapability:
         if scheme and scheme not in ("http", "https"):
             raise CapabilityError(f"unsupported scheme {scheme!r} (http/https only)")
         if _origin_of(url) is None:
-            raise CapabilityError(f"malformed URL: {url!r}")
+            # Not an http(s) URL token, so the boundary scrub cannot see it:
+            # a value such as "not-a-url?receipt=...#..." would be echoed
+            # verbatim. Keep the head, drop everything from the query on.
+            text = str(url)
+            head = text.split("?", 1)[0].split("#", 1)[0][:120]
+            if "?" in text or "#" in text:
+                head += "?[query omitted]#[fragment omitted]"
+            raise CapabilityError(f"malformed URL: {head!r}")
 
     def _redirect_allowed(self, initial_origin: str | None, target: str) -> bool:
         target_origin = _origin_of(target)
