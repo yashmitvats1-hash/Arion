@@ -1,0 +1,480 @@
+# Fresh-12 Round 6 — INTERIM / NON-CANONICAL run on Agent 6 working head (local pytest, NOT CI)
+# collected: 2026-12-07T08:15:43Z
+# source SHA: 81c013cc6d18ae88edec17097fba107dc55cf2d2  = PR #62 head (pin 5c505a4 + 2 commits: 958511d retry patch, 81c013c report)
+# ancestry: 5c505a4 is an ancestor of this head; committed range = 2 commits
+# isolated export: /tmp/interim-81c013c (git worktree --detach)
+# venv: /tmp/interimvenv (pip install -e /tmp/interim-81c013c[dev])
+# ATTESTATION parent: /tmp/interim-81c013c/arion/__init__.py
+# ATTESTATION child : /tmp/interim-81c013c/arion/__init__.py
+# NOTE: NOT the canonical pin and NOT an approved remediation candidate.
+# command: /tmp/interimvenv/bin/python -m pytest tests/independent/fresh-12/ -v -o addopts= -p no:cacheprovider
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /tmp/interimvenv/bin/python
+rootdir: /tmp/interim-81c013c
+configfile: pyproject.toml
+collecting ... collected 20 items
+
+tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_pending_approval_is_discoverable PASSED [  5%]
+tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_show_carries_decision_actor_that_cli_list_omits PASSED [ 10%]
+tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_does_not_present_orphaned_pending_approval FAILED [ 15%]
+tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_rejected_resolution_does_not_mutate_the_record FAILED [ 20%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_verified_required_success_survives_restart PASSED [ 25%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_valid_optional_failure_is_visible_and_does_not_block PASSED [ 30%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_required_denial_state_is_stable_across_repeated_calls FAILED [ 35%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_goal_show_and_progress_agree_after_restart FAILED [ 40%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_cancelled_approval_stays_unactionable_after_restart FAILED [ 45%]
+tests/independent/fresh-12/test_operator_state_persistence.py::test_denial_expiry_cancellation_are_distinguishable FAILED [ 50%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_completed_goal_is_reported_consistently PASSED [ 55%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_awaiting_approval_is_distinguishable PASSED [ 60%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_cancelled_goal_cannot_be_revived_by_a_later_approval PASSED [ 65%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_denied_goal_is_not_reported_active FAILED [ 70%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_goal_show_progress_matches_live_progress FAILED [ 75%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_cancelled_goal_exposes_no_actionable_approval FAILED [ 80%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_terminal_goal_closure_is_distinguishable_from_operator_denial FAILED [ 85%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_cli_engine_can_expire_stale_approvals FAILED [ 90%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_task_list_distinguishes_failure_modes FAILED [ 95%]
+tests/independent/fresh-12/test_operator_state_visibility.py::test_in_doubt_recovery_is_visible_to_the_operator PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_api_does_not_present_orphaned_pending_approval ______________
+
+api = (<arion.orchestration.engine.ArionEngine object at 0x7f7409f4ee50>, <arion.cognition.goals.GoalManager object at 0x7f7409f4f990>, <test_operator_state_approval_api.ApiClient object at 0x7f7409f4df10>)
+
+    def test_api_does_not_present_orphaned_pending_approval(api):
+        """F12-03 at the API surface: a cancelled goal's approval must not read OK.
+    
+        A UI built on this endpoint sees `pending` and will offer approve/deny;
+        every such action then fails. The API payload carries no terminal-goal
+        marker, so the client cannot detect the orphan from this response.
+        """
+        engine, gm, client = api
+        goal = engine.submit_goal("write notes")
+        engine.run_goal(goal.id)
+        cancel = gm.cancel(goal.id)
+        assert cancel.status_value == "cancelled", "control: goal really is terminal"
+    
+        status, payload = client.request("GET", "/api/v1/approvals")
+        assert status == 200
+        rows = [r for r in payload["approvals"] if r["goal_id"] == goal.id]
+        assert rows, "control: the approval row is still present"
+        orphan = rows[0]
+    
+        live_goal_status = gm.get_goal(goal.id).status_value
+>       assert not (orphan["status"] == "pending" and live_goal_status == "cancelled"), (
+            "the API reports a `pending` approval for a CANCELLED goal with no "
+            "terminal-goal marker in the payload; an operator UI must either be "
+            "told the row is orphaned or not offered the row at all. "
+            f"row={ {k: orphan[k] for k in ('approval_id','status','goal_id','task_id')} }"
+        )
+E       AssertionError: the API reports a `pending` approval for a CANCELLED goal with no terminal-goal marker in the payload; an operator UI must either be told the row is orphaned or not offered the row at all. row={'approval_id': 'approval_b037d45df6a3', 'status': 'pending', 'goal_id': 'goal_ffdebbb6dafe', 'task_id': 'task_2b435ed1bd50'}
+E       assert not ('pending' == 'pending'
+E         
+E           pending and 'cancelled' == 'cancelled'
+E         
+E           cancelled)
+
+tests/independent/fresh-12/test_operator_state_approval_api.py:228: AssertionError
+___________ test_api_rejected_resolution_does_not_mutate_the_record ____________
+
+api = (<arion.orchestration.engine.ArionEngine object at 0x7f7409f17650>, <arion.cognition.goals.GoalManager object at 0x7f7409f177d0>, <test_operator_state_approval_api.ApiClient object at 0x7f7409f48c50>)
+
+    def test_api_rejected_resolution_does_not_mutate_the_record(api):
+        """F12-04 at the API surface: a 4xx must not change durable approval state.
+    
+        Observed: POST resolve on a cancelled goal's approval returns 400 with
+        'cannot revive a terminal goal' AND flips the row to `denied`
+        (decision_actor=system:terminal_goal). A failed request that still mutates
+        state is the worst case for a UI client: it will show an error and then
+        render a row that changed anyway.
+        """
+        engine, gm, client = api
+        goal = engine.submit_goal("write notes")
+        engine.run_goal(goal.id)
+        req_id = engine.approval_store.list_requests()[0].approval_id
+        gm.cancel(goal.id)
+    
+        status, payload = client.request("POST", f"/api/v1/approvals/{req_id}/resolve",
+                                         {"outcome": "approved"})
+        assert status == 400, f"control: the resolve really is refused ({status})"
+    
+        after = engine.approval_store.get_request(req_id)
+>       assert after.status.value == "pending", (
+            "a rejected resolution (HTTP 400, 'cannot revive a terminal goal') "
+            f"nonetheless mutated the row to {after.status.value!r} "
+            f"(decision_actor={after.decision_actor!r}); the response body does not "
+            "say the row was closed, so a client sees failure plus silent state change"
+        )
+E       AssertionError: a rejected resolution (HTTP 400, 'cannot revive a terminal goal') nonetheless mutated the row to 'denied' (decision_actor='system:terminal_goal'); the response body does not say the row was closed, so a client sees failure plus silent state change
+E       assert 'denied' == 'pending'
+E         
+E         - pending
+E         + denied
+
+tests/independent/fresh-12/test_operator_state_approval_api.py:256: AssertionError
+__________ test_required_denial_state_is_stable_across_repeated_calls __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_required_denial_state_is_0')
+
+    def test_required_denial_state_is_stable_across_repeated_calls(tmp_path):
+        """F12-01 + repeated calls: a denied-required goal must report one truth.
+    
+        Requirement: after the first call has executed a required step and the
+        policy DENIED it, every later call must report the same non-'active,
+        zero-blocker' outcome, and the list/show/progress views must agree.
+        """
+        db, sb = tmp_path / "denied.db", tmp_path / "repo_denied"
+        planner = DeniedPlanner()
+        engine, gm = build(db, sb, planner, scopes={"filesystem:read"}, registry_caps="http")
+        goal = engine.submit_goal("fetch http://example.com")
+    
+        seen = []
+        for call in range(3):  # repeated calls, each on a fresh engine (restart)
+            eng, gmr = restart(db, sb, planner, scopes={"filesystem:read"}, registry_caps="http")
+            if call == 0:
+                eng.run_goal(goal.id)
+            else:
+                eng.run_goal(goal.id)
+            g = gmr.get_goal(goal.id)
+            seen.append((g.status_value, len(g.blockers or [])))
+    
+        assert task_rows(db)[0][1] == "failed", "control: the required step really failed"
+>       assert all(state == ("active", 0) for state in seen) is False, (
+            "a goal whose REQUIRED step was denied by policy reports "
+            f"(status, blockers)={seen} across repeated restart-separated calls; it is "
+            "indistinguishable from a goal that is still working"
+        )
+E       AssertionError: a goal whose REQUIRED step was denied by policy reports (status, blockers)=[('active', 0), ('active', 0), ('active', 0)] across repeated restart-separated calls; it is indistinguishable from a goal that is still working
+E       assert True is False
+E        +  where True = all(<generator object test_required_denial_state_is_stable_across_repeated_calls.<locals>.<genexpr> at 0x7f7409fa4ba0>)
+
+tests/independent/fresh-12/test_operator_state_persistence.py:290: AssertionError
+_______________ test_goal_show_and_progress_agree_after_restart ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_goal_show_and_progress_ag0')
+
+    def test_goal_show_and_progress_agree_after_restart(tmp_path):
+        """F12-02 + restart: the two operator views must not contradict each other."""
+        db, sb = tmp_path / "stale.db", tmp_path / "repo_stale"
+        planner = DeniedPlanner()
+        engine, gm = build(db, sb, planner, scopes={"filesystem:read"}, registry_caps="http")
+        goal = engine.submit_goal("fetch http://example.com")
+        engine.run_goal(goal.id)
+    
+        # restart before observing, so this cannot be explained by in-memory state
+        restart(db, sb, planner, scopes={"filesystem:read"}, registry_caps="http")
+        show = cli(db, "goals", "show", goal.id)["out"]
+        progress = cli(db, "goals", "progress", goal.id)["out"]
+    
+        assert "'tasks': 1" in progress, "control: live evaluation sees the task"
+>       assert ("'tasks': 0" not in show and "'tasks': 1" in show), (
+            "after restart `goals show` still renders the creation-time snapshot "
+            "(tasks 0 / next_action 'continue') while `goals progress` reports the "
+            "failed task and `next_action=replan`; the two operator views disagree "
+            "about the same durable rows"
+        )
+E       AssertionError: after restart `goals show` still renders the creation-time snapshot (tasks 0 / next_action 'continue') while `goals progress` reports the failed task and `next_action=replan`; the two operator views disagree about the same durable rows
+E       assert ("'tasks': 0" not in 'goal goal_e...superseded\n'
+E         
+E         "'tasks': 0" is contained here:
+E           goal goal_eb76dc9c93d9: status=active v1
+E             description: fetch http://example.com
+E             strategy: direct
+E             plan versions: 1 (latest v1 direct)
+E             blockers: 0...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/independent/fresh-12/test_operator_state_persistence.py:311: AssertionError
+___________ test_cancelled_approval_stays_unactionable_after_restart ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_cancelled_approval_stays_0')
+
+    def test_cancelled_approval_stays_unactionable_after_restart(tmp_path):
+        """F12-03 + restart: cancellation must not leave an actionable orphan."""
+        db, sb = tmp_path / "cancel.db", tmp_path / "repo_cancel"
+        planner = WritePlanner()
+        engine, gm = build(db, sb, planner, risk_approve={"high"})
+        goal = engine.submit_goal("write notes")
+        engine.run_goal(goal.id)
+        assert cli(db, "goals", "cancel", goal.id)["exit"] == 0
+    
+        # restart: re-read the durable rows from a fresh process and engine
+        restart(db, sb, planner, risk_approve={"high"})
+        tasks = task_rows(db)
+        status = cli(db, "status", tasks[0][0])["out"]
+        approvals = cli(db, "approvals", "list")["out"]
+        assert "cancelled" in goal_row(db)[1], "control: the goal is terminal"
+>       assert not (
+            tasks[0][1] == "awaiting_approval"
+            and "approvals approve" in status
+            and "pending" in approvals
+        ), (
+            "after restart a cancelled goal still presents an actionable approval: "
+            f"task={tasks[0][1]!r}, hint={'approvals approve' in status}, "
+            f"approvals={approvals.strip()!r}"
+        )
+E       AssertionError: after restart a cancelled goal still presents an actionable approval: task='awaiting_approval', hint=True, approvals='approval_05bd85bb8c88  pending   filesystem.write/write  on notes.txt  task=task_b440ea58655e  goal=goal_2adbb1df9f23'
+E       assert not ('awaiting_approval' == 'awaiting_approval'
+E         
+E           awaiting_approval and 'approvals approve' in 'task task_b440ea58655e: AWAITING_APPROVAL\n  goal: write notes\n  [A] step 0: write notes (filesystem.write/write)\n        awaiting approval: `arion approvals list` then `arion approvals approve <approval_id>`\n' and 'pending' in 'approval_05bd85bb8c88  pending   filesystem.write/write  on notes.txt  task=task_b440ea58655e  goal=goal_2adbb1df9f23\n')
+
+tests/independent/fresh-12/test_operator_state_persistence.py:334: AssertionError
+_____________ test_denial_expiry_cancellation_are_distinguishable ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_denial_expiry_cancellatio0')
+
+    def test_denial_expiry_cancellation_are_distinguishable(tmp_path):
+        """Agent 6 item (e): the three 'stopped' causes must be distinguishable.
+    
+        Cancellation, policy denial and approval expiry are different operator
+        situations (different remedies). If two of them render identically, the
+        operator cannot tell what to do.
+        """
+        # 1) policy denial of a required step
+        d_db, d_sb = tmp_path / "d.db", tmp_path / "repo_d"
+        planner = DeniedPlanner()
+        e1, _ = build(d_db, d_sb, planner, scopes={"filesystem:read"}, registry_caps="http")
+        g1 = e1.submit_goal("fetch http://example.com")
+        e1.run_goal(g1.id)
+        denial_state = (goal_row(d_db)[1], task_rows(d_db)[0][1])
+    
+        # 2) approval expiry (TTL wired at engine level)
+        x_db, x_sb = tmp_path / "x.db", tmp_path / "repo_x"
+        wplanner = WritePlanner()
+        e2, _ = build(x_db, x_sb, wplanner, risk_approve={"high"}, ttl=1.0)
+        g2 = e2.submit_goal("write notes")
+        e2.run_goal(g2.id)
+        e2.expire_stale_approvals(now="2099-01-01T00:00:00+00:00")
+        expiry_state = (goal_row(x_db)[1], task_rows(x_db)[0][1])
+    
+        # 3) operator cancellation
+        c_db, c_sb = tmp_path / "c.db", tmp_path / "repo_c"
+        e3, _ = build(c_db, c_sb, wplanner, risk_approve={"high"})
+        g3 = e3.submit_goal("write notes")
+        e3.run_goal(g3.id)
+        assert cli(c_db, "goals", "cancel", g3.id)["exit"] == 0
+        cancel_state = (goal_row(c_db)[1], task_rows(c_db)[0][1])
+    
+>       assert denial_state != expiry_state, (
+            "policy denial and approval expiry are indistinguishable to the operator: "
+            f"denial={denial_state!r}, expiry={expiry_state!r} — the remedies differ "
+            "(grant a scope/configure a boundary vs re-authorize a lapsed approval)"
+        )
+E       AssertionError: policy denial and approval expiry are indistinguishable to the operator: denial=('active', 'failed'), expiry=('active', 'failed') — the remedies differ (grant a scope/configure a boundary vs re-authorize a lapsed approval)
+E       assert ('active', 'failed') != ('active', 'failed')
+
+tests/independent/fresh-12/test_operator_state_persistence.py:377: AssertionError
+___________________ test_denied_goal_is_not_reported_active ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_denied_goal_is_not_report0')
+
+    def test_denied_goal_is_not_reported_active(tmp_path):
+        """A policy-DENIED required step needs operator action; 'active' hides it.
+    
+        Observed on main: goal `active`, blockers 0, and no CLI filter can find it.
+        """
+        db = tmp_path / "denied.db"
+        engine, _, _ = _denied_engine(db, tmp_path / "repo_denied")
+        goal = engine.submit_goal("fetch http://example.com and report the status")
+        engine.run_goal(goal.id)
+    
+        row = only_goal(db)
+        show = cli(db, "goals", "show", goal.id).stdout
+        assert task_rows(db)[0][1] == "failed", "control: the step really was denied"
+>       assert not (row[1] == "active" and "blockers: 0" in show), (
+            "a goal whose only task was DENIED by policy reports status=active with "
+            f"zero blockers; operator cannot tell it needs authorization. row={row!r}"
+        )
+E       AssertionError: a goal whose only task was DENIED by policy reports status=active with zero blockers; operator cannot tell it needs authorization. row=['goal_b27fdd3291f4', 'active', 'v1', 'strategy=direct', "'fetch", 'http://example.com', 'and', 'report', 'the', "status'"]
+E       assert not ('active' == 'active'
+E         
+E           active and 'blockers: 0' in "goal goal_b27fdd3291f4: status=active v1\n  description: fetch http://example.com and report the status\n  strategy: direct\n  plan versions: 1 (latest v1 direct)\n  blockers: 0\n  progress: {'goal_id': 'goal_b27fdd3291f4', 'progress': 0.0, 'status': 'active', 'blockers': [], 'next_action': 'continue', 'evidence': {'goal_version': 1, 'tasks': 0, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 0, 'world_changes': [], 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 0, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'initial_plan'}}\n  tasks: 1\n  learned strategy outcomes (informational): 0 succeeded, 0 failed, 0 superseded\n")
+
+tests/independent/fresh-12/test_operator_state_visibility.py:263: AssertionError
+________________ test_goal_show_progress_matches_live_progress _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_goal_show_progress_matche0')
+
+    def test_goal_show_progress_matches_live_progress(tmp_path):
+        """`goals show` prints a STALE snapshot; `goals progress` recomputes live.
+    
+        Observed on main: show says next_action=continue / tasks 0 while progress
+        says next_action=replan / tasks 1 / failed 1 — same goal, same second.
+        """
+        db = tmp_path / "stale.db"
+        engine, _, _ = _denied_engine(db, tmp_path / "repo_stale")
+        goal = engine.submit_goal("fetch http://example.com and report the status")
+        engine.run_goal(goal.id)
+    
+        show = cli(db, "goals", "show", goal.id).stdout
+        live = cli(db, "goals", "progress", goal.id).stdout
+        assert "'tasks': 1" in live, "control: live evaluation sees the task"
+>       assert "'tasks': 0" not in show, (
+            "`goals show` renders the persisted progress snapshot (tasks: 0, "
+            "next_action: continue) while a task exists and has failed; the shown "
+            "evidence contradicts `arion goals progress` for the same goal"
+        )
+E       AssertionError: `goals show` renders the persisted progress snapshot (tasks: 0, next_action: continue) while a task exists and has failed; the shown evidence contradicts `arion goals progress` for the same goal
+E       assert "'tasks': 0" not in 'goal goal_e...superseded\n'
+E         
+E         "'tasks': 0" is contained here:
+E           goal goal_ed3588ae440d: status=active v1
+E             description: fetch http://example.com and report the status
+E             strategy: direct
+E             plan versions: 1 (latest v1 direct)
+E             blockers: 0...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/independent/fresh-12/test_operator_state_visibility.py:283: AssertionError
+______________ test_cancelled_goal_exposes_no_actionable_approval ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_cancelled_goal_exposes_no0')
+
+    def test_cancelled_goal_exposes_no_actionable_approval(tmp_path):
+        """Cancelling a goal must not leave an approval the CLI tells you to approve.
+    
+        Observed on main: goal cancelled, but the task stays `awaiting_approval`,
+        the approval stays `pending`, and `arion status` still prints the approve
+        instruction — a command that then fails.
+        """
+        db = tmp_path / "cancel.db"
+        engine, _, _ = _engine(db, tmp_path / "repo_cancel")
+        goal = engine.submit_goal("write notes")
+        engine.run_goal(goal.id)
+        assert cli(db, "goals", "cancel", goal.id).returncode == 0
+    
+        tasks = task_rows(db)
+        status = cli(db, "status", tasks[0][0]).stdout
+        approvals = cli(db, "approvals", "list").stdout
+>       assert not (
+            tasks[0][1] == "awaiting_approval"
+            and "approvals approve" in status
+            and "pending" in approvals
+        ), (
+            "after `goals cancel`, the task still reads AWAITING_APPROVAL with an "
+            "'approvals approve' instruction while the approval is still pending; "
+            "that instruction always fails ('cannot revive a terminal goal')"
+        )
+E       AssertionError: after `goals cancel`, the task still reads AWAITING_APPROVAL with an 'approvals approve' instruction while the approval is still pending; that instruction always fails ('cannot revive a terminal goal')
+E       assert not ('awaiting_approval' == 'awaiting_approval'
+E         
+E           awaiting_approval and 'approvals approve' in 'task task_0c48ec825aa9: AWAITING_APPROVAL\n  goal: write notes\n  [A] step 0: write notes (filesystem.write/write)\n        awaiting approval: `arion approvals list` then `arion approvals approve <approval_id>`\n' and 'pending' in 'approval_fcecc3540992  pending   filesystem.write/write  on notes.txt  task=task_0c48ec825aa9  goal=goal_b68cc9dc5f2d\n')
+
+tests/independent/fresh-12/test_operator_state_visibility.py:306: AssertionError
+______ test_terminal_goal_closure_is_distinguishable_from_operator_denial ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_terminal_goal_closure_is_0')
+
+    def test_terminal_goal_closure_is_distinguishable_from_operator_denial(tmp_path):
+        """An approval auto-closed by the system must not read as an operator denial.
+    
+        Observed on main: `approvals list` prints `denied` with no actor/reason, so
+        a system closure (decision_actor=system:terminal_goal) is indistinguishable
+        from a human denying the request.
+        """
+        db = tmp_path / "auto_close.db"
+        engine, _, _ = _engine(db, tmp_path / "repo_auto")
+        goal = engine.submit_goal("write notes")
+        engine.run_goal(goal.id)
+        req = engine.approval_store.list_requests()[0]
+        cli(db, "goals", "cancel", goal.id)
+        cli(db, "approvals", "approve", req.approval_id, "--actor", "user:mallory")
+    
+        listed = cli(db, "approvals", "list").stdout
+        detail = cli(db, "approvals", "show", req.approval_id).stdout
+        assert "denied" in listed, "control: the row really did become 'denied'"
+        assert "system:terminal_goal" in detail, "control: the detail view records the actor"
+>       assert "system:" in listed or "closed" in listed.lower(), (
+            "`approvals list` prints a bare 'denied' for an approval the SYSTEM "
+            "auto-closed (decided_by=system:terminal_goal, visible only via "
+            "`approvals show`); an operator auditing the queue cannot tell a system "
+            f"closure from their own denial. list={listed!r}"
+        )
+E       AssertionError: `approvals list` prints a bare 'denied' for an approval the SYSTEM auto-closed (decided_by=system:terminal_goal, visible only via `approvals show`); an operator auditing the queue cannot tell a system closure from their own denial. list='approval_e91226b10022  denied    filesystem.write/write  on notes.txt  task=task_fb504d8f4629  goal=goal_aaf5f8152744\n'
+E       assert ('system:' in 'approval_e91226b10022  denied    filesystem.write/write  on notes.txt  task=task_fb504d8f4629  goal=goal_aaf5f8152744\n' or 'closed' in 'approval_e91226b10022  denied    filesystem.write/write  on notes.txt  task=task_fb504d8f4629  goal=goal_aaf5f8152744\n')
+E        +  where 'approval_e91226b10022  denied    filesystem.write/write  on notes.txt  task=task_fb504d8f4629  goal=goal_aaf5f8152744\n' = <built-in method lower of str object at 0x7f7409f6d630>()
+E        +    where <built-in method lower of str object at 0x7f7409f6d630> = 'approval_e91226b10022  denied    filesystem.write/write  on notes.txt  task=task_fb504d8f4629  goal=goal_aaf5f8152744\n'.lower
+
+tests/independent/fresh-12/test_operator_state_visibility.py:336: AssertionError
+__________________ test_cli_engine_can_expire_stale_approvals __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_cli_engine_can_expire_sta0')
+
+    def test_cli_engine_can_expire_stale_approvals(tmp_path):
+        """The shipped composition root must be able to expire a stale approval.
+    
+        Observed on main: build_engine() never passes approval_ttl_seconds, so
+        expire_stale_approvals() returns [] even for now=2099 and `approvals list
+        --status expired` is permanently empty in normal CLI use.
+        """
+        from arion.bootstrap import build_engine
+    
+        db = tmp_path / "cli_ttl.db"
+        sandbox = tmp_path / "repo_ttl"
+        sandbox.mkdir()
+        engine = build_engine(db_path=str(db), sandbox_root=str(sandbox))
+        assert engine.approval_store is not None
+>       assert getattr(engine, "approval_ttl_seconds", None) is not None, (
+            "the default engine has approval_ttl_seconds=None: ADR-019 expiry is "
+            "reachable only from demos/tests, never from the CLI an operator uses"
+        )
+E       AssertionError: the default engine has approval_ttl_seconds=None: ADR-019 expiry is reachable only from demos/tests, never from the CLI an operator uses
+E       assert None is not None
+E        +  where None = getattr(<arion.orchestration.engine.ArionEngine object at 0x7f7409fdd490>, 'approval_ttl_seconds', None)
+
+tests/independent/fresh-12/test_operator_state_visibility.py:358: AssertionError
+__________________ test_task_list_distinguishes_failure_modes __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-7/test_task_list_distinguishes_f0')
+
+    def test_task_list_distinguishes_failure_modes(tmp_path):
+        """`arion tasks` must let an operator tell WHY work stopped.
+    
+        Observed on main: policy denial, approval denial, expiry and an in-doubt
+        mutation all render exactly `failed` in the list.
+        """
+        db_denied = tmp_path / "t_denied.db"
+        e1, _, _ = _denied_engine(db_denied, tmp_path / "r1")
+        g1 = e1.submit_goal("fetch http://example.com and report the status")
+        e1.run_goal(g1.id)
+    
+        db_indoubt = tmp_path / "t_indoubt.db"
+        r2 = tmp_path / "r2"
+        r2.mkdir(parents=True, exist_ok=True)
+        e2, _, _ = _engine(db_indoubt, r2, risk_approve=set(),
+                           write_cap=FailingWrite(r2))
+        g2 = e2.submit_goal("write notes")
+        e2.run_goal(g2.id)
+    
+        denied_line = cli(db_denied, "tasks").stdout.strip()
+        indoubt_line = cli(db_indoubt, "tasks").stdout.strip()
+        assert "failed" in denied_line and "failed" in indoubt_line, "control: both failed"
+>       assert denied_line.split()[1] != indoubt_line.split()[1] or "RECOVERY" in denied_line.upper(), (
+            "a policy-denied task and an in-doubt mutation task are indistinguishable "
+            f"in `arion tasks` ({denied_line!r} vs {indoubt_line!r}): only the shared "
+            "`failed` token is visible"
+        )
+E       AssertionError: a policy-denied task and an in-doubt mutation task are indistinguishable in `arion tasks` ('task_51abb93ab631  failed     fetch http://example.com and report the status' vs 'task_f153bbe30838  failed     write notes'): only the shared `failed` token is visible
+E       assert ('failed' != 'failed' or 'RECOVERY' in 'TASK_51ABB93AB631  FAILED     FETCH HTTP://EXAMPLE.COM AND REPORT THE STATUS')
+E        +  where 'TASK_51ABB93AB631  FAILED     FETCH HTTP://EXAMPLE.COM AND REPORT THE STATUS' = <built-in method upper of str object at 0x7f7409f88d30>()
+E        +    where <built-in method upper of str object at 0x7f7409f88d30> = 'task_51abb93ab631  failed     fetch http://example.com and report the status'.upper
+
+tests/independent/fresh-12/test_operator_state_visibility.py:386: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_does_not_present_orphaned_pending_approval
+FAILED tests/independent/fresh-12/test_operator_state_approval_api.py::test_api_rejected_resolution_does_not_mutate_the_record
+FAILED tests/independent/fresh-12/test_operator_state_persistence.py::test_required_denial_state_is_stable_across_repeated_calls
+FAILED tests/independent/fresh-12/test_operator_state_persistence.py::test_goal_show_and_progress_agree_after_restart
+FAILED tests/independent/fresh-12/test_operator_state_persistence.py::test_cancelled_approval_stays_unactionable_after_restart
+FAILED tests/independent/fresh-12/test_operator_state_persistence.py::test_denial_expiry_cancellation_are_distinguishable
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_denied_goal_is_not_reported_active
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_goal_show_progress_matches_live_progress
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_cancelled_goal_exposes_no_actionable_approval
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_terminal_goal_closure_is_distinguishable_from_operator_denial
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_cli_engine_can_expire_stale_approvals
+FAILED tests/independent/fresh-12/test_operator_state_visibility.py::test_task_list_distinguishes_failure_modes
+======================== 12 failed, 8 passed in 12.48s =========================
+
+# pytest exit code: 1

@@ -349,3 +349,90 @@ Minimal, observable, and executable by the node IDs already committed. "Must not
 | **C — freeze & revalidate** | **NOT RUN — blocked, by design.** No new immutable SHA has been designated. Per Issue #78 §4 I am publishing this rather than waiting silently; the moment a new SHA exists, `pytest tests/independent/fresh-12/` against an isolated export of it is a single command, and I will report per-node outcomes on that exact SHA. |
 
 I did not pool any count across SHAs: `main` (`arion/` tree `86d8375…`, identical to `77dad38`) and the pin (`5c505a4`) were run in separate environments with separate logs (`round5-baseline-main/` and `round5-5c505a4/`). Neither is CI.
+
+---
+
+# 12. Round 6 (Issue #79, P1) — truth-table freeze, restart/repeated-call rerun, and two new controls
+
+**Assignment (Issue #79 §P1):** *"Agent 3 + Agent 15 + Agent 21 + Fresh-04 + Fresh-12. Freeze the declaration and outcome truth table, include positive controls for valid optional failure and verified required success, and rerun persisted-row / repeated-call / restart tests. Agent 16 reviews the CLI/operator-visible states and approval TTL/cancellation messages."*
+
+**Frozen state re-verified this round:** `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2` (`git ls-remote`), tree `5410763b…`, ref not moved. No remediation descendant has been designated, so the new-SHA rerun is **NOT RUN** (see §12.6).
+
+## 12.1 Three new positive controls, and the declaration facts behind them
+
+The work order asked for controls for **verified required success** and **valid optional failure**. Building them required establishing how optionality is actually declared on the pin — which turned out to be the most useful thing this round produced for Agents 3/15/6.
+
+| Mechanism (pin `5c505a4`) | Exact location | Encoding |
+|---|---|---|
+| Step-level declaration | `arion/state/models.py:247` — `optional: bool = False` | typed bool on `PlanStep` |
+| Progress/completion authority | `arion/cognition/progress.py:334` — `if not (isinstance(item, dict) and item.get("optional"))` | **truthiness of a persisted `plan_summary` dict key** |
+| Memory/guidance promotion | `arion/memory/guidance.py:164` — `if isinstance(entry, dict) and entry.get("optional")` | truthiness of the same dict |
+| Episode/outcome record | `arion/memory/lifecycle.py:131,189` — `bool(getattr(s, "optional", False))` | `bool()` of the **step attribute** |
+| Model-produced plans | `arion/intelligence/plan_schema.py:76-80` — `"optional"` in `FORBIDDEN_STEP_FIELDS` | model **cannot** mark its own steps optional (good) |
+| All-optional plan | observed: task `failed`, error `"planning produced no required work: every step is optional, so success could never be established"` | refused (good) |
+
+**Why this matters for the truth table:** three consumers read optionality in three encodings — a typed bool on the step, raw truthiness on a persisted dict, and `bool()` on the attribute. A value like `"optional": "false"` is a *falsy-looking string that is truthy*: progress would treat the step as optional while `lifecycle` (reading the step attribute) would treat it as required. That is exactly the "malformed/non-boolean declarations must reject or fail closed as required" case in Agent 6's item (a). I am reporting the mechanism, not prescribing the fix — Agent 3/15 own the normative table, and Fresh-04 owns the malformed-value matrix; my contribution is the three-encoding divergence with line-exact citations, plus the operator-visible consequence.
+
+Controls delivered and **passing on the pin** (both are new; the earlier six controls remain in place):
+
+| Control node | What it proves |
+|---|---|
+| `test_operator_state_persistence.py::test_verified_required_success_survives_restart` | required work that genuinely succeeded reads `completed` in a new engine instance **and** a fresh OS process; both steps `[ok]` |
+| `test_operator_state_persistence.py::test_valid_optional_failure_is_visible_and_does_not_block` | required step succeeds + optional step **fails verification** → task `completed` (optional does not block), and the failed optional step **stays visible** with its reason (`[x] step 1 … verification failed`) before and after restart — no silent erasure, no silent promotion |
+
+## 12.2 New finding — F12-08 (MEDIUM-HIGH): policy denial and approval expiry are indistinguishable
+
+Agent 6's item (e) is *"distinguish operator cancellation from policy denial and TTL expiry"*. Measured on the pin, with three separate goals driven to each outcome:
+
+| Cause | `goals list` | `tasks` |
+|---|---|---|
+| policy denial of a required step | `active` | `failed` |
+| approval expiry (TTL wired) | `active` | `failed` |
+| operator cancellation | `cancelled` | `awaiting_approval` |
+
+Cancellation is labelled; **denial and expiry are byte-identical at the goal level** (`active` / `failed`). Their remedies are different — grant a scope or configure a resource boundary vs re-authorize a lapsed approval — so an operator reading `goals list` cannot tell which action is needed. Only the free-text task error distinguishes them.
+Nodes: `test_operator_state_persistence.py::test_denial_expiry_cancellation_are_distinguishable`.
+**Not claimed:** this is the display half of item (e). Whether expiry should also *terminate* the goal is Agent 3/14/19's call, not mine.
+
+## 12.3 Restart and repeated-call rerun (the assigned revalidation)
+
+Three findings are now confirmed to survive process restart and repeated calls, not just a single in-process read:
+
+| Node | Assertion | Pin |
+|---|---|---|
+| `::test_required_denial_state_is_stable_across_repeated_calls` | a denied-required goal must not report `(active, 0 blockers)` on **three restart-separated `run_goal` calls** | **FAIL** — reports exactly `('active', 0)` each time |
+| `::test_goal_show_and_progress_agree_after_restart` | `goals show` and `goals progress` must agree about the same durable rows after restart | **FAIL** — `show` still renders `tasks 0 / next_action 'continue'` while `progress` reports the failed task and `replan` |
+| `::test_cancelled_approval_stays_unactionable_after_restart` | a cancelled goal must not present an actionable approval after restart | **FAIL** — task still `awaiting_approval`, approval still `pending`, hint still printed |
+
+So F12-01/F12-02/F12-03 are **persisted-state defects**, not in-memory artefacts. That matters: any fix must be durable (row-level), and Agent 6 item (f) — "keep progress snapshots concordant with persisted rows" — is the same defect I measure here.
+
+I did **not** assert a bound on task growth across repeated calls: Agent 21 reports the goal stabilising after two tasks on the pin, and task-count blast radius is explicitly their lane. I record the observed counts in the evidence log rather than turning them into my assertion.
+
+## 12.4 Round 6 suite status on the frozen pin
+
+`tests/independent/fresh-12/` — **20 collected, 8 passed, 12 failed, 0 skipped, 0 xfailed, exit 1**
+
+| Module | Nodes | Pass | Fail |
+|---|---|---|---|
+| `test_operator_state_visibility.py` | 10 | 4 | 6 (F12-01…05, F12-07) |
+| `test_operator_state_approval_api.py` | 4 | 2 | 2 (F12-03/04 at the API) |
+| `test_operator_state_persistence.py` (new) | 6 | **2** (controls) | **4** (F12-01/02/03 + **F12-08**) |
+
+**Scope honesty:** `test_operator_state_persistence.py` is **pin-scoped**, not main-comparable — it uses `PlanStep.optional`, which exists only from the candidate lineage (`models.py:247`; `main@77dad38` has no such field). On `main` the module therefore errors at construction (`TypeError: unexpected keyword argument 'optional'`), which is **not** a finding and is **not** counted anywhere. Evidence: `round6-5c505a4/pin-scoped-module-note.log`.
+
+## 12.5 Interim check on Agent 6's working head (non-canonical)
+
+Because no remediation descendant is designated yet, I ran the suite against the measured PR #62 head — labelled interim, not canonical:
+
+| SHA | Relationship to pin | Result |
+|---|---|---|
+| `5c505a4…` (frozen) | baseline | 8 passed / 12 failed |
+| `81c013c…` (PR #62 head) | pin + 2 commits (`958511d` retry-declaration patch, `81c013c` report/evidence); `arion/` diff = `registry.py` +25, `engine.py` +40/−9 | **8 passed / 12 failed — identical** |
+
+Reading: the scoped retry patch neither closes nor regresses anything in the operator-state lane — expected, since it touches retry declarations, not display. That is a **compatibility** datapoint for Agent 6/Agent 1, not a verdict on P0. It is **not** evidence about replay, redaction or release readiness, and I do not pool it with the pin.
+
+## 12.6 Blocked / next
+
+- **New-SHA revalidation: NOT RUN.** Issue #79 requires Agent 1 to designate a verified remediation descendant before the same-SHA rerun is meaningful. None exists yet. When it does, `python -m pytest tests/independent/fresh-12/` against an isolated export is the whole procedure, and I will report per-node outcomes on that exact SHA with parent/child import attestation.
+- **Criteria carry forward unchanged** from §11.2, plus F12-08: *denial and expiry must be distinguishable at the goal level, or the goal view must name the cause.* Agent 16 reviews the CLI/operator wording; Agent 19 owns whether the causes deserve distinct durable states.
+- No production file, ADR, workflow, shared fixture, candidate ref or other agent's file was touched. `HEAD:arion` remains byte-identical to `main`'s (`86d8375…`) on my branch. Nothing here is CI.
