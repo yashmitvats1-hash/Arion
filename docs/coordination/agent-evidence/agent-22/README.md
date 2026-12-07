@@ -9,6 +9,10 @@
 - **Independent Candidate Gate Suite (`58` ordinary tests, `0` skips, `0` xfails):**
   - `tests/independent/agent-22/test_issue45_http_verification_validator.py`
   - Node-ID manifest: `docs/coordination/agent-evidence/agent-22/agent22-pytest-node-ids.json` & `agent22-pytest-node-ids.txt`
+- **Round 6 modules (Issue #79 P0, frozen SHA `5c505a41…` / PR #62 head `81c013cc`):**
+  - `tests/independent/agent-22/test_round6_http_secret_matrix.py` — 12 ordinary gates covering arbitrary query key `receipt`, fragments, userinfo, wrapped `OSError`, propagated `CapabilityError`, nested chains, malformed URL, both redirect branches, transport failure/retry event and a 200-OK control, plus an **eight-sink scanner** and a scanner self-test
+  - Frozen: **5 passed / 7 failed**; PR #62 head `81c013cc`: **7/15**; proposal patch: **22/22**; combined tree: **80/80** + approval **171/171** + full suite **2874 passed / 0 failed / 3 skipped**
+  - `round6-gate-matrix.json` + `round6_summarize.py` — per-case verdict and per-sink leak dicts
 - **Round 5 modules (Issue #78, frozen SHA `5c505a41…`):**
   - `tests/independent/agent-22/test_round5_http_redirect_redaction.py` — 10 ordinary gates (`0` skips, `0` xfails) independently reproducing Fresh-03 F03-07 + positive control
   - `tests/test_agent22_http_verification_authority.py` / `tests/test_agent22_verification_contract.py` — all **42** `xfail(strict=True)` markers removed (Fresh-02 F-02-03); ordinary verdicts only
