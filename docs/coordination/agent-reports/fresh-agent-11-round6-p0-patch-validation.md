@@ -203,3 +203,34 @@ I did not edit any shared gate, `conftest.py`, `.github/**` or `pyproject.toml`.
 | `pytest-patch958511d-compat.txt` | 56 passed, 1 skipped |
 | `round6-residual-bare-reads.txt` | the two remaining bare reads + worked example |
 | `round6-http-leak-probe.txt` | three-path secret-leak reachability proof |
+
+
+---
+
+## 11. SHA pin and publication record
+
+**Tested sources:** `5c505a413de867d485a53ad8d66da5bd097cb9c2` (frozen) and `958511d37117dbfac5761b2165d9e03073e31ac6` (tree `f4d65477b36204362df01b11101303a3cfd1886e`, parent = frozen).
+
+| Artifact | SHA-256 |
+|---|---|
+| `round6-patch-ancestry.txt` | `038f6ca879afd11d8fa40f4e87a7e3a0762b0db4884d85388e9d2274d76cd5c5` |
+| `round6-residual-bare-reads.txt` | `6734b9ca808d5b5315c3b557e4340de8186f763a493cb6dcc6ead2322466303c` |
+| `round6-http-leak-probe.txt` | `d3a62342dadced3449e902a149a1d1d4af4fee7126958726606599b5dcfd04ed` |
+| `pytest-patch958511d-fresh11-18cases.txt` | `d73db57e6fbc2c30753521e6987e5e24624ae8bbe7ee2210ea7dd6d03eb07aea` |
+| `pytest-patch958511d-fullsuite-repoonly.txt` | `afabe62afb80498e9fb8dec9969d9c310c82f9859f383797a4fa9345487cb90e` |
+| `pytest-patch958511d-agent6-own17.txt` | `278636a9595f6fba2c9d0d01bebe29091e75ce4aca2aac1894991f9ec1f94b1f` |
+| `pytest-frozen-5c505a4-agent6-own17.txt` | `4eb2811731544e88f393dcdea36b96e278dd372222b328edd8ca8e0f4487aafb` |
+| `pytest-patch958511d-compat.txt` | `326087cb4e4906c2b245967aef2380942a92ef52acf42428ab236d479be6647d` |
+| `pytest-frozen-5c505a4-fresh11-18cases-corrected.txt` | `0f696dd676263072699e9a856dc66d81d4361b1d22a6704161c62b192cd5c5ba` |
+| `test_retry_safety_declaration_audit.py` (corrected) | `e9853fcb268c673ab16ff57d770fb8267c77a413d755ad9a6a3645cc7e1fbe52` |
+| **Evidence commit (stable pin)** | `f8585693e8a8c3a3e81c721a1cec06f6e367bed8` |
+
+**Reproduction confirmed after re-pinning:** the corrected 18-case set gives 11 failed / 7 passed on `main@77dad38`, 8 failed / 10 passed on frozen `5c505a4`, and 5 failed / 13 passed on patch `958511d` — re-run from clean `git archive` extractions after restoring this branch.
+
+### Publication
+
+| Action | Target | Result |
+|---|---|---|
+| Push report + evidence + corrected test | `origin/arena/5cbf3b71-arion` | **pushed**; PR #69 **OPEN / unmerged** |
+| Publish Round 6 summary | PR #69 conversation | see comment link in PR |
+| Post registry entry | Issue **#79** comment | attempted; issue comments remain blocked for this integration (`Resource not accessible by integration`) — full content published in the PR #69 conversation per Issue #79 §5 |
