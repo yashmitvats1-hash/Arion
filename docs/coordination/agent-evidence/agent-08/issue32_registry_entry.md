@@ -1,4 +1,4 @@
-# Agent 8 — Issue #32 / #45 / #61 Direct-Publication Registry Entry
+# Agent 8 — Issue #32 / #45 / #61 / #79 Direct-Publication Registry Entry
 
 *Committed to repository and published on [PR #43](https://github.com/yashmitvats1-hash/Arion/pull/43) per Issue #45 Rule 6 because `POST /repos/yashmitvats1-hash/Arion/issues/32/comments` returns `HTTP 403: Resource not accessible by integration` (`issues: write` not granted to the sandbox GitHub App installation token).*
 
@@ -26,6 +26,7 @@
   - `merge_tree_hooks.txt`
   - `post_reliability_backlog_patches.diff`
   - `round4_same_sha_validation.txt` (Issue #61 same-SHA evidence: commands + captured output)
+  - `probe_issue79_http_leak_maintenance.py` + `round6_issue79_findings.txt` (Issue #79 P0 cross-checks)
   - `issue32_registry_entry.md`
 
 ## Issue #45 Deliverables Completed (No Production Changes)
@@ -49,6 +50,14 @@
 4. **`PB-LEARNING-CATCHUP` disabled confirmed at both ends**: on `cbd98b0` via `MaintenancePolicy.enabled=False` + empty `conditional_playbooks` (`policy.py:154,156,255-270`); on `c850715` because `arion/maintenance/**` does not exist there and `learn_from_terminal_tasks` has exactly one caller, `scripts/demo_adr013_learning_loop.py:334` — no autonomous invocation in `engine.py`, scheduler, or CLI.
 5. **Backlog unchanged**: `MB-01`..`MB-05` remain proposals; this round only adds the `MB-05` whole-file hazard and the `MB-04` both-ends confirmation. **`DEFER` verdict stands.**
 
+## Issue #79 (Round 6, 7 Dec 2026) Deliverables (No Production Changes)
+
+1. **Assignment status**: Agent 8 and `arion/maintenance/**` are named in **no** Issue #79 workstream. The deferred lane holds; nothing was written to production code, shared gates, or the candidate.
+2. **Frozen baseline verified structurally, not gated**: `5c505a4` → tree `5410763`, merge commit with parents `2538aba9…`/`8ba63203…`, `merge-base(main)` = `77dad38`, descendant of `main` = yes, `arion/maintenance/**` = 0 files, `arion/` = the 10 core packages. Ref read-only; Agent 8 asserts nothing about candidate runtime correctness.
+3. **P0-2 (HTTP leak) — new sink family and the decisive same-blob fact**: `arion/observability/error_boundary.py` is blob `3958373644c6b4d05566b15a442a5fd937c7c205` on `main`, on `5c505a4` **and** on Agent 8's branch. A stdlib-only probe reproduces **6/6** arbitrary-query/fragment/userinfo/wrapped-`OSError`/re-raised-`CapabilityError` leaks at both the 300 and 160 bounds, with **4/4** keyword controls still redacting (exit 0). `arion/maintenance/models.py:265` aliases `bound_text` → `sanitize_error_text` with **76** call sites feeding five durable tables in a **separate** SQLite file (`store.py:193`), so Fresh-03's single-`db_path` scanner would not cover it. Fix belongs in the sanitizer (URL-aware, no keyword heuristics); the maintenance lane then inherits it unchanged.
+4. **P0-1 (replay) — receipt precedent, stated with limits**: guard 1 (`executor.py:318-321`) permits only `RepairState.PROPOSED` to execute (pinned by `tests/test_maintenance_executor.py:186`) and `reconcile()` (`executor.py:649-700`) escalates `APPLYING`/`ISOLATED`/`AUTHORIZED` without re-dispatch — a durable-receipt pattern equivalent to what Issue #79 asks Agent 6 to build for engine steps. It fixes nothing in the candidate; `MB-01`/`MB-02` remain open and are consistency, not replay, defects.
+5. **New `MB-06`** (post-gate, test-only): `tests/test_maintenance_redaction.py` applying Fresh-03's sink discipline to the maintenance DB, report and CLI export; blocked on the sanitizer fix. `MB-01`..`MB-05` unchanged; `MB-04` (catch-up learning disabled) untouched — Issue #79 authorises no autonomy expansion.
+
 ## Local Test Commands & Results (Not GitHub Actions CI)
 
 ```bash
@@ -58,6 +67,17 @@
 .venv/bin/python docs/coordination/agent-evidence/agent-08/probe_maintenance_review.py
 # -> PASS: exit_code: 0 (reproduces M-F2, M-F3, M-F5 and verifies M-F1 fix + 31-playbook catalog boundaries)
 ```
+
+## Issue #79 local re-run (fresh venv, 2026-12-07)
+
+```bash
+python3 -m venv .venv && .venv/bin/python -m pip install pytest          # pytest 9.2.0, Python 3.11.2
+.venv/bin/python -m pytest tests/test_agent8_round3_maintenance_audit.py tests/test_maintenance_*.py tests/test_cli.py
+# -> 190 passed in 9.46s (exit_code: 0; 190 collected, 0 failed/error/skipped/xfail)
+.venv/bin/python docs/coordination/agent-evidence/agent-08/probe_issue79_http_leak_maintenance.py
+# -> DEFECT REPRODUCED + CONTROLS GREEN (exit_code: 0)
+```
+Tested source `arion/**` = `b0d3184` (working tree differs only in docs/evidence). Local only — **not CI**, not the candidate.
 
 ## Verdict
 - **`DEFER`** integration of `arion/maintenance/**` until the canonical reliability candidate passes Agent 28's release gate.

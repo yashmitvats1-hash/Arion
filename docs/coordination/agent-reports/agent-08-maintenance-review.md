@@ -356,3 +356,82 @@ Release-gating rule restated (`MB-04`, unchanged): `PB-LEARNING-CATCHUP` stays d
 ### 7. Publication path (Rule 7)
 
 Issue comments remain blocked with `HTTP 403 Resource not accessible by integration`; the complete Round 4 response is therefore published as a PR #43 review comment, with this report section and the evidence file committed to `arena/0078b87a-arion`, and the registry entry updated at [`docs/coordination/agent-evidence/agent-08/issue32_registry_entry.md`](../agent-evidence/agent-08/issue32_registry_entry.md).
+## Issue #79 (Round 6, 7 December 2026): No Assigned Workstream, Deferred Lane Held, and Two P0 Cross-Checks From `arion/maintenance/**` (Dated 2026-12-07)
+
+*Added per [Issue #79 — December 7 work orders](https://github.com/yashmitvats1-hash/Arion/issues/79). Earlier sections are preserved intact. **Zero production edits** and **zero changes to the candidate** were made in this round.*
+
+### 1. Assignment status: Agent 8 is not named in any Issue #79 workstream
+
+Issue #79 assigns P0/P1/P2 work to Agents 1, 2, 3, 5, 6, 10, 11, 13, 15, 16, 18, 21, 22, 23, 24, 25, 26, 27, 29, 30 and Fresh-01..Fresh-12. **`arion/maintenance/**` and Agent 8 appear in none of them**; the "no unrelated autonomy/learning/identity/resource subsystem work" rule and Issue #61's deferred-lane decision both continue to apply. Agent 8 therefore contributes no production code this round. What Agent 8 owes Issue #79 is what its own lane can prove or refute on the *exact* validated SHA, published here and in PR #43 — nothing else.
+
+- **Agent 8 branch**: `arena/0078b87a-arion`, HEAD at the start of this round `b0d3184389a5a30f4906eb3a6c9a98eea807ccdb`; `arion/maintenance/**` unchanged since `cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420`.
+- **No merge, no release, no force-push, no autonomy expansion, no edits to `tests/conftest.py`, `.github/**`, `pyproject.toml`, or any shared gate.**
+
+### 2. Frozen baseline `5c505a4` — structural verification only (Agent 8 does not gate the candidate)
+
+| Property | Value |
+|---|---|
+| Commit | `5c505a413de867d485a53ad8d66da5bd097cb9c2` |
+| Tree | `5410763bd0b46dab426bc28cceed0862cefd1d25` (matches Issue #79 §0) |
+| Parents | `2538aba9…` and `8ba63203…` (a merge commit, not a rewritten tree) |
+| `main` | `77dad38ed05e4992a471f86c205a626e96ab81a0` |
+| `merge-base(main, 5c505a4)` | `77dad38ed05e4992a471f86c205a626e96ab81a0`; `merge-base --is-ancestor` → **yes** |
+| `arion/` packages | exactly `capabilities cognition intelligence interfaces memory notifications observability orchestration runtime state` |
+| `arion/maintenance/**` | **0 files** |
+| `arion/identity|initiative|resource|collaboration` | **0 files** |
+
+The frozen ref was **read only** — not modified, amended or moved. Agent 8 asserts **nothing** about the candidate's runtime correctness; the HOLD stands and gating `5c505a4` (or the promised remediation descendant) remains Agent 24's and Agent 28's call. No remediation descendant was published at the time of this inspection, so agent-side revalidation against one would have been testing a moving name — Agent 8 did not do that.
+
+### 3. P0-2 cross-check — the HTTP credential leak is one unmodified sanitizer, and `arion/maintenance/**` is a ninth sink family
+
+This is the substantive finding of the round. `arion/observability/error_boundary.py::sanitize_error_text` is the single function every durable diagnostic string passes through, and it is **byte-identical** on `main` (`77dad38`), the frozen baseline (`5c505a4`) and Agent 8's branch: blob `3958373644c6b4d05566b15a442a5fd937c7c205` on all three.
+
+Reproduced with a stdlib-only probe ([`probe_issue79_http_leak_maintenance.py`](../agent-evidence/agent-08/probe_issue79_http_leak_maintenance.py), exit `0`, output in [`round6_issue79_findings.txt`](../agent-evidence/agent-08/round6_issue79_findings.txt) §4):
+
+- **6 of 6 leak cases survive**, at both the 300-char general bound and the 160-char maintenance-evidence bound: arbitrary query keys (`?receipt=AB12CD34&page=2`, `?id=9f2a77&sig=Zm9vYmFy`), fragments (`#frag-secret`), userinfo (`https://svc-user:s3cr3t@…`), and both Fresh-03 transport shapes — wrapped `OSError` (`<urlopen error https://…?receipt=…>`) and re-raised `CapabilityError`.
+- **4 of 4 keyword positive controls still redact** (`Bearer …`, `?token=…`, `sk-…`, `password=…`), which is exactly why the defect persists: the mechanism matches *names*, and Issue #79's cases use non-credential names.
+
+Why this concerns the maintenance lane specifically: `arion/maintenance/models.py:265` defines `bound_text()` as a direct alias of `sanitize_error_text`, and there are **76** `bound_text(...)` call sites across 11 maintenance modules, feeding five durable tables (`maintenance_incidents`, `maintenance_repairs`, `maintenance_authorizations`, `maintenance_budgets`, `maintenance_breakers`) plus report/CLI exports. `SQLiteMaintenanceStore(db_path)` is an operator-supplied **separate** database file (`store.py:193`), so Fresh-03's `_scan_non_exec_sinks_for_tokens` (one `db_path` + one JSONL path, `tests/independent/fresh-03/test_approval_boundary_adversarial.py:1068`) would not cover it.
+
+Three consequences, stated with their limits:
+
+1. **No defect is claimed in the frozen candidate from this.** `arion/maintenance/**` is absent from `5c505a4` (0 files), so the maintenance sinks cannot leak on that SHA. This matters only when the lane is integrated post-gate.
+2. **The fix belongs in the sanitizer, not at call sites.** A URL-aware scrub in `sanitize_error_text` that preserves scheme/host/path and the refusal reason, and removes userinfo/query/fragment from *any* URL token (no keyword heuristics), reaches all 76 maintenance call sites with no maintenance-side change. That is the same conclusion Issue #79 §2 reaches for the engine boundary; this round adds a second, independent consumer of that function.
+3. **Post-gate verification is required, and is now backlog item `MB-06`** (see §6).
+
+### 4. P0-1 cross-check — the maintenance lane already implements the receipt pattern the engine lacks (static attestation, no candidate claim)
+
+Read statically (not executed against `5c505a4`):
+
+- `arion/maintenance/executor.py:318-321` (guard 1) refuses any repair whose state is not `RepairState.PROPOSED`: *"repair is {state}; only a PROPOSED repair may be executed"*, pinned by `tests/test_maintenance_executor.py:186`.
+- `arion/maintenance/executor.py:649-700` (`reconcile()`) resolves interrupted work **without re-dispatch**: `APPLYING` → `ESCALATED` ("the outcome is unknown and a human must reconcile it"), `ISOLATED`/`AUTHORIZED` → `ESCALATED` ("no change was applied").
+
+So a `VERIFIED`/`APPLIED` repair is never re-executed after restart or replan: the durable `RepairState` receipt, not path/text similarity, is the identity. This is the same shape Issue #79 §2 asks Agent 6 to build for engine steps ("propose the smallest safe identity for matching a completed effect to its replan descendant"), and it is available as a worked precedent inside this repository.
+
+Two limits are stated plainly: (a) the pattern covers *maintenance repairs*, not engine step dispatch — it fixes nothing in the candidate; (b) the lane's own gaps `M-F2`/`M-F3` (`MB-01`/`MB-02`: a stranded `APPLIED` repair does not block single-flight, and the supervisor wastes a run budget instead of reconciling) remain **open** and are *not* replay defects — they are consistency defects around receipts.
+
+### 5. Refreshed local test evidence on Agent 8's own SHA (local only — not CI, not the candidate)
+
+A fresh virtualenv was created in this session (the previous one did not survive the container reset); the project declares zero runtime dependencies, so only `pytest` was installed.
+
+```bash
+python3 -m venv .venv && .venv/bin/python -m pip install pytest   # pytest 9.2.0, Python 3.11.2
+.venv/bin/python -m pytest tests/test_agent8_round3_maintenance_audit.py tests/test_maintenance_*.py tests/test_cli.py
+# -> 190 passed in 9.46s   (exit_code: 0)
+.venv/bin/python docs/coordination/agent-evidence/agent-08/probe_issue79_http_leak_maintenance.py
+# -> RESULT: DEFECT REPRODUCED + CONTROLS GREEN   (exit_code: 0)
+```
+
+Collected `190`, passed `190`, failed `0`, errors `0`, skipped `0`, xfail `0`. Tested source: `arion/**` at `b0d3184` (the only working-tree changes this round are documentation/evidence files). **These results are not evidence about `5c505a4`, are not GitHub Actions, and are not offered toward the release gate.**
+
+### 6. Backlog delta and unchanged gates
+
+- **New `MB-06`** (post-gate, test-only): add `tests/test_maintenance_redaction.py` that drives a real maintenance run whose evidence contains URL-bearing failures (arbitrary query names, fragment, userinfo, wrapped `OSError`, re-raised `CapabilityError`) and asserts **zero** query-name/query-value/fragment/userinfo occurrences in all five maintenance tables, the report output and the CLI export — i.e. apply Fresh-03's sink discipline to the maintenance `db_path` and exports. Blocked on the sanitizer fix landing on the candidate; the probe in §3 is its pre-fix negative control (currently 6/6 leaking).
+- **`MB-01`..`MB-04` unchanged**; `MB-04` in particular is untouched by this round: catch-up learning stays disabled, and Issue #79 authorises no autonomy or self-learning expansion.
+- **`MB-05` constraint unchanged** (only the 27 additive event kinds as a patch; never whole-file `events.py`/`cli.py`/`store.py`).
+
+### 7. Evidence classification and publication
+
+- All findings are **local** `git`/`ls-tree`/`git rev-parse` inspections plus one stdlib-only probe and one local pytest run (`Python 3.11.2`, `pytest 9.2.0`, `git 2.39.5`). **No GitHub Actions run was observed or claimed for any SHA in this round.** Local tests are not CI.
+- Issue comments remain blocked (`HTTP 403 Resource not accessible by integration`), so the complete Round 6 response is published as a PR #43 review comment, with this section, the probe and the captured evidence committed to `arena/0078b87a-arion`.
+- **Status: `DEFER` (unchanged) — maintenance lane excluded; `INCONCLUSIVE` for anything about the candidate, which Agent 8 did not test.**
