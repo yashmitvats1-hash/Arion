@@ -1,0 +1,45 @@
+# Fresh-03 Round-3 live-ref & canonical-candidate verification record
+# Generated from live GitHub fetches + local git/pytest artifacts on 2026-12-06.
+
+== 1. Live remote refs & CI check state (fetched 2026-12-06T06:07:36Z) ==
+timestamp_utc: 2026-12-06T06:07:36Z
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+--- Actions total_count ---
+0
+--- commit status checks on 5c505a41 ---
+{"state":"pending","total":0}
+{"total_count":0}
+
+== 2. Candidate commit ancestry & tree identity ==
+candidate ref: refs/heads/candidate/reliability-2026-12-05
+candidate sha: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+merge-base(main, 5c505a41): 77dad38ed05e4992a471f86c205a626e96ab81a0
+commit tree oid: 5410763bd0b46dab426bc28cceed0862cefd1d25
+arion/ tree oid @ 5c505a41: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+arion/ tree oid @ 8ba63203 (Round-2 PR #62 tip): ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests/ tree oid @ 5c505a41: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+tests/ tree oid @ 8ba63203: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+diff 8ba63203e23cff5d7526536d614249ae5067d75b..5c505a413de867d485a53ad8d66da5bd097cb9c2:
+ .../agent-06/registry-entry-2026-12-05.md          | 67 ++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+arion/ + tests/ + pyproject.toml diff 8ba63203..5c505a41: EMPTY (byte-identical)
+NOTE: shallow clone graft boundary is 77dad38ed05e4992a471f86c205a626e96ab81a0; local rev-list counts are truncated relative to coordinator's full clone (61 ahead / 0 behind main). merge-base confirms 5c505a41 descends from main@77dad38.
+
+== 3. Fresh-03 isolated runs on 5c505a41 (LOCAL pytest, pre-CI; never pooled) ==
+Runner blob: f3ad47db8a2f7389912f0704ea6daf9539c0bf05
+Initial 34-case replay (blob b9f3aea75ede490159b919ab1023607a291032c7):
+[candidate-5c505a41 @ 5c505a413de8] exit=1 counts={'tests': 34, 'passed': 15, 'failed': 19, 'errors': 0, 'skipped': 0} time=4.558s
+Final 38-case superset (blob 312cccb0ecf49046698537ee0a8cc7b1405dd07d; +s07a,s07b,s08,s09; 0 original defs changed):
+[candidate-5c505a41 @ 5c505a413de8] exit=1 counts={'tests': 38, 'passed': 16, 'failed': 22, 'errors': 0, 'skipped': 0} time=5.602s
+======================== 22 failed, 16 passed in 5.19s =========================
+attestation: {"arion_tree_oid": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "commit_tree_oid": "5410763bd0b46dab426bc28cceed0862cefd1d25", "arion_files_verified": 78, "arion_blobs_match": true}
+child probe + pytest env: {"arion_file": "/tmp/fresh03-candidate-5c505a41-5c505a413de8-u83xlvk4/src/arion/__init__.py", "python": "3.11.2", "pytest": "9.2.0", "sqlite": "3.40.1", "platform": "Linux-6.1.158+-x86_64-with-glibc2.36"}
+cwd: /tmp/fresh03-candidate-5c505a41-5c505a413de8-u83xlvk4/src
+command: /tmp/fresh03-venv/bin/python -m pytest -o addopts= -p no:cacheprovider -ra -v --junitxml=/home/user/Arion/docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-5c505a413de8.junit.xml tests/independent/fresh-03/test_approval_boundary_adversarial.py
+
+== 4. Unmodified shipped-suite control on pure 5c505a41 export (NO Fresh-03 overlay) ==
+attestation: {"arion_file": "/tmp/f03-cand-shipped-NgRpVx/src/arion/__init__.py", "python": "3.11.2", "pytest": "9.2.0", "sqlite": "3.40.1", "platform": "Linux-6.1.158+-x86_64-with-glibc2.36"}
+============================= 171 passed in 14.11s =============================
+=== EXIT CODE: 0 ===

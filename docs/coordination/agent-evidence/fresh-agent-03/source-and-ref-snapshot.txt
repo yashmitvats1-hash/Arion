@@ -1,0 +1,49 @@
+# Fresh-03 source & remote-ref snapshot — captured 2026-12-06 UTC
+## main and required files
+origin/main: 77dad38ed05e4992a471f86c205a626e96ab81a0
+README.md blob on main: 2036e5a8a3d584127a6b31e0ccaf5897766dcfa3
+docs/architecture.md blob on main: bed521f965d7f41940512272ed92eeda7966b2fd
+
+## Remote branch checks
+$ git ls-remote origin coordination/30-agent-work-orders-2026-12-05 candidate/reliability-2026-12-05
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+(exit 0; candidate/reliability-2026-12-05 produced NO line — ref absent on origin)
+
+$ git ls-remote --heads origin 'refs/heads/candidate/*' 'refs/heads/canonical/*' 'refs/heads/integration/*'
+(exit 0; empty — no candidate/canonical/integration branches on origin)
+
+## Ancestry: main vs coordination target
+merge-base(origin/main, origin/coordination/30-agent-work-orders-2026-12-05): 77dad38ed05e4992a471f86c205a626e96ab81a0
+rev-list --left-right --count coordination...main: 2	0 (2 coordination-only commits, 0 main-only commits)
+
+## GitHub Actions / workflows live checks
+$ gh api repos/yashmitvats1-hash/Arion/actions/runs
+{"total_count":0}
+$ gh api repos/yashmitvats1-hash/Arion/actions/workflows
+{"total_count":0}
+.github/workflows on main: HTTP 404 Not Found
+.github/workflows on coordination/30-agent-work-orders-2026-12-05: HTTP 404 Not Found
+.github/workflows on PR #62 head 5c505a413de867d485a53ad8d66da5bd097cb9c2:
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+
+
+## PR head SHAs at inspection time
+PR #30 [open, draft=false] head=arena/851b650e-arion@15a3dd0f2ea6c25288635bbdee08b47f3f089f09 base=main updated=2026-12-05T10:46:08Z
+PR #31 [open, draft=true] head=arena/37d122c8-arion@55c9f768afa31696134d4c76a9c83fdce5cc943a base=main updated=2026-12-05T10:24:56Z
+PR #38 [open, draft=false] head=arena/d5a28be7-arion@d635a517c8ec38233027859b257fa7b59c26a0f7 base=main updated=2026-12-05T10:10:50Z
+PR #40 [open, draft=false] head=arena/ab1896cc-arion@99d7a35ed2bb340e8a5367dbb60069c75229bf1e base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:22:27Z
+PR #44 [open, draft=false] head=arena/b8381118-arion@a110737e0c72307d488584d4b5d1a0d7ceb83e2c base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:24:36Z
+PR #54 [open, draft=true] head=arena/493ae8e6-arion@3f4c711377d9baafd85168ccdae8bb055b924346 base=main updated=2026-12-05T11:00:34Z
+PR #57 [open, draft=false] head=arena/c1c7c4b5-arion@df20a7a469ed34bc3439b8470cd8d8a77a689f14 base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:40:05Z
+PR #58 [open, draft=false] head=arena/10181e62-arion@fbf115d370623fc09ac2c46aca1e717d31836528 base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:18:27Z
+PR #59 [open, draft=false] head=arena/b5b8fb28-arion@16a0095597e82d124e0eb44505342269396c5737 base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:21:30Z
+PR #60 [open, draft=false] head=arena/b359d664-arion@8f1879fba37b85b909993ef9e2c86afc38d10ffd base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:24:07Z
+PR #62 [open, draft=true] head=arena/59278080-arion@5c505a413de867d485a53ad8d66da5bd097cb9c2 base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:46:16Z
+PR #63 [open, draft=true] head=arena/851b650e-arion@15a3dd0f2ea6c25288635bbdee08b47f3f089f09 base=coordination/30-agent-work-orders-2026-12-05 updated=2026-12-05T10:26:29Z
+
+## PR #30 / PR #63 shared-head check (added during inspection)
+PR #30 and PR #63 share head branch arena/851b650e-arion @ 15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+rev-list --left-right --count 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b...15a3dd0f2ea6c25288635bbdee08b47f3f089f09: 0	3 (15a3dd0f = 97d94d2 + 3 docs/evidence-only commits)
+arion tree 97d94d2: 906776843295cac07afa3b498dbe8af851086911
+arion tree 15a3dd0: 906776843295cac07afa3b498dbe8af851086911
+note: local workspace clone is shallow at 77dad38 (.git/shallow has 1 boundary entry); pre-main merge-base ancestry (P1/P4) is quoted from Agent 1's fresh-clone measurements, not locally recomputed.
