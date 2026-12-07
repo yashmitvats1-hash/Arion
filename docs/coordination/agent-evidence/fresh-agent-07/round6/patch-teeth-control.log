@@ -1,0 +1,21 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_child_failing_for_another_reason_does_not_pass ______________
+
+    def test_child_failing_for_another_reason_does_not_pass():
+        open("/tmp/teeth/other_failure.py", "w").write("raise SystemExit('some other breakage')\n")
+        out = _run("/tmp/teeth/other_failure.py")
+        assert out.returncode != 0
+        assert "reproduced" not in out.stdout
+>       assert "No module named 'arion'" in out.stderr   # <-- must FAIL: wrong reason
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert "No module named 'arion'" in 'some other breakage\n'
+E        +  where 'some other breakage\n' = CompletedProcess(args=['/tmp/wheel-venv/bin/python', '-I', '-S', '/tmp/teeth/other_failure.py'], returncode=1, stdout='', stderr='some other breakage\n').stderr
+
+teeth/test_patch_has_teeth.py:19: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED teeth/test_patch_has_teeth.py::test_child_that_cannot_import_passes
+FAILED teeth/test_patch_has_teeth.py::test_child_failing_for_another_reason_does_not_pass
+1 failed, 1 passed in 0.03s
+EXIT=1

@@ -1,0 +1,17 @@
+Fresh-07 — Round 6 (Issue #79, P1 harness lane) — publication record
+generated: 2026-12-07T08:22:03Z
+
+Report commit (contains the report and all round-6 evidence):
+  7f71aa06e30e537316df5b3868745160abddff4b   (see the follow-up commit that added this file)
+  docs(fresh-07): round 6 — declared runner mode RSM-1, four-mode matrix, F10 CI-shape finding
+
+source SHA under test (frozen, unmoved): 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree: 5410763bd0b46dab426bc28cceed0862cefd1d25
+main:                                    77dad38ed05e4992a471f86c205a626e96ab81a0
+PR base head:                            f32afa2071c35321d62768f81c99d7ce01073d94
+
+NOT APPLIED anywhere: 0001-f10-standalone-control-constructed-precondition.patch
+  (verified on a scratch export only; export restored, sha256 verified)
+
+Local evidence only — not CI (0 check-runs at the frozen SHA).
+No production code, repository test, fixture, gate, workflow or other agent's file edited.

@@ -1,0 +1,28 @@
+# F10 child behaviour per install shape (corrected: both shells have their install present) — 2026-12-07T08:15:10Z — source 5c505a41 — LOCAL
+
+########## shape=editable  python=/tmp/cand-venv/bin/python
+-- child import resolution --
+/tmp/cand/arion/__init__.py
+-- exact child from tests/test_f10_child_import_attestation.py:83-87 --
+exit=1
+stdout_head: {"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "blocked
+stderr_tail: 
+contains 'reproduced': yes
+-- same child, isolated (-I -S): the constructed precondition --
+exit=1
+stderr_tail: ModuleNotFoundError: No module named 'arion'
+contains 'reproduced': no
+
+########## shape=wheel  python=/tmp/wheel-venv/bin/python
+-- child import resolution --
+/tmp/wheel-venv/lib/python3.11/site-packages/arion/__init__.py
+-- exact child from tests/test_f10_child_import_attestation.py:83-87 --
+exit=1
+stdout_head: 
+stderr_tail:     raise RuntimeError(
+RuntimeError: crash child imported another tree: {"child_returncode": 86, "child_stdout": "", "child_stderr": "", "parent_tree": "/tmp/wheel-venv/lib/python3.11/site-packages/arion/__init__.py", "child_tree": "/tmp/cand/arion/__init__.py", "harness_tree": "/tmp/cand/arion/__init__.py"}
+contains 'reproduced': no
+-- same child, isolated (-I -S): the constructed precondition --
+exit=1
+stderr_tail: ModuleNotFoundError: No module named 'arion'
+contains 'reproduced': no

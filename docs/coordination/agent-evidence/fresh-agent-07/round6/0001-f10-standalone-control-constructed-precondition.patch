@@ -1,0 +1,40 @@
+Subject: F10 standalone control: construct the cannot-import precondition (Fresh-07 proposal)
+Target path (the only file touched): tests/test_f10_child_import_attestation.py
+Applies to: 5c505a413de867d485a53ad8d66da5bd097cb9c2 (sha256 1087c4ff00d34d92d1e257b586f119b875fe3c492023cd0e1315e44c45cf0e5d)
+
+--- a/tests/test_f10_child_import_attestation.py	2026-12-07 08:15:42.994089239 +0000
++++ b/tests/test_f10_child_import_attestation.py	2026-12-07 08:15:43.002089288 +0000
+@@ -78,15 +78,31 @@
+ 
+ 
+ def test_f10_standalone_script_that_cannot_import_fails_loudly(tmp_path):
+-    """A standalone run that cannot import the candidate must not print a verdict."""
++    """A standalone run that cannot import the candidate must not print a verdict.
++
++    The precondition is constructed, not inherited.  ``-I -S`` drops
++    site-packages, the user site directory, ``PYTHON*`` environment variables and
++    the script directory, so the child cannot import ``arion`` regardless of how
++    the runner installed it (nothing / editable / wheel).  Inheriting the
++    precondition from the runner made this control install-dependent: green with
++    nothing installed, red under an editable install (the child imported the same
++    tree, so the script printed its verdict), and green again under a wheel for an
++    unrelated reason (the child's tree disagreed with the parent's).
++    """
+     env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+     out = subprocess.run(
+-        [sys.executable, str(REPO / "scripts" / "audit_issue18_repro.py"),
++        [sys.executable, "-I", "-S", str(REPO / "scripts" / "audit_issue18_repro.py"),
+          "--case", "crash_append_duplicate"],
+         capture_output=True, text=True, timeout=180, cwd=str(tmp_path), env=env,
+     )
+     assert out.returncode != 0
+     assert "reproduced" not in out.stdout
++    # Fail loudly only for the reason this control is about.  If the child dies for
++    # some other reason, that is harness breakage and must not read as a pass: under
++    # a wheel install the unpatched version was green exactly because the child
++    # raised RuntimeError("crash child imported another tree") instead of failing to
++    # import, which is the wrong-tree path, not this control.
++    assert "No module named 'arion'" in out.stderr, out.stderr[-2000:]
+ 
+ 
+ def _foreign_checkout(tmp_path: Path) -> Path:

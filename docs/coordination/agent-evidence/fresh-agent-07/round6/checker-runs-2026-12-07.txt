@@ -1,0 +1,120 @@
+# Fresh-07 checker applied to the mode matrix — 2026-12-07T08:21:03Z — source 5c505a41 — LOCAL
+# tool: ../round5/check_environment_declaration.py (checks D1-D8)
+
+## UNPATCHED: clean vs editable (frozen test file)
+PASS  D1 declaration-complete [unpatched-clean]
+PASS  D2 counts-reconcile [unpatched-clean]
+PASS  D3 single-tree [unpatched-clean]
+PASS  D4 exit-consistency [unpatched-clean]
+SKIP  D5 invocation-hygiene [unpatched-clean]
+PASS  D6 skips-xfails-accounted [unpatched-clean]
+PASS  D7 attestation [unpatched-clean]
+PASS  D1 declaration-complete [unpatched-editable]
+PASS  D2 counts-reconcile [unpatched-editable]
+PASS  D3 single-tree [unpatched-editable]
+PASS  D4 exit-consistency [unpatched-editable]
+SKIP  D5 invocation-hygiene [unpatched-editable]
+PASS  D6 skips-xfails-accounted [unpatched-editable]
+PASS  D7 attestation [unpatched-editable]
+FAIL  D8 env-invariance
+        - environment-dependent verdict: unpatched-clean exit 0 vs unpatched-editable exit 1
+        - environment-dependent failures between unpatched-clean and unpatched-editable: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+        - labels are distinct; disagreement is not a labelling artefact
+
+verdict: FAIL (14/15 checks passed)
+  unpatched-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  unpatched-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=36 failed=1 skipped=2 xfailed=0 exit=1
+rc=1
+
+## UNPATCHED: clean vs wheel (the CI shape)
+PASS  D1 declaration-complete [unpatched-clean]
+PASS  D2 counts-reconcile [unpatched-clean]
+PASS  D3 single-tree [unpatched-clean]
+PASS  D4 exit-consistency [unpatched-clean]
+SKIP  D5 invocation-hygiene [unpatched-clean]
+PASS  D6 skips-xfails-accounted [unpatched-clean]
+PASS  D7 attestation [unpatched-clean]
+PASS  D1 declaration-complete [unpatched-wheel]
+PASS  D2 counts-reconcile [unpatched-wheel]
+PASS  D3 single-tree [unpatched-wheel]
+PASS  D4 exit-consistency [unpatched-wheel]
+SKIP  D5 invocation-hygiene [unpatched-wheel]
+PASS  D6 skips-xfails-accounted [unpatched-wheel]
+PASS  D7 attestation [unpatched-wheel]
+PASS  D8 env-invariance
+
+verdict: PASS (15/15 checks passed)
+  unpatched-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  unpatched-wheel: install=wheel pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+rc=0
+
+## UNPATCHED: all four declared modes
+PASS  D1 declaration-complete [unpatched-clean]
+PASS  D2 counts-reconcile [unpatched-clean]
+PASS  D3 single-tree [unpatched-clean]
+PASS  D4 exit-consistency [unpatched-clean]
+SKIP  D5 invocation-hygiene [unpatched-clean]
+PASS  D6 skips-xfails-accounted [unpatched-clean]
+PASS  D7 attestation [unpatched-clean]
+PASS  D1 declaration-complete [unpatched-foreign-pythonpath]
+PASS  D2 counts-reconcile [unpatched-foreign-pythonpath]
+PASS  D3 single-tree [unpatched-foreign-pythonpath]
+PASS  D4 exit-consistency [unpatched-foreign-pythonpath]
+SKIP  D5 invocation-hygiene [unpatched-foreign-pythonpath]
+PASS  D6 skips-xfails-accounted [unpatched-foreign-pythonpath]
+PASS  D7 attestation [unpatched-foreign-pythonpath]
+PASS  D1 declaration-complete [unpatched-editable]
+PASS  D2 counts-reconcile [unpatched-editable]
+PASS  D3 single-tree [unpatched-editable]
+PASS  D4 exit-consistency [unpatched-editable]
+SKIP  D5 invocation-hygiene [unpatched-editable]
+PASS  D6 skips-xfails-accounted [unpatched-editable]
+PASS  D7 attestation [unpatched-editable]
+PASS  D1 declaration-complete [unpatched-wheel]
+PASS  D2 counts-reconcile [unpatched-wheel]
+PASS  D3 single-tree [unpatched-wheel]
+PASS  D4 exit-consistency [unpatched-wheel]
+SKIP  D5 invocation-hygiene [unpatched-wheel]
+PASS  D6 skips-xfails-accounted [unpatched-wheel]
+PASS  D7 attestation [unpatched-wheel]
+FAIL  D8 env-invariance
+        - environment-dependent verdict: unpatched-clean exit 0 vs unpatched-editable exit 1
+        - environment-dependent failures between unpatched-clean and unpatched-editable: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+        - labels are distinct; disagreement is not a labelling artefact
+
+verdict: FAIL (28/29 checks passed)
+  unpatched-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  unpatched-foreign-pythonpath: install=none pythonpath=/tmp/evil cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  unpatched-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=36 failed=1 skipped=2 xfailed=0 exit=1
+  unpatched-wheel: install=wheel pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+rc=1
+
+## PATCHED (proposal applied to the scratch export): clean + editable + wheel
+PASS  D1 declaration-complete [patched-clean]
+PASS  D2 counts-reconcile [patched-clean]
+PASS  D3 single-tree [patched-clean]
+PASS  D4 exit-consistency [patched-clean]
+SKIP  D5 invocation-hygiene [patched-clean]
+PASS  D6 skips-xfails-accounted [patched-clean]
+PASS  D7 attestation [patched-clean]
+PASS  D1 declaration-complete [patched-editable]
+PASS  D2 counts-reconcile [patched-editable]
+PASS  D3 single-tree [patched-editable]
+PASS  D4 exit-consistency [patched-editable]
+SKIP  D5 invocation-hygiene [patched-editable]
+PASS  D6 skips-xfails-accounted [patched-editable]
+PASS  D7 attestation [patched-editable]
+PASS  D1 declaration-complete [patched-wheel]
+PASS  D2 counts-reconcile [patched-wheel]
+PASS  D3 single-tree [patched-wheel]
+PASS  D4 exit-consistency [patched-wheel]
+SKIP  D5 invocation-hygiene [patched-wheel]
+PASS  D6 skips-xfails-accounted [patched-wheel]
+PASS  D7 attestation [patched-wheel]
+PASS  D8 env-invariance
+
+verdict: PASS (22/22 checks passed)
+  patched-clean: install=none pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  patched-editable: install=editable pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+  patched-wheel: install=wheel pythonpath=unset cwd=/tmp/cand -> passed=37 failed=0 skipped=2 xfailed=0 exit=0
+rc=0
