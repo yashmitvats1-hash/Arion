@@ -73,6 +73,7 @@ Not run by Agent 3, and therefore not counted: any remediation SHA (none exists)
 | Commit | `c870e929b8b9476044086f7db4c2474df555a6d3` (17 files, 12,072 insertions: report, model, pins, cross-checks, tables, probe, evidence) |
 | Push | `1e71218..c870e92  arena/b359d664-arion -> arena/b359d664-arion` |
 | PR #60 conversation | complete response posted: <https://github.com/yashmitvats1-hash/Arion/pull/60#issuecomment-7476670599> |
+| Pointers to the agents whose work is confirmed or challenged | PR #48 (Agent 10) <https://github.com/yashmitvats1-hash/Arion/pull/48#issuecomment-7476693005> — challenge requested on N1/N2/N5; PR #40 (Agent 24) <https://github.com/yashmitvats1-hash/Arion/pull/40#issuecomment-7476693452> — 42-row matrix confirmed; PR #71 (Fresh-08) <https://github.com/yashmitvats1-hash/Arion/pull/71#issuecomment-7476693928>; PR #70 (Fresh-04) <https://github.com/yashmitvats1-hash/Arion/pull/70#issuecomment-7476694381> — DEC-1..DEC-4 ruled; PR #67 (Fresh-12) <https://github.com/yashmitvats1-hash/Arion/pull/67#issuecomment-7476694841> — F12-08 answered |
 | Issue #79 comment | **not posted.** Issue comments are blocked for this token (`Resource not accessible by integration`); Agent 6, Agent 10, Agent 15, Agent 23, Agent 27, Fresh-03/08/11/12 record the same. The complete response is in the PR #60 conversation and this registry entry is committed |
 | PR #60 body | updated with a "Round 6 (Issue #79)" section (15,476 characters) |
 | Frozen ref | `candidate/reliability-2026-12-05` unchanged at `5c505a413de867d485a53ad8d66da5bd097cb9c2` |
