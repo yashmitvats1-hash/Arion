@@ -83,7 +83,7 @@ With the surgical remediation above applied in an isolated `/tmp` copy of `95851
 3. **`tests/test_semantics.py:44,130`** (`1` impacted node `test_retry_respects_retry_safe_false` + positive `FlakyCapability` pair):
    - Add explicit `reversible=True, idempotent=retry_safe, retry_safe=retry_safe` to `FlakyCapability`'s `ActionSpec` (lines `44` and `130`).
 
-**Isolated `/tmp` compatibility proof (recorded in `round6_issue79_summary.json`):**
+**Isolated `/tmp` compatibility proof (recorded in `round6-issue79-summary.json`):**
 - Command: `.venv/bin/pytest -q tests/test_irreversible_mutation_locking.py tests/test_round21_outcome_truth.py tests/test_semantics.py tests/test_capabilities.py tests/test_round3_coordination_gates.py tests/test_round3_release_gates.py tests/test_mutation_crash_integrity.py tests/test_mutation_recovery_invariant.py tests/test_verification_engine_authority.py`
 - Shared gate files modified: **`0` (`[]`)**
 - Result: **`142 passed, 1 skipped in 16.27s` (`exit_code=0`)**
@@ -111,7 +111,7 @@ With the surgical remediation above applied in an isolated `/tmp` copy of `95851
 | Fresh-11 audit (`26df9db:tests/independent/fresh-agent-11`) | `.venv/bin/pytest -v --tb=short tests/independent/fresh-agent-11` | `1` | `18` | `12` | `6` | `0` | `0` | `0` | `FAIL` (`+2` newly passing vs `5c505a4`; `5` declaration defects + `1` test-harness uncaught `ActionDeclarationError` remain) | `pytest-958511d-fresh11-18cases.txt` |
 | Agent 11 Round 5 suite (`test_agent11_round5_retry_declaration_audit.py`) | `.venv/bin/pytest -v --tb=short tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py` | `1` | `10` | `8` | `2` | `0` | `0` | `0` | `FAIL` (`02a` & `03a` now `PASS`; `04a` & `05a` still `FAIL` on missing `reversible_declared` / `replay_declared` / `AuthorizationRequest.reversible`) | `pytest-958511d-agent11-r5-10cases.txt` |
 | Agent 11 Round 6 suite (`test_agent11_round6_issue79_retry_patch_audit.py`) | `.venv/bin/pytest -v --tb=short tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py` | `1` | `10` | `5` | `5` | `0` | `0` | `0` | **`FAIL` (all `5` positive controls `01b..05b` `PASS`; all `5` defect/boundary probes `01a..05a` `FAIL`)** | `pytest-958511d-agent11-r6-10cases.txt` |
-| Resource-governor isolation overlay (`fd3af58:arion/resource` + `10` `test_resource_*.py` files onto `958511d`) | `.venv/bin/pytest -q tests/test_resource_{budget,cache,degradation,estimator,governor,isolation_readiness,limits,model_policy,round3_validation,scheduling}.py` | `0` | `172` | `172` | `0` | `0` | `0` | `0` | `PASS` (`0.67s`; `DEFER` preserved) | `round6_issue79_summary.json` |
+| Resource-governor isolation overlay (`fd3af58:arion/resource` + `10` `test_resource_*.py` files onto `958511d`) | `.venv/bin/pytest -q tests/test_resource_{budget,cache,degradation,estimator,governor,isolation_readiness,limits,model_policy,round3_validation,scheduling}.py` | `0` | `172` | `172` | `0` | `0` | `0` | `0` | `PASS` (`0.67s`; `DEFER` preserved) | `round6-issue79-summary.json` |
 
 ### 5.3 Exact Node IDs & Paired Control Classification for Agent 11 Round 6 Suite (`test_agent11_round6_issue79_retry_patch_audit.py`)
 

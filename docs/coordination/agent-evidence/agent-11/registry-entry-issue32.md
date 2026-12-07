@@ -96,7 +96,7 @@
 - **Evidence (`docs/coordination/agent-evidence/agent-11/round6-2026-12-07/`):**
   - `run_round6_issue79_audit.py`
   - `test_agent11_round6_issue79_retry_patch_audit.py`
-  - `round6_issue79_summary.json`
+  - `round6-issue79-summary.json`
   - `pytest-5c505a4-agent6-17gates.txt`
   - `pytest-5c505a4-fresh11-18cases.txt`
   - `pytest-5c505a4-agent11-r5-10cases.txt`
@@ -113,6 +113,8 @@
   - On frozen `5c505a413de867d485a53ad8d66da5bd097cb9c2`: Agent 6 `17` gates -> `5 passed, 12 failed` (`exit 1`); Fresh-11 `18` cases (`@ 26df9db`) -> `10 passed, 8 failed` (`exit 1`); Agent 11 R5 `10` cases -> `6 passed, 4 failed` (`exit 1`); Agent 11 R6 `10` cases -> `4 passed, 6 failed` (`exit 1`).
   - On proposal `958511d37117dbfac5761b2165d9e03073e31ac6`: Agent 6 `17` gates -> `17 passed, 0 failed` (`exit 0`); Fresh-11 `18` cases (`@ 26df9db`) -> `12 passed, 6 failed` (`exit 1`); Agent 11 R5 `10` cases -> `8 passed, 2 failed` (`exit 1`); Agent 11 R6 `10` cases -> **`5 passed (positive controls 01b..05b), 5 failed (defects/boundaries 01a..05a)`** (`exit 1`).
 - **Verdict on `958511d37117dbfac5761b2165d9e03073e31ac6`:** **`FAIL` (partial remediation)** — `AC-R5-11-4` is `PASS`, while `AC-R5-11-1, 2, 3, 5` remain `FAIL` due to `R6-A11-01` (`engine.py:888` `_replay_unsafe_unfinished` raw `spec.retry_safe`), `R6-A11-02` (`engine.py:5747` post-mutation `save_task` `finally:` raw `spec.retry_safe`), `R6-A11-03` (`registry.py:342` + `engine.py:5793` contradictory/undeclared non-mutating retry), and `R6-A11-04` (`engine.py:5576` omitted-to-explicit-`True` approval fingerprint collision), plus expected cross-task replan replay boundary `R6-A11-05` (`notes.txt == 'hello world world'`). Verified in `/tmp` that the complete fix requires updating **only the exact 3 non-shared test files** (`tests/test_irreversible_mutation_locking.py`, `tests/test_round21_outcome_truth.py`, `tests/test_semantics.py`; `0` shared-gate edits; `142 passed, 1 skipped in 16.27s`). Overall release posture: **`HOLD — NOT RELEASE READY`**.
+- **Round 6 Initial Report Commit SHA:** `4791bf42f2958c651b994be9d1ad3f39d59873d8`
+- **Issue #79 Direct Comment Attempt (`gh issue comment 79`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (GitHub App token lacks write access to Issue `#79`). Per Issue `#79 §5`, published directly in PR `#56` (`arena/9ec54f5d-arion`), with peer-coordination updates on Agent 6 PR `#62`, Fresh-11 PR `#69`, Agent 1 / Fresh-6 PR `#63`, Agent 23 PR `#35`, and Agent 25 PR `#50`.
 
 
 
