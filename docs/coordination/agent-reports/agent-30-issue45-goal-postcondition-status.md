@@ -7,7 +7,7 @@
 - **Branch:** `arena/6f0ef84a-arion` (the session-fixed branch; it is not a canonical candidate branch)
 - **Starting HEAD for this status update:** `01c821d0eaa291be5d79ee63c300119d84df88c9`
 - **Base SHA:** `77dad38ed05e4992a471f86c205a626e96ab81a0`
-- **Issue #45 status snapshot:** canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` was locally evaluated; at that snapshot Agent 6's candidate ref was absent and its tests were **NOT RUN**. Issue #78 later froze candidate SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`, which is covered in the separate Round 5 report `docs/coordination/agent-reports/agent-30-issue78-candidate-validation.md`.
+- **Issue #45 status snapshot:** canonical base SHA `97d94d2cc78ebcb517dabb91442d4a4e9627dd5b` was locally evaluated; at that snapshot Agent 6's candidate ref was absent and its tests were **NOT RUN**. Issue #78 later froze SHA `5c505a413de867d485a53ad8d66da5bd097cb9c2`; Round 5 and Issue #79 claim-concordance results are in `agent-30-issue78-candidate-validation.md` and `agent-30-issue79-black-box-validation.md`.
 
 ## Mission and scope
 

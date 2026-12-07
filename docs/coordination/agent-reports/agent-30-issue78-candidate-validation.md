@@ -7,6 +7,8 @@
 **Harness source:** report branch commit `b9d75ad1e551e74bdbb12b0cc0c15d74fc717022` (the two standalone runner files were verified byte-identical to this commit).
 **Runtime:** CPython 3.11.2.
 
+**Superseding note:** Issue #79 added explicit claim-concordance instrumentation to the Agent 30 harness at commit `63283f63dfa7385fb134dc3a13c0788ce86a1696` and reran both suites on the same frozen SHA. The updated per-case status is in `agent-30-issue79-black-box-validation.md`; the original run below remains preserved as an earlier measurement.
+
 ## Scope and method
 
 Issue [#78 — Round 5: controlled reliability remediation](https://github.com/yashmitvats1-hash/Arion/issues/78) assigns Agent 30 to evaluate actual goal postconditions rather than trust Arion completion or memory claims. This run covers substituted resources/actions, wrong database rows, tampered reads, repeated work after denial/failed HTTP, stale memory, and positive controls. Arion status is retained only as a claim to compare; the oracle reads fixture bytes/rows and independent capability/transport witnesses.
