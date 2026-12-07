@@ -1,4 +1,4 @@
-# Agent 4 registry entry — round 4 (Issue #45 / #61) + round 5 Phase A (Issue #78)
+# Agent 4 registry entry — round 4 (#45/#61) + round 5 Phase A (#78) + round 6 (#79)
 
 Published 2026-12-05. Registry target: Issue #32.
 
@@ -115,6 +115,39 @@ no production edits.
 
 **Blockers:** Agent 6 to implement Phase B remediation on a new SHA and
 revalidate all gates as ordinary passing tests on that exact SHA.
+
+## Issue #79 — Dec 7 remediation-SHA memory revalidation (appended 2026-12-07)
+
+**Remediation working SHA:** `81c013c` (`arena/59278080-arion`, PR #62).
+Verified **true descendant** of frozen `5c505a4`
+(`git merge-base --is-ancestor`). `arion/` subtree `c8a503ce`; changes
+since frozen are only the **P0 retry patch** (`registry.py` +25,
+`engine.py` +40/−9). **Memory/cognition modules untouched.**
+
+**Re-validated on the exact remediation SHA** (local per-tree venv,
+`arion.__file__` asserted; NOT GitHub Actions):
+- Fresh-08 19-test suite: **14 failed, 5 passed** — UNCHANGED from frozen;
+  all 14 memory defects remain open.
+- My durable-layer gates: **M01–M03 fixed; M04/M05/M06/M07/P01/P02 open**
+  — UNCHANGED from frozen.
+
+**Triage:** The remediation SHA addresses only the P0 replay/retry family.
+The P1 memory-provenance / failed-episode-promotion blockers are **not yet
+implemented** (memory byte-identical to frozen). These are
+reliability-critical poisoned-history boundary fixes; broader LTM design
+stays deferred per Issue #79 "no broad memory redesign."
+
+**Ordered ordinary-test matrix for Agent 6 (P1 memory):** 7 steps (write
+boundary, read fail-closed, strategy superseded filtering, promotion
+gating, retrieval/cross-batch, goal-level retirement, provenance hygiene),
+each with a positive control, **gated on Agent 3 confirming the exact
+promotion contract** before Agent 6 implements.
+
+**Verdict:** **HOLD / NOT READY** for the memory acceptance surface. P1
+memory defects unclosed on the remediation SHA.
+
+**Blockers:** Agent 6 to implement the P1 memory fixes after Agent 3
+confirms the promotion contract, then re-validate on the same SHA.
 
 **Issue #32 comment permission error (this round):** `gh issue comment 32`
 fails with `Message: Resource not accessible by integration, Locations:
