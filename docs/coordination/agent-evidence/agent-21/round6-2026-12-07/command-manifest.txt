@@ -202,3 +202,106 @@ distinguish "fixed" from "not triggered" against a 1-in-3 base rate measured at 
 - Replay family (issue #79 §2 P0), HTTP redaction (P0), memory provenance (P1),
   harness/manifest/CI (P1), durability (P2): other agents' lanes. No verdict asserted.
 - GitHub Actions: none exists on any SHA measured. No local run is called CI.
+
+================================================================================
+### 11. ADDENDUM (2026-12-07, ~08:45-09:00Z) - Agent 6's round-6 increments
+================================================================================
+PR #62's head moved during the round: 81c013cc6d18 -> 877ead85928b5052dd1e68ac9b9118391da6dbcb
+(08:43:14Z). Agent 6 also published a P0 replay increment at eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+(08:14:39Z, production) with its report at 411f5ba950 (08:19:35Z). Issue #79 §4 requires
+validators to re-run their owned tests against the same working SHA while it is being
+assembled, so both were measured. Two new trees were extracted:
+
+  codeload 877ead85928b5052dd1e68ac9b9118391da6dbcb -> /tmp/agent21-a6r6
+  codeload eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c -> /tmp/agent21-a6p0
+
+Ancestry, trees, extraction diffs and inventory digests: ancestry-verification-addendum.txt.
+Short form: 547bdaccbf / 877ead8592 are TRUE descendants (compare -> ahead 3, behind 0,
+merge_base 5c505a413d; parent chain 877ead85 <- 547bdacc <- 81c013cc <- 958511d371 <- pin).
+eebcb07bcc is NOT (diverged, ahead 20, behind 64, merge_base 8e490eff8f, parent d0fc3f33c8
+whose arion subtree 3e0fd098 is the 3fd5c037 HTTP prototype's).
+
+#### 11.1 Declaration of the two new SHAs to the module's guard
+  /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-a6r6
+    -> arion files=78 inventory_md5=f246c164fe1dfee7b42e26e344e6d605
+  /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-a6p0
+    -> arion files=78 inventory_md5=7afc01066b74a14d54c0ac617710124a
+Both were accepted by test_r6_the_declared_sha_matches_the_imported_tree (A1) via
+AGENT21_R6_SHA + AGENT21_R6_INVENTORY_MD5 + AGENT21_R6_FILE_COUNT, with NO module edit.
+This is the first live exercise of the SHA-declaration contract added in this round: an
+undeclared SHA is refused, a legitimately-different tree is accepted once declared.
+
+#### 11.2 Round-6 truth table (132 items) at both SHAs
+Runner (kept as runner-run-r6.sh, md5-verified module bdf2ad856c83f541857ca4823658543a):
+  PYTHONPATH=<tree> AGENT21_EXPECT_ARION=<tree>/arion/ AGENT21_R6_SHA=<sha> \
+  AGENT21_R6_INVENTORY_MD5=<md5> AGENT21_R6_FILE_COUNT=78 \
+  AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py \
+  AGENT21_R4=/tmp/agent21-probe/r4-candidate-checks-36.py \
+  AGENT21_R5=/tmp/agent21-probe/r5-candidate-checks.py \
+  cd /tmp/agent21-probe && python -m pytest r6-outcome-truth-table.py -o addopts='' -p no:cacheprovider -q -rf
+
+  control  958511d371 (/tmp/agent21-retry)  -> 48 failed, 84 passed, exit 1, 12.29s
+           877ead8592 (/tmp/agent21-a6r6)   -> 48 failed, 84 passed, exit 1, 12.40s
+           eebcb07bcc (/tmp/agent21-a6p0)   -> 48 failed, 84 passed, exit 1, 12.79s
+Failing node IDs: r6-failing-nodes-a6r6-877ead85.txt, r6-failing-nodes-a6p0-eebcb07.txt.
+All three pairwise diffs empty; both also match the committed 48-node baselines for the pin
+and for 958511d371 once the literal "FAILED " prefix is normalised away (the committed files
+retain the prefix, the new ones do not).
+
+TRAP recorded for reproducibility: the module loads its three scenario-builder siblings BY
+PATH (AGENT21_PROBE / AGENT21_R4 / AGENT21_R5, defaulting to same-named siblings in its own
+directory). Without those three variables in a directory that lacks the siblings, pytest dies
+with "1 error during collection - FileNotFoundError: test_agent21_30_terminal_state_proposal.py".
+That is a COLLECTION ERROR, not a result, and must never be read as one. The three probe copies
+were md5-verified byte-identical to the committed files before use:
+  f1ee3371f28c90b4b3085f662aaab67c  tests/test_agent21_30_terminal_state_proposal.py
+  70971ec7a5e0313a189c2d7b18037f91  tests/test_agent21_61_candidate_terminality_checks.py
+  5f1bd814dfed1d787b26e955da78a295  tests/test_agent21_78_candidate_terminality_checks.py
+
+#### 11.3 Round-5 module (108 items) at 877ead85 - cross-round regression
+  ... AGENT21_EXPECT_ARION=/tmp/agent21-a6r6/arion/ python -m pytest r5-candidate-checks.py \
+      -o addopts='' -p no:cacheprovider -q -rf \
+      --deselect 'r5-candidate-checks.py::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported'
+    -> 39 failed, 67 passed, 1 skipped, 1 deselected, exit 1, 12.32s
+  same command at /tmp/agent21-retry -> 39 failed; the two 39-node sets are IDENTICAL
+  (r5-failing-nodes-a6r6-877ead85.txt vs r5-failing-nodes-retry-958511d3-normalised.txt).
+  The deselected fingerprint guard, run alone at 877ead85: 1 failed, 107 deselected - it fails
+  BY DESIGN because that tree's arion/ legitimately differs from the pin. Reported separately,
+  never counted among the 39.
+
+#### 11.4 Agent 6's own gates at 877ead85 (their tree, their conftest)
+  cd /tmp/agent21-a6r6 && PYTHONPATH=/tmp/agent21-a6r6 python -m pytest \
+      tests/test_round5_retry_declaration_gates.py -o addopts='' -p no:cacheprovider -q
+    -> 17 passed, exit 0, 1.19s
+  cd /tmp/agent21-a6r6 && PYTHONPATH=/tmp/agent21-a6r6 python -m pytest \
+      tests/test_round6_http_error_url_scrub.py -o addopts='' -p no:cacheprovider -q
+    -> 33 passed, exit 0, 1.23s
+  both together -> 50 passed, exit 0, 2.26s. Their claim independently confirmed.
+
+#### 11.5 Full suite at 877ead85 (shipped addopts + -rf, each run alone on the host)
+  suite-a6r6-877ead85-runs.log        run 1: 2844 passed, 3 skipped, exit 0, 239.29s
+                                      run 2: 2844 passed, 3 skipped, exit 0, 239.43s
+  suite-a6r6-877ead85-skip-ids.log    collect-only 2847; the 3 skip node IDs identical to the
+                                      958511d371 baseline and to the pin's
+  +33 passed versus 958511d371's 2811 = exactly the new HTTP scrub module. 0 failures either way.
+
+#### 11.6 Why the split did not move - p1-surface-unchanged.txt
+  arion/state/models.py, arion/state/outcomes.py, arion/cognition/progress.py,
+  arion/memory/guidance.py and arion/memory/lifecycle.py are byte-identical to the pin at BOTH
+  new SHAs, and the extracted bodies of engine._task_completion (md5 26546582c1) and
+  engine._block_on_skipped_work (md5 344d7cfb27) are identical at the pin, 958511d371,
+  877ead85 and eebcb07. (engine.py and capabilities/registry.py do differ at 877ead85 - that is
+  the retry patch plus the HTTP work; at eebcb07 engine.py differs by 2 additive hunks,
+  +104/-0, at lines 5193 and 5247.) The identical 48/84 split therefore follows from the code
+  rather than from a lucky run.
+
+#### 11.7 Refinement of §10's refusal to measure a non-descendant
+§10 declined to quote any number for 3fd5c037 on the grounds that a non-descendant tree is also
+64 commits behind, so its numbers would not describe the baseline plus one patch. For eebcb07 the
+extraction diff disproves that premise for the code under test: arion/ differs from the pin in
+exactly 5 files, tests/ in exactly 3 NEW files, and tests/conftest.py is byte-identical to the
+pin's - the 64-commit divergence lives entirely in docs/ and scripts/, which the truth table does
+not read. eebcb07 was therefore measured, and every number for it is labelled NON-CANONICAL and
+patch-proposal-only: it is not a candidate, it cannot become one without a true descendant, and
+no count for it is pooled with any other SHA. The same reasoning does NOT retroactively license
+3fd5c037, which was not measured.

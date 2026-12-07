@@ -1,0 +1,36 @@
+Agent 21 round-6 addendum - FULL SUITE at 877ead85928b5052dd1e68ac9b9118391da6dbcb (PR #62 head as of 2026-12-07T08:43:14Z)
+Tree: codeload tarball extracted to /tmp/agent21-a6r6 (arion subtree ced4839f, tests b995bd36, scripts 4d762df6).
+Host: sandbox, 2 CPUs, CPython 3.11.2, pytest 9.2.0, sqlite 3.40.1, /home/user/Arion/.venv (editable arion -> /home/user/Arion, a DIFFERENT tree).
+Command (both runs, each alone on the host - no other pytest or background job running):
+  cd /tmp/agent21-a6r6 && PYTHONPATH=/tmp/agent21-a6r6 AGENT21_EXPECT_ARION=/tmp/agent21-a6r6/arion/ \
+    /home/user/Arion/.venv/bin/python -m pytest tests -rf
+addopts: the tree's SHIPPED pyproject.toml addopts (not overridden). -p cacheprovider left enabled, as shipped.
+Retained output: the runner's stdout TAIL only (the progress-dot body was not teed to a file); the summary line and the absence of any -rf failure report are the evidence.
+
+=== run 1 (started 2026-12-07T08:47Z, process full-suite-at-877ead85-7989383e) ===
+exit code 0
+2844 passed, 3 skipped in 239.29s (0:03:59)
+no FAILED / ERROR lines were reported by -rf
+
+=== run 2 (started 2026-12-07T08:52Z, process full-suite-at-877ead85-run-2-d3c55cc9) ===
+exit code 0
+2844 passed, 3 skipped in 239.43s (0:03:59)
+no FAILED / ERROR lines were reported by -rf
+
+=== collection ===
+  pytest tests --collect-only -q -o addopts='' -p no:cacheprovider  ->  2847 tests collected in 0.58s
+  2847 = 2844 passed + 3 skipped; nothing deselected.
+
+=== skip node IDs (see suite-a6r6-877ead85-skip-ids.log) ===
+  tests/smoke/test_live_provider.py:265           - live-provider env not set (legitimate)
+  tests/test_capabilities.py:53                   - 'symlinks not supported on this platform' (D7 FALSE SKIP; Agent 29's lane)
+  tests/test_issue18_audit_regressions.py:87      - empty parameter set (Agent 29's lane)
+  All three are byte-identical to the 958511d371 baseline and to the frozen pin's.
+
+=== delta versus 958511d371 (2811 passed / 3 skipped) ===
+  +33 passed, exactly the 33 nodes of the new tests/test_round6_http_error_url_scrub.py
+  (measured separately: 33 passed, exit 0). 0 failures either way.
+
+=== the round-5 flake ===
+  tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate did NOT fail in either run.
+  NOT claimed as fixed: two green runs against a ~1-in-3 base rate is not evidence, and this diff touches no concurrency path.

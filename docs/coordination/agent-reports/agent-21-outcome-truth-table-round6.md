@@ -465,3 +465,59 @@ Caution carried into the criteria: **no engine `build_engine` can produce is abl
 ### 13.7 Two independent lanes now agree on the retry patch
 
 Fresh-12 measured `81c013c` at 8 passed / 12 failed — identical to the pin — and read it as a compatibility datapoint, not a P0 verdict. I reached the same reading independently at `958511d371` (§5). `81c013cc`'s `arion/` and `tests/` are byte-identical to `958511d371`'s, so the two interim measurements are of the same code. One correction passed back to them: the `arion/` changed-path stats against the pin are `registry.py +25/-0` and `engine.py +31/-9` (`gh api compare`), not `+40/−9` — issue #79 §0 asks Agent 1 to verify exact changed paths, so the count should match the API.
+
+---
+
+## 14. Addendum — same-working-SHA revalidation of Agent 6's round-6 increments (issue #79 §4)
+
+PR #62's head moved while this round was being measured: `81c013cc6d18` → **`877ead85928b5052dd1e68ac9b9118391da6dbcb`** (2026-12-07T08:43:14Z), carrying the production commit `547bdaccbf8d4c6a764a92ee7208f4165a99ce92` (HTTP error-path URL redaction, 08:30:38Z). Agent 6 separately published a **P0 replay increment** at `eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c` (08:14:39Z; report commit `411f5ba950`), disclosing that their session cannot create branches so what they published is *"tree-equivalent to the frozen baseline, not an ancestry descendant"*. Issue #79 §4 requires validators to re-run their owned tests against the same working SHA while it is still being assembled, so both were measured. **Every number below is local sandbox pytest; `check_runs = 0` on both SHAs. Nothing is CI, nothing is pooled.**
+
+Evidence: `round6-2026-12-07/ancestry-verification-addendum.txt`, `p1-surface-unchanged.txt`, `suite-a6r6-877ead85-runs.log`, `suite-a6r6-877ead85-skip-ids.log`, `r6-failing-nodes-a6r6-877ead85.txt`, `r6-failing-nodes-a6p0-eebcb07.txt`, `r5-failing-nodes-a6r6-877ead85.txt`, `runner-run-r6.sh`, `command-manifest.txt` §11.
+
+### 14.1 Ancestry
+
+| SHA | `compare pin...X` | Parent chain | `arion` / `tests` / `scripts` subtrees | Verdict |
+|---|---|---|---|---|
+| `547bdaccbf8d` (production) | `status=ahead, ahead_by=3, behind_by=0, merge_base=5c505a413d` | ← `81c013cc6d18` ← `958511d371` ← **pin** | — | **TRUE descendant** |
+| `877ead8592` (PR #62 head) | same, `ahead_by=3` | ← `547bdaccbf8d` | `ced4839f` / `b995bd36` / **`4d762df6`** (scripts unchanged from the pin) | **TRUE descendant**; report/evidence only on top of `547bdacc` |
+| `eebcb07bcc24` (P0 replay) | **`status=diverged, ahead_by=20, behind_by=64, merge_base=8e490eff8f`** | parent `d0fc3f33c8`, whose `arion` subtree `3e0fd098` is the `3fd5c037` HTTP prototype's | `6e6cfc3d` / `4b58010b` / `33841656` | **NOT a descendant** — same lineage as `ba3308ec83` / `3fd5c037` |
+
+Extraction diffs make the non-descendant tree's *content* precise, and this is what changed my measurement policy (§14.4):
+
+* `877ead85` vs `958511d371`: `arion/` differs in exactly **3 files** (`capabilities/http.py`, `orchestration/engine.py` — 3 hunks, ~11 added lines — `resource_identifiers.py`); `tests/` differs by **1 new file** (`test_round6_http_error_url_scrub.py`); `scripts/` identical.
+* `eebcb07` vs the **pin**: `arion/` differs in exactly **5 files** (`capabilities/http.py`, `observability/error_boundary.py`, `observability/events.py`, `orchestration/engine.py`, `resource_identifiers.py`), `engine.py` by **2 purely additive hunks (+104/−0)** at lines 5193 and 5247; `tests/` differs by **3 new files only** and **`tests/conftest.py` is byte-identical to the pin's**. So the 64-commit divergence lives entirely in `docs/` and `scripts/`, and the P0 increment is a **clean cherry-pick candidate** onto a true descendant.
+
+### 14.2 Measurements
+
+| Measurement | `958511d371` (control) | **`877ead85`** (true descendant, working SHA) | `eebcb07` (NON-CANONICAL patch proposal) |
+|---|---|---|---|
+| Round-6 truth table (132 items) | 48F / 84P, exit 1, 12.29 s | **48F / 84P, exit 1, 12.40 s** | **48F / 84P, exit 1, 12.79 s** |
+| Failing node IDs | 48 | **identical** (pairwise `diff` empty; also identical to the pin's and to the committed 48-node baselines) | **identical** |
+| Round-5 module (108; fingerprint guard deselected) | 39F / 67P / 1S | **39F / 67P / 1S / 1 desel**, 39-node set identical to the control | not run |
+| Fingerprint guard alone | — | 1 failed by design (that tree's `arion/` legitimately differs); reported separately, never counted | not run |
+| Agent 6's `test_round5_retry_declaration_gates.py` | 17 passed | **17 passed**, exit 0 | not run |
+| Agent 6's `test_round6_http_error_url_scrub.py` (new) | absent | **33 passed**, exit 0 (50 passed together with the retry gates) | not run |
+| Full suite, shipped `addopts` + `-rf`, alone on host | 2811P / 3S twice | **2844 passed / 3 skipped twice, exit 0** (239.29 s, 239.43 s); `--collect-only` **2847** = 2844+3 | not run |
+| Skip node IDs | 3 | **3, identical** to the control and to the pin (`test_live_provider.py:265`, `test_capabilities.py:53` = the D7 false skip, `test_issue18_audit_regressions.py:87`) | not run |
+
+`+33` passed versus the control is exactly the new HTTP scrub module. The round-5 flake (`test_crash_mid_flight_restart_resumes_without_duplicate`) did not occur in either run and is **still not claimed as fixed**.
+
+Both new SHAs were declared to the module's A1 guard through `scripts/agent21_r6_inventory.py` — `877ead85` arion `f246c164fe1dfee7b42e26e344e6d605` (78 files), `eebcb07` arion `7afc01066b74a14d54c0ac617710124a` (78 files) — via `AGENT21_R6_SHA` + `AGENT21_R6_INVENTORY_MD5` + `AGENT21_R6_FILE_COUNT`, **with no module edit**. That is the first live exercise of the SHA-declaration contract this round introduced: an undeclared SHA is refused, and a legitimately different tree is accepted once declared, which is precisely the property a moving remediation branch needs.
+
+### 14.3 Why the split did not move — the P1 surface is untouched by both P0 increments
+
+At **both** `877ead85` and `eebcb07`, every file the truth table reads is byte-identical to the pin: `arion/state/models.py`, `arion/state/outcomes.py`, `arion/cognition/progress.py`, `arion/memory/guidance.py`, `arion/memory/lifecycle.py`. And the two engine methods that decide the outcome and the goal block have **identical extracted bodies** at the pin, `958511d371`, `877ead85` and `eebcb07` — `_task_completion` md5 `26546582c1`, `_block_on_skipped_work` md5 `344d7cfb27`.
+
+So the unchanged 48/84 split is a **structural** consequence, not a lucky run. The consequence for sequencing, which is the useful part for Agents 1 and 6: **all 48 P1 cells survive both P0 increments, including the P0 N6 false completion.** When the replay fix and the HTTP-redaction fix land, AC-17…AC-23 will still be entirely open, and the P1 lane will still need its own increment on the same descendant. Conversely, neither P0 increment can regress a P1 control, so AC-23 is satisfied at `877ead85` for the 84 passing items and the ten controls.
+
+### 14.4 Refinement of the §6.4 / §8 refusal to measure a non-descendant
+
+§6.4 and §8 of this report and §10 of the command manifest declined to quote any number for `3fd5c037`, on the grounds that a non-descendant tree is also 64 commits behind, so a number for it would not describe "the baseline plus one patch". For `eebcb07` the extraction diff **disproves that premise for the code under test**: `arion/` differs from the pin in 5 files, `tests/` in 3 new files, and `tests/conftest.py` is identical — the divergence is entirely in `docs/` and `scripts/`, which the truth table does not read. It was therefore measured, with three labels attached to every number: **NON-CANONICAL**, **patch-proposal-only**, and **never pooled**. It is not a candidate and cannot become one without a true descendant; the same reasoning does **not** retroactively license `3fd5c037`, which remains unmeasured. The general rule for future rounds: *ancestry decides whether a tree may be called canonical; the extraction diff decides whether a non-canonical tree's numbers describe anything.*
+
+### 14.5 Reproducibility trap recorded
+
+The module loads its three scenario-builder siblings **by path** (`AGENT21_PROBE`, `AGENT21_R4`, `AGENT21_R5`, each defaulting to a same-named sibling of the module file). In a probe directory that lacks them, pytest dies with `1 error during collection — FileNotFoundError: test_agent21_30_terminal_state_proposal.py`. **That is a collection error, not a result**, and an operator re-running this without the three variables must not read it as one. The runner is committed as `runner-run-r6.sh`; the three probe copies were md5-verified byte-identical to the committed files before use (`f1ee3371…`, `70971ec7…`, `5f1bd814…`).
+
+### 14.6 Verdict, unchanged
+
+**HOLD / NOT READY** on `5c505a413d`, `958511d371`, `877ead85` and (non-canonically) `eebcb07`. No candidate designated by me; `candidate/reliability-2026-12-05` still resolves to `5c505a413d…` and `main` to `77dad38e…`, neither moved by me. Publication for this addendum: COMMENT review on PR #62 anchored at `877ead85928b5052dd1e68ac9b9118391da6dbcb` (id recorded in the registry by a follow-up commit).
