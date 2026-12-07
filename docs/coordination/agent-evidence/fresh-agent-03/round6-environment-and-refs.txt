@@ -1,0 +1,34 @@
+# Fresh-03 — Issue #79 (Round 6, 2026-12-07 UTC) environment & ref evidence
+timestamp_utc: 2026-12-07T08:30:08Z
+uname: Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026 x86_64 GNU/Linux
+python: Python 3.11.2
+pytest: pytest 9.2.0
+sqlite3: 3.40.1
+git: git version 2.39.5
+gh: gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+pip_show_arion: WARNING: Package(s) not found: arion
+find_spec_from_tmp: None
+fresh03_test_blob_43: c29175833cd006d317cd1d51603395b592f60e55
+runner_blob: f3ad47db8a2f7389912f0704ea6daf9539c0bf05
+current_branch: arena/4d945d75-arion
+pr74_head_before_r6: c6468db54fbd141e55029803d297c2f71a05ed38
+
+## git ls-remote (frozen & working refs)
+411f5ba950f9ed941fdc28652a149a2a82aa142d	refs/heads/arena/37d122c8-arion
+c6468db54fbd141e55029803d297c2f71a05ed38	refs/heads/arena/4d945d75-arion
+81c013cc6d18ae88edec17097fba107dc55cf2d2	refs/heads/arena/59278080-arion
+87a985e353e7c7d1a3859d760ab79b5b9f93c782	refs/heads/arena/851b650e-arion
+eef05c3a281cf314a7d62a493a19c3a78fd12585	refs/heads/arena/c1c7c4b5-arion
+6dff21a7fc4f9c666d8532fb828ac74af1912e1e	refs/heads/arena/c30ecd6a-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+
+## ancestry checks (local merge-base)
+81c013cc6d18ae88edec17097fba107dc55cf2d2: is_descendant_of_5c505a41=YES merge_base=5c505a413de867d485a53ad8d66da5bd097cb9c2 commit_tree=7dc780ff344c1b40318f86c61d918f8e6d6ea818 arion_tree=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0
+eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c: is_descendant_of_5c505a41=NO merge_base=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 commit_tree=ea88eab955ef1c71f0b0c184cebb8494f70ff62c arion_tree=6e6cfc3da2abaee9dbaa6c71b0cd24a364b2d003
+3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf: is_descendant_of_5c505a41=NO merge_base=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 commit_tree=813a9e1f620de9e78c55a0372a5b44d15a02f577 arion_tree=3e0fd098840a4499d0517332589d7a70deddde88
+
+## GitHub Actions check-runs on tested SHAs
+5c505a413de867d485a53ad8d66da5bd097cb9c2: check_runs_total_count=0
+81c013cc6d18ae88edec17097fba107dc55cf2d2: check_runs_total_count=0
+eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c: check_runs_total_count=0

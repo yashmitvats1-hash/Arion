@@ -1,6 +1,8 @@
 # Fresh-03 — Approval-boundary adversarial validation (Issue #77 §4)
 
-> **LATEST (Round 5 / Issue #78 Phase A):** see [`fresh-agent-03-round5-phase-a-triage.md`](./fresh-agent-03-round5-phase-a-triage.md) — 41-case gate on frozen `5c505a41` (**16 PASS / 25 FAIL**), peer reconciliations (Agents 18/22/19/14/6, Fresh-11/12), minimal acceptance criteria, and unfrozen Phase-B feedback on Agent 6's `3fd5c037`. Phase C (new candidate SHA): **NOT RUN — none designated**. Verdict: **HOLD / NOT READY**.
+> **LATEST (Round 6 / Issue #79, 2026-12-07):** see [`fresh-agent-03-round6-issue79-http-and-working-sha.md`](./fresh-agent-03-round6-issue79-http-and-working-sha.md) — **43-case** strict-superset gate (adds `s11` nested wrapped `URLError`→`OSError` userinfo/IPv6/multi-URL + diagnostic-preservation checks). Unpooled pre-freeze working-SHA results: frozen `5c505a41` **16P/27F**; true descendant `81c013cc` **17P/26F** (`v02` PASS); diverged `eebcb07` **24P/19F** (Fresh-03 HTTP **9/9 PASS**, `v02` regressed); ephemeral `81c013cc` + Agent 22 patch `592d3510…` **25P/18F** with **46/46 combined HTTP gates** (Fresh-03 9 + Agent 18 15 + Agent 22 22) and **495/495** shipped approval/consumer tests PASS. Phase C (new frozen candidate SHA): **NOT RUN — none designated**. Verdict: **HOLD / NOT READY**.
+>
+> **Prior (Round 5 / Issue #78 Phase A):** [`fresh-agent-03-round5-phase-a-triage.md`](./fresh-agent-03-round5-phase-a-triage.md) — 41-case gate on frozen `5c505a41` (**16 PASS / 25 FAIL**), peer reconciliations (Agents 18/22/19/14/6, Fresh-11/12), minimal acceptance criteria, and unfrozen Phase-B feedback on Agent 6's `3fd5c037`.
 >
 > **ROUND-3 ADDENDUM PRESENT (2026-12-06, §12 below) — SUPERSEDES THE "NO CANONICAL REF" BLOCKER IN §§0–11.**
 > Sections 0–11 are preserved as the Round-2 historical record (validated before a canonical remote ref existed; report commit `bb9d3401811b5df1c7e9f8f17a174ad223f666ef`).

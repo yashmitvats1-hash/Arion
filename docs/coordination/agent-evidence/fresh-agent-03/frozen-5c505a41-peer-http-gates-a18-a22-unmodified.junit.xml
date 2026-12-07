@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="24" skipped="0" tests="37" time="3.035" timestamp="2026-12-07T08:29:09.584741+00:00" hostname="e2b.local"><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s07a_capability_containment_escape_error_is_scrubbed" time="0.108"><failure message="AssertionError: s07a: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('scheduler_work', 'error', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s07a_capability_conta0')
+
+    def test_a18_s07a_capability_containment_escape_error_is_scrubbed(tmp_path):
+        q, v, f = "a18s07akey", "A18_S07A_QSECRET", "A18_S07A_FRAGMENT"
+        target = f"{A}/r"
+        routes = {target: HttpResponse(302, {"location": f"{B}/data?{q}={v}#{f}"}, "")}
+&gt;       _case(tmp_path, "s07a", target, routes, {A}, {A}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s07a_capability_conta0')
+tag = 's07a', target = 'https://a18.example.invalid/r'
+routes = {'https://a18.example.invalid/r': HttpResponse(status=302, headers={'location': 'https://a18b.example.invalid/data?a18s07akey=A18_S07A_QSECRET#A18_S07A_FRAGMENT'}, body='')}
+policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'a18s07akey'
+qvalue = 'A18_S07A_QSECRET', fragment = 'A18_S07A_FRAGMENT', transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s07a: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('scheduler_work', 'error', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('scheduler_events', 'reason', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('scheduler_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('episodic_memories', 'failures', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('reflections', 'what_failed', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT'])]
+E         task.error="redirect escaped allowed origin: 'https://a18b.example.invalid/data?a18s07akey=A18_S07A_QSECRET#A18_S07A_FRAGMENT' (initial 'https://a18.example.invalid')"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s07b_policy_boundary_rejection_error_is_scrubbed" time="0.095"><failure message="AssertionError: s07b: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('scheduler_work', 'error', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s07b_policy_boundary_0')
+
+    def test_a18_s07b_policy_boundary_rejection_error_is_scrubbed(tmp_path):
+        q, v, f = "a18s07bkey", "A18_S07B_QSECRET", "A18_S07B_FRAGMENT"
+        target = f"{A}/r"
+        routes = {target: HttpResponse(302, {"location": f"{B}/data?{q}={v}#{f}"}, "")}
+&gt;       _case(tmp_path, "s07b", target, routes, {A}, {A, B}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:131: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s07b_policy_boundary_0')
+tag = 's07b', target = 'https://a18.example.invalid/r'
+routes = {'https://a18.example.invalid/r': HttpResponse(status=302, headers={'location': 'https://a18b.example.invalid/data?a18s07bkey=A18_S07B_QSECRET#A18_S07B_FRAGMENT'}, body='')}
+policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid', 'https://a18b.example.invalid'}
+qname = 'a18s07bkey', qvalue = 'A18_S07B_QSECRET'
+fragment = 'A18_S07B_FRAGMENT', transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s07b: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('scheduler_work', 'error', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('scheduler_events', 'reason', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('scheduler_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('episodic_memories', 'failures', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('reflections', 'what_failed', ['a18s07bkey', 'A18_S07B_QSECRET']), ('&lt;jsonl&gt;', 'line', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT'])]
+E         task.error="redirect target rejected by the policy url boundary: 'https://a18b.example.invalid/data?a18s07bkey=A18_S07B_QSECRET#A18_S07B_FRAGMENT' (initial 'https://a18.example.invalid')"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s08_redirect_limit_error_is_scrubbed" time="0.108"><failure message="AssertionError: s08: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('scheduler_work', 'error', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), (...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s08_redirect_limit_er0')
+
+    def test_a18_s08_redirect_limit_error_is_scrubbed(tmp_path):
+        q, v, f = "a18s08key", "A18_S08_QSECRET", "A18_S08_FRAGMENT"
+        loop = f"{A}/loop?{q}={v}#{f}"
+        routes = {loop: HttpResponse(302, {"location": loop}, "")}
+&gt;       _case(tmp_path, "s08", loop, routes, {A}, {A}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s08_redirect_limit_er0')
+tag = 's08'
+target = 'https://a18.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT'
+routes = {'https://a18.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT': HttpResponse(status=302, headers={'location': 'https://a18.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT'}, body='')}
+policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'a18s08key'
+qvalue = 'A18_S08_QSECRET', fragment = 'A18_S08_FRAGMENT', transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s08: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('scheduler_work', 'error', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('scheduler_events', 'reason', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('scheduler_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('episodic_memories', 'failures', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('reflections', 'what_failed', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT'])]
+E         task.error="too many redirects (&gt;5) for 'https://a18.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT'"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s12_malformed_redirect_target_error_is_scrubbed" time="0.124"><failure message="AssertionError: s12: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('scheduler_work', 'error', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), (...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s12_malformed_redirec0')
+
+    def test_a18_s12_malformed_redirect_target_error_is_scrubbed(tmp_path):
+        q, v, f = "a18s12key", "A18_S12_QSECRET", "A18_S12_FRAGMENT"
+        target = f"{A}/r"
+        routes = {target: HttpResponse(302, {"location": f"http://?{q}={v}#{f}"}, "")}
+&gt;       _case(tmp_path, "s12", target, routes, {A}, {A, B}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s12_malformed_redirec0')
+tag = 's12', target = 'https://a18.example.invalid/r'
+routes = {'https://a18.example.invalid/r': HttpResponse(status=302, headers={'location': 'http://?a18s12key=A18_S12_QSECRET#A18_S12_FRAGMENT'}, body='')}
+policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid', 'https://a18b.example.invalid'}
+qname = 'a18s12key', qvalue = 'A18_S12_QSECRET', fragment = 'A18_S12_FRAGMENT'
+transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s12: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('scheduler_work', 'error', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('scheduler_events', 'reason', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('scheduler_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('episodic_memories', 'failures', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('reflections', 'what_failed', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT'])]
+E         task.error="malformed URL: 'http://?a18s12key=A18_S12_QSECRET#A18_S12_FRAGMENT'"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s10_transport_capability_error_is_scrubbed" time="0.097"><failure message="AssertionError: s10: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('scheduler_work', 'error', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), (...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s10_transport_capabil0')
+
+    def test_a18_s10_transport_capability_error_is_scrubbed(tmp_path):
+        q, v, f = "a18s10key", "A18_S10_QSECRET", "A18_S10_FRAGMENT"
+        target = f"{A}/nope?{q}={v}#{f}"
+&gt;       _case(tmp_path, "s10", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s10_transport_capabil0')
+tag = 's10'
+target = 'https://a18.example.invalid/nope?a18s10key=A18_S10_QSECRET#A18_S10_FRAGMENT'
+routes = {}, policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'a18s10key'
+qvalue = 'A18_S10_QSECRET', fragment = 'A18_S10_FRAGMENT', transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s10: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('scheduler_work', 'error', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('scheduler_events', 'reason', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('scheduler_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('episodic_memories', 'failures', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('reflections', 'what_failed', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT'])]
+E         task.error='no route for https://a18.example.invalid/nope?a18s10key=A18_S10_QSECRET#A18_S10_FRAGMENT'
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s11_transport_exception_message_is_scrubbed" time="0.096"><failure message="AssertionError: s11: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('scheduler_work', 'error', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), (...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s11_transport_excepti0')
+
+    def test_a18_s11_transport_exception_message_is_scrubbed(tmp_path):
+        q, v, f = "a18s11key", "A18_S11_QSECRET", "A18_S11_FRAGMENT"
+    
+        class Boom:
+            def __init__(self):
+                self.calls = []
+    
+            def get(self, url, timeout, max_bytes):
+                self.calls.append(url)
+                raise RuntimeError(f"connection reset while reading {url}")
+    
+        target = f"{A}/x?{q}={v}#{f}"
+&gt;       _case(tmp_path, "s11", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f,
+              transport=Boom())
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s11_transport_excepti0')
+tag = 's11'
+target = 'https://a18.example.invalid/x?a18s11key=A18_S11_QSECRET#A18_S11_FRAGMENT'
+routes = {}, policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'a18s11key'
+qvalue = 'A18_S11_QSECRET', fragment = 'A18_S11_FRAGMENT'
+transport = &lt;test_agent18_redirect_secret_persistence.test_a18_s11_transport_exception_message_is_scrubbed.&lt;locals&gt;.Boom object at 0x7f63eed83590&gt;
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s11: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('scheduler_work', 'error', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('scheduler_events', 'reason', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('scheduler_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('episodic_memories', 'failures', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('reflections', 'what_failed', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT'])]
+E         task.error='http get failed: connection reset while reading https://a18.example.invalid/x?a18s11key=A18_S11_QSECRET#A18_S11_FRAGMENT'
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s13_arbitrary_query_key_receipt_is_scrubbed" time="0.097"><failure message="AssertionError: s13: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('scheduler_work', 'error', ['receipt', 'A18_S13_RECEIPT_SECRET'...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s13_arbitrary_query_k0')
+
+    def test_a18_s13_arbitrary_query_key_receipt_is_scrubbed(tmp_path):
+        """The key is `receipt`, not token/secret/password: keyword regexes cannot pass."""
+        q, v, f = "receipt", "A18_S13_RECEIPT_SECRET", "A18_S13_FRAGMENT"
+        target = f"{A}/r"
+        routes = {target: HttpResponse(302, {"location": f"{B}/data?{q}={v}#{f}"}, "")}
+&gt;       _case(tmp_path, "s13", target, routes, {A}, {A, B}, qname=q, qvalue=v, fragment=f)
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s13_arbitrary_query_k0')
+tag = 's13', target = 'https://a18.example.invalid/r'
+routes = {'https://a18.example.invalid/r': HttpResponse(status=302, headers={'location': 'https://a18b.example.invalid/data?receipt=A18_S13_RECEIPT_SECRET#A18_S13_FRAGMENT'}, body='')}
+policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid', 'https://a18b.example.invalid'}
+qname = 'receipt', qvalue = 'A18_S13_RECEIPT_SECRET'
+fragment = 'A18_S13_FRAGMENT', transport = None
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s13: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('scheduler_work', 'error', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('scheduler_events', 'reason', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('scheduler_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('episodic_memories', 'failures', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('reflections', 'what_failed', ['receipt', 'A18_S13_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT'])]
+E         task.error="redirect target rejected by the policy url boundary: 'https://a18b.example.invalid/data?receipt=A18_S13_RECEIPT_SECRET#A18_S13_FRAGMENT' (initial 'https://a18.example.invalid')"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['receipt', 'A18_S13_RECEIPT_SECRET', 'A18_S13_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s14_userinfo_in_redirect_target_never_persists" time="0.099" /><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s15_wrapped_oserror_carrying_the_url_is_scrubbed" time="0.095"><failure message="AssertionError: s15: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('scheduler_work', 'error', ['receipt', 'A18_S15_RECEIPT_SECRET'...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s15_wrapped_oserror_c0')
+
+    def test_a18_s15_wrapped_oserror_carrying_the_url_is_scrubbed(tmp_path):
+        q, v, f = "receipt", "A18_S15_RECEIPT_SECRET", "A18_S15_FRAGMENT"
+    
+        class Wrapped:
+            def __init__(self):
+                self.calls = []
+    
+            def get(self, url, timeout, max_bytes):
+                self.calls.append(url)
+                raise OSError(2, "No such file or directory", url)  # filename IS the url
+    
+        target = f"{A}/w?{q}={v}#{f}"
+&gt;       _case(tmp_path, "s15", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f,
+              transport=Wrapped())
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s15_wrapped_oserror_c0')
+tag = 's15'
+target = 'https://a18.example.invalid/w?receipt=A18_S15_RECEIPT_SECRET#A18_S15_FRAGMENT'
+routes = {}, policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'receipt'
+qvalue = 'A18_S15_RECEIPT_SECRET', fragment = 'A18_S15_FRAGMENT'
+transport = &lt;test_agent18_redirect_secret_persistence.test_a18_s15_wrapped_oserror_carrying_the_url_is_scrubbed.&lt;locals&gt;.Wrapped object at 0x7f63ef22c0d0&gt;
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s15: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('scheduler_work', 'error', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('scheduler_events', 'reason', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('scheduler_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('episodic_memories', 'failures', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('reflections', 'what_failed', ['receipt', 'A18_S15_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT'])]
+E         task.error="http get failed: [Errno 2] No such file or directory: 'https://a18.example.invalid/w?receipt=A18_S15_RECEIPT_SECRET#A18_S15_FRAGMENT'"
+E       assert [('audit_even...GMENT']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['receipt', 'A18_S15_RECEIPT_SECRET', 'A18_S15_FRAGMENT'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed" time="0.099"><failure message="AssertionError: s16: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('scheduler_work', 'error', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('scheduler_events', 'reason', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('sch...&#10;[+5 more lines; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s16_wrapped_exception0')
+
+    def test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed(tmp_path):
+        """Real transports strip the fragment before the request, so an exception
+        usually embeds `scheme://host/path?query` and never the `#frag` form. An
+        exact-string replacement of the original URL (which still has the fragment)
+        misses it and leaves the query behind."""
+        q, v, f = "receipt", "A18_S16_RECEIPT_SECRET", "A18_S16_FRAGMENT"
+    
+        class NoFragment:
+            def __init__(self):
+                self.calls = []
+    
+            def get(self, url, timeout, max_bytes):
+                self.calls.append(url)
+                raise RuntimeError(f"connection reset while reading {url.split('#')[0]}")
+    
+        target = f"{A}/y?{q}={v}#{f}"
+&gt;       _case(tmp_path, "s16", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f,
+              transport=NoFragment())
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:223: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a18_s16_wrapped_exception0')
+tag = 's16'
+target = 'https://a18.example.invalid/y?receipt=A18_S16_RECEIPT_SECRET#A18_S16_FRAGMENT'
+routes = {}, policy_origins = {'https://a18.example.invalid'}
+cap_origins = {'https://a18.example.invalid'}, qname = 'receipt'
+qvalue = 'A18_S16_RECEIPT_SECRET', fragment = 'A18_S16_FRAGMENT'
+transport = &lt;test_agent18_redirect_secret_persistence.test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed.&lt;locals&gt;.NoFragment object at 0x7f63eee61010&gt;
+
+    def _case(tmp_path, tag, target, routes, policy_origins, cap_origins, *,
+              qname, qvalue, fragment, transport=None):
+        tokens = [qname, qvalue, fragment]
+        db, jsonl, task = _run(tmp_path, tag, target, routes, policy_origins,
+                               cap_origins, transport=transport)
+        leaks = _leaks(db, jsonl, tokens, goal_text=f"fetch {target}")
+&gt;       assert leaks == [], (
+            f"{tag}: query name/value/fragment persisted outside the execution record: {leaks}\n"
+            f"task.error={ (task.error or '')[:200]!r}"
+        )
+E       AssertionError: s16: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('scheduler_work', 'error', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('scheduler_events', 'reason', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('scheduler_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('episodic_memories', 'failures', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('reflections', 'what_failed', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S16_RECEIPT_SECRET']), ('&lt;jsonl&gt;', 'line', ['receipt', 'A18_S16_RECEIPT_SECRET'])]
+E         task.error='http get failed: connection reset while reading https://a18.example.invalid/y?receipt=A18_S16_RECEIPT_SECRET'
+E       assert [('audit_even...ECRET']), ...] == []
+E         
+E         Left contains 13 more items, first extra item: ('audit_events', 'detail', ['receipt', 'A18_S16_RECEIPT_SECRET'])
+E         Use -v to get more diff
+
+tests/independent/agent-18/test_agent18_redirect_secret_persistence.py:109: AssertionError</failure></testcase><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s09_control_on_policy_success_keeps_url_out_of_diagnostics" time="0.121" /><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_s09_control_goal_completes" time="0.122" /><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_git_metadata_append_refused" time="0.001" /><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_git_metadata_write_refused" time="0.001" /><testcase classname="tests.independent.agent-18.test_agent18_redirect_secret_persistence" name="test_a18_symlink_escape_blocked_with_fresh_target" time="0.001" /><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment" time="0.000"><failure message="AssertionError: containment-escape error carries raw target URL tokens ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']: redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT' (initial 'https://allowed.example')&#10;assert not ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']">def test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment():
+        target = f"https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT"
+        error = _direct_get_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED},
+        )
+        assert "redirect escaped allowed origin" in error, error
+        tokens = ("a22r5akey", "A22_R5A_QSECRET", "A22_R5A_FRAGMENT")
+        present = [token for token in tokens if token in error]
+&gt;       assert not present, f"containment-escape error carries raw target URL tokens {present}: {error}"
+E       AssertionError: containment-escape error carries raw target URL tokens ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']: redirect escaped allowed origin: 'https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['a22r5akey', 'A22_R5A_QSECRET', 'A22_R5A_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:266: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment" time="0.000"><failure message="AssertionError: policy-boundary error carries raw target URL tokens ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']: redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT' (initial 'https://allowed.example')&#10;assert not ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']">def test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment():
+        target = f"https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT"
+        error = _direct_get_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED, "https://cdn.example"},
+            authorizer=lambda initial, hop: False,
+        )
+        assert "policy url boundary" in error, error
+        tokens = ("a22r5bkey", "A22_R5B_QSECRET", "A22_R5B_FRAGMENT")
+        present = [token for token in tokens if token in error]
+&gt;       assert not present, f"policy-boundary error carries raw target URL tokens {present}: {error}"
+E       AssertionError: policy-boundary error carries raw target URL tokens ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']: redirect target rejected by the policy url boundary: 'https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['a22r5bkey', 'A22_R5B_QSECRET', 'A22_R5B_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:280: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment" time="0.000"><failure message="AssertionError: redirect-limit error carries raw initial URL tokens ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']: too many redirects (&gt;5) for 'https://allowed.example/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT'&#10;assert not ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']">def test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment():
+        initial = f"{ALLOWED}/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT"
+        routes = {
+            initial: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+            f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+        }
+        error = _direct_get_error(initial, routes, allowed_origins={ALLOWED})
+        assert "too many redirects" in error, error
+        tokens = ("a22r5ckey", "A22_R5C_QSECRET", "A22_R5C_FRAGMENT")
+        present = [token for token in tokens if token in error]
+&gt;       assert not present, f"redirect-limit error carries raw initial URL tokens {present}: {error}"
+E       AssertionError: redirect-limit error carries raw initial URL tokens ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']: too many redirects (&gt;5) for 'https://allowed.example/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT'
+E       assert not ['a22r5ckey', 'A22_R5C_QSECRET', 'A22_R5C_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:293: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment" time="0.125"><failure message="AssertionError: containment-escape refusal persisted target query/fragment: [&quot;jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')&quot;, &quot;tasks.snapshot('error', 'steps[0].error')&quot;, 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r5_04_engine_containme0')
+
+    def test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment(tmp_path):
+        target = "https://offsite.example/collect?a22r5akey=A22_R5A_QSECRET#A22_R5A_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial,
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")},
+            policy_origins={ALLOWED}, capability_origins={ALLOWED},
+        )
+        assert final.status != "completed" or final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert set(transport.calls) == {initial}, "refused hop must never be fetched"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5akey", "A22_R5A_QSECRET", "A22_R5A_FRAGMENT"))
+&gt;       assert not leaks, f"containment-escape refusal persisted target query/fragment: {leaks}"
+E       AssertionError: containment-escape refusal persisted target query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:313: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment" time="0.114"><failure message="AssertionError: policy-boundary refusal persisted target query/fragment: [&quot;jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')&quot;, &quot;tasks.snapshot('error', 'steps[0].error')&quot;, 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r5_05_engine_policy_bo0')
+
+    def test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment(tmp_path):
+        _require_f08_authorizer()
+        target = "https://cdn.example/asset?a22r5bkey=A22_R5B_QSECRET#A22_R5B_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial,
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")},
+            policy_origins={ALLOWED},
+            capability_origins={ALLOWED, "https://cdn.example"},
+        )
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert set(transport.calls) == {initial}, "policy-refused hop must never be fetched"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5bkey", "A22_R5B_QSECRET", "A22_R5B_FRAGMENT"))
+&gt;       assert not leaks, f"policy-boundary refusal persisted target query/fragment: {leaks}"
+E       AssertionError: policy-boundary refusal persisted target query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:330: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment" time="0.095"><failure message="AssertionError: redirect-limit abort persisted initial query/fragment: [&quot;jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')&quot;, &quot;tasks.snapshot('error', 'steps[0].error')&quot;, 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r5_06_engine_redirect_0')
+
+    def test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment(tmp_path):
+        initial = f"{ALLOWED}/loop?a22r5ckey=A22_R5C_QSECRET#A22_R5C_FRAGMENT"
+        routes = {
+            initial: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+            f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+        }
+        final, tasks, transport, db, jsonl = _run_engine_scenario(
+            tmp_path, initial, routes,
+            policy_origins={ALLOWED}, capability_origins={ALLOWED},
+        )
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert transport.calls[0] == initial and len(transport.calls) &gt;= 2
+        assert tasks[-1].steps[0].params["url"] == initial, "execution param must retain the exact URL"
+        leaks = _scan_non_execution_sinks(db, jsonl, ("a22r5ckey", "A22_R5C_QSECRET", "A22_R5C_FRAGMENT"))
+&gt;       assert not leaks, f"redirect-limit abort persisted initial query/fragment: {leaks}"
+E       AssertionError: redirect-limit abort persisted initial query/fragment: ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)']
+E       assert not ["jsonl('capability.executed', 'error', 'step.retrying', 'task.failed')", "tasks.snapshot('error', 'steps[0].error')", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', ...]
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:348: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_07_http_200_redacts_query_and_fragment_control" time="0.120" /><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_08_sanitize_error_text_alone_preserves_query_and_fragment_tokens" time="0.000" /><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment" time="0.000"><failure message="AssertionError: malformed-URL error carries raw URL tokens ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']: malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'&#10;assert not ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']">def test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment():
+        raw = "not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT"
+        error = _direct_get_error(raw, {}, allowed_origins={ALLOWED})
+        assert "malformed URL" in error, error
+        tokens = ("a22r5fkey", "A22_R5F_QSECRET", "A22_R5F_FRAGMENT")
+        present = [token for token in tokens if token in error]
+&gt;       assert not present, f"malformed-URL error carries raw URL tokens {present}: {error}"
+E       AssertionError: malformed-URL error carries raw URL tokens ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']: malformed URL: 'not-a-url?a22r5fkey=A22_R5F_QSECRET#A22_R5F_FRAGMENT'
+E       assert not ['a22r5fkey', 'A22_R5F_QSECRET', 'A22_R5F_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:400: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round5_http_redirect_redaction" name="test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment" time="0.000"><failure message="AssertionError: transport-failure error carries request URL tokens ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT&#10;assert not ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']">def test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment():
+        initial = f"{ALLOWED}/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT"
+    
+        class _UrlEchoingTransport:
+            def __init__(self) -&gt; None:
+                self.calls: list[str] = []
+    
+            def get(self, url: str, timeout: float, max_bytes: int):
+                self.calls.append(url)
+                raise OSError(f"connection reset while fetching {url}")
+    
+        capability = HttpGetCapability(transport=_UrlEchoingTransport(), allowed_origins={ALLOWED})
+        with pytest.raises(CapabilityError) as raised:
+            capability.execute("get", {"url": initial})
+        error = str(raised.value)
+        assert "http get failed" in error, error
+        tokens = ("a22r5gkey", "A22_R5G_QSECRET", "A22_R5G_FRAGMENT")
+        present = [token for token in tokens if token in error]
+&gt;       assert not present, f"transport-failure error carries request URL tokens {present}: {error}"
+E       AssertionError: transport-failure error carries request URL tokens ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fail?a22r5gkey=A22_R5G_QSECRET#A22_R5G_FRAGMENT
+E       assert not ['a22r5gkey', 'A22_R5G_QSECRET', 'A22_R5G_FRAGMENT']
+
+tests/independent/agent-22/test_round5_http_redirect_redaction.py:421: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_01_containment_escape_arbitrary_query_name_receipt" time="0.103"><failure message="AssertionError: containment escape leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_01_containment_esca0')
+
+    def test_a22r6_01_containment_escape_arbitrary_query_name_receipt(tmp_path):
+        target = f"{OFFSITE}/collect?receipt=A22R6A_RECEIPT#A22R6A_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        transport = FakeTransport(
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")}
+        )
+        final, tasks, db, jsonl = _run(tmp_path, _http_step(initial), transport=transport)
+        assert final.status.value != "completed"
+        assert set(transport.calls) == {initial}, "control: the refused hop must never be fetched"
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6A_RECEIPT", "A22R6A_FRAGMENT"))
+&gt;       assert not leaks, f"containment escape leaked into sinks: {leaks}"
+E       AssertionError: containment escape leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ...', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:326: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_02_policy_boundary_arbitrary_query_name_receipt" time="0.100"><failure message="AssertionError: policy boundary leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_02_policy_boundary_0')
+
+    def test_a22r6_02_policy_boundary_arbitrary_query_name_receipt(tmp_path):
+        target = f"https://cdn.example/asset?receipt=A22R6B_RECEIPT#A22R6B_FRAGMENT"
+        initial = f"{ALLOWED}/start"
+        transport = FakeTransport(
+            {initial: HttpResponse(status=302, headers={"location": target}, body="")}
+        )
+        final, tasks, db, jsonl = _run(
+            tmp_path,
+            _http_step(initial),
+            transport=transport,
+            capability_origins={ALLOWED, "https://cdn.example"},
+        )
+        assert final.status.value != "completed"
+        assert set(transport.calls) == {initial}, "control: the policy-refused hop must never be fetched"
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6B_RECEIPT", "A22R6B_FRAGMENT"))
+&gt;       assert not leaks, f"policy boundary leaked into sinks: {leaks}"
+E       AssertionError: policy boundary leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ...', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:344: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_03_userinfo_in_request_url_never_persists" time="0.108" /><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_04_wrapped_oserror_query_and_fragment_never_persist" time="0.105"><failure message="AssertionError: wrapped OSError leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_04_wrapped_oserror_0')
+
+    def test_a22r6_04_wrapped_oserror_query_and_fragment_never_persist(tmp_path):
+        url = f"{ALLOWED}/fail?receipt=A22R6D_RECEIPT#A22R6D_FRAGMENT"
+        transport = _EchoErrorTransport("connection reset while fetching {url}")
+        final, tasks, db, jsonl = _run(tmp_path, _http_step(url), transport=transport)
+        assert transport.calls, "transport must actually be exercised"
+        assert final.status.value != "completed"
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6D_RECEIPT", "A22R6D_FRAGMENT"))
+&gt;       assert not leaks, f"wrapped OSError leaked into sinks: {leaks}"
+E       AssertionError: wrapped OSError leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ...', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:370: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_05_propagated_capabilityerror_query_and_fragment_never_persist" time="0.109"><failure message="AssertionError: propagated CapabilityError leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)'...&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_05_propagated_capab0')
+
+    def test_a22r6_05_propagated_capabilityerror_query_and_fragment_never_persist(tmp_path):
+        url = f"{ALLOWED}/fail?receipt=A22R6E_RECEIPT#A22R6E_FRAGMENT"
+        transport = _CapabilityErrorTransport("upstream refused {url}")
+        final, tasks, db, jsonl = _run(tmp_path, _http_step(url), transport=transport)
+        assert transport.calls, "transport must actually be exercised"
+        assert final.status.value != "completed"
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6E_RECEIPT", "A22R6E_FRAGMENT"))
+&gt;       assert not leaks, f"propagated CapabilityError leaked into sinks: {leaks}"
+E       AssertionError: propagated CapabilityError leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ...', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:380: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_06_nested_exception_chain_query_and_fragment_never_persist" time="0.111"><failure message="AssertionError: nested exception chain leaked into sinks: {'jsonl': ['jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(2)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_06_nested_exception0')
+
+    def test_a22r6_06_nested_exception_chain_query_and_fragment_never_persist(tmp_path):
+        url = f"{ALLOWED}/nested?receipt=A22R6F_RECEIPT#A22R6F_FRAGMENT"
+        inner = ValueError(f"inner copy of {url}")
+    
+        class _Chained(Exception):
+            pass
+    
+        outer = _Chained(f"outer wrapper around {url}")
+        outer.__cause__ = inner
+        capability = _RaisingCapability(outer)
+        final, tasks, db, jsonl = _run(
+            tmp_path, _probe_step(), extra_capability=capability
+        )
+        assert capability.calls == 1, "probe capability must be dispatched exactly once"
+        assert final.status.value != "completed"
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6F_RECEIPT", "A22R6F_FRAGMENT"))
+&gt;       assert not leaks, f"nested exception chain leaked into sinks: {leaks}"
+E       AssertionError: nested exception chain leaked into sinks: {'jsonl': ['jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(2)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(2)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:399: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_07_malformed_url_boundary_denial_is_redacted" time="0.091" /><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_08_transport_failure_retry_event_never_persists" time="0.099"><failure message="AssertionError: retry path leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': [&quot;tasks.snapshot('error', 'steps[0].error')&quot;], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/tmp/pytest-of-user/pytest-13/test_a22r6_08_transport_failur0')
+
+    def test_a22r6_08_transport_failure_retry_event_never_persists(tmp_path):
+        url = f"{ALLOWED}/retry?receipt=A22R6H_RECEIPT#A22R6H_FRAGMENT"
+        transport = _EchoErrorTransport("timeout while fetching {url}")
+        final, tasks, db, jsonl = _run(tmp_path, _http_step(url), transport=transport)
+        assert len(transport.calls) &gt;= 1
+        jsonl_kinds = {
+            json.loads(line).get("kind", "")
+            for line in jsonl.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        }
+        assert "step.retrying" in jsonl_kinds, (
+            "control: a retry-safe HTTP failure must emit step.retrying, otherwise this gate "
+            f"does not exercise the retry sink (kinds={sorted(jsonl_kinds)})"
+        )
+        leaks = scan_sinks(db, jsonl, ("receipt", "A22R6H_RECEIPT", "A22R6H_FRAGMENT"))
+&gt;       assert not leaks, f"retry path leaked into sinks: {leaks}"
+E       AssertionError: retry path leaked into sinks: {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ["tasks.snapshot('error', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], 'scheduler_events': ['scheduler_events.reason(1)', 'scheduler_events.detail(1)'], 'episodic_memories': ['episodic_memories.failures(1)'], 'reflections': ['reflections.what_failed(1)']}
+E       assert not {'jsonl': ['jsonl:step.retrying', 'jsonl:capability.executed', 'jsonl:error', 'jsonl:task.failed'], 'tasks_snapshot': ...', 'steps[0].error')"], 'audit_events': ['audit_events.detail(4)'], 'scheduler_work': ['scheduler_work.error(1)'], ...}
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:431: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_09_http_200_positive_control_redacts_every_sink" time="0.116" /><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_11_capability_malformed_url_text_has_no_query_or_fragment" time="0.001"><failure message="AssertionError: capability malformed-URL text carries raw tokens ['receipt', 'A22R6K_RECEIPT', 'A22R6K_FRAGMENT']: malformed URL: 'not-a-url?receipt=A22R6K_RECEIPT#A22R6K_FRAGMENT'&#10;assert not ['receipt', 'A22R6K_RECEIPT', 'A22R6K_FRAGMENT']">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f63eedfbf10&gt;
+
+    def test_a22r6_11_capability_malformed_url_text_has_no_query_or_fragment(monkeypatch):
+        """Direct capability call: the boundary check cannot help here, so the
+        ``CapabilityError`` text itself must be query/fragment-free."""
+        capability = HttpGetCapability(transport=FakeTransport({}), allowed_origins={ALLOWED})
+        with pytest.raises(CapabilityError) as raised:
+            capability.execute("get", {"url": "not-a-url?receipt=A22R6K_RECEIPT#A22R6K_FRAGMENT"})
+        text = str(raised.value)
+        assert "malformed URL" in text, f"control: expected the malformed-URL branch, got {text!r}"
+        present = [t for t in ("receipt", "A22R6K_RECEIPT", "A22R6K_FRAGMENT") if t in text]
+&gt;       assert not present, f"capability malformed-URL text carries raw tokens {present}: {text}"
+E       AssertionError: capability malformed-URL text carries raw tokens ['receipt', 'A22R6K_RECEIPT', 'A22R6K_FRAGMENT']: malformed URL: 'not-a-url?receipt=A22R6K_RECEIPT#A22R6K_FRAGMENT'
+E       assert not ['receipt', 'A22R6K_RECEIPT', 'A22R6K_FRAGMENT']
+
+tests/independent/agent-22/test_round6_http_secret_matrix.py:458: AssertionError</failure></testcase><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_12_userinfo_in_redirect_target_never_persists" time="0.096" /><testcase classname="tests.independent.agent-22.test_round6_http_secret_matrix" name="test_a22r6_10_sink_scanner_detects_injected_leak" time="0.007" /></testsuite></testsuites>

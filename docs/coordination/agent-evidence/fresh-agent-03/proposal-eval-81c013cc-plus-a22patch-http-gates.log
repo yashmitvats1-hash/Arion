@@ -1,0 +1,82 @@
+# EPHEMERAL PROPOSAL EVALUATION ONLY — NOT COMMITTED, NOT PUSHED, NOT A CANDIDATE, NOT CI
+base_working_sha: 81c013cc6d18ae88edec17097fba107dc55cf2d2 (arion tree c8a503ce6be44bc1a4603026fb60a22c73d4a4c0)
+applied_patch: agent22-round5-redirect-redaction-5c505a41.patch blob 592d351042805fab4ed548113b03820cd458e67f (in /tmp export ONLY)
+patch_stdout: patching file arion/capabilities/http.py
+patching file arion/orchestration/engine.py
+Hunk #1 succeeded at 76 (offset 1 line).
+Hunk #2 succeeded at 5911 (offset 20 lines).
+Hunk #3 succeeded at 5935 with fuzz 1 (offset 22 lines).
+patching file arion/resource_identifiers.py
+attestation: /tmp/f03-eval-a22patch4-inhKm5/src/arion/__init__.py
+environment: CPython 3.11.2 / pytest 9.2.0 / arion NOT installed in venv / PYTHONPATH export
+
+=== RUN 1: 46 HTTP gates (Fresh-03 s07..s11 [9] + Agent 18 [15] + Agent 22 R5 [10] + Agent 22 R6 [12]) ===
+JUnit: proposal-eval-81c013cc-plus-a22patch-http46.junit.xml -> tests=46, failures=0, errors=0, skipped=0, time=3.652s (exit 0)
+
+=== RUN 2: Full Fresh-03 43-case gate ===
+JUnit: proposal-eval-81c013cc-plus-a22patch-fresh03-43.junit.xml -> tests=43, passed=25, failures=18, errors=0, skipped=0, time=5.014s (exit 1)
+18 failing nodes (ALL non-HTTP):
+  FAIL test_f03_r01_non_primary_role_reorder_invalidates_approval
+  FAIL test_f03_r02_duplicate_value_roles_reordered_invalidates_approval
+  FAIL test_f03_r03_param_promoted_to_resource_role_invalidates_approval
+  FAIL test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval
+  FAIL test_f03_r05_non_primary_resource_kind_change_invalidates_approval
+  FAIL test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit
+  FAIL test_f03_v01_default_verification_weakening_invalidates_approval
+  FAIL test_f03_v05_trusted_verification_withdrawal_invalidates_approval
+  FAIL test_f03_v04_actor_delegation_change_does_not_inherit_approval
+  FAIL test_f03_s01_every_declared_role_present_in_summary_in_declared_order
+  FAIL test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role
+  FAIL test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk
+  FAIL test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene
+  FAIL test_f03_s06_non_primary_url_userinfo_denial_scrubbed
+  FAIL test_f03_l04_multi_role_primary_only_rejected
+  FAIL test_f03_l05_multi_role_stripped_resources_key_rejected
+  FAIL test_f03_l06_unresolved_second_role_never_matches_single_role_legacy
+  FAIL test_f03_l09_durable_multi_role_primary_only_approval_never_executes
+
+=== RUN 3: Shipped 14 approval/F07/F08/presentation/boundary + retry gates (188) + ALL direct shipped consumers of patched modules — exit 0 ===
+files: tests/test_approval.py tests/test_approval_api.py tests/test_approval_compatibility_fencing.py tests/test_approval_expiry.py tests/test_approval_queue.py tests/test_atomic_approval.py tests/test_authz_resource_set.py tests/test_boundary_every_resource.py tests/test_canonical_outcome_contract.py tests/test_capability_declaration_contract.py tests/test_event_contracts.py tests/test_f01_unsupported_intents.py tests/test_f04_http_status_verification.py tests/test_f07_approval_payload_binding.py tests/test_f08_redirect_policy_boundary.py tests/test_false_success_end_to_end.py tests/test_fingerprint_hardening.py tests/test_goal_approval.py tests/test_http_engine_path.py tests/test_observation_retention.py tests/test_resource_declaration.py tests/test_resource_presentation.py tests/test_round3_release_gates.py tests/test_round5_retry_declaration_gates.py tests/test_sensitive_error_boundary.py tests/test_url_boundary.py tests/test_verification_authority.py tests/test_write_authorization.py 
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/f03-eval-a22patch4-inhKm5/src
+configfile: pyproject.toml
+collected 495 items
+
+tests/test_approval.py ....                                              [  0%]
+tests/test_approval_api.py ..........                                    [  2%]
+tests/test_approval_compatibility_fencing.py ........                    [  4%]
+tests/test_approval_expiry.py ........                                   [  6%]
+tests/test_approval_queue.py ............                                [  8%]
+tests/test_atomic_approval.py ...........                                [ 10%]
+tests/test_authz_resource_set.py ...............                         [ 13%]
+tests/test_boundary_every_resource.py ...................                [ 17%]
+tests/test_canonical_outcome_contract.py ............................... [ 23%]
+.                                                                        [ 24%]
+tests/test_capability_declaration_contract.py .......................... [ 29%]
+..............                                                           [ 32%]
+tests/test_event_contracts.py ..............                             [ 34%]
+tests/test_f01_unsupported_intents.py .................................. [ 41%]
+.....                                                                    [ 42%]
+tests/test_f04_http_status_verification.py ............................. [ 48%]
+..                                                                       [ 49%]
+tests/test_f07_approval_payload_binding.py ............................. [ 54%]
+..                                                                       [ 55%]
+tests/test_f08_redirect_policy_boundary.py ..............                [ 58%]
+tests/test_false_success_end_to_end.py .....................             [ 62%]
+tests/test_fingerprint_hardening.py ...                                  [ 63%]
+tests/test_goal_approval.py ...............                              [ 66%]
+tests/test_http_engine_path.py ....                                      [ 66%]
+tests/test_observation_retention.py ........                             [ 68%]
+tests/test_resource_declaration.py ...............                       [ 71%]
+tests/test_resource_presentation.py .......                              [ 72%]
+tests/test_round3_release_gates.py ..................................... [ 80%]
+...................                                                      [ 84%]
+tests/test_round5_retry_declaration_gates.py .................           [ 87%]
+tests/test_sensitive_error_boundary.py .........                         [ 89%]
+tests/test_url_boundary.py ................                              [ 92%]
+tests/test_verification_authority.py ......................              [ 97%]
+tests/test_write_authorization.py ..............                         [100%]
+
+- generated xml file: /home/user/Arion/docs/coordination/agent-evidence/fresh-agent-03/proposal-eval-81c013cc-plus-a22patch-shipped-approval-and-http.junit.xml -
+============================= 495 passed in 38.34s =============================

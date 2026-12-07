@@ -1,0 +1,302 @@
+{
+  "agent": "Fresh-03",
+  "classification": "frozen baseline 5c505a41 \u2014 Issue #79 43-case gate (LOCAL pytest, NOT CI)",
+  "ci": false,
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "report_branch": "arena/4d945d75-arion",
+  "report_pr": 74,
+  "test_file": "tests/independent/fresh-03/test_approval_boundary_adversarial.py",
+  "test_file_blob_oid": "c29175833cd006d317cd1d51603395b592f60e55",
+  "overlay_files": [
+    "tests/independent/fresh-03/test_approval_boundary_adversarial.py"
+  ],
+  "attestation": {
+    "arion_tree_oid": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+    "commit_tree_oid": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+    "arion_files_verified": 78,
+    "arion_blobs_match": true
+  },
+  "environment": {
+    "arion_file": "/tmp/fresh03-candidate-5c505a41-r6-43case-5c505a413de8-2pr7yv_j/src/arion/__init__.py",
+    "python": "3.11.2",
+    "pytest": "9.2.0",
+    "sqlite": "3.40.1",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36"
+  },
+  "command": "/tmp/fresh03-venv/bin/python -m pytest -o addopts= -p no:cacheprovider -ra -v --junitxml=/home/user/Arion/docs/coordination/agent-evidence/fresh-agent-03/approval-boundary-candidate-5c505a41-r6-43case-5c505a413de8.junit.xml tests/independent/fresh-03/test_approval_boundary_adversarial.py",
+  "cwd": "/tmp/fresh03-candidate-5c505a41-r6-43case-5c505a413de8-2pr7yv_j/src",
+  "pytest_seconds": 6.353,
+  "exit_code": 1,
+  "junit_counts": {
+    "tests": 43,
+    "passed": 16,
+    "failed": 27,
+    "errors": 0,
+    "skipped": 0
+  },
+  "summary_lines": [
+    "FAILED tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_wrapped_oserror]",
+    "FAILED tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_capability_error]",
+    "======================== 27 failed, 16 passed in 5.97s ========================="
+  ],
+  "cases": [
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_p01_unchanged_three_role_approval_resumes_once_across_restart",
+      "verdict": "PASS",
+      "seconds": 0.166,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_p02_param_key_order_and_srp_order_do_not_invalidate",
+      "verdict": "PASS",
+      "seconds": 0.168,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r01_non_primary_role_reorder_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.175,
+      "detail": "AssertionError: non-primary role reorder (primary + params unchanged): capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...strict', ...}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...} Full diff: (-: missing in lef"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r02_duplicate_value_roles_reordered_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.165,
+      "detail": "AssertionError: duplicate-value role reorder: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'a.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'a.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left side, +: extra in left side) - [] + ["
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r03_param_promoted_to_resource_role_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.156,
+      "detail": "AssertionError: plain param promoted to resource role after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'secrets.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'secrets.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left side,"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.16,
+      "detail": "AssertionError: resource role demoted to plain param after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left side, +: extra in l"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r05_non_primary_resource_kind_change_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.184,
+      "detail": "AssertionError: non-primary resource kind changed (both boundaries allow): capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left side, +: extr"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r06_source_dest_value_exchange_requires_fresh_approval",
+      "verdict": "PASS",
+      "seconds": 0.116,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit",
+      "verdict": "FAIL",
+      "seconds": 0.108,
+      "detail": "AssertionError: fresh summary omitted 'source': 'fresh03.boundary/run on a.txt (scope=filesystem:write, risk=high)' assert 'source' in 'fresh03.boundary/run on a.txt (scope=filesystem:write, risk=high)' [+1 more line; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_c01_multi_role_content_swap_requires_fresh_approval_without_leaking",
+      "verdict": "PASS",
+      "seconds": 0.202,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_c02_non_primary_as_declared_spelling_change_invalidates_approval",
+      "verdict": "PASS",
+      "seconds": 0.137,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_c03_non_primary_redacted_url_mutation_invalidates_without_leaking",
+      "verdict": "PASS",
+      "seconds": 0.142,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_v01_default_verification_weakening_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.169,
+      "detail": "AssertionError: ActionSpec.default_verification weakened after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...strict', ...}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...} Full diff: (-: missing in l"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.163,
+      "detail": "AssertionError: retry_safe/idempotent/reversible withdrawn after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...strict', ...}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...} Full diff: (-: missing in"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_v03_srp_declaration_set_expansion_invalidates_approval",
+      "verdict": "PASS",
+      "seconds": 0.176,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_v05_trusted_verification_withdrawal_invalidates_approval",
+      "verdict": "FAIL",
+      "seconds": 0.203,
+      "detail": "AssertionError: trusted_verification withdrew trust in active policy after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...strict', ...}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', ...} Full diff: (-:"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_v04_actor_delegation_change_does_not_inherit_approval",
+      "verdict": "FAIL",
+      "seconds": 0.187,
+      "detail": "AssertionError: resuming actor delegation chain differs from approved requester chain: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left s"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s01_every_declared_role_present_in_summary_in_declared_order",
+      "verdict": "FAIL",
+      "seconds": 0.113,
+      "detail": "AssertionError: summary omitted role 'source': 'fresh03.boundary/run on alpha.txt (scope=filesystem:write, risk=high)' assert 'source' in 'fresh03.boundary/run on alpha.txt (scope=filesystem:write, risk=high)'"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role",
+      "verdict": "FAIL",
+      "seconds": 0.102,
+      "detail": "AssertionError: summary silently dropped roles ['source', 'dest', 'audit', 'backup'] with no truncation marker: 'fresh03.boundary/run on dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/alpha.txt (scope=filesystem:write, risk=high)' assert (not ['source', 'dest', 'audit', 'backup'] or False)"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk",
+      "verdict": "FAIL",
+      "seconds": 0.115,
+      "detail": "AssertionError: real destination hidden from operator: 'fresh03.boundary/run on ok.txt, dest=safe.txt) (scope=none, risk=low) (AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA (scope=filesystem:write, risk=hig' [+1 more line; full report in element text"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene",
+      "verdict": "FAIL",
+      "seconds": 0.133,
+      "detail": "AssertionError: assert '[query omitted]' in 'fresh03.boundary/run on b.txt (scope=filesystem:write, risk=high)' [+1 more line; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s05_primary_url_userinfo_denial_scrubbed_control",
+      "verdict": "PASS",
+      "seconds": 0.102,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s06_non_primary_url_userinfo_denial_scrubbed",
+      "verdict": "FAIL",
+      "seconds": 0.12,
+      "detail": "AssertionError: userinfo persisted in non-execution sinks: [\"jsonl_log['permission.checked', 'permission.denied', 'task.failed']\", 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'episodic_memories.authorization(1)', 'reflections.what_failed(1)', 'tasks.snapshot.error'] [+1 more line; full report in e"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[containment_escape-s07a-https://evil.example/collect?f03s07akey=F03_S07A_QSECRET#F03_S07A_FRAGMENT]",
+      "verdict": "FAIL",
+      "seconds": 0.099,
+      "detail": "AssertionError: containment_escape: refused redirect target query/fragment persisted in non-execution sinks: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line;"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[policy_boundary_f08-s07b-https://cdn.example/asset?f03s07bkey=F03_S07B_QSECRET#F03_S07B_FRAGMENT]",
+      "verdict": "FAIL",
+      "seconds": 0.113,
+      "detail": "AssertionError: policy_boundary_f08: refused redirect target query/fragment persisted in non-execution sinks: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line;"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s08_http_redirect_loop_error_scrubs_initial_query_and_fragment",
+      "verdict": "FAIL",
+      "seconds": 0.097,
+      "detail": "AssertionError: redirect-loop error persisted initial URL query/fragment: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s09_http_200_with_query_secret_scrubbed_control",
+      "verdict": "PASS",
+      "seconds": 0.137,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[malformed_redirect_target]",
+      "verdict": "FAIL",
+      "seconds": 0.105,
+      "detail": "AssertionError: malformed_redirect_target: URL query/fragment persisted in non-execution sinks: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full report i"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_wrapped_oserror]",
+      "verdict": "FAIL",
+      "seconds": 0.108,
+      "detail": "AssertionError: transport_wrapped_oserror: URL query/fragment persisted in non-execution sinks: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full report i"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_capability_error]",
+      "verdict": "FAIL",
+      "seconds": 0.112,
+      "detail": "AssertionError: transport_capability_error: URL query/fragment persisted in non-execution sinks: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full report"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s11_nested_wrapped_exception_userinfo_scrubbed_and_context_kept[nested_wrapped_userinfo_multi_url]",
+      "verdict": "FAIL",
+      "seconds": 0.11,
+      "detail": "AssertionError: nested_wrapped_userinfo_multi_url: nested wrapped exception persisted URL secrets: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full repor"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_s11_nested_wrapped_exception_userinfo_scrubbed_and_context_kept[uppercase_ipv6_query_fragment]",
+      "verdict": "FAIL",
+      "seconds": 0.109,
+      "detail": "AssertionError: uppercase_ipv6_query_fragment: nested wrapped exception persisted URL secrets: [\"jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']\", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields'] [+1 more line; full report in"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_o01_step_optionality_is_not_an_authorization_fingerprint_input",
+      "verdict": "PASS",
+      "seconds": 0.049,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_o02_persisted_optional_multi_role_retarget_requires_fresh_approval",
+      "verdict": "PASS",
+      "seconds": 0.124,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l01_single_role_pre_f07b_presented_accepted",
+      "verdict": "PASS",
+      "seconds": 0.059,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l02_single_role_pre_adr037_exact_resource_accepted",
+      "verdict": "PASS",
+      "seconds": 0.059,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l03_pre_f07_without_params_digest_rejected_even_single_role",
+      "verdict": "PASS",
+      "seconds": 0.039,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l04_multi_role_primary_only_rejected",
+      "verdict": "FAIL",
+      "seconds": 0.037,
+      "detail": "AssertionError: assert True is False [+2 more lines; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l05_multi_role_stripped_resources_key_rejected",
+      "verdict": "FAIL",
+      "seconds": 0.039,
+      "detail": "AssertionError: assert True is False [+2 more lines; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l06_unresolved_second_role_never_matches_single_role_legacy",
+      "verdict": "FAIL",
+      "seconds": 0.047,
+      "detail": "AssertionError: assert True is False [+2 more lines; full report in element text]"
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l07_resourceless_legacy_check_fails_closed_on_any_difference",
+      "verdict": "PASS",
+      "seconds": 0.044,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l08_durable_single_role_primary_only_approval_resumes_without_reprompt",
+      "verdict": "PASS",
+      "seconds": 0.128,
+      "detail": ""
+    },
+    {
+      "nodeid": "tests/independent/fresh-03/test_approval_boundary_adversarial.py::test_f03_l09_durable_multi_role_primary_only_approval_never_executes",
+      "verdict": "FAIL",
+      "seconds": 0.136,
+      "detail": "AssertionError: durable multi-role primary-only legacy approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}] assert [{'source': '...': 'PAYLOAD'}] == [] Left contains one more item: {'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'} Full diff: (-: missing in left side, +: extra in left"
+    }
+  ]
+}

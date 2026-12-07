@@ -1,0 +1,52 @@
+# Issue #79 pre-freeze working-SHA check — UNMODIFIED shipped 171 approval/F07/F08/presentation/boundary + Agent 6 R5/R6 tests + ALL direct consumers
+classification: pre-freeze working-SHA check on Agent 6 eebcb07 (DIVERGED from 5c505a41, merge-base 8e490eff; NOT frozen candidate; LOCAL pytest, NOT CI)
+source_sha: eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+arion_tree: 6e6cfc3da2abaee9dbaa6c71b0cd24a364b2d003
+attestation: /tmp/f03-eebcb07-ship-bwFJXw/src/arion/__init__.py
+files (29): tests/test_approval.py tests/test_approval_api.py tests/test_approval_compatibility_fencing.py tests/test_approval_expiry.py tests/test_approval_queue.py tests/test_atomic_approval.py tests/test_authz_resource_set.py tests/test_boundary_every_resource.py tests/test_canonical_outcome_contract.py tests/test_capability_declaration_contract.py tests/test_event_contracts.py tests/test_f01_unsupported_intents.py tests/test_f04_http_status_verification.py tests/test_f07_approval_payload_binding.py tests/test_f08_redirect_policy_boundary.py tests/test_false_success_end_to_end.py tests/test_fingerprint_hardening.py tests/test_goal_approval.py tests/test_http_engine_path.py tests/test_observation_retention.py tests/test_r6_http_credential_sinks.py tests/test_resource_declaration.py tests/test_resource_presentation.py tests/test_round3_release_gates.py tests/test_round5_http_error_redaction.py tests/test_sensitive_error_boundary.py tests/test_url_boundary.py tests/test_verification_authority.py tests/test_write_authorization.py 
+
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/f03-eebcb07-ship-bwFJXw/src
+configfile: pyproject.toml
+collected 490 items
+
+tests/test_approval.py ....                                              [  0%]
+tests/test_approval_api.py ..........                                    [  2%]
+tests/test_approval_compatibility_fencing.py ........                    [  4%]
+tests/test_approval_expiry.py ........                                   [  6%]
+tests/test_approval_queue.py ............                                [  8%]
+tests/test_atomic_approval.py ...........                                [ 10%]
+tests/test_authz_resource_set.py ...............                         [ 13%]
+tests/test_boundary_every_resource.py ...................                [ 17%]
+tests/test_canonical_outcome_contract.py ............................... [ 24%]
+.                                                                        [ 24%]
+tests/test_capability_declaration_contract.py .......................... [ 29%]
+..............                                                           [ 32%]
+tests/test_event_contracts.py ..............                             [ 35%]
+tests/test_f01_unsupported_intents.py .................................. [ 42%]
+.....                                                                    [ 43%]
+tests/test_f04_http_status_verification.py ............................. [ 49%]
+..                                                                       [ 49%]
+tests/test_f07_approval_payload_binding.py ............................. [ 55%]
+..                                                                       [ 55%]
+tests/test_f08_redirect_policy_boundary.py ..............                [ 58%]
+tests/test_false_success_end_to_end.py .....................             [ 63%]
+tests/test_fingerprint_hardening.py ...                                  [ 63%]
+tests/test_goal_approval.py ...............                              [ 66%]
+tests/test_http_engine_path.py ....                                      [ 67%]
+tests/test_observation_retention.py ........                             [ 69%]
+tests/test_r6_http_credential_sinks.py .....                             [ 70%]
+tests/test_resource_declaration.py ...............                       [ 73%]
+tests/test_resource_presentation.py .......                              [ 74%]
+tests/test_round3_release_gates.py ..................................... [ 82%]
+...................                                                      [ 86%]
+tests/test_round5_http_error_redaction.py .......                        [ 87%]
+tests/test_sensitive_error_boundary.py .........                         [ 89%]
+tests/test_url_boundary.py ................                              [ 92%]
+tests/test_verification_authority.py ......................              [ 97%]
+tests/test_write_authorization.py ..............                         [100%]
+
+- generated xml file: /home/user/Arion/docs/coordination/agent-evidence/fresh-agent-03/working-eebcb07-shipped-approval-and-consumers.junit.xml -
+============================= 490 passed in 36.78s =============================
+=== EXIT CODE: 0 ===

@@ -1385,6 +1385,84 @@ def test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets(tm
     assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
 
 
+@pytest.mark.parametrize("mode", ["nested_wrapped_userinfo_multi_url", "uppercase_ipv6_query_fragment"])
+def test_f03_s11_nested_wrapped_exception_userinfo_scrubbed_and_context_kept(tmp_path, mode):
+    """Issue #79 §2 P0 (HTTP): userinfo, arbitrary query names (`receipt`,
+    `X-Amz-Credential`, …) and fragments inside NESTED/WRAPPED transport
+    exceptions must be scrubbed positionally (not by keyword regex) from all
+    eight non-execution sinks — WHILE preserving the refusal reason and safe
+    scheme/host[:port]/path of each embedded URL.
+
+    Traps this closes that s07–s10 alone do not:
+    - a query/fragment-only regex leaves `USER:PW@` userinfo intact;
+    - a case-sensitive `https?://` regex misses `HTTPS://` or breaks on IPv6
+      `[2001:db8::1]:8443`;
+    - blanket replacement of the whole error with '<redacted>' destroys the
+      refusal reason and origin+path (forbidden by Issue #79 §2 P0).
+    """
+    from urllib.error import URLError
+
+    from arion.capabilities.http import FakeTransport
+
+    allowed = "https://allowed.example"
+    initial = f"{allowed}/fetch"
+    if mode == "nested_wrapped_userinfo_multi_url":
+        u1 = (
+            "https://F03USER:F03PW@allowed.example:8443/tunnel"
+            "?receipt=F03_RCPT&token=F03_TOK#F03_FRAG1"
+        )
+        u2 = "https://cdn.example/hop?sig=F03_SIG#F03_FRAG2"
+        secrets = (
+            "F03USER", "F03PW", "receipt", "F03_RCPT", "F03_TOK", "F03_FRAG1",
+            "sig", "F03_SIG", "F03_FRAG2",
+        )
+        safe_parts = (
+            "https://allowed.example:8443/tunnel",
+            "https://cdn.example/hop",
+        )
+    else:
+        u1 = (
+            "HTTPS://F03USER2:F03PW2@[2001:db8::1]:8443/a/b"
+            "?X-Amz-Credential=F03_AMZ&receipt=F03_R2#F03_FRAG3"
+        )
+        u2 = ""
+        secrets = (
+            "F03USER2", "F03PW2", "X-Amz-Credential", "F03_AMZ",
+            "receipt", "F03_R2", "F03_FRAG3",
+        )
+        # present_resource lowercases scheme/hostname and keeps bracketed IPv6 + port.
+        safe_parts = ("https://[2001:db8::1]:8443/a/b",)
+
+    class _NestedWrappedTransport(FakeTransport):
+        def get(self, url: str, timeout: float, max_bytes: int):
+            self.calls.append(url)
+            inner = URLError(u1)  # <urlopen error https://…>
+            msg = f"proxy tunnel failed: {inner}"
+            if u2:
+                msg += f"; fallback {u2}"
+            raise OSError(msg) from inner
+
+    final, tasks, transport, db, jsonl = _run_http_scenario(
+        tmp_path, initial, {},
+        policy_origins={allowed}, capability_origins={allowed},
+        transport_override=_NestedWrappedTransport(),
+    )
+    assert set(transport.calls) == {initial} and len(transport.calls) >= 1
+    assert final.status != GoalStatus.COMPLETED
+    assert tasks and all(t.status == TaskStatus.FAILED for t in tasks)
+
+    leaks = _scan_non_exec_sinks_for_tokens(db, jsonl, secrets)
+    assert not leaks, f"{mode}: nested wrapped exception persisted URL secrets: {leaks}"
+
+    # Diagnostic-preservation positive control (Issue #79 §2 P0): refusal reason
+    # and safe scheme/host[:port]/path must SURVIVE scrubbing.
+    err = tasks[-1].steps[0].error or ""
+    assert "http get failed" in err and "proxy tunnel failed" in err
+    for safe in safe_parts:
+        assert safe in err, f"{mode}: scrubbing destroyed safe URL context {safe!r}: {err!r}"
+    assert "[query omitted]" in err and "[fragment omitted]" in err
+
+
 # ===========================================================================
 # O — Optional-step approval binding
 # ===========================================================================
