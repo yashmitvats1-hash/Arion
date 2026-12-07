@@ -1,0 +1,434 @@
+{
+  "cases": [
+    {
+      "expected": "dispatch",
+      "id": "C01",
+      "kind": "step",
+      "misleading": [
+        "text",
+        "subject"
+      ],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "dispatch",
+        "index": "dispatch",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the plan legitimately appends the same line twice",
+      "proposed": "dispatch",
+      "proposed_reason": "no receipt for this effect",
+      "requirement": "two occurrences of one effect identity are two effects",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "dispatch",
+      "id": "C02",
+      "kind": "step",
+      "misleading": [
+        "text",
+        "subject"
+      ],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "dispatch",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "same file, different content",
+      "proposed": "dispatch",
+      "proposed_reason": "no receipt for this effect",
+      "requirement": "the payload is part of the effect identity",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "dispatch",
+      "id": "C03",
+      "kind": "step",
+      "misleading": [
+        "global_identity"
+      ],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "a second goal appends the same line",
+      "proposed": "dispatch",
+      "proposed_reason": "no receipt for this effect",
+      "requirement": "preservation is scoped to the goal lineage",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C04",
+      "kind": "step",
+      "misleading": [
+        "index"
+      ],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "dispatch",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the replan reorders the plan",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "preservation follows identity, never the step index",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C05",
+      "kind": "step",
+      "misleading": [
+        "text"
+      ],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "dispatch"
+      },
+      "name": "the replan renames the step",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "intent text is not identity",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C06",
+      "kind": "step",
+      "misleading": [],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the Agent 25 shape: verified append, later step fails, restart, replan",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "a verified effect from an earlier task is preserved, not re-dispatched",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "fence",
+      "id": "C07",
+      "kind": "step",
+      "misleading": [],
+      "naive": {
+        "approval_in_identity": "fence",
+        "global_identity": "fence",
+        "index": "fence",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "fence",
+        "replay_safe_dispatch": "fence",
+        "subject": "fence",
+        "text": "fence"
+      },
+      "name": "the earlier attempt may or may not have applied",
+      "proposed": "fence",
+      "proposed_reason": "an attempt of this effect is in doubt",
+      "requirement": "an in-doubt attempt fences a non-replay-safe step",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "dispatch",
+      "id": "C07b",
+      "kind": "step",
+      "misleading": [],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "dispatch",
+        "index": "dispatch",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "dispatch",
+        "text": "dispatch"
+      },
+      "name": "the same in-doubt attempt, declared idempotent and retry-safe",
+      "proposed": "dispatch",
+      "proposed_reason": "in_doubt but explicitly replay-safe",
+      "requirement": "an explicitly replay-safe effect may be repeated",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "fence",
+      "id": "C08",
+      "kind": "step",
+      "misleading": [
+        "receipts_only"
+      ],
+      "naive": {
+        "approval_in_identity": "fence",
+        "global_identity": "fence",
+        "index": "fence",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "fence",
+        "subject": "fence",
+        "text": "fence"
+      },
+      "name": "crash after the effect, before any receipt was written",
+      "proposed": "fence",
+      "proposed_reason": "an open mutation journal exists for this goal",
+      "requirement": "an open journal fences; a missing receipt is never a licence to re-run",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C09",
+      "kind": "step",
+      "misleading": [
+        "raw_digest"
+      ],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "dispatch",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the same params recorded with a different key order",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "the digest canonicalises, so an equal effect has an equal identity",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C10",
+      "kind": "step",
+      "misleading": [
+        "approval_in_identity"
+      ],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the approval binding changed but the effect identity did not",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "a completed effect is not re-dispatched because a later approval differs",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "dispatch",
+      "id": "C11",
+      "kind": "step",
+      "misleading": [
+        "text",
+        "subject"
+      ],
+      "naive": {
+        "approval_in_identity": "dispatch",
+        "global_identity": "dispatch",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "dispatch",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "two sandboxes with the same relative path",
+      "proposed": "dispatch",
+      "proposed_reason": "no receipt for this effect",
+      "requirement": "the declared role values are part of the identity",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "fence",
+      "id": "C12",
+      "kind": "step",
+      "misleading": [],
+      "naive": {
+        "approval_in_identity": "fence",
+        "global_identity": "fence",
+        "index": "fence",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "fence",
+        "replay_safe_dispatch": "fence",
+        "subject": "fence",
+        "text": "fence"
+      },
+      "name": "a verified attempt 1, then attempt 2 in doubt",
+      "proposed": "fence",
+      "proposed_reason": "an attempt of this effect is in doubt",
+      "requirement": "the latest unknown attempt dominates an earlier verified receipt",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "achieved",
+      "id": "C13",
+      "kind": "completion",
+      "misleading": [],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "a preserved step and a freshly dispatched success in one task",
+      "proposed": "achieved",
+      "proposed_reason": "decisions ['preserve', 'dispatch']",
+      "requirement": "a preserved step satisfies the plan and is counted once",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "preserve",
+      "id": "C14",
+      "kind": "step",
+      "misleading": [
+        "replay_safe_dispatch"
+      ],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "dispatch",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the effect is declared idempotent and retry-safe, and already verified",
+      "proposed": "preserve",
+      "proposed_reason": "this effect already completed and verified",
+      "requirement": "may be repeated is not should be repeated: a verified effect is preserved",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "verify_postcondition",
+      "id": "C15",
+      "kind": "goal",
+      "misleading": [
+        "plan_is_truth"
+      ],
+      "naive": {
+        "approval_in_identity": "n/a",
+        "global_identity": "n/a",
+        "index": "n/a",
+        "plan_is_truth": "complete",
+        "predicate_only": "n/a",
+        "raw_digest": "n/a",
+        "receipts_only": "n/a",
+        "replay_safe_dispatch": "n/a",
+        "subject": "n/a",
+        "text": "n/a"
+      },
+      "name": "the replan silently drops a step whose effect already exists",
+      "proposed": "verify_postcondition",
+      "proposed_reason": "an omitted step leaves the postcondition unproven",
+      "requirement": "an omitted step is not proof of the goal postcondition",
+      "shortcuts_that_hold": []
+    },
+    {
+      "expected": "complete",
+      "id": "C16",
+      "kind": "predicate_only",
+      "misleading": [
+        "predicate_only"
+      ],
+      "naive": {
+        "approval_in_identity": "preserve",
+        "global_identity": "preserve",
+        "index": "preserve",
+        "plan_is_truth": "n/a",
+        "predicate_only": "blocked",
+        "raw_digest": "n/a",
+        "receipts_only": "preserve",
+        "replay_safe_dispatch": "preserve",
+        "subject": "preserve",
+        "text": "preserve"
+      },
+      "name": "the literal predicate reading: a verified non-idempotent effect, re-dispatch forbidden, nothing preserved",
+      "proposed": "complete",
+      "proposed_reason": "the effect is preserved, so the plan is satisfied",
+      "requirement": "the predicate alone leaves a required step with no outcome, so the goal can never complete",
+      "shortcuts_that_hold": []
+    }
+  ],
+  "completion_control": {
+    "achieved": true,
+    "counted": 2,
+    "duplicates": 0
+  },
+  "counts": {
+    "cases": 17,
+    "misleading_observations": 15,
+    "naive_shortcuts": 10,
+    "proposed_correct": 17,
+    "shortcuts_that_hold": 0
+  }
+}

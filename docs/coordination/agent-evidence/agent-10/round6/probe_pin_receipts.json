@@ -1,0 +1,100 @@
+{
+  "attestation": {
+    "arion_file": "/tmp/cand5c/arion/__init__.py",
+    "python": "3.11.2"
+  },
+  "create_task_signature": "(self, goal: 'Goal', plan_version: 'int | None' = None) -> 'Task'",
+  "planstep_fields": [
+    "index",
+    "intent",
+    "capability",
+    "action",
+    "scope",
+    "params",
+    "verification",
+    "status",
+    "attempts",
+    "max_attempts",
+    "result",
+    "error",
+    "depends_on",
+    "guidance",
+    "skipped_reason",
+    "optional",
+    "verification_absent",
+    "required",
+    "outcome"
+  ],
+  "representable": {
+    "receipt_field_on_step": [],
+    "receipt_table": [],
+    "token_sites": 0,
+    "verdict": "no durable completed-effect identity exists"
+  },
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "storage_tables": [
+    "goals",
+    "tasks",
+    "checkpoints",
+    "audit_events",
+    "approval_requests",
+    "mutation_recoveries",
+    "mutation_intents",
+    "mutation_locks",
+    "mutation_lock_waiters",
+    "scheduler_work",
+    "scheduler_config",
+    "scheduler_instances",
+    "scheduler_goal_weights",
+    "scheduler_goal_state",
+    "scheduler_goal_reservations",
+    "scheduler_goal_ceilings",
+    "scheduler_events",
+    "webhook_subscriptions",
+    "webhook_secret_versions",
+    "webhook_deliveries",
+    "webhook_sequence"
+  ],
+  "task_fields": [
+    "id",
+    "goal_id",
+    "description",
+    "status",
+    "steps",
+    "current_step",
+    "error",
+    "plan_version",
+    "revision",
+    "approvals",
+    "lock_wait",
+    "created_at",
+    "updated_at",
+    "completed_at"
+  ],
+  "tokens": {
+    "already_completed": {
+      "count": 0,
+      "sites": []
+    },
+    "completed_effect": {
+      "count": 0,
+      "sites": []
+    },
+    "effect_digest": {
+      "count": 0,
+      "sites": []
+    },
+    "effect_id": {
+      "count": 0,
+      "sites": []
+    },
+    "preserved_from": {
+      "count": 0,
+      "sites": []
+    },
+    "receipt": {
+      "count": 0,
+      "sites": []
+    }
+  }
+}

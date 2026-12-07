@@ -1,0 +1,16 @@
+# Agent 6 patch scope vs the frozen pin (read-only)
+# base: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# head: 81c013cc6d18ae88edec17097fba107dc55cf2d2 (PR #62 head)
+
+$ git diff --stat 5c505a4 origin/pr-agent6 -- arion/ tests/
+ arion/capabilities/registry.py               |  25 ++
+ arion/orchestration/engine.py                |  40 +-
+ tests/test_round5_retry_declaration_gates.py | 594 +++++++++++++++++++++++++++
+ 3 files changed, 650 insertions(+), 9 deletions(-)
+
+$ git diff 5c505a4 origin/pr-agent6 -- arion/ | grep -ci 'receipt|preserv|effect_id'
+0
+
+# commits on the patch branch since the pin
+81c013c Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+958511d Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
