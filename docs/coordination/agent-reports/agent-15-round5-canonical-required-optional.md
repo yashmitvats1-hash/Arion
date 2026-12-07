@@ -129,8 +129,10 @@ Preserve the durable `work_skipped` blocker semantics for **required** skipped w
 
 ## 7. Publication
 
-- Issue comments remain blocked for this integration token (HTTP 403 `Resource not accessible by integration`). Fallback: this report is committed and published to PR #41 conversation.
+- Issue comments remain blocked for this integration token (HTTP 403 `Resource not accessible by integration`). `gh issue comment 78` → `Message: Resource not accessible by integration`. Fallback used.
+- Registry entry published to **PR #41 conversation**: [issuecomment-7475899679](https://github.com/yashmitvats1-hash/Arion/pull/41#issuecomment-7475899679)
+- Registry file: `docs/coordination/agent-evidence/agent-15/issue78-registry-entry.md`
 - Evidence: `docs/coordination/agent-evidence/agent-15/round5-canonical-suite-5c505a4.txt`
-- Report commit: this file's commit on `arena/dcdd596d-arion`.
+- Report commit: `a2892dc85b0919450ba15606d8e148b88b7e9e23`; final branch commit `ecf01f2ece620902661f71f936901c3e5abeff6c` on `arena/dcdd596d-arion` (PR #41, open/unmerged).
 
 **Next action:** Agent 6 implements the completion-predicate fix on a new branch from `5c505a4`; Agent 1 freezes a new SHA; Agent 15 re-runs this truth table on that new SHA; Agent 27 provides a real Actions run; Agent 28 judges. Release remains **HOLD / NOT READY**.
