@@ -65,8 +65,8 @@ corrections. The only SHA tested is the frozen pin; "R" (pin + Agent 29's round-
 candidate. No GitHub Actions run was made or claimed. Report:
 `docs/coordination/agent-reports/fresh-agent-06-round6-false-green-subprocess-ci.md`.
 
-**Report commit:** `PENDING` (adds the report and every Round-6 file listed below). This line is updated in the commit that follows it,
-so the report's own SHA is the one recorded here.
+**Report commit:** `dbe511d00a247efb522a1905e2d5d7c9b339afae` (adds the report and every Round-6 file listed below). This line was added in
+the commit that follows it, so the report's own SHA is the one above.
 
 | File | What it is |
 |---|---|
