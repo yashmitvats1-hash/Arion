@@ -88,8 +88,8 @@ AC-1…AC-16 stand (round-5 report §6). Added, each bound to node IDs in `tests
 
 | Action | Target | Result |
 |---|---|---|
-| Commit + push report / evidence / module / script | `arena/b8381118-arion` | commit `__COMMIT_SHA__` (this file embeds its own SHA; see the note below) |
-| PR body update (round-6 summary above rounds 5/4/2/1) | PR #44 | `PATCH /repos/yashmitvats1-hash/Arion/pulls/44` → `__PR44_RESULT__` |
+| Commit + push report / evidence / module / script | `arena/b8381118-arion` | measurement commit `fe6941f866e29278490fc2459a0d735088491b5c` (parent `b88cf4f`, 39 files, 0 under `arion/`), pushed `b88cf4f..fe6941f`; joint-freeze reconciliation commit `315a314` pushed after it; placeholder fill is this commit. A committed file cannot contain its own SHA, so the SHAs are recorded by a follow-up commit and never by an amend |
+| PR body update (round-6 summary above rounds 5/4/2/1) | PR #44 | `PATCH /repos/yashmitvats1-hash/Arion/pulls/44` → HTTP 200, `state=open`, `merged=false`, body 57,956 chars (was 42,141), `updated_at=2026-12-07T08:44:00Z`. `gh pr edit` and GraphQL remain unusable in this session ("Projects (classic) is being deprecated"), so the REST PATCH is the channel |
 | COMMENT review, sole production writer | PR #62 (head `81c013cc6d18`) | review **6217964008**, `COMMENTED`, 2026-12-07T08:37:21Z — https://github.com/yashmitvats1-hash/Arion/pull/62#pullrequestreview-6217964008 |
 | COMMENT review, integration / design-lock owner | PR #63 (Agent 1, head `87a985e353e7`) | review **6217972823**, `COMMENTED`, 2026-12-07T08:38:08Z — https://github.com/yashmitvats1-hash/Arion/pull/63#pullrequestreview-6217972823 |
 | COMMENT review, Fresh-04 (joint P1 lane) | PR #70 (head moved `ad36995b9d77` → **`343fbf998ecd`**, adding their own truth-table freeze) | review **6217993848**, `COMMENTED`, 2026-12-07T08:39:53Z — https://github.com/yashmitvats1-hash/Arion/pull/70#pullrequestreview-6217993848 |
