@@ -1,0 +1,18 @@
+# Fresh-12 — why test_operator_state_persistence.py is PIN-SCOPED, not main-comparable
+# source: 77dad38ed05e4992a471f86c205a626e96ab81a0
+# main@77dad38 arion/state/models.py PlanStep fields: no 'optional' (grep below)
+# pin@5c505a4 arion/state/models.py:247 : optional: bool = False
+
+$ git show 77dad38:arion/state/models.py | grep -n 'optional'   (PlanStep class body)
+  (no match -> PlanStep on main has no optional field)
+
+$ git show 5c505a4:arion/state/models.py | sed -n '244,248p'
+    # Every step is REQUIRED unless the plan explicitly marks it optional. A
+    # required step that is not SUCCEEDED blocks task completion; an optional
+    # step never blocks it and is never promoted to positive knowledge.
+    optional: bool = False
+    # ADR-060 D5: True when this step was rehydrated from a stored plan that
+
+# Consequence: on main the module fails at construction with TypeError (unexpected
+# keyword 'optional'), which is NOT a finding and is NOT counted. The CLI and API
+# modules remain the main-comparable ones (they use no candidate -only field).

@@ -1,0 +1,230 @@
+work dir: /tmp/fresh12-probe-9f3cthnx
+source: /tmp/candidate-5c505a4 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2
+
+===== S1_completed_cli_run =====
+  $ arion goals list  -> exit 0
+      goal_1620ac43f9b4  completed  v2 strategy=direct  'summarize this repository'
+  $ arion goals show goal_1620ac43f9b4  -> exit 0
+      goal goal_1620ac43f9b4: status=completed v2
+        description: summarize this repository
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 0
+        progress: {'goal_id': 'goal_1620ac43f9b4', 'progress': 1.0, 'status': 'completed', 'blockers': [], 'next_action': 'complete', 'evidence': {'goal_version': 1, 'tasks': 1, 'completed': 1, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 2, 'world_changes': [], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 2, 'skipped_steps_total': 0, 'latest_succeeded_steps': 2, 'latest_skipped_steps': 0, 'latest_required_steps': 2, 'latest_unachieved_steps': [], 'latest_handled_steps': 2, 'latest_skipped_only_steps': 0, 'latest_plan_failed': 0, 'latest_plan_attempted_failures': 0, 'reason': 'all_work_complete'}}
+  $ arion goals progress goal_1620ac43f9b4  -> exit 0
+      goal goal_1620ac43f9b4: progress=1.00 status=completed next_action=none
+        evidence: {'terminal': True, 'goal_version': 2}
+  $ arion tasks  -> exit 0
+      task_3e326dfeb484  completed  summarize this repository
+  $ arion status task_3e326dfeb484  -> exit 0
+      task task_3e326dfeb484: COMPLETED
+        goal: summarize this repository
+        [ok] step 0: list root (filesystem.read/list)
+        [ok] step 1: read key files (filesystem.read/read)
+  $ arion approvals list  -> exit 0
+  $ arion recovery list  -> exit 0
+  [run_output] goal executed
+goal_id: goal_1620ac43f9b4
+status: completed
+task_id: task_3e326dfeb484
+task task_3e326dfeb484: COMPLETED
+  goal: summarize this repository
+  [ok] step 0: list root (filesystem.read/list)
+  [ok] step 1: read key files (filesystem.read/read)
+  [run_exit] 0
+
+===== S2_capability_denied =====
+  $ arion goals list  -> exit 0
+      goal_8c8a4e4b2ced  active     v1 strategy=direct  'fetch http://example.com and report the status'
+  $ arion goals show goal_8c8a4e4b2ced  -> exit 0
+      goal goal_8c8a4e4b2ced: status=active v1
+        description: fetch http://example.com and report the status
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 0
+        progress: {'goal_id': 'goal_8c8a4e4b2ced', 'progress': 0.0, 'status': 'active', 'blockers': [], 'next_action': 'continue', 'evidence': {'goal_version': 1, 'tasks': 0, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 0, 'world_changes': [], 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 0, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'initial_plan'}}
+  $ arion goals progress goal_8c8a4e4b2ced  -> exit 0
+      goal goal_8c8a4e4b2ced: progress=0.00 status=active next_action=replan
+        evidence: {'goal_version': 1, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:32.013503+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'world_changed', 'world_change_keys': ['registered_capabilities']}
+  $ arion tasks  -> exit 0
+      task_36552044c9f0  failed     fetch http://example.com and report the status
+  $ arion status task_36552044c9f0  -> exit 0
+      task task_36552044c9f0: FAILED
+        goal: fetch http://example.com and report the status
+        [x] step 0: fetch url (http.get/get)
+              error: scope 'http:get' not permitted by policy
+  $ arion approvals list  -> exit 0
+  $ arion recovery list  -> exit 0
+
+===== S3_awaiting_approval =====
+  $ arion goals list  -> exit 0
+      goal_07c232a5e37e  blocked    v2 strategy=direct  'write notes'
+  $ arion goals show goal_07c232a5e37e  -> exit 0
+      goal goal_07c232a5e37e: status=blocked v2
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 1
+          - approval_pending: risk level 'high' requires approval (task task_35e5f466e295 step 0)
+  $ arion goals progress goal_07c232a5e37e  -> exit 0
+      goal goal_07c232a5e37e: progress=0.00 status=blocked next_action=await_approval
+        evidence: {'goal_version': 2, 'tasks': 1, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 1, 'awaiting_approval': 1, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:33.495892+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'awaiting_approval', 'approval_pending_steps': [{'task_id': 'task_35e5f466e295', 'step_index': 0, 'plan_version': 1}]}
+        blockers: [{'type': 'approval_pending', 'task_id': 'task_35e5f466e295', 'step_index': 0, 'capability': 'filesystem.write', 'action': 'write', 'scope': 'filesystem:write', 'resource': 'notes.txt', 'resource_fingerprint': 'ba1adc02bdfca66c5ae41532874ac612b4e9cf1b92a09fdef59d8c64b887a3d2', 'resource_redacted': False, 'approval_id': 'approval_f62e0ff175c1', 'reason': "risk level 'high' requires approval", 'key': 'approval_pending', 'added_at': '2026-12-06T06:08:33.367470+00:00'}]
+  $ arion tasks  -> exit 0
+      task_35e5f466e295  awaiting_approval write notes
+  $ arion status task_35e5f466e295  -> exit 0
+      task task_35e5f466e295: AWAITING_APPROVAL
+        goal: write notes
+        [A] step 0: write notes (filesystem.write/write)
+              awaiting approval: `arion approvals list` then `arion approvals approve <approval_id>`
+  $ arion approvals list  -> exit 0
+      approval_f62e0ff175c1  pending   filesystem.write/write  on notes.txt  task=task_35e5f466e295  goal=goal_07c232a5e37e
+  $ arion recovery list  -> exit 0
+
+===== S4_approval_denied =====
+  $ arion goals list  -> exit 0
+      goal_07c232a5e37e  active     v3 strategy=direct  'write notes'
+  $ arion goals show goal_07c232a5e37e  -> exit 0
+      goal goal_07c232a5e37e: status=active v3
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 0
+        progress: {'goal_id': 'goal_07c232a5e37e', 'progress': 0.0, 'status': 'active', 'blockers': [], 'next_action': 'continue', 'evidence': {'goal_version': 1, 'tasks': 0, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 0, 'world_changes': [], 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 0, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'initial_plan'}}
+  $ arion goals progress goal_07c232a5e37e  -> exit 0
+      goal goal_07c232a5e37e: progress=0.00 status=active next_action=replan
+        evidence: {'goal_version': 3, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:33.495892+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'world_changed', 'world_change_keys': ['registered_capabilities']}
+  $ arion tasks  -> exit 0
+      task_35e5f466e295  failed     write notes
+  $ arion status task_35e5f466e295  -> exit 0
+      task task_35e5f466e295: FAILED
+        goal: write notes
+        [x] step 0: write notes (filesystem.write/write)
+              error: approval denied
+  $ arion approvals list  -> exit 0
+      approval_f62e0ff175c1  denied    filesystem.write/write  on notes.txt  task=task_35e5f466e295  goal=goal_07c232a5e37e
+  $ arion recovery list  -> exit 0
+  [deny_output] approval approval_f62e0ff175c1: denied (filesystem.write/write) by user:alice
+
+===== S5a_cancelled_while_awaiting =====
+  $ arion goals list  -> exit 0
+      goal_d601e890a114  cancelled  v3 strategy=direct  'write notes'
+  $ arion goals show goal_d601e890a114  -> exit 0
+      goal goal_d601e890a114: status=cancelled v3
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 1
+          - approval_pending: risk level 'high' requires approval (task task_3f2f13fd8b48 step 0)
+  $ arion goals progress goal_d601e890a114  -> exit 0
+      goal goal_d601e890a114: progress=0.00 status=cancelled next_action=none
+        evidence: {'terminal': True, 'goal_version': 3}
+  $ arion tasks  -> exit 0
+      task_3f2f13fd8b48  awaiting_approval write notes
+  $ arion status task_3f2f13fd8b48  -> exit 0
+      task task_3f2f13fd8b48: AWAITING_APPROVAL
+        goal: write notes
+        [A] step 0: write notes (filesystem.write/write)
+              awaiting approval: `arion approvals list` then `arion approvals approve <approval_id>`
+  $ arion approvals list  -> exit 0
+      approval_f188770b94e3  pending   filesystem.write/write  on notes.txt  task=task_3f2f13fd8b48  goal=goal_d601e890a114
+  $ arion recovery list  -> exit 0
+  [cancel_output] goal goal_d601e890a114 cancelled (v3)
+
+===== S5b_approve_after_cancel =====
+  [approve_output] approval resolution rejected: approval approval_f188770b94e3 cannot revive a terminal goal
+  [approve_exit] 1
+  [task_row] task_3f2f13fd8b48  failed     write notes
+  [goal_row] goal_d601e890a114  cancelled  v4 strategy=direct  'write notes'
+  [approvals_after] approval_f188770b94e3  denied    filesystem.write/write  on notes.txt  task=task_3f2f13fd8b48  goal=goal_d601e890a114
+  [file_written] False
+
+===== S6_expired_approval =====
+  $ arion goals list  -> exit 0
+      goal_67df80e188ed  active     v3 strategy=direct  'write notes'
+  $ arion goals show goal_67df80e188ed  -> exit 0
+      goal goal_67df80e188ed: status=active v3
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 0
+        progress: {'goal_id': 'goal_67df80e188ed', 'progress': 0.0, 'status': 'active', 'blockers': [], 'next_action': 'continue', 'evidence': {'goal_version': 1, 'tasks': 0, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 0, 'world_changes': [], 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 0, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'initial_plan'}}
+  $ arion goals progress goal_67df80e188ed  -> exit 0
+      goal goal_67df80e188ed: progress=0.00 status=active next_action=replan
+        evidence: {'goal_version': 3, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:38.719325+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'world_changed', 'world_change_keys': ['registered_capabilities']}
+  $ arion tasks  -> exit 0
+      task_2483df81e893  failed     write notes
+  $ arion status task_2483df81e893  -> exit 0
+      task task_2483df81e893: FAILED
+        goal: write notes
+        [.] step 0: write notes (filesystem.write/write)
+              error: approval expired; recovery requires new authorization
+  $ arion approvals list  -> exit 0
+      approval_17a823b0ce52  expired   filesystem.write/write  on notes.txt  task=task_2483df81e893  goal=goal_67df80e188ed  expired_at=2099-01-01T00:00:00+00:00
+  $ arion recovery list  -> exit 0
+  [expired_ids] ['approval_17a823b0ce52']
+
+===== S6b_approve_expired =====
+  [1] approval resolution rejected: approval approval_17a823b0ce52 decision conflicts with committed state expired
+
+===== S6c_cli_engine_ttl =====
+  ttl=None expired=[] list=approval_795961511a77  pending   filesystem.write/write  on notes.txt  task=task_5fcd208832fa  goal=goal_be5f67176a59
+
+===== S7_in_doubt =====
+  $ arion goals list  -> exit 0
+      goal_c62e0bfb31c1  blocked    v2 strategy=direct  'write notes'
+  $ arion goals show goal_c62e0bfb31c1  -> exit 0
+      goal goal_c62e0bfb31c1: status=blocked v2
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 1
+          - recovery_required: mutation failed; recovery required (non-retry-safe) (task task_4e0c5aaac5ff step 0)
+  $ arion goals progress goal_c62e0bfb31c1  -> exit 0
+      goal goal_c62e0bfb31c1: progress=0.00 status=blocked next_action=resolve_blocker
+        evidence: {'goal_version': 2, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:40.525713+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'blocked'}
+        blockers: [{'type': 'recovery_required', 'task_id': 'task_4e0c5aaac5ff', 'step_index': 0, 'capability': 'filesystem.write', 'action': 'write', 'resource': 'notes.txt', 'recovery_id': 'recovery_14042a855847', 'reason': 'mutation failed; recovery required (non-retry-safe)', 'key': 'recovery_required', 'added_at': '2026-12-06T06:08:40.396398+00:00'}]
+  $ arion tasks  -> exit 0
+      task_4e0c5aaac5ff  failed     write notes
+  $ arion status task_4e0c5aaac5ff  -> exit 0
+      task task_4e0c5aaac5ff: FAILED
+        goal: write notes
+        [x] step 0: write notes (filesystem.write/write)
+              error: mutation failed: fsync failed after write; recovery required
+  $ arion approvals list  -> exit 0
+  $ arion recovery list  -> exit 0
+      recovery_14042a855847  required     filesystem.write/write  on notes.txt  task=task_4e0c5aaac5ff  goal=goal_c62e0bfb31c1
+  [recovery_id] recovery_14042a855847
+  [recovery_status] required
+
+===== S8_recovery_acknowledged =====
+  $ arion goals list  -> exit 0
+      goal_c62e0bfb31c1  active     v3 strategy=direct  'write notes'
+  $ arion goals show goal_c62e0bfb31c1  -> exit 0
+      goal goal_c62e0bfb31c1: status=active v3
+        description: write notes
+        strategy: direct
+        plan versions: 1 (latest v1 direct)
+        blockers: 0
+        progress: {'goal_id': 'goal_c62e0bfb31c1', 'progress': 0.0, 'status': 'active', 'blockers': [], 'next_action': 'continue', 'evidence': {'goal_version': 1, 'tasks': 0, 'completed': 0, 'failed': 0, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 0, 'world_changes': [], 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 0, 'latest_unachieved_steps': [], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'initial_plan'}}
+  $ arion goals progress goal_c62e0bfb31c1  -> exit 0
+      goal goal_c62e0bfb31c1: progress=0.00 status=active next_action=replan
+        evidence: {'goal_version': 3, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:40.525713+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'world_changed', 'world_change_keys': ['registered_capabilities']}
+  $ arion tasks  -> exit 0
+      task_4e0c5aaac5ff  failed     write notes
+  $ arion status task_4e0c5aaac5ff  -> exit 0
+      task task_4e0c5aaac5ff: FAILED
+        goal: write notes
+        [x] step 0: write notes (filesystem.write/write)
+              error: mutation failed: fsync failed after write; recovery required
+  $ arion approvals list  -> exit 0
+  $ arion recovery list  -> exit 0
+      recovery_14042a855847  acknowledged filesystem.write/write  on notes.txt  task=task_4e0c5aaac5ff  goal=goal_c62e0bfb31c1  acknowledged_by=user:alice
+  [ack_output] recovery recovery_14042a855847: acknowledged (filesystem.write/write) acknowledged by user:alice
+
+===== S8b_goal_after_ack =====
+  status=active
+  goal goal_c62e0bfb31c1: progress=0.00 status=active next_action=replan
+  evidence: {'goal_version': 3, 'tasks': 1, 'completed': 0, 'failed': 1, 'skipped': 0, 'pending': 0, 'awaiting_approval': 0, 'waiting_for_lock': 0, 'plan_versions': 1, 'world_changes': [{'key': 'registered_capabilities', 'old_value': None, 'new_value': ['filesystem.append', 'filesystem.read', 'filesystem.search', 'filesystem.write', 'git.log', 'http.get'], 'version': 2, 'observed_at': '2026-12-06T06:08:40.525713+00:00', 'source': 'system'}], 'latest_plan_version': 1, 'latest_plan_tasks': 1, 'succeeded_steps': 0, 'skipped_steps_total': 0, 'latest_succeeded_steps': 0, 'latest_skipped_steps': 0, 'latest_required_steps': 1, 'latest_unachieved_steps': [0], 'latest_handled_steps': 0, 'latest_skipped_only_steps': 0, 'reason': 'world_changed', 'world_change_keys': ['registered_capabilities']}
+
+wrote /tmp/probe-candidate.json
