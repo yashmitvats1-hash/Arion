@@ -1,0 +1,40 @@
+Agent 17 — Issue #79 intake evidence
+Date: 2026-12-07 UTC
+Status: report-only; Issue #79 has no Agent 17 assignment.
+
+Frozen references from Issue #79, independently refreshed with `git ls-remote`:
+  main:       77dad38ed05e4992a471f86c205a626e96ab81a0
+  candidate:  5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree:       5410763bd0b46dab426bc28cceed0862cefd1d25
+Candidate ref was not modified.
+
+GitHub refs read:
+  Issue #79: OPEN, no issue comments at inspection time.
+  PR #62: OPEN/DRAFT, head 81c013cc6d18ae88edec17097fba107dc55cf2d2.
+  PR #63: OPEN/DRAFT, head 87a985e353e7c7d1a3859d760ab79b5b9f93c782.
+
+Latest relevant PR comments:
+  PR #62: https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7475814301
+    Agent 6 calls it a pre-branch proposal; verified-descendant prerequisite remains open;
+    no code changed in that turn; wait for Agent 1's parent/tree/allowed-path record.
+  PR #63: https://github.com/yashmitvats1-hash/Arion/pull/63#issuecomment-7475798290
+    Agent 6 says the verified remediation branch record is not visible in current PR #63
+    comments yet; no production work proceeds until Agent 1 publishes it.
+
+Commands (read-only):
+  gh issue view 79 --json number,title,state,createdAt,url,body,assignees,labels,comments
+  gh pr view 62 --json number,title,state,isDraft,url,baseRefName,headRefName,headRefOid,updatedAt,body,commits,files
+  gh api repos/yashmitvats1-hash/Arion/issues/62/comments --paginate
+  gh pr view 63 --json number,title,state,isDraft,headRefName,headRefOid,updatedAt,url
+  gh api repos/yashmitvats1-hash/Arion/issues/63/comments --paginate
+  git ls-remote origin refs/heads/candidate/reliability-2026-12-05
+All commands exited 0. No tests, application execution, or CI run.
+
+Counts / controls:
+  pytest collected/pass/fail/error/skip/xfail: N/A (NOT RUN)
+  exact node IDs: N/A
+  behavioral controls: NOT RUN
+
+No candidate/production/test change was made. Local sandbox reset recovery was verified
+by comparing all 94 untracked file hashes against origin/arena/640c8b53-arion: 0
+mismatches; local branch was reset to its published report HEAD and is clean.

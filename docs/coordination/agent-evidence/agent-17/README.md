@@ -49,3 +49,10 @@ fail-closed are met; operator role display and optional-step coverage are not.
 
 The frozen candidate remains a validation baseline, not a release approval. No production
 code or candidate ref was changed; CI and behavioral gates were NOT RUN by this scope review.
+
+## Issue #79 (2026-12-07) intake
+
+| file | what it establishes |
+|---|---|
+| `issue79-intake-2026-12-07.txt` | refreshed frozen refs, PR #62/#63 state, latest coordination blocker, no tests |
+| `docs/coordination/agent-reports/agent-17-issue79-intake-2026-12-07.md` | Agent 17 has no Issue #79 lane; remains report-only pending explicit assignment |
