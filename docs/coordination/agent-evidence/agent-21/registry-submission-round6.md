@@ -12,7 +12,7 @@ rounds 1/2/4/5.
 | Round | 6 — issue #79, §2 **P1 "Restore one consistent outcome and operator-state contract"** |
 | Lane assignment (verbatim) | *"Agent 3 + Agent 15 + Agent 21 + Fresh-04 + Fresh-12. Freeze the declaration and outcome truth table, include positive controls for valid optional failure and verified required success, and rerun persisted-row/repeated-call/restart tests."* |
 | Role | Domain validator. **Not** a production writer: Agent 6 is the sole production-code writer (issue #79 §0). |
-| Report | `docs/coordination/agent-reports/agent-21-outcome-truth-table-round6.md` |
+| Report | `docs/coordination/agent-reports/agent-21-outcome-truth-table-round6.md` (§13 addendum reconciles the joint freeze with Fresh-04 and Fresh-12) |
 | Evidence | `docs/coordination/agent-evidence/agent-21/round6-2026-12-07/` (34 files; starts with `command-manifest.txt`) |
 | New module | `tests/test_agent21_79_outcome_truth_table.py` — 132 items, md5 `bdf2ad856c83f541857ca4823658543a` |
 | New script | `scripts/agent21_r6_inventory.py` — the only supported way to declare a new SHA's inventory digest |
@@ -90,10 +90,10 @@ AC-1…AC-16 stand (round-5 report §6). Added, each bound to node IDs in `tests
 |---|---|---|
 | Commit + push report / evidence / module / script | `arena/b8381118-arion` | commit `__COMMIT_SHA__` (this file embeds its own SHA; see the note below) |
 | PR body update (round-6 summary above rounds 5/4/2/1) | PR #44 | `PATCH /repos/yashmitvats1-hash/Arion/pulls/44` → `__PR44_RESULT__` |
-| COMMENT review, sole production writer | PR #62 (head `81c013cc6d18`) | `__REVIEW_PR62__` |
-| COMMENT review, integration / design-lock owner | PR #63 (Agent 1) | `__REVIEW_PR63__` |
-| COMMENT review, Fresh-04 (joint P1 lane) | PR #70 | `__REVIEW_PR70__` |
-| COMMENT review, Fresh-12 (joint P1 lane) | PR #67 | `__REVIEW_PR67__` |
+| COMMENT review, sole production writer | PR #62 (head `81c013cc6d18`) | review **6217964008**, `COMMENTED`, 2026-12-07T08:37:21Z — https://github.com/yashmitvats1-hash/Arion/pull/62#pullrequestreview-6217964008 |
+| COMMENT review, integration / design-lock owner | PR #63 (Agent 1, head `87a985e353e7`) | review **6217972823**, `COMMENTED`, 2026-12-07T08:38:08Z — https://github.com/yashmitvats1-hash/Arion/pull/63#pullrequestreview-6217972823 |
+| COMMENT review, Fresh-04 (joint P1 lane) | PR #70 (head moved `ad36995b9d77` → **`343fbf998ecd`**, adding their own truth-table freeze) | review **6217993848**, `COMMENTED`, 2026-12-07T08:39:53Z — https://github.com/yashmitvats1-hash/Arion/pull/70#pullrequestreview-6217993848 |
+| COMMENT review, Fresh-12 (joint P1 lane) | PR #67 (head moved `c7ab16d08cca` → **`1420d0149eec`**, adding their §12 round-6 work) | review **6218012726**, `COMMENTED`, 2026-12-07T08:41:24Z — https://github.com/yashmitvats1-hash/Arion/pull/67#pullrequestreview-6218012726 |
 | Issue comment attempt | issue #79 | `**403** — verbatim: `{"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/issues/comments#create-an-issue-comment","status":"403"}` → `gh: Resource not accessible by integration (HTTP 403)`. Same class as rounds 1/2/4/5 (`/issues/32|22|45|61|78/comments`); not retried.` |
 
 *Note on the commit SHA placeholder:* a file cannot contain the hash of the commit that adds it. The placeholders above are replaced in a **single follow-up commit on the same branch** — no amend, no force-push — so the round-6 evidence commit stays immutable and this registry then names it exactly.

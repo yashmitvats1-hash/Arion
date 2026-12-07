@@ -397,3 +397,71 @@ env PYTHONPATH=$T AGENT21_EXPECT_ARION=$T/arion/ AGENT21_R6_SHA=$S \
 The frozen baseline `5c505a41` fails **48 of 132** cells of the frozen declaration and outcome truth table, including a **P0 false success** (N6: a plan declaring no required work is reported COMPLETED, emits `task.completed` and `verification.passed`, and is promoted into memory) that round 5's scenario shape could not reach. The single true descendant carrying production changes, `958511d371`, fails the **identical 48 nodes**: Agent 6's scoped retry-declaration patch is neutral on this contract surface and closes none of it, while its own 17 focused gates pass 17/17 as reported.
 
 The good news is structural and worth stating plainly: **the contract the work order asks for already exists in the tree.** `StepOutcome` and `Achievement` already name every outcome class issue #79 §2 P1(c) lists; `evaluate_completion` already computes the frozen table correctly on all 13 predicate cells; `step_outcome` already derives `denied` from the durable ledger for a policy refusal. What is missing is (i) one canonical declaration normalization that fails closed, and (ii) production actually consuming the canonical verdict. Everything else in Table U follows from those two changes, and the 84 passing items — including all ten positive controls — bound how far a fix may go.
+
+---
+
+## 13. Addendum — reconciling the joint freeze with Fresh-04 and Fresh-12 (published after the reviews)
+
+Issue #79 §2 P1 assigns the truth-table freeze to five lanes jointly. Fresh-04 and Fresh-12 each published their round-6 half on 2026-12-07 while I was measuring, so this addendum records the reconciliation. Both documents were read at the heads named below; my own measurements are unchanged by them.
+
+**Read:** `docs/coordination/agent-reports/fresh-agent-04-truth-table-declaration-outcome.md` (178 lines) at PR #70 head `343fbf998ecd93c975305faab67d92d41e763d17`, and `fresh-agent-12-operator-state-approval-lifecycle.md` §12 (438 lines total) at PR #67 head `1420d0149eec89698ac99a172a111de10672abd6`.
+**Reviews posted:** PR #62 `6217964008` · PR #63 `6217972823` · PR #70 `6217993848` · PR #67 `6218012726`.
+
+### 13.1 Convergence with Fresh-04's freeze proposal
+
+Independent agreement on: non-boolean declarations fail closed to REQUIRED (their T1.9 / my T10–T15, T19–T21); both-omitted ⇒ REQUIRED (T1.10 / T01); round-trip stability (T1.11 / AC-18, 26/26 green); **the same proposal for the conflict cell** — REJECT at plan acceptance, else fail closed to REQUIRED with the conflict surfaced (their T1.7 / my T09 §1.2), both leaving the ruling to Agent 3; valid optional failure ⇒ completed/completed (their T2.8/PC-1 / my U7+U8); cached labels may remove but never create success (their T2.10, which names my suite as the checker / my AC-21); one completion verdict across `evaluate_completion`, the engine and the episode record (their T2.11 / my AC-19); first-call durable blocker, stable across restarts and entry paths (their T3.1/T3.2 / my U1–U4); planned steps preserved on refusal (their T3.5 / my U9). Their run 4 (35 collected → 26 passed, 9 failed) and my 132-item run are different node sets on the same SHA and agree on every overlapping fact.
+
+### 13.2 One contradiction in Fresh-04's Table 1, and a proposed tie-break rule
+
+Their **T1.2** says `required=False` ⇒ OPTIONAL (accepted, node PASS). Their **T1.8** says `required=False, optional=False` ⇒ CONFLICT, reject, else fail closed to **REQUIRED**. Both cannot hold: `PlanStep.optional` defaults False (`models.py:247`) and `to_dict` writes `optional` only when True (`:300-303`), so T1.2's record **is** T1.8's record. Measured confirmation: my `required_false` (T03) and `req_false_opt_false` (T08) cells are the same runtime record and fail the same agreement assertion with the same message.
+
+The consequence is not cosmetic. If T1.8 fails closed to REQUIRED, then `required=False` — the spelling Fresh-04's own §2 calls the equivalence the contract turns on, and the spelling PR #31/PR #54 use — becomes REQUIRED, and their **PC-1 (valid optional failure) breaks for that spelling**: an optional step's failure becomes a blocking required failure, which issue #79 §2 explicitly forbids.
+
+**Proposed tie-break rule for Agent 3 / Agent 15: a field sitting at its default value is not a declaration.** `optional=False` is the default and carries no information, so the only genuine conflict cell is `required=True ∧ optional=True` (their T1.7 / my T09). That makes T1.2, T1.5, T1.8 and T1.11 mutually consistent, preserves `required=False ≡ optional=True`, and leaves Agent 3 one cell to rule on instead of two.
+
+Their §7 lists T1.8 as a gap node to add. **It is measured here**: it FAILS at the baseline as a D5 predicate disagreement (`models.task_required_steps` says REQUIRED, `outcomes.step_is_required` says OPTIONAL, the engine consumes the former), not as a conflict twin of T1.7.
+
+### 13.3 Fresh-04's PC-4 is spelling-dependent — the §6.1 P0 applies to their control too
+
+Their PC-4 / T2.7 annotates `C13-all-optional` as *"decision PASS / record FAIL"*: the fail-closed decision is right, only the persisted record is wrong. That holds for the scenario C13 builds (an all-optional plan with an **unsuccessful** step) and not in general. **N6 (§6.1)** shows that with two steps that both succeed, the `required=False` spelling reports goal `completed`, task `completed`, 2 of 2 steps persisted, plus `task.completed`, `verification.passed`, `memory.episode.recorded`, `belief.derived` and `reflection.created`. So the zero-required fail-closed **decision** is spelling-dependent, and PC-4 should be split into one node per spelling with an all-steps-succeed case in each, or the control can pass on one spelling while the other reports a false completion. Round 5 missed this for the same reason C13 does: both use an unsuccessful optional step.
+
+### 13.4 Fresh-12's three-encoding finding verified, and extended to five sites
+
+All four of their citations verify exactly at the pin: `cognition/progress.py:334` and `memory/guidance.py:164` (truthiness of a persisted `plan_summary` dict key), `memory/lifecycle.py:131` and `:189` (`bool()`/`getattr` on the step attribute), `intelligence/plan_schema.py:76-80` (`"optional"` in `FORBIDDEN_STEP_FIELDS`, with the comment that a model able to mark its own steps optional "could turn unexecuted work into a successful task"). Adding round 5's two, the surface is **five consumption sites in three encodings**:
+
+| # | Site | Encoding | Consumed by |
+|---|---|---|---|
+| 1 | `state/models.py:173-175` | step attribute, `required` ignored | `engine.py:3566-3583` — the **live** predicate |
+| 2 | `state/outcomes.py:82-93` | both attributes | `evaluate_completion` — **dead code** |
+| 3 | `cognition/progress.py:334` | persisted `plan_summary` dict, truthiness | progress / goal evaluation |
+| 4 | `memory/guidance.py:164` | the same dict | `prefer` guidance derivation |
+| 5 | `memory/lifecycle.py:189` | step attribute | the strategy-outcome row |
+| write | **`memory/lifecycle.py:131`** | `bool(getattr(s,"optional",False))` | **produces the dict that 3 and 4 read** |
+| write | `state/models.py:333` `from_dict` | `bool(d.get("optional", False))` | rehydration |
+
+**Consequence for AC-17/AC-19:** `lifecycle.py:131` launders a malformed declaration *before* `progress.py:334` and `guidance.py:164` see it — `optional="false"` is written into `plan_summary` as `True`. So a fix that unifies only sites 1 and 2 leaves the progress and guidance paths reading a laundered value. The canonical normalization must cover all five reads **and** the `plan_summary` write. Stated as a code-path observation with verified citations, not as a measured behaviour: I did not drive progress/guidance end to end.
+
+`plan_schema.py:76-80` is also a genuine positive control worth carrying into the freeze: the fail-closed default is already enforced at the **model** boundary, so the malformed-declaration exposure is on stored records and direct construction, not on model output.
+
+### 13.5 A misattribution corrected, with the numbers to replace it
+
+Fresh-12's §12.3 declines to bound task growth because *"Agent 21 reports the goal stabilising after two tasks on the pin"*. **I never reported that.** "Stabilised after two tasks" is Agent 6's probe result (issue #79 §1.4), and it is scenario-specific. Measured on the frozen baseline, restart-separated, default `max_replans=5`:
+
+| Outcome class | Task count per invocation | What stops it |
+|---|---|---|
+| `failure`, `denial`, `unverifiable` | `1,2,3,4,5,6,6,6,6` | the **replan budget** at invocation 6 — not terminality |
+| `skip` | `1,1,1,1,1,…` | stable; but `active`/zero blockers on invocation 1 when pre-planned vs `blocked ['work_skipped']` on a plain `run_goal` (N1) |
+| `scope_denial` (Agent 6's construction) | `1,2,2,2,2` | `_block_on_skipped_work` fires because invocation 2's task is classified `skipped` — **this is the "two tasks" figure** |
+| all-optional refused, `optional=True` | `1,2,3,4,5,6` | still growing at invocation 6, every row persisting **0 of 2** planned steps |
+
+Raw observations are in `r6-observations-frozen-5c505a41.json` under `U2_repeated_invocations` and `U11_refusal_terminality`. Task-count blast radius is my lane (U2, FAIL 5/5 at both SHAs) and Fresh-12 was invited to assert the bound independently.
+
+### 13.6 F12-08 composed with D8, and a vocabulary gap for expiry
+
+Fresh-12's F12-08 is the **display** half of issue #79 P1(e) (policy denial and approval expiry byte-identical at the goal level); D8/U5/U6 is the **derivation** half. For policy denial the distinguishing datum already exists durably — `step_outcome` derives `StepOutcome.DENIED` from the `permission.denied` ledger event (`outcomes.py:259-262`) and persists it in the first task's row — and the goal loop ignores it. For **TTL expiry** it does not: `StepOutcome` (`models.py:112-141`) has nothing separating "a policy refused this" from "an authorization lapsed"; both land in `denied`. The datum that does distinguish them lives on the approval row (`ApprovalRequest.status` becomes `expired`; a terminal-goal closure is attributed `decision_actor='system:terminal_goal'`, `state/approvals.py:39-63`). So F12-08's expiry column is fixable at the display layer by reading the approval store, but a goal-level taxonomy that names the cause needs either a new `StepOutcome` value or a rule that blocker derivation consults approvals — a contract decision for Agent 3 with Agent 16 reviewing wording.
+
+Caution carried into the criteria: **no engine `build_engine` can produce is able to expire anything** (`bootstrap.py:55-68`, `:213-230` have no `approval_ttl_seconds` parameter at all), so F12-08's expiry column is unreachable in a shipped engine and can only be produced by a directly-configured one.
+
+### 13.7 Two independent lanes now agree on the retry patch
+
+Fresh-12 measured `81c013c` at 8 passed / 12 failed — identical to the pin — and read it as a compatibility datapoint, not a P0 verdict. I reached the same reading independently at `958511d371` (§5). `81c013cc`'s `arion/` and `tests/` are byte-identical to `958511d371`'s, so the two interim measurements are of the same code. One correction passed back to them: the `arion/` changed-path stats against the pin are `registry.py +25/-0` and `engine.py +31/-9` (`gh api compare`), not `+40/−9` — issue #79 §0 asks Agent 1 to verify exact changed paths, so the count should match the API.
