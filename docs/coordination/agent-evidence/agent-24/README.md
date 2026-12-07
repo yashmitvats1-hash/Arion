@@ -114,3 +114,22 @@ Registry: [`round5-phase-a-registry-entry.md`](round5-phase-a-registry-entry.md)
 Logs: `logs/issue78_*`
 
 CI: **`NOT RUN`** — no `.github/` on the frozen SHA.
+
+---
+
+## Round 6 (Issue #79) — ordered memory-integrity matrix
+
+Added 2026-12-07. Frozen baseline `5c505a41` verified and untouched; working SHA `81c013cc`
+(Agent 6 retry-declaration head, `arion` `c8a503ce`) measured separately — memory modules unchanged,
+matrix identical.
+
+- **Artifacts:** `memory-integrity-ordered-matrix.json` (42 ordered rows), `run_memory_matrix.sh`
+  (`--list` for node IDs, otherwise `<tree>` → per-node PASS/FAIL, exit 0 = lane done),
+  report `agent-24-round6-memory-integrity-ordered-matrix.md`, registry `round6-registry-entry.md`.
+- **State:** frozen `19 failed / 54 passed` (73 gates, `--runxfail`); matrix `19 failed / 23 passed`;
+  base `d03f4b0` `47 failed / 26 passed`; PR #54 `3f4c711` round-6 module `4 failed / 2 passed`.
+- **New gates:** `P24-27` contradictory evidence, `P24-28` failure polarity + fabricated id,
+  `P24-29`/`P24-30` read-side evidence-kind guards, `R6-CTRL-01`/`R6-CTRL-02` controls.
+- **Logs:** `logs/issue79_*` (matrix runs, 73-gate runs in both modes, PR #54 reference).
+
+CI: **`NOT RUN`** — no `.github/` workflows on either measured SHA.
