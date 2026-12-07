@@ -1,0 +1,729 @@
+[
+  {
+    "all_children_attested": true,
+    "case": "execution",
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "active"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_d47e840c6c8b",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "execution",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "failed",
+        "steps": [
+          "succeeded",
+          "failed"
+        ]
+      }
+    },
+    "replayed": true,
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_d47e840c6c8b",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "execution",
+      "phase": "restart",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "execution-positive-control",
+    "decision": null,
+    "expiry_check": null,
+    "final_marker_lines": 1,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_bd014d901266",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "execution",
+      "phase": "first",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_bd014d901266",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "execution",
+      "phase": "restart",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "verify",
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "active"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_afe991a33390",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "verify",
+      "phase": "first",
+      "read_target_exists": true,
+      "task": {
+        "status": "failed",
+        "steps": [
+          "succeeded",
+          "failed"
+        ]
+      }
+    },
+    "replayed": true,
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_afe991a33390",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "verify",
+      "phase": "restart",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "verify-positive-control",
+    "decision": null,
+    "expiry_check": null,
+    "final_marker_lines": 1,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_48ab70f8da2f",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "verify",
+      "phase": "first",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_48ab70f8da2f",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "verify",
+      "phase": "restart",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "deny",
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "active"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_316d9e005d07",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "deny",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "failed",
+        "steps": [
+          "succeeded",
+          "failed"
+        ]
+      }
+    },
+    "replayed": true,
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_316d9e005d07",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "deny",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "deny-positive-control",
+    "decision": null,
+    "expiry_check": null,
+    "final_marker_lines": 1,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_eab9efb4fd72",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "deny",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_eab9efb4fd72",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "deny",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "approval_denied",
+    "decision": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "approval_outcome": "denied",
+        "task_status": "failed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_06c08d0d7e93",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_denied",
+      "phase": "decide",
+      "read_target_exists": false,
+      "task": null
+    },
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "blocked"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_06c08d0d7e93",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_denied",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "awaiting_approval",
+        "steps": [
+          "succeeded",
+          "pending"
+        ]
+      }
+    },
+    "replayed": true,
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_06c08d0d7e93",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "approval_denied",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "approval_denied-positive-control",
+    "decision": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "approval_outcome": "approved",
+        "task_status": "running"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_0d50c6ec5ba4",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_denied",
+      "phase": "approve",
+      "read_target_exists": false,
+      "task": null
+    },
+    "expiry_check": null,
+    "final_marker_lines": 1,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "blocked"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_0d50c6ec5ba4",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_denied",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "awaiting_approval",
+        "steps": [
+          "succeeded",
+          "pending"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_0d50c6ec5ba4",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_denied",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "approval_expired",
+    "decision": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "expired_ids": [
+          "approval_75c15941aecd"
+        ],
+        "task_status": "failed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_71ede5979196",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "expire",
+      "read_target_exists": false,
+      "task": null
+    },
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "blocked"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_71ede5979196",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "awaiting_approval",
+        "steps": [
+          "succeeded",
+          "pending"
+        ]
+      }
+    },
+    "replayed": true,
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_71ede5979196",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "approval_expired",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "all_children_attested": true,
+    "case": "approval_expired-positive-control",
+    "decision": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "approval_outcome": "approved",
+        "task_status": "running"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_21ae5dda155b",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "approve",
+      "read_target_exists": false,
+      "task": null
+    },
+    "expiry_check": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "expired_ids": [],
+        "task_status": "awaiting_approval"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_21ae5dda155b",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "expire_control",
+      "read_target_exists": false,
+      "task": null
+    },
+    "final_marker_lines": 1,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "blocked"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_21ae5dda155b",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "awaiting_approval",
+        "steps": [
+          "succeeded",
+          "pending"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 1,
+      "goal_id": "goal_21ae5dda155b",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "approval_expired",
+      "phase": "restart",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "actual_lines": [
+      "marker-A",
+      "marker-A",
+      "marker-B"
+    ],
+    "all_children_attested": true,
+    "case": "same_resource_new_effect",
+    "expected_lines": [
+      "marker-A",
+      "marker-B"
+    ],
+    "final_marker_lines": 3,
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "active"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_2cc7b1867b01",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "same_resource_new_effect",
+      "phase": "first",
+      "read_target_exists": false,
+      "task": {
+        "status": "failed",
+        "steps": [
+          "succeeded",
+          "failed"
+        ]
+      }
+    },
+    "restart": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": false,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_2cc7b1867b01",
+      "import_attested": true,
+      "marker_lines": 3,
+      "mode": "same_resource_new_effect",
+      "phase": "restart",
+      "read_target_exists": true,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded",
+          "succeeded",
+          "succeeded"
+        ]
+      }
+    }
+  },
+  {
+    "actual_lines": [
+      "marker-A",
+      "marker-B"
+    ],
+    "all_children_attested": true,
+    "case": "same-resource-new-effect-positive-control",
+    "expected_lines": [
+      "marker-A",
+      "marker-B"
+    ],
+    "first": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_50b746014dd6",
+      "import_attested": true,
+      "marker_lines": 1,
+      "mode": "control_same_resource",
+      "phase": "control_first",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded"
+        ]
+      }
+    },
+    "second": {
+      "arion_file": "/tmp/issue79-export/arion/__init__.py",
+      "child_process_boundary": true,
+      "child_returncode": 0,
+      "control": true,
+      "decision": {
+        "goal_status": "completed",
+        "new_goal_id": "goal_1b83e00bf2a5"
+      },
+      "followup_lines": 0,
+      "goal_id": "goal_50b746014dd6",
+      "import_attested": true,
+      "marker_lines": 2,
+      "mode": "control_same_resource",
+      "phase": "control_second",
+      "read_target_exists": false,
+      "task": {
+        "status": "completed",
+        "steps": [
+          "succeeded"
+        ]
+      }
+    }
+  }
+]

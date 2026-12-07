@@ -1,0 +1,36 @@
+Agent 25 Issue #79 local process-restart run record (NOT CI)
+
+Source SHA: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Frozen ref: candidate/reliability-2026-12-05
+Runtime: Linux, CPython 3.11.2, pytest 9.2.0, pluggy 1.7.0
+Source isolation: `git archive` export, no `.git`; runner copied outside checkout, no repository conftest; `env -i`; `PYTHONPATH=/tmp/issue79-export:/tmp/issue79-runner`; explicit ARION_EXPECT_ROOT and ARION_EXPECT_SHA; each worker emits and parent checks `arion.__file__`, source root and return code.
+
+Setup commands:
+`git worktree add --detach /tmp/arion-issue79-baseline refs/remotes/origin/candidate/reliability-2026-12-05`
+`python -m venv /tmp/venv-issue79`
+`/tmp/venv-issue79/bin/python -m pip install pytest==9.2.0`
+`git archive refs/remotes/origin/candidate/reliability-2026-12-05 | tar -x -C /tmp/issue79-export`
+
+Copied into `/tmp/issue79-runner`:
+- `scripts/agent25_redteam_repro.py` (Agent 25 test-only engine builder)
+- `scripts/agent25_issue79_process_restart.py`
+- `tests/independent/agent-25/test_agent25_issue79_process_restart.py`
+
+Harness command, cwd `/tmp/issue79-runner`:
+`env -i PATH="/tmp/venv-issue79/bin:/usr/bin:/bin" HOME="$HOME" PYTHONPATH="/tmp/issue79-export:/tmp/issue79-runner" ARION_EXPECT_ROOT=/tmp/issue79-export ARION_EXPECT_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 PYTHONDONTWRITEBYTECODE=1 /tmp/venv-issue79/bin/python -m scripts.agent25_issue79_process_restart --output /home/user/Arion/docs/coordination/agent-evidence/agent-25/issue79/process-restart-baseline.json`
+Harness result: 6 process-restart failure scenarios + 6 controls; five old triggers replayed; same-resource case produced `[marker-A, marker-A, marker-B]` instead of `[marker-A, marker-B]`; same-resource positive control produced `[marker-A, marker-B]`; all worker processes attested. Harness exit 0 (observational runner).
+
+Pytest command, same cwd and environment:
+`env -i PATH="/tmp/venv-issue79/bin:/usr/bin:/bin" HOME="$HOME" PYTHONPATH="/tmp/issue79-export:/tmp/issue79-runner" ARION_EXPECT_ROOT=/tmp/issue79-export ARION_EXPECT_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 PYTHONDONTWRITEBYTECODE=1 /tmp/venv-issue79/bin/python -m pytest -c /tmp/issue79-export/pyproject.toml -o addopts='' -q -rxX /tmp/issue79-runner/tests/test_agent25_issue79_process_restart.py --disable-warnings`
+Result: 13 collected; 7 passed (parent source attestation + 6 controls), 6 failed (five prior triggers + one new same-resource/different-payload counterexample), 0 skipped, 0 xfailed; exit 1; 9.24 seconds. Full output: `pytest-process-restart-baseline.log`.
+
+All append effects are real `FilesystemAppendCapability` calls to per-case temporary sandboxes and independently counted from actual file bytes/lines. Approval denial/expiry decisions occur in separate worker processes. For the execution-failure scenario, the parent modifies the external sandbox only after the first worker exits, before launching a new worker for replan.
+
+SHA-256 of published artifacts (excluding this run-record itself):
+- Runner `scripts/agent25_issue79_process_restart.py`: `8706ed59ae7410dbdd474ce58021d8ce7e7abc02c508bb668b2ff300a5e61ee9`
+- Test `tests/independent/agent-25/test_agent25_issue79_process_restart.py`: `3680e0b3b44821ccba0e717577191994a34c279f9da788b5c82954728570da7e`
+- JSON `process-restart-baseline.json`: `bf86fdaaaafdf9323e15cfbe89ea0534530543217a7ad07d6deaf81b178a653e`
+- Pytest log `pytest-process-restart-baseline.log`: `ea19ba6b2bdec21bfa860c75586c2e287af0cd3a5cbff299a29a79b824c3bf2a`
+- Report blob SHA (before this publication commit): `0d8f9549120852d42c9e8d81e79b7ae0859f94acae38152c5c5f10b03bf0f8be`
+
+No production code, shared tests, shared gates or workflows were modified. This result is a baseline regression characterization, not validation of any Agent 6 remediation commit. GitHub status/check-runs on the frozen baseline were both zero; no CI claim.

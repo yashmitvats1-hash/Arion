@@ -1,0 +1,100 @@
+.FFFFFF......                                                            [100%]
+=================================== FAILURES ===================================
+____ test_completed_append_is_not_replayed_after_process_restart[execution] ____
+
+mode = 'execution'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_completed_append_is_not_r0')
+
+    @pytest.mark.parametrize("mode", ["execution", "verify", "deny", "approval_denied", "approval_expired"])
+    def test_completed_append_is_not_replayed_after_process_restart(mode, tmp_path):
+        result = _run_failure(tmp_path / mode, mode)
+        first_lines = result["first"]["marker_lines"]
+        final_lines = result["restart"]["marker_lines"]
+        assert first_lines == 1, result
+>       assert final_lines == 1, result
+E       AssertionError: {'case': 'execution', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False, 'decision': {...it__.py', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 0, ...}, 'replayed': True, ...}
+E       assert 2 == 1
+
+tests/test_agent25_issue79_process_restart.py:33: AssertionError
+_____ test_completed_append_is_not_replayed_after_process_restart[verify] ______
+
+mode = 'verify'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_completed_append_is_not_r1')
+
+    @pytest.mark.parametrize("mode", ["execution", "verify", "deny", "approval_denied", "approval_expired"])
+    def test_completed_append_is_not_replayed_after_process_restart(mode, tmp_path):
+        result = _run_failure(tmp_path / mode, mode)
+        first_lines = result["first"]["marker_lines"]
+        final_lines = result["restart"]["marker_lines"]
+        assert first_lines == 1, result
+>       assert final_lines == 1, result
+E       AssertionError: {'case': 'verify', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False, 'decision': {'go...it__.py', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 0, ...}, 'replayed': True, ...}
+E       assert 2 == 1
+
+tests/test_agent25_issue79_process_restart.py:33: AssertionError
+______ test_completed_append_is_not_replayed_after_process_restart[deny] _______
+
+mode = 'deny'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_completed_append_is_not_r2')
+
+    @pytest.mark.parametrize("mode", ["execution", "verify", "deny", "approval_denied", "approval_expired"])
+    def test_completed_append_is_not_replayed_after_process_restart(mode, tmp_path):
+        result = _run_failure(tmp_path / mode, mode)
+        first_lines = result["first"]["marker_lines"]
+        final_lines = result["restart"]["marker_lines"]
+        assert first_lines == 1, result
+>       assert final_lines == 1, result
+E       AssertionError: {'case': 'deny', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False, 'decision': {'goal...it__.py', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 1, ...}, 'replayed': True, ...}
+E       assert 2 == 1
+
+tests/test_agent25_issue79_process_restart.py:33: AssertionError
+_ test_completed_append_is_not_replayed_after_process_restart[approval_denied] _
+
+mode = 'approval_denied'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_completed_append_is_not_r3')
+
+    @pytest.mark.parametrize("mode", ["execution", "verify", "deny", "approval_denied", "approval_expired"])
+    def test_completed_append_is_not_replayed_after_process_restart(mode, tmp_path):
+        result = _run_failure(tmp_path / mode, mode)
+        first_lines = result["first"]["marker_lines"]
+        final_lines = result["restart"]["marker_lines"]
+        assert first_lines == 1, result
+>       assert final_lines == 1, result
+E       AssertionError: {'case': 'approval_denied', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False, 'decisi...-export/arion/__init__.py', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 1, ...}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_issue79_process_restart.py:33: AssertionError
+_ test_completed_append_is_not_replayed_after_process_restart[approval_expired] _
+
+mode = 'approval_expired'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_completed_append_is_not_r4')
+
+    @pytest.mark.parametrize("mode", ["execution", "verify", "deny", "approval_denied", "approval_expired"])
+    def test_completed_append_is_not_replayed_after_process_restart(mode, tmp_path):
+        result = _run_failure(tmp_path / mode, mode)
+        first_lines = result["first"]["marker_lines"]
+        final_lines = result["restart"]["marker_lines"]
+        assert first_lines == 1, result
+>       assert final_lines == 1, result
+E       AssertionError: {'case': 'approval_expired', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False, 'decis...-export/arion/__init__.py', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 1, ...}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_issue79_process_restart.py:33: AssertionError
+_ test_new_same_resource_different_payload_action_is_not_conflated_with_prior_effect _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_new_same_resource_differe0')
+
+    def test_new_same_resource_different_payload_action_is_not_conflated_with_prior_effect(tmp_path):
+        result = _run_failure(tmp_path / "same-resource-new-effect", "same_resource_new_effect")
+        assert result["first"]["marker_lines"] == 1, result
+>       assert result["actual_lines"] == ["marker-A", "marker-B"], result
+E       AssertionError: {'case': 'same_resource_new_effect', 'first': {'arion_file': '/tmp/issue79-export/arion/__init__.py', 'control': False...', 'control': False, 'decision': {'goal_status': 'completed'}, 'followup_lines': 0, ...}, 'final_marker_lines': 3, ...}
+E       assert ['marker-A', ...', 'marker-B'] == ['marker-A', 'marker-B']
+E
+E         At index 1 diff: 'marker-A' != 'marker-B'
+E         Left contains one more item: 'marker-B'
+E         Use -v to get more diff
+
+tests/test_agent25_issue79_process_restart.py:40: AssertionError
+6 failed, 7 passed in 9.98s
+pytest_exit_code=1
