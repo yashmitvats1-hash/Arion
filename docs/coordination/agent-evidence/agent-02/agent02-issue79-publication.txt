@@ -1,0 +1,26 @@
+# Agent 2 evidence (Issue #79) - publication record
+
+report_file: docs/coordination/agent-reports/agent-02-round6-issue79-phase-b-gate-reconciliation.md
+report_commit: c1910d8c2993562dfbd7d21c3b8aa1174ab4c805
+report_branch: arena/01f52669-arion (session-fixed; pushed to origin, verified equal after push)
+tested_source_sha: 81c013cc6d18ae88edec17097fba107dc55cf2d2 (PR #62 head; working SHA, not a frozen candidate)
+frozen_baseline: 5c505a413de867d485a53ad8d66da5bd097cb9c2 (unmoved)
+main: 77dad38ed05e4992a471f86c205a626e96ab81a0 (unmoved)
+agent27_manifest_commit: fa2a55695f14c81baceea2d2fbab5da9c5d20b34 (manifest sha256 73970f0b7a3050377b41675bc54641de6425f04beea7284b6379a3cea92b85f4)
+evidence_files: 40 files named agent02-issue79-* in docs/coordination/agent-evidence/agent-02/ (sha256 of each in agent02-issue79-provenance-selfcheck.json)
+tools: agent02_issue79_foreign_gates.py, agent02_issue79_reconcile.py (same commit)
+
+published_as_pr_comments (issue comments are denied for this token: "Resource not accessible by integration"):
+  PR #30 (full report): https://github.com/yashmitvats1-hash/Arion/pull/30#issuecomment-7476969414
+  PR #62 (Agent 6):     https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7476987767
+  PR #63 (Agent 1):     https://github.com/yashmitvats1-hash/Arion/pull/63#issuecomment-7476988420
+  PR #38 (Agent 27):    https://github.com/yashmitvats1-hash/Arion/pull/38#issuecomment-7476989038
+  PR #73 (Fresh-01):    https://github.com/yashmitvats1-hash/Arion/pull/73#issuecomment-7476989499
+  PR #59 (Agent 29):    https://github.com/yashmitvats1-hash/Arion/pull/59#issuecomment-7476989972
+
+self_check: Fresh-02's read-only check_evidence_provenance.py on the report + agent02-issue79-junit-r6-modeA.xml
+  + agent02-issue79-a27-gate-manifest-fa2a556.json: 14 of 14 checks PASS, exit code 0.
+
+boundaries: no production, shared-test, gate-list, manifest or CI edit; no ref created, moved or deleted;
+no merge, rebase or force-push; every count is local and is not GitHub Actions (0 workflows, 0 runs,
+0 check-runs on 81c013c, 5c505a4, 958511d and 77dad38); counts are never pooled across SHAs or modes.
