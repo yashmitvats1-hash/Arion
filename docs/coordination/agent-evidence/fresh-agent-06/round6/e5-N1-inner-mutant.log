@@ -1,0 +1,14 @@
+inner exit=4 sandbox=/tmp/tmp12ipq6w1/tree
+--- inner tail
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/test_cli_scheduler_watch.py ______________
+tests/test_cli_scheduler_watch.py:24: in <module>
+    this is not python  # fresh-06 N1: the gate file cannot be collected
+    ^^^^
+E   NameError: name 'this' is not defined
+=========================== short test summary info ============================
+ERROR tests/test_cli_scheduler_watch.py - NameError: name 'this' is not defined
+1 error in 0.09s
+ERROR: found no collectors for /tmp/tmp12ipq6w1/tree/tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+

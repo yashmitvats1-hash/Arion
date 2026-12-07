@@ -1,0 +1,5 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_fresh06_f10_cannot_import.py::test_f10_standalone_script_that_cannot_import_fails_loudly_fresh06
+1 passed in 0.11s

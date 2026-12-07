@@ -1,0 +1,20 @@
+### P-clean
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+
+### R-clean
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+
+### P-ci
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+
+### R-ci
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+

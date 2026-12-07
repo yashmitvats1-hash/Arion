@@ -1,0 +1,21 @@
+run	label	tree	exit	elapsed_s	pytest_final_line
+1	C1_baseline_all	/tmp/f6r5/repro/cand	0	86.11	385 passed, 1 skipped in 85.64s (0:01:25)
+1	P2_probe_splitbrain_ctrl	/tmp/f6r5/repro/cand	0	0.41	============================== 1 passed in 0.25s ===============================
+1	D0_watch_pristine	/tmp/f6r5/repro/cand	0	2.32	1 passed in 2.07s
+1	D1_watch_dead_child	/tmp/f6r5/repro/cand_sab	0	2.52	1 passed in 2.12s
+1	D2_watch_sibling_negative	/tmp/f6r5/repro/cand_sab	1	0.57	1 failed in 0.29s
+1	E0_f10_pristine	/tmp/f6r5/repro/cand	0	0.61	1 passed in 0.35s
+1	E1_f10_setup_failure	/tmp/f6r5/repro/cand_f10sab	1	0.69	1 failed in 0.30s
+1	F0_mutcrash_pristine	/tmp/f6r5/repro/cand	0	0.59	1 passed in 0.35s
+1	F1_mutcrash_setup_failure	/tmp/f6r5/repro/cand_mutsab	1	0.73	1 failed in 0.32s
+1	G1_rc1_desired_gate	/tmp/f6r5/repro/cand_rc1	0	0.69	1 xfailed in 0.30s
+1	G2_rc1_fixed_gate	/tmp/f6r5/repro/cand_rc1	1	1.53	1 failed, 11 passed in 1.28s
+1	H0_lockfair_pristine	/tmp/f6r5/repro/cand	0	3.53	1 passed in 3.29s
+1	H1_lockfair_dead_worker	/tmp/f6r5/repro/cand_sab2	124	30.01	(no pytest result line)
+1	A1_oracle_foreign_first	/tmp/f6r5/repro/cand	0	0.59	1 passed in 0.32s
+1	A2_oracle_foreign_last	/tmp/f6r5/repro/cand	0	0.62	1 passed in 0.35s
+2	C2_splitbrain_children	/tmp/f6r5/repro/cand	1	85.38	10 failed, 368 passed, 1 skipped in 84.95s (0:01:24)
+2	P1_probe_splitbrain_on	/tmp/f6r5/repro/cand	0	0.42	============================== 1 passed in 0.25s ===============================
+2	I1_wholerun_legacy	/tmp/f6r5/repro/cand	1	56.89	2 failed, 133 passed in 56.51s
+2	I2c_wholerun_new	/tmp/f6r5/repro/cand	1	50.92	131 failed, 58 passed, 2 errors in 50.66s
+2	P3_probe_wholerun	/tmp/f6r5/repro/cand	0	0.18	============================== 1 passed in 0.01s ===============================

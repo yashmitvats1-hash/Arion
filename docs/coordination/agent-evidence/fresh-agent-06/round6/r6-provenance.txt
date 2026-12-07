@@ -1,0 +1,70 @@
+# Fresh-06 Round 6 provenance (generated 2026-12-07T09:08:29Z)
+
+## repository
+branch: arena/c68b5f0a-arion
+HEAD: b599802e4cf564964b0bb7c6adc8efd226307be8
+HEAD tree: a159ada2bb8be0d21e455d9ec007e414fbc3fd79
+shallow: false
+commits reachable from HEAD: 108
+branch base (first parent chain to main): 77dad38ed05e4992a471f86c205a626e96ab81a0
+pin: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+pin tree: 5410763bd0b46dab426bc28cceed0862cefd1d25
+pin blob tests/test_cli_scheduler_watch.py: 38e7283110ab46f85e2078e73790fc7be673d792
+pin blob tests/test_lock_fairness_subprocess.py: dd190bd22dd4cc5d64af52e8a90a94b6c80d9870
+pin blob tests/test_capabilities.py: ee271f44f2f11a380ba5dd0a6eff0b988c9e7897
+pin blob tests/test_issue18_audit_regressions.py: 6f42a57094b1289d75260ac447ced754f6b2417d
+pin blob tests/test_f10_child_import_attestation.py: 27e41afe443b710979028fdd5294070a3360a0cf
+main: 77dad38ed05e4992a471f86c205a626e96ab81a0
+merge-base(pin, main): 77dad38ed05e4992a471f86c205a626e96ab81a0
+commits in pin not in main: 61
+commits in main not in pin: 0
+main is ancestor of pin: yes
+pin is ancestor of main: no
+pin is ancestor of HEAD: no
+
+## exports under test (git archive; no .git; file counts exclude __pycache__ and .pytest_cache)
+P  = pin export: 587 files
+M  = main export: 369 files
+R  = P + Agent 29 round-5 and round-6 patches (NOT a commit, NOT a candidate)
+Pd/Rd = P/R + tests/harness/test_pin_harness_integrity.py (Agent 29 round-6 detector)
+
+## R: files that differ from P (bytecode caches excluded)
+76c33cd1c4423d1e192ce8281b1773ea163e8b63cb0bf1ab06f81123a246e7ba  P/arion_data/events.jsonl
+ad4628ed587ba55bc4c90487ed6b0e0c693456cfc900f903e2e0fd751c5b5c2e  R/arion_data/events.jsonl
+a6b55c602712c4929479620fa09ba6c5ce625a54f1ae642c48b8b5f99f3b94fd  P/tests/test_capabilities.py
+dd0b6b24848951f8cfd1105946b019f3b3b1ae002a4de30278bfe3cb3305f2af  R/tests/test_capabilities.py
+a13eae32f7f5e826f9211e6bcdd5acf27cf9e2bc13dafec8329865925b83b151  P/tests/test_cli_scheduler_watch.py
+908a8b6ef52013d6f092ed62b7d2043c60c874a20f06163b8d9756af8f7da1b1  R/tests/test_cli_scheduler_watch.py
+1c6ca5fa1be1edd2a1566a2a73a9dd247e89888f1c1f06aeb5fe5e043ed02434  P/tests/test_issue18_audit_regressions.py
+8da9ac5b0b4cb83948518c907aed177a0c2bd3f178b9b8004c1308a521210f64  R/tests/test_issue18_audit_regressions.py
+df3966b302e34ea054fe0d6b94341e5051e1d6f405febef3dc0a461b1997bf31  P/tests/test_lock_fairness_subprocess.py
+684868add111c3cbe575fbbcf30809d828ea97a19456b65332e5dcfcb0c1c112  R/tests/test_lock_fairness_subprocess.py
+differing files: 5
+
+## patches applied to make R
+cdb4e127f4c9e9a2382e8a52581b05a1c0d6ddb90e0b9ca6738300533e23911f  a29-round5-pin-corrections.patch
+5ff492ba7fe07fd4f3024bd7ce2367c34adc6c1d46d133b8cb6a9255c1c0eb79  agent-29-round6-child-startup-and-read-bounds.patch
+1fc91d04617a31401029872e7bf7f6960c3ce947cdcae790fa9fbf38eee05d46  diff-test_pin_harness_integrity.patch
+
+## detector module
+sha256 Pd: 34f9ac7e795abcd7b6e72602197a3292b88be0aff9bf6f3a7ac11d70098e5ec7
+sha256 Rd: 34f9ac7e795abcd7b6e72602197a3292b88be0aff9bf6f3a7ac11d70098e5ec7
+
+## environment
+python: Python 3.11.2
+pytest (venv): pytest 9.2.0
+pytest (venv_diag): pytest 9.2.0
+pytest-timeout: 2.4.0
+uname: Linux 6.1.158+ x86_64
+sqlite: 3.40.1
+nproc: 2
+## where each interpreter resolves arion (measured from /tmp, i.e. NOT from a checkout)
+venv: NOT importable
+venv_ci: /tmp/f79/r6/P/arion/__init__.py
+venv_ci_r: /tmp/f79/r6/R/arion/__init__.py
+venv_f: /tmp/f79/r6/M/arion/__init__.py
+venv_diag: NOT importable
+## packages installed in the declared-mode venv
+iniconfig==2.3.1 packaging==26.4 pip==23.0.1 pluggy==1.7.0 Pygments==2.21.0 pytest==9.2.0 setuptools==66.1.1 
+## packages installed in venv_diag (diagnostic mode M-DIAG)
+iniconfig==2.3.1 packaging==26.4 pip==23.0.1 pluggy==1.7.0 Pygments==2.21.0 pytest==9.2.0 pytest-timeout==2.4.0 setuptools==66.1.1 

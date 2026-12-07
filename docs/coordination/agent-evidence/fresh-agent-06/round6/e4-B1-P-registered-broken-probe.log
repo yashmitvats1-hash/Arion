@@ -1,0 +1,4 @@
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.35s

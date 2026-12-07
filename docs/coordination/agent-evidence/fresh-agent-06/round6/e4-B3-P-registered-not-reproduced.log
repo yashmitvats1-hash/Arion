@@ -1,0 +1,7 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_issue18_desired_invariant[F05-not-reproduced] ______________
+[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+=========================== short test summary info ============================
+FAILED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F05-not-reproduced]
+1 failed in 0.13s

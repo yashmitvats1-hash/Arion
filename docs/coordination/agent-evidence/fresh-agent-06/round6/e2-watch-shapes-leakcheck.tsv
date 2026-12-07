@@ -1,0 +1,7 @@
+tree	shape	exit	verdict	seconds	final_line	first_message	stack_at_bound
+P	W5_banner_then_ignore_sigterm	0	GREEN	12.70	1 passed in 12.43s	-	-
+P	W2b_fully_silent_live	0	GREEN	2.75	1 passed in 2.46s	-	-
+P	W6_banner_then_idle	0	GREEN	2.69	1 passed in 2.42s	-	-
+R	W5_banner_then_ignore_sigterm	1	RED	11.60	1 failed in 11.33s	subprocess.TimeoutExpired: Command '['/tmp/f79/r6/venv/bin/python', '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--follow', '--db', '/tmp/pytest-of-user/pytest-32	-
+R	W2b_fully_silent_live	124	HANG	45.01	(no pytest result line; still running at the 45s bound)	-	/tmp/f79/r6/scratch/watch/R-W2b_fully_silent_live/tests/test_cli_scheduler_watch.py:126 in
+R	W6_banner_then_idle	0	GREEN	1.48	1 passed in 1.22s	-	-

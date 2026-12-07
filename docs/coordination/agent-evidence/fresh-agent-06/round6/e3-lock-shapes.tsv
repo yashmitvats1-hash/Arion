@@ -1,0 +1,9 @@
+tree	shape	exit	verdict	seconds	final_line	first_message	stack_at_bound
+P	S1_dead_before_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 78 in test_three_subprocesses_fifo_order
+P	S2_dead_after_marker	1	RED	0.87	1 failed in 0.57s	AssertionError: worker did not emit JSON; lines=[]	-
+P	S3_live_silent_before_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 78 in test_three_subprocesses_fifo_order
+P	S4_live_silent_after_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 96 in test_three_subprocesses_fifo_order
+R	S1_dead_before_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 93 in test_three_subprocesses_fifo_order
+R	S2_dead_after_marker	1	RED	0.78	1 failed in 0.53s	AssertionError: worker did not emit JSON; lines=[]	-
+R	S3_live_silent_before_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 93 in test_three_subprocesses_fifo_order
+R	S4_live_silent_after_marker	124	HANG	20.01	(no pytest result line; still running at the 20s bound)	-	line 111 in test_three_subprocesses_fifo_order

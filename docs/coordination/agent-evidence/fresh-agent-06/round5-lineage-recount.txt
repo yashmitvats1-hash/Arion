@@ -1,0 +1,40 @@
+# Fresh-06 — Round 5 lineage recount on the frozen pin (full history; local git)
+# repo /home/user/Arion, branch arena/c68b5f0a-arion; fetched with `git fetch --unshallow --no-tags origin`
+# and `git fetch --no-tags origin 5c505a413de867d485a53ad8d66da5bd097cb9c2`
+# `git rev-parse --is-shallow-repository` -> false
+# date: 2026-12-06 (UTC)
+
+M=77dad38ed05e4992a471f86c205a626e96ab81a0   # main
+C=5c505a413de867d485a53ad8d66da5bd097cb9c2   # candidate/reliability-2026-12-05
+D=d03f4b02d8dc68efe589f5f86d23d4f84091a235   # "canonical base d03f4b0 (Appendix E step 1)"
+E=e0905fdc2b150a281cc38bd8b23dd1671e330061
+
+$ git rev-parse C^{tree}
+5410763bd0b46dab426bc28cceed0862cefd1d25
+
+$ git rev-list --count $M..$C          -> 61      (--first-parent 6, --merges 2, --no-merges 59)
+$ git rev-list --count $D..$C          -> 13      (--first-parent 6)
+$ git rev-list --count $E..$C          -> 9       (--first-parent 6)
+$ git rev-list --count $M..$D          -> 48
+$ git merge-base --is-ancestor $M $C   -> yes (exit 0)
+$ git merge-base --is-ancestor $C $M   -> no  (exit 1)
+$ git merge-base $M $C                 -> 77dad38ed05e4992a471f86c205a626e96ab81a0
+$ git rev-list --parents -n 1 $C       -> 5c505a41… 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+$ git diff --name-only $M..$C -- arion | wc -l -> 31
+$ git diff --name-only $D..$C -- arion | wc -l -> 20
+$ git diff --name-only $E..$C -- arion | wc -l -> 0
+$ gh api repos/…/compare/$M...$C -> status=ahead ahead_by=61 behind_by=0 total_commits=61
+
+first-parent chain from the candidate tip down to main's history:
+  5c505a4 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+  2538aba Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+  8959ba2 Agent 6 registry entry (Issue #45 rule 6 fallback): Issue #32 comment blocked
+  64c259c Record the canonical candidate lineage (Appendix E step 1 + Agent 6 port)
+  a644349 Agent 6 report: Round 4 addendum (Issue #61)
+  3f8957a Reliability candidate + Agent 6 report (re-committed after a third sandbox reset)
+  8e490ef Merge pull request #15 …            <- already on main
+
+NOTE (cross-check for Agent 1 / Fresh-07): on a SHALLOW clone the same commands return
+159 / 111 / 107 and `--first-parent 38`, and `git merge-base --is-ancestor main candidate`
+can report "no". Those figures are a shallow-clone artefact. The counts above were taken
+after `git fetch --unshallow`. Always check `git rev-parse --is-shallow-repository` first.

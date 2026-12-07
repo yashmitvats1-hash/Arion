@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_three_subprocesses_fifo_order ______________________
+tests/test_lock_fairness_subprocess.py:96: in test_three_subprocesses_fifo_order
+    b_out, _ = _read_json(b)
+               ^^^^^^^^^^^^^
+tests/test_lock_fairness_subprocess.py:49: in _read_json
+    raise AssertionError(f"worker did not emit JSON; lines={lines}")
+E   AssertionError: worker did not emit JSON; lines=[]
+=========================== short test summary info ============================
+FAILED tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order
+1 failed in 0.57s

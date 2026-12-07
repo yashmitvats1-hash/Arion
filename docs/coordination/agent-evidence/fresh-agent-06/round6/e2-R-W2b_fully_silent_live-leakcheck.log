@@ -1,0 +1,36 @@
+Fatal Python error: Aborted
+
+Current thread 0x00007f435202f2c0 (most recent call first):
+  File "/tmp/f79/r6/scratch/watch/R-W2b_fully_silent_live/tests/test_cli_scheduler_watch.py", line 126 in test_watch_follow_is_read_only
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/python.py", line 187 in pytest_pyfunc_call
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/python.py", line 1798 in runtest
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 184 in pytest_runtest_call
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 250 in <lambda>
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 361 in from_call
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 249 in call_and_report
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 139 in runtestprotocol
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/runner.py", line 118 in pytest_runtest_protocol
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/main.py", line 411 in pytest_runtestloop
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/main.py", line 387 in _main
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/main.py", line 333 in wrap_session
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/main.py", line 380 in pytest_cmdline_main
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_execution.py", line 147 in _multicall
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_manager.py", line 183 in _hookexec
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pluggy/_caller.py", line 197 in __call__
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/config/__init__.py", line 262 in _main
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/_pytest/config/__init__.py", line 286 in _console_main
+  File "/tmp/f79/r6/venv/lib/python3.11/site-packages/pytest/__main__.py", line 9 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main

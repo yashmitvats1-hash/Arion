@@ -1,0 +1,5 @@
+run	junit_tests	junit_failures	junit_errors	junit_skipped
+P-clean	tests=2797	failures=0	errors=0	skipped=3
+R-clean	tests=2797	failures=0	errors=0	skipped=2
+P-ci	tests=2797	failures=1	errors=0	skipped=3
+R-ci	tests=2797	failures=1	errors=0	skipped=2

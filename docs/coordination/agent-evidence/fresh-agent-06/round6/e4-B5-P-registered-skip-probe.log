@@ -1,0 +1,4 @@
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_issue18_audit_regressions.py:97: fresh-06: synthetic skip
+1 skipped in 0.04s

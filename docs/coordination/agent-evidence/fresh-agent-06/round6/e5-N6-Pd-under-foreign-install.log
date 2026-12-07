@@ -1,0 +1,28 @@
+F.F.FF.F                                                                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: CH-01: the sandbox fixture pre-creates sandbox/escape.txt as a symlink and test_escape_via_symlink_blocked re-links the same path, so it always raises FileExistsError -> pytest.skip on every platform. Use a fresh target name and assert the skip is genuinely unavailable.
+    assert not (True and True)
+/tmp/f79/r6/Pd/tests/harness/test_pin_harness_integrity.py:164: AssertionError: CH-01: the sandbox fixture pre-creates sandbox/escape.txt as a symlink and test_escape_via_symlink_blocked re-links the same path, so it always raises FileExistsError -> pytest.skip on every platform. Use a fresh target name and assert the skip is genuinely unavailable.
+E   AssertionError: CH-02: with the CLI forced to raise at startup the watch gate still reported GREEN. A child that dies at startup mutates nothing, so 'state unchanged' is satisfied vacuously. The gate must prove the child started: read its startup banner, assert it is still alive, and assert the exit status after terminate.
+    assert 'GREEN' is 'RED'
+/tmp/f79/r6/Pd/tests/harness/test_pin_harness_integrity.py:210: AssertionError: CH-02: with the CLI forced to raise at startup the watch gate still reported GREEN. A child that dies at startup mutates nothing, so 'state unchanged' is satisfied vacuously. The gate must prove the child started: read its startup banner, assert it is still alive, and assert the exit status after terminate.
+E   AssertionError: CH-03: reading a LIVE but silent child returned HANG. The pin's _read_json checks its deadline only BETWEEN blocking readline() calls, so a child that never writes wedges the gate forever. Bound the wait itself (select/poll with a deadline), not just the loop.
+    assert 'HANG' != 'HANG'
+/tmp/f79/r6/Pd/tests/harness/test_pin_harness_integrity.py:243: AssertionError: CH-03: reading a LIVE but silent child returned HANG. The pin's _read_json checks its deadline only BETWEEN blocking readline() calls, so a child that never writes wedges the gate forever. Bound the wait itself (select/poll with a deadline), not just the loop.
+E   AssertionError: RC-6: these parametrized gates still carry an absorbing strict-xfail decorator: ['test_issue18_desired_invariant']. Route probe exceptions through a shared _run_probe that calls pytest.fail, and drop the decorator.
+    assert not ['test_issue18_desired_invariant']
+/tmp/f79/r6/Pd/tests/harness/test_pin_harness_integrity.py:270: AssertionError: RC-6: these parametrized gates still carry an absorbing strict-xfail decorator: ['test_issue18_desired_invariant']. Route probe exceptions through a shared _run_probe that calls pytest.fail, and drop the decorator.
+E   AssertionError: skips that may be fixture-name collisions rather than platform limits: ['test_capabilities.py:52']
+    assert not ['test_capabilities.py:52']
+/tmp/f79/r6/Pd/tests/harness/test_pin_harness_integrity.py:306: AssertionError: skips that may be fixture-name collisions rather than platform limits: ['test_capabilities.py:52']
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/harness/test_pin_harness_integrity.py::test_symlink_containment_holds_with_a_fresh_target_name
+PASSED tests/harness/test_pin_harness_integrity.py::test_startup_failure_control_detects_a_dead_child
+PASSED tests/harness/test_pin_harness_integrity.py::test_probe_errors_reach_the_gate_for_every_gate_list
+FAILED tests/harness/test_pin_harness_integrity.py::test_symlink_containment_gate_is_not_pre_empted_by_the_fixture
+FAILED tests/harness/test_pin_harness_integrity.py::test_scheduler_watch_gate_asserts_the_child_actually_started
+FAILED tests/harness/test_pin_harness_integrity.py::test_blocking_child_reads_are_bounded
+FAILED tests/harness/test_pin_harness_integrity.py::test_no_gate_list_uses_the_absorbing_xfail_shape
+FAILED tests/harness/test_pin_harness_integrity.py::test_no_release_gate_skips_on_a_fixture_artefact
+5 failed, 3 passed in 8.60s

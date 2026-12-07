@@ -1,0 +1,14 @@
+..........                                                               [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_capabilities.py::test_read_file
+PASSED tests/test_capabilities.py::test_read_nested_file
+PASSED tests/test_capabilities.py::test_list_directory
+PASSED tests/test_capabilities.py::test_missing_file_raises
+PASSED tests/test_capabilities.py::test_escape_via_dotdot_blocked
+PASSED tests/test_capabilities.py::test_escape_via_symlink_blocked
+PASSED tests/test_capabilities.py::test_binary_file_rejected
+PASSED tests/test_capabilities.py::test_unknown_action
+PASSED tests/test_capabilities.py::test_registry_discovery
+PASSED tests/test_capabilities.py::test_action_metadata_declared
+10 passed in 0.06s

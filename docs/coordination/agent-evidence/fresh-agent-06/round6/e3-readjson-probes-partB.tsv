@@ -1,0 +1,11 @@
+tree	case	outcome	seconds
+P	dead_before	RAISED AssertionError: worker did not emit JSON; lines=[] elapsed=0.01s 	0.07
+P	dead_after	RAISED AssertionError: worker did not emit JSON; lines=['M'] elapsed=0.01s 	0.07
+P	live_silent	HANG	8.00
+P	burst_alive	RETURNED json={"ok": 1} lines=[] elapsed=0.01s 	0.07
+P	burst_exit	RETURNED json={"ok": 1} lines=[] elapsed=0.01s 	0.08
+R	dead_before	RAISED AssertionError: worker did not emit JSON; lines=[] elapsed=0.01s 	0.08
+R	dead_after	RAISED AssertionError: worker did not emit JSON; lines=['M'] elapsed=0.01s 	0.08
+R	live_silent	RAISED AssertionError: worker did not emit JSON; lines=[] elapsed=2.00s 	2.08
+R	burst_alive	RAISED AssertionError: worker did not emit JSON; lines=[] elapsed=2.01s 	2.08
+R	burst_exit	RETURNED json={"ok": 1} lines=[] elapsed=0.01s 	0.07

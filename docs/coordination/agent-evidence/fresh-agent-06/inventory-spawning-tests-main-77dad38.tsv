@@ -1,0 +1,55 @@
+file	node_id	line	spawn_site	child_kind
+tests/test_belief_invariant.py	tests/test_belief_invariant.py::test_cross_process_concurrent_persist	458	subprocess.Popen	inline -c (sys.path.insert(0, REPO))
+tests/test_capacity_planning_cross_process.py	tests/test_capacity_planning_cross_process.py::test_planning_read_only_while_workers_claim	81	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_capacity_planning_cross_process.py	tests/test_capacity_planning_cross_process.py::test_planning_while_multiple_schedulers_active	128	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_capacity_planning_cross_process.py	tests/test_capacity_planning_cross_process.py::test_dwrr_credit_changes_during_observation	197	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_two_processes_cannot_exceed_ceiling	77	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_three_processes_cannot_exceed_ceiling	97	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_race_for_final_ceiling_slot_exactly_one_owner	117	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_stale_reclaim_frees_ceiling_slot	140	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_restart_preserves_ceiling_and_disable_permits_immediately	180	via _run	worker scripts/_scheduler_multi_worker.py
+tests/test_ceiling_cross_process.py	tests/test_ceiling_cross_process.py::test_global_cap_and_floors_stay_authoritative	208	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_cli_scheduler_watch.py	tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only	104	subprocess.Popen	-m arion.interfaces.cli (cwd=REPO)
+tests/test_goal_transition_invariant.py	tests/test_goal_transition_invariant.py::test_subprocess_pause_vs_blocked	729	subprocess.Popen	inline -c (sys.path.insert(0, REPO))
+tests/test_learning_restart.py	tests/test_learning_restart.py::test_episode_survives_process_restart	124	via _run_helper	inline -c (sys.path.insert(0, REPO))
+tests/test_learning_restart.py	tests/test_learning_restart.py::test_crash_after_episode_persistence_is_recoverable	137	via _run_helper,_run_helper_crash	inline -c (sys.path.insert(0, REPO))
+tests/test_learning_restart.py	tests/test_learning_restart.py::test_crash_before_episode_persistence_is_recovered_by_catch_up	169	via _run_helper	inline -c (sys.path.insert(0, REPO))
+tests/test_learning_restart.py	tests/test_learning_restart.py::test_concurrent_learning_workers_do_not_double_apply	193	subprocess.Popen	inline -c (sys.path.insert(0, REPO))
+tests/test_learning_restart.py	tests/test_learning_restart.py::test_learning_recovery_leaves_scheduler_authority_untouched	223	via _run_helper	inline -c (sys.path.insert(0, REPO))
+tests/test_lock_fairness_subprocess.py	tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order	62	via _spawn	worker scripts/_lock_demo_worker.py
+tests/test_lock_fairness_subprocess.py	tests/test_lock_fairness_subprocess.py::test_restart_preserves_queue_position	117	via _spawn	worker scripts/_lock_demo_worker.py
+tests/test_lock_waiting_subprocess.py	tests/test_lock_waiting_subprocess.py::test_two_subprocesses_contention_bounded_wait_then_success	37	via _run,_spawn	worker scripts/_lock_demo_worker.py
+tests/test_lock_waiting_subprocess.py	tests/test_lock_waiting_subprocess.py::test_two_subprocesses_timeout_no_mutation_no_recovery	67	via _run,_spawn	worker scripts/_lock_demo_worker.py
+tests/test_multi_process_scheduler.py	tests/test_multi_process_scheduler.py::test_two_processes_race_one_queued_item_exactly_one_owner	134	via _run	worker scripts/_scheduler_multi_worker.py
+tests/test_multi_process_scheduler.py	tests/test_multi_process_scheduler.py::test_claimed_row_never_run_twice	155	via _run	worker scripts/_scheduler_multi_worker.py
+tests/test_multi_process_scheduler.py	tests/test_multi_process_scheduler.py::test_subprocess_dies_running_stale_lease_reclaimed	225	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_multi_process_scheduler.py	tests/test_multi_process_scheduler.py::test_subprocess_stops_heartbeating_then_reclaimed	261	via _run	worker scripts/_scheduler_multi_worker.py
+tests/test_multi_process_scheduler.py	tests/test_multi_process_scheduler.py::test_subprocess_dies_holding_mutation_lock_recovery_no_duplicate	281	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_plan_hardening.py	tests/test_plan_hardening.py::test_cross_process_rollback_single_version_single_event	207	via _run_rollback_async	inline -c (sys.path.insert(0, REPO))
+tests/test_plan_hardening.py	tests/test_plan_hardening.py::test_rollback_lost_race_replay_returns_existing	236	via _run_rollback	inline -c (sys.path.insert(0, REPO))
+tests/test_plan_invariant.py	tests/test_plan_invariant.py::test_subprocess_divergent_concurrent_claims	155	subprocess.Popen	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_prune_survives_restart_reopen_consistent	213	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_crash_during_bounded_prune_recovers	227	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_repeated_prune_after_recovery_idempotent	245	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_consolidation_belief_consistency_after_restart	254	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_cognitive_prunes_survive_restart	268	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_prune_restart.py	tests/test_prune_restart.py::test_scheduler_state_byte_identical_after_restart_prune	279	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_two_processes_share_registry_and_reservations	84	via _run,_run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_parallel_hot_goal_cannot_consume_reserved_capacity	124	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_racing_processes_both_denied_protected_slot	164	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_crashed_worker_does_not_permanently_consume_floor	210	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_reservations_never_exceed_cap_across_processes	276	via _run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_rapid_sequential_claims_cannot_bypass_floor	310	via _run	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_cross_process.py	tests/test_reservation_cross_process.py::test_fair_share_binds_before_floor_across_processes	342	via _run,_run_parallel	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_observability.py	tests/test_reservation_observability.py::test_cli_watch_shows_reservation_kinds	142	subprocess.run	-m arion.interfaces.cli (cwd=REPO)
+tests/test_reservation_restart.py	tests/test_reservation_restart.py::test_crashed_scheduler_cannot_permanently_consume_other_goals_floor	135	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_reservation_restart.py	tests/test_reservation_restart.py::test_mutation_lock_recovery_unchanged_by_reservations	172	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_scheduler_restart.py	tests/test_scheduler_restart.py::test_subprocess_crash_running_reclaims_and_reruns_exactly_once	322	subprocess.run	worker scripts/_scheduler_restart_worker.py
+tests/test_strategy_outcome_crossprocess.py	tests/test_strategy_outcome_crossprocess.py::test_concurrent_repair_workers_no_duplicates_deterministic	136	via _run,_run_async	inline -c (sys.path.insert(0, REPO))
+tests/test_strategy_outcome_crossprocess.py	tests/test_strategy_outcome_crossprocess.py::test_created_at_stable_across_repeated_repair	224	via _run	inline -c (sys.path.insert(0, REPO))
+tests/test_strategy_outcome_crossprocess.py	tests/test_strategy_outcome_crossprocess.py::test_concurrent_repair_no_authority_mutation	242	via _run,_run_async	inline -c (sys.path.insert(0, REPO))
+tests/test_telemetry_restart.py	tests/test_telemetry_restart.py::test_subprocess_crash_claim_then_reclaim_with_event	43	subprocess.Popen	worker scripts/_scheduler_multi_worker.py
+tests/test_weighted_cross_process.py	tests/test_weighted_cross_process.py::test_two_processes_respect_2_to_1_weights	75	via _run_weighted	worker scripts/_scheduler_multi_worker.py
+tests/test_weighted_cross_process.py	tests/test_weighted_cross_process.py::test_three_processes_respect_2_1_1_weights	114	via _run_weighted	worker scripts/_scheduler_multi_worker.py
+tests/test_weighted_cross_process.py	tests/test_weighted_cross_process.py::test_racing_claims_cannot_bypass_weights	150	via _run_weighted	worker scripts/_scheduler_multi_worker.py
+tests/test_weighted_cross_process.py	tests/test_weighted_cross_process.py::test_rapid_claimant_cannot_starve_low_weight_goal	172	via _run_weighted	worker scripts/_scheduler_multi_worker.py

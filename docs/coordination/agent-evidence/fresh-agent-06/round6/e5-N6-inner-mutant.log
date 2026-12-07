@@ -1,0 +1,12 @@
+inner exit=1 sandbox=/tmp/tmp8zg8py5v/tree
+--- inner tail
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+tests/test_cli_scheduler_watch.py:127: in test_watch_follow_is_read_only
+    assert "watching scheduler events" in banner, (
+E   AssertionError: watch child never announced startup; got ''
+E   assert 'watching scheduler events' in ''
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - As...
+1 failed in 0.26s

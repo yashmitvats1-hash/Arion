@@ -1,0 +1,12 @@
+........                                                                 [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_issue18_gate
+PASSED tests/test_f10_child_import_attestation.py::test_f10_import_failure_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_that_misses_the_crash_point_fails_the_probe
+PASSED tests/test_fresh06_f10_cannot_import.py::test_f10_standalone_script_that_cannot_import_fails_loudly_fresh06
+8 passed in 2.03s

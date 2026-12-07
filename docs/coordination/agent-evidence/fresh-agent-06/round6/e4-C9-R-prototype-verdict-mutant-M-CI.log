@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_f10_standalone_script_that_cannot_import_fails_loudly_fresh06 ______
+tests/test_fresh06_f10_cannot_import.py:37: in test_f10_standalone_script_that_cannot_import_fails_loudly_fresh06
+    assert "reproduced" not in out.stdout, out.stdout[-800:]
+E   AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+E     
+E   assert 'reproduced' not in '{"case": "c...d": false}\n'
+E     
+E     'reproduced' is contained here:
+E       {"case": "crash_append_duplicate", "reproduced": false}
+E     ?                                     ++++++++++
+=========================== short test summary info ============================
+FAILED tests/test_fresh06_f10_cannot_import.py::test_f10_standalone_script_that_cannot_import_fails_loudly_fresh06
+1 failed in 0.12s

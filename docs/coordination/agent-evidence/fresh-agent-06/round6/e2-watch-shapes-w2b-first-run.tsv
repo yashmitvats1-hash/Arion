@@ -1,0 +1,3 @@
+tree	shape	exit	verdict	seconds	final_line	first_message	stack_at_bound
+P	W2b_fully_silent_live	0	GREEN	2.47	1 passed in 2.10s	-	-
+R	W2b_fully_silent_live	124	HANG	45.01	(no pytest result line; still running at the 45s bound)	-	/tmp/f79/r6/scratch/watch/R-W2b_fully_silent_live/tests/test_cli_scheduler_watch.py:126 in

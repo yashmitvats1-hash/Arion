@@ -1,0 +1,7 @@
+file	test_function	line	note
+tests/test_append_capability.py	test_append_no_shell_subprocess	99	no subprocess import in file
+tests/test_consolidation_invariant.py	test_cross_process_claim_single_row	273	no subprocess import in file
+tests/test_multi_process_scheduler.py	test_subprocess_dies_queued_registration_lapses_then_abandoned	207	name suggests a child process; no child spawned
+tests/test_multi_process_scheduler.py	test_fair_admission_across_processes_no_starvation	332	name suggests a child process; no child spawned
+tests/test_weighted_cross_process.py	test_global_cap_exact_under_cross_process_weights	211	name suggests a child process; no child spawned
+tests/test_write_capability.py	test_write_no_shell_subprocess	65	no subprocess import in file

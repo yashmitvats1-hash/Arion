@@ -1,0 +1,7 @@
+case	verdict	exit	seconds	final_line	first_message
+N1-Rd-watch-gate-uncollectable	GREEN	0	2.85	8 passed in 2.60s	-
+N4-Rd-symlink-gate-always-skips	GREEN	0	3.03	8 passed in 2.77s	-
+N5-Rd-broken-probe-behind-imperative-xfail	GREEN	0	3.08	8 passed in 2.83s	-
+N6-Rd-under-foreign-install	GREEN	0	3.02	8 passed in 2.77s	-
+N6-Pd-under-foreign-install	RED	1	8.86	5 failed, 3 passed in 8.60s	AssertionError: CH-01: the sandbox fixture pre-creates sandbox/escape.txt as a symlink and test_escape_via_symlink_blocked re-links the same path, so 
+N7-Rd-gate-prints-a-count-like-line	GREEN	0	3.03	8 passed in 2.79s	-
