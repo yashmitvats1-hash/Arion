@@ -1,0 +1,211 @@
+{
+  "generated_by": "Agent 2 (Issue #79 evidence copy)",
+  "sources": {
+    "working_sha": "81c013cc6d18ae88edec17097fba107dc55cf2d2",
+    "frozen_baseline": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "agent27_manifest": "fa2a55695f14c81baceea2d2fbab5da9c5d20b34",
+    "agent29": "bec39592bda67c0ffe0ccdee8216439d09c2ddc0",
+    "agent21": "b88cf4f3d988e2bef8b5bab664a679e44ed03b0f",
+    "agent11": "4ed538983b1536516cc8a15d05b5908d1440b01c",
+    "fresh06_finder": "b599802e4cf564964b0bb7c6adc8efd226307be8"
+  },
+  "session_branch": "27d2a7d6d1ed24504a1c432a26783bbf9625640d",
+  "files": [
+    {
+      "name": "agent02-issue79-a21-pin-vs-r6.txt",
+      "bytes": 764,
+      "sha256": "3c67177c9164452bdbf7cdc336b8a9299a3142efb85fe794da76702f69f4fd51"
+    },
+    {
+      "name": "agent02-issue79-a27-checker-audit-modeA.json",
+      "bytes": 5959,
+      "sha256": "777e85461f5473fff192b08e66129e86f3846fedc16fff7845698e8f83b9cf58"
+    },
+    {
+      "name": "agent02-issue79-a27-checker-audit-modeA.txt",
+      "bytes": 1335,
+      "sha256": "1bee0f653132a8f831f8b6e61c48f028735075e07d9c550b9490cb603f9c45c1"
+    },
+    {
+      "name": "agent02-issue79-a27-checker-strict-modeA.json",
+      "bytes": 5959,
+      "sha256": "777e85461f5473fff192b08e66129e86f3846fedc16fff7845698e8f83b9cf58"
+    },
+    {
+      "name": "agent02-issue79-a27-checker-strict-modeA.txt",
+      "bytes": 1333,
+      "sha256": "e6f4b3252372a085beab6d7107a2e8b92bad6cda5d21daaeb23e81e9bf29d4a0"
+    },
+    {
+      "name": "agent02-issue79-a27-focused-list-pin.json",
+      "bytes": 4466,
+      "sha256": "ee4f28d7bf131e6a05a46b30082ef086f78fcddccba94da399d79c6e9d390bfc"
+    },
+    {
+      "name": "agent02-issue79-a27-focused-list-r6.json",
+      "bytes": 4466,
+      "sha256": "ee4f28d7bf131e6a05a46b30082ef086f78fcddccba94da399d79c6e9d390bfc"
+    },
+    {
+      "name": "agent02-issue79-a27-gate-manifest-fa2a556.json",
+      "bytes": 91835,
+      "sha256": "73970f0b7a3050377b41675bc54641de6425f04beea7284b6379a3cea92b85f4"
+    },
+    {
+      "name": "agent02-issue79-a29-registry-gate-message.txt",
+      "bytes": 3227,
+      "sha256": "db74d3a1306b3a3993cc509e51c55b177af3c78a5219c61f8e4355dae5bcb800"
+    },
+    {
+      "name": "agent02-issue79-ci-status.txt",
+      "bytes": 908,
+      "sha256": "2052ac097f104204ae040cc9c1cf9904b7a32154338298d630d18444214c2ed4"
+    },
+    {
+      "name": "agent02-issue79-environment.txt",
+      "bytes": 1108,
+      "sha256": "11e988dd6b2785c5ecbcc77206f443eea4bf0f96aec2d9347200ad959277da36"
+    },
+    {
+      "name": "agent02-issue79-foreign-gates-a11-rerun.txt",
+      "bytes": 3775,
+      "sha256": "4d5fc8a7a2635bb7344199eccb8d94dd6443c0a2cdec0bc12f28c145adaf016e"
+    },
+    {
+      "name": "agent02-issue79-foreign-gates-a21-rerun.txt",
+      "bytes": 22654,
+      "sha256": "98b26313b55df75431459ac105b25ae573c20b72fb53eaa2224d045afd9f9713"
+    },
+    {
+      "name": "agent02-issue79-foreign-gates-a27port.txt",
+      "bytes": 5805,
+      "sha256": "9a510e9984a5a5bf6bd9df10c76cd9d79e856f89080b5eb56181c41d4e9d87cc"
+    },
+    {
+      "name": "agent02-issue79-foreign-gates-p0.txt",
+      "bytes": 41540,
+      "sha256": "d4c6a72bf0a4369069de6133ec4b8450eff8b436eee562d014c5359871c72dc9"
+    },
+    {
+      "name": "agent02-issue79-foreign-gates-p1.txt",
+      "bytes": 58643,
+      "sha256": "eed89878758f5b80916c3d81c8fd9a6d545f8cd15da11443b65abee46b1e2622"
+    },
+    {
+      "name": "agent02-issue79-full-pin-forced-foreign-children.log",
+      "bytes": 59206,
+      "sha256": "8fbb89381eb3a5a2be55c689a714321fec71e15d33cd54ea51c2e8f6efab1786"
+    },
+    {
+      "name": "agent02-issue79-full-r6-forced-foreign-children.log",
+      "bytes": 62150,
+      "sha256": "d2c55256f9a5416d9728dcc9f73bb733f3902d11cac1930c12684408e328e43e"
+    },
+    {
+      "name": "agent02-issue79-full-r6-modeA.log",
+      "bytes": 3998,
+      "sha256": "95420616860ef016f9f82d0a95ef9e153d38568e532c47255f71a2efd22c0d98"
+    },
+    {
+      "name": "agent02-issue79-full-r6-modeB.log",
+      "bytes": 5244,
+      "sha256": "d72ee9910525c84091c219817b799c4f569c171facc3b0689db7e5287238228e"
+    },
+    {
+      "name": "agent02-issue79-full-r6-modeC.log",
+      "bytes": 3881,
+      "sha256": "4590cde8cb02f9ee55802ef18e9c7b26636895532dd60f3a19d0df8498038619"
+    },
+    {
+      "name": "agent02-issue79-junit-pin-forced-foreign-children.xml",
+      "bytes": 411661,
+      "sha256": "05ad62ad828ff37f190979eb7d81c24fc3ed3691165367d2c577c4bb8243e90e"
+    },
+    {
+      "name": "agent02-issue79-junit-r6-forced-foreign-children.xml",
+      "bytes": 417083,
+      "sha256": "05300b2f94f2bc547d551d5ce29948992e650e50b1a4c594bc34109ba7b9be44"
+    },
+    {
+      "name": "agent02-issue79-junit-r6-modeA.xml",
+      "bytes": 352608,
+      "sha256": "9fab0ceaf8742083c2f1a159fb388b9243d4d73850c7cef2b894f0e9c9ef6af9"
+    },
+    {
+      "name": "agent02-issue79-junit-r6-modeB.xml",
+      "bytes": 353943,
+      "sha256": "071ea52cfbc7b0aa144a92cbf6946d265d148fff2209daf323eedf95db9f22ce"
+    },
+    {
+      "name": "agent02-issue79-junit-r6-modeC.xml",
+      "bytes": 352608,
+      "sha256": "8fb42839a0c201938242d77c37b2624e26162f4735e18f83d499aec32622f67b"
+    },
+    {
+      "name": "agent02-issue79-junit-round5-focused-on-pin.xml",
+      "bytes": 6596,
+      "sha256": "9f66a796df97dbf9b24fbbabda4821d3b78b8e8f6e6708ec9944090e7d28a06a"
+    },
+    {
+      "name": "agent02-issue79-junit-summaries.json",
+      "bytes": 20903,
+      "sha256": "87490d6f940c089b3db8242b83d9aaa83ea395dfe0e085a7f4c26388db0b71c5"
+    },
+    {
+      "name": "agent02-issue79-lockwait-stress-r6-700-1.json",
+      "bytes": 13629,
+      "sha256": "44eab071bab4306dcea3f40a5715ff499dbcbadf9064871486064bd29cc56524"
+    },
+    {
+      "name": "agent02-issue79-lockwait-stress-r6-700-2.json",
+      "bytes": 10100,
+      "sha256": "96f81169ae23098b4b0c1ac7965b6afeeb98397762067aed1540db40144d1079"
+    },
+    {
+      "name": "agent02-issue79-mode-diff.txt",
+      "bytes": 7669,
+      "sha256": "63648603a20c8b68033ea1d5cbab2f91d4f6d15e3a231bff8341feb7988b4d0b"
+    },
+    {
+      "name": "agent02-issue79-reconcile-r6-modeA-gate-inventory.csv",
+      "bytes": 120942,
+      "sha256": "d20c87526eadf0ff1b67486a9fc87177de48893a99b6030b8fdf464fa96d135a"
+    },
+    {
+      "name": "agent02-issue79-reconcile-r6-modeA-manifest-rows.csv",
+      "bytes": 92818,
+      "sha256": "772e0c8d9ae2d0560e55b14d9167fdf3d2479b4383638f5cf19b7505e1695c1e"
+    },
+    {
+      "name": "agent02-issue79-reconcile-r6-modeA-proposed-manifest.json",
+      "bytes": 195233,
+      "sha256": "5aefde41d2fe402f01b7d886b6f41bf6c675afeca009380047b2886d5dbbadc9"
+    },
+    {
+      "name": "agent02-issue79-reconcile-r6-modeA-skip-xfail.txt",
+      "bytes": 2906,
+      "sha256": "7ba34a5276a390d13544e6f47e31f2d41fb22f40d698dd8f71c3bebc73a3e872"
+    },
+    {
+      "name": "agent02-issue79-run_full.sh",
+      "bytes": 1522,
+      "sha256": "fb9c7f192ea6711da674b06dbdd044cfeed047b1b498d5c89e7135da964ab835"
+    },
+    {
+      "name": "agent02-issue79-run_modes_bc.sh",
+      "bytes": 3659,
+      "sha256": "eb72917fb52de944ebbfe75b00c6311fd790f12b9efc603b2a902f90fa0acacf"
+    },
+    {
+      "name": "agent02-issue79-run_pin_finder.sh",
+      "bytes": 1958,
+      "sha256": "f102ad4f4f19b8945561aa4d18d055ac45d3e95899e999a97ad2ff2c84092606"
+    },
+    {
+      "name": "agent02-issue79-run_stress_finder.sh",
+      "bytes": 3406,
+      "sha256": "83fc1781999fda3abe218b20ae1164b116d6d88add9e90183f014100c004c8c2"
+    }
+  ]
+}

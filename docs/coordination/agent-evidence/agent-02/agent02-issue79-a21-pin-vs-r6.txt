@@ -1,0 +1,8 @@
+# Agent 2 evidence (Issue #79) - Agent 21 round-5 suite, failed node ids on the frozen baseline vs the working SHA
+# baseline source: Agent 21's own log docs/coordination/agent-evidence/agent-21/round5-2026-12-06/r5checks-frozen-5c505a41-final.log at b88cf4f3d988e2bef8b5bab664a679e44ed03b0f (39 failed, 68 passed, 1 skipped)
+# working SHA source: agent02-issue79-foreign-gates-a21-rerun.txt (40 failed, 67 passed, 1 skipped; AGENT21_REPO_TESTS pointed at an export of the owner's tests/)
+# failed on the baseline: 39; failed on the working SHA: 41; common: 39
+# failing only on the working SHA (2):
+    test_r5_agent21_probe_modules_are_inert_in_the_shared_suite
+    test_r5_tree_fingerprint_the_frozen_pin_was_really_imported
+# failing only on the baseline (0):

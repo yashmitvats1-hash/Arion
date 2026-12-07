@@ -1,0 +1,31 @@
+# Agent 2 evidence (Issue #79) - skip, xfail and empty-parameter handling on the working SHA
+# working SHA 81c013cc6d18ae88edec17097fba107dc55cf2d2; JUnit mode A-no-install-cwd-tree; tree /tmp/wt-r6
+# counts in this JUnit: 2814 nodes; PASSED=2811, SKIPPED=3
+
+## skip / xfail node ids in this run (exact)
+    SKIPPED  tests.smoke.test_live_provider::test_live_provider_full_path  :: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+    SKIPPED  tests.test_capabilities::test_escape_via_symlink_blocked  :: symlinks not supported on this platform
+    SKIPPED  tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]  :: got empty parameter set for (probe, finding, invariant)
+
+## xfail markers present in tests/ of the working SHA (source lines)
+    tests/test_false_success_end_to_end.py:157: return pytest.mark.xfail(
+    tests/test_issue18_audit_regressions.py:87: @pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
+
+## empty-parameter and unfixed-gate registries
+    tests/test_issue18_audit_regressions.py UNFIXED_GATES = [] -> test_issue18_desired_invariant has an EMPTY parameter set and is reported as one SKIPPED node test_issue18_desired_invariant[NOTSET]; the same function carries @pytest.mark.xfail(strict=True) (line 87), so the only strict-xfail marker of the tree sits on a test that never executes
+    tests/test_round21_outcome_truth.py *_UNFIXED_GATES = []
+    tests/test_round22_false_success_loop.py *_UNFIXED_GATES = []
+    tests/test_round3_coordination_gates.py *_UNFIXED_GATES = []
+
+## conditional skip sites in tests/ of the working SHA (not all triggered)
+    tests/smoke/test_live_provider.py:265: pytest.skip(
+    tests/test_canonical_outcome_contract.py:996: @pytest.mark.skipif(sys.platform == "win32", reason="hard-exit crash harness is POSIX-only")
+    tests/test_canonical_outcome_contract.py:1446: @pytest.mark.skipif(sys.platform == "win32", reason="hard-exit crash harness is POSIX-only")
+    tests/test_capabilities.py:53: pytest.skip("symlinks not supported on this platform")
+    tests/test_cleanup_isolation.py:259: pytest.skip("filesystem did not reuse the inode number on this run")
+    tests/test_false_success_end_to_end.py:806: @pytest.mark.skipif(sys.platform == "win32", reason="hard-exit crash harness is POSIX-only")
+    tests/test_git_metadata_containment.py:45: pytest.skip(f"symlinks not available: {exc}")
+    tests/test_issue18_audit_regressions.py:83: pytest.skip(result["skipped"])
+    tests/test_issue18_audit_regressions.py:92: pytest.skip(result["skipped"])
+    tests/test_path_component_substitution.py:37: pytest.skip(f"symlinks not available: {exc}")
+    tests/test_write_tempfile_safety.py:48: pytest.skip(f"symlinks not available: {exc}")

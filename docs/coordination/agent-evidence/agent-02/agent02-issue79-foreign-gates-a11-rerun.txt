@@ -1,0 +1,25 @@
+# Agent 2 evidence (Issue #79) - owner-lane suites executed against one exact working SHA
+# working tree=/tmp/wt-r6 sha=81c013cc6d18ae88edec17097fba107dc55cf2d2 (expected 81c013cc6d18ae88edec17097fba107dc55cf2d2)
+# frozen baseline for comparison=5c505a413de867d485a53ad8d66da5bd097cb9c2; nothing here is CI; no file of the working tree was changed
+# python=3.11.2 interpreter=/home/user/Arion/.venv/bin/python
+# pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>` (cwd = the working tree, or a throw-away directory for standalone suites)
+
+## A11  owner_commit=4ed538983b1536516cc8a15d05b5908d1440b01c committed=2026-12-06T10:26:41+00:00
+    lane: P0 retry/declaration audit (Agent 11 round 5, PR #56)
+    owner commit subject: docs(coordination): record Agent 11 Round 5 Phase A publication SHA & links (Issue #78)
+    copied docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py -> docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py
+### whole path docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py: exit=1 elapsed=0.8s :: 2 failed, 8 passed in 0.58s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-dh9898ra/A11-whole.xml docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py
+    outcome counts: FAILED=2, PASSED=8
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_01_control_shipped_catalog_provenance_and_resource_exclusion
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_02b_control_explicit_retry_false_blocks_verification_retry
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_02a_defect_omitted_retry_safe_retries_on_verification_failure
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_03b_control_explicit_retry_false_max_attempts_1_fences_goal
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_03a_defect_omitted_retry_safe_max_attempts_1_skips_recovery_and_replans
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_04b_control_explicit_mutating_is_classified_mutating
+    FAILED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_04a_defect_omitted_side_effects_treated_as_non_mutating_read_only  :: AssertionError: omitted side_effects silently resolved to 'read_only', bypassing is_mutating() containment, mutation locks, and V-AUTH-3 verification authority
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_05b_control_fingerprint_binds_risk_and_side_effects
+    FAILED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_05a_defect_fingerprint_and_to_dict_drop_idempotent_reversible_and_provenance  :: AssertionError: assert False
+    PASSED       docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit::test_a11_r5_06_control_adr064_idempotent_mutation_and_r3_g06_registration
+### worktree after cleanup: CLEAN
+

@@ -1,0 +1,42 @@
+# Agent 2 evidence (Issue #79) - full assertion message of Agent 29's registry gate on the working SHA
+# working tree /tmp/wt-r6 at 81c013cc6d18ae88edec17097fba107dc55cf2d2; owner files from bec39592bda67c0ffe0ccdee8216439d09c2ddc0 copied in, run, removed
+# command: cd /tmp/wt-r6 && PYTHONPATH=/tmp/wt-r6 python -m pytest -q -o addopts= -p no:cacheprovider tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_every_subprocess_gate_is_registered ___________________
+
+    def test_every_subprocess_gate_is_registered():
+        """Inventory gate: a new subprocess test must be reviewed by Agent 29.
+    
+        The register is published in the round-2 report. A new file that spawns
+        Python and is not listed fails here, so the class cannot grow unreviewed.
+        """
+        reviewed = {
+            "test_belief_invariant.py", "test_capacity_planning_cross_process.py",
+            "test_ceiling_cross_process.py", "test_cli_scheduler_watch.py",
+            "test_goal_transition_invariant.py", "test_learning_restart.py",
+            "test_lock_fairness_subprocess.py", "test_lock_waiting_subprocess.py",
+            "test_multi_process_scheduler.py", "test_plan_hardening.py",
+            "test_plan_invariant.py", "test_prune_restart.py",
+            "test_reservation_cross_process.py", "test_reservation_observability.py",
+            "test_reservation_restart.py", "test_scheduler_restart.py",
+            "test_strategy_outcome_crossprocess.py", "test_telemetry_restart.py",
+            "test_weighted_cross_process.py",
+            "test_harness_integrity.py", "test_subprocess_gate_integrity.py",
+        }
+        seen = {
+            path.name for path in _test_files()
+            if re.search(r"subprocess\.(run|Popen|call|check_output)",
+                         path.read_text(encoding="utf-8"))
+        }
+        unreviewed = sorted(seen - reviewed)
+>       assert not unreviewed, f"unreviewed subprocess gates: {unreviewed}"
+E       AssertionError: unreviewed subprocess gates: ['test_canonical_outcome_contract.py', 'test_f10_child_import_attestation.py', 'test_f10_crash_recovery_verification.py', 'test_false_success_end_to_end.py', 'test_git_meta_robustness.py', 'test_mutation_crash_integrity.py', 'test_pin_harness_integrity.py', 'test_round21_outcome_truth.py', 'test_round22_false_success_loop.py', 'test_round3_coordination_gates.py', 'test_round3_release_gates.py', 'test_round5_retry_declaration_gates.py']
+E       assert not ['test_canonical_outcome_contract.py', 'test_f10_child_import_attestation.py', 'test_f10_crash_recovery_verification.py', 'test_false_success_end_to_end.py', 'test_git_meta_robustness.py', 'test_mutation_crash_integrity.py', ...]
+
+tests/harness/test_subprocess_gate_integrity.py:115: AssertionError
+=========================== short test summary info ============================
+FAILED tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered
+1 failed in 0.08s
+# exit=1
+# worktree_status_entries_after=0

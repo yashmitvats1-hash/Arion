@@ -1,0 +1,55 @@
+# Agent 2 evidence (Issue #79) - per-node differences between runs; no counts are pooled across SHAs or modes
+# node sets: modeA=2814 modeB=2814 modeC=2814 r6-finder=2814 pin-finder=2797
+# modeA == modeB == modeC as node sets: True
+# r6-finder node set == modeA node set: True
+# pin-finder nodes absent from modeA (expected: the 17 round-5 nodes): 0
+# modeA nodes absent from pin-finder (expected: the same 17): 17
+
+## nodes added by 958511d/81c013c relative to the frozen baseline (file :: count)
+    tests.test_round5_retry_declaration_gates: 17
+
+## mode B vs mode A (same SHA, editable install of the same tree)
+    PASSED   -> FAILED   tests.test_f10_child_import_attestation::test_f10_standalone_script_that_cannot_import_fails_loudly  :: assert 'reproduced' not in '{"after_cra... "failed"}\n'
+
+## mode C vs mode A (same SHA, foreign editable install of main, run from the tree)
+
+## forced foreign children on 81c013c vs mode A
+    PASSED   -> FAILED   tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point  :: RuntimeError: crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/
+    PASSED   -> FAILED   tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe  :: assert '/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0/foreign' in 'crash child imported another tree: {"child_returncode": 1, "child_stdout": ""
+    PASSED   -> FAILED   tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point  :: IndexError: list index out of range
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit  :: AssertionError: hard exit: child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once  :: AssertionError: mode 'record_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]  :: AssertionError: mode 'cap_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]  :: AssertionError: mode 'cap_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences  :: AssertionError: mode 'settle1_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row  :: AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless  :: AssertionError: mode 'settle2_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning  :: AssertionError: mode 'settle1_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt  :: AssertionError: mode 'settle2_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+    PASSED   -> FAILED   tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking  :: subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\nimport os, sys\nsys.path.insert(0, \'/tmp/wt-r6\')\nfrom pathlib import Path\nf
+    PASSED   -> FAILED   tests.test_git_meta_robustness::test_append_to_fifo_never_blocks  :: subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nsys.path.insert(0, \'/tmp/wt-r6\')\nfrom pathlib import Path\nfrom 
+    PASSED   -> FAILED   tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F10-crash-append]  :: Failed: F10: probe did not execute to completion: RuntimeError: crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "
+    PASSED   -> FAILED   tests.test_round5_retry_declaration_gates::test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed  :: AssertionError: undeclared mutation crash: child imported a foreign tree /tmp/f79/main-export/arion/__init__.py (expected /tmp/wt-r6/arion/__init__.py)
+    PASSED   -> FAILED   tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once  :: AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>
+
+## forced foreign children: 81c013c vs the frozen baseline (same finder, same .pth delivery, same foreign tree)
+    failing on both: 19; failing only on 81c013c: 0; failing only on 5c505a4: 0
+    both     tests.smoke.test_live_provider::test_live_provider_full_path
+    both     tests.test_capabilities::test_escape_via_symlink_blocked
+    both     tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+    both     tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe
+    both     tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point
+    both     tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit
+    both     tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once
+    both     tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+    both     tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+    both     tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences
+    both     tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+    both     tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+    both     tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+    both     tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt
+    both     tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking
+    both     tests.test_git_meta_robustness::test_append_to_fifo_never_blocks
+    both     tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]
+    both     tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F10-crash-append]
+    both     tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once

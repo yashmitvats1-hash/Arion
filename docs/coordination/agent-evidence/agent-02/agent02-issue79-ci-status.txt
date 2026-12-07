@@ -1,0 +1,33 @@
+# Agent 2 evidence (Issue #79) - CI status, collected 2026-12-07T08:35:21Z
+# all values are GitHub API responses; nothing here is a local test result
+
+## commit 81c013cc6d18ae88edec17097fba107dc55cf2d2
+check_runs_total_count: 0
+status: pending statuses= 0
+
+## commit 5c505a413de867d485a53ad8d66da5bd097cb9c2
+check_runs_total_count: 0
+status: pending statuses= 0
+
+## commit 958511d37117dbfac5761b2165d9e03073e31ac6
+check_runs_total_count: 0
+status: pending statuses= 0
+
+## commit 77dad38ed05e4992a471f86c205a626e96ab81a0
+check_runs_total_count: 0
+status: pending statuses= 0
+
+## repository workflows
+0
+## workflow runs (all)
+[]
+
+## .github on refs
+origin/main: 0
+origin/candidate/reliability-2026-12-05: 0
+origin/arena/59278080-arion: 0
+origin/arena/d5a28be7-arion: 0
+origin/arena/851b650e-arion: 0
+origin/coordination/30-agent-work-orders-2026-12-05: 0
+## any .github/workflows file on any remote head
+(end)

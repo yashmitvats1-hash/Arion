@@ -1,0 +1,14 @@
+# Agent 2 evidence (Issue #79) - environment of the measurements, collected 2026-12-07T08:55:03Z
+python: Python 3.11.2 (/home/user/Arion/.venv/bin/python)
+pytest: pytest 9.2.0
+platform: Linux 6.1.158+ x86_64
+nproc: 2
+git: git version 2.39.5
+session repo: /home/user/Arion branch=arena/01f52669-arion head=27d2a7d6d1ed24504a1c432a26783bbf9625640d status_entries=38
+worktree /tmp/wt-r6: 81c013cc6d18ae88edec17097fba107dc55cf2d2 status_entries=0 tree=7dc780ff344c1b40318f86c61d918f8e6d6ea818 arion=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0 tests=c30187e6a89daa30387f33fcf58b60ad53a8e13f
+worktree /tmp/wt-pin: 5c505a413de867d485a53ad8d66da5bd097cb9c2 status_entries=0 tree=5410763bd0b46dab426bc28cceed0862cefd1d25
+arion importable from the session venv without PYTHONPATH: ModuleNotFoundError: No module named 'arion'
+mode B venv: /tmp/f79/venv-edit (/tmp/f79/r6-export/arion/__init__.py)
+mode C venv: /tmp/f79/venv-foreign (/tmp/f79/main-export/arion/__init__.py)
+finder venv: /tmp/f79/venv-finder (9.2.0)
+nothing in this list is GitHub Actions; check-runs and workflow runs are in agent02-issue79-ci-status.txt

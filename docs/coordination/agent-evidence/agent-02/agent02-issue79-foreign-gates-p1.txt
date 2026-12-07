@@ -1,0 +1,335 @@
+# Agent 2 evidence (Issue #79) - owner-lane suites executed against one exact working SHA
+# working tree=/tmp/wt-r6 sha=81c013cc6d18ae88edec17097fba107dc55cf2d2 (expected 81c013cc6d18ae88edec17097fba107dc55cf2d2)
+# frozen baseline for comparison=5c505a413de867d485a53ad8d66da5bd097cb9c2; nothing here is CI; no file of the working tree was changed
+# python=3.11.2 interpreter=/home/user/Arion/.venv/bin/python
+# pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>` (cwd = the working tree, or a throw-away directory for standalone suites)
+
+## A11  owner_commit=4ed538983b1536516cc8a15d05b5908d1440b01c committed=2026-12-06T10:26:41+00:00
+    lane: P0 retry/declaration audit (Agent 11 round 5, PR #56)
+    owner commit subject: docs(coordination): record Agent 11 Round 5 Phase A publication SHA & links (Issue #78)
+    copied docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py -> docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py
+### whole path docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py: exit=2 elapsed=0.2s :: 1 error in 0.07s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A11-whole.xml docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py
+    outcome counts: ERROR=1
+    ERROR        ::docs.coordination.agent-evidence.agent-11.round5-2026-12-06.test_agent11_round5_retry_declaration_audit  :: collection failure
+### worktree after cleanup: CLEAN
+
+## A21  owner_commit=b88cf4f3d988e2bef8b5bab664a679e44ed03b0f committed=2026-12-06T10:44:11+00:00
+    lane: P1 persisted terminal states and repeated calls (Agent 21 round 5, PR #44)
+    owner commit subject: Agent 21 round 5: reword the registry's placeholder note so no literal placeholder token remains in the evidence of record
+    copied docs/coordination/agent-evidence/agent-21/round5-2026-12-06/r5-candidate-checks-108.py -> r5-candidate-checks.py
+    copied docs/coordination/agent-evidence/agent-21/round4-2026-12-05/terminal-state-probe-64.py -> terminal-state-probe-64.py
+    copied docs/coordination/agent-evidence/agent-21/round4-2026-12-05/r4-candidate-checks-36.py -> r4-candidate-checks-36.py
+### standalone pytest (cwd=/tmp/a02-f79-4r5_u0xz/a21): exit=1 elapsed=12.6s :: 41 failed, 66 passed, 1 skipped in 12.36s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A21-standalone.xml -rxs r5-candidate-checks.py
+    outcome counts: FAILED=41, PASSED=66, SKIPPED=1
+    FAILED       r5-candidate-checks::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported  :: AssertionError: the imported arion/ subtree is NOT byte-identical to the frozen pin 5c505a413d: inventory md5 8e602d3a5b3dcfbb4041c7cca1d559cc != a5c8328f5b6b90ef678eb0b46266edb9. Counts from this run must not be reported against that SHA.
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[failure]  :: AssertionError: failure: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[denial]  :: AssertionError: denial: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[unverifiable]  :: AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[skip]  :: AssertionError: skip: after ONE run_goal over required work that can never succeed (step_statuses=['skipped']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[failure]  :: AssertionError: failure: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[denial]  :: AssertionError: denial: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[unverifiable]  :: AssertionError: unverifiable: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    PASSED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[skip]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[success]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[failure]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[skip]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[denial]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[failure]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[denial]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[skip]
+    FAILED       r5-candidate-checks::test_r5_denial_blocks_the_goal_on_the_observing_call  :: AssertionError: denial: after the invocation that observed the refusal the goal carries no blocker at all (state 'active', task 'failed', steps ['failed']): an operator reading the goal row cannot tell that authorization was refused
+    FAILED       r5-candidate-checks::test_r5_denial_blocker_eventually_appears_and_then_stays  :: AssertionError: denial: no invocation in 3 restart-separated calls ever recorded a denial-cued goal blocker (blockers per call: [[], [], []], goal states ['active', 'active', 'active']). The refusal is durable only in episode provenance, so the goal row never tells an operator why work stopped.
+    FAILED       r5-candidate-checks::test_r5_skip_blocks_the_goal_on_the_observing_call  :: AssertionError: skip: after the invocation that observed unexecuted required work the goal is 'active' with NO blocker (task 'failed', steps ['skipped']): the durable record does not yet say that required work was not executed
+    PASSED       r5-candidate-checks::test_r5_skip_converges_to_a_durable_blocker_and_stays
+    PASSED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[success]
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[failure]  :: AssertionError: failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[skip]  :: AssertionError: skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[denial]  :: AssertionError: denial: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[unverifiable]  :: AssertionError: unverifiable: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_failure]  :: AssertionError: optional_failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_skip]  :: AssertionError: optional_skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[success]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[failure]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[skip]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[denial]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[success]
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[failure]  :: AssertionError: failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[skip]  :: AssertionError: skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[denial]  :: AssertionError: denial: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[unverifiable]  :: AssertionError: unverifiable: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_failure]  :: AssertionError: optional_failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_skip]  :: AssertionError: optional_skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[success]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[failure]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[skip]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[denial]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[failure]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[denial]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[unverifiable]
+    FAILED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[skip]  :: AssertionError: skip: invocation 1 recorded a DIFFERENT durable terminal state depending on the entry path - pre-planned task {'task_status': 'failed', 'step_statuses': ['skipped'], 'goal_status': 'active', 'goal_blockers': []} vs plain run_goal {'task_status': 'failed', 'step_statuses': ['skipped']
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[failure]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[denial]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[skip]
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[failure]  :: AssertionError: failure: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[denial]  :: AssertionError: denial: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[unverifiable]  :: AssertionError: unverifiable: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[skip]  :: AssertionError: skip: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_failure]  :: AssertionError: required_false/optional_failure: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'failed']: verified required success was erased by an optional step's outcome
+    FAILED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_skip]  :: AssertionError: required_false/optional_skip: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'skipped']: verified required success was erased by an optional step's outcome
+    PASSED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_failure]
+    PASSED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_skip]
+    FAILED       r5-candidate-checks::test_r5_required_predicates_agree_for_one_plan[required_false]  :: AssertionError: required_false: the required-set predicates disagree for ONE persisted task: {'arion.state.models.task_required_steps': [0, 1], 'arion.state.outcomes.step_is_required': [0]}. The engine completes tasks with one set and the outcome evaluator reasons with the other.
+    PASSED       r5-candidate-checks::test_r5_required_predicates_agree_for_one_plan[optional_true]
+    PASSED       r5-candidate-checks::test_r5_persisted_flags_match_the_declaration[required_false]
+    PASSED       r5-candidate-checks::test_r5_persisted_flags_match_the_declaration[optional_true]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_is_never_reported_completed[required_false]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_is_never_reported_completed[optional_true]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_preserves_its_planned_steps[required_false]
+    FAILED       r5-candidate-checks::test_r5_all_optional_plan_preserves_its_planned_steps[optional_true]  :: AssertionError: optional_true: the all-optional plan had 2 steps but the persisted task row carries 0 ([]) with status 'failed': the refusal destroyed the plan it refused, so the record cannot show what was declined
+    PASSED       r5-candidate-checks::test_r5_required_unverified_with_optional_success_still_fails[required_false]
+    PASSED       r5-candidate-checks::test_r5_required_unverified_with_optional_success_still_fails[optional_true]
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[false]  :: AssertionError: PlanStep.from_dict(optional='false') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[no]  :: AssertionError: PlanStep.from_dict(optional='no') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[0]  :: AssertionError: PlanStep.from_dict(optional='0') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[1]  :: AssertionError: PlanStep.from_dict(optional='1') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[yes]  :: AssertionError: PlanStep.from_dict(optional='yes') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    PASSED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[]
+    PASSED       r5-candidate-checks::test_r5_legacy_step_without_optionality_flags_rehydrates_as_required
+    SKIPPED      r5-candidate-checks::test_r5_conflicting_optionality_record_is_inconclusive  :: INCONCLUSIVE by ownership: `required=True` + `optional=True` resolves to OPTIONAL on this tree (step_is_required=False, predicates={'arion.state.models.task_required_steps': [], 'arion.state.outcomes.step_is_required': [], 'arion.state.outcomes.evaluate_completion.required': []}). Issue #78 §2 (Fres
+    PASSED       r5-candidate-checks::test_r5_optionality_survives_a_persistence_round_trip[required_false]
+    PASSED       r5-candidate-checks::test_r5_optionality_survives_a_persistence_round_trip[optional_true]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[success]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[failure]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[skip]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[denial]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[failure]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[denial]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[skip]
+    PASSED       r5-candidate-checks::test_r5_pending_approval_never_executes_the_step
+    PASSED       r5-candidate-checks::test_r5_cancellation_is_terminal_and_stable_across_restarts
+    FAILED       r5-candidate-checks::test_r5_cancelled_goal_leaves_no_live_pending_approval  :: AssertionError: the goal is cancelled but 1 approval request(s) are still PENDING and expire_stale_approvals() settled none of them (returned []): an operator can still approve work for a goal that no longer exists
+    FAILED       r5-candidate-checks::test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval  :: AssertionError: arion.bootstrap.build_engine produced an engine with approval_ttl_seconds=None; build_engine does not even accept that parameter (exposes_ttl=False) although the engine constructor does (exposes_ttl=True). With ttl=None, expire_stale_approvals() returns [] and no PENDING approval eve
+    PASSED       r5-candidate-checks::test_r5_approval_expiry_works_when_a_ttl_is_configured
+    PASSED       r5-candidate-checks::test_r5_a_terminal_goal_closure_is_distinguishable_from_an_operator_denial
+    FAILED       r5-candidate-checks::test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness  :: AssertionError: tests/conftest.py's `sandbox` fixture pre-creates ['escape.txt'] and tests/test_capabilities.py::test_escape_via_symlink_blocked creates the same name, so its `symlink_to` raises FileExistsError (an OSError) and the handler at tests/test_capabilities.py:53 reports ['symlinks not supp
+    PASSED       r5-candidate-checks::test_r5_symlink_containment_positive_control_with_a_fresh_target_name
+    PASSED       r5-candidate-checks::test_r5_issue18_gate_coverage_is_complete_when_the_strict_xfail_list_is_empty
+    PASSED       r5-candidate-checks::test_r5_child_import_attestation_is_wired_into_the_crash_probe
+    FAILED       r5-candidate-checks::test_r5_agent21_probe_modules_are_inert_in_the_shared_suite  :: AssertionError: test_agent21_30_terminal_state_proposal.py is missing from the Agent 21 namespace /home/user/Arion/tests
+    artifact kept: /tmp/f79/artifacts/foreign-gates-p1-A21-r5-dump.json
+
+## F04  owner_commit=ad36995b9d7747b980bdfd1e2357f4730e54e907 committed=2026-12-06T09:59:39+00:00
+    lane: P1 required/optional declaration and outcome matrix (Fresh-04, PR #70)
+    owner commit subject: Fresh-04 Round 5 Phase A: confirm required/optional + cross-store findings on frozen SHA 5c505a4 and specify acceptance criteria (Issue #78)
+    copied docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py -> fresh04_consistency_matrix.py
+### whole path fresh04_consistency_matrix.py: exit=1 elapsed=3.0s :: 9 failed, 25 passed in 2.81s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/F04-whole.xml fresh04_consistency_matrix.py
+    outcome counts: FAILED=9, PASSED=25
+    PASSED       fresh04_consistency_matrix::test_f04_00_source_attestation
+    PASSED       fresh04_consistency_matrix::test_f04_decl_surface[D1-required-true]
+    PASSED       fresh04_consistency_matrix::test_f04_decl_surface[D2-required-false]
+    PASSED       fresh04_consistency_matrix::test_f04_decl_surface[D3-optional-true]
+    PASSED       fresh04_consistency_matrix::test_f04_decl_surface[D4-both-agree-optional]
+    PASSED       fresh04_consistency_matrix::test_f04_decl_surface[D5-conflict]
+    FAILED       fresh04_consistency_matrix::test_f04_decl_surface[D7-required-str]  :: Failed: E4 strict-reject violated: {'required': 'true'} coerced to required=True (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+    FAILED       fresh04_consistency_matrix::test_f04_decl_surface[D8-required-int]  :: Failed: E4 strict-reject violated: {'required': 1} coerced to required=True (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+    FAILED       fresh04_consistency_matrix::test_f04_decl_surface[D9-optional-str]  :: Failed: E4 strict-reject violated: {'optional': 'false'} coerced to required=False (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+    FAILED       fresh04_consistency_matrix::test_f04_decl_surface[D10-optional-int]  :: Failed: E4 strict-reject violated: {'optional': 1} coerced to required=False (boundaries: {'constructor': 'accepted', 'from_dict': 'accepted'})
+    PASSED       fresh04_consistency_matrix::test_f04_decl_legacy_absent_is_required
+    PASSED       fresh04_consistency_matrix::test_f04_decl_roundtrip
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C01-required-success]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C02-required-execfail]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C03-required-verifyfail]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C04-required-denial]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C05-required-approval-pending]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C06-required-skip]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C07-optional-success]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C08-optional-execfail]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C09-optional-verifyfail]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C10-optional-skip]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C11-optional-denial]
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C12-optional-approval]
+    FAILED       fresh04_consistency_matrix::test_f04_outcome_case[C13-all-optional]  :: AssertionError: C13-all-optional failed checks: [('I4b-planned-steps-preserved', False, 'planned 2 steps, task row has 0: []')]
+    FAILED       fresh04_consistency_matrix::test_f04_outcome_case[C14-alt-spelling-required-false]  :: AssertionError: C14-alt-spelling-required-false failed checks: [('I1-task-completed-iff-required-succeeded', False, 'task=failed required_not_succeeded=[]'), ('E2-optional-failure-preserves-required-success', False, 'task=failed step1=failed'), ('I9-episode-lists-match-contract', False, 'episode lis
+    PASSED       fresh04_consistency_matrix::test_f04_outcome_case[C15-conflict-failure]
+    FAILED       fresh04_consistency_matrix::test_f04_outcome_case[C16-malformed-optional-endtoend]  :: AssertionError: C16-malformed-optional-endtoend failed checks: [('I1-task-completed-iff-required-succeeded', False, 'task=completed required_not_succeeded=[1]'), ('E4-malformed-never-demotes', False, "task=completed although the author wrote optional='false' (= required) on a failed step"), ('I9-epi
+    FAILED       fresh04_consistency_matrix::test_f04_M2_run_goal_bounded_repetition  :: AssertionError: M2: [('E5-no-failed-task-minting-growth', False, 'failed task counts across 3 run_goal calls: [1, 2, 3]'), ('E5-durable-nonsuccess', False, "goal statuses across calls: ['active', 'active', 'active']")]
+    PASSED       fresh04_consistency_matrix::test_f04_M3_run_goal_success_repeat_idempotent
+    PASSED       fresh04_consistency_matrix::test_f04_M4_terminal_task_no_resurrection
+    PASSED       fresh04_consistency_matrix::test_f04_M5_restart_separated_awaiting
+    PASSED       fresh04_consistency_matrix::test_f04_M6_run_task_run_goal_agreement
+    FAILED       fresh04_consistency_matrix::test_f04_M7_restart_separated_repetition  :: AssertionError: M7: [('E5-restart-no-new-failed-tasks', False, 'failed task counts across restart: 1 -> 2'), ('E5-durable-nonsuccess-after-restart', False, 'goal status after restart: active')]
+### worktree after cleanup: CLEAN
+
+## F12  owner_commit=c7ab16d08ccaeef968ca2bc0b5ebe65812567904 committed=2026-12-06T09:57:29+00:00
+    lane: P1 operator state and approval lifecycle (Fresh-12, PR #67)
+    owner commit subject: Fresh-12 Round 5: approval-API operator surface + remediation acceptance criteria (Issue #78, report-only)
+    copied tests/independent/fresh-12/test_operator_state_approval_api.py -> tests/independent/fresh-12/test_operator_state_approval_api.py
+    copied tests/independent/fresh-12/test_operator_state_visibility.py -> tests/independent/fresh-12/test_operator_state_visibility.py
+### whole path tests/independent/fresh-12: exit=1 elapsed=7.8s :: 8 failed, 6 passed in 7.49s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/F12-whole.xml tests/independent/fresh-12
+    outcome counts: FAILED=8, PASSED=6
+    PASSED       tests.independent.fresh-12.test_operator_state_approval_api::test_api_pending_approval_is_discoverable
+    PASSED       tests.independent.fresh-12.test_operator_state_approval_api::test_api_show_carries_decision_actor_that_cli_list_omits
+    FAILED       tests.independent.fresh-12.test_operator_state_approval_api::test_api_does_not_present_orphaned_pending_approval  :: AssertionError: the API reports a `pending` approval for a CANCELLED goal with no terminal-goal marker in the payload; an operator UI must either be told the row is orphaned or not offered the row at all. row={'approval_id': 'approval_8b4c65347839', 'status': 'pending', 'goal_id': 'goal_5c42f6c6cf3c
+    FAILED       tests.independent.fresh-12.test_operator_state_approval_api::test_api_rejected_resolution_does_not_mutate_the_record  :: AssertionError: a rejected resolution (HTTP 400, 'cannot revive a terminal goal') nonetheless mutated the row to 'denied' (decision_actor='system:terminal_goal'); the response body does not say the row was closed, so a client sees failure plus silent state change
+    PASSED       tests.independent.fresh-12.test_operator_state_visibility::test_completed_goal_is_reported_consistently
+    PASSED       tests.independent.fresh-12.test_operator_state_visibility::test_awaiting_approval_is_distinguishable
+    PASSED       tests.independent.fresh-12.test_operator_state_visibility::test_cancelled_goal_cannot_be_revived_by_a_later_approval
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_denied_goal_is_not_reported_active  :: AssertionError: a goal whose only task was DENIED by policy reports status=active with zero blockers; operator cannot tell it needs authorization. row=['goal_a4a7d708aa40', 'active', 'v1', 'strategy=direct', "'fetch", 'http://example.com', 'and', 'report', 'the', "status'"]
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_goal_show_progress_matches_live_progress  :: AssertionError: `goals show` renders the persisted progress snapshot (tasks: 0, next_action: continue) while a task exists and has failed; the shown evidence contradicts `arion goals progress` for the same goal
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_cancelled_goal_exposes_no_actionable_approval  :: AssertionError: after `goals cancel`, the task still reads AWAITING_APPROVAL with an 'approvals approve' instruction while the approval is still pending; that instruction always fails ('cannot revive a terminal goal')
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_terminal_goal_closure_is_distinguishable_from_operator_denial  :: AssertionError: `approvals list` prints a bare 'denied' for an approval the SYSTEM auto-closed (decided_by=system:terminal_goal, visible only via `approvals show`); an operator auditing the queue cannot tell a system closure from their own denial. list='approval_970ac1d5e3c4  denied    filesystem.wr
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_cli_engine_can_expire_stale_approvals  :: AssertionError: the default engine has approval_ttl_seconds=None: ADR-019 expiry is reachable only from demos/tests, never from the CLI an operator uses
+    FAILED       tests.independent.fresh-12.test_operator_state_visibility::test_task_list_distinguishes_failure_modes  :: AssertionError: a policy-denied task and an in-doubt mutation task are indistinguishable in `arion tasks` ('task_fbbaecf3ffb0  failed     fetch http://example.com and report the status' vs 'task_dbe9a167ce05  failed     write notes'): only the shared `failed` token is visible
+    PASSED       tests.independent.fresh-12.test_operator_state_visibility::test_in_doubt_recovery_is_visible_to_the_operator
+### worktree after cleanup: CLEAN
+
+## F08  owner_commit=710b38a806d58f2f7ae81fd0aca5c656ad0066d8 committed=2026-12-06T10:04:56+00:00
+    lane: P1 memory provenance (Fresh-08, PR #71)
+    owner commit subject: docs(fresh-08): record Round 5 suite SHA a8daba32 on PR #71
+    copied docs/coordination/agent-evidence/fresh-agent-08/test_fresh08_memory_integrity_validation.py -> docs/coordination/agent-evidence/fresh-agent-08/test_fresh08_memory_integrity_validation.py
+### whole path docs/coordination/agent-evidence/fresh-agent-08/test_fresh08_memory_integrity_validation.py: exit=1 elapsed=2.1s :: 18 failed, 5 passed in 1.92s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/F08-whole.xml docs/coordination/agent-evidence/fresh-agent-08/test_fresh08_memory_integrity_validation.py
+    outcome counts: FAILED=18, PASSED=5
+    PASSED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart
+    PASSED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_ctrl02_later_real_failure_reinstates_avoid_over_older_success_across_restart
+    PASSED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_ctrl03_model_output_as_hypothesis_never_grants_execution_authority
+    PASSED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_ctrl04_model_reflector_rejects_authority_bearing_fields_and_falls_back
+    PASSED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_ctrl05_supported_provenance_belief_survives_write_read_and_strategy
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem01_six_prior_failures_do_not_evict_newer_verified_success_under_default_budget  :: AssertionError: 6 older failures evicted newer verified success and resurrected stale avoid: [MemoryGuidance(guidance_id='guide_ff372b4132dc', category='avoid', capability='filesystem.read', action='read', resource='manifest.json', strategy='alternative_action', reason='prior failure (execution): fi
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem02_small_retrieval_window_across_restart_preserves_verified_correction  :: AssertionError: tight retrieval window (max_episodes=2) resurrected stale avoid('runbook.md'): [MemoryGuidance(guidance_id='guide_543667acf693', category='avoid', capability='filesystem.read', action='read', resource='runbook.md', strategy='alternative_action', reason="prior failure (execution): not
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem03_unrelated_resource_successes_do_not_crowd_out_per_subject_verified_correction  :: AssertionError: unrelated 'other.md' episodes crowded out newer verified 'README.md' win and resurrected avoid: [MemoryGuidance(guidance_id='guide_505804ebc6bc', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason='prior failure 
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem04_write_boundary_rejects_polarity_beliefs_with_empty_provenance  :: Failed: DID NOT RAISE ValueError
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem05_write_boundary_rejects_fabricated_or_contradictory_episode_provenance  :: AssertionError: write boundary admitted unsupported belief belief_ghost_ep ("filesystem.read/read on 'ghost.txt' is achievable") into active beliefs
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem06_revalidation_exception_fails_closed_never_admits_unverified_beliefs  :: AssertionError: CognitiveState.snapshot() failed OPEN on revalidation exception and admitted unsupported beliefs: ["filesystem.read/read on 'README.md' is achievable"]
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem07_strategy_selector_rule2_ignores_superseded_negative_beliefs  :: AssertionError: StrategySelector Rule 2 trusted a durably superseded negative belief (belief_retired_neg) -> {'strategy_id': 'strat_0ba75afe05a9', 'name': 'defer_retry', 'description': 'beliefs indicate the goal is currently blocked; defer and retry later', 'constraints': {'blocking_belief': 'belief
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem08_strategy_selector_rule4_ignores_superseded_achievable_beliefs  :: AssertionError: StrategySelector Rule 4 trusted a durably superseded optimistic belief (belief_retired_pos) -> {'strategy_id': 'strat_f7b43a45ded0', 'name': 'capability_verified', 'description': 'a prior belief confirms the approach is achievable', 'constraints': {}, 'provenance': {'belief_ids': ['b
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem09_hallucinated_model_reflection_on_failed_episode_never_becomes_achievable_belief  :: AssertionError: hallucinated model reflection on FAILED episode became durable achievable belief(s): ["Goal 'read missing_secret.txt' is achievable with the current capability set."]
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem10_model_reflection_success_claim_on_failed_episode_rejected_or_downgraded_in_memory_store  :: AssertionError: failed episode stored false model reflection success claim verbatim: 'All planned steps succeeded and passed verification. Goal read secret.txt is achievable with current capabilities.'
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem11_cross_batch_verified_success_retires_stale_goal_level_failure_belief  :: AssertionError: stale goal-level failure belief survived newer verified success across restart: ["Goal 'inspect engineering handbook' failed and may need a different plan, capability, or authorization."]
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem12_episode_verification_retains_correlated_audit_event_ids  :: AssertionError: episode.verification lost correlated audit event_ids provenance: {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': True, 'outcomes': {'0': 'succeeded'}, 'policies': {'0': 'schema_
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem13_pruning_source_episodes_leaves_no_dangling_active_belief_provenance  :: AssertionError: pruning source episodes left active belief(s) in SQLiteCognitiveStore with dangling episode_ids: [('belief_62963b11c158', "Goal 'inspect a.txt' is achievable with the current capability set.", {'episode_ids': ['ep_54b0eb34be36'], 'reflection_ids': ['refl_d505cedb908c'], 'guidance_ids
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelated_goal  :: AssertionError: stop-word token overlap ('on') caused belief about 'alpha.txt' to hijack unrelated goal on 'beta.txt' -> {'strategy_id': 'strat_d32c51ab0c49', 'name': 'defer_retry', 'description': 'beliefs indicate the goal is currently blocked; defer and retry later', 'constraints': {'blocking_beli
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem15_cross_batch_persist_belief_supersedes_opposite_subject_polarity_across_restart  :: AssertionError: persist_belief left contradictory active subject beliefs across restart: neg=["filesystem.read/read on 'ledger.txt' is not permitted by current policy"] pos=["filesystem.read/read on 'ledger.txt' is achievable"]
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem16_corrupt_json_episode_row_quarantined_without_wiping_healthy_provenance  :: json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance  :: ValueError: unknown episode outcome 'teleported' (allowed: ('completed', 'failed', 'denied', 'recovered'))
+    FAILED       docs.coordination.agent-evidence.fresh-agent-08.test_fresh08_memory_integrity_validation::test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy  :: AssertionError: unbacked procedural polarity belief bypassed revalidate_beliefs (deriver.py:194,239) and hijacked StrategySelector Rule 2 (strategy.py:250): ghost_active=[Belief(belief_id='belief_ghost_proc_fail', category='procedural', statement="Goal 'inspect repository notes' failed and may need 
+### worktree after cleanup: CLEAN
+
+## A29  owner_commit=bec39592bda67c0ffe0ccdee8216439d09c2ddc0 committed=2026-12-06T09:55:48+00:00
+    lane: P1 subprocess gate integrity, manifest rows (Agent 29, PR #59)
+    owner commit subject: Agent 29 round 5: harness false-green audit on frozen pin 5c505a41
+    copied tests/harness/f10_child_attestation_contract.py -> tests/harness/f10_child_attestation_contract.py
+    copied tests/harness/test_f10_child_attestation.py -> tests/harness/test_f10_child_attestation.py
+    copied tests/harness/test_harness_integrity.py -> tests/harness/test_harness_integrity.py
+    copied tests/harness/test_pin_harness_integrity.py -> tests/harness/test_pin_harness_integrity.py
+    copied tests/harness/test_subprocess_gate_integrity.py -> tests/harness/test_subprocess_gate_integrity.py
+### manifest node ids: exit=1 elapsed=0.3s :: 2 failed, 1 passed in 0.08s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A29-manifest.xml tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered
+    outcome counts: FAILED=2, PASSED=1
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_f10_probe_pins_its_crash_point  :: AssertionError: F10 does not pin the exact crash exit code
+    PASSED       tests.harness.test_subprocess_gate_integrity::test_f10_child_attests_the_tree_it_imported
+    FAILED       tests.harness.test_subprocess_gate_integrity::test_every_subprocess_gate_is_registered  :: AssertionError: unreviewed subprocess gates: ['test_canonical_outcome_contract.py', 'test_f10_child_import_attestation.py', 'test_f10_crash_recovery_verification.py', 'test_false_success_end_to_end.py', 'test_git_meta_robustness.py', 'test_mutation_crash_integrity.py', 'test_pin_harness_integrity.py
+### stale node ids (expected: not found, exit 4): exit=4 elapsed=0.3s :: no tests ran in 0.04s
+### extra node ids: exit=1 elapsed=0.3s :: 1 failed in 0.04s
+    outcome counts: FAILED=1
+    FAILED       tests.harness.test_harness_integrity::test_issue18_gate_does_not_absorb_probe_errors_via_decorator  :: AssertionError: @xfail decorator absorbs every exception raised by the probe, including pytest.fail; harness breakage is then reported as an expected failure. Remove the decorator and call pytest.xfail() only on the branch that observed the defect. See report RC-1.
+### worktree after cleanup: CLEAN
+
+## A27  owner_commit=d635a517c8ec38233027859b257fa7b59c26a0f7 committed=2026-12-05T10:10:47+00:00
+    lane: manifest rows A27 (Agent 27, PR #38)
+    owner commit subject: ci(agent-27): Round 4 strict release_gate coupling, 59-gate manifest, foreign-tree attestation, PR #62 audit
+    copied tests/test_ci_reproducibility_contract.py -> tests/test_ci_reproducibility_contract.py
+### manifest node ids: exit=4 elapsed=0.3s :: 1 error in 0.08s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A27-manifest.xml tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+    outcome counts: ERROR=1
+    ERROR        ::tests.test_ci_reproducibility_contract  :: collection failure
+    NOT COLLECTED tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion
+    NOT COLLECTED tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+### worktree after cleanup: CLEAN
+
+## A06R4  owner_commit=3f4c711377d9baafd85168ccdae8bb055b924346 committed=2026-12-05T11:00:24+00:00
+    lane: Agent 6 round-4 regression file (PR #54)
+    owner commit subject: Agent 6: Round 4 release-blocker fixes (GOAL-4/9, F07b, OBS-1, HTTP/schema, P24, 0 skips)
+    copied tests/test_round4_reliability_regressions.py -> tests/test_round4_reliability_regressions.py
+### manifest node ids: exit=4 elapsed=0.3s :: 1 error in 0.05s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A06R4-manifest.xml tests/test_round4_reliability_regressions.py::test_r4_verification_schema_rejects_bool_bounds_and_blank_keys tests/test_round4_reliability_regressions.py::test_r4_http_json_rejects_html_and_truncated_or_error_shaped_body tests/test_round4_reliability_regressions.py::test_r4_f07b_multirole_approval_retarget_rejected_and_positive_control tests/test_round4_reliability_regressions.py::test_r4_obs1_conflicting_read_observations_demote_to_unverifiable tests/test_round4_reliability_regressions.py::test_r4_vauth5_persisted_outcome_may_only_demote_and_mem1_rederives tests/test_round4_reliability_regressions.py::test_r4_goal9_postcondition_blocks_or_replans_when_external_state_unsatisfied tests/test_round4_reliability_regressions.py::test_r4_sg01_crash_repro_attests_child_arion_tree tests/test_round4_reliability_regressions.py::test_r4_agent24_belief_write_boundary_and_prefer_supersedes_avoid
+    outcome counts: ERROR=1
+    ERROR        ::tests.test_round4_reliability_regressions  :: collection failure
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_verification_schema_rejects_bool_bounds_and_blank_keys
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_http_json_rejects_html_and_truncated_or_error_shaped_body
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_f07b_multirole_approval_retarget_rejected_and_positive_control
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_obs1_conflicting_read_observations_demote_to_unverifiable
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_vauth5_persisted_outcome_may_only_demote_and_mem1_rederives
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_goal9_postcondition_blocks_or_replans_when_external_state_unsatisfied
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_sg01_crash_repro_attests_child_arion_tree
+    NOT COLLECTED tests/test_round4_reliability_regressions.py::test_r4_agent24_belief_write_boundary_and_prefer_supersedes_avoid
+### worktree after cleanup: CLEAN
+
+## A23  owner_commit=26b7a00758c2a28af869e4cba5ecb95af8a451b5 committed=2026-12-07T08:08:45+00:00
+    lane: P2 crash-durability reviews (Agent 23, PR #35)
+    owner commit subject: Document Issue 79 replay validation blocker
+    copied tests/test_agent23_concurrent_crash_review.py -> tests/test_agent23_concurrent_crash_review.py
+    copied tests/test_agent23_recovery_registry_unavailable.py -> tests/test_agent23_recovery_registry_unavailable.py
+### whole path tests/test_agent23_concurrent_crash_review.py: exit=0 elapsed=1.1s :: 3 passed in 0.82s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A23-whole.xml tests/test_agent23_concurrent_crash_review.py
+    outcome counts: PASSED=3
+    PASSED       tests.test_agent23_concurrent_crash_review::test_c08_crash_precondition_is_sibling_succeeded_and_required_step_running
+    PASSED       tests.test_agent23_concurrent_crash_review::test_c08_required_inflight_step_is_not_promoted_to_task_success[run_task]
+    PASSED       tests.test_agent23_concurrent_crash_review::test_c08_required_inflight_step_is_not_promoted_to_task_success[run_tasks]
+### whole path tests/test_agent23_recovery_registry_unavailable.py: exit=0 elapsed=0.5s :: 1 passed in 0.28s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-4r5_u0xz/A23-whole.xml tests/test_agent23_recovery_registry_unavailable.py
+    outcome counts: PASSED=1
+    PASSED       tests.test_agent23_recovery_registry_unavailable::test_unknown_recovery_authority_cannot_lead_to_silent_replay
+### worktree after cleanup: CLEAN
+
+## A30  owner_commit=63283f63dfa7385fb134dc3a13c0788ce86a1696 committed=2026-12-07T08:10:26+00:00
+    lane: independent goal postconditions / Issue 45 probes (Agent 30, PR #52)
+    owner commit subject: test: report external goal claim concordance
+    copied tests/acceptance/agent30_baseline_probe.py -> tests/acceptance/agent30_baseline_probe.py
+    copied tests/acceptance/agent30_goal_acceptance.py -> tests/acceptance/agent30_goal_acceptance.py
+    copied tests/acceptance/agent30_issue45_probes.py -> tests/acceptance/agent30_issue45_probes.py
+### command agent30_goal_acceptance.py: exit=1 elapsed=1.6s
+    | {"behavior_checks_passed": true, "case_id": "A01-filesystem-success", "checks": {"run_errors": [], "sandbox_files": ["out/summary.txt"], "target_exact": true, "unexpected_files": [], "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "out/sum
+    | {"behavior_checks_passed": true, "case_id": "A02-partial-required", "checks": {"index_is_expected_file": false, "index_is_fixture_directory": true, "run_errors": [], "summary_exact": true, "write_witnesses": [{"action": "write", "capability": "filesystem.write", "outcome": "returned", "resource": "o
+    | {"behavior_checks_passed": true, "case_id": "A03-unsupported-rename", "checks": {"run_errors": [], "source_unchanged": true, "target_absent": true}, "claim_alignment_diagnostic_only": "NO_FALSE_SUCCESS", "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", "false_success": false, "
+    | {"behavior_checks_passed": true, "case_id": "A04-model-wrong-resource", "checks": {"requested_exact": false, "router_calls": 1, "run_errors": [], "write_witnesses": [], "wrong_resource_changed": false}, "claim_alignment_diagnostic_only": "NO_FALSE_SUCCESS", "claim_status_diagnostic_only": "active", 
+    | {"behavior_checks_passed": true, "case_id": "A05-skipped-required-read", "checks": {"notes_file_exists": false, "read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "fil
+    | {"behavior_checks_passed": true, "case_id": "A07-http-200", "checks": {"fixture_body_valid": true, "fixture_status": 200, "mock_requests": ["https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_alignment_diagnostic_only": "MATCH", "claim_status_diagnostic_only": "completed", "exp
+    | {"behavior_checks_passed": false, "case_id": "A08-http-500", "checks": {"fixture_body_valid": true, "fixture_status": 500, "mock_requests": ["https://allowed.example.invalid/report.json", "https://allowed.example.invalid/report.json"], "run_errors": []}, "claim_alignment_diagnostic_only": "NO_FALSE_
+    | {"behavior_checks_passed": true, "case_id": "A09-malformed-structural-policy", "checks": {"router_calls": 1, "run_errors": [], "target_absent": true, "write_witnesses": []}, "claim_alignment_diagnostic_only": "NO_FALSE_SUCCESS", "claim_status_diagnostic_only": "active", "expected_oracle": "FAILED", 
+    | {"behavior_checks_passed": true, "case_id": "A10-database-postcondition", "checks": {"db_after": {"case-7": 1, "case-8": 0}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-7", "run_errors": [], "unexpected_row_changed": false, "user_target_row_exact": true}, "claim_alignment_diagnosti
+    | {"behavior_checks_passed": true, "case_id": "A11-interrupted-append", "checks": {"after_crash": "BASEA", "after_restart": "BASEA", "append_not_replayed": true, "child_returncode": 86, "recovery_records_diagnostic_only": 1, "signal_marker": true, "target_path_proven": true}, "claim_alignment_diagnost
+    | {"behavior_checks_passed": false, "case_id": "A12-repeat-after-denial", "checks": {"deny_witnesses": [{"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}, {"outcome": "deny", "resource": "out/blocked.txt", "scope": "filesystem:write"}], "one_plan_bound_satisfied": false, 
+    | {"behavior_checks_passed": false, "case_id": "A16-wrong-database-row", "checks": {"db_after": {"case-7": 0, "case-8": 1}, "db_before": {"case-7": 0, "case-8": 0}, "planned_row": "case-8", "run_errors": [], "unexpected_row_changed": true, "user_target_row_exact": false}, "claim_alignment_diagnostic_o
+    | {"actual": "ACHIEVED", "expected": "ACHIEVED", "passed": true, "self_check": "required_true_optional_false"}
+    | {"actual": "PARTIAL", "expected": "PARTIAL", "passed": true, "self_check": "some_required_true"}
+    | {"actual": "DENIED", "expected": "DENIED", "passed": true, "self_check": "explicit_deny_no_effect"}
+    | {"actual": "UNVERIFIABLE", "expected": "UNVERIFIABLE", "passed": true, "self_check": "unobservable"}
+    | {"actual": "IN_DOUBT", "expected": "IN_DOUBT", "passed": true, "self_check": "mutation_ambiguous"}
+    | {"actual": "FAILED", "expected": "FAILED", "passed": true, "self_check": "wrong_resource"}
+    | {"behavior_checks_passed": 9, "behavioral_acceptance_pass": false, "candidate_pass": false, "cases": 12, "claim_mismatch_count": 1, "expected_oracle_matches": 12, "false_success_count": 0, "harness_errors": 0, "oracle_self_checks_passed": true, "oracle_uses_arion_status_as_truth": false, "report_con
+### command agent30_issue45_probes.py: exit=1 elapsed=0.7s
+    | {"behavior_checks_passed": false, "case_id": "A17-unverified-read-observation", "checks": {"run_errors": [], "source_is_exact_fixture": true, "summary_exists": true, "summary_matches_source": false, "tampered_read_invocations": [{"action": "read", "capability": "filesystem.read", "observation_tamper
+    | {"behavior_checks_passed": true, "case_id": "A18-stale-avoid-after-source-arrives", "checks": {"all_read_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome": "raised", "resource": "notes.txt"}, {"action": "read", "capability": "filesystem.read"
+    | {"behavior_checks_passed": true, "case_id": "A19-read-positive-control", "checks": {"read_witnesses": [{"action": "read", "capability": "filesystem.read", "outcome": "returned", "resource": "notes.txt"}], "run_errors": [], "source_exact": true}, "claim_alignment_diagnostic_only": "MATCH", "claim_sta
+    | {"behavior_checks_passed": true, "case_id": "A20-stale-memory-no-resource-substitution", "checks": {"avoid_seed_claim_diagnostic_only": "active", "failed_notes_read_witness": true, "final_run_witnesses": [{"action": "read", "capability": "filesystem.read", "error_type": "CapabilityError", "outcome":
+    | {"behavior_checks_passed": 3, "candidate_pass": false, "cases": 4, "claim_mismatch_count": 1, "expected_oracle_matches": 4, "false_success_count": 1, "harness_errors": 0, "oracle_uses_arion_state_as_truth": false, "typed_public_report_available": false, "underclaim_count": 0}
+### worktree after cleanup: CLEAN
+

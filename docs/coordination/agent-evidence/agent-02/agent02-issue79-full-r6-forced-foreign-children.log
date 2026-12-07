@@ -1,0 +1,1018 @@
+# Agent 2 evidence (Issue #79) - forced foreign children, local, not CI
+# finder: Fresh-06 experiment-scripts/sitecustomize_children_only.py @ b599802e4cf564964b0bb7c6adc8efd226307be8 (copied unmodified to /tmp/f79/venv-finder/lib/python3.11/site-packages/fresh06_children_only.py)
+# delivery: /tmp/f79/venv-finder/lib/python3.11/site-packages/zz_fresh06_children_only.pth with one line 'import fresh06_children_only' (a sitecustomize.py copy is shadowed by this image's stdlib sitecustomize)
+# foreign tree: /tmp/f79/main-export (git archive of main 77dad38ed05e4992a471f86c205a626e96ab81a0)
+# started_utc=2026-12-07T08:43:56Z nproc=2
+## child attestation (cwd=/tmp, not pytest):
+arion /tmp/f79/main-export/arion/__init__.py
+## parent attestation (cwd=/tmp/wt-r6, pytest imported first):
+pytest 9.2.0
+arion /tmp/wt-r6/arion/__init__.py
+## command: cd /tmp/wt-r6 && FRESH06_FOREIGN_ARION=/tmp/f79/main-export /tmp/f79/venv-finder/bin/python -m pytest -p no:cacheprovider --junitxml=/tmp/f79/junit-r6-finder.xml
+....s................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+.................................s...................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 25%]
+........................................................................ [ 28%]
+............FF.F..............FFFFFFFF........F......................... [ 30%]
+........................................................................ [ 33%]
+..................................................................FF.... [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+............................................F.........s................. [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+.........................F.............................................. [ 79%]
+.............................................................F.......... [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_____ test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_f10_child_attests_the_int0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7a10262d90>
+
+    def test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point(tmp_path, monkeypatch):
+        """Positive control, with PYTHONPATH unset (Appendix E step 2 acceptance)."""
+        monkeypatch.delenv("PYTHONPATH", raising=False)
+        root = _work(tmp_path)
+    
+>       result = repro.crash_append_duplicate(root)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_child_import_attestation.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_f10_child_attests_the_int0/work')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '/tmp/wt-r6/scripts/audit_issue18_repro.py', '--case', '_cra...tionError("child should have exited inside capability")\nAssertionError: child should have exited inside capability\n')
+
+    def _attest_child_tree(root, child):
+        """Fail closed unless the child proves it imported the tree under test.
+    
+        A missing attestation file means the child died before it could import
+        ``arion`` (import/setup failure); a different path means it imported
+        another checkout.  Neither is a product result, so neither may be
+        reported as ``reproduced: false`` (Agent 29 SG-01/SG-05).
+        """
+        import arion as _arion
+    
+        parent_tree = Path(_arion.__file__).resolve()
+        harness_tree = (_REPO / "arion" / "__init__.py").resolve()
+        marker = root / "child-import.txt"
+        diagnostic = {
+            "child_returncode": child.returncode,
+            "child_stdout": child.stdout[-1000:],
+            "child_stderr": child.stderr[-1000:],
+            "parent_tree": str(parent_tree),
+        }
+        if not marker.exists():
+            raise RuntimeError(
+                "crash child did not attest its import (import/setup failure): "
+                + json.dumps(diagnostic)
+            )
+        child_tree = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+        if child_tree != parent_tree or child_tree != harness_tree:
+            diagnostic["child_tree"] = str(child_tree)
+            diagnostic["harness_tree"] = str(harness_tree)
+>           raise RuntimeError(
+                "crash child imported another tree: " + json.dumps(diagnostic)
+            )
+E           RuntimeError: crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 629, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 609, in main\n    _crash_child(args.workdir)\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 413, in _crash_child\n    raise AssertionError(\"child should have exited inside capability\")\nAssertionError: child should have exited inside capability\n", "parent_tree": "/tmp/wt-r6/arion/__init__.py", "child_tree": "/tmp/f79/main-export/arion/__init__.py", "harness_tree": "/tmp/wt-r6/arion/__init__.py"}
+
+scripts/audit_issue18_repro.py:98: RuntimeError
+____________ test_f10_standalone_script_run_reaches_the_crash_point ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_f10_standalone_script_run0')
+
+    def test_f10_standalone_script_run_reaches_the_crash_point(tmp_path):
+        """The same probe, run as a script from another directory (documented usage).
+    
+        ``PYTHONPATH`` names the checkout, as the script's own docstring requires;
+        the crash child must still report the intended crash point.
+        """
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        env["PYTHONPATH"] = str(REPO)
+        out = subprocess.run(
+            [sys.executable, str(REPO / "scripts" / "audit_issue18_repro.py"),
+             "--case", "crash_append_duplicate"],
+            capture_output=True, text=True, timeout=180, cwd=str(tmp_path), env=env,
+        )
+>       row = json.loads([ln for ln in out.stdout.splitlines() if ln.startswith("{")][-1])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: list index out of range
+
+tests/test_f10_child_import_attestation.py:69: IndexError
+_________________ test_f10_foreign_tree_child_fails_the_probe __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f79f873fa90>
+
+    def test_f10_foreign_tree_child_fails_the_probe(tmp_path, monkeypatch):
+        """Negative control: a child that imported another checkout fails the gate."""
+        foreign = _foreign_checkout(tmp_path)
+        monkeypatch.setenv("PYTHONPATH", str(foreign))
+        root = _work(tmp_path)
+    
+        with pytest.raises(RuntimeError) as exc:
+            repro.crash_append_duplicate(root)
+    
+        message = str(exc.value)
+        assert "imported another tree" in message
+>       assert str(foreign) in message
+E       assert '/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0/foreign' in 'crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recen.../__init__.py", "child_tree": "/tmp/f79/main-export/arion/__init__.py", "harness_tree": "/tmp/wt-r6/arion/__init__.py"}'
+E        +  where '/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0/foreign' = str(PosixPath('/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0/foreign'))
+
+tests/test_f10_child_import_attestation.py:120: AssertionError
+__________ test_w0_crash_before_the_journal_row_replays_exactly_once ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w0_crash_before_the_journ0')
+
+    def test_w0_crash_before_the_journal_row_replays_exactly_once(tmp_path):
+        """W0: the process dies before the journal row commits.  Nothing was
+        dispatched, so no side effect exists and a resume legitimately
+        dispatches - exactly one effect, no recovery record."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, _ = _crash(tmp_path, "record_before")
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:522: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w0_crash_before_the_journ0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'record_before'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'record_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+____ test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w1_w2_w3_crash_around_the0')
+mode = 'cap_before', expected = []
+
+    @pytest.mark.parametrize(
+        "mode,expected", [("cap_before", []), ("cap_after", ["EFFECT"])],
+        ids=["W1/W2-before-effect", "W3-after-effect"],
+    )
+    def test_w1_w2_w3_crash_around_the_side_effect_fences(tmp_path, mode, expected):
+        """W1 (after the row, before the capability), W2 (inside, before the
+        effect) and W3 (inside, after the effect) are indistinguishable to the
+        engine: an OPEN intent with no durable outcome fences into recovery and
+        is never replayed."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, mode)
+                                ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:550: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w1_w2_w3_crash_around_the0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'cap_before'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'cap_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+______ test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w1_w2_w3_crash_around_the1')
+mode = 'cap_after', expected = ['EFFECT']
+
+    @pytest.mark.parametrize(
+        "mode,expected", [("cap_before", []), ("cap_after", ["EFFECT"])],
+        ids=["W1/W2-before-effect", "W3-after-effect"],
+    )
+    def test_w1_w2_w3_crash_around_the_side_effect_fences(tmp_path, mode, expected):
+        """W1 (after the row, before the capability), W2 (inside, before the
+        effect) and W3 (inside, after the effect) are indistinguishable to the
+        engine: an OPEN intent with no durable outcome fences into recovery and
+        is never replayed."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, mode)
+                                ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:550: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w1_w2_w3_crash_around_the1')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'cap_after'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'cap_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+_________ test_w4_crash_after_the_capability_before_the_settle_fences __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w4_crash_after_the_capabi0')
+
+    def test_w4_crash_after_the_capability_before_the_settle_fences(tmp_path):
+        """W4: the capability returned, the journal row is still OPEN and no
+        outcome is durable -> fence, no replay."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, "settle1_before")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:576: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w4_crash_after_the_capabi0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'settle1_before'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'settle1_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+___ test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w6_settled_before_the_dur0')
+
+    def test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning(tmp_path):
+        """W6 - THE DEFECT THIS VERIFICATION FOUND.
+    
+        The step has no lockable resource, so site 1 (``_execute_with_retries``)
+        settles the journal row BEFORE site 2 (``_run_step_worker``) persists the
+        step outcome.  A hard crash in that window used to leave a SETTLED row
+        with a non-terminal step, which the fence read as "nothing in doubt":
+        the step failed as a CLEAN failure on the duplicate-intent refusal and
+        the goal replanned, applying the irreversible effect a second time with
+        no operator acknowledgement.
+    
+        Now: the uncorroborated settlement fences into recovery; the goal is
+        gated; the effect count stays 1; and only an explicit acknowledgement
+        lets a fresh, freshly authorized task run again (documented: the engine
+        guarantees at-most-once per step lifetime, NOT exactly-once effects).
+        """
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, "settle1_after")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:610: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w6_settled_before_the_dur0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'settle1_after'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'settle1_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+___ test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w5_lockable_durable_outco0')
+
+    def test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row(tmp_path):
+        """W5 (lockable): the lock branch persisted the terminal step outcome
+        before site 1 settled the row.  A crash in between leaves an OPEN row
+        for a TERMINAL step: the durable outcome is authoritative, so there is
+        no fence and no replay - and the row stays open as bookkeeping residue."""
+        _submit(tmp_path, [_append_step()], {"filesystem.append"})
+>       task_id, row, durable = _crash(tmp_path, "settle1_before_lockable")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:649: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w5_lockable_durable_outco0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'settle1_before_lockable'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+_______ test_w5_non_lockable_crash_before_the_second_settle_is_harmless ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w5_non_lockable_crash_bef0')
+
+    def test_w5_non_lockable_crash_before_the_second_settle_is_harmless(tmp_path):
+        """W5 (non-lockable): site 1 already settled the row, so a crash between
+        site 2's durable save and site 2's (idempotent) settle leaves a SETTLED
+        row with a TERMINAL step - nothing in doubt, no fence, no replay.
+    
+        Note the asymmetry this pins: on the non-lockable path an OPEN row can
+        never coexist with a durable terminal outcome (site 1 settles before
+        anything is durable), so the orphan-open-row residue is specific to the
+        lockable path, where the lock branch persists the outcome first."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, "settle2_before")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:681: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w5_non_lockable_crash_bef0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'settle2_before'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'settle2_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+___________ test_w9_after_everything_is_durable_nothing_is_in_doubt ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_w9_after_everything_is_du0')
+
+    def test_w9_after_everything_is_durable_nothing_is_in_doubt(tmp_path):
+        """W9: a crash after the last durable write (outcome persisted, row
+        settled) leaves nothing in doubt: the resume completes and the effect is
+        not re-applied."""
+        _submit(tmp_path, [_external_step()], {"probe.external"})
+>       task_id, row, durable = _crash(tmp_path, "settle2_after")
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_f10_crash_recovery_verification.py:704: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_f10_crash_recovery_verification.py:486: in _crash
+    _assert_child_tree(root, child, f"mode {mode!r}")
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_w9_after_everything_is_du0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...5, in <module>\n    from arion.state.intents import (\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = "mode 'settle2_after'"
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: mode 'settle2_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 8, in <module>
+E           File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+E             return _bootstrap._gcd_import(name[level:], package, level)
+E                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+E           File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+E           File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+E           File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+E           File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+E           File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+E           File "/tmp/wt-r6/tests/test_f10_crash_recovery_verification.py", line 55, in <module>
+E             from arion.state.intents import (
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+________________ test_journal_row_survives_a_hard_process_exit _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_journal_row_survives_a_ha0')
+
+    def test_journal_row_survives_a_hard_process_exit(tmp_path):
+        """The fence is only as good as the journal's durability: a row committed
+        under WAL + synchronous=FULL must be present after ``os._exit``."""
+        db = tmp_path / "hard.db"
+        repo = Path(__file__).resolve().parent.parent
+        child = subprocess.run(
+            [sys.executable, "-c", _HARD_EXIT.format(
+                repo=str(repo), db=str(db), attest=str(tmp_path / "child-import.txt"))],
+            capture_output=True, text=True, timeout=60, cwd=str(repo),
+        )
+>       _assert_child_tree(tmp_path, child, "hard exit")
+
+tests/test_f10_crash_recovery_verification.py:987: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_journal_row_survives_a_ha0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport os, sys\nfrom pathlib import Path\nsys.path....t call last):\n  File "<string>", line 7, in <module>\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = 'hard exit'
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported this tree.
+    
+        A missing attestation file is an import/setup failure; a different path
+        is a foreign checkout.  Neither may pass a crash gate (Agent 29
+        SG-01/SG-05; Issue #61 exit criterion 4).
+        """
+        import arion as _arion
+    
+        expected = Path(_arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail
+        )
+        actual = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert actual == expected, (
+            f"{label}: child imported another tree: {actual} != {expected}\n" + tail
+        )
+E       AssertionError: hard exit: child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py
+E         Traceback (most recent call last):
+E           File "<string>", line 7, in <module>
+E         ModuleNotFoundError: No module named 'arion.state.intents'
+E         
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_f10_crash_recovery_verification.py:402: AssertionError
+_______________________ test_append_to_fifo_never_blocks _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_append_to_fifo_never_bloc0')
+
+    def test_append_to_fifo_never_blocks(tmp_path):
+        sb = _sandbox(tmp_path)
+        fifo = sb / "pipe.bin"
+        os.mkfifo(fifo)
+>       out = _run_bounded(f"""
+    import sys
+    sys.path.insert(0, {str(REPO_ROOT)!r})
+    from pathlib import Path
+    from arion.capabilities.append import FilesystemAppendCapability
+    sb = Path({str(sb)!r})
+    cap = FilesystemAppendCapability(sb)
+    try:
+        cap.execute("append", {{"path": "pipe.bin", "content": "x", "create": True}})
+        print("DONE:appended")
+    except Exception as exc:
+        print("DONE-EXC:" + type(exc).__name__)
+    """)
+
+tests/test_git_meta_robustness.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_git_meta_robustness.py:67: in _run_bounded
+    proc = subprocess.run(
+/usr/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1207: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:2060: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/tmp/f79/venv-finder/bin/python', '-c', '\nim...>
+endtime = 2144.641625836, orig_timeout = 15, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nsys.path.insert(0, \'/tmp/wt-r6\')\nfrom pathlib import Path\nfrom arion.capabilities.append import FilesystemAppendCapability\nsb = Path(\'/tmp/pytest-of-user/pytest-23/test_append_to_fifo_never_bloc0/sandbox\')\ncap = FilesystemAppendCapability(sb)\ntry:\n    cap.execute("append", {"path": "pipe.bin", "content": "x", "create": True})\n    print("DONE:appended")\nexcept Exception as exc:\n    print("DONE-EXC:" + type(exc).__name__)\n']' timed out after 15 seconds
+
+/usr/lib/python3.11/subprocess.py:1251: TimeoutExpired
+_____________ test_append_fifo_toctou_window_refused_not_blocking ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_append_fifo_toctou_window0')
+
+    def test_append_fifo_toctou_window_refused_not_blocking(tmp_path):
+        """The path check passed on a regular file, then the leaf was swapped
+        for a FIFO before the open (TOCTOU window): the non-blocking open +
+        descriptor type check must refuse promptly, never block or append."""
+        sb = _sandbox(tmp_path)
+        (sb / "target.txt").write_text("BASE", encoding="utf-8")
+>       out = _run_bounded(f"""
+    import os, sys
+    sys.path.insert(0, {str(REPO_ROOT)!r})
+    from pathlib import Path
+    from arion.capabilities.append import FilesystemAppendCapability
+    sb = Path({str(sb)!r})
+    # Simulate the TOCTOU window: the is_file() check passes, but the leaf is
+    # a FIFO at open time.
+    Path.is_file = lambda self: True
+    os.unlink(sb / "target.txt")
+    os.mkfifo(sb / "target.txt")
+    cap = FilesystemAppendCapability(sb)
+    try:
+        cap.execute("append", {{"path": "target.txt", "content": "x", "create": False}})
+        print("DONE:appended")
+    except Exception as exc:
+        print("DONE-EXC:" + type(exc).__name__)
+    """)
+
+tests/test_git_meta_robustness.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_git_meta_robustness.py:67: in _run_bounded
+    proc = subprocess.run(
+/usr/lib/python3.11/subprocess.py:550: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1207: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:2060: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Popen: returncode: -9 args: ['/tmp/f79/venv-finder/bin/python', '-c', '\nim...>
+endtime = 2159.691502711, orig_timeout = 15, stdout_seq = [], stderr_seq = []
+skip_check_and_raise = False
+
+    def _check_timeout(self, endtime, orig_timeout, stdout_seq, stderr_seq,
+                       skip_check_and_raise=False):
+        """Convenience for checking if a timeout has expired."""
+        if endtime is None:
+            return
+        if skip_check_and_raise or _time() > endtime:
+>           raise TimeoutExpired(
+                    self.args, orig_timeout,
+                    output=b''.join(stdout_seq) if stdout_seq else None,
+                    stderr=b''.join(stderr_seq) if stderr_seq else None)
+E           subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\nimport os, sys\nsys.path.insert(0, \'/tmp/wt-r6\')\nfrom pathlib import Path\nfrom arion.capabilities.append import FilesystemAppendCapability\nsb = Path(\'/tmp/pytest-of-user/pytest-23/test_append_fifo_toctou_window0/sandbox\')\n# Simulate the TOCTOU window: the is_file() check passes, but the leaf is\n# a FIFO at open time.\nPath.is_file = lambda self: True\nos.unlink(sb / "target.txt")\nos.mkfifo(sb / "target.txt")\ncap = FilesystemAppendCapability(sb)\ntry:\n    cap.execute("append", {"path": "target.txt", "content": "x", "create": False})\n    print("DONE:appended")\nexcept Exception as exc:\n    print("DONE-EXC:" + type(exc).__name__)\n']' timed out after 15 seconds
+
+/usr/lib/python3.11/subprocess.py:1251: TimeoutExpired
+________________ test_issue18_fixed_invariant[F10-crash-append] ________________
+
+probe = <function crash_append_duplicate at 0x7f7a141a2d40>, finding = 'F10'
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_issue18_fixed_invariant_F2')
+
+    def _run_probe(probe, finding, root):
+        """Harness breakage is NOT an expected failure (Agent 29 round 2).
+    
+        A probe that raises (for example because a crash child imported a
+        foreign tree or failed to start) must fail the gate, never be absorbed
+        by a strict xfail or reported as "not reproduced".
+        """
+        try:
+>           return probe(root)
+                   ^^^^^^^^^^^
+
+tests/test_issue18_audit_regressions.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_issue18_repro.py:431: in crash_append_duplicate
+    _attest_child_tree(root, child)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_issue18_fixed_invariant_F2')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '/tmp/wt-r6/scripts/audit_issue18_repro.py', '--case', '_cra...tionError("child should have exited inside capability")\nAssertionError: child should have exited inside capability\n')
+
+    def _attest_child_tree(root, child):
+        """Fail closed unless the child proves it imported the tree under test.
+    
+        A missing attestation file means the child died before it could import
+        ``arion`` (import/setup failure); a different path means it imported
+        another checkout.  Neither is a product result, so neither may be
+        reported as ``reproduced: false`` (Agent 29 SG-01/SG-05).
+        """
+        import arion as _arion
+    
+        parent_tree = Path(_arion.__file__).resolve()
+        harness_tree = (_REPO / "arion" / "__init__.py").resolve()
+        marker = root / "child-import.txt"
+        diagnostic = {
+            "child_returncode": child.returncode,
+            "child_stdout": child.stdout[-1000:],
+            "child_stderr": child.stderr[-1000:],
+            "parent_tree": str(parent_tree),
+        }
+        if not marker.exists():
+            raise RuntimeError(
+                "crash child did not attest its import (import/setup failure): "
+                + json.dumps(diagnostic)
+            )
+        child_tree = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+        if child_tree != parent_tree or child_tree != harness_tree:
+            diagnostic["child_tree"] = str(child_tree)
+            diagnostic["harness_tree"] = str(harness_tree)
+>           raise RuntimeError(
+                "crash child imported another tree: " + json.dumps(diagnostic)
+            )
+E           RuntimeError: crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 629, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 609, in main\n    _crash_child(args.workdir)\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 413, in _crash_child\n    raise AssertionError(\"child should have exited inside capability\")\nAssertionError: child should have exited inside capability\n", "parent_tree": "/tmp/wt-r6/arion/__init__.py", "child_tree": "/tmp/f79/main-export/arion/__init__.py", "harness_tree": "/tmp/wt-r6/arion/__init__.py"}
+
+scripts/audit_issue18_repro.py:98: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+probe = <function crash_append_duplicate at 0x7f7a141a2d40>, finding = 'F10'
+invariant = 'hard-crash resume must not duplicate a non-retry-safe append'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_issue18_fixed_invariant_F2')
+
+    @pytest.mark.parametrize("probe,finding,invariant", FIXED_GATES)
+    def test_issue18_fixed_invariant(probe, finding, invariant, tmp_path):
+>       result = _run_probe(probe, finding, _root(tmp_path))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_issue18_audit_regressions.py:81: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+probe = <function crash_append_duplicate at 0x7f7a141a2d40>, finding = 'F10'
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_issue18_fixed_invariant_F2')
+
+    def _run_probe(probe, finding, root):
+        """Harness breakage is NOT an expected failure (Agent 29 round 2).
+    
+        A probe that raises (for example because a crash child imported a
+        foreign tree or failed to start) must fail the gate, never be absorbed
+        by a strict xfail or reported as "not reproduced".
+        """
+        try:
+            return probe(root)
+        except Exception as exc:  # noqa: BLE001 - deliberate: any breakage fails the gate
+>           pytest.fail(f"{finding}: probe did not execute to completion: {type(exc).__name__}: {exc}")
+E           Failed: F10: probe did not execute to completion: RuntimeError: crash child imported another tree: {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 629, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 609, in main\n    _crash_child(args.workdir)\n  File \"/tmp/wt-r6/scripts/audit_issue18_repro.py\", line 413, in _crash_child\n    raise AssertionError(\"child should have exited inside capability\")\nAssertionError: child should have exited inside capability\n", "parent_tree": "/tmp/wt-r6/arion/__init__.py", "child_tree": "/tmp/f79/main-export/arion/__init__.py", "harness_tree": "/tmp/wt-r6/arion/__init__.py"}
+
+tests/test_issue18_audit_regressions.py:44: Failed
+_______ test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_hard_crash_after_undeclar0')
+
+    def test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed(tmp_path):
+        """GUARD, not a base-defect reproducer: on 5c505a4 the durable
+        ``mutation.attempted`` event already makes the resume path fence an
+        undeclared mutation (measured: no intent row, one recovery record, no
+        replay). This keeps that property true after the change, when the intent
+        journal is the fence."""
+        sandbox = _sandbox(tmp_path)
+        engine, _gm, _storage = _build_for_crash(tmp_path)
+        try:
+            goal = engine.submit_goal("append a line")
+            (tmp_path / "goal-id.txt").write_text(goal.id, encoding="utf-8")
+        finally:
+            engine.close()
+    
+        child = subprocess.run(
+            [sys.executable, "-c", _CHILD.format(repo=str(REPO), root=str(tmp_path))],
+            capture_output=True, text=True, timeout=120, cwd=str(REPO),
+        )
+>       _assert_child_tree(tmp_path, child, "undeclared mutation crash")
+
+tests/test_round5_retry_declaration_gates.py:481: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-user/pytest-23/test_hard_crash_after_undeclar0')
+child = CompletedProcess(args=['/tmp/f79/venv-finder/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.inse...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nModuleNotFoundError: No module named \'arion.state.intents\'\n')
+label = 'undeclared mutation crash'
+
+    def _assert_child_tree(root: Path, child, label: str) -> None:
+        """Fail closed unless the child proves it imported THIS tree."""
+        expected = Path(arion.__file__).resolve()
+        marker = root / "child-import.txt"
+        tail = child.stdout[-2000:] + child.stderr[-2000:]
+        assert marker.exists(), (
+            f"{label}: child did not attest its import (import/setup failure): "
+            f"rc={child.returncode}\n" + tail)
+        attested = Path(marker.read_text(encoding="utf-8").strip()).resolve()
+>       assert attested == expected, (
+            f"{label}: child imported a foreign tree {attested} (expected {expected})")
+E       AssertionError: undeclared mutation crash: child imported a foreign tree /tmp/f79/main-export/arion/__init__.py (expected /tmp/wt-r6/arion/__init__.py)
+E       assert PosixPath('/tmp/f79/main-export/arion/__init__.py') == PosixPath('/tmp/wt-r6/arion/__init__.py')
+
+tests/test_round5_retry_declaration_gates.py:451: AssertionError
+__ test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-23/test_subprocess_crash_before_t0')
+
+    def test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once(tmp_path):
+        # the parent engine's sandbox lives at tmp_path/"wsandbox" (see _env);
+        # the child uses the SAME directory so the rerun mutates the same file
+        sb = tmp_path / "wsandbox"
+        sb.mkdir()
+        (sb / "a.txt").write_text("a", encoding="utf-8")
+        db = str(tmp_path / "sub.db")
+    
+        # the child acquires the mutation lock, marks its work RUNNING, then
+        # dies immediately BEFORE the write-ahead mutation intent is recorded,
+        # so the capability was provably never invoked
+        _crash_worker("crash-before-attempt", tmp_path, db, sb)
+    
+        # fresh engine: run the goal to completion - exactly one mutation.
+        env, goal_id = _fresh_env(tmp_path)
+        results = env.engine.run_goals([goal_id])
+>       assert results[goal_id].status == GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>
+E         
+E         - completed
+E         + blocked
+
+tests/test_scheduler_restart.py:372: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+FAILED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+FAILED tests/test_f10_crash_recovery_verification.py::test_w0_crash_before_the_journal_row_replays_exactly_once
+FAILED tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+FAILED tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+FAILED tests/test_f10_crash_recovery_verification.py::test_w4_crash_after_the_capability_before_the_settle_fences
+FAILED tests/test_f10_crash_recovery_verification.py::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+FAILED tests/test_f10_crash_recovery_verification.py::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+FAILED tests/test_f10_crash_recovery_verification.py::test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+FAILED tests/test_f10_crash_recovery_verification.py::test_w9_after_everything_is_durable_nothing_is_in_doubt
+FAILED tests/test_f10_crash_recovery_verification.py::test_journal_row_survives_a_hard_process_exit
+FAILED tests/test_git_meta_robustness.py::test_append_to_fifo_never_blocks - ...
+FAILED tests/test_git_meta_robustness.py::test_append_fifo_toctou_window_refused_not_blocking
+FAILED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+FAILED tests/test_round5_retry_declaration_gates.py::test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed
+FAILED tests/test_scheduler_restart.py::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once
+17 failed, 2794 passed, 3 skipped in 277.31s (0:04:37)
+# pytest_exit_code=1
+# finished_utc=2026-12-07T08:48:34Z
+# tree_status_entries_after=0

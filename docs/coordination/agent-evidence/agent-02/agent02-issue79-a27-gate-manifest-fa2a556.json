@@ -1,0 +1,1778 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-05",
+  "owner": "Agent 27 \u2014 CI workflow and maintainer-action owner",
+  "reference_heads": {
+    "main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "pr30_base_proposal": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+    "pr62_canonical_candidate_measured": "8959ba233e3599e70ecf3f85a27967a2dc8a36ce",
+    "pr58_agent19": "cdfd4985",
+    "pr57_agent22": "7fdb1b95",
+    "pr59_agent29": "85f2eda4",
+    "pr52_agent30": "caf85af9",
+    "frozen_baseline": "5c505a413de867d485a53ad8d66da5bd097cb9c2"
+  },
+  "sole_release_allowed_skip": "tests.smoke.test_live_provider::test_live_provider_full_path",
+  "forbidden_release_patterns": [
+    "*[NOTSET]*",
+    "tests.test_capabilities::test_escape_via_symlink_blocked"
+  ],
+  "gates": [
+    {
+      "gate_id": "F01",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F01-deterministic-rename]"
+    },
+    {
+      "gate_id": "F02",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F02-model-rename]"
+    },
+    {
+      "gate_id": "F03",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F03-memory-skip]"
+    },
+    {
+      "gate_id": "F04",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F04-http-500]"
+    },
+    {
+      "gate_id": "F05",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F05-git-dotgit-symlink]"
+    },
+    {
+      "gate_id": "F06",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F06-write-temp-symlink]"
+    },
+    {
+      "gate_id": "F07",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F07-approval-payload]"
+    },
+    {
+      "gate_id": "F08",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F08-redirect-boundary]"
+    },
+    {
+      "gate_id": "F09",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F09-provider-read-bound]"
+    },
+    {
+      "gate_id": "F10",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F10-crash-append]"
+    },
+    {
+      "gate_id": "F11",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "note": "Agent 2 flags F11 probe soundness as open for narrowing."
+    },
+    {
+      "gate_id": "F12",
+      "group": "issue18_fixed",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F12-finite-observation]"
+    },
+    {
+      "gate_id": "R3-G01",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+      "junit_id": "tests.test_round3_coordination_gates::test_g01_skipped_required_step_is_not_a_completed_task"
+    },
+    {
+      "gate_id": "R3-G02",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+      "junit_id": "tests.test_round3_coordination_gates::test_g02_not_run_step_yields_no_capability_claim"
+    },
+    {
+      "gate_id": "R3-G03",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+      "junit_id": "tests.test_round3_coordination_gates::test_g03_error_text_is_not_authorization_evidence"
+    },
+    {
+      "gate_id": "R3-G04",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "junit_id": "tests.test_round3_coordination_gates::test_g04_skipped_required_work_reaches_a_terminal_goal_state"
+    },
+    {
+      "gate_id": "R3-G05",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+      "junit_id": "tests.test_round3_coordination_gates::test_g05_episode_denial_provenance_requires_a_denial_event"
+    },
+    {
+      "gate_id": "R3-G06",
+      "group": "round3_coordination",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "junit_id": "tests.test_round3_coordination_gates::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration"
+    },
+    {
+      "gate_id": "R21-C01-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+      "junit_id": "tests.test_round21_outcome_truth::test_c01_all_required_steps_skipped_memory_on"
+    },
+    {
+      "gate_id": "R21-C01-restart",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+      "junit_id": "tests.test_round21_outcome_truth::test_c01_all_required_steps_skipped_survives_restart"
+    },
+    {
+      "gate_id": "R21-C02-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c02_some_required_steps_skipped_blocks[True]"
+    },
+    {
+      "gate_id": "R21-C03",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "junit_id": "tests.test_round21_outcome_truth::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing"
+    },
+    {
+      "gate_id": "R21-C04-mem-auth",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+      "junit_id": "tests.test_round21_outcome_truth::test_c04_denied_memory_cannot_authorize_a_later_attempt"
+    },
+    {
+      "gate_id": "R21-C05-perm-belief",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+      "junit_id": "tests.test_round21_outcome_truth::test_c05_permission_belief_requires_an_authorization_decision"
+    },
+    {
+      "gate_id": "R21-C06-http-200",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+      "junit_id": "tests.test_round21_outcome_truth::test_c06_success_status_is_still_success"
+    },
+    {
+      "gate_id": "R21-C07-no-policy",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+      "junit_id": "tests.test_round21_outcome_truth::test_c07_engine_never_succeeds_without_a_verification_policy"
+    },
+    {
+      "gate_id": "R21-C07-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+      "junit_id": "tests.test_round21_outcome_truth::test_c07_structural_verification_is_not_verified_success_memory_on"
+    },
+    {
+      "gate_id": "R21-C07-empty-policy",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "junit_id": "tests.test_round21_outcome_truth::test_c07_a_policy_that_checks_nothing_is_not_verified_success"
+    },
+    {
+      "gate_id": "R21-C07-mem-off",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+      "junit_id": "tests.test_round21_outcome_truth::test_c07_structural_verification_is_not_verified_success_memory_off"
+    },
+    {
+      "gate_id": "R21-C08-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c08_interrupted_before_execution_is_not_success[True]"
+    },
+    {
+      "gate_id": "R21-C09-mem-on",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c09_in_doubt_mutation_is_never_success[True]"
+    },
+    {
+      "gate_id": "R21-C10-conflict",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+      "junit_id": "tests.test_round21_outcome_truth::test_c10_last_attempt_decides_and_the_conflict_is_auditable"
+    },
+    {
+      "gate_id": "R21-C11-legacy-episode",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+      "junit_id": "tests.test_round21_outcome_truth::test_c11_legacy_poisoned_episode_yields_no_positive_guidance"
+    },
+    {
+      "gate_id": "R21-C11-poisoned-belief",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+      "junit_id": "tests.test_round21_outcome_truth::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy"
+    },
+    {
+      "gate_id": "R21-C12-correct-avoid",
+      "group": "round21_outcome_truth",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+      "junit_id": "tests.test_round21_outcome_truth::test_c12_later_success_corrects_the_earlier_avoid"
+    },
+    {
+      "gate_id": "R22-C08-run_task",
+      "group": "round22_false_success",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]"
+    },
+    {
+      "gate_id": "R22-C08-run_tasks",
+      "group": "round22_false_success",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]"
+    },
+    {
+      "gate_id": "R22-C09-second-restart-on",
+      "group": "round22_false_success",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c09_in_doubt_second_restart_stays_fenced[True]"
+    },
+    {
+      "gate_id": "R22-C11-poisoned-prefer",
+      "group": "round22_false_success",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+      "junit_id": "tests.test_round22_false_success_loop::test_c11_poisoned_prefer_cannot_complete_unexecuted_work"
+    },
+    {
+      "gate_id": "R22-C14-restart-skip",
+      "group": "round22_false_success",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+      "junit_id": "tests.test_round22_false_success_loop::test_c14_restart_after_a_skip_stays_blocked"
+    },
+    {
+      "gate_id": "A27-AUTONOMY-EXCL",
+      "group": "agent27_ci_contract",
+      "status": "absent_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion",
+      "junit_id": "tests.test_ci_reproducibility_contract::test_autonomy_excluded_subsystems_absent_from_arion"
+    },
+    {
+      "gate_id": "A27-SYMLINK-ACTIVE",
+      "group": "agent27_ci_contract",
+      "status": "absent_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked",
+      "junit_id": "tests.test_ci_reproducibility_contract::test_filesystem_read_symlink_escape_actively_blocked"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PKG",
+      "group": "agent19_safety",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 58,
+      "source_sha": "cdfd4985",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion",
+      "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_excluded_package_or_module_in_arion",
+      "note": "Port to tests/ on canonical candidate and update node ID if moved."
+    },
+    {
+      "gate_id": "A19-AUTONOMY-IMP",
+      "group": "agent19_safety",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 58,
+      "source_sha": "cdfd4985",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem",
+      "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_module_imports_excluded_subsystem"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-PKG",
+      "group": "agent19_safety",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 58,
+      "source_sha": "cdfd4985",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package",
+      "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_package"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-IMP",
+      "group": "agent19_safety",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 58,
+      "source_sha": "cdfd4985",
+      "required_for_release": true,
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import",
+      "junit_id": "docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_import"
+    },
+    {
+      "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+      "group": "agent19_safety",
+      "status": "pending_node_id",
+      "source_pr": 58,
+      "source_sha": "cdfd4985",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "junit_id": null,
+      "note": "Issue #61 tasks Agent 19 with authoring adversarial F07b dest=A->dest=B retargeting test; intentionally fails release gate until exact node ID exists and passes."
+    },
+    {
+      "gate_id": "A22-M01B-HTTP200",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds"
+    },
+    {
+      "gate_id": "A22-M08A-MISSING-STATUS",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys"
+    },
+    {
+      "gate_id": "A22-M09-UNKNOWN-POLICY",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed"
+    },
+    {
+      "gate_id": "A22-M11B-SCHEMA-NON-LIST",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed"
+    },
+    {
+      "gate_id": "A22-M12A-NO-OVERRIDE",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority"
+    },
+    {
+      "gate_id": "A22-M12B-NO-WIDEN-5XX",
+      "group": "agent22_http_verification",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 57,
+      "source_sha": "7fdb1b95",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx",
+      "junit_id": "tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx"
+    },
+    {
+      "gate_id": "A29-SG-F10-CRASH-PIN",
+      "group": "agent29_harness_integrity",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 59,
+      "source_sha": "85f2eda4",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point",
+      "junit_id": "tests.harness.test_subprocess_gate_integrity::test_f10_probe_pins_its_crash_point"
+    },
+    {
+      "gate_id": "A29-SG-F10-CHILD-ATTEST",
+      "group": "agent29_harness_integrity",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 59,
+      "source_sha": "85f2eda4",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported",
+      "junit_id": "tests.harness.test_subprocess_gate_integrity::test_f10_child_attests_the_tree_it_imported"
+    },
+    {
+      "gate_id": "A29-SG-REGISTERED",
+      "group": "agent29_harness_integrity",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 59,
+      "source_sha": "85f2eda4",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered",
+      "junit_id": "tests.harness.test_subprocess_gate_integrity::test_every_subprocess_gate_is_registered"
+    },
+    {
+      "gate_id": "A29-SG-ISSUE18-ERRORS",
+      "group": "agent29_harness_integrity",
+      "status": "absent_on_frozen_baseline",
+      "source_pr": 59,
+      "source_sha": "85f2eda4",
+      "required_for_release": true,
+      "pytest_node_id": "tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly",
+      "junit_id": "tests.harness.test_harness_integrity::test_issue18_gate_reports_probe_errors_explicitly"
+    },
+    {
+      "gate_id": "A30-GOAL-ACCEPTANCE",
+      "group": "agent30_external_state",
+      "status": "pending_node_id",
+      "source_pr": 52,
+      "source_sha": "caf85af9",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "junit_id": null,
+      "script_path": "tests/acceptance/agent30_goal_acceptance.py",
+      "pytest_collectable": false,
+      "note": "Standalone probe script (not test_*.py / def test_*); wrap in pytest test_*.py module when porting so JUnit captures exact node IDs."
+    },
+    {
+      "gate_id": "A30-ISSUE45-PROBES",
+      "group": "agent30_external_state",
+      "status": "pending_node_id",
+      "source_pr": 52,
+      "source_sha": "caf85af9",
+      "required_for_release": true,
+      "pytest_node_id": null,
+      "junit_id": null,
+      "script_path": "tests/acceptance/agent30_issue45_probes.py",
+      "pytest_collectable": false,
+      "note": "Standalone probe script (not test_*.py / def test_*); wrap in pytest test_*.py module when porting so JUnit captures exact node IDs."
+    },
+    {
+      "gate_id": "INVENTORY-060",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_all_required_steps_skipped_is_not_completion",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c01_all_required_steps_skipped_is_not_completion"
+    },
+    {
+      "gate_id": "INVENTORY-061",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01b_goal_named_required_work_is_skipped_explicitly_and_blocks",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c01b_goal_named_required_work_is_skipped_explicitly_and_blocks"
+    },
+    {
+      "gate_id": "INVENTORY-062",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_memory_off_a_real_failure_stays_a_failure",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c01_memory_off_a_real_failure_stays_a_failure"
+    },
+    {
+      "gate_id": "INVENTORY-063",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c02_some_required_steps_skipped_is_partial_not_completion",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c02_some_required_steps_skipped_is_partial_not_completion"
+    },
+    {
+      "gate_id": "INVENTORY-064",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c02_skipped_prerequisite_does_not_release_a_required_dependent"
+    },
+    {
+      "gate_id": "INVENTORY-065",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c03_optional_step_skipped_does_not_block_or_poison_completion"
+    },
+    {
+      "gate_id": "INVENTORY-066",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c04_authorization_denial_stays_denied",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c04_authorization_denial_stays_denied"
+    },
+    {
+      "gate_id": "INVENTORY-067",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c04_memory_off_a_denial_stays_denied",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c04_memory_off_a_denial_stays_denied"
+    },
+    {
+      "gate_id": "INVENTORY-068",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c05_execution_failure_is_failed_not_denied",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c05_execution_failure_is_failed_not_denied"
+    },
+    {
+      "gate_id": "INVENTORY-069",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c05_memory_off_an_execution_failure_stays_failed",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c05_memory_off_an_execution_failure_stays_failed"
+    },
+    {
+      "gate_id": "INVENTORY-070",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c06_http_error_status_is_not_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c06_http_error_status_is_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-071",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c06_memory_off_http_error_status_is_not_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c06_memory_off_http_error_status_is_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-072",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_unverifiable_read_is_not_verified_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_unverifiable_read_is_not_verified_success"
+    },
+    {
+      "gate_id": "INVENTORY-073",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_fabricated_read_is_not_verified_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_fabricated_read_is_not_verified_success"
+    },
+    {
+      "gate_id": "INVENTORY-074",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_mutation_is_not_validated_by_the_executors_self_report",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_mutation_is_not_validated_by_the_executors_self_report"
+    },
+    {
+      "gate_id": "INVENTORY-075",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c08_task_interrupted_before_execution_is_not_run_and_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-076",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated"
+    },
+    {
+      "gate_id": "INVENTORY-077",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c10_conflicting_observations_do_not_coexist",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c10_conflicting_observations_do_not_coexist"
+    },
+    {
+      "gate_id": "INVENTORY-078",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_false_success_episode_does_not_become_knowledge",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c11_false_success_episode_does_not_become_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-079",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_false_negative_guidance_blocks_until_later_evidence_corrects_it",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c11_false_negative_guidance_blocks_until_later_evidence_corrects_it"
+    },
+    {
+      "gate_id": "INVENTORY-080",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c12_later_verified_success_corrects_earlier_failure",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c12_later_verified_success_corrects_earlier_failure"
+    },
+    {
+      "gate_id": "INVENTORY-081",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]"
+    },
+    {
+      "gate_id": "INVENTORY-082",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]"
+    },
+    {
+      "gate_id": "INVENTORY-083",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c03_memory_off_failed_optional_step_does_not_block_completion",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c03_memory_off_failed_optional_step_does_not_block_completion"
+    },
+    {
+      "gate_id": "INVENTORY-084",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_unverifiable_read_is_not_verified_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_memory_off_unverifiable_read_is_not_verified_success"
+    },
+    {
+      "gate_id": "INVENTORY-085",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_mutation_is_not_validated_by_self_report",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_memory_off_mutation_is_not_validated_by_self_report"
+    },
+    {
+      "gate_id": "INVENTORY-086",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_fabricated_read_is_not_verified_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c07_memory_off_fabricated_read_is_not_verified_success"
+    },
+    {
+      "gate_id": "INVENTORY-087",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-088",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated"
+    },
+    {
+      "gate_id": "INVENTORY-089",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c10_memory_off_conflicting_observations_status_only",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c10_memory_off_conflicting_observations_status_only"
+    },
+    {
+      "gate_id": "INVENTORY-090",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_memory_off_no_knowledge_no_skip",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c11_memory_off_no_knowledge_no_skip"
+    },
+    {
+      "gate_id": "INVENTORY-091",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c12_memory_off_later_success_runs",
+      "junit_id": "tests.test_canonical_outcome_contract::test_c12_memory_off_later_success_runs"
+    },
+    {
+      "gate_id": "INVENTORY-092",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_skipped_required_work_does_not_complete_task_or_goal",
+      "junit_id": "tests.test_false_success_end_to_end::test_skipped_required_work_does_not_complete_task_or_goal"
+    },
+    {
+      "gate_id": "INVENTORY-093",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_skipped_required_work_is_not_recorded_as_completed_knowledge",
+      "junit_id": "tests.test_false_success_end_to_end::test_skipped_required_work_is_not_recorded_as_completed_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-094",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_false_success_knowledge_does_not_survive_restart",
+      "junit_id": "tests.test_false_success_end_to_end::test_false_success_knowledge_does_not_survive_restart"
+    },
+    {
+      "gate_id": "INVENTORY-095",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_episode_verification_names_steps_that_were_not_established",
+      "junit_id": "tests.test_false_success_end_to_end::test_episode_verification_names_steps_that_were_not_established"
+    },
+    {
+      "gate_id": "INVENTORY-096",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_beliefs_about_one_resource_do_not_contradict",
+      "junit_id": "tests.test_false_success_end_to_end::test_beliefs_about_one_resource_do_not_contradict"
+    },
+    {
+      "gate_id": "INVENTORY-097",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_policy_denial_does_not_become_completion_or_achievable_knowledge",
+      "junit_id": "tests.test_false_success_end_to_end::test_policy_denial_does_not_become_completion_or_achievable_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-098",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_human_denial_does_not_become_completion_or_achievable_knowledge",
+      "junit_id": "tests.test_false_success_end_to_end::test_human_denial_does_not_become_completion_or_achievable_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-099",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_failed_work_is_recorded_as_failure_not_success",
+      "junit_id": "tests.test_false_success_end_to_end::test_failed_work_is_recorded_as_failure_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-100",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_retargeted_step_does_not_complete_the_goal",
+      "junit_id": "tests.test_false_success_end_to_end::test_retargeted_step_does_not_complete_the_goal"
+    },
+    {
+      "gate_id": "INVENTORY-101",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_false_prefer_does_not_redirect_work",
+      "junit_id": "tests.test_false_success_end_to_end::test_false_prefer_does_not_redirect_work"
+    },
+    {
+      "gate_id": "INVENTORY-102",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_http_error_status_is_not_a_successful_fetch",
+      "junit_id": "tests.test_false_success_end_to_end::test_http_error_status_is_not_a_successful_fetch"
+    },
+    {
+      "gate_id": "INVENTORY-103",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_unsupported_goal_is_not_completed_by_a_read",
+      "junit_id": "tests.test_false_success_end_to_end::test_unsupported_goal_is_not_completed_by_a_read"
+    },
+    {
+      "gate_id": "INVENTORY-104",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_non_finite_observation_is_not_accepted",
+      "junit_id": "tests.test_false_success_end_to_end::test_non_finite_observation_is_not_accepted"
+    },
+    {
+      "gate_id": "INVENTORY-105",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_unverified_read_is_not_recorded_as_verified_success",
+      "junit_id": "tests.test_false_success_end_to_end::test_unverified_read_is_not_recorded_as_verified_success"
+    },
+    {
+      "gate_id": "INVENTORY-106",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_model_plan_that_cannot_implement_the_goal_is_refused",
+      "junit_id": "tests.test_false_success_end_to_end::test_model_plan_that_cannot_implement_the_goal_is_refused"
+    },
+    {
+      "gate_id": "INVENTORY-107",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_plan_for_another_resource_does_not_complete_the_goal",
+      "junit_id": "tests.test_false_success_end_to_end::test_plan_for_another_resource_does_not_complete_the_goal"
+    },
+    {
+      "gate_id": "INVENTORY-108",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_redirect_hop_outside_the_policy_boundary_is_not_fetched",
+      "junit_id": "tests.test_false_success_end_to_end::test_redirect_hop_outside_the_policy_boundary_is_not_fetched"
+    },
+    {
+      "gate_id": "INVENTORY-109",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_declaration_outside_the_closed_vocabulary_is_refused",
+      "junit_id": "tests.test_false_success_end_to_end::test_declaration_outside_the_closed_vocabulary_is_refused"
+    },
+    {
+      "gate_id": "INVENTORY-110",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_provider_response_is_read_within_the_configured_bound",
+      "junit_id": "tests.test_false_success_end_to_end::test_provider_response_is_read_within_the_configured_bound"
+    },
+    {
+      "gate_id": "INVENTORY-111",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_approval_authorizes_exactly_one_payload",
+      "junit_id": "tests.test_false_success_end_to_end::test_approval_authorizes_exactly_one_payload"
+    },
+    {
+      "gate_id": "INVENTORY-112",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_crash_in_doubt_window_does_not_duplicate_append",
+      "junit_id": "tests.test_false_success_end_to_end::test_crash_in_doubt_window_does_not_duplicate_append"
+    },
+    {
+      "gate_id": "INVENTORY-113",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+      "junit_id": "tests.test_issue18_audit_regressions::test_audit_control_default_policy_still_denies_writes"
+    },
+    {
+      "gate_id": "INVENTORY-114",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_deep_nesting]"
+    },
+    {
+      "gate_id": "INVENTORY-115",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_extra_param]"
+    },
+    {
+      "gate_id": "INVENTORY-116",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_forbidden_authority_field]"
+    },
+    {
+      "gate_id": "INVENTORY-117",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_omitted_resource]"
+    },
+    {
+      "gate_id": "INVENTORY-118",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[model_oversized_param]"
+    },
+    {
+      "gate_id": "INVENTORY-119",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_cyclic]"
+    },
+    {
+      "gate_id": "INVENTORY-120",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_finite]"
+    },
+    {
+      "gate_id": "INVENTORY-121",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_mapping]"
+    },
+    {
+      "gate_id": "INVENTORY-122",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_non_string_key]"
+    },
+    {
+      "gate_id": "INVENTORY-123",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+      "junit_id": "tests.test_issue18_audit_regressions::test_hostile_boundary_negative_control[tool_output_oversize]"
+    },
+    {
+      "gate_id": "INVENTORY-124",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+      "junit_id": "tests.test_round21_outcome_truth::test_c01_all_required_steps_skipped_memory_off"
+    },
+    {
+      "gate_id": "INVENTORY-125",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c02_some_required_steps_skipped_blocks[False]"
+    },
+    {
+      "gate_id": "INVENTORY-126",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c04_authorization_denied_is_not_success[True]"
+    },
+    {
+      "gate_id": "INVENTORY-127",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c04_authorization_denied_is_not_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-128",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c05_capability_failure_is_not_success[True]"
+    },
+    {
+      "gate_id": "INVENTORY-129",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c05_capability_failure_is_not_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-130",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c06_error_status_is_not_success[True]"
+    },
+    {
+      "gate_id": "INVENTORY-131",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c06_error_status_is_not_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-132",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c08_interrupted_before_execution_is_not_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-133",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c09_in_doubt_mutation_is_never_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-134",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c10_conflicting_failed_attempts_never_become_success[True]"
+    },
+    {
+      "gate_id": "INVENTORY-135",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+      "junit_id": "tests.test_round21_outcome_truth::test_c10_conflicting_failed_attempts_never_become_success[False]"
+    },
+    {
+      "gate_id": "INVENTORY-136",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+      "junit_id": "tests.test_round21_outcome_truth::test_c12_later_genuine_success_is_recorded_as_positive_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-137",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+      "junit_id": "tests.test_round21_outcome_truth::test_c12_without_memory_the_corrected_world_completes"
+    },
+    {
+      "gate_id": "INVENTORY-138",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "junit_id": "tests.test_round21_outcome_truth::test_every_registered_gate_has_a_strict_xfail_test"
+    },
+    {
+      "gate_id": "INVENTORY-139",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c04_denial_then_replanning_never_completes[True]"
+    },
+    {
+      "gate_id": "INVENTORY-140",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c04_denial_then_replanning_never_completes[False]"
+    },
+    {
+      "gate_id": "INVENTORY-141",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c05_failure_then_replanning_skips_and_blocks[True]"
+    },
+    {
+      "gate_id": "INVENTORY-142",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c05_failure_then_replanning_skips_and_blocks[False]"
+    },
+    {
+      "gate_id": "INVENTORY-143",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c15_multi_cycle_failure_skip_never_completes[True]"
+    },
+    {
+      "gate_id": "INVENTORY-144",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c15_multi_cycle_failure_skip_never_completes[False]"
+    },
+    {
+      "gate_id": "INVENTORY-145",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]"
+    },
+    {
+      "gate_id": "INVENTORY-146",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]"
+    },
+    {
+      "gate_id": "INVENTORY-147",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c07_unknown_verification_policy_fails_closed[True]"
+    },
+    {
+      "gate_id": "INVENTORY-148",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c07_unknown_verification_policy_fails_closed[False]"
+    },
+    {
+      "gate_id": "INVENTORY-149",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+      "junit_id": "tests.test_round22_false_success_loop::test_c07_plan_schema_refuses_an_unknown_policy"
+    },
+    {
+      "gate_id": "INVENTORY-150",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+      "junit_id": "tests.test_round22_false_success_loop::test_c08_sequential_crash_before_a_required_step_resumes_and_executes"
+    },
+    {
+      "gate_id": "INVENTORY-151",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "junit_id": "tests.test_round22_false_success_loop::test_c08_concurrent_crash_leaves_a_required_step_non_terminal"
+    },
+    {
+      "gate_id": "INVENTORY-152",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+      "junit_id": "tests.test_round22_false_success_loop::test_c09_in_doubt_second_restart_stays_fenced[False]"
+    },
+    {
+      "gate_id": "INVENTORY-153",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+      "junit_id": "tests.test_round22_false_success_loop::test_c10_conflicting_terminal_outcomes_are_both_retained"
+    },
+    {
+      "gate_id": "INVENTORY-154",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+      "junit_id": "tests.test_round22_false_success_loop::test_c12_later_success_does_not_erase_the_historical_failure"
+    },
+    {
+      "gate_id": "INVENTORY-155",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+      "junit_id": "tests.test_round22_false_success_loop::test_c13_memory_disabled_records_no_knowledge"
+    },
+    {
+      "gate_id": "INVENTORY-156",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+      "junit_id": "tests.test_round22_false_success_loop::test_every_required_case_has_a_permanent_test"
+    },
+    {
+      "gate_id": "INVENTORY-157",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "junit_id": "tests.test_round22_false_success_loop::test_every_registered_gate_has_a_strict_xfail_test"
+    },
+    {
+      "gate_id": "INVENTORY-158",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "junit_id": "tests.test_round3_coordination_gates::test_every_registered_gate_has_a_strict_xfail_test"
+    },
+    {
+      "gate_id": "INVENTORY-159",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_optional_skip_does_not_block_verified_required_work",
+      "junit_id": "tests.test_round3_release_gates::test_c03_optional_skip_does_not_block_verified_required_work"
+    },
+    {
+      "gate_id": "INVENTORY-160",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_plan_without_required_work_is_refused",
+      "junit_id": "tests.test_round3_release_gates::test_c03_plan_without_required_work_is_refused"
+    },
+    {
+      "gate_id": "INVENTORY-161",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_stored_plan_without_required_work_never_completes",
+      "junit_id": "tests.test_round3_release_gates::test_c03_stored_plan_without_required_work_never_completes"
+    },
+    {
+      "gate_id": "INVENTORY-162",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_model_plan_cannot_declare_a_step_optional",
+      "junit_id": "tests.test_round3_release_gates::test_c03_model_plan_cannot_declare_a_step_optional"
+    },
+    {
+      "gate_id": "INVENTORY-163",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_memory_guidance_never_changes_optionality",
+      "junit_id": "tests.test_round3_release_gates::test_c03_memory_guidance_never_changes_optionality"
+    },
+    {
+      "gate_id": "INVENTORY-164",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_goal_evaluator_does_not_complete_an_all_optional_plan",
+      "junit_id": "tests.test_round3_release_gates::test_c03_goal_evaluator_does_not_complete_an_all_optional_plan"
+    },
+    {
+      "gate_id": "INVENTORY-165",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "junit_id": "tests.test_round3_release_gates::test_c08_concurrent_crash_leaves_a_required_step_non_terminal"
+    },
+    {
+      "gate_id": "INVENTORY-166",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_task]",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_task]"
+    },
+    {
+      "gate_id": "INVENTORY-167",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_tasks]",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_tasks]"
+    },
+    {
+      "gate_id": "INVENTORY-168",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_step_that_fails_on_retry_fails_the_task",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_step_that_fails_on_retry_fails_the_task"
+    },
+    {
+      "gate_id": "INVENTORY-169",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_run_tasks_never_replays_an_interrupted_mutation",
+      "junit_id": "tests.test_round3_release_gates::test_c08_run_tasks_never_replays_an_interrupted_mutation"
+    },
+    {
+      "gate_id": "INVENTORY-170",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_every_ambiguous_attempt_is_fenced",
+      "junit_id": "tests.test_round3_release_gates::test_c08_every_ambiguous_attempt_is_fenced"
+    },
+    {
+      "gate_id": "INVENTORY-171",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_undeclared_action_is_fenced_not_replayed",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_undeclared_action_is_fenced_not_replayed"
+    },
+    {
+      "gate_id": "INVENTORY-172",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_mutation_with_recorded_attempt_is_fenced",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_retry_safe_mutation_with_recorded_attempt_is_fenced"
+    },
+    {
+      "gate_id": "INVENTORY-173",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_mutation_without_recorded_attempt_runs_exactly_once",
+      "junit_id": "tests.test_round3_release_gates::test_c08_interrupted_mutation_without_recorded_attempt_runs_exactly_once"
+    },
+    {
+      "gate_id": "INVENTORY-174",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_real_crash_inside_an_undeclared_action_is_never_replayed",
+      "junit_id": "tests.test_round3_release_gates::test_c08_real_crash_inside_an_undeclared_action_is_never_replayed"
+    },
+    {
+      "gate_id": "INVENTORY-175",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_shaped_response_cannot_pass_a_structural_policy[ErrorShaped-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_error_shaped_response_cannot_pass_a_structural_policy[ErrorShaped-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-176",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_shaped_response_cannot_pass_a_structural_policy[BareErrorShaped-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_error_shaped_response_cannot_pass_a_structural_policy[BareErrorShaped-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-177",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_status_is_a_contradiction_even_when_re_observed",
+      "junit_id": "tests.test_round3_release_gates::test_c07_error_status_is_a_contradiction_even_when_re_observed"
+    },
+    {
+      "gate_id": "INVENTORY-178",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_status_is_authoritative[200]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_http_status_is_authoritative[200]"
+    },
+    {
+      "gate_id": "INVENTORY-179",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_status_is_authoritative[500]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_http_status_is_authoritative[500]"
+    },
+    {
+      "gate_id": "INVENTORY-180",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[True-succeeded]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[True-succeeded]"
+    },
+    {
+      "gate_id": "INVENTORY-181",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[False-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[False-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-182",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[https://example.invalid/other-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_http_evidence_must_be_bound_to_the_requested_url[https://example.invalid/other-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-183",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_real_http_capability_binds_the_requested_url",
+      "junit_id": "tests.test_round3_release_gates::test_c07_real_http_capability_binds_the_requested_url"
+    },
+    {
+      "gate_id": "INVENTORY-184",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_empty_or_malformed_schema_keys_is_not_a_requirement",
+      "junit_id": "tests.test_round3_release_gates::test_c07_empty_or_malformed_schema_keys_is_not_a_requirement"
+    },
+    {
+      "gate_id": "INVENTORY-185",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_plan_schema_refuses_empty_schema_keys",
+      "junit_id": "tests.test_round3_release_gates::test_c07_plan_schema_refuses_empty_schema_keys"
+    },
+    {
+      "gate_id": "INVENTORY-186",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutating_capability_with_unusable_default_is_refused_before_execution",
+      "junit_id": "tests.test_round3_release_gates::test_c07_mutating_capability_with_unusable_default_is_refused_before_execution"
+    },
+    {
+      "gate_id": "INVENTORY-187",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[True-succeeded]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[True-succeeded]"
+    },
+    {
+      "gate_id": "INVENTORY-188",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[False-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[False-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-189",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[None-failed]",
+      "junit_id": "tests.test_round3_release_gates::test_c07_mutation_is_established_only_by_post_state_observation[None-failed]"
+    },
+    {
+      "gate_id": "INVENTORY-190",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_unknown_policy_fails_closed",
+      "junit_id": "tests.test_round3_release_gates::test_c07_unknown_policy_fails_closed"
+    },
+    {
+      "gate_id": "INVENTORY-191",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_execution_success_is_not_verification_success",
+      "junit_id": "tests.test_round3_release_gates::test_c07_execution_success_is_not_verification_success"
+    },
+    {
+      "gate_id": "INVENTORY-192",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_capability_error_never_becomes_a_permission_belief",
+      "junit_id": "tests.test_round3_release_gates::test_c05_capability_error_never_becomes_a_permission_belief"
+    },
+    {
+      "gate_id": "INVENTORY-193",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_permission_belief_requires_the_exact_scope",
+      "junit_id": "tests.test_round3_release_gates::test_c05_permission_belief_requires_the_exact_scope"
+    },
+    {
+      "gate_id": "INVENTORY-194",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_real_denial_is_a_permission_belief",
+      "junit_id": "tests.test_round3_release_gates::test_c05_real_denial_is_a_permission_belief"
+    },
+    {
+      "gate_id": "INVENTORY-195",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_scope_denial_without_a_resource_is_not_attributed_to_a_target",
+      "junit_id": "tests.test_round3_release_gates::test_c05_scope_denial_without_a_resource_is_not_attributed_to_a_target"
+    },
+    {
+      "gate_id": "INVENTORY-196",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_uncertainty_and_missing_capability_produce_no_resource_belief",
+      "junit_id": "tests.test_round3_release_gates::test_c05_uncertainty_and_missing_capability_produce_no_resource_belief"
+    },
+    {
+      "gate_id": "INVENTORY-197",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_episode_claiming_success_over_a_skipped_step_is_not_promoted",
+      "junit_id": "tests.test_round3_release_gates::test_c11_episode_claiming_success_over_a_skipped_step_is_not_promoted"
+    },
+    {
+      "gate_id": "INVENTORY-198",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_legacy_episode_is_revalidated_not_trusted",
+      "junit_id": "tests.test_round3_release_gates::test_c11_legacy_episode_is_revalidated_not_trusted"
+    },
+    {
+      "gate_id": "INVENTORY-199",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_poisoned_achievable_belief_is_retired_and_cannot_verify_a_strategy",
+      "junit_id": "tests.test_round3_release_gates::test_c11_poisoned_achievable_belief_is_retired_and_cannot_verify_a_strategy"
+    },
+    {
+      "gate_id": "INVENTORY-200",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_poisoned_denial_belief_is_retired",
+      "junit_id": "tests.test_round3_release_gates::test_c11_poisoned_denial_belief_is_retired"
+    },
+    {
+      "gate_id": "INVENTORY-201",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_genuine_achievable_belief_survives_revalidation",
+      "junit_id": "tests.test_round3_release_gates::test_c11_genuine_achievable_belief_survives_revalidation"
+    },
+    {
+      "gate_id": "INVENTORY-202",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c12_later_verified_success_corrects_the_earlier_avoid",
+      "junit_id": "tests.test_round3_release_gates::test_c12_later_verified_success_corrects_the_earlier_avoid"
+    },
+    {
+      "gate_id": "INVENTORY-203",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_goal_blocks_on_skipped_required_work",
+      "junit_id": "tests.test_round3_release_gates::test_goal_blocks_on_skipped_required_work"
+    },
+    {
+      "gate_id": "INVENTORY-204",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_blocked_goal_does_not_replan_in_a_loop",
+      "junit_id": "tests.test_round3_release_gates::test_blocked_goal_does_not_replan_in_a_loop"
+    },
+    {
+      "gate_id": "INVENTORY-205",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_newer_plan_version_clears_the_stale_blocker_and_completes",
+      "junit_id": "tests.test_round3_release_gates::test_newer_plan_version_clears_the_stale_blocker_and_completes"
+    },
+    {
+      "gate_id": "INVENTORY-206",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_shared_goal_loop_blocks_on_skipped_work",
+      "junit_id": "tests.test_round3_release_gates::test_shared_goal_loop_blocks_on_skipped_work"
+    },
+    {
+      "gate_id": "INVENTORY-207",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_goal_named_avoided_resource_is_skipped_and_never_substituted",
+      "junit_id": "tests.test_round3_release_gates::test_goal_named_avoided_resource_is_skipped_and_never_substituted"
+    },
+    {
+      "gate_id": "INVENTORY-208",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_blocks_on_skipped_required_steps",
+      "junit_id": "tests.test_round3_release_gates::test_evaluator_blocks_on_skipped_required_steps"
+    },
+    {
+      "gate_id": "INVENTORY-209",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_skip_only_failure_is_skipped_work_not_a_replan_trigger",
+      "junit_id": "tests.test_round3_release_gates::test_evaluator_skip_only_failure_is_skipped_work_not_a_replan_trigger"
+    },
+    {
+      "gate_id": "INVENTORY-210",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_real_execution_failure_still_triggers_a_replan",
+      "junit_id": "tests.test_round3_release_gates::test_evaluator_real_execution_failure_still_triggers_a_replan"
+    },
+    {
+      "gate_id": "INVENTORY-211",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_optional_skip_does_not_block_and_duplicate_cannot_rescue",
+      "junit_id": "tests.test_round3_release_gates::test_evaluator_optional_skip_does_not_block_and_duplicate_cannot_rescue"
+    },
+    {
+      "gate_id": "INVENTORY-212",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_work_skipped_blocker_is_a_mirror",
+      "junit_id": "tests.test_round3_release_gates::test_evaluator_work_skipped_blocker_is_a_mirror"
+    },
+    {
+      "gate_id": "INVENTORY-213",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_skipped_work_is_a_typed_failure_record_not_success",
+      "junit_id": "tests.test_round3_release_gates::test_skipped_work_is_a_typed_failure_record_not_success"
+    },
+    {
+      "gate_id": "INVENTORY-214",
+      "group": "issue79_full_gate_file_inventory",
+      "status": "collected_on_frozen_baseline",
+      "required_for_release": true,
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_success_without_a_verification_policy_is_unverified_not_passed",
+      "junit_id": "tests.test_round3_release_gates::test_success_without_a_verification_policy_is_unverified_not_passed"
+    }
+  ],
+  "inventory_note": "Collection is not PASS. Frozen baseline lacks CI runner/lockfile/manifest/contract files. Inventory spans all ordinary nodes in seven gate files (87 legacy + 116 candidate-file nodes, with 7 overlapping coordination nodes), excluding one forbidden NOTSET placeholder. Pending independent gates retained fail-closed. New remediation SHA not designated."
+}

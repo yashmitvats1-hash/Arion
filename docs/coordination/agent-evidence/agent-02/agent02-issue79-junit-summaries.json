@@ -1,0 +1,379 @@
+{
+  "r6-modeA": {
+    "description": "81c013c, no install, cwd=/tmp/wt-r6, shipped addopts",
+    "evidence_file": "agent02-issue79-junit-r6-modeA.xml",
+    "sha256_of_source_xml": "9fab0ceaf8742083c2f1a159fb388b9243d4d73850c7cef2b894f0e9c9ef6af9",
+    "total": 2814,
+    "passed": 2811,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "not_passed": [
+      {
+        "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path",
+        "outcome": "SKIPPED",
+        "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+      },
+      {
+        "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "outcome": "SKIPPED",
+        "message": "symlinks not supported on this platform"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "outcome": "SKIPPED",
+        "message": "got empty parameter set for (probe, finding, invariant)"
+      }
+    ]
+  },
+  "r6-modeB": {
+    "description": "81c013c, editable install of the 81c013c export, run from the export",
+    "evidence_file": "agent02-issue79-junit-r6-modeB.xml",
+    "sha256_of_source_xml": "071ea52cfbc7b0aa144a92cbf6946d265d148fff2209daf323eedf95db9f22ce",
+    "total": 2814,
+    "passed": 2810,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 3,
+    "not_passed": [
+      {
+        "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path",
+        "outcome": "SKIPPED",
+        "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+      },
+      {
+        "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "outcome": "SKIPPED",
+        "message": "symlinks not supported on this platform"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_standalone_script_that_cannot_import_fails_loudly",
+        "outcome": "FAILED",
+        "message": "assert 'reproduced' not in '{\"after_cra... \"failed\"}\\n'"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "outcome": "SKIPPED",
+        "message": "got empty parameter set for (probe, finding, invariant)"
+      }
+    ]
+  },
+  "r6-modeC": {
+    "description": "81c013c, foreign editable install of main 77dad38, run from /tmp/wt-r6",
+    "evidence_file": "agent02-issue79-junit-r6-modeC.xml",
+    "sha256_of_source_xml": "8fb42839a0c201938242d77c37b2624e26162f4735e18f83d499aec32622f67b",
+    "total": 2814,
+    "passed": 2811,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 3,
+    "not_passed": [
+      {
+        "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path",
+        "outcome": "SKIPPED",
+        "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+      },
+      {
+        "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "outcome": "SKIPPED",
+        "message": "symlinks not supported on this platform"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "outcome": "SKIPPED",
+        "message": "got empty parameter set for (probe, finding, invariant)"
+      }
+    ]
+  },
+  "r6-forced-foreign-children": {
+    "description": "81c013c, children forced to import main 77dad38 via Fresh-06 finder (.pth)",
+    "evidence_file": "agent02-issue79-junit-r6-forced-foreign-children.xml",
+    "sha256_of_source_xml": "05300b2f94f2bc547d551d5ce29948992e650e50b1a4c594bc34109ba7b9be44",
+    "total": 2814,
+    "passed": 2794,
+    "failed": 17,
+    "errors": 0,
+    "skipped": 3,
+    "not_passed": [
+      {
+        "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path",
+        "outcome": "SKIPPED",
+        "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+      },
+      {
+        "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "outcome": "SKIPPED",
+        "message": "symlinks not supported on this platform"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point",
+        "outcome": "FAILED",
+        "message": "RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/wt-r6/scripts/audit_issue18_repro.py\\\", line 629, in <module"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe",
+        "outcome": "FAILED",
+        "message": "assert '/tmp/pytest-of-user/pytest-23/test_f10_foreign_tree_child_fa0/foreign' in 'crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recen.../__init__.py\", \"c"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point",
+        "outcome": "FAILED",
+        "message": "IndexError: list index out of range"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit",
+        "outcome": "FAILED",
+        "message": "AssertionError: hard exit: child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'record_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'cap_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'cap_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle2_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle2_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-r6/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking",
+        "outcome": "FAILED",
+        "message": "subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\\nimport os, sys\\nsys.path.insert(0, \\'/tmp/wt-r6\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import FilesystemAppendCapabil"
+      },
+      {
+        "node_id": "tests.test_git_meta_robustness::test_append_to_fifo_never_blocks",
+        "outcome": "FAILED",
+        "message": "subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\\nimport sys\\nsys.path.insert(0, \\'/tmp/wt-r6\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import FilesystemAppendCapability\\"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "outcome": "SKIPPED",
+        "message": "got empty parameter set for (probe, finding, invariant)"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F10-crash-append]",
+        "outcome": "FAILED",
+        "message": "Failed: F10: probe did not execute to completion: RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/wt-r6/scri"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed",
+        "outcome": "FAILED",
+        "message": "AssertionError: undeclared mutation crash: child imported a foreign tree /tmp/f79/main-export/arion/__init__.py (expected /tmp/wt-r6/arion/__init__.py)"
+      },
+      {
+        "node_id": "tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once",
+        "outcome": "FAILED",
+        "message": "AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>"
+      }
+    ]
+  },
+  "pin-forced-foreign-children": {
+    "description": "5c505a4, children forced to import main 77dad38 via Fresh-06 finder (.pth)",
+    "evidence_file": "agent02-issue79-junit-pin-forced-foreign-children.xml",
+    "sha256_of_source_xml": "05ad62ad828ff37f190979eb7d81c24fc3ed3691165367d2c577c4bb8243e90e",
+    "total": 2797,
+    "passed": 2778,
+    "failed": 16,
+    "errors": 0,
+    "skipped": 3,
+    "not_passed": [
+      {
+        "node_id": "tests.smoke.test_live_provider::test_live_provider_full_path",
+        "outcome": "SKIPPED",
+        "message": "ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it."
+      },
+      {
+        "node_id": "tests.test_capabilities::test_escape_via_symlink_blocked",
+        "outcome": "SKIPPED",
+        "message": "symlinks not supported on this platform"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point",
+        "outcome": "FAILED",
+        "message": "RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/wt-pin/scripts/audit_issue18_repro.py\\\", line 629, in <modul"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_foreign_tree_child_fails_the_probe",
+        "outcome": "FAILED",
+        "message": "assert '/tmp/pytest-of-user/pytest-24/test_f10_foreign_tree_child_fa0/foreign' in 'crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recen...__init__.py\", \"ch"
+      },
+      {
+        "node_id": "tests.test_f10_child_import_attestation::test_f10_standalone_script_run_reaches_the_crash_point",
+        "outcome": "FAILED",
+        "message": "IndexError: list index out of range"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_journal_row_survives_a_hard_process_exit",
+        "outcome": "FAILED",
+        "message": "AssertionError: hard exit: child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w0_crash_before_the_journal_row_replays_exactly_once",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'record_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'cap_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'cap_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w4_crash_after_the_capability_before_the_settle_fences",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_before_lockable': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w5_non_lockable_crash_before_the_second_settle_is_harmless",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle2_before': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle1_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_f10_crash_recovery_verification::test_w9_after_everything_is_durable_nothing_is_in_doubt",
+        "outcome": "FAILED",
+        "message": "AssertionError: mode 'settle2_after': child imported another tree: /tmp/f79/main-export/arion/__init__.py != /tmp/wt-pin/arion/__init__.py"
+      },
+      {
+        "node_id": "tests.test_git_meta_robustness::test_append_fifo_toctou_window_refused_not_blocking",
+        "outcome": "FAILED",
+        "message": "subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\\nimport os, sys\\nsys.path.insert(0, \\'/tmp/wt-pin\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import FilesystemAppendCapabi"
+      },
+      {
+        "node_id": "tests.test_git_meta_robustness::test_append_to_fifo_never_blocks",
+        "outcome": "FAILED",
+        "message": "subprocess.TimeoutExpired: Command '['/tmp/f79/venv-finder/bin/python', '-c', '\\nimport sys\\nsys.path.insert(0, \\'/tmp/wt-pin\\')\\nfrom pathlib import Path\\nfrom arion.capabilities.append import FilesystemAppendCapability"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]",
+        "outcome": "SKIPPED",
+        "message": "got empty parameter set for (probe, finding, invariant)"
+      },
+      {
+        "node_id": "tests.test_issue18_audit_regressions::test_issue18_fixed_invariant[F10-crash-append]",
+        "outcome": "FAILED",
+        "message": "Failed: F10: probe did not execute to completion: RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/wt-pin/scr"
+      },
+      {
+        "node_id": "tests.test_scheduler_restart::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once",
+        "outcome": "FAILED",
+        "message": "AssertionError: assert <GoalStatus.B...ED: 'blocked'> == <GoalStatus.C...: 'completed'>"
+      }
+    ]
+  },
+  "pin-round5-focused-file": {
+    "description": "5c505a4 + tests/test_round5_retry_declaration_gates.py copied from 81c013c (negative control)",
+    "evidence_file": "agent02-issue79-junit-round5-focused-on-pin.xml",
+    "sha256_of_source_xml": "9f66a796df97dbf9b24fbbabda4821d3b78b8e8f6e6708ec9944090e7d28a06a",
+    "total": 17,
+    "passed": 5,
+    "failed": 12,
+    "errors": 0,
+    "skipped": 0,
+    "not_passed": [
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_action_spec_to_dict_reports_declaration_provenance",
+        "outcome": "FAILED",
+        "message": "KeyError: 'retry_safe_declared'"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_authz_fingerprint_changes_with_each_retry_declaration",
+        "outcome": "FAILED",
+        "message": "AssertionError: fingerprint ignores retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs0-False]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs1-False]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs2-False]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs3-False]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs4-False]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs5-True]",
+        "outcome": "FAILED",
+        "message": "AssertionError: arion.capabilities.registry does not expose is_declared_retry_safe"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_retry_safe_true_without_idempotent_is_not_retried",
+        "outcome": "FAILED",
+        "message": "assert 2 == 1"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_stored_approval_does_not_survive_a_retry_declaration_change",
+        "outcome": "FAILED",
+        "message": "AssertionError: stale approval authorised execution after the change"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_undeclared_mutation_failure_is_not_retried_and_is_fenced",
+        "outcome": "FAILED",
+        "message": "AssertionError: undeclared mutation attempted 2x"
+      },
+      {
+        "node_id": "tests.test_round5_retry_declaration_gates::test_undeclared_mutation_is_journaled_before_dispatch",
+        "outcome": "FAILED",
+        "message": "AssertionError: no in-flight mutation intent existed when the effect was applied"
+      }
+    ]
+  }
+}

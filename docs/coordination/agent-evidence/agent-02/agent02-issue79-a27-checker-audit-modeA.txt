@@ -1,0 +1,27 @@
+## Arion CI Gate Summary — agent02-working-81c013c-modeA-full
+
+- **Verdict:** **NOT RELEASE-READY (unresolved strict xfails, unexpected skips, or failures present)**
+- **Branch / Commit:** `HEAD` @ `81c013cc6d18ae88edec17097fba107dc55cf2d2`
+- **Python:** `3.11.2`
+
+| Total | Passed | Failed | Errors | Skipped (`pytest.skip`) | Unexpected Skips | Unresolved Strict XFail Defects (`pytest.xfail`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2814 | 2811 | 0 | 0 | 3 | 2 | **0** |
+
+### Unexpected Skips (FAILED GATE)
+
+- `tests.test_capabilities::test_escape_via_symlink_blocked` — symlinks not supported on this platform
+- `tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]` — got empty parameter set for (probe, finding, invariant)
+
+### Explicitly Allowed Skips
+
+- `tests.smoke.test_live_provider::test_live_provider_full_path` — ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+
+### Empty Parameter Sets (`[NOTSET]`, forbidden in release mode)
+
+- `tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]`
+
+### Exact Gate Manifest Check
+
+- Required: **214** · Passed: **195** · Not Passed: **0** · Missing: **16** · Pending Node ID: **3** · All Passed: **`False`**
+

@@ -1,0 +1,125 @@
+# Agent 2 evidence (Issue #79) - owner-lane suites executed against one exact working SHA
+# working tree=/tmp/wt-r6 sha=81c013cc6d18ae88edec17097fba107dc55cf2d2 (expected 81c013cc6d18ae88edec17097fba107dc55cf2d2)
+# frozen baseline for comparison=5c505a413de867d485a53ad8d66da5bd097cb9c2; nothing here is CI; no file of the working tree was changed
+# python=3.11.2 interpreter=/home/user/Arion/.venv/bin/python
+# pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>` (cwd = the working tree, or a throw-away directory for standalone suites)
+
+## A21  owner_commit=b88cf4f3d988e2bef8b5bab664a679e44ed03b0f committed=2026-12-06T10:44:11+00:00
+    lane: P1 persisted terminal states and repeated calls (Agent 21 round 5, PR #44)
+    owner commit subject: Agent 21 round 5: reword the registry's placeholder note so no literal placeholder token remains in the evidence of record
+    copied docs/coordination/agent-evidence/agent-21/round5-2026-12-06/r5-candidate-checks-108.py -> r5-candidate-checks.py
+    copied docs/coordination/agent-evidence/agent-21/round4-2026-12-05/terminal-state-probe-64.py -> terminal-state-probe-64.py
+    copied docs/coordination/agent-evidence/agent-21/round4-2026-12-05/r4-candidate-checks-36.py -> r4-candidate-checks-36.py
+### standalone pytest (cwd=/tmp/a02-f79-oa2775a5/a21): exit=1 elapsed=12.5s :: 40 failed, 67 passed, 1 skipped in 12.29s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-oa2775a5/A21-standalone.xml -rxs r5-candidate-checks.py
+    outcome counts: FAILED=40, PASSED=67, SKIPPED=1
+    FAILED       r5-candidate-checks::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported  :: AssertionError: the imported arion/ subtree is NOT byte-identical to the frozen pin 5c505a413d: inventory md5 8e602d3a5b3dcfbb4041c7cca1d559cc != a5c8328f5b6b90ef678eb0b46266edb9. Counts from this run must not be reported against that SHA.
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[failure]  :: AssertionError: failure: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[denial]  :: AssertionError: denial: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[unverifiable]  :: AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_required_unsuccess_is_terminal_on_the_first_call[skip]  :: AssertionError: skip: after ONE run_goal over required work that can never succeed (step_statuses=['skipped']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[failure]  :: AssertionError: failure: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[denial]  :: AssertionError: denial: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    FAILED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[unverifiable]  :: AssertionError: unverifiable: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+    PASSED       r5-candidate-checks::test_r5_repeated_run_goal_never_mints_a_new_task[skip]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[success]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[failure]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[skip]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[denial]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_task_row_preserves_every_planned_step[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[failure]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[denial]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_no_success_signal_without_verified_required_work[skip]
+    FAILED       r5-candidate-checks::test_r5_denial_blocks_the_goal_on_the_observing_call  :: AssertionError: denial: after the invocation that observed the refusal the goal carries no blocker at all (state 'active', task 'failed', steps ['failed']): an operator reading the goal row cannot tell that authorization was refused
+    FAILED       r5-candidate-checks::test_r5_denial_blocker_eventually_appears_and_then_stays  :: AssertionError: denial: no invocation in 3 restart-separated calls ever recorded a denial-cued goal blocker (blockers per call: [[], [], []], goal states ['active', 'active', 'active']). The refusal is durable only in episode provenance, so the goal row never tells an operator why work stopped.
+    FAILED       r5-candidate-checks::test_r5_skip_blocks_the_goal_on_the_observing_call  :: AssertionError: skip: after the invocation that observed unexecuted required work the goal is 'active' with NO blocker (task 'failed', steps ['skipped']): the durable record does not yet say that required work was not executed
+    PASSED       r5-candidate-checks::test_r5_skip_converges_to_a_durable_blocker_and_stays
+    PASSED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[success]
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[failure]  :: AssertionError: failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[skip]  :: AssertionError: skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[denial]  :: AssertionError: denial: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[unverifiable]  :: AssertionError: unverifiable: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_failure]  :: AssertionError: optional_failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+    FAILED       r5-candidate-checks::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_skip]  :: AssertionError: optional_skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[success]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[failure]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[skip]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[denial]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[success]
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[failure]  :: AssertionError: failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[skip]  :: AssertionError: skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[denial]  :: AssertionError: denial: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[unverifiable]  :: AssertionError: unverifiable: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_failure]  :: AssertionError: optional_failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+    FAILED       r5-candidate-checks::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_skip]  :: AssertionError: optional_skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[success]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[failure]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[skip]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[denial]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_terminal_state_is_stable_across_a_restart[optional_skip]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[failure]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[denial]
+    PASSED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[unverifiable]
+    FAILED       r5-candidate-checks::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[skip]  :: AssertionError: skip: invocation 1 recorded a DIFFERENT durable terminal state depending on the entry path - pre-planned task {'task_status': 'failed', 'step_statuses': ['skipped'], 'goal_status': 'active', 'goal_blockers': []} vs plain run_goal {'task_status': 'failed', 'step_statuses': ['skipped']
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[failure]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[denial]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[skip]
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[failure]  :: AssertionError: failure: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[denial]  :: AssertionError: denial: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[unverifiable]  :: AssertionError: unverifiable: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[skip]  :: AssertionError: skip: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+    FAILED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_failure]  :: AssertionError: required_false/optional_failure: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'failed']: verified required success was erased by an optional step's outcome
+    FAILED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_skip]  :: AssertionError: required_false/optional_skip: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'skipped']: verified required success was erased by an optional step's outcome
+    PASSED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_failure]
+    PASSED       r5-candidate-checks::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_skip]
+    FAILED       r5-candidate-checks::test_r5_required_predicates_agree_for_one_plan[required_false]  :: AssertionError: required_false: the required-set predicates disagree for ONE persisted task: {'arion.state.models.task_required_steps': [0, 1], 'arion.state.outcomes.step_is_required': [0]}. The engine completes tasks with one set and the outcome evaluator reasons with the other.
+    PASSED       r5-candidate-checks::test_r5_required_predicates_agree_for_one_plan[optional_true]
+    PASSED       r5-candidate-checks::test_r5_persisted_flags_match_the_declaration[required_false]
+    PASSED       r5-candidate-checks::test_r5_persisted_flags_match_the_declaration[optional_true]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_is_never_reported_completed[required_false]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_is_never_reported_completed[optional_true]
+    PASSED       r5-candidate-checks::test_r5_all_optional_plan_preserves_its_planned_steps[required_false]
+    FAILED       r5-candidate-checks::test_r5_all_optional_plan_preserves_its_planned_steps[optional_true]  :: AssertionError: optional_true: the all-optional plan had 2 steps but the persisted task row carries 0 ([]) with status 'failed': the refusal destroyed the plan it refused, so the record cannot show what was declined
+    PASSED       r5-candidate-checks::test_r5_required_unverified_with_optional_success_still_fails[required_false]
+    PASSED       r5-candidate-checks::test_r5_required_unverified_with_optional_success_still_fails[optional_true]
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[false]  :: AssertionError: PlanStep.from_dict(optional='false') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[no]  :: AssertionError: PlanStep.from_dict(optional='no') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[0]  :: AssertionError: PlanStep.from_dict(optional='0') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[1]  :: AssertionError: PlanStep.from_dict(optional='1') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    FAILED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[yes]  :: AssertionError: PlanStep.from_dict(optional='yes') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+    PASSED       r5-candidate-checks::test_r5_non_boolean_optionality_declaration_fails_closed[]
+    PASSED       r5-candidate-checks::test_r5_legacy_step_without_optionality_flags_rehydrates_as_required
+    SKIPPED      r5-candidate-checks::test_r5_conflicting_optionality_record_is_inconclusive  :: INCONCLUSIVE by ownership: `required=True` + `optional=True` resolves to OPTIONAL on this tree (step_is_required=False, predicates={'arion.state.models.task_required_steps': [], 'arion.state.outcomes.step_is_required': [], 'arion.state.outcomes.evaluate_completion.required': []}). Issue #78 §2 (Fres
+    PASSED       r5-candidate-checks::test_r5_optionality_survives_a_persistence_round_trip[required_false]
+    PASSED       r5-candidate-checks::test_r5_optionality_survives_a_persistence_round_trip[optional_true]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[success]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[failure]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[skip]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[denial]
+    PASSED       r5-candidate-checks::test_r5_stores_agree_on_the_terminal_state[optional_failure]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[failure]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[denial]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[unverifiable]
+    PASSED       r5-candidate-checks::test_r5_one_invocation_records_at_most_one_episode_per_task[skip]
+    PASSED       r5-candidate-checks::test_r5_pending_approval_never_executes_the_step
+    PASSED       r5-candidate-checks::test_r5_cancellation_is_terminal_and_stable_across_restarts
+    FAILED       r5-candidate-checks::test_r5_cancelled_goal_leaves_no_live_pending_approval  :: AssertionError: the goal is cancelled but 1 approval request(s) are still PENDING and expire_stale_approvals() settled none of them (returned []): an operator can still approve work for a goal that no longer exists
+    FAILED       r5-candidate-checks::test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval  :: AssertionError: arion.bootstrap.build_engine produced an engine with approval_ttl_seconds=None; build_engine does not even accept that parameter (exposes_ttl=False) although the engine constructor does (exposes_ttl=True). With ttl=None, expire_stale_approvals() returns [] and no PENDING approval eve
+    PASSED       r5-candidate-checks::test_r5_approval_expiry_works_when_a_ttl_is_configured
+    PASSED       r5-candidate-checks::test_r5_a_terminal_goal_closure_is_distinguishable_from_an_operator_denial
+    FAILED       r5-candidate-checks::test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness  :: AssertionError: tests/conftest.py's `sandbox` fixture pre-creates ['escape.txt'] and tests/test_capabilities.py::test_escape_via_symlink_blocked creates the same name, so its `symlink_to` raises FileExistsError (an OSError) and the handler at tests/test_capabilities.py:53 reports ['symlinks not supp
+    PASSED       r5-candidate-checks::test_r5_symlink_containment_positive_control_with_a_fresh_target_name
+    PASSED       r5-candidate-checks::test_r5_issue18_gate_coverage_is_complete_when_the_strict_xfail_list_is_empty
+    PASSED       r5-candidate-checks::test_r5_child_import_attestation_is_wired_into_the_crash_probe
+    PASSED       r5-candidate-checks::test_r5_agent21_probe_modules_are_inert_in_the_shared_suite
+    artifact kept: /tmp/f79/artifacts/foreign-gates-a21-A21-r5-dump.json
+

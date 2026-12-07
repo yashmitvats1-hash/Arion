@@ -1,0 +1,52 @@
+# Agent 2 evidence (Issue #79) - owner-lane suites executed against one exact working SHA
+# working tree=/tmp/wt-r6 sha=81c013cc6d18ae88edec17097fba107dc55cf2d2 (expected 81c013cc6d18ae88edec17097fba107dc55cf2d2)
+# frozen baseline for comparison=5c505a413de867d485a53ad8d66da5bd097cb9c2; nothing here is CI; no file of the working tree was changed
+# python=3.11.2 interpreter=/home/user/Arion/.venv/bin/python
+# pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>` (cwd = the working tree, or a throw-away directory for standalone suites)
+
+## A27PORT  owner_commit=fa2a55695f14c81baceea2d2fbab5da9c5d20b34 committed=2026-12-07T08:12:24+00:00
+    lane: portability probe: Agent 27's CI contract file WITH its own CI overlay (scripts/ci_*.py, requirements-dev.lock, docs/ci/*) from the same owner commit, run against the working SHA's production code; not a gate of the working SHA and not a port
+    owner commit subject: ci(agent-27): reconcile frozen gate inventory and fail-closed runner for issue 79
+    copied tests/test_ci_reproducibility_contract.py -> tests/test_ci_reproducibility_contract.py
+    copied scripts/ci_check_junit_gates.py -> scripts/ci_check_junit_gates.py
+    copied scripts/ci_platform_guard.py -> scripts/ci_platform_guard.py
+    copied scripts/ci_run_focused_suites.py -> scripts/ci_run_focused_suites.py
+    copied scripts/ci_verify_subprocess_gates.py -> scripts/ci_verify_subprocess_gates.py
+    copied requirements-dev.lock -> requirements-dev.lock
+    copied docs/ci/ci.yml -> docs/ci/ci.yml
+    copied docs/ci/gate-manifest.json -> docs/ci/gate-manifest.json
+### manifest node ids: exit=0 elapsed=0.5s :: 2 passed in 0.09s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-bcrnlpfe/A27PORT-manifest.xml tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+    outcome counts: PASSED=2
+    PASSED       tests.test_ci_reproducibility_contract::test_autonomy_excluded_subsystems_absent_from_arion
+    PASSED       tests.test_ci_reproducibility_contract::test_filesystem_read_symlink_escape_actively_blocked
+### whole path tests/test_ci_reproducibility_contract.py: exit=0 elapsed=0.7s :: 25 passed in 0.32s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-bcrnlpfe/A27PORT-whole.xml tests/test_ci_reproducibility_contract.py
+    outcome counts: PASSED=25
+    PASSED       tests.test_ci_reproducibility_contract::test_lockfile_pins_all_required_packages_with_sha256
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_passes_on_supported_linux_311
+    PASSED       tests.test_ci_reproducibility_contract::test_f10_subprocess_evaluator_rejects_false_green_import_failure
+    PASSED       tests.test_ci_reproducibility_contract::test_f10_evaluator_rejects_foreign_tree_child_import
+    PASSED       tests.test_ci_reproducibility_contract::test_autonomy_excluded_subsystems_absent_from_arion
+    PASSED       tests.test_ci_reproducibility_contract::test_gate_manifest_json_is_valid_and_has_unique_gate_ids
+    PASSED       tests.test_ci_reproducibility_contract::test_release_gate_rejects_lenient_allow_skips_and_missing_manifest_gates
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs0-UNSUPPORTED PLATFORM]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs1-UNSUPPORTED PLATFORM]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs2-UNSUPPORTED PYTHON]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs3-UNSUPPORTED PYTHON]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs4-MISSING /proc/self/fd]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs5-MISSING os.O_NOFOLLOW]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs6-MISSING os.O_DIRECTORY]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_fails_closed_on_missing_primitives[kwargs7-MISSING dir_fd]
+    PASSED       tests.test_ci_reproducibility_contract::test_platform_guard_detects_dependency_drift
+    PASSED       tests.test_ci_reproducibility_contract::test_junit_gate_separates_skip_from_xfail_and_catches_silent_symlink_skip
+    PASSED       tests.test_ci_reproducibility_contract::test_junit_gate_release_mode_blocks_on_strict_xfails
+    PASSED       tests.test_ci_reproducibility_contract::test_junit_gate_release_mode_passes_only_with_zero_xfails_and_zero_failures
+    PASSED       tests.test_ci_reproducibility_contract::test_junit_gate_analyze_direct_wildcard_and_rejects_f05_skip_under_exact_notset
+    PASSED       tests.test_ci_reproducibility_contract::test_focused_suite_manifest_resolves_all_core_suites_on_repo
+    PASSED       tests.test_ci_reproducibility_contract::test_focused_suite_runner_fails_closed_on_empty_tree
+    PASSED       tests.test_ci_reproducibility_contract::test_ci_workflow_security_and_reproducibility_invariants
+    PASSED       tests.test_ci_reproducibility_contract::test_filesystem_read_symlink_escape_actively_blocked
+    PASSED       tests.test_ci_reproducibility_contract::test_concurrency_overlap_proven_by_barrier_without_wallclock_threshold
+### worktree after cleanup: CLEAN
+

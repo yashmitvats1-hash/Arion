@@ -1,0 +1,263 @@
+# Agent 2 evidence (Issue #79) - owner-lane suites executed against one exact working SHA
+# working tree=/tmp/wt-r6 sha=81c013cc6d18ae88edec17097fba107dc55cf2d2 (expected 81c013cc6d18ae88edec17097fba107dc55cf2d2)
+# frozen baseline for comparison=5c505a413de867d485a53ad8d66da5bd097cb9c2; nothing here is CI; no file of the working tree was changed
+# python=3.11.2 interpreter=/home/user/Arion/.venv/bin/python
+# pytest invocation: `python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=<tmp> <node ids>` (cwd = the working tree, or a throw-away directory for standalone suites)
+
+## A25  owner_commit=896db6d3449071180542861077714a4dfeb6fb61 committed=2026-12-06T09:59:31+00:00
+    lane: P0 replay of completed external effects (Agent 25, PR #50)
+    owner commit subject: test(agent25): report Round 5 multi-cycle replay findings
+    copied tests/independent/agent-25/test_agent25_round5_multicycle_replay.py -> tests/independent/agent-25/test_agent25_round5_multicycle_replay.py
+    copied scripts/agent25_round5_composition.py -> scripts/agent25_round5_composition.py
+    copied scripts/agent25_redteam_repro.py -> scripts/agent25_redteam_repro.py
+### whole path tests/independent/agent-25/test_agent25_round5_multicycle_replay.py: exit=1 elapsed=2.6s :: 6 failed, 5 passed in 2.32s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A25-whole.xml tests/independent/agent-25/test_agent25_round5_multicycle_replay.py
+    outcome counts: FAILED=6, PASSED=5
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_source_import_attests_to_the_frozen_candidate  :: AssertionError: assert '81c013cc6d18...a107dc55cf2d2' == '5c505a413de8...da5bd097cb9c2'
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_execution_failure_and_restart  :: AssertionError: {'case': 'R5-execution', 'goal_id': 'goal_66acf66f7102', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'fa...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_verification_failure_and_restart  :: AssertionError: {'case': 'R5-verify', 'goal_id': 'goal_605c917efc64', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'faile...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_policy_denial_and_restart  :: AssertionError: {'case': 'R5-deny', 'goal_id': 'goal_ae148eb235b7', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'failed'...s': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'failed', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_approval_denial_and_restart  :: AssertionError: {'case': 'R5-approval_denied', 'goal_id': 'goal_4154ab3fb0f0', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_statu...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+    FAILED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_successful_append_is_not_replayed_after_later_approval_expiry_and_restart  :: AssertionError: {'case': 'R5-approval_expired', 'goal_id': 'goal_251d7b78ba99', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_stat...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+    PASSED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_matched_positive_control_completes_without_replaying_prior_effect[execution]
+    PASSED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_matched_positive_control_completes_without_replaying_prior_effect[verify]
+    PASSED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_matched_positive_control_completes_without_replaying_prior_effect[deny]
+    PASSED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_matched_positive_control_completes_without_replaying_prior_effect[approval_denied]
+    PASSED       tests.independent.agent-25.test_agent25_round5_multicycle_replay::test_matched_positive_control_completes_without_replaying_prior_effect[approval_expired]
+### worktree after cleanup: CLEAN
+
+## A10R6  owner_commit=10a41aaf34ff159bcd7559c2f808f9d2888a45dc committed=2026-12-07T08:11:09+00:00
+    lane: P0 prior-effect preservation challenge model (Agent 10 round 6, PR #48) - model tests, no production import
+    owner commit subject: Agent 10 (round 6): record publication (69fd234, PR #48 comment 7475890017, Issue #79 blocked)
+    copied docs/coordination/agent-evidence/agent-10/round6/test_agent10_replay_challenge.py -> test_agent10_replay_challenge.py
+    copied docs/coordination/agent-evidence/agent-10/round6/replay_challenge.py -> replay_challenge.py
+### standalone pytest (cwd=/tmp/a02-f79-9v1iuwsj/a10r6): exit=0 elapsed=0.2s :: 30 passed in 0.03s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A10R6-standalone.xml test_agent10_replay_challenge.py
+    outcome counts: PASSED=30
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C01]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C02]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C03]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C04]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C05]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C06]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C07]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C07b]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C08]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C09]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C10]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C11]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C12]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C13]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C14]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C15]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_case_decision[C16]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[text]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[subject]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[index]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[global_identity]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[approval_in_identity]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[raw_digest]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[replay_safe_dispatch]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[receipts_only]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[plan_is_truth]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_shortcut_is_rejected[predicate_only]
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_every_case_is_discriminating
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_completion_counts_preserved_once
+    PASSED       test_agent10_replay_challenge::test_agent10_r6_model_is_implementation_independent
+
+## F11  owner_commit=f5cbba7971dc0ece2f586be5584384a5865e6b52 committed=2026-12-06T09:56:40+00:00
+    lane: P0 retry/declaration metadata (Fresh-11, PR #69)
+    owner commit subject: Fresh-11 Round 5: record Issue #78 comment block and publication state (docs only)
+    copied tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py -> tests/independent/fresh-agent-11/test_retry_safety_declaration_audit.py
+    copied tests/independent/fresh-agent-11/test_retry_safety_runtime.py -> tests/independent/fresh-agent-11/test_retry_safety_runtime.py
+### whole path tests/independent/fresh-agent-11: exit=1 elapsed=1.2s :: 6 failed, 12 passed in 0.91s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/F11-whole.xml tests/independent/fresh-agent-11
+    outcome counts: FAILED=6, PASSED=12
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_shipped_catalog_all_explicit_and_valid
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_minimal_actionspec_defaults_are_fail_closed  :: AssertionError: omitted retry_safe defaults to True (permissive)
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_string_retry_safe_false_is_refused
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_none_retry_safe_is_refused
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_case_mismatched_side_effects_is_refused
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_authz_fingerprint_sensitive_to_retry_safe
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_authz_fingerprint_sensitive_to_side_effects
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_capabilities_summary_exposes_retry_fields
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_plan_schema_forbids_model_setting_retry_fields
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_planstep_max_attempts_bounded
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_retry_safe_with_idempotent_false_is_refused  :: AssertionError: retry_safe=True with idempotent=False accepted; the retry gate reads retry_safe, so a non-idempotent mutation is auto-retried
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_retry_safe_mutation_without_idempotence_is_refused  :: AssertionError: side_effects='mutating' + retry_safe=True accepted; replay_declared is False, so restart fences it while the mid-run path retries it
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_irreversible_with_retry_safe_true_is_refused  :: AssertionError: side_effects='irreversible' + retry_safe=True accepted
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_reversible_false_on_effect_free_action_is_refused  :: AssertionError: side_effects='read_only' + reversible=False accepted
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_declaration_audit::test_every_shipped_spec_is_internally_consistent
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_runtime::test_control_well_declared_mutation_is_attempted_once_with_recovery
+    FAILED       tests.independent.fresh-agent-11.test_retry_safety_runtime::test_string_retry_safe_false_causes_retry_of_mutation  :: arion.capabilities.registry.ActionDeclarationError: capability 'filesystem.append' action 'append' declares retry_safe='false'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+    PASSED       tests.independent.fresh-agent-11.test_retry_safety_runtime::test_omitted_retry_safe_on_mutation_causes_retry
+### worktree after cleanup: CLEAN
+
+## A11  owner_commit=4ed538983b1536516cc8a15d05b5908d1440b01c committed=2026-12-06T10:26:41+00:00
+    lane: P0 retry/declaration audit (Agent 11 round 5, PR #56)
+    owner commit subject: docs(coordination): record Agent 11 Round 5 Phase A publication SHA & links (Issue #78)
+    copied docs/coordination/agent-evidence/agent-11/round5-2026-12-06/test_agent11_round5_retry_declaration_audit.py -> test_agent11_round5_retry_declaration_audit.py
+### standalone pytest (cwd=/tmp/a02-f79-9v1iuwsj/a11): exit=2 elapsed=0.3s :: 1 error in 0.08s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A11-standalone.xml test_agent11_round5_retry_declaration_audit.py
+    outcome counts: ERROR=1
+    ERROR        ::test_agent11_round5_retry_declaration_audit  :: collection failure
+
+## F03  owner_commit=c6468db54fbd141e55029803d297c2f71a05ed38 committed=2026-12-06T10:23:29+00:00
+    lane: P0 approval boundary + credential hygiene (Fresh-03, PR #74)
+    owner commit subject: Fresh-03 round 5 phase A: record report commit e51c3e04 and PR #74/#62/#58 comment IDs in submission-record.md
+    copied tests/independent/fresh-03/test_approval_boundary_adversarial.py -> tests/independent/fresh-03/test_approval_boundary_adversarial.py
+### whole path tests/independent/fresh-03/test_approval_boundary_adversarial.py: exit=1 elapsed=5.4s :: 24 failed, 17 passed in 5.14s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/F03-whole.xml tests/independent/fresh-03/test_approval_boundary_adversarial.py
+    outcome counts: FAILED=24, PASSED=17
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_p01_unchanged_three_role_approval_resumes_once_across_restart
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_p02_param_key_order_and_srp_order_do_not_invalidate
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r01_non_primary_role_reorder_invalidates_approval  :: AssertionError: non-primary role reorder (primary + params unchanged): capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r02_duplicate_value_roles_reordered_invalidates_approval  :: AssertionError: duplicate-value role reorder: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'a.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r03_param_promoted_to_resource_role_invalidates_approval  :: AssertionError: plain param promoted to resource role after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'secrets.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r04_resource_role_demoted_to_plain_param_invalidates_approval  :: AssertionError: resource role demoted to plain param after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r05_non_primary_resource_kind_change_invalidates_approval  :: AssertionError: non-primary resource kind changed (both boundaries allow): capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r06_source_dest_value_exchange_requires_fresh_approval
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_r07_third_role_retarget_requires_fresh_approval_and_keeps_audit  :: AssertionError: fresh summary omitted 'source': 'fresh03.boundary/run on a.txt (scope=filesystem:write, risk=high)'
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_c01_multi_role_content_swap_requires_fresh_approval_without_leaking
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_c02_non_primary_as_declared_spelling_change_invalidates_approval
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_c03_non_primary_redacted_url_mutation_invalidates_without_leaking
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_v01_default_verification_weakening_invalidates_approval  :: AssertionError: ActionSpec.default_verification weakened after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_v02_retry_safety_and_idempotence_withdrawal_invalidates_approval
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_v03_srp_declaration_set_expansion_invalidates_approval
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_v05_trusted_verification_withdrawal_invalidates_approval  :: AssertionError: trusted_verification withdrew trust in active policy after approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'audit': 'c.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_v04_actor_delegation_change_does_not_inherit_approval  :: AssertionError: resuming actor delegation chain differs from approved requester chain: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s01_every_declared_role_present_in_summary_in_declared_order  :: AssertionError: summary omitted role 'source': 'fresh03.boundary/run on alpha.txt (scope=filesystem:write, risk=high)'
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s02_summary_over_300_chars_never_silently_drops_or_splits_a_role  :: AssertionError: summary silently dropped roles ['source', 'dest', 'audit', 'backup'] with no truncation marker: 'fresh03.boundary/run on dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd/alpha.txt (scope=filesystem:write, risk=high)'
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s03_delimiter_spoofing_cannot_hide_real_dest_or_scope_risk  :: AssertionError: real destination hidden from operator: 'fresh03.boundary/run on ok.txt, dest=safe.txt) (scope=none, risk=low) (AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s04_non_primary_url_redaction_and_userinfo_denial_hygiene  :: AssertionError: assert '[query omitted]' in 'fresh03.boundary/run on b.txt (scope=filesystem:write, risk=high)'
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s05_primary_url_userinfo_denial_scrubbed_control
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s06_non_primary_url_userinfo_denial_scrubbed  :: AssertionError: userinfo persisted in non-execution sinks: ["jsonl_log['permission.checked', 'permission.denied', 'task.failed']", 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'episodic_memories.auth
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[containment_escape-s07a-https://evil.example/collect?f03s07akey=F03_S07A_QSECRET#F03_S07A_FRAGMENT]  :: AssertionError: containment_escape: refused redirect target query/fragment persisted in non-execution sinks: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s07_http_redirect_refusal_scrubs_target_query_and_fragment[policy_boundary_f08-s07b-https://cdn.example/asset?f03s07bkey=F03_S07B_QSECRET#F03_S07B_FRAGMENT]  :: AssertionError: policy_boundary_f08: refused redirect target query/fragment persisted in non-execution sinks: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)',
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s08_http_redirect_loop_error_scrubs_initial_query_and_fragment  :: AssertionError: redirect-loop error persisted initial URL query/fragment: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'r
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s09_http_200_with_query_secret_scrubbed_control
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[malformed_redirect_target]  :: AssertionError: malformed_redirect_target: URL query/fragment persisted in non-execution sinks: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_mem
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_wrapped_oserror]  :: AssertionError: transport_wrapped_oserror: URL query/fragment persisted in non-execution sinks: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_mem
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_s10_http_malformed_target_and_transport_errors_scrub_url_secrets[transport_capability_error]  :: AssertionError: transport_capability_error: URL query/fragment persisted in non-execution sinks: ["jsonl_log['capability.executed', 'error', 'step.retrying', 'task.failed']", 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_me
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_o01_step_optionality_is_not_an_authorization_fingerprint_input
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_o02_persisted_optional_multi_role_retarget_requires_fresh_approval
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l01_single_role_pre_f07b_presented_accepted
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l02_single_role_pre_adr037_exact_resource_accepted
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l03_pre_f07_without_params_digest_rejected_even_single_role
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l04_multi_role_primary_only_rejected  :: AssertionError: assert True is False
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l05_multi_role_stripped_resources_key_rejected  :: AssertionError: assert True is False
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l06_unresolved_second_role_never_matches_single_role_legacy  :: AssertionError: assert True is False
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l07_resourceless_legacy_check_fails_closed_on_any_difference
+    PASSED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l08_durable_single_role_primary_only_approval_resumes_without_reprompt
+    FAILED       tests.independent.fresh-03.test_approval_boundary_adversarial::test_f03_l09_durable_multi_role_primary_only_approval_never_executes  :: AssertionError: durable multi-role primary-only legacy approval: capability executed under stale approval: [{'source': 'a.txt', 'dest': 'b.txt', 'mode': 'strict', 'content': 'PAYLOAD'}]
+### worktree after cleanup: CLEAN
+
+## A18  owner_commit=5b3d8d3670f9fb6a0c25ba220bf01d04e795e1af committed=2026-12-06T10:00:55+00:00
+    lane: P0 redirect-diagnostic secret persistence (Agent 18, PR #46)
+    owner commit subject: docs(agent18): record round-5 publication results and issue-comment permission errors
+    copied tests/independent/agent-18/test_agent18_redirect_secret_persistence.py -> tests/independent/agent-18/test_agent18_redirect_secret_persistence.py
+### whole path tests/independent/agent-18/test_agent18_redirect_secret_persistence.py: exit=1 elapsed=1.0s :: 6 failed, 5 passed in 0.82s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A18-whole.xml tests/independent/agent-18/test_agent18_redirect_secret_persistence.py
+    outcome counts: FAILED=6, PASSED=5
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s07a_capability_containment_escape_error_is_scrubbed  :: AssertionError: s07a: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey', 'A18_S07A_QSECRET', 'A18_S07A_FRAGMENT']), ('audit_events', 'detail', ['a18s07akey',
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s07b_policy_boundary_rejection_error_is_scrubbed  :: AssertionError: s07b: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey', 'A18_S07B_QSECRET', 'A18_S07B_FRAGMENT']), ('audit_events', 'detail', ['a18s07bkey',
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s08_redirect_limit_error_is_scrubbed  :: AssertionError: s08: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S08_QSECRET', 'A18_S08_FRAGMENT']), ('audit_events', 'detail', ['a18s08key', 'A18_S0
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s12_malformed_redirect_target_error_is_scrubbed  :: AssertionError: s12: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S12_QSECRET', 'A18_S12_FRAGMENT']), ('audit_events', 'detail', ['a18s12key', 'A18_S1
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s10_transport_capability_error_is_scrubbed  :: AssertionError: s10: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S10_QSECRET', 'A18_S10_FRAGMENT']), ('audit_events', 'detail', ['a18s10key', 'A18_S1
+    FAILED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s11_transport_exception_message_is_scrubbed  :: AssertionError: s11: query name/value/fragment persisted outside the execution record: [('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S11_QSECRET', 'A18_S11_FRAGMENT']), ('audit_events', 'detail', ['a18s11key', 'A18_S1
+    PASSED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s09_control_on_policy_success_keeps_url_out_of_diagnostics
+    PASSED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_s09_control_goal_completes
+    PASSED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_git_metadata_append_refused
+    PASSED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_git_metadata_write_refused
+    PASSED       tests.independent.agent-18.test_agent18_redirect_secret_persistence::test_a18_symlink_escape_blocked_with_fresh_target
+### worktree after cleanup: CLEAN
+
+## A22  owner_commit=324faaa94f30e847d2f7a89a9738e7bae404169b committed=2026-12-06T10:07:33+00:00
+    lane: P0 HTTP verification authority (Agent 22, PR #57)
+    owner commit subject: test(agent-22): add clean before/after strict-xfail evidence (df20a7a vs Round 5 conversion)
+    copied tests/test_agent22_http_verification_authority.py -> tests/test_agent22_http_verification_authority.py
+### manifest node ids: exit=0 elapsed=0.8s :: 6 passed in 0.61s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A22-manifest.xml tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+    outcome counts: PASSED=6
+    PASSED       tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds
+    PASSED       tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys
+    PASSED       tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+    PASSED       tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority
+    PASSED       tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+### whole path tests/test_agent22_http_verification_authority.py: exit=1 elapsed=4.2s :: 7 failed, 31 passed in 3.97s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A22-whole.xml tests/test_agent22_http_verification_authority.py
+    outcome counts: FAILED=7, PASSED=31
+    PASSED       tests.test_agent22_http_verification_authority::test_m01a_http200_valid_body_succeeds_under_registry_default
+    PASSED       tests.test_agent22_http_verification_authority::test_m03a_http204_empty_body_succeeds_under_default_2xx
+    PASSED       tests.test_agent22_http_verification_authority::test_m04a_redirect_same_origin_to_http200_json_succeeds
+    PASSED       tests.test_agent22_http_verification_authority::test_m04b_redirect_cross_origin_escape_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m04e_redirect_loop_exceeding_max_redirects_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m06a_persistent_timeout_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m06b_transient_timeout_then_http200_succeeds
+    PASSED       tests.test_agent22_http_verification_authority::test_m07b_oversized_http200_exceeding_max_bytes_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+    PASSED       tests.test_agent22_http_verification_authority::test_m08a_missing_status_key_fails_closed_under_schema_keys
+    PASSED       tests.test_agent22_http_verification_authority::test_m11a_missing_required_schema_keys_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m01b_http200_under_explicit_http_status_ok_succeeds
+    FAILED       tests.test_agent22_http_verification_authority::test_m02a_http200_invalid_utf8_bytes_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m02b_http200_with_none_body_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    PASSED       tests.test_agent22_http_verification_authority::test_m03b_http204_under_narrow_200_only_bounds_fails_for_status_range
+    PASSED       tests.test_agent22_http_verification_authority::test_m04c_redirect_bare_302_without_location_fails_closed
+    FAILED       tests.test_agent22_http_verification_authority::test_m04d_redirect_json_to_html_sso_wall_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    PASSED       tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[400]
+    PASSED       tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[403]
+    PASSED       tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[404]
+    PASSED       tests.test_agent22_http_verification_authority::test_m05_http_error_statuses_with_valid_looking_bodies_fail_closed[500]
+    PASSED       tests.test_agent22_http_verification_authority::test_m06c_timeout_then_http500_fails_closed
+    FAILED       tests.test_agent22_http_verification_authority::test_m07a_truncated_http200_content_length_mismatch_fails_closed  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m07c_oversized_http500_stdlib_enforces_max_bytes  :: Failed: DID NOT RAISE CapabilityError
+    PASSED       tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs0]
+    PASSED       tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs1]
+    PASSED       tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs2]
+    PASSED       tests.test_agent22_http_verification_authority::test_m08b_malformed_or_bool_status_fails_closed[bad_obs3]
+    PASSED       tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args0]
+    PASSED       tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args1]
+    PASSED       tests.test_agent22_http_verification_authority::test_m10_empty_or_blank_schema_keys_fails_closed[empty_args2]
+    PASSED       tests.test_agent22_http_verification_authority::test_m11b_malformed_schema_keys_non_list_fails_closed
+    PASSED       tests.test_agent22_http_verification_authority::test_m12a_proposer_cannot_override_http_transport_authority
+    PASSED       tests.test_agent22_http_verification_authority::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+    PASSED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs0]
+    FAILED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1]  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    FAILED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2]  :: AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+    PASSED       tests.test_agent22_http_verification_authority::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs3]
+### worktree after cleanup: CLEAN
+
+## A19F07B  owner_commit=f822a5e82f8ad4c4cc60bde8e37d0c738eeab243 committed=2026-12-06T10:02:10+00:00
+    lane: F07b resource-role approval binding + corrected symlink node (Agent 19, PR #58)
+    owner commit subject: Agent 19 round 5 (issue #78): approval/operator safety contract + frozen-SHA findings
+    copied tests/test_agent19_approval_resource_binding.py -> tests/test_agent19_approval_resource_binding.py
+    copied tests/test_capabilities.py -> tests/test_capabilities_a19.py
+### manifest node ids: exit=1 elapsed=0.7s :: 1 failed, 3 passed in 0.51s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A19F07B-manifest.xml --runxfail tests/test_agent19_approval_resource_binding.py::test_legitimate_approval_still_executes tests/test_agent19_approval_resource_binding.py::test_retargeted_destination_is_not_authorised tests/test_agent19_approval_resource_binding.py::test_operator_sees_every_resource_role tests/test_agent19_approval_resource_binding.py::test_retargeted_destination_outside_sandbox_still_fails_closed
+    outcome counts: FAILED=1, PASSED=3
+    PASSED       tests.test_agent19_approval_resource_binding::test_legitimate_approval_still_executes
+    PASSED       tests.test_agent19_approval_resource_binding::test_retargeted_destination_is_not_authorised
+    FAILED       tests.test_agent19_approval_resource_binding::test_operator_sees_every_resource_role  :: AssertionError: ApprovalRequest has no `resources`: the operator cannot see which resources the approval covers
+    PASSED       tests.test_agent19_approval_resource_binding::test_retargeted_destination_outside_sandbox_still_fails_closed
+### extra node ids: exit=0 elapsed=0.3s :: 1 passed in 0.03s
+    outcome counts: PASSED=1
+    PASSED       tests.test_capabilities_a19::test_escape_via_symlink_blocked
+### worktree after cleanup: CLEAN
+
+## A19  owner_commit=f822a5e82f8ad4c4cc60bde8e37d0c738eeab243 committed=2026-12-06T10:02:10+00:00
+    lane: autonomy-exclusion manifest rows (Agent 19, PR #58)
+    owner commit subject: Agent 19 round 5 (issue #78): approval/operator safety contract + frozen-SHA findings
+    copied docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py -> docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py
+    copied docs/coordination/agent-evidence/agent-19/check_agent19_autonomy_exclusion.py -> docs/coordination/agent-evidence/agent-19/check_agent19_autonomy_exclusion.py
+### manifest node ids: exit=0 elapsed=0.7s :: 4 passed in 0.53s
+    command: /home/user/Arion/.venv/bin/python -m pytest -q -o addopts= -p no:cacheprovider --tb=line -rA --junitxml=/tmp/a02-f79-9v1iuwsj/A19-manifest.xml docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import
+    outcome counts: PASSED=4
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_excluded_package_or_module_in_arion
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_no_module_imports_excluded_subsystem
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_package
+    PASSED       docs.coordination.agent-evidence.agent-19.test_agent19_autonomy_exclusion::test_checker_detects_a_planted_import
+### command checker --root <tree>: exit=0 elapsed=0.3s
+    | PASS: no autonomy subsystem present and none imported
+### worktree after cleanup: CLEAN
+
