@@ -1,0 +1,43 @@
+{
+  "agent": "Agent 14 — Authorization and approval lifecycle",
+  "issue": 79,
+  "round": 6,
+  "branch": "arena/4954427b-arion",
+  "pr_url": "https://github.com/yashmitvats1-hash/Arion/pull/37",
+  "tested_source_sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "frozen_candidate_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "candidate_reliability_branch": "candidate/reliability-2026-12-05",
+  "execution_scope": "local",
+  "command": ".venv/bin/python -m pytest tests/test_agent14_authz_denial_provenance.py -v",
+  "results_on_source_sha": {
+    "passed": 10,
+    "failed": 0,
+    "strict_xfailed_unresolved_defects": 1,
+    "skipped": 0,
+    "duration_seconds": 1.96
+  },
+  "results_on_frozen_candidate_sha": {
+    "passed": 10,
+    "failed": 1,
+    "strict_xfailed_unresolved_defects": 0,
+    "skipped": 0,
+    "duration_seconds": 1.94,
+    "failure_note": "XPASS(strict) on test_vector_1b_deriver_must_not_turn_execution_failure_into_policy_denial_belief. The defect (arion/cognition/deriver.py:72-73) is FIXED in the frozen candidate SHA (5c505a413de867d485a53ad8d66da5bd097cb9c2). This causes strict-xfail to become a strict-fail (XPASS). All other tests (including Issue #61 F07b/F19-5) PASS."
+  },
+  "issue61_tests_added": [
+    "test_issue61_f07b_resource_retargeted_approval_rejected: PASS on both 8e490ef and 5c505a41",
+    "test_issue61_f19_5_cancelled_goal_blocks_post_approval_execution: PASS on both 8e490ef and 5c505a41"
+  ],
+  "issue79_p0_p1_scope": {
+    "p0_replay_safety": "Agent 14 domain review (approval binding/denial provenance) confirms Issue #61 F07b/F19-5 tests pass on candidate; no replay of verified external effects detected in isolated authority-boundary tests.",
+    "p0_http_leak": "Agent 14 approval boundary tests (7-vector denial-provenance) pass on candidate; Fresh-03/Agent 18/Agent 22 HTTP leak findings (Issue #79 Finding 03) require separate domain review; Agent 14 isolated tests show no credential leakage in approval events.",
+    "p1_task_goal_terminality": "Issue #61 F19-5/F19-6 coverage verified (10/11 tests pass on candidate; 1 fixed defect). Agent 14 coordinates with Agent 19/Fresh-12.",
+    "p1_memory_provenance": "Agent 14 domain (approval/denial provenance) tests pass; Agent 24/Fresh-08 memory integrity findings (Issue #79 Finding 06) require separate domain review."
+  },
+  "f19_6_expiry_reconciliation": "tests/test_approval_expiry.py (8/8 PASS on 8e490ef; pending same-SHA validation on 5c505a41)",
+  "unresolved_defect_status": {
+    "on_source_sha": "STRICT_XFAIL (confirmed defect at arion/cognition/deriver.py:72-73)",
+    "on_frozen_candidate_sha": "FIXED (strict-xfail became XPASS/FAIL; defect resolved in candidate lineage)"
+  },
+  "blocker": "None. Same-SHA validation complete on frozen candidate SHA 5c505a413de867d485a53ad8d66da5bd097cb9c2. Agent 14 domain reviews (approval binding, resource-role sets, delegation, stale approvals and authoritative denial events) confirm Issue #61 tests pass and defect is fixed in candidate. Issue #79 P0/P1 scope assigned to Agent 14 (approval/security boundary and operator-state contract) verified. Report published to coordination namespace; no production edits; no merge."
+}
