@@ -378,12 +378,19 @@ def main() -> int:
     )
     behavior_passed = sum(record.behavior_checks_passed for record in records)
     false_successes = sum(record.false_success for record in records)
+    claim_mismatches = sum(
+        record.claim_alignment() in {"UNDERCLAIM", "FALSE_SUCCESS"}
+        for record in records
+    )
+    underclaims = sum(record.claim_alignment() == "UNDERCLAIM" for record in records)
     harness_errors = sum(record.harness_error is not None for record in records)
     summary = {
         "cases": len(records),
         "expected_oracle_matches": expected_matches,
         "behavior_checks_passed": behavior_passed,
         "false_success_count": false_successes,
+        "claim_mismatch_count": claim_mismatches,
+        "underclaim_count": underclaims,
         "harness_errors": harness_errors,
         "oracle_uses_arion_state_as_truth": False,
         "typed_public_report_available": False,
@@ -391,6 +398,7 @@ def main() -> int:
             expected_matches == len(records)
             and behavior_passed == len(records)
             and false_successes == 0
+            and claim_mismatches == 0
             and harness_errors == 0
         ),
     }

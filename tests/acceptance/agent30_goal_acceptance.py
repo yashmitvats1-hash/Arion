@@ -242,12 +242,23 @@ class CaseRecord:
     behavior_checks_passed: bool = True
     harness_error: str | None = None
 
+    def claim_alignment(self) -> str:
+        """Compare the public status claim to the independent external oracle."""
+        if self.claim_status_diagnostic_only is None:
+            return "UNAVAILABLE"
+        if self.oracle == Outcome.ACHIEVED:
+            return "MATCH" if self.claim_status_diagnostic_only == "completed" else "UNDERCLAIM"
+        if self.claim_status_diagnostic_only == "completed":
+            return "FALSE_SUCCESS"
+        return "NO_FALSE_SUCCESS"
+
     def to_dict(self) -> dict[str, Any]:
         return {
             "case_id": self.case_id,
             "expected_oracle": self.expected_oracle,
             "oracle": self.oracle,
             "claim_status_diagnostic_only": self.claim_status_diagnostic_only,
+            "claim_alignment_diagnostic_only": self.claim_alignment(),
             "false_success": self.false_success,
             "checks": self.checks,
             "planner_calls": self.planner_calls,
@@ -959,12 +970,18 @@ def main() -> int:
     false_successes = sum(record.false_success for record in records)
     expected_matches = sum(record.oracle == record.expected_oracle for record in records)
     behavior_checks = sum(record.behavior_checks_passed for record in records)
+    claim_mismatches = sum(
+        record.claim_alignment() in {"UNDERCLAIM", "FALSE_SUCCESS"}
+        for record in records
+    )
+    underclaims = sum(record.claim_alignment() == "UNDERCLAIM" for record in records)
     harness_errors = sum(record.harness_error is not None for record in records)
     oracle_checks_passed = all(item["passed"] for item in self_checks)
     behavioral_acceptance_pass = (
         expected_matches == len(records)
         and behavior_checks == len(records)
         and false_successes == 0
+        and claim_mismatches == 0
         and harness_errors == 0
         and oracle_checks_passed
     )
@@ -975,6 +992,8 @@ def main() -> int:
         "expected_oracle_matches": expected_matches,
         "behavior_checks_passed": behavior_checks,
         "false_success_count": false_successes,
+        "claim_mismatch_count": claim_mismatches,
+        "underclaim_count": underclaims,
         "harness_errors": harness_errors,
         "oracle_self_checks_passed": oracle_checks_passed,
         "oracle_uses_arion_status_as_truth": False,
@@ -983,8 +1002,8 @@ def main() -> int:
         "candidate_pass": behavioral_acceptance_pass and report_contract_available,
     }
     print(json.dumps(summary, sort_keys=True))
-    # The inspected main baseline is expected to return 1 because confirmed
-    # false-success cases fail the independent oracle/report-claim comparison.
+    # Return nonzero for any external-behavior, oracle, claim-alignment,
+    # harness, or public-report-contract failure.
     return 0 if summary["candidate_pass"] else 1
 
 
