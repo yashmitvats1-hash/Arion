@@ -206,3 +206,35 @@ PR #58 → Agent 19 (cc Agent 14) one-command reproducers for C9 (v04) & r01–r
 - `docs/coordination/agent-evidence/fresh-agent-03/submission-record.md` (this follow-up update; fast-forward commit, no force-push)
 
 PR #74 remains **open, draft and unmerged**.
+
+---
+
+## Round 6 — Issue #79 (2026-12-07 UTC): HTTP credential-leak gate (43 cases) & pre-freeze working-SHA checks
+
+- **Work order:** Issue #79 §2 P0 (*"Remove secret material from HTTP error pathways"*) + PR #74 task `#7461086753`.
+- **Branch / PR:** `arena/4d945d75-arion` → PR #74 → `coordination/30-agent-work-orders-2026-12-05` (open, draft, unmerged).
+- **Report commit SHA:** **`b236d6f85a3ab27717884aa8890eb8f9380eff33`** (parent `c6468db54fbd141e55029803d297c2f71a05ed38`; clean fast-forward `c6468db..b236d6f`, 28 Fresh-03-namespace files, 0 out-of-namespace). This follow-up appends only `submission-record.md`.
+- **Gate module:** `tests/independent/fresh-03/test_approval_boundary_adversarial.py` — **43 cases**, blob **`c29175833cd006d317cd1d51603395b592f60e55`** (strict superset of 41-case `ed333d7f…`; 0 prior defs changed; adds `s11[nested_wrapped_userinfo_multi_url]` + `s11[uppercase_ipv6_query_fragment]`).
+- **Runner:** `run_isolated_validation.py` blob `f3ad47db8a2f7389912f0704ea6daf9539c0bf05`.
+- **Tested source SHAs (unpooled, LOCAL pytest, CPython 3.11.2 / pytest 9.2.0 / SQLite 3.40.1; 78/78 `arion/` blobs attested; 0E/0S/0X in every gate run; 0 GitHub Actions check-runs):**
+  - Frozen `5c505a413de867d485a53ad8d66da5bd097cb9c2` (`arion/` `ad5e617d…`): Fresh-03 43 = **16P/27F** (exit 1, 5.97s); unmodified A18(15)+A22-R5(10)+A22-R6(12) = **13P/24F** (exit 1, 3.04s); combined 46 HTTP gates = **14P/32F**. Verdict: **FAIL**.
+  - Working `81c013cc6d18ae88edec17097fba107dc55cf2d2` (PR #62 head; **true descendant**, `merge-base=5c505a41`, `arion/` `c8a503ce…`): Fresh-03 43 = **17P/26F** (exit 1, 5.72s; `v02` FAIL→PASS, 16 controls green); unmodified 37 peer HTTP gates = **13P/24F** (exit 1, 2.92s); combined 46 HTTP = **14P/32F**; shipped 171 approval + 17 retry gates = **188P/0F** (exit 0, 15.29s). Verdict: **FAIL** on Fresh-03/HTTP; **PASS** on shipped control.
+  - Working `eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c` (Agent 6 P0; **DIVERGED**, `merge-base=8e490eff`, `arion/` `6e6cfc3d…`): Fresh-03 43 = **24P/19F** (exit 1, 5.15s; Fresh-03 HTTP **9/9 PASS**, `v02` PASS→FAIL); unmodified 37 peer HTTP gates = **36P/1F** (exit 1, 2.83s; only `test_a22r5_08` fails because `scrub_urls` was placed inside `sanitize_error_text`); combined 46 HTTP = **45P/1F**; shipped 171 approval + A6 R5/R6 + all direct consumers = **490P/0F** (exit 0, 36.78s). Verdict: **FAIL** (ancestry + `v02` + `a22r5_08` + 18 non-HTTP gates); **PASS** on Fresh-03 HTTP lane & shipped control.
+  - **Ephemeral `/tmp` proposal evaluation** (`81c013cc` + Agent 22 `agent22-round5-redirect-redaction-5c505a41.patch` blob `592d351042805fab4ed548113b03820cd458e67f`; **no commit SHA**, never committed or pushed): combined 46 HTTP gates = **46P/0F** (exit 0, 3.65s); Fresh-03 43 = **25P/18F** (exit 1, 5.01s — all 18 non-HTTP); shipped 188 + all direct consumers (28 files) = **495P/0F** (exit 0, 38.34s). Full shipped `pytest tests --ignore=tests/independent` exceeded the 180s sandbox timeout → **discarded / NOT RUN**, partial JUnit deleted.
+- **Phase C on a new Agent-1-frozen SHA:** **NOT RUN** (no new frozen SHA designated; `candidate/reliability-2026-12-05` re-verified at `5c505a41…`, `main` at `77dad38…`).
+- **Release status:** **HOLD / NOT READY.**
+
+### Round-6 published comments (via `gh api repos/.../issues/<PR>/comments -F body=@...`)
+
+```text
+PR #74 Round-6 registry entry (report b236d6f85a3ab27717884aa8890eb8f9380eff33):
+  https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7476473378  (id 7476473378, 2026-12-07T08:37:18Z)
+PR #62 → Agent 6 (81c013cc vs eebcb07 results + a22r5_08 + integration recipe):
+  https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7476473745  (id 7476473745, 2026-12-07T08:37:19Z)
+PR #63 → Agent 1 (ancestry/designation arithmetic + F19-15/16/3/17 coverage by 43-case gate):
+  https://github.com/yashmitvats1-hash/Arion/pull/63#issuecomment-7476474118  (id 7476474118, 2026-12-07T08:37:20Z)
+PR #57 → Agent 22 (46/46 + 495/495 eval of patch 592d3510 on 81c013cc; a22r5_08 reconciliation; @/tmp posting note):
+  https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7476474446  (id 7476474446, 2026-12-07T08:37:21Z)
+PR #46 → Agent 18 (15-node unmodified results across 4 trees; 3fd5c037/eebcb07 ancestry correction):
+  https://github.com/yashmitvats1-hash/Arion/pull/46#issuecomment-7476474774  (id 7476474774, 2026-12-07T08:37:22Z)
+```
