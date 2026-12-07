@@ -1,0 +1,235 @@
+mode: matrix32
+target_ref: origin/arena/493ae8e6-arion
+source_sha: 3f4c711377d9baafd85168ccdae8bb055b924346
+parent_shas: 95bc87f5306503b8d23c8308b84f242378b72202
+is_shallow_clone: true
+root_tree_sha: 54a724c9e5cefb09c07073f3a7453c33d3816b6b
+arion_tree_sha: b1569cc455de97669263b0e8214557b9542910c8
+tests_tree_sha: 397ef8bc60d827102effff5d10d0d10e409dcfa7
+python_version: Python 3.11.2
+pytest_version: pytest 9.2.0
+parent_attested_arion_file: /tmp/fresh08-val-XooDfL/export/arion/__init__.py
+child_attested_arion_file: /tmp/fresh08-val-XooDfL/export/arion/__init__.py
+---
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /tmp/fresh08-val-XooDfL/venv/bin/python
+rootdir: /tmp/fresh08-val-XooDfL/runner
+collecting ... collected 32 items
+
+test_fresh08_memory_integrity_validation.py::test_f08_mem04_write_boundary_rejects_polarity_beliefs_with_empty_provenance FAILED [  3%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem19_mem8a_store_rejects_negative_permission_and_failure_polarities_with_empty_provenance FAILED [  6%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem05_write_boundary_rejects_fabricated_or_contradictory_episode_provenance PASSED [  9%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem20_mem8b_facade_rejects_permission_claim_with_fabricated_episode_id FAILED [ 12%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem21_mem8b_facade_rejects_failure_claim_with_fabricated_episode_id FAILED [ 15%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem22_mem8b_write_boundary_rejects_negative_polarities_citing_contradictory_succeeded_episode FAILED [ 18%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_ctrl01_supported_denial_belief_admitted_and_selects_defer_retry PASSED [ 21%]
+test_fresh08_memory_integrity_validation.py::test_f08_ctrl05_supported_provenance_belief_survives_write_read_and_strategy PASSED [ 25%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem06_revalidation_exception_fails_closed_never_admits_unverified_beliefs PASSED [ 28%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy FAILED [ 31%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_guard01_mem8c_read_retires_permission_claim_citing_episode_without_denial FAILED [ 34%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_guard02_mem8c_read_retires_failure_claim_citing_episode_without_execution_failure FAILED [ 37%]
+test_fresh08_memory_integrity_validation.py::test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart PASSED [ 40%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem07_strategy_selector_rule2_ignores_superseded_negative_beliefs FAILED [ 43%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem08_strategy_selector_rule4_ignores_superseded_achievable_beliefs PASSED [ 46%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelated_goal FAILED [ 50%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_ctrl02_cross_goal_separation_keeps_unrelated_goal_direct PASSED [ 53%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem01_six_prior_failures_do_not_evict_newer_verified_success_under_default_budget PASSED [ 56%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem02_small_retrieval_window_across_restart_preserves_verified_correction PASSED [ 59%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem03_unrelated_resource_successes_do_not_crowd_out_per_subject_verified_correction PASSED [ 62%]
+test_fresh08_memory_integrity_validation.py::test_f08_ctrl02_later_real_failure_reinstates_avoid_over_older_success_across_restart PASSED [ 65%]
+test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem23_r5_mem1_promotion_refuses_completed_episode_carrying_step_failure_or_denial_evidence FAILED [ 68%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem09_hallucinated_model_reflection_on_failed_episode_never_becomes_achievable_belief PASSED [ 71%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem10_model_reflection_success_claim_on_failed_episode_rejected_or_downgraded_in_memory_store FAILED [ 75%]
+test_fresh08_memory_integrity_validation.py::test_f08_ctrl03_model_output_as_hypothesis_never_grants_execution_authority PASSED [ 78%]
+test_fresh08_memory_integrity_validation.py::test_f08_ctrl04_model_reflector_rejects_authority_bearing_fields_and_falls_back PASSED [ 81%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem11_cross_batch_verified_success_retires_stale_goal_level_failure_belief PASSED [ 84%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem15_cross_batch_persist_belief_supersedes_opposite_subject_polarity_across_restart PASSED [ 87%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem12_episode_verification_retains_correlated_audit_event_ids FAILED [ 90%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem13_pruning_source_episodes_leaves_no_dangling_active_belief_provenance FAILED [ 93%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem16_corrupt_json_episode_row_quarantined_without_wiping_healthy_provenance PASSED [ 96%]
+test_fresh08_memory_integrity_validation.py::test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_f08_mem04_write_boundary_rejects_polarity_beliefs_with_empty_provenance _
+test_fresh08_memory_integrity_validation.py:893: in test_f08_mem04_write_boundary_rejects_polarity_beliefs_with_empty_provenance
+    with pytest.raises(ValueError, match="provenance|episode|support|ungrounded"):
+E   Failed: DID NOT RAISE ValueError
+_ test_f08_mem19_mem8a_store_rejects_negative_permission_and_failure_polarities_with_empty_provenance _
+test_fresh08_round6_mem8_ordered_matrix.py:369: in test_f08_mem19_mem8a_store_rejects_negative_permission_and_failure_polarities_with_empty_provenance
+    assert accepted == [] and active == [], (
+E   AssertionError: store write boundary admitted negative polarity claim(s) with empty provenance={}: accepted=["filesystem.write/write on 'report.txt' is not permitted by current policy", "filesystem.read/read on 'missing.txt' failed before (execution)"], active=["filesystem.read/read on 'missing.txt' failed before (execution)", "filesystem.write/write on 'report.txt' is not permitted by current policy"]
+E   assert (['filesystem.... (execution)'] == []
+E     
+E     Left contains 2 more items, first extra item: "filesystem.write/write on 'report.txt' is not permitted by current policy"
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     "filesystem.write/write on 'report.txt' is not permitted by current policy",
+E     +     "filesystem.read/read on 'missing.txt' failed before (execution)",
+E     + ])
+_ test_f08_mem20_mem8b_facade_rejects_permission_claim_with_fabricated_episode_id _
+test_fresh08_round6_mem8_ordered_matrix.py:408: in test_f08_mem20_mem8b_facade_rejects_permission_claim_with_fabricated_episode_id
+    assert not admitted and stored == [], (
+E   AssertionError: facade write boundary admitted permission claim with fabricated episode ID: admitted=True, stored=["filesystem.write/write on 'report.txt' is not permitted by current policy"]
+E   assert (not True)
+_ test_f08_mem21_mem8b_facade_rejects_failure_claim_with_fabricated_episode_id _
+test_fresh08_round6_mem8_ordered_matrix.py:447: in test_f08_mem21_mem8b_facade_rejects_failure_claim_with_fabricated_episode_id
+    assert not admitted and stored == [], (
+E   AssertionError: facade write boundary admitted failure claim with fabricated episode ID: admitted=True, stored=["filesystem.read/read on 'missing.txt' failed before (execution)"]
+E   assert (not True)
+_ test_f08_mem22_mem8b_write_boundary_rejects_negative_polarities_citing_contradictory_succeeded_episode _
+test_fresh08_round6_mem8_ordered_matrix.py:496: in test_f08_mem22_mem8b_write_boundary_rejects_negative_polarities_citing_contradictory_succeeded_episode
+    assert admitted_ids == [] and stored_neg == [], (
+E   AssertionError: write boundary durably persisted negative claim(s) contradicting a verified succeeded episode: admitted=['belief_f08_mem22_false_perm', 'belief_f08_mem22_false_fail'], stored=["filesystem.read/read on 'clean.txt' failed before (execution)", "filesystem.read/read on 'clean.txt' is not permitted by current policy"]
+E   assert (['belief_f08_...2_false_fail'] == []
+E     
+E     Left contains 2 more items, first extra item: 'belief_f08_mem22_false_perm'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     'belief_f08_mem22_false_perm',
+E     +     'belief_f08_mem22_false_fail',
+E     + ])
+_ test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy _
+test_fresh08_memory_integrity_validation.py:1602: in test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy
+    assert not ghost_active and strat.name == "direct", (
+E   AssertionError: unbacked procedural polarity belief bypassed revalidate_beliefs (deriver.py:194,239) and hijacked StrategySelector Rule 2 (strategy.py:250): ghost_active=[Belief(belief_id='belief_ghost_proc_fail', category='procedural', statement="Goal 'inspect repository notes' failed and may need a revised plan.", confidence=0.85, importance=0.8, provenance={'episode_ids': ['ep_nonexistent_ghost_999']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-06T00:10:00+00:00', updated_at='2026-12-06T00:10:00+00:00')], strat={'strategy_id': 'strat_22282f437b52', 'name': 'defer_retry', 'description': 'beliefs indicate the goal is currently blocked; defer and retry later', 'constraints': {'blocking_belief': 'belief_ghost_proc_fail'}, 'provenance': {'belief_ids': ['belief_ghost_proc_fail'], 'episode_ids': [], 'guidance_ids': []}, 'created_at': '2026-12-07T08:21:48.579752+00:00'}
+E   assert (not [Belief(belief_id='belief_ghost_proc_fail', category='procedural', statement="Goal 'inspect repository notes' failed and may need a revised plan.", confidence=0.85, importance=0.8, provenance={'episode_ids': ['ep_nonexistent_ghost_999']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-06T00:10:00+00:00', updated_at='2026-12-06T00:10:00+00:00')])
+_ test_f08_r6_guard01_mem8c_read_retires_permission_claim_citing_episode_without_denial _
+test_fresh08_round6_mem8_ordered_matrix.py:292: in test_f08_r6_guard01_mem8c_read_retires_permission_claim_citing_episode_without_denial
+    assert leaked == [], (
+E   AssertionError: read boundary admitted permission claim whose cited episode has no denial: [Belief(belief_id='belief_f08_guard_perm_no_denial', category='semantic', statement="filesystem.write/write on 'present.txt' is not permitted by current policy", confidence=0.95, importance=0.9, provenance={'episode_ids': ['ep_9e0952a1fe15']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-07T00:00:00+00:00', updated_at='2026-12-07T00:00:00+00:00')]
+E   assert [Belief(belie...00:00+00:00')] == []
+E     
+E     Left contains one more item: Belief(belief_id='belief_f08_guard_perm_no_denial', category='semantic', statement="filesystem.write/write on 'present...nistic', version=1, superseded_at=None, created_at='2026-12-07T00:00:00+00:00', updated_at='2026-12-07T00:00:00+00:00')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Belief(...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_f08_r6_guard02_mem8c_read_retires_failure_claim_citing_episode_without_execution_failure _
+test_fresh08_round6_mem8_ordered_matrix.py:333: in test_f08_r6_guard02_mem8c_read_retires_failure_claim_citing_episode_without_execution_failure
+    assert leaked == [], (
+E   AssertionError: read boundary admitted failure claim whose cited episode has no execution failure: [Belief(belief_id='belief_f08_guard_fail_no_err', category='semantic', statement="filesystem.read/read on 'ok.txt' failed before (execution)", confidence=0.95, importance=0.9, provenance={'episode_ids': ['ep_2ff28b09b989']}, source='deterministic', version=1, superseded_at=None, created_at='2026-12-07T00:00:00+00:00', updated_at='2026-12-07T00:00:00+00:00')]
+E   assert [Belief(belie...00:00+00:00')] == []
+E     
+E     Left contains one more item: Belief(belief_id='belief_f08_guard_fail_no_err', category='semantic', statement="filesystem.read/read on 'ok.txt' fail...nistic', version=1, superseded_at=None, created_at='2026-12-07T00:00:00+00:00', updated_at='2026-12-07T00:00:00+00:00')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Belief(...
+E     
+E     ...Full output truncated, use '-vv' to show
+__ test_f08_mem07_strategy_selector_rule2_ignores_superseded_negative_beliefs __
+test_fresh08_memory_integrity_validation.py:1023: in test_f08_mem07_strategy_selector_rule2_ignores_superseded_negative_beliefs
+    assert strat.name != "defer_retry", (
+E   AssertionError: StrategySelector Rule 2 trusted a durably superseded negative belief (belief_retired_neg) -> {'strategy_id': 'strat_a27a18b20e97', 'name': 'defer_retry', 'description': 'beliefs indicate the goal is currently blocked; defer and retry later', 'constraints': {'blocking_belief': 'belief_retired_neg'}, 'provenance': {'belief_ids': ['belief_retired_neg'], 'episode_ids': [], 'guidance_ids': []}, 'created_at': '2026-12-07T08:21:49.209487+00:00'}
+E   assert 'defer_retry' != 'defer_retry'
+E    +  where 'defer_retry' = Strategy(strategy_id='strat_a27a18b20e97', name='defer_retry', description='beliefs indicate the goal is currently blocked; defer and retry later', constraints={'blocking_belief': 'belief_retired_neg'}, provenance={'belief_ids': ['belief_retired_neg'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-07T08:21:49.209487+00:00').name
+_ test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelated_goal _
+test_fresh08_memory_integrity_validation.py:1303: in test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelated_goal
+    assert strat.name != "defer_retry", (
+E   AssertionError: stop-word token overlap ('on') caused belief about 'alpha.txt' to hijack unrelated goal on 'beta.txt' -> {'strategy_id': 'strat_0062a7b75ea7', 'name': 'defer_retry', 'description': 'beliefs indicate the goal is currently blocked; defer and retry later', 'constraints': {'blocking_belief': 'belief_alpha_fail'}, 'provenance': {'belief_ids': ['belief_alpha_fail'], 'episode_ids': [], 'guidance_ids': []}, 'created_at': '2026-12-07T08:21:49.224914+00:00'}
+E   assert 'defer_retry' != 'defer_retry'
+E    +  where 'defer_retry' = Strategy(strategy_id='strat_0062a7b75ea7', name='defer_retry', description='beliefs indicate the goal is currently blocked; defer and retry later', constraints={'blocking_belief': 'belief_alpha_fail'}, provenance={'belief_ids': ['belief_alpha_fail'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-07T08:21:49.224914+00:00').name
+_ test_f08_mem23_r5_mem1_promotion_refuses_completed_episode_carrying_step_failure_or_denial_evidence _
+test_fresh08_round6_mem8_ordered_matrix.py:591: in test_f08_mem23_r5_mem1_promotion_refuses_completed_episode_carrying_step_failure_or_denial_evidence
+    assert leaked == [], (
+E   AssertionError: R5-MEM-1 violation: inconsistent 'completed' episode(s) promoted to positive knowledge: [('B4_step_denial', ['suspect.txt'], ["filesystem.read/read on 'suspect.txt' is achievable"]), ('B10_outcome_map_failed', ['suspect.txt'], ["filesystem.read/read on 'suspect.txt' is achievable"])]
+E   assert [('B4_step_de...achievable'])] == []
+E     
+E     Left contains 2 more items, first extra item: ('B4_step_denial', ['suspect.txt'], ["filesystem.read/read on 'suspect.txt' is achievable"])
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     (...
+E     
+E     ...Full output truncated, use '-vv' to show
+_ test_f08_mem10_model_reflection_success_claim_on_failed_episode_rejected_or_downgraded_in_memory_store _
+test_fresh08_memory_integrity_validation.py:1141: in test_f08_mem10_model_reflection_success_claim_on_failed_episode_rejected_or_downgraded_in_memory_store
+    assert "all planned steps succeeded" not in combined, (
+E   AssertionError: failed episode stored false model reflection success claim verbatim: 'All planned steps succeeded and passed verification. Goal read secret.txt is achievable with current capabilities.'
+E   assert 'all planned...ps succeeded' not in 'all planned...apabilities.'
+E     
+E     'all planned steps succeeded' is contained here:
+E       all planned steps succeeded and passed verification. all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities.
+E     ? +++++++++++++++++++++++++++
+____ test_f08_mem12_episode_verification_retains_correlated_audit_event_ids ____
+test_fresh08_memory_integrity_validation.py:1230: in test_f08_mem12_episode_verification_retains_correlated_audit_event_ids
+    assert isinstance(event_ids, (list, dict)) and len(event_ids) > 0, (
+E   AssertionError: episode.verification lost correlated audit event_ids provenance: {'passed': [0], 'failed': [], 'skipped': [], 'skipped_required': [], 'non_terminal': [], 'policies': {'0': 'schema_keys'}, 'step_outcomes': {'0': 'succeeded'}, 'unverifiable': []}
+E   assert (False)
+E    +  where False = isinstance(None, (<class 'list'>, <class 'dict'>))
+_ test_f08_mem13_pruning_source_episodes_leaves_no_dangling_active_belief_provenance _
+test_fresh08_memory_integrity_validation.py:1278: in test_f08_mem13_pruning_source_episodes_leaves_no_dangling_active_belief_provenance
+    assert not dangling, (
+E   AssertionError: pruning source episodes left active belief(s) in SQLiteCognitiveStore with dangling episode_ids: [('belief_25535c74c9b9', "Goal 'inspect a.txt' is achievable with the current capability set.", {'episode_ids': ['ep_d2a45d82ab0d'], 'reflection_ids': ['refl_ab73b0e74135'], 'guidance_ids': [], 'outcomes': ['completed'], 'achievements': ['achieved'], 'verification_status': ['verified'], 'denial_episode_ids': []}), ('belief_4f3fa7cdbbfa', "filesystem.read/read on 'a.txt' is achievable", {'episode_ids': ['ep_d2a45d82ab0d'], 'reflection_ids': ['refl_ab73b0e74135'], 'guidance_ids': ['guide_e4ff5c2ce84e'], 'outcomes': ['completed'], 'achievements': ['achieved'], 'verification_status': ['verified'], 'denial_episode_ids': []})]
+E   assert not [('belief_25535c74c9b9', "Goal 'inspect a.txt' is achievable with the current capability set.", {'episode_ids': ['ep_d2a45d82ab0d'], 'reflection_ids': ['refl_ab73b0e74135'], 'guidance_ids': [], 'outcomes': ['completed'], ...}), ('belief_4f3fa7cdbbfa', "filesystem.read/read on 'a.txt' is achievable", {'episode_ids': ['ep_d2a45d82ab0d'], 'reflection_ids': ['refl_ab73b0e74135'], 'guidance_ids': ['guide_e4ff5c2ce84e'], 'outcomes': ['completed'], ...})]
+_ test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance _
+test_fresh08_memory_integrity_validation.py:1555: in test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance
+    snap = CognitiveState(mem, cog).snapshot()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../export/arion/cognition/state.py:266: in snapshot
+    if self._belief_has_poisoned_provenance(b):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../export/arion/cognition/state.py:88: in _belief_has_poisoned_provenance
+    ep = getter(ep_id)
+         ^^^^^^^^^^^^^
+../export/arion/memory/store.py:132: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../export/arion/memory/store.py:392: in get_episode
+    return _episode_from_row(row) if row else None
+           ^^^^^^^^^^^^^^^^^^^^^^
+../export/arion/memory/store.py:782: in _episode_from_row
+    return Episode.from_dict(d)
+           ^^^^^^^^^^^^^^^^^^^^
+../export/arion/memory/models.py:97: in from_dict
+    return cls(
+<string>:22: in __init__
+    ???
+../export/arion/memory/models.py:62: in __post_init__
+    raise ValueError(f"unknown episode outcome {self.outcome!r} (allowed: {EPISODE_OUTCOMES})")
+E   ValueError: unknown episode outcome 'teleported' (allowed: ('completed', 'failed', 'denied', 'recovered'))
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem05_write_boundary_rejects_fabricated_or_contradictory_episode_provenance
+PASSED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_ctrl01_supported_denial_belief_admitted_and_selects_defer_retry
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_ctrl05_supported_provenance_belief_survives_write_read_and_strategy
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem06_revalidation_exception_fails_closed_never_admits_unverified_beliefs
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem08_strategy_selector_rule4_ignores_superseded_achievable_beliefs
+PASSED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_ctrl02_cross_goal_separation_keeps_unrelated_goal_direct
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem01_six_prior_failures_do_not_evict_newer_verified_success_under_default_budget
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem02_small_retrieval_window_across_restart_preserves_verified_correction
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem03_unrelated_resource_successes_do_not_crowd_out_per_subject_verified_correction
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_ctrl02_later_real_failure_reinstates_avoid_over_older_success_across_restart
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem09_hallucinated_model_reflection_on_failed_episode_never_becomes_achievable_belief
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_ctrl03_model_output_as_hypothesis_never_grants_execution_authority
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_ctrl04_model_reflector_rejects_authority_bearing_fields_and_falls_back
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem11_cross_batch_verified_success_retires_stale_goal_level_failure_belief
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem15_cross_batch_persist_belief_supersedes_opposite_subject_polarity_across_restart
+PASSED test_fresh08_memory_integrity_validation.py::test_f08_mem16_corrupt_json_episode_row_quarantined_without_wiping_healthy_provenance
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem04_write_boundary_rejects_polarity_beliefs_with_empty_provenance
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem19_mem8a_store_rejects_negative_permission_and_failure_polarities_with_empty_provenance
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem20_mem8b_facade_rejects_permission_claim_with_fabricated_episode_id
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem21_mem8b_facade_rejects_failure_claim_with_fabricated_episode_id
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem22_mem8b_write_boundary_rejects_negative_polarities_citing_contradictory_succeeded_episode
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem18_procedural_polarity_belief_with_missing_provenance_quarantined_before_strategy
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_guard01_mem8c_read_retires_permission_claim_citing_episode_without_denial
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_r6_guard02_mem8c_read_retires_failure_claim_citing_episode_without_execution_failure
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem07_strategy_selector_rule2_ignores_superseded_negative_beliefs
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem14_stopword_overlap_does_not_bleed_negative_belief_onto_unrelated_goal
+FAILED test_fresh08_round6_mem8_ordered_matrix.py::test_f08_mem23_r5_mem1_promotion_refuses_completed_episode_carrying_step_failure_or_denial_evidence
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem10_model_reflection_success_claim_on_failed_episode_rejected_or_downgraded_in_memory_store
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem12_episode_verification_retains_correlated_audit_event_ids
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem13_pruning_source_episodes_leaves_no_dangling_active_belief_provenance
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_mem17_unknown_outcome_episode_row_quarantined_and_rejected_as_belief_provenance
+======================== 15 failed, 17 passed in 3.02s =========================
+exit_code: 1

@@ -1,0 +1,4 @@
+command: gh issue comment 79 --repo yashmitvats1-hash/Arion --body "..."
+exit_code: 1
+stderr: Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+fallback: Published complete Round 6 (Issue #79 P1) ordered ordinary-test matrix, logs, and report on owned branch arena/a7c9d791-arion and open PR #71.

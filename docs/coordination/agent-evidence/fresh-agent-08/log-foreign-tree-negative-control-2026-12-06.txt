@@ -1,0 +1,26 @@
+# Fresh-08 Foreign-Tree Attestation Negative Control
+date_utc: 2026-12-06T05:16:25Z
+runner_cwd: /tmp/f08-runner (isolated outside git checkouts so cwd never shadows PYTHONPATH)
+actual_pythonpath_root: /home/user/Arion (main 77dad38)
+expected_root_env: /tmp/f08-wt-neg (PR #62 5c505a4)
+command: (cd /tmp/f08-runner && PYTHONPATH=/home/user/Arion ARION_EXPECT_ROOT=/tmp/f08-wt-neg /tmp/f08-pytest-venv/bin/python -m pytest -p no:cacheprovider -rA --tb=short test_fresh08_memory_integrity_validation.py -k test_f08_ctrl01)
+---
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/f08-runner
+collected 19 items / 18 deselected / 1 selected
+
+test_fresh08_memory_integrity_validation.py F                            [100%]
+
+=================================== FAILURES ===================================
+_ test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart _
+test_fresh08_memory_integrity_validation.py:365: in test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart
+    _assert_expected_tree()
+test_fresh08_memory_integrity_validation.py:130: in _assert_expected_tree
+    assert actual_root == expected_root, (
+E   AssertionError: foreign-tree import detected: arion.__file__=/home/user/Arion/arion/__init__.py (root=/home/user/Arion) != ARION_EXPECT_ROOT=/tmp/f08-wt-neg
+E   assert PosixPath('/home/user/Arion') == PosixPath('/tmp/f08-wt-neg')
+=========================== short test summary info ============================
+FAILED test_fresh08_memory_integrity_validation.py::test_f08_ctrl01_import_attestation_and_verified_success_promotes_across_restart
+======================= 1 failed, 18 deselected in 0.19s =======================
+exit_code: 1
