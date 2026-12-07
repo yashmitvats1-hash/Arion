@@ -1,0 +1,131 @@
+# Agent 8 — Issue #79 (Round 6, 7 Dec 2026) same-SHA status & P0 cross-checks
+# generated: 2026-12-07T08:08:58Z
+# environment: Python 3.11.2; pytest 9.2.0; git version 2.39.5; POSIX shell
+# Agent 8 branch: arena/0078b87a-arion @ b0d3184389a5a30f4906eb3a6c9a98eea807ccdb  (maintenance source unchanged since cbd98b0)
+
+## 1. Frozen validation baseline (structural facts only; Agent 8 does not gate the candidate)
+  commit            : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree              : 5410763bd0b46dab426bc28cceed0862cefd1d25
+  parents           : 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b  (merge commit)
+  main              : 77dad38ed05e4992a471f86c205a626e96ab81a0
+  merge-base(main,F): 77dad38ed05e4992a471f86c205a626e96ab81a0
+  descendant of main: yes
+  commit date/subject: 2026-12-05 10:10:50 +0000 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+  arion/maintenance files on frozen: 0
+  arion/ top-level packages on frozen: capabilities cognition intelligence interfaces memory notifications observability orchestration runtime state 
+
+## 2. P0-2 (HTTP credential leakage): shared sanitizer is identical on main, frozen baseline and Agent 8 branch
+  77dad38ed05e4992a471f86c205a626e96ab81a0   arion/observability/error_boundary.py blob=3958373644c6b4d05566b15a442a5fd937c7c205
+  5c505a413de867d485a53ad8d66da5bd097cb9c2   arion/observability/error_boundary.py blob=3958373644c6b4d05566b15a442a5fd937c7c205
+  HEAD                                       arion/observability/error_boundary.py blob=3958373644c6b4d05566b15a442a5fd937c7c205
+  => one blob, one behaviour: any fix must land in the sanitizer to reach every sink.
+
+## 3. Maintenance durable-text call sites (all funnel through the same sanitizer)
+  arion/maintenance/models.py:265  bound_text(...) -> sanitize_error_text(...)  [alias]
+  bound_text call sites (excluding its definition): 76
+    arion/maintenance/classification.py:1
+    arion/maintenance/detectors.py:11
+    arion/maintenance/evidence.py:11
+    arion/maintenance/executor.py:16
+    arion/maintenance/hypotheses.py:5
+    arion/maintenance/indicators.py:4
+    arion/maintenance/models.py:14
+    arion/maintenance/playbooks.py:6
+    arion/maintenance/rehearsal.py:3
+    arion/maintenance/reporting.py:1
+    arion/maintenance/supervisor.py:5
+  durable maintenance tables:
+    59:CREATE TABLE IF NOT EXISTS maintenance_incidents (
+    94:CREATE TABLE IF NOT EXISTS maintenance_repairs (
+    121:CREATE TABLE IF NOT EXISTS maintenance_authorizations (
+    139:CREATE TABLE IF NOT EXISTS maintenance_budgets (
+    146:CREATE TABLE IF NOT EXISTS maintenance_breakers (
+  store instance: SQLiteMaintenanceStore(db_path) — operator-supplied, separate DB file (store.py:193)
+
+## 4. Probe: sanitizer leak reproduction (docs/coordination/agent-evidence/agent-08/probe_issue79_http_leak_maintenance.py)
+  repo:                 /home/user/Arion
+  module:               arion/observability/error_boundary.py
+  error_boundary blob on HEAD:                 3958373644c6b4d05566b15a442a5fd937c7c205
+  error_boundary blob on 5c505a4 (frozen base): 3958373644c6b4d05566b15a442a5fd937c7c205
+  error_boundary blob on 77dad38 (main):        3958373644c6b4d05566b15a442a5fd937c7c205
+  
+  == leak cases (arbitrary query keys / fragment / userinfo) ==
+    [non_keyword_query]
+      in        : HTTP 500 from https://api.example.com/v1/items?receipt=AB12CD34&page=2
+      300-bound : HTTP 500 from https://api.example.com/v1/items?receipt=AB12CD34&page=2
+      160-bound : HTTP 500 from https://api.example.com/v1/items?receipt=AB12CD34&page=2   (maintenance evidence projection)
+      leaked    : ['AB12CD34']
+    [query_with_fragment]
+      in        : GET https://api.example.com/v1/items?receipt=AB12CD34#frag-secret
+      300-bound : GET https://api.example.com/v1/items?receipt=AB12CD34#frag-secret
+      160-bound : GET https://api.example.com/v1/items?receipt=AB12CD34#frag-secret   (maintenance evidence projection)
+      leaked    : ['AB12CD34', 'frag-secret']
+    [userinfo]
+      in        : connect failed: https://svc-user:s3cr3t@api.example.com/v1/items
+      300-bound : connect failed: https://svc-user:s3cr3t@api.example.com/v1/items
+      160-bound : connect failed: https://svc-user:s3cr3t@api.example.com/v1/items   (maintenance evidence projection)
+      leaked    : ['s3cr3t', 'svc-user']
+    [wrapped_oserror]
+      in        : OSError: <urlopen error https://api.example.com/v1/items?receipt=AB12CD34>
+      300-bound : OSError: <urlopen error https://api.example.com/v1/items?receipt=AB12CD34>
+      160-bound : OSError: <urlopen error https://api.example.com/v1/items?receipt=AB12CD34>   (maintenance evidence projection)
+      leaked    : ['AB12CD34']
+    [capability_error_reraise]
+      in        : CapabilityError: http.get failed for https://api.example.com/v1/items?receipt=AB12CD34
+      300-bound : CapabilityError: http.get failed for https://api.example.com/v1/items?receipt=AB12CD34
+      160-bound : CapabilityError: http.get failed for https://api.example.com/v1/items?receipt=AB12CD34   (maintenance evidence projection)
+      leaked    : ['AB12CD34']
+    [session_id_query]
+      in        : HTTP 502 https://api.example.com/session?id=9f2a77&sig=Zm9vYmFy
+      300-bound : HTTP 502 https://api.example.com/session?id=9f2a77&sig=Zm9vYmFy
+      160-bound : HTTP 502 https://api.example.com/session?id=9f2a77&sig=Zm9vYmFy   (maintenance evidence projection)
+      leaked    : ['9f2a77', 'Zm9vYmFy']
+  
+  == positive controls (keyword conventions must still redact) ==
+    [bearer] ok=True
+      in     : Authorization: Bearer abcdef123456
+      out    : Authorization: <redacted>
+    [token_assignment] ok=True
+      in     : request https://api.example.com/x?token=SUPERSECRET123
+      out    : request https://api.example.com/x?token=<redacted>
+    [openai_key] ok=True
+      in     : key sk-ABCDEFGH12345678 rejected
+      out    : key <redacted> rejected
+    [password_assignment] ok=True
+      in     : login failed password=hunter2hunter2
+      out    : login failed password=<redacted>
+  
+  == summary ==
+  {
+    "leak_cases": 6,
+    "leak_cases_leaking": 6,
+    "controls": 4,
+    "controls_redacted": 4,
+    "defect_reproduced": true,
+    "controls_preserved": true,
+    "sanitizer_shared_with_maintenance": "arion/observability/error_boundary.py",
+    "maintenance_alias": "arion/maintenance/models.py::bound_text -> sanitize_error_text"
+  }
+  
+  RESULT: DEFECT REPRODUCED + CONTROLS GREEN
+  probe exit=0
+
+## 5. P0-1 (replay of completed effects): maintenance lane's receipt-based precedent (static; no candidate claim)
+  arion/maintenance/executor.py:318-321  guard 1: only RepairState.PROPOSED may be executed
+  tests/test_maintenance_executor.py:186  pins '"only a PROPOSED repair" in outcome.reason'
+  arion/maintenance/executor.py:649-700  reconcile(): APPLYING -> ESCALATED (unknown, human must reconcile);
+                                         ISOLATED/AUTHORIZED -> ESCALATED ('no change was applied'); no re-dispatch path
+  => a VERIFIED/APPLIED repair is never re-executed after restart/replan (durable receipt).
+  => but MB-01/MB-02 (stranded APPLIED does not block single-flight; supervisor wastes run budget) remain OPEN.
+
+## 6. Fresh-03's sink scanner coverage vs the maintenance store
+  fresh-03 scanner (tests/independent/fresh-03/test_approval_boundary_adversarial.py:1068
+  _scan_non_exec_sinks_for_tokens) takes ONE db_path + one JSONL path.
+  maintenance keeps its own DB file -> the maintenance tables are a 9th, currently unscanned sink family.
+  (Not a defect in the frozen candidate: arion/maintenance/** is absent from 5c505a4. Post-gate item MB-06.)
+
+## 7. Local test evidence on Agent 8's own SHA (docs-only changes; NOT the candidate, NOT CI)
+  ..............................................                           [100%]
+  190 passed in 9.28s
+  command exit=0; collected 190; passed 190; failed 0; error 0; skipped 0; xfail 0
+  Not executed against 5c505a4; no GitHub Actions run observed for any SHA today.

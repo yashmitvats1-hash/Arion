@@ -327,6 +327,79 @@ def build_parser() -> argparse.ArgumentParser:
     sched_watch.add_argument("--limit", type=int, default=50, help="max events to show (bounded; default 50)")
     sched_watch.add_argument("--follow", action="store_true", help="bounded polling mode (Ctrl-C to stop); read-only, no registration/heartbeat")
 
+    # ---- self-maintenance and diagnostics (ADR-TBD (Agent 8)) ---------------------- #
+    maint = sub.add_parser(
+        "maintenance",
+        help="self-maintenance and diagnostics: health, incidents, diagnoses, guarded repairs")
+    maint.add_argument("--db", default=None, dest="db_maintenance", help=argparse.SUPPRESS)
+    maint_sub = maint.add_subparsers(dest="maintenance_command", required=True)
+
+    maint_sub.add_parser(
+        "status", help="read-only health report (writes nothing, not even the journal)",
+        parents=[common, common_memory])
+    maint_run = maint_sub.add_parser(
+        "run", help="one maintenance pass: observe, journal incidents, reconcile",
+        parents=[common, common_memory])
+    maint_run.add_argument("--repair", action="store_true",
+                           help="also propose and execute repairs (requires an enabled policy)")
+    maint_run.add_argument("--diagnose", action="store_true",
+                           help="also generate diagnoses for open incidents")
+    maint_incidents = maint_sub.add_parser("incidents", help="list maintenance incidents",
+                                           parents=[common, common_memory])
+    maint_incidents.add_argument("--status", default=None,
+                                 choices=["open", "escalated", "resolved"])
+    maint_incidents.add_argument("--limit", type=int, default=50)
+    maint_diagnose = maint_sub.add_parser(
+        "diagnose", help="fresh read-only diagnosis of one incident", parents=[common, common_memory])
+    maint_diagnose.add_argument("incident_id")
+    maint_repairs = maint_sub.add_parser("repairs", help="repair history (the journal)",
+                                         parents=[common, common_memory])
+    maint_repairs.add_argument("--state", default=None)
+    maint_repairs.add_argument("--incident", default=None)
+    maint_repairs.add_argument("--limit", type=int, default=50)
+    maint_show = maint_sub.add_parser("show", help="show one repair record",
+                                      parents=[common, common_memory])
+    maint_show.add_argument("repair_id")
+    maint_sub.add_parser(
+        "playbooks", help="the closed repair-playbook catalog and its tiers",
+        parents=[common, common_memory])
+    maint_sub.add_parser("policy", help="the effective maintenance policy",
+                         parents=[common, common_memory])
+    maint_authorize = maint_sub.add_parser(
+        "authorize", help="approve or deny a pending human repair authorization",
+        parents=[common, common_memory])
+    maint_authorize.add_argument("authorization_id")
+    decision = maint_authorize.add_mutually_exclusive_group(required=True)
+    decision.add_argument("--approve", action="store_true")
+    decision.add_argument("--deny", action="store_true")
+    maint_authorize.add_argument("--actor", default="cli-operator",
+                                 help="who decided (audit; the decision itself is the authority)")
+    maint_apply = maint_sub.add_parser(
+        "apply", help="run one PROPOSED repair through every guard",
+        parents=[common, common_memory])
+    maint_apply.add_argument("repair_id")
+    maint_rollback = maint_sub.add_parser(
+        "rollback", help="operator rollback of an applied/verified/failed repair",
+        parents=[common, common_memory])
+    maint_rollback.add_argument("repair_id")
+    maint_rollback.add_argument("--actor", default="cli-operator")
+    maint_rollback.add_argument("--reason", default="")
+    maint_sub.add_parser(
+        "reconcile", help="resolve repairs whose outcome is unknown (crash consistency)",
+        parents=[common, common_memory])
+    maint_reopen = maint_sub.add_parser(
+        "reopen", help="operator decision: return an escalated/resolved incident to OPEN",
+        parents=[common, common_memory])
+    maint_reopen.add_argument("incident_id")
+    maint_reopen.add_argument("--actor", default="cli-operator")
+    maint_reopen.add_argument("--reason", default="operator reopened")
+    maint_sub.add_parser("breakers", help="circuit breakers and budgets",
+                         parents=[common, common_memory])
+    maint_reset = maint_sub.add_parser("reset-breaker", help="human reset of one breaker",
+                                       parents=[common, common_memory])
+    maint_reset.add_argument("scope")
+    maint_reset.add_argument("--actor", default="cli-operator")
+
     return parser
 
 
@@ -337,17 +410,19 @@ def main(argv: list[str] | None = None) -> int:
                or getattr(args, "db_cog", None) or getattr(args, "db_goals", None)
                or getattr(args, "db_approvals", None) or getattr(args, "db_recovery", None)
                or getattr(args, "db_locks", None) or getattr(args, "db_scheduler", None)
+               or getattr(args, "db_maintenance", None)
                or str(root / "arion_data" / "arion.db"))
 
     engine = build_engine(
         db_path=db_path,
         sandbox_root=str(root),
         jsonl_log=str(root / "arion_data" / "events.jsonl") if args.command in ("run", "resume", "capabilities") else None,
-        # The `scheduler` command is a PASSIVE observer of the durable
-        # registry: it must not abandon another (possibly live) scheduler's
-        # QUEUED rows. Every other command performs the normal restart
-        # reclamation (stale leases + dead schedulers' queues).
-        scheduler_reclaim_on_start=args.command != "scheduler",
+        # The `scheduler` and `maintenance` commands are PASSIVE observers of
+        # the durable registry: they must not abandon another (possibly live)
+        # scheduler's QUEUED rows before the operator (or the maintenance
+        # subsystem, under policy) decides what to do. Every other command
+        # performs the normal restart reclamation.
+        scheduler_reclaim_on_start=args.command not in ("scheduler", "maintenance"),
     )
     try:
         return _dispatch_command(args, engine)
@@ -415,8 +490,274 @@ def _dispatch_command(args, engine: ArionEngine) -> int:
         return _locks_command(args, engine)
     elif args.command == "scheduler":
         return _scheduler_command(args, engine)
+    elif args.command == "maintenance":
+        return _maintenance_command(args, engine)
 
     return 0
+
+
+def _maintenance_command(args, engine) -> int:
+    """arion maintenance <command> (ADR-TBD (Agent 8)).
+
+    Read-only commands (``status``, ``diagnose``, ``incidents``, ``repairs``,
+    ``show``, ``playbooks``, ``policy``, ``breakers``) never write - not even
+    the maintenance journal.  ``run`` journals incidents; only ``run --repair``
+    and ``apply`` may change production state, and only through the guarded
+    executor (policy allowlist, human authorization, budgets, breakers, dry
+    run, rehearsal).
+
+    The maintenance policy is read from the environment (``ARION_MAINT_*``) and
+    is fail-closed: with no configuration, ``enabled`` is false and no repair
+    can be applied.
+    """
+    import json
+    import os
+
+    from arion.maintenance import (
+        HealthReporter,
+        MaintenanceError,
+        MaintenanceSupervisor,
+        ProbeContext,
+        SQLiteMaintenanceStore,
+        load_maintenance_policy,
+    )
+    from arion.maintenance.models import AuthorizationStatus
+    from arion.maintenance.playbooks import DEFAULT_PLAYBOOKS
+
+    as_json = bool(getattr(args, "json", False))
+
+    def _emit(obj) -> None:
+        print(json.dumps(obj, indent=2, default=str) if as_json else obj)
+
+    try:
+        policy = load_maintenance_policy(os.environ)
+    except MaintenanceError as exc:
+        print(f"maintenance policy is invalid: {exc}")
+        return 1
+
+    db_path = getattr(engine.storage, "db_path", None)
+    if not db_path:
+        print("maintenance requires a file-backed state database")
+        return 1
+    store = SQLiteMaintenanceStore(db_path)
+    try:
+        command = args.maintenance_command
+        if command == "playbooks":
+            _emit([p.to_dict() for p in DEFAULT_PLAYBOOKS] if as_json else
+                  "\n".join(f"{p.playbook_id:<38} {p.tier.value:<9} "
+                            f"{p.reversibility.value:<24} {p.title}"
+                            for p in DEFAULT_PLAYBOOKS))
+            return 0
+        if command == "policy":
+            _emit(policy.to_dict())
+            return 0
+
+        probe = ProbeContext(
+            storage=engine.storage,
+            now=engine._lock_now(),
+            thresholds=policy.thresholds,
+            engine=engine,
+            registry=engine.registry,
+            policy=engine.policy,
+            events=engine.events,
+            memory=engine.memory,
+            cognition=engine.cognition,
+            world_monitor=engine.world_monitor,
+            planner=engine.planner,
+            maintenance_store=store,
+            maintenance_policy=policy,
+            db_path=db_path,
+        )
+        supervisor = MaintenanceSupervisor(
+            probe=probe, store=store, policy=policy, events=engine.events)
+        reporter = HealthReporter(store=store, policy=policy)
+
+        if command == "status":
+            observation = supervisor.observe(record=False)
+            report = reporter.report(observation=observation)
+            health = report["health"]
+            if as_json:
+                _emit(report)
+            else:
+                print(f"overall: {health['overall_level']}")
+                print(f"indicators: {health['counts']}")
+                for indicator in health["notable_indicators"]:
+                    print(f"  [{indicator['level']}] {indicator['name']} = "
+                          f"{indicator['value']} ({indicator['detail']})")
+                for error in health["probe_errors"]:
+                    print(f"  [probe error] {error['probe']}: {error['error_type']}")
+                for incident in report["incidents"]["open"]:
+                    print(f"  open incident {incident['incident_id']} "
+                          f"{incident['signature']} [{incident['severity']}] "
+                          f"class={incident['fault_class']} "
+                          f"confidence={incident['confidence']}")
+                for incident in report["incidents"]["escalated"]:
+                    print(f"  escalated {incident['incident_id']} "
+                          f"{incident['signature']}: {incident['resolution_reason']}")
+                for repair in report["repairs"]["recent"][:5]:
+                    print(f"  repair {repair['repair_id']} {repair['playbook_id']} "
+                          f"-> {repair['state']}")
+            # Health-check exit code: 0 healthy, 1 degraded/unknown.
+            return 0 if health["overall_level"] in ("ok", "na") else 1
+
+        if command == "run":
+            result = supervisor.run(repair=bool(args.repair),
+                                    diagnose=bool(args.diagnose))
+            if as_json:
+                _emit(result.to_dict())
+            else:
+                observation = result.observation
+                print(f"observed: {observation.observed_at}")
+                print(f"overall: {observation.snapshot.overall_level().value}")
+                print(f"signals: {len(observation.signals)}  "
+                      f"incidents: {len(observation.incidents)}  "
+                      f"resolved: {len(observation.resolved)}  "
+                      f"escalated: {len(result.escalated)}")
+                for incident_id, diagnosis in result.diagnoses:
+                    recommended = (diagnosis.recommended.playbook_id
+                                   if diagnosis.recommended else "none")
+                    print(f"  diagnosis {incident_id}: "
+                          f"{len(diagnosis.hypotheses)} hypothesis(es), "
+                          f"recommended={recommended}")
+                    for refusal in diagnosis.refusals:
+                        print(f"    refusal: {refusal}")
+                for outcome in result.outcomes:
+                    print(f"  repair {outcome.repair_id} {outcome.playbook_id} "
+                          f"-> {outcome.state.value}: {outcome.reason}")
+                for warning in result.warnings:
+                    print(f"  warning: {warning}")
+            return 0
+
+        if command == "incidents":
+            from arion.maintenance.models import IncidentStatus
+
+            status = IncidentStatus(args.status) if args.status else None
+            rows = store.list_incidents(status=status, limit=args.limit)
+            if as_json:
+                _emit([i.to_dict() for i in rows])
+            else:
+                for incident in rows:
+                    print(f"{incident.incident_id}  {incident.status.value:<9} "
+                          f"{incident.severity.value:<8} {incident.signature:<40} "
+                          f"class={(incident.fault_class.value if incident.fault_class else '-'):<13} "
+                          f"seen={incident.observation_count} "
+                          f"subject={incident.subject_kind}:{incident.subject_id}")
+            return 0
+
+        if command == "diagnose":
+            try:
+                diagnosis = supervisor.diagnose(args.incident_id)
+            except KeyError as exc:
+                print(str(exc))
+                return 1
+            if as_json:
+                _emit(diagnosis.to_dict())
+            else:
+                for hypothesis in diagnosis.hypotheses:
+                    print(f"hypothesis {hypothesis.hypothesis_id} "
+                          f"[{hypothesis.confidence}] playbook={hypothesis.playbook_id}")
+                    print(f"  cause: {hypothesis.cause}")
+                    print(f"  falsified if: {hypothesis.falsification}")
+                    for item in hypothesis.supporting:
+                        print(f"  + {item}")
+                    for item in hypothesis.contradicting:
+                        print(f"  - {item}")
+                if diagnosis.recommended is not None:
+                    print(f"recommended: {diagnosis.recommended.playbook_id} "
+                          f"tier={diagnosis.recommended.tier.value} "
+                          f"params={diagnosis.recommended.params}")
+                else:
+                    print("recommended: none (no automatic repair is proposed)")
+                for refusal in diagnosis.refusals:
+                    print(f"refusal: {refusal}")
+            return 0
+
+        if command == "repairs":
+            history = reporter.history(limit=args.limit, state=args.state,
+                                       incident_id=args.incident)
+            if as_json:
+                _emit(history)
+            else:
+                for repair in history["repairs"]:
+                    print(f"{repair['repair_id']}  {repair['state']:<11} "
+                          f"{repair['tier']:<6} {repair['playbook_id']:<36} "
+                          f"{repair.get('signature', '')} {repair['error']}")
+                print(f"counts: {history['counts']}")
+            return 0
+
+        if command == "show":
+            record = store.get_repair(args.repair_id)
+            if record is None:
+                print(f"repair {args.repair_id} not found")
+                return 1
+            _emit(record.to_dict())
+            return 0
+
+        if command == "authorize":
+            try:
+                authorization = supervisor.executor.decide_authorization(
+                    args.authorization_id, approve=bool(args.approve),
+                    actor=args.actor)
+            except MaintenanceError as exc:
+                print(f"authorization refused: {exc}")
+                return 1
+            _emit({
+                "authorization_id": authorization.authorization_id,
+                "repair_id": authorization.repair_id,
+                "status": authorization.status.value,
+                "decided_by": authorization.decided_by,
+                "expires_at": authorization.expires_at,
+            })
+            return 0 if authorization.status is AuthorizationStatus.APPROVED else 1
+
+        if command == "apply":
+            try:
+                outcome = supervisor.executor.execute(args.repair_id)
+            except MaintenanceError as exc:
+                print(f"repair refused: {exc}")
+                return 1
+            _emit(outcome.to_dict())
+            return 0 if outcome.state.value in ("verified", "proposed") else 1
+
+        if command == "rollback":
+            try:
+                outcome = supervisor.executor.rollback(
+                    args.repair_id, actor=args.actor, reason=args.reason)
+            except MaintenanceError as exc:
+                print(f"rollback refused: {exc}")
+                return 1
+            _emit(outcome.to_dict())
+            return 0 if outcome.state.value == "rolled_back" else 1
+
+        if command == "reconcile":
+            outcomes = supervisor.executor.reconcile()
+            _emit([o.to_dict() for o in outcomes])
+            return 0
+
+        if command == "reopen":
+            try:
+                incident = store.reopen_incident(
+                    args.incident_id, now=engine._lock_now(),
+                    reason=f"{args.actor}: {args.reason}")
+            except MaintenanceError as exc:
+                print(f"reopen refused: {exc}")
+                return 1
+            _emit({"incident_id": incident.incident_id, "status": incident.status.value})
+            return 0
+
+        if command == "breakers":
+            _emit({"breakers": store.list_breakers(), "budgets": store.list_budgets()})
+            return 0
+
+        if command == "reset-breaker":
+            supervisor.executor.reset_breaker(args.scope, actor=args.actor)
+            _emit({"scope": args.scope, "state": "closed"})
+            return 0
+
+        print(f"unknown maintenance command: {command}")
+        return 1
+    finally:
+        store.close()
 
 
 def _scheduler_command(args, engine) -> int:

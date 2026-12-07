@@ -1,0 +1,68 @@
+# Proposed post-reliability-gate patches for arion/maintenance/** (MB-01, MB-02, MB-03, MB-04)
+# Base SHA: cbd98b0d6bf468aad98f12d0d32cc2e1a55d6420
+# Status: PROPOSAL ONLY — do not apply during the canonical reliability round (Issue #45 Rule 1 & Rule 3).
+
+--- a/arion/maintenance/store.py
++++ b/arion/maintenance/store.py
+@@ -1090,26 +1090,26 @@ class SQLiteMaintenanceStore:
+         try:
+             self._conn.execute("BEGIN IMMEDIATE")
+-            charged: list[tuple[str, int]] = []
++            charged: list[tuple[str, str, int]] = []
+             for scope, limit in entries:
+                 row = self._conn.execute(
+                     "SELECT window_start, used FROM maintenance_budgets WHERE scope=?",
+                     (scope,),
+                 ).fetchone()
+                 if row is None:
+-                    charged.append((scope, 1))
++                    charged.append((scope, now, 1))
+                     continue
+                 window_start, used = row[0], int(row[1])
+                 if seconds_between(window_start, now) >= float(window_seconds):
+-                    charged.append((scope, 0))   # window elapsed: starts fresh
++                    charged.append((scope, now, 1))  # MB-03 (M-F5): first attempt in new window charges 1
+                 elif used < limit:
+-                    charged.append((scope, used + 1))
++                    charged.append((scope, window_start, used + 1))  # MB-03 (M-F5): preserve window_start
+                 else:
+                     self._conn.rollback()
+                     return False, f"budget exhausted for scope {scope} ({used}/{limit})"
+-            for scope, used in charged:
++            for scope, win_start, used in charged:
+                 self._conn.execute(
+                     "INSERT INTO maintenance_budgets (scope, window_start, used, "
+                     "updated_at) VALUES (?, ?, ?, ?) "
+                     "ON CONFLICT(scope) DO UPDATE SET window_start=excluded.window_start, "
+                     "used=excluded.used, updated_at=excluded.updated_at",
+-                    (scope, now, used, now),
++                    (scope, win_start, used, now),
+                 )
+             self._conn.commit()
+
+--- a/arion/maintenance/executor.py
++++ b/arion/maintenance/executor.py
+@@ -352,8 +352,8 @@ class RepairExecutor:
+                 )
+ 
+         # ---- Guard 4: single flight --------------------------------------- #
++        # MB-02 (M-F3): block on any inflight repair (both APPLYING and unreconciled APPLIED).
+         inflight = [r for r in self._store.inflight_repairs()
+-                    if r.repair_id != repair_id and r.state is RepairState.APPLYING]
++                    if r.repair_id != repair_id]
+         if inflight:
+             other = inflight[0]
+
+--- a/arion/maintenance/supervisor.py
++++ b/arion/maintenance/supervisor.py
+@@ -351,6 +351,9 @@ class MaintenanceSupervisor:
+         current = now or _now_from(self._probe)
+         observation = self.observe(record=True, now=current)
+         diagnoses: list[Diagnosis] = []
+         outcomes: list[RepairOutcome] = []
++        if repair:
++            # MB-01 (M-F2): reconcile any interrupted repairs from a prior unclean stop first.
++            outcomes.extend(self._executor.reconcile(now=current))
+         if diagnose or repair:
+             for inc in self._store.open_incidents():
+                 if inc.signature in SELF_REFERENCE_SIGNATURES and not diagnose:

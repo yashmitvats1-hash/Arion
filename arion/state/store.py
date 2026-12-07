@@ -1038,6 +1038,34 @@ class SQLiteStorage:
         from arion.observability.events import AuditEvent  # noqa: F401 (cycle-safe)
         return [AuditEvent.from_row(r) for r in rows]
 
+    @_threadsafe
+    def recent_audit_events(self, limit: int = 200,
+                            task_id: str | None = None) -> list[AuditEvent]:
+        """Bounded read of the NEWEST ``limit`` audit events, oldest-first.
+
+        Additive read-only helper (ADR-TBD (Agent 8)): diagnostics and health probes must
+        never load the whole append-only audit table to answer "what happened
+        recently".  Ordering is stable (rowid), the limit is clamped to
+        [1, 5000], and nothing is mutated.
+        """
+        limit = int(limit)
+        if limit < 1 or limit > 5000:
+            raise ValueError("recent event limit must be within [1, 5000]")
+        if task_id:
+            rows = self._conn.execute(
+                "SELECT id, ts, task_id, step_id, kind, actor, success, detail "
+                "FROM audit_events WHERE task_id=? ORDER BY rowid DESC LIMIT ?",
+                (task_id, limit),
+            ).fetchall()
+        else:
+            rows = self._conn.execute(
+                "SELECT id, ts, task_id, step_id, kind, actor, success, detail "
+                "FROM audit_events ORDER BY rowid DESC LIMIT ?",
+                (limit,),
+            ).fetchall()
+        from arion.observability.events import AuditEvent  # noqa: F401 (cycle-safe)
+        return [AuditEvent.from_row(r) for r in reversed(rows)]
+
     # ---- EventSink protocol (observability -> storage) ----
 
     @_threadsafe
