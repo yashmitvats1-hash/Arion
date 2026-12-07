@@ -87,4 +87,32 @@
 - **Round 5 Phase A Report Commit SHA:** `21cbe00f1becfcbbdec95080be009401c186a952`
 - **Issue #78 Direct Comment Attempt (`gh issue comment 78`):** Failed with `Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]` (`exit 1` — GitHub App token lacks write access to Issue #78). Per Issue #78 §5, published directly in PR #56 (`https://github.com/yashmitvats1-hash/Arion/pull/56#issuecomment-7455815488`), with peer-coordination links on Fresh-11 PR #69 (`#issuecomment-7455830848`), Agent 6 PR #62 (`#issuecomment-7455831094`), Agent 1 PR #63 (`#issuecomment-7455831308`), and PR #29 (`#issuecomment-7455831597`).
 
+---
+
+## Round 6 Addendum — Issue #79 (`2026-12-07`) Validation of Agent 6 Proposal `958511d371` & Replay Boundary
+
+- **Directive:** Issue `#79` (`Round 6 / Issue #78 Phase B continuation` — P0 workstream *Stop completed external effects replaying after restart or replan*, Agents `6, 3, 10, 11, 23, 25`): validate Agent 6's scoped `is_declared_retry_safe` patch (`958511d37117dbfac5761b2165d9e03073e31ac6`), all declaration and engine retry decisions, `AC-R5-11-1..5`, the exact 3 non-shared test compatibility updates, and the cross-task replan replay boundary (`0` edits to `arion/**`, `tests/**`, or `arion/resource/**`).
+- **Report:** `docs/coordination/agent-reports/agent-11-round6-issue79-retry-patch-audit.md`
+- **Evidence (`docs/coordination/agent-evidence/agent-11/round6-2026-12-07/`):**
+  - `run_round6_issue79_audit.py`
+  - `test_agent11_round6_issue79_retry_patch_audit.py`
+  - `round6_issue79_summary.json`
+  - `pytest-5c505a4-agent6-17gates.txt`
+  - `pytest-5c505a4-fresh11-18cases.txt`
+  - `pytest-5c505a4-agent11-r5-10cases.txt`
+  - `pytest-5c505a4-agent11-r6-10cases.txt`
+  - `pytest-958511d-agent6-17gates.txt`
+  - `pytest-958511d-fresh11-18cases.txt`
+  - `pytest-958511d-agent11-r5-10cases.txt`
+  - `pytest-958511d-agent11-r6-10cases.txt`
+- **Lineage & Candidate Ref Posture (`is_shallow_repository=false`):**
+  - Canonical Round 6 remediation ref: **`NOT RUN`** — `origin/candidate/reliability-2026-12-05` remains frozen at `5c505a413de867d485a53ad8d66da5bd097cb9c2` (`tree 5410763bd0b46dab426bc28cceed0862cefd1d25`; `origin/main` @ `77dad38ed05e4992a471f86c205a626e96ab81a0`).
+  - Agent 6 scoped proposal (`PROPOSAL ONLY`): `958511d37117dbfac5761b2165d9e03073e31ac6` (direct single-parent child of `5c505a413de867d485a53ad8d66da5bd097cb9c2`, `merge-base == 5c505a413de867d485a53ad8d66da5bd097cb9c2`, `0 behind / 1 ahead`, `tree f4d65477b36204362df01b11101303a3cfd1886e`).
+- **Write-Boundary Compliance:** `0` edits to `arion/**`, `0` edits to `tests/**`, `0` edits to `arion/resource/**` (`DEFER` preserved; `172/172` isolated `test_resource_*.py` tests `PASS` in `0.67s` when overlaid onto `958511d`).
+- **Separate Per-SHA Local Sandbox Results (`Python 3.11.2`, `pytest 9.2.0` — LOCAL SANDBOX ONLY, NOT GITHUB ACTIONS; never pooled):**
+  - On frozen `5c505a413de867d485a53ad8d66da5bd097cb9c2`: Agent 6 `17` gates -> `5 passed, 12 failed` (`exit 1`); Fresh-11 `18` cases (`@ 26df9db`) -> `10 passed, 8 failed` (`exit 1`); Agent 11 R5 `10` cases -> `6 passed, 4 failed` (`exit 1`); Agent 11 R6 `10` cases -> `4 passed, 6 failed` (`exit 1`).
+  - On proposal `958511d37117dbfac5761b2165d9e03073e31ac6`: Agent 6 `17` gates -> `17 passed, 0 failed` (`exit 0`); Fresh-11 `18` cases (`@ 26df9db`) -> `12 passed, 6 failed` (`exit 1`); Agent 11 R5 `10` cases -> `8 passed, 2 failed` (`exit 1`); Agent 11 R6 `10` cases -> **`5 passed (positive controls 01b..05b), 5 failed (defects/boundaries 01a..05a)`** (`exit 1`).
+- **Verdict on `958511d37117dbfac5761b2165d9e03073e31ac6`:** **`FAIL` (partial remediation)** — `AC-R5-11-4` is `PASS`, while `AC-R5-11-1, 2, 3, 5` remain `FAIL` due to `R6-A11-01` (`engine.py:888` `_replay_unsafe_unfinished` raw `spec.retry_safe`), `R6-A11-02` (`engine.py:5747` post-mutation `save_task` `finally:` raw `spec.retry_safe`), `R6-A11-03` (`registry.py:342` + `engine.py:5793` contradictory/undeclared non-mutating retry), and `R6-A11-04` (`engine.py:5576` omitted-to-explicit-`True` approval fingerprint collision), plus expected cross-task replan replay boundary `R6-A11-05` (`notes.txt == 'hello world world'`). Verified in `/tmp` that the complete fix requires updating **only the exact 3 non-shared test files** (`tests/test_irreversible_mutation_locking.py`, `tests/test_round21_outcome_truth.py`, `tests/test_semantics.py`; `0` shared-gate edits; `142 passed, 1 skipped in 16.27s`). Overall release posture: **`HOLD — NOT RELEASE READY`**.
+
+
 
