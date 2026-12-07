@@ -1,0 +1,12 @@
+### run integrity at 81c013c (working tree, PR #62 head) — honest rule set
+run integrity check
+  log          : docs/coordination/agent-evidence/fresh-agent-01/round6/full-81c013c.log
+  expected     : 2814 collected nodes
+  command      : python -m pytest -rsxX -p no:cacheprovider
+  counts       : 2811 passed, 0 failed, 0 error, 3 skipped, 0 xfailed, 0 xpassed  (exit 0)
+  skips seen   : 3
+  - SKIP_UNAPPROVED tests/test_capabilities.py::test_escape_via_symlink_blocked matches no allowed pattern
+  - SKIP_UNAPPROVED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] matches no allowed pattern
+
+VERDICT: FAIL
+exit=1

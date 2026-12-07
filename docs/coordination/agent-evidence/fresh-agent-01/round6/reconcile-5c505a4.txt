@@ -1,0 +1,85 @@
+gate inventory reconciliation (read-only)
+tree                     : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+collected nodes at tree  : 2797
+gate files               : 4
+   24  tests/test_issue18_audit_regressions.py
+    7  tests/test_round3_coordination_gates.py
+   32  tests/test_round21_outcome_truth.py
+   24  tests/test_round22_false_success_loop.py
+gate-file nodes          : 87
+  named by a manifest row: 40
+  unreferenced           : 47
+manifest rows            : 59
+  naming a gate-file node: 40
+  naming another file    : 16
+  with no node id        : 3
+nodes named by >1 row    : 0
+files referenced but absent at tree: ['docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py', 'tests/harness/test_harness_integrity.py', 'tests/harness/test_subprocess_gate_integrity.py', 'tests/test_agent22_http_verification_authority.py', 'tests/test_ci_reproducibility_contract.py']
+collected nodes outside the gate files (not audited here): 2710
+
+unreferenced gate-file nodes (collected at the tree, named by no row):
+  tests/test_issue18_audit_regressions.py:89    test_issue18_desired_invariant[NOTSET]
+  tests/test_issue18_audit_regressions.py:96    test_audit_control_default_policy_still_denies_writes
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[model_deep_nesting]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[model_extra_param]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[model_forbidden_authority_field]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[model_omitted_resource]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[model_oversized_param]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[tool_output_cyclic]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[tool_output_non_finite]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[tool_output_non_mapping]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[tool_output_non_string_key]
+  tests/test_issue18_audit_regressions.py:117   test_hostile_boundary_negative_control[tool_output_oversize]
+  tests/test_round21_outcome_truth.py:303   test_c01_all_required_steps_skipped_memory_off
+  tests/test_round21_outcome_truth.py:326   test_c02_some_required_steps_skipped_blocks[False]
+  tests/test_round21_outcome_truth.py:461   test_c04_authorization_denied_is_not_success[True]
+  tests/test_round21_outcome_truth.py:461   test_c04_authorization_denied_is_not_success[False]
+  tests/test_round21_outcome_truth.py:530   test_c05_capability_failure_is_not_success[True]
+  tests/test_round21_outcome_truth.py:530   test_c05_capability_failure_is_not_success[False]
+  tests/test_round21_outcome_truth.py:608   test_c06_error_status_is_not_success[True]
+  tests/test_round21_outcome_truth.py:608   test_c06_error_status_is_not_success[False]
+  tests/test_round21_outcome_truth.py:750   test_c08_interrupted_before_execution_is_not_success[False]
+  tests/test_round21_outcome_truth.py:867   test_c09_in_doubt_mutation_is_never_success[False]
+  tests/test_round21_outcome_truth.py:965   test_c10_conflicting_failed_attempts_never_become_success[True]
+  tests/test_round21_outcome_truth.py:965   test_c10_conflicting_failed_attempts_never_become_success[False]
+  tests/test_round21_outcome_truth.py:1073  test_c12_later_genuine_success_is_recorded_as_positive_knowledge
+  tests/test_round21_outcome_truth.py:1119  test_c12_without_memory_the_corrected_world_completes
+  tests/test_round21_outcome_truth.py:1148  test_every_registered_gate_has_a_strict_xfail_test
+  tests/test_round22_false_success_loop.py:212   test_c04_denial_then_replanning_never_completes[True]
+  tests/test_round22_false_success_loop.py:212   test_c04_denial_then_replanning_never_completes[False]
+  tests/test_round22_false_success_loop.py:256   test_c05_failure_then_replanning_skips_and_blocks[True]
+  tests/test_round22_false_success_loop.py:256   test_c05_failure_then_replanning_skips_and_blocks[False]
+  tests/test_round22_false_success_loop.py:286   test_c15_multi_cycle_failure_skip_never_completes[True]
+  tests/test_round22_false_success_loop.py:286   test_c15_multi_cycle_failure_skip_never_completes[False]
+  tests/test_round22_false_success_loop.py:318   test_c06_http_500_valid_body_proposer_policy_is_overridden[True]
+  tests/test_round22_false_success_loop.py:318   test_c06_http_500_valid_body_proposer_policy_is_overridden[False]
+  tests/test_round22_false_success_loop.py:365   test_c07_unknown_verification_policy_fails_closed[True]
+  tests/test_round22_false_success_loop.py:365   test_c07_unknown_verification_policy_fails_closed[False]
+  tests/test_round22_false_success_loop.py:399   test_c07_plan_schema_refuses_an_unknown_policy
+  tests/test_round22_false_success_loop.py:466   test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+  tests/test_round22_false_success_loop.py:632   test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+  tests/test_round22_false_success_loop.py:700   test_c09_in_doubt_second_restart_stays_fenced[False]
+  tests/test_round22_false_success_loop.py:755   test_c10_conflicting_terminal_outcomes_are_both_retained
+  tests/test_round22_false_success_loop.py:769   test_c12_later_success_does_not_erase_the_historical_failure
+  tests/test_round22_false_success_loop.py:825   test_c13_memory_disabled_records_no_knowledge
+  tests/test_round22_false_success_loop.py:868   test_every_required_case_has_a_permanent_test
+  tests/test_round22_false_success_loop.py:887   test_every_registered_gate_has_a_strict_xfail_test
+  tests/test_round3_coordination_gates.py:496   test_every_registered_gate_has_a_strict_xfail_test
+
+manifest rows that point outside the gate files:
+  A27-AUTONOMY-EXCL            present_on_pr38        collected=False tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion
+  A27-SYMLINK-ACTIVE           present_on_pr38        collected=False tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked
+  A19-AUTONOMY-PKG             pending_port_from_pr58 collected=False docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion
+  A19-AUTONOMY-IMP             pending_port_from_pr58 collected=False docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem
+  A19-AUTONOMY-PLANTED-PKG     pending_port_from_pr58 collected=False docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package
+  A19-AUTONOMY-PLANTED-IMP     pending_port_from_pr58 collected=False docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import
+  A22-M01B-HTTP200             pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds
+  A22-M08A-MISSING-STATUS      pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys
+  A22-M09-UNKNOWN-POLICY       pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed
+  A22-M11B-SCHEMA-NON-LIST     pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed
+  A22-M12A-NO-OVERRIDE         pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority
+  A22-M12B-NO-WIDEN-5XX        pending_port_from_pr57 collected=False tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx
+  A29-SG-F10-CRASH-PIN         pending_port_from_pr59 collected=False tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point
+  A29-SG-F10-CHILD-ATTEST      pending_port_from_pr59 collected=False tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported
+  A29-SG-REGISTERED            pending_port_from_pr59 collected=False tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered
+  A29-SG-ISSUE18-ERRORS        pending_port_from_pr59 collected=False tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly

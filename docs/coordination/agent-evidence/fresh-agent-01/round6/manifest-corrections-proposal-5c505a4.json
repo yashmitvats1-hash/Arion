@@ -1,0 +1,381 @@
+{
+  "schema": "fresh-01/manifest-corrections-proposal/1",
+  "author": "Fresh-01 (read-only proposal; not applied)",
+  "target_manifest": {
+    "path": "docs/ci/gate-manifest.json",
+    "sha": "d635a517c8ec38233027859b257fa7b59c26a0f7"
+  },
+  "measured_against": {
+    "sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "collected_nodes": 2797,
+    "gate_file_nodes": 87,
+    "gate_file_nodes_named": 40,
+    "gate_file_nodes_unreferenced": 47,
+    "manifest_rows": 59,
+    "rows_naming_gate_file_node": 40,
+    "rows_naming_other_file": 16,
+    "rows_without_node": 3,
+    "nodes_named_by_more_than_one_row": 0
+  },
+  "required_new_fields": {
+    "generated_from_sha": "the 40-hex commit the manifest was generated against",
+    "status_basis": "per row: the SHA/tree at which a present_on_* status was measured",
+    "not_run_reason": "per row: why a node id is absent (replaces a bare null)"
+  },
+  "reference_heads_full_sha": {
+    "cdfd4985": "cdfd4985cb623743391db431599612355d5e8e79",
+    "7fdb1b95": "7fdb1b95e0a15a7bd3532f150da47b234268ddb1",
+    "85f2eda4": "85f2eda42afc0b487872603c1863691a6eafbfd7",
+    "caf85af9": "caf85af93ee80cbe0da43a60686f4f275319c17e"
+  },
+  "row_corrections": [
+    {
+      "gate_id": "A27-AUTONOMY-EXCL",
+      "field": "status",
+      "current": "present_on_pr38",
+      "proposed": "not_present_at_candidate",
+      "reason": "tests/test_ci_reproducibility_contract.py is absent from 5c505a41; presence is a plan, not a state"
+    },
+    {
+      "gate_id": "A27-SYMLINK-ACTIVE",
+      "field": "status",
+      "current": "present_on_pr38",
+      "proposed": "not_present_at_candidate",
+      "reason": "tests/test_ci_reproducibility_contract.py is absent from 5c505a41; presence is a plan, not a state"
+    },
+    {
+      "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+      "field": "not_run_reason",
+      "current": null,
+      "proposed": "no node authored yet at the measured tree",
+      "reason": "3 rows carry a null node id and no explanation"
+    },
+    {
+      "gate_id": "A30-GOAL-ACCEPTANCE",
+      "field": "not_run_reason",
+      "current": null,
+      "proposed": "no node authored yet at the measured tree",
+      "reason": "3 rows carry a null node id and no explanation"
+    },
+    {
+      "gate_id": "A30-ISSUE45-PROBES",
+      "field": "not_run_reason",
+      "current": null,
+      "proposed": "no node authored yet at the measured tree",
+      "reason": "3 rows carry a null node id and no explanation"
+    }
+  ],
+  "skip_policy_proposal": {
+    "sole_release_allowed_skip": "tests/smoke/test_live_provider.py::test_live_provider_full_path",
+    "expected_artefact_skips": [
+      {
+        "node": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]",
+        "reason": "empty parameter set while UNFIXED_GATES == []; mechanism retained deliberately",
+        "condition": "valid only while the unfixed-gate registry is empty; must fail if a gate is ever added without a parameter entry"
+      }
+    ],
+    "forbidden_patterns": [
+      "tests/test_capabilities.py::test_escape_via_symlink_blocked"
+    ],
+    "remove_pattern": "*[NOTSET]*",
+    "reason_for_removal": "a wildcard on a parameter name forbids every future parameter containing NOTSET, while the actual artefact is one exact node; forbid nodes, not name fragments"
+  },
+  "unreferenced_nodes": {
+    "count": 47,
+    "by_classification": {
+      "empty-parameter artefact (UNFIXED_GATES == [])": 1,
+      "explicit negative/adversarial control": 11,
+      "memory-off mirror of a named gate": 15,
+      "sibling case of a named gate (requires Agent 2 scope decision)": 16,
+      "registry/meta self-check": 4
+    },
+    "nodes": [
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "89",
+        "classification": "empty-parameter artefact (UNFIXED_GATES == [])"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "96",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+        "file": "tests/test_issue18_audit_regressions.py",
+        "def_line": "117",
+        "classification": "explicit negative/adversarial control"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "303",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "326",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "461",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "461",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "530",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "530",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "608",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "608",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "750",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "867",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "965",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "965",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "1073",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "1119",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+        "file": "tests/test_round21_outcome_truth.py",
+        "def_line": "1148",
+        "classification": "registry/meta self-check"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "212",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "212",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "256",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "256",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "286",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "286",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "318",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "318",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "365",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "365",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "399",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "466",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "632",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "700",
+        "classification": "memory-off mirror of a named gate"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "755",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "769",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "825",
+        "classification": "sibling case of a named gate (requires Agent 2 scope decision)"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "868",
+        "classification": "registry/meta self-check"
+      },
+      {
+        "node_id": "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+        "file": "tests/test_round22_false_success_loop.py",
+        "def_line": "887",
+        "classification": "registry/meta self-check"
+      },
+      {
+        "node_id": "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test",
+        "file": "tests/test_round3_coordination_gates.py",
+        "def_line": "496",
+        "classification": "registry/meta self-check"
+      }
+    ]
+  },
+  "open_decisions_for_agent_2": [
+    "register the 47 unreferenced nodes as gates, or record each as intentionally out of scope with a reason",
+    "decide whether memory-off mirrors ([False]) are gates in their own right (15 of the 47)"
+  ]
+}

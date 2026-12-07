@@ -1,0 +1,36 @@
+### A. manifest's own rules (allowed: live-provider; forbidden: symlink containment, *[NOTSET]*)
+run integrity check
+  log          : docs/coordination/agent-evidence/fresh-agent-01/round6/run-4-configured-addopts.log
+  expected     : 2797 collected nodes
+  command      : python -m pytest -rsxX -p no:cacheprovider
+  counts       : 2794 passed, 0 failed, 0 error, 3 skipped, 0 xfailed, 0 xpassed  (exit 0)
+  skips seen   : 3
+  - SKIP_FORBIDDEN tests/test_capabilities.py::test_escape_via_symlink_blocked matches a forbidden pattern
+  - SKIP_FORBIDDEN tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] matches a forbidden pattern
+
+VERDICT: FAIL
+exit=1
+
+### B. honest rule set (only the credential-dependent skip allowed, nothing forbidden)
+run integrity check
+  log          : docs/coordination/agent-evidence/fresh-agent-01/round6/run-4-configured-addopts.log
+  expected     : 2797 collected nodes
+  command      : python -m pytest -rsxX -p no:cacheprovider
+  counts       : 2794 passed, 0 failed, 0 error, 3 skipped, 0 xfailed, 0 xpassed  (exit 0)
+  skips seen   : 3
+  - SKIP_UNAPPROVED tests/test_capabilities.py::test_escape_via_symlink_blocked matches no allowed pattern
+  - SKIP_UNAPPROVED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] matches no allowed pattern
+
+VERDICT: FAIL
+exit=1
+
+### C. control: same run with the symlink test fixed (simulated by allowing it)
+run integrity check
+  log          : docs/coordination/agent-evidence/fresh-agent-01/round6/run-4-configured-addopts.log
+  expected     : 2797 collected nodes
+  command      : python -m pytest -rsxX -p no:cacheprovider
+  counts       : 2794 passed, 0 failed, 0 error, 3 skipped, 0 xfailed, 0 xpassed  (exit 0)
+  skips seen   : 3
+
+VERDICT: PASS
+exit=0
