@@ -1,0 +1,16 @@
+# Fresh-11 Round 6 (Issue #79) — P0 validation of Agent 6 scoped retry patch
+# executed 2026-12-07T08:21:57Z
+
+=== ancestry verification (Issue #79 §0: 'a tree copied with git read-tree is not sufficient') ===
+patch commit            : 958511d37117dbfac5761b2165d9e03073e31ac6
+patch parent(s)         : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+frozen baseline         : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+frozen is ancestor      : YES
+merge-base(patch,frozen): 5c505a413de867d485a53ad8d66da5bd097cb9c2
+patch in PR#62 head     : YES
+tree of patch           : f4d65477b36204362df01b11101303a3cfd1886e
+files changed by patch  :
+ arion/capabilities/registry.py               |  25 ++
+ arion/orchestration/engine.py                |  40 +-
+ tests/test_round5_retry_declaration_gates.py | 594 +++++++++++++++++++++++++++
+ 3 files changed, 650 insertions(+), 9 deletions(-)

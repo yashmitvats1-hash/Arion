@@ -1,0 +1,26 @@
+# Fresh-11 Round 6 — residual bare retry-metadata reads on patch 958511d
+# executed on tree (archive)
+
+=== PATCHED in the bulk path: engine.py:5793 ===
+    retry_ok = spec.retry_safe if not mutating else is_declared_retry_safe(spec)
+    -> all six bulk retry/in-doubt gates (5921,5934,5949,5986,6000,6027,6056) use retry_ok
+
+=== STILL BARE on the patch tree ===
+  engine.py:888   if getattr(spec, 'retry_safe', False): continue
+                  inside _replay_unsafe_unfinished() -> consumed by
+                  _in_doubt_steps() and _fence_task_on_in_doubt_mutation()
+                  Errs toward FENCING (safe direction) but uses the
+                  permissive predicate: an explicitly-declared retry_safe+
+                  non-idempotent mutation is excused from the unfinished set.
+  engine.py:5747  if not getattr(spec, 'retry_safe', False): _record_recovery_required(...)
+                  recovery-record decision uses the RESOLVED value while the
+                  retry decision at 5793 uses is_declared_retry_safe().
+
+=== worked example: a self-contradictory but explicit declaration ===
+  spec: side_effects='mutating', reversible=False, idempotent=False, retry_safe=True
+    line 888  bare read            -> True (excuses it from unfinished set)
+    line 5747 bare read            -> skips recovery_required
+    line 5793 declaration-aware    -> is_declared_retry_safe = False (refuses retry)
+  => three call sites, two predicates, opposite conclusions about one spec.
+  => both currently err safe, but they are UNREACHABLE-by-design only while
+     the consistent-declaration rule is unenforced (Fresh-11 AC-2).

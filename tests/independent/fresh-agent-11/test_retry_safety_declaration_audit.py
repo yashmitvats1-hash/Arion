@@ -188,17 +188,44 @@ def test_retry_safe_with_idempotent_false_is_refused():
                    "reads retry_safe, so a non-idempotent mutation is auto-retried")
 
 
-def test_retry_safe_mutation_without_idempotence_is_refused():
-    """REQUIRED: a mutating action may not be retry-safe unless it is idempotent."""
-    spec = ActionSpec(name="a", description="a", required_scope="s:write", risk="high",
-                      side_effects="mutating", reversible=False,
-                      idempotent=True, retry_safe=True)
-    try:
-        _register(spec)
-    except Exception:
-        return
-    assert False, ("side_effects='mutating' + retry_safe=True accepted; replay_declared "
-                   "is False, so restart fences it while the mid-run path retries it")
+def test_retry_safe_mutation_requires_explicit_idempotence_evidence():
+    """REQUIRED (corrected Round 6): an idempotent, explicitly retry-safe mutation
+    must stay ACCEPTED, but the engine must require BOTH declarations before it
+    repeats the mutation.
+
+    Fresh-11 withdrew the original form of this case. It asserted that
+    `side_effects="mutating"` + `retry_safe=True` must be REFUSED at
+    registration; Agent 6 correctly declined that as over-broad, because the
+    shipped suite contains legitimate retry-safe mutation doubles. Refusing the
+    declaration would break real capability patterns.
+
+    What actually matters is that repetition needs explicit evidence, not that
+    the declaration is forbidden. So this case now asserts the engine-side rule:
+    `is_declared_retry_safe(spec)` is True only when both `retry_safe` and
+    `idempotent` were explicitly declared True.
+    """
+    from arion.capabilities.registry import is_declared_retry_safe
+
+    both_explicit = ActionSpec(name="a", description="a", required_scope="s:write",
+                               risk="high", side_effects="mutating", reversible=False,
+                               idempotent=True, retry_safe=True)
+    _register(both_explicit)  # legitimate: must remain registrable
+    assert is_declared_retry_safe(both_explicit) is True, \
+        "an explicitly retry-safe + idempotent mutation must be repeated on retry"
+
+    omitted_retry = ActionSpec(name="b", description="b", required_scope="s:write",
+                               risk="high", side_effects="mutating", reversible=False,
+                               idempotent=True)
+    _register(omitted_retry)
+    assert is_declared_retry_safe(omitted_retry) is False, \
+        "an omitted retry_safe must never authorise repetition of a mutation"
+
+    omitted_idem = ActionSpec(name="c", description="c", required_scope="s:write",
+                              risk="high", side_effects="mutating", reversible=False,
+                              retry_safe=True)
+    _register(omitted_idem)
+    assert is_declared_retry_safe(omitted_idem) is False, \
+        "an omitted idempotent must never authorise repetition of a mutation"
 
 
 def test_irreversible_with_retry_safe_true_is_refused():

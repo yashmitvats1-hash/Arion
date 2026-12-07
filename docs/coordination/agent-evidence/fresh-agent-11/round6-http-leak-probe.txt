@@ -1,0 +1,48 @@
+# Fresh-11 Round 6 — P0 HTTP secret-leak reachability on patch 958511d
+# executed 2026-12-07T08:2xZ on tree f4d65477b36204362df01b11101303a3cfd1886e
+# NOTE: Agent 6's HTTP increment 3fd5c037 is NOT in this tree (not fetchable
+#       from origin; only reachable via PR #62 head if pushed). This probe
+#       therefore measures the state of the retry patch tree only, and its
+#       leak paths are expected to remain open there.
+
+PATH A — wrapped OSError inside the capability (capability transport boundary)
+  input      : https://api.example.com/v1/items?receipt=SECRET_QUERY_9f3a&id=7#SECRET_FRAG_7b2c
+  transport  : raises OSError("<urlopen error ... Name or service not known: <full url>")
+  result     : CapabilityError("http get failed: <urlopen error [Errno -2] Name or service
+               not known: https://api.example.com/v1/items?receipt=SECRET_QUERY_9f3a&id=7#SECRET_FRAG_7b2c>")
+  query leaked    : True
+  fragment leaked : True
+
+PATH B — capability-level rejection message embedding a URL
+  transport  : 302 with Location: https://evil.test/x?receipt=SECRET_QUERY_aa11
+  result     : CapabilityError("redirect escaped allowed origin:
+               'https://evil.test/x?receipt=SECRET_QUERY_aa11' (initial 'https://api.example.com')")
+  query leaked : True
+
+PATH C — does the ENGINE error boundary scrub it before persistence?
+  arion/observability/error_boundary.py::sanitize_error_text
+  input  : "http get failed: <urlopen error ... not known: https://api.example.com/v1/items?receipt=SECRET_QUERY_9f3a&id=7#SECRET_FRAG_7b2c>"
+  output : unchanged (identical string)
+  query still present    : True
+  fragment still present : True
+
+  sanitize_error_text redacts: caller-supplied secrets, "Bearer <x>",
+  "<key>=<value>" style assignments and OpenAI-style keys. It does NOT
+  parse URLs, so query/fragment/userinfo inside a URL token survive verbatim.
+
+CONSEQUENCE
+  The sanitized string is what the engine writes to step.error, task.error,
+  `step.retrying` event detail, `mutation.failed` detail and recovery records
+  (engine.py CapabilityError branch). Therefore a transport failure or a
+  redirect-boundary rejection persists attacker-influenced query/fragment
+  values into durable state, with no keyword-based scrub catching a
+  non-keyword key such as `receipt`.
+
+  This CONFIRMS Issue #79 §1.3 and CONFIRMS Fresh-03's two remaining
+  transport-exception leaks. It does not contradict Agent 6's prototype
+  (not present in this tree); it shows the defect is still live on 958511d.
+
+  Keyword regexes would not fix this: `receipt` is not a sensitive keyword.
+  The fix must parse the URL token and drop userinfo/query/fragment while
+  keeping scheme/host/path, and must run at BOTH the capability boundary and
+  the engine error boundary before any sink.
