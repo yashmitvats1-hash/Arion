@@ -1,0 +1,244 @@
+Agent 1 - Round 6 (Issue #79) re-verification of the remediation descendant at 877ead8
+generated: 2026-12-07T10:10:41Z   git 2.39.5   repo=/home/user/Arion   pytest-python=/tmp/r6/venv/bin/python
+shallow repository: false
+pytest: pytest 9.2.0
+
+== 1. identity of the current head of arena/59278080-arion
+   remote head: 877ead85928b5052dd1e68ac9b9118391da6dbcb
+   HEAD        : 877ead85928b5052dd1e68ac9b9118391da6dbcb
+   parent      : 547bdaccbf8d4c6a764a92ee7208f4165a99ce92
+   tree        : b050f1fc1a6f4f8d7643daff94bed1f1f2f07636
+   tested tree of the increment 547bdaccbf8d4c6a764a92ee7208f4165a99ce92: 06d7b929492d15bcb6391efcef5a45534271127b
+   pin is ancestor of head : yes
+   81c013cc6d18ae88edec17097fba107dc55cf2d2 is ancestor of head: yes
+   main is ancestor of head: yes
+   merge-base(pin, head)   : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+   pin...head (left/right) : 0	4
+   commits pin..head:
+     877ead85928b5052dd1e68ac9b9118391da6dbcb 2026-12-07T08:42:49+00:00 Agent 6  Agent 6 Round 6 report and evidence: HTTP error-path URL redaction on 547bdac
+     547bdaccbf8d4c6a764a92ee7208f4165a99ce92 2026-12-07T08:30:38+00:00 Agent 6  Round 6 (Issue #79 P0): no URL query, fragment or userinfo in HTTP error text
+     81c013cc6d18ae88edec17097fba107dc55cf2d2 2026-12-06T10:33:43+00:00 Agent 6  Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+     958511d37117dbfac5761b2165d9e03073e31ac6 2026-12-06T10:23:14+00:00 Agent 6  Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
+   subtree arion = ced4839f0635988218a71bcb93953aea852dbf7f
+   subtree tests = b995bd36a95137228625e06134116fbed2bada8d
+   subtree scripts = 4d762df6ae3962243160d09f873dfe27d8a3ca35
+   subtree docs/adr = cf80a27ba998561c2c41fc2c096180981c7f5d89
+   subtree docs = 1144fd9d5122ee81e6a96ff6b5c295e2a138c008
+   changed paths pin -> head (numstat):
+     34	2	arion/capabilities/http.py
+     25	0	arion/capabilities/registry.py
+     41	11	arion/orchestration/engine.py
+     80	2	arion/resource_identifiers.py
+     23	0	docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log
+     178	0	docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py
+     126	0	docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt
+     11	0	docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt
+     170	0	docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log
+     216	0	docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log
+     242	0	docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log
+     1062	0	docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log
+     44	0	docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log
+     45	0	docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log
+     38	0	docs/coordination/agent-evidence/agent-06/round6_focused_547bdac.log
+     866	0	docs/coordination/agent-evidence/agent-06/round6_focused_negative_control_81c013c.log
+     33	0	docs/coordination/agent-evidence/agent-06/round6_focused_node_ids_547bdac.txt
+     45	0	docs/coordination/agent-evidence/agent-06/round6_full_tracked_547bdac.log
+     45	0	docs/coordination/agent-evidence/agent-06/round6_full_tracked_baseline_81c013c.log
+     16	0	docs/coordination/agent-evidence/agent-06/round6_gate_agent18_547bdac.log
+     15	0	docs/coordination/agent-evidence/agent-06/round6_gate_agent22_547bdac.log
+     711	0	docs/coordination/agent-evidence/agent-06/round6_gate_fresh03_547bdac.log
+     1576	0	docs/coordination/agent-evidence/agent-06/round6_http_gates_base_81c013c.log
+     178	0	docs/coordination/agent-evidence/agent-06/round6_shipped171_547bdac.log
+     178	0	docs/coordination/agent-evidence/agent-06/round6_shipped171_baseline_81c013c.log
+     4	0	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+     284	0	docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md
+     381	0	docs/coordination/agent-reports/agent-06-round6-http-error-url-redaction-2026-12-07.md
+     594	0	tests/test_round5_retry_declaration_gates.py
+     515	0	tests/test_round6_http_error_url_scrub.py
+   changed paths 81c013cc6d18ae88edec17097fba107dc55cf2d2 -> head (numstat):
+     34	2	arion/capabilities/http.py
+     10	2	arion/orchestration/engine.py
+     80	2	arion/resource_identifiers.py
+     38	0	docs/coordination/agent-evidence/agent-06/round6_focused_547bdac.log
+     866	0	docs/coordination/agent-evidence/agent-06/round6_focused_negative_control_81c013c.log
+     33	0	docs/coordination/agent-evidence/agent-06/round6_focused_node_ids_547bdac.txt
+     45	0	docs/coordination/agent-evidence/agent-06/round6_full_tracked_547bdac.log
+     45	0	docs/coordination/agent-evidence/agent-06/round6_full_tracked_baseline_81c013c.log
+     16	0	docs/coordination/agent-evidence/agent-06/round6_gate_agent18_547bdac.log
+     15	0	docs/coordination/agent-evidence/agent-06/round6_gate_agent22_547bdac.log
+     711	0	docs/coordination/agent-evidence/agent-06/round6_gate_fresh03_547bdac.log
+     1576	0	docs/coordination/agent-evidence/agent-06/round6_http_gates_base_81c013c.log
+     178	0	docs/coordination/agent-evidence/agent-06/round6_shipped171_547bdac.log
+     178	0	docs/coordination/agent-evidence/agent-06/round6_shipped171_baseline_81c013c.log
+     2	0	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+     381	0	docs/coordination/agent-reports/agent-06-round6-http-error-url-redaction-2026-12-07.md
+     515	0	tests/test_round6_http_error_url_scrub.py
+
+== 2. blobs that matter (pin / head)
+   SAME  arion/state/models.py  pin=5110bc5d95757af752ce027821e19a72cd72c243 head=5110bc5d95757af752ce027821e19a72cd72c243
+   CHANGED  arion/capabilities/http.py  pin=0845090736a89cd862e452c6a7eec1bf39f22529 head=535f7370548012b63673a6bb953e6bed8056014b
+   SAME  arion/memory/reflector.py  pin=e519ea4d7dd01d8f33a68b279365fe06f75bd015 head=e519ea4d7dd01d8f33a68b279365fe06f75bd015
+   SAME  arion/observability/events.py  pin=b62321073d25c240873a7f4e30314357644fd2c7 head=b62321073d25c240873a7f4e30314357644fd2c7
+   CHANGED  arion/resource_identifiers.py  pin=0fa4f883eb874028f3b33a06eaabddf4c11a9e1c head=c9d7cc1c9dd5d4119ea09a8c688135046d9cee15
+   SAME  arion/observability/error_boundary.py  pin=3958373644c6b4d05566b15a442a5fd937c7c205 head=3958373644c6b4d05566b15a442a5fd937c7c205
+   SAME  tests/test_capabilities.py  pin=ee271f44f2f11a380ba5dd0a6eff0b988c9e7897 head=ee271f44f2f11a380ba5dd0a6eff0b988c9e7897
+   SAME  tests/test_cli_scheduler_watch.py  pin=38e7283110ab46f85e2078e73790fc7be673d792 head=38e7283110ab46f85e2078e73790fc7be673d792
+   SAME  tests/test_lock_fairness_subprocess.py  pin=dd190bd22dd4cc5d64af52e8a90a94b6c80d9870 head=dd190bd22dd4cc5d64af52e8a90a94b6c80d9870
+   SAME  tests/test_issue18_audit_regressions.py  pin=6f42a57094b1289d75260ac447ced754f6b2417d head=6f42a57094b1289d75260ac447ced754f6b2417d
+   SAME  tests/test_f10_child_import_attestation.py  pin=27e41afe443b710979028fdd5294070a3360a0cf head=27e41afe443b710979028fdd5294070a3360a0cf
+   SAME  tests/conftest.py  pin=b831b55cd5e9d69822d4494094642b86604f8767 head=b831b55cd5e9d69822d4494094642b86604f8767
+   tests/test_ci_reproducibility_contract.py at head: absent
+
+== 3. residual bare reads at head
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/capabilities/registry.py:608:        and getattr(spec, "retry_safe", False) is True
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:889:            if getattr(spec, "retry_safe", False):
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:5748:                        if not getattr(spec, "retry_safe", False):
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:1816:            retry_safe=spec.retry_safe,
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:5786:        # decision below used the RESOLVED spec.retry_safe, which is
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/capabilities/http.py:30:from arion.resource_identifiers import present_resource, scrub_url_tokens
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/capabilities/http.py:245:            failure = scrub_url_tokens(str(exc))
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/capabilities/http.py:247:            failure = scrub_url_tokens(f"http get failed: {exc}")
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:79:    scrub_url_tokens,
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:5921:                    scrub_url_tokens(exc), max_length=500)
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/orchestration/engine.py:5946:                    scrub_url_tokens(f"capability raised unexpected error: {exc!r}"),
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/resource_identifiers.py:120:    return _bound(scrub_url_tokens(value), max_chars)
+   877ead85928b5052dd1e68ac9b9118391da6dbcb:arion/resource_identifiers.py:152:def scrub_url_tokens(text: object) -> str:
+
+== 4. detached scratch worktree at the head; focused runs
+   HEAD=877ead85928b5052dd1e68ac9b9118391da6dbcb (detached; no branch); status entries=0
+   attest: /tmp/tmp.EokukFMjvY/wt-head/arion/__init__.py
+   len(EVENT_KINDS) = 110
+   step.effect_reused present: False
+   -- Round 5 retry-declaration gates + Round 6 HTTP scrub regression
+      ..................................................                       [100%]
+      50 passed in 2.39s
+      exit=0
+      tests/test_round5_retry_declaration_gates.py -> tests/test_round5_retry_declaration_gates.py: 17
+      tests/test_round6_http_error_url_scrub.py -> tests/test_round6_http_error_url_scrub.py: 33
+   -- the five shared test files of the permission (Issue #79 section 3)
+      .....s.......................s..................                         [100%]
+      46 passed, 2 skipped in 13.80s
+      exit=0
+
+== 5. full tracked suite at the head (one run; not a stability claim)
+2026-12-07T10:11:00Z
+   ........................................................................ [ 96%]
+   ........................................................................ [ 98%]
+   .......................................                                  [100%]
+   =========================== short test summary info ============================
+   SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+   SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+   SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+   2844 passed, 3 skipped in 239.18s (0:03:59)
+   exit=0
+2026-12-07T10:14:59Z
+   -- the known timing-dependent node, isolated, 10 repetitions (Agent 21's method)
+      isolated: 10 passed / 0 failed of 10
+   -- the whole file tests/test_concurrency_model.py once
+      .................                                                        [100%]
+      17 passed in 4.06s
+      exit=0
+
+== 6. six-area probe at the head (same probe as Round 5)
+   SUMMARY FINDING=17 CONFORM=3 CONTROL=11 N/A=0
+   exit=0
+
+== 7. harness probes at the head (H1-H6)
+   Agent 1 Round 6 harness probes - tree=877ead8 (detached worktree) - python 3.11.2
+   pytest 9.2.0
+   arion.__file__ = /tmp/tmp.EokukFMjvY/wt-head/arion/__init__.py
+   
+   === H1 symlink false skip (tests/test_capabilities.py:45-55)
+   second symlink_to -> FileExistsError: [Errno 17] File exists: '/tmp/tmp4px05aun/outside.txt' -> '/tmp/tmp4px05aun/repo/escape.txt'
+     isinstance(exc, OSError) = True  -> the test's `except OSError: pytest.skip(...)` branch is taken
+   fresh link: is_symlink=True target=/tmp/tmp4px05aun/outside.txt
+     read through the fresh link -> CapabilityError: path escapes sandbox: 'escape-fresh.txt'
+   
+   === H2 strict xfail absorption (pytest semantics, measured)
+   XFAIL test_absorb.py::test_strict_absorbs_runtime_error - strict
+   XFAIL test_absorb.py::test_strict_absorbs_pytest_fail - strict
+   XFAIL test_absorb.py::test_raises_assertion_only_assertion - strict
+   FAILED test_absorb.py::test_plain_failure - RuntimeError: probe did not execute
+   FAILED test_absorb.py::test_raises_assertion_only_runtime_error - test_absorb...
+   FAILED test_absorb.py::test_raises_assertion_only_pytest_fail - Failed: probe...
+   ========================= 3 failed, 3 xfailed in 0.02s =========================
+   pytest exit = 1
+   
+   === H3 tests/test_lock_fairness_subprocess.py::_read_json
+   (a) dead child: AssertionError after 0.01s (worker did not emit JSON; lines=[])
+   (b) live silent child: STILL BLOCKED after 6.00s although timeout=2 (deadline is only checked between readline() calls)
+   
+   === H4 `while queued is None: line = proc.stdout.readline()` on a dead child
+   dead child: 1167277 readline() calls in 1.0s, queued=None -> the loop never terminates (EOF returns '' forever)
+   
+   === H5 F10 'cannot import' control under a simulated editable install
+   editable simulation active: from a foreign cwd, `import arion` -> /tmp/tmp.EokukFMjvY/wt-head/arion/__init__.py  (rc=0)
+   control as written (no -I -S): rc=1 'reproduced' in stdout=True verdict_rows=1 stderr_tail=[]
+   remedy: -I -S: rc=1 'reproduced' in stdout=False verdict_rows=0 stderr_tail=["ModuleNotFoundError: No module named 'arion'"]
+   simulated editable finder removed
+   
+   === H6 CLI-watch false green: a child that cannot start still passes the gate
+   mutant child: rc=1 stderr_tail=['RuntimeError: MUTANT: simulated follow-startup failure']
+   PASSED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+   mutant gate: pytest exit=0 after 2.35s (the child never started the follow loop, the gate still reports a pass)
+   mutant copy removed
+   exit=0
+
+== 8. do the two non-canonical increments still apply onto the head? (second scratch worktree)
+   -- 3fd5c037 (R5 HTTP refusal redaction) as a patch:
+      error: patch failed: arion/capabilities/http.py:27
+      error: arion/capabilities/http.py: patch does not apply
+      apply --check exit=1
+   -- eebcb07 (R6 P0 increment) as a patch:
+      error: patch failed: arion/capabilities/http.py:27
+      error: arion/capabilities/http.py: patch does not apply
+      error: patch failed: arion/resource_identifiers.py:8
+      error: arion/resource_identifiers.py: patch does not apply
+      apply --check exit=1
+   -- eebcb07 restricted to the effect-receipt files (engine.py, events.py):
+      apply --check exit=0
+   -- eebcb07 restricted to the HTTP scrub files (http.py, error_boundary.py, resource_identifiers.py):
+      error: patch failed: arion/capabilities/http.py:27
+      error: arion/capabilities/http.py: patch does not apply
+      error: patch failed: arion/resource_identifiers.py:8
+      error: arion/resource_identifiers.py: patch does not apply
+      apply --check exit=1
+   -- cherry-pick --no-commit eebcb07 (conflict set only; nothing committed):
+      cherry-pick exit=1
+      UU arion/capabilities/http.py
+      UU arion/resource_identifiers.py
+
+== 8b. LOCAL MEASUREMENT ONLY: the effect-receipt subset of eebcb07 on the head
+   (engine.py, events.py, tests/test_r6_effect_receipts.py, scripts/probe_r6_effect_replay.py;
+    no commit, no ref, no branch; the HTTP scrub files of eebcb07 are NOT applied)
+      apply exit=0
+      index tree = 7e5a8010f76f04fb8f37160c17b67c640c311549
+      M  arion/observability/events.py
+      M  arion/orchestration/engine.py
+      A  scripts/probe_r6_effect_replay.py
+      A  tests/test_r6_effect_receipts.py
+   -- focused: receipts + retry-declaration gates + HTTP scrub regression
+      ...........................................................              [100%]
+      59 passed in 3.45s
+      exit=0
+   -- full tracked suite on that combined tree (one run; not a stability claim)
+2026-12-07T10:15:24Z
+      ........................................................................ [ 95%]
+      ........................................................................ [ 98%]
+      ................................................                         [100%]
+      =========================== short test summary info ============================
+      SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+      SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+      SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+      2853 passed, 3 skipped in 241.50s (0:04:01)
+      exit=0
+2026-12-07T10:19:26Z
+      len(EVENT_KINDS) = 111 | step.effect_reused: True
+
+== 9. refs after the measurement (nothing moved)
+   candidate/reliability-2026-12-05 = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+   arena/59278080-arion = 877ead85928b5052dd1e68ac9b9118391da6dbcb
+   arena/37d122c8-arion = 411f5ba950f9ed941fdc28652a149a2a82aa142d
+   arena/851b650e-arion = 87a985e353e7c7d1a3859d760ab79b5b9f93c782
+   worktrees after cleanup:
+   /home/user/Arion  87a985e [arena/851b650e-arion]

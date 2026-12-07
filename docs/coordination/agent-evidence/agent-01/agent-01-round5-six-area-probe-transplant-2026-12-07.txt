@@ -1,0 +1,158 @@
+Agent 1 Round 5 six-area probe - tree=transplant-81c013c-plus-3fd5c037-plus-eebcb07 - python 3.11.2
+
+A1 | http.py | origin-escape redirect error, query key 'q': does the durable error text keep the hop's query/fragment?
+    observed: sanitize_error_text(...) = "redirect escaped allowed origin: https://b.example/cb?[query omitted] omitted]#[fragment omitted] (initial 'https://a.example')"; query kept=False; fragment kept=False
+    contract: Fresh-03 HIGH / Agent 18: a redirect error must not persist URL query or fragment values in logs or durable state
+    verdict : CONFORM
+
+A2 | http.py | policy-rejected redirect error, query key 'q': same question on the per-hop authorizer path
+    observed: sanitize_error_text(...) = "redirect target rejected by the policy url boundary: https://a.example/final?[query omitted] omitted]#[fragment omitted] (initial 'https://a.example')"; query kept=False; fragment kept=False
+    contract: same as A1
+    verdict : CONFORM
+
+A1c | http.py | the same origin-escape error with query key 'token': what does the credential-convention redactor do?
+    observed: sanitize_error_text(...) = "redirect escaped allowed origin: https://b.example/cb?[query omitted] omitted]#[fragment omitted] (initial 'https://a.example')"; query kept=False; fragment kept=False
+    contract: control: sanitize_error_text redacts only the names in its convention list (token, secret, password, api key, ...), not URL structure
+    verdict : CONTROL
+
+A3 | http.py | success path after a same-origin redirect: is the hop's query/fragment absent from the observation?
+    observed: url='https://a.example/final?[query omitted]#[fragment omitted]' url_redacted=True requested_url_fingerprint=True secret anywhere in observation=False
+    contract: control: the success path presents display/fingerprint/redacted only
+    verdict : CONTROL
+
+B1 | state/models.py | stored row with optional="false" (a string): is the step still REQUIRED?
+    observed: PlanStep.optional=True; step_is_required=False
+    contract: R-REQ-1: only an explicit boolean False makes a step optional; "false" is REQUIRED; never bool(...)
+    verdict : FINDING
+
+B2 | state/models.py | stored row with required="false" (a string)
+    observed: PlanStep.required=True; step_is_required=True
+    contract: R-REQ-1: fail closed - REQUIRED
+    verdict : CONTROL
+
+B3 | state/models.py | row with the canonical required=False: do the two accessors agree?
+    observed: step_is_required=False; task_required_steps -> [0]
+    contract: R-REQ-2: one accessor (step_is_required); the engine's required set must be the same set
+    verdict : FINDING
+
+B4 | state/models.py | row with the compatibility optional=True: do the two accessors agree?
+    observed: step_is_required=False; task_required_steps -> []
+    contract: R-REQ-4: honoured at the boundary and canonicalized to required=False on ingest
+    verdict : CONTROL
+
+B5 | state/models.py | conflicting row optional=True and required=True: what is written back?
+    observed: to_dict keys: optional=True required=None
+    contract: R-REQ-4: canonicalized on ingest, so a conflicting row cannot persist
+    verdict : FINDING
+
+C1 | state/outcomes.py | FAILED row carrying the persisted label outcome='succeeded'
+    observed: step_outcome -> succeeded
+    contract: D-1 / V-AUTH-5: the persisted label may only take away; a label may never elevate a row
+    verdict : FINDING
+
+C2 | state/outcomes.py | the same FAILED row without a persisted label
+    observed: step_outcome -> failed
+    contract: control: FAILED
+    verdict : CONTROL
+
+C3 | state/outcomes.py | SUCCEEDED row carrying the persisted label outcome='failed'
+    observed: step_outcome -> failed
+    contract: V-AUTH-5c: the label removes the positive claim and adds no other claim -> UNVERIFIABLE
+    verdict : FINDING
+
+D1 | state/outcomes.py | SUCCEEDED row with attempts=0, result=None and no verification event
+    observed: step_outcome -> succeeded
+    contract: D-2 / EXEC-1..4: without an attempt, a result and a correlated verification verdict the outcome is NOT_RUN or UNVERIFIABLE
+    verdict : FINDING
+
+D2 | state/outcomes.py | SUCCEEDED row with an unknown verification policy
+    observed: step_outcome -> unverifiable
+    contract: V-AUTH-1: unknown policy -> UNVERIFIABLE
+    verdict : CONTROL
+
+D3 | state/outcomes.py | mutating spec without / with trusted_verification, policy write_verified
+    observed: untrusted -> unverifiable; trusted -> succeeded
+    contract: D-3 / V-AUTH-3: a mutation verified by a policy not in ActionSpec.trusted_verification -> UNVERIFIABLE
+    verdict : CONTROL
+
+D4 | state/outcomes.py | SUCCEEDED row rehydrated with NO declared verification (historical fallback)
+    observed: step_outcome -> succeeded; the classifier is called with authority='explicit' unconditionally
+    contract: V-AUTH-4: authority historical_default -> UNVERIFIABLE; the classifier must read the resolver's authority
+    verdict : FINDING
+
+D5 | state/outcomes.py | RUNNING row whose last ledger entry is mutation.attempted
+    observed: step_outcome -> not_run
+    contract: IN-DOUBT-1: a dispatched RUNNING step that is not explicitly replay-safe -> IN_DOUBT
+    verdict : FINDING
+
+D6 | state/outcomes.py | SUCCEEDED row whose last ledger entry is mutation.in_doubt
+    observed: step_outcome -> succeeded; 'mutation.in_doubt' in EVENT_KINDS = False
+    contract: IN-DOUBT-3: last entry mutation.in_doubt -> IN_DOUBT (it is evidence of doubt, not a settlement)
+    verdict : FINDING
+
+D7 | state/outcomes.py | SUCCEEDED row whose last ledger entry is mutation.requires_recovery
+    observed: step_outcome -> succeeded
+    contract: IN-DOUBT-3: mutation.requires_recovery is a recovery obligation, not a settlement -> IN_DOUBT
+    verdict : FINDING
+
+D8 | state/outcomes.py | SUCCEEDED row whose attempt is settled by mutation.succeeded
+    observed: step_outcome -> succeeded
+    contract: control: a settled attempt is not in doubt
+    verdict : CONTROL
+
+D9 | state/outcomes.py | FAILED row whose only denial event is goal.approval.denied
+    observed: step_outcome(FAILED) -> failed
+    contract: DENY-1: permission.denied, approval.denied or goal.approval.denied correlated to the step -> DENIED
+    verdict : FINDING
+
+E1 | state/outcomes.py | required FAILED + optional SUCCEEDED
+    observed: evaluate_completion -> achievement=partial achieved=False
+    contract: TASK-4: an optional success never lifts NOT_ACHIEVED to PARTIAL
+    verdict : FINDING
+
+E2 | state/outcomes.py | required FAILED only
+    observed: evaluate_completion -> achievement=not_achieved
+    contract: control: NOT_ACHIEVED
+    verdict : CONTROL
+
+F1 | state/models.py + state/outcomes.py | required SUCCEEDED step with an unsettled mutation attempt: do the two completion predicates agree?
+    observed: task_achieved (models.py, used by lifecycle.py) = True; evaluate_completion (outcomes.py) = in_doubt
+    contract: C-1 / TASK-7: exactly one completion predicate; every path routes through it
+    verdict : FINDING
+
+G1 | memory/reflector.py | episode whose only failure record has category skipped_work: how is what_failed narrated?
+    observed: what_failed='1 failure(s): skipped by memory guidance'
+    contract: Round-4 ruling (PR #63 section 3): avoided / unverified work is never narrated as an execution failure
+    verdict : FINDING
+
+G2 | memory/reflector.py | how many definitions of NON_EXECUTION_FAILURE_CATEGORIES exist?
+    observed: memory.models -> tuple ['skipped_work', 'unverified']; memory.promotion -> frozenset ['skipped_work', 'unverified']; reflector imports from memory.promotion; lifecycle imports from memory.models
+    contract: C-1: one definition; no second module may re-derive the contract's constants
+    verdict : FINDING
+
+H1 | observability/events.py | does EVENT_KINDS carry the six kinds the EVT clause requires before anything emits them?
+    observed: len(EVENT_KINDS)=111; missing=['task.outcome', 'step.recovered', 'verification.unverifiable', 'mutation.in_doubt', 'planning.guidance.refused', 'belief.superseded']
+    contract: EVT (Agent 3 PR #60 section 13) / Agent 1 C-17
+    verdict : FINDING
+
+H2 | observability/events.py | do goal.work_skipped and goal.blocked stay?
+    observed: goal.work_skipped=True; goal.blocked=True
+    contract: EVT: goal.work_skipped and goal.blocked stay
+    verdict : CONFORM
+
+M1 | memory/promotion.py | legacy episode (no required list, no achieved flag) with a failure record and a denial, every step listed as passed
+    observed: promotion_verdict -> promotable=True reason='achieved and verified'
+    contract: MEM-2: a legacy row is positive evidence only if verification.failed, verification.unverifiable, failures and authorization.denials are empty; otherwise UNVERIFIED
+    verdict : FINDING
+
+M2 | memory/promotion.py | the same legacy episode with no failure record and no denial
+    observed: promotion_verdict -> promotable=True reason='achieved and verified'
+    contract: control: a clean legacy row is promotable
+    verdict : CONTROL
+
+M3 | memory/promotion.py | episode whose stored label says achieved=True while its only step was skipped
+    observed: promotion_verdict -> promotable=False reason='task was not achieved (K1)'
+    contract: MEM-1: achievement is re-derived; a stored label is never authority
+    verdict : CONTROL
+
+SUMMARY FINDING=17 CONFORM=3 CONTROL=11 N/A=0

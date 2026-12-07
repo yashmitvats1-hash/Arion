@@ -1,0 +1,344 @@
+Agent 1 - Round 6 (Issue #79) verification of the remediation descendant and of the non-canonical line
+generated: 2026-12-07T08:35:44Z   git 2.39.5   repo=/home/user/Arion
+shallow repository: false
+HEAD: 87a985e353e7c7d1a3859d760ab79b5b9f93c782  branch: arena/851b650e-arion
+commits reachable from pin: 162   from main: 101
+
+== 1. remote refs (git ls-remote, read-only)
+411f5ba950f9ed941fdc28652a149a2a82aa142d	refs/heads/arena/37d122c8-arion
+81c013cc6d18ae88edec17097fba107dc55cf2d2	refs/heads/arena/59278080-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+f32afa2071c35321d62768f81c99d7ce01073d94	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+remote branch names matching candidate/*: 1
+remote branch arena/330d762f-arion (Agent 6's held session): 0 ref(s)
+
+== 2. frozen pin identity (unchanged)
+commit   5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree     5410763bd0b46dab426bc28cceed0862cefd1d25
+parents  2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+author   yashmitvats79-del <293624074+yashmitvats79-del@users.noreply.github.com> 2026-12-05T10:10:50+00:00
+subject  Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+merge-base(main, pin) = 77dad38ed05e4992a471f86c205a626e96ab81a0
+rev-list --left-right --count main...pin = 0	61  (main ahead / pin ahead)
+
+== 3. remediation descendant: 5c505a4 -> 958511d -> 81c013c
+-- 958511d37117dbfac5761b2165d9e03073e31ac6
+commit   958511d37117dbfac5761b2165d9e03073e31ac6
+parent   5c505a413de867d485a53ad8d66da5bd097cb9c2
+tree     f4d65477b36204362df01b11101303a3cfd1886e
+author   Agent 6 <agent6@arion.local> 2026-12-06T10:23:14+00:00
+subject  Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
+pin is ancestor            : YES
+main is ancestor           : YES
+merge-base(pin, commit)    : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+left-right pin...commit    : 0	1  (pin-only / commit-only)
+commits in pin..commit     : 1
+  tree=f4d65477b36204362df01b11101303a3cfd1886e
+  arion=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0
+  tests=c30187e6a89daa30387f33fcf58b60ad53a8e13f
+  scripts=4d762df6ae3962243160d09f873dfe27d8a3ca35
+  docs=3d72e5f860507d3bcab899e3f2451b9dce20d3df
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+  -- changed paths pin -> 958511d37117dbfac5761b2165d9e03073e31ac6
+     M	arion/capabilities/registry.py
+     M	arion/orchestration/engine.py
+     A	tests/test_round5_retry_declaration_gates.py
+  -- numstat
+     25	0	arion/capabilities/registry.py
+     31	9	arion/orchestration/engine.py
+     594	0	tests/test_round5_retry_declaration_gates.py
+-- 81c013cc6d18ae88edec17097fba107dc55cf2d2
+commit   81c013cc6d18ae88edec17097fba107dc55cf2d2
+parent   958511d37117dbfac5761b2165d9e03073e31ac6
+tree     7dc780ff344c1b40318f86c61d918f8e6d6ea818
+author   Agent 6 <agent6@arion.local> 2026-12-06T10:33:43+00:00
+subject  Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+pin is ancestor            : YES
+main is ancestor           : YES
+merge-base(pin, commit)    : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+left-right pin...commit    : 0	2  (pin-only / commit-only)
+commits in pin..commit     : 2
+  tree=7dc780ff344c1b40318f86c61d918f8e6d6ea818
+  arion=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0
+  tests=c30187e6a89daa30387f33fcf58b60ad53a8e13f
+  scripts=4d762df6ae3962243160d09f873dfe27d8a3ca35
+  docs=fb9988d885708d0b97848828f4d4246cc59b097b
+  docs/adr=cf80a27ba998561c2c41fc2c096180981c7f5d89
+  -- changed paths pin -> 81c013cc6d18ae88edec17097fba107dc55cf2d2
+     M	arion/capabilities/registry.py
+     M	arion/orchestration/engine.py
+     A	docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log
+     A	docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py
+     A	docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt
+     A	docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt
+     A	docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log
+     A	docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log
+     A	docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log
+     A	docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log
+     A	docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log
+     A	docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log
+     M	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+     A	docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md
+     A	tests/test_round5_retry_declaration_gates.py
+  -- numstat
+     25	0	arion/capabilities/registry.py
+     31	9	arion/orchestration/engine.py
+     23	0	docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log
+     178	0	docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py
+     126	0	docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt
+     11	0	docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt
+     170	0	docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log
+     216	0	docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log
+     242	0	docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log
+     1062	0	docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log
+     44	0	docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log
+     45	0	docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log
+     2	0	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+     284	0	docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md
+     594	0	tests/test_round5_retry_declaration_gates.py
+-- per-commit file lists
+   commit 958511d37117dbfac5761b2165d9e03073e31ac6 Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
+   
+   M	arion/capabilities/registry.py
+   M	arion/orchestration/engine.py
+   A	tests/test_round5_retry_declaration_gates.py
+   commit 81c013cc6d18ae88edec17097fba107dc55cf2d2 Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+   
+   A	docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log
+   A	docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py
+   A	docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt
+   A	docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt
+   A	docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log
+   A	docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log
+   A	docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log
+   A	docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log
+   A	docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log
+   A	docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log
+   M	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+   A	docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md
+-- first-parent chain from the head to the pin
+81c013cc6d18ae88edec17097fba107dc55cf2d2 958511d37117dbfac5761b2165d9e03073e31ac6 | Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+958511d37117dbfac5761b2165d9e03073e31ac6 5c505a413de867d485a53ad8d66da5bd097cb9c2 | Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
+5c505a413de867d485a53ad8d66da5bd097cb9c2 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b | Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8959ba233e3599e70ecf3f85a27967a2dc8a36ce | Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+8959ba233e3599e70ecf3f85a27967a2dc8a36ce 64c259c8b7ba7fb0f64f3b270a395d48c1f19738 | Agent 6 registry entry (Issue #45 rule 6 fallback): Issue #32 comment blocked
+
+== 4. non-canonical line on arena/37d122c8-arion (PR #31 / #51)
+-- ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+commit   ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+parent   55c9f768afa31696134d4c76a9c83fdce5cc943a
+tree     5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb
+author   yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> 2026-12-06T09:52:43+00:00
+subject  Round 5 remediation base: frozen candidate 5c505a4, tree-equivalent
+pin is ancestor            : NO
+main is ancestor           : NO
+merge-base(pin, commit)    : 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+left-right pin...commit    : 64	17  (pin-only / commit-only)
+  subtree arion: EQUAL-to-pin (ad5e617d0d3b5fc1e2b21d57a96d52a850f80709)
+  subtree tests: EQUAL-to-pin (bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335)
+  subtree scripts: EQUAL-to-pin (4d762df6ae3962243160d09f873dfe27d8a3ca35)
+  subtree docs/adr: EQUAL-to-pin (cf80a27ba998561c2c41fc2c096180981c7f5d89)
+  files differing from the pin: 15  (by status:      15 A )
+-- 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+commit   3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+parent   ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+tree     813a9e1f620de9e78c55a0372a5b44d15a02f577
+author   yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> 2026-12-06T10:03:59+00:00
+subject  R5-A6-01: a refusal message must not carry the exact URL (Fresh-03, HIGH, source)
+pin is ancestor            : NO
+main is ancestor           : NO
+merge-base(pin, commit)    : 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+left-right pin...commit    : 64	18  (pin-only / commit-only)
+  subtree arion: DIFFERENT-from-pin (3e0fd098840a4499d0517332589d7a70deddde88)
+  subtree tests: DIFFERENT-from-pin (8b82ef3dd8aaff3fdf7a7b5fbc8501e249cce9ac)
+  subtree scripts: DIFFERENT-from-pin (010fa59285f2403dfd3d5c8b537e2e703ac7d5a9)
+  subtree docs/adr: EQUAL-to-pin (cf80a27ba998561c2c41fc2c096180981c7f5d89)
+  files differing from the pin: 26  (by status:      25 A       1 M )
+-- d0fc3f33c847a955b28c5fd8caf4c2af70b52d3d
+commit   d0fc3f33c847a955b28c5fd8caf4c2af70b52d3d
+parent   3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+tree     60931d922a560551a370fe9103f1cbe88631e91a
+author   yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> 2026-12-06T10:04:14+00:00
+subject  docs(agent-06): Round 5 increment 1 report — R5-A6-01 fixed, R5-A6-02 not reproduced
+pin is ancestor            : NO
+main is ancestor           : NO
+merge-base(pin, commit)    : 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+left-right pin...commit    : 64	19  (pin-only / commit-only)
+  subtree arion: DIFFERENT-from-pin (3e0fd098840a4499d0517332589d7a70deddde88)
+  subtree tests: DIFFERENT-from-pin (8b82ef3dd8aaff3fdf7a7b5fbc8501e249cce9ac)
+  subtree scripts: DIFFERENT-from-pin (010fa59285f2403dfd3d5c8b537e2e703ac7d5a9)
+  subtree docs/adr: EQUAL-to-pin (cf80a27ba998561c2c41fc2c096180981c7f5d89)
+  files differing from the pin: 27  (by status:      26 A       1 M )
+-- eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+commit   eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+parent   d0fc3f33c847a955b28c5fd8caf4c2af70b52d3d
+tree     ea88eab955ef1c71f0b0c184cebb8494f70ff62c
+author   yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> 2026-12-07T08:14:39+00:00
+subject  P0 (Issue #79): completed effects are not replayed; URLs in wrapped exceptions are scrubbed
+pin is ancestor            : NO
+main is ancestor           : NO
+merge-base(pin, commit)    : 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+left-right pin...commit    : 64	20  (pin-only / commit-only)
+  subtree arion: DIFFERENT-from-pin (6e6cfc3da2abaee9dbaa6c71b0cd24a364b2d003)
+  subtree tests: DIFFERENT-from-pin (4b58010bdd0ff56bab22b97f756e31ae1c9084ce)
+  subtree scripts: DIFFERENT-from-pin (33841656deb508b1fa1252a8c6db079984c166b8)
+  subtree docs/adr: EQUAL-to-pin (cf80a27ba998561c2c41fc2c096180981c7f5d89)
+  files differing from the pin: 40  (by status:      35 A       5 M )
+-- 411f5ba950f9ed941fdc28652a149a2a82aa142d
+commit   411f5ba950f9ed941fdc28652a149a2a82aa142d
+parent   eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+tree     bb50e68d7a21d91fac27d4830112cf5b982d7176
+author   yashmitvats1-hash <306183131+yashmitvats1-hash@users.noreply.github.com> 2026-12-07T08:19:35+00:00
+subject  docs(agent-06): Round 6 P0 report — replay receipts and structural URL scrubbing
+pin is ancestor            : NO
+main is ancestor           : NO
+merge-base(pin, commit)    : 8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+left-right pin...commit    : 64	21  (pin-only / commit-only)
+  subtree arion: DIFFERENT-from-pin (6e6cfc3da2abaee9dbaa6c71b0cd24a364b2d003)
+  subtree tests: DIFFERENT-from-pin (4b58010bdd0ff56bab22b97f756e31ae1c9084ce)
+  subtree scripts: DIFFERENT-from-pin (33841656deb508b1fa1252a8c6db079984c166b8)
+  subtree docs/adr: EQUAL-to-pin (cf80a27ba998561c2c41fc2c096180981c7f5d89)
+  files differing from the pin: 41  (by status:      36 A       5 M )
+-- the commits on that branch that are not in the pin
+411f5ba950f9ed941fdc28652a149a2a82aa142d eebcb07 | yashmitvats1-hash | 2026-12-07T08:19:35+00:00 | docs(agent-06): Round 6 P0 report — replay receipts and structural URL scrubbing
+eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c d0fc3f3 | yashmitvats1-hash | 2026-12-07T08:14:39+00:00 | P0 (Issue #79): completed effects are not replayed; URLs in wrapped exceptions are scrubbed
+d0fc3f33c847a955b28c5fd8caf4c2af70b52d3d 3fd5c03 | yashmitvats1-hash | 2026-12-06T10:04:14+00:00 | docs(agent-06): Round 5 increment 1 report — R5-A6-01 fixed, R5-A6-02 not reproduced
+3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf ba3308e | yashmitvats1-hash | 2026-12-06T10:03:59+00:00 | R5-A6-01: a refusal message must not carry the exact URL (Fresh-03, HIGH, source)
+ba3308ec8330b32e11da87ba2dfa44f3bbd49424 55c9f76 | yashmitvats1-hash | 2026-12-06T09:52:43+00:00 | Round 5 remediation base: frozen candidate 5c505a4, tree-equivalent
+55c9f768afa31696134d4c76a9c83fdce5cc943a 37effda | yashmitvats1-hash | 2026-12-05T10:24:45+00:00 | docs(agent-06): candidate validation round 2 — G04 reproduced+fixed, F10 false green removed
+37effda998dafe1c071fee012e0aa2773c8e4dd1 0464924 | yashmitvats1-hash | 2026-12-05T10:24:28+00:00 | Candidate validation round 2: required-work truth + F10 harness attestation
+0464924eb1425f5621c9afae4c63a1375aec3abe 9ad860f | Arion Agent 6 | 2026-12-05T10:06:09+00:00 | candidate base: PR #30 rebased onto main (canonical reliability candidate)
+9ad860fa1b02ddf68c517257c70806ffd1d8d8e7 5c87781 | Arion Agent 6 | 2026-12-05T07:02:04+00:00 | probe: task/episode agreement across success, denial, failure and skip (NOT REPRODUCED)
+5c87781bb1a13edc2779b701798136630bdbf388 5e8ac2b | Arion Agent 6 | 2026-12-05T07:01:44+00:00 | docs(coordination): registry entry + issue #32 publication failure (HTTP 403) recorded
+5e8ac2b982d864c7d19617df2364ad3a62fb7a1d 4346f1f | Arion Agent 6 | 2026-12-05T07:01:18+00:00 | docs(coordination): Agent 6 interim status, port queue and gate evidence
+4346f1fa5223dbbed5c26e135fb01a17b38148c4 5c01e94 | Arion Agent 6 | 2026-12-05T02:45:32+00:00 | docs(coordination): publish Agent 6 response on GitHub (HEAD, targets, results, blockers)
+5c01e942de45184927fafc04e91ca5872edc281f 38c8e53 | Arion Agent 6 | 2026-12-05T02:38:10+00:00 | docs: Agent 6 round report for the 30-agent reliability operation
+38c8e538aff9efc17e73814fa8d642cce4165ea6 baa315b | Arion Agent 6 | 2026-12-05T02:37:55+00:00 | Close R3-G03 (denial provenance) and R3-G04 (refused work must terminate)
+baa315b885c34e282ea4e8e450498d5459d59db6 29500e0 | Arion Agent 6 | 2026-12-04T11:11:53+00:00 | docs: round-3 master status, branch ownership, integration plan and blocker table
+29500e05bc0e5ecad579deb6fb106bd2043e12bf 98a75d9 | Arion Agent 6 | 2026-12-04T11:11:15+00:00 | docs: Agent 6 round-3 implementation report (R22-C08, R21-C07/C05/C11/C12, claim ledger)
+98a75d997b66bb38812a03f3bddc15ccf81bbedc 5374eb9 | Arion Agent 6 | 2026-12-04T11:11:05+00:00 | R21-C11: revalidate legacy episodes before they teach anything positive
+5374eb9cc079269f78c29e45cf717dcafae40b6e 6e4e50c | Arion Agent 6 | 2026-12-04T11:11:05+00:00 | R22-C08: recover interrupted steps instead of replaying them
+6e4e50cce78194cdccc35f0d7b514c5b1643e712 0ba6b8e | Arion Agent 6 | 2026-12-04T11:11:00+00:00 | sync: adopt main's issue-18 audit assets (PR #21)
+0ba6b8e5bb318c39b82f95594d0fa1b0fa39bf23 79d2a67 | yashmitvats1-hash | 2026-12-04T05:25:43+00:00 | Round 2.2: close the false-success loop with one canonical outcome contract
+79d2a67c62af0f672907af6a1a7833547f6f9f90 8e490ef | yashmitvats1-hash | 2026-12-04T03:58:26+00:00 | Round 2.1: canonical outcome-truth contract, 12-case reproduction suite, cross-branch audit
+-- pin -> ba3308e: every differing path
+   A	docs/coordination/agent-evidence/agent-06/candidate-validation-round2.md
+   A	docs/coordination/agent-evidence/agent-06/issue32-comment-attempt.txt
+   A	docs/coordination/agent-evidence/agent-06/pytest-candidate-after-fix.txt
+   A	docs/coordination/agent-evidence/agent-06/pytest-full-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r3-g04-candidate-after-fix.txt
+   A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-before.txt
+   A	docs/coordination/agent-evidence/agent-06/task-episode-agreement.txt
+   A	docs/coordination/agent-reports/agent-06-interim-status-2026-12-05.md
+   A	docs/coordination/agent-reports/agent-06-issue32-entry.md
+   A	docs/coordination/agent-reports/agent-06-port-queue.md
+   A	docs/coordination/agent-reports/agent-06-reliability-implementation.md
+   A	docs/coordination/agent-reports/agent-06-response.md
+-- ba3308e tree vs pin tree
+   pin     5410763bd0b46dab426bc28cceed0862cefd1d25
+   ba3308e 5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb
+   equal? NO
+
+== 5. what the two non-canonical increments contain
+-- 3fd5c037 (parent ba3308e)
+   M	arion/capabilities/http.py
+   A	docs/coordination/agent-evidence/agent-06/r5-frozen-base-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-full-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-goal-terminality-frozen.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url.txt
+   A	scripts/probe_round5_goal_terminality.py
+   A	scripts/probe_round5_redirect_redaction.py
+   A	tests/test_round5_http_error_redaction.py
+-- eebcb07 (parent d0fc3f33c8)
+   M	arion/capabilities/http.py
+   M	arion/observability/error_boundary.py
+   M	arion/observability/events.py
+   M	arion/orchestration/engine.py
+   M	arion/resource_identifiers.py
+   A	docs/coordination/agent-evidence/agent-06/r6-effect-replay-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-effect-replay-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-full-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-http-sinks-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-http-sinks-before.txt
+   A	scripts/probe_r6_effect_replay.py
+   A	scripts/probe_r6_http_sink_leaks.py
+   A	tests/test_r6_effect_receipts.py
+   A	tests/test_r6_http_credential_sinks.py
+-- production delta pin -> eebcb07 (arion/ only)
+   26	6	arion/capabilities/http.py
+   6	0	arion/observability/error_boundary.py
+   1	0	arion/observability/events.py
+   114	0	arion/orchestration/engine.py
+   42	0	arion/resource_identifiers.py
+
+== 6. transplant applicability onto 81c013c (throwaway index; no ref, no worktree)
+index seeded from 81c013cc6d18ae88edec17097fba107dc55cf2d2  tree=7dc780ff344c1b40318f86c61d918f8e6d6ea818
+3fd5c037 applies to 81c013c: CLEAN
+3fd5c037 applied to the throwaway index
+eebcb07 applies on top: CLEAN
+eebcb07 applied to the throwaway index
+combined tree = 3af65300d725df9306e53f2e2a94155fe843a033
+equals the tree measured in the scratch worktree (3af65300d725df9306e53f2e2a94155fe843a033): YES
+-- changed paths 81c013c -> combined tree
+   M	arion/capabilities/http.py
+   M	arion/observability/error_boundary.py
+   M	arion/observability/events.py
+   M	arion/orchestration/engine.py
+   M	arion/resource_identifiers.py
+   A	docs/coordination/agent-evidence/agent-06/r5-frozen-base-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-full-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-goal-terminality-frozen.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-effect-replay-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-effect-replay-before.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-full-suite.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-http-sinks-after.txt
+   A	docs/coordination/agent-evidence/agent-06/r6-http-sinks-before.txt
+   A	scripts/probe_r6_effect_replay.py
+   A	scripts/probe_r6_http_sink_leaks.py
+   A	scripts/probe_round5_goal_terminality.py
+   A	scripts/probe_round5_redirect_redaction.py
+   A	tests/test_r6_effect_receipts.py
+   A	tests/test_r6_http_credential_sinks.py
+   A	tests/test_round5_http_error_redaction.py
+-- four open semantic blobs at pin / head / combined tree
+   arion/state/models.py              pin=5110bc5d9 head=5110bc5d9 combined=5110bc5d9
+   arion/capabilities/http.py         pin=084509073 head=084509073 combined=eaf7c4d44
+   arion/memory/reflector.py          pin=e519ea4d7 head=e519ea4d7 combined=e519ea4d7
+   arion/observability/events.py      pin=b62321073 head=b62321073 combined=961b5367d
+
+== 7. bare spec.retry_safe reads that remain at 81c013c (informational)
+   81c013cc6d18ae88edec17097fba107dc55cf2d2:arion/orchestration/engine.py:888:            if getattr(spec, "retry_safe", False):
+   81c013cc6d18ae88edec17097fba107dc55cf2d2:arion/orchestration/engine.py:1815:            retry_safe=spec.retry_safe,
+   81c013cc6d18ae88edec17097fba107dc55cf2d2:arion/orchestration/engine.py:5747:                        if not getattr(spec, "retry_safe", False):
+   81c013cc6d18ae88edec17097fba107dc55cf2d2:arion/orchestration/engine.py:5785:        # decision below used the RESOLVED spec.retry_safe, which is
+   81c013cc6d18ae88edec17097fba107dc55cf2d2:arion/orchestration/engine.py:5793:        retry_ok = spec.retry_safe if not mutating else is_declared_retry_safe(spec)
+
+== 8. CI evidence for the SHAs named here (GitHub API; none of this is a local run)
+   5c505a413  pending statuses=0  check-runs=0
+   958511d37  pending statuses=0  check-runs=0
+   81c013cc6  pending statuses=0  check-runs=0
+   3fd5c037f  pending statuses=0  check-runs=0
+   eebcb07bc  pending statuses=0  check-runs=0
+   411f5ba95  pending statuses=0  check-runs=0
+   actions runs (repository): 0
+   workflows: 0
+
+== 9. verdict
+   frozen ref unmoved                                   : PASS
+   958511d is a descendant of the pin                   : PASS
+   81c013c is a descendant of the pin (merge-base=pin)  : PASS
+   parent chain 81c013c^=958511d, 958511d^=5c505a4     : PASS
+   411f5ba (PR #31/#51) is NOT a descendant             : PASS
+   transplant 3fd5c037+eebcb07 onto 81c013c is clean    : PASS
+   (FAIL on any line means the record must not be published as verified)

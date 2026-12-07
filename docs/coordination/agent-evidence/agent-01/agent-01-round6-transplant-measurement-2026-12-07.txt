@@ -1,0 +1,101 @@
+Agent 1 - Round 6 (Issue #79) transplant measurement (local; not CI; not a designation)
+generated: 2026-12-07T08:43:00Z   git 2.39.5   repo=/home/user/Arion   pytest-python=/tmp/r6/venv/bin/python
+shallow repository: false
+pytest: pytest 9.2.0
+
+== 1. scratch worktree at the remediation head, both increments applied without committing
+HEAD=81c013cc6d18ae88edec17097fba107dc55cf2d2  (detached; no branch)
+   after 3fd5c037: unmerged=0
+   Auto-merging arion/orchestration/engine.py
+   after eebcb07 : unmerged=0
+   combined index tree = 3af65300d725df9306e53f2e2a94155fe843a033
+   status:
+     M  arion/capabilities/http.py
+     M  arion/observability/error_boundary.py
+     M  arion/observability/events.py
+     M  arion/orchestration/engine.py
+     M  arion/resource_identifiers.py
+     A  docs/coordination/agent-evidence/agent-06/r5-frozen-base-suite.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-full-suite.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-goal-terminality-frozen.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-after.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-before.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url-before.txt
+     A  docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url.txt
+     A  docs/coordination/agent-evidence/agent-06/r6-effect-replay-after.txt
+     A  docs/coordination/agent-evidence/agent-06/r6-effect-replay-before.txt
+     A  docs/coordination/agent-evidence/agent-06/r6-full-suite.txt
+     A  docs/coordination/agent-evidence/agent-06/r6-http-sinks-after.txt
+     A  docs/coordination/agent-evidence/agent-06/r6-http-sinks-before.txt
+     A  scripts/probe_r6_effect_replay.py
+     A  scripts/probe_r6_http_sink_leaks.py
+     A  scripts/probe_round5_goal_terminality.py
+     A  scripts/probe_round5_redirect_redaction.py
+     A  tests/test_r6_effect_receipts.py
+     A  tests/test_r6_http_credential_sinks.py
+     A  tests/test_round5_http_error_redaction.py
+   attest: /tmp/tmp.BRjenJ7SBQ/wt/arion/__init__.py
+
+== 2. focused nodes on the combined tree
+......................................                                   [100%]
+   exit=0
+   tests/test_round5_retry_declaration_gates.py -> tests/test_round5_retry_declaration_gates.py: 17
+   tests/test_round5_http_error_redaction.py -> tests/test_round5_http_error_redaction.py: 7
+   tests/test_r6_effect_receipts.py -> tests/test_r6_effect_receipts.py: 9
+   tests/test_r6_http_credential_sinks.py -> tests/test_r6_http_credential_sinks.py: 5
+
+== 3. full suite on the combined tree (one run; not a stability claim)
+2026-12-07T08:43:04Z
+........................................................................ [ 99%]
+...........................                                              [100%]
+2832 passed, 3 skipped in 227.28s (0:03:47)
+   exit=0
+2026-12-07T08:46:52Z
+
+== 4. six-area probe on the combined tree (same probe as Round 5)
+
+SUMMARY FINDING=17 CONFORM=3 CONTROL=11 N/A=0
+   exit=0
+   len(EVENT_KINDS) = 111
+   step.effect_reused present: True
+   still missing: ['task.outcome', 'step.recovered', 'verification.unverifiable', 'mutation.in_doubt', 'planning.guidance.refused', 'belief.superseded']
+
+== 5. scrub_urls idempotence (the capability and the boundary both scrub)
+   once : redirect escaped allowed origin: https://b.example/cb?[query omitted]#[fragment omitted] (initial 'https://a.example')
+   twice: redirect escaped allowed origin: https://b.example/cb?[query omitted] omitted]#[fragment omitted] (initial 'https://a.example')
+   idempotent: False
+   secret gone in both: True
+   sanitize_error_text(already-scrubbed): redirect escaped allowed origin: https://b.example/cb?[query omitted] omitted]#[fragment omitted] (initial 'https://a.example')
+
+== 6. negative controls: the three new test files on the frozen pin (no fixes)
+   attest: /tmp/tmp.nYp7iOxvdQ/pin/arion/__init__.py
+   -- tests/test_round5_http_error_redaction.py
+      tests/test_round5_http_error_redaction.py:63: AssertionError
+      tests/test_round5_http_error_redaction.py:87: AssertionError
+      tests/test_round5_http_error_redaction.py:103: AssertionError
+      tests/test_round5_http_error_redaction.py:110: AssertionError
+      tests/test_round5_http_error_redaction.py:121: AssertionError
+      FAILED tests/test_round5_http_error_redaction.py::test_redirect_escape_message_carries_no_query_or_fragment
+      FAILED tests/test_round5_http_error_redaction.py::test_policy_boundary_rejection_message_carries_no_query
+      FAILED tests/test_round5_http_error_redaction.py::test_too_many_redirects_message_carries_no_query
+      FAILED tests/test_round5_http_error_redaction.py::test_malformed_url_message_carries_no_query
+      FAILED tests/test_round5_http_error_redaction.py::test_transport_failure_message_carries_no_query
+      exit=1
+   -- tests/test_r6_effect_receipts.py
+      FAILED tests/test_r6_effect_receipts.py::test_verified_append_is_not_repeated_when_the_goal_replans
+      FAILED tests/test_r6_effect_receipts.py::test_no_replay_when_the_replan_is_triggered_by_a_policy_denial
+      FAILED tests/test_r6_effect_receipts.py::test_verified_append_survives_a_restart_without_replay
+      FAILED tests/test_r6_effect_receipts.py::test_an_unverified_append_is_not_a_receipt
+      exit=1
+   -- tests/test_r6_http_credential_sinks.py
+      ImportError while importing test module '/tmp/tmp.nYp7iOxvdQ/pin/tests/test_r6_http_credential_sinks.py'.
+      E   ImportError: cannot import name 'scrub_urls' from 'arion.resource_identifiers' (/tmp/tmp.nYp7iOxvdQ/pin/arion/resource_identifiers.py)
+      ERROR tests/test_r6_http_credential_sinks.py
+      !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+      exit=2
+
+== 7. worktree removed; refs untouched
+   candidate/reliability-2026-12-05 = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+   arena/59278080-arion              = 877ead85928b5052dd1e68ac9b9118391da6dbcb
+   arena/37d122c8-arion              = 411f5ba950f9ed941fdc28652a149a2a82aa142d
+   arena/851b650e-arion              = 87a985e353e7c7d1a3859d760ab79b5b9f93c782

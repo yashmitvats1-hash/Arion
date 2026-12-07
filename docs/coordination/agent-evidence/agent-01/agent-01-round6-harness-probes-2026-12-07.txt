@@ -1,0 +1,38 @@
+Agent 1 Round 6 harness probes - tree=81c013c (detached worktree /tmp/r6/wt-head) - python 3.11.2
+pytest 9.2.0
+arion.__file__ = /tmp/r6/wt-head/arion/__init__.py
+
+=== H1 symlink false skip (tests/test_capabilities.py:45-55)
+second symlink_to -> FileExistsError: [Errno 17] File exists: '/tmp/tmpg6b7kuyo/outside.txt' -> '/tmp/tmpg6b7kuyo/repo/escape.txt'
+  isinstance(exc, OSError) = True  -> the test's `except OSError: pytest.skip(...)` branch is taken
+fresh link: is_symlink=True target=/tmp/tmpg6b7kuyo/outside.txt
+  read through the fresh link -> CapabilityError: path escapes sandbox: 'escape-fresh.txt'
+
+=== H2 strict xfail absorption (pytest semantics, measured)
+XFAIL test_absorb.py::test_strict_absorbs_runtime_error - strict
+XFAIL test_absorb.py::test_strict_absorbs_pytest_fail - strict
+XFAIL test_absorb.py::test_raises_assertion_only_assertion - strict
+FAILED test_absorb.py::test_plain_failure - RuntimeError: probe did not execute
+FAILED test_absorb.py::test_raises_assertion_only_runtime_error - test_absorb...
+FAILED test_absorb.py::test_raises_assertion_only_pytest_fail - Failed: probe...
+========================= 3 failed, 3 xfailed in 0.02s =========================
+pytest exit = 1
+
+=== H3 tests/test_lock_fairness_subprocess.py::_read_json
+(a) dead child: AssertionError after 0.01s (worker did not emit JSON; lines=[])
+(b) live silent child: STILL BLOCKED after 6.00s although timeout=2 (deadline is only checked between readline() calls)
+
+=== H4 `while queued is None: line = proc.stdout.readline()` on a dead child
+dead child: 1346048 readline() calls in 1.0s, queued=None -> the loop never terminates (EOF returns '' forever)
+
+=== H5 F10 'cannot import' control under a simulated editable install
+editable simulation active: from a foreign cwd, `import arion` -> /tmp/r6/wt-head/arion/__init__.py  (rc=0)
+control as written (no -I -S): rc=1 'reproduced' in stdout=True verdict_rows=1 stderr_tail=[]
+remedy: -I -S: rc=1 'reproduced' in stdout=False verdict_rows=0 stderr_tail=["ModuleNotFoundError: No module named 'arion'"]
+simulated editable finder removed
+
+=== H6 CLI-watch false green: a child that cannot start still passes the gate
+mutant child: rc=1 stderr_tail=['RuntimeError: MUTANT: simulated follow-startup failure']
+PASSED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+mutant gate: pytest exit=0 after 2.33s (the child never started the follow loop, the gate still reports a pass)
+mutant copy removed
