@@ -52,6 +52,7 @@ EVENT_KINDS = (
     "plan.produced",
     "task.resumed",
     "step.started",
+    "step.effect_reused",
     "permission.checked",
     "permission.denied",
     "approval.requested",

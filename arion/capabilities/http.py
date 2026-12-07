@@ -27,7 +27,7 @@ from urllib.parse import urljoin, urlsplit
 
 from arion.capabilities.redirects import current_redirect_authorizer
 from arion.capabilities.registry import ActionSpec, CapabilityError
-from arion.resource_identifiers import present_resource, present_resource_reason
+from arion.resource_identifiers import present_resource, scrub_urls
 
 _MAX_REDIRECTS = 5
 _MAX_RETAINED_HEADER_BYTES = 1024
@@ -254,8 +254,11 @@ class HttpGetCapability:
             except CapabilityError:
                 raise
             except Exception as exc:
+                # The transport exception can carry ANY url - a different
+                # host, a redirect target, a nested library message. Scrub
+                # every URL token, not just the one this call passed in.
                 raise CapabilityError(
-                    present_resource_reason(f"http get failed: {exc}", "url", current)
+                    scrub_urls(f"http get failed: {exc}")
                 ) from exc
             location = (resp.headers or {}).get("location")
             if resp.status in (301, 302, 303, 307, 308) and location:

@@ -1,0 +1,77 @@
+# R6 / Agent 6 — effect replay, AFTER (this branch)
+tree: /home/user/Arion/arion/__init__.py
+
+RESULT: external_effects=[1, 1, 1, 1] replayed=False
+{
+  "probe": "R6-effect-replay",
+  "trigger": "later step failure -> replan",
+  "expected_external_effects": 1,
+  "calls": [
+    {
+      "call": 0,
+      "goal_status": "active",
+      "external_effects": 1,
+      "tasks": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "call": 1,
+      "goal_status": "active",
+      "external_effects": 1,
+      "tasks": 2,
+      "task_statuses": [
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded",
+          "failed"
+        ],
+        [
+          "succeeded",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "call": 2,
+      "goal_status": "active",
+      "external_effects": 1,
+      "tasks": 3,
+      "task_statuses": [
+        "failed",
+        "failed",
+        "failed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded",
+          "failed"
+        ],
+        [
+          "succeeded",
+          "failed"
+        ],
+        [
+          "succeeded",
+          "failed"
+        ]
+      ]
+    },
+    {
+      "call": "after-restart",
+      "goal_status": "active",
+      "external_effects": 1,
+      "tasks": 4
+    }
+  ]
+}

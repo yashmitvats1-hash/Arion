@@ -1,0 +1,15 @@
+tree: /home/user/Arion/arion/__init__.py
+{
+  "leaks": {
+    "step.error": false,
+    "task.error": false,
+    "events": false,
+    "episodes": false,
+    "reflections": false,
+    "approvals": false,
+    "recovery": false,
+    "scheduler": false
+  },
+  "step_error": "upstream failed for https://api.example.invalid/v1/items?[query omitted]#[fragment omitted]"
+}
+RESULT: sinks_leaked=[]

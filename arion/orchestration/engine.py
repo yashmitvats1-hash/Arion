@@ -5193,6 +5193,90 @@ class ArionEngine:
             if persistence_error is not None:
                 raise persistence_error
 
+    # ---------- completed-effect receipts (Issue #79 P0) ----------
+
+    def _effect_key(self, step: PlanStep, spec) -> str | None:
+        """Stable identity of the EXTERNAL EFFECT a step asks for, or None.
+
+        Two steps share an effect key only when they ask for the same
+        capability, action, scope and the exact same parameters (including the
+        exact resource value). Free text, intents and step indexes are
+        deliberately excluded: a replanned step is a different object with a
+        different index, but the same append of the same bytes to the same
+        file is the same effect.
+
+        Read-only work is never matched: reading twice is harmless and
+        suppressing it would fabricate results.
+        """
+        side_effects = getattr(spec, "side_effects", None)
+        if side_effects in ("none", "read_only"):
+            return None
+        material = {
+            "capability": step.capability,
+            "action": step.action,
+            "scope": step.scope,
+            "params": step.params,
+        }
+        try:
+            payload = json.dumps(material, sort_keys=True, default=repr)
+        except (TypeError, ValueError):
+            return None
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+    def _step_verified(self, task_id: str, step_index: int) -> bool:
+        """True when durable evidence shows this exact step passed verification."""
+        for event in self.storage.list_events(task_id):
+            if getattr(event, "kind", None) != "verification.passed":
+                continue
+            if getattr(event, "step_id", None) == f"step_{step_index}":
+                return True
+            detail = getattr(event, "detail", None) or {}
+            if detail.get("step_index") == step_index:
+                return True
+        return False
+
+    def _reuse_completed_effect(
+        self, task: Task, step: PlanStep, spec
+    ) -> tuple[Task, PlanStep] | None:
+        """A verified receipt of this exact effect already exists -> reuse it.
+
+        Issue #79 P0 (Agent 25's five triggers): a later failure, denial,
+        expiry or restart made the goal replan, and the replanned plan
+        re-dispatched an effect that had already completed and verified -
+        external state went 1 -> 2 -> 3 -> 4. The receipt, not the retry
+        declaration, is the authority: `retry_safe`/`idempotent` describe what
+        MAY be repeated, never proof that it already happened.
+
+        Matching is exact (`_effect_key`), same-goal, and requires durable
+        `verification.passed` evidence for the prior step. Anything fuzzier
+        would suppress legitimate new work.
+        """
+        key = self._effect_key(step, spec)
+        if key is None:
+            return None
+        try:
+            history = self.goal_manager.task_history(task.goal_id)
+        except Exception:
+            return None
+        for prior in history:
+            if prior.id == task.id:
+                continue
+            for prior_step in prior.steps:
+                if prior_step.status is not StepStatus.SUCCEEDED:
+                    continue
+                if self._effect_key_for_step(prior, prior_step) != key:
+                    continue
+                if not self._step_verified(prior.id, prior_step.index):
+                    continue
+                return prior, prior_step
+        return None
+
+    def _effect_key_for_step(self, task: Task, step: PlanStep) -> str | None:
+        spec = self.registry.action_spec(step.capability, step.action)
+        if spec is None:
+            return None
+        return self._effect_key(step, spec)
+
     def _execute_step(
         self, task: Task, step: PlanStep, goal_run_claim=None
     ) -> None:
@@ -5246,6 +5330,36 @@ class ArionEngine:
             step_id=_step_id(step),
             detail={"capability": step.capability, "action": step.action, "required_scope": spec.required_scope},
         )
+
+        # 1c. COMPLETED-EFFECT RECEIPT (Issue #79 P0). A replan must not
+        # re-dispatch an effect whose verified receipt already exists: the
+        # step is satisfied by durable evidence, nothing is dispatched, and no
+        # approval is consumed for a no-op. Checked BEFORE authorization
+        # because no capability call will happen.
+        receipt = self._reuse_completed_effect(task, step, spec)
+        if receipt is not None:
+            prior_task, prior_step = receipt
+            step.status = StepStatus.SUCCEEDED
+            step.outcome = StepOutcome.SUCCEEDED.value
+            step.result = dict(prior_step.result or {})
+            step.result["reused_prior_effect"] = {
+                "task_id": prior_task.id,
+                "step_index": prior_step.index,
+                "effect_key": self._effect_key(step, spec),
+            }
+            self._emit(
+                "step.effect_reused",
+                task_id=task.id,
+                step_id=_step_id(step),
+                detail={
+                    "reused_task_id": prior_task.id,
+                    "reused_step_index": prior_step.index,
+                    "capability": step.capability,
+                    "action": step.action,
+                    "effect_key": self._effect_key(step, spec),
+                },
+            )
+            return
 
         # 2. Authorization (policy decides; scope comes from the ActionSpec, not the plan)
         request = self._build_authz_request(task, step, spec)

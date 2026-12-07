@@ -8,6 +8,7 @@ memory, cognition, and other destinations that must not execute the resource.
 from __future__ import annotations
 
 import hashlib
+import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit, urlunsplit
 
@@ -109,3 +110,44 @@ def present_resource_reason(
     if exact and presentation.display is not None:
         value = value.replace(exact, presentation.display)
     return _bound(value, max_chars)
+
+# ---------------------------------------------------------------------------
+# structural URL scrubbing for arbitrary text (Issue #79 P0)
+# ---------------------------------------------------------------------------
+
+# Anything that parses as a URL is a URL token, whatever its query keys are.
+# Keyword lists ("token", "secret") are NOT sufficient: Fresh-03's follow-up
+# carried an arbitrary key (`receipt=`) and fragments straight into durable
+# sinks through wrapped exceptions.
+_URL_TOKEN = re.compile(r"[a-zA-Z][a-zA-Z0-9+.\-]*://[^\s\"'<>\\]+")
+_URL_TRAILING = ").,;:!?]}>'\""
+
+
+def scrub_urls(value: object, *, max_chars: int = 500) -> str:
+    """Replace every URL inside arbitrary text with its safe presentation.
+
+    Scheme, host and path survive so a diagnosis stays actionable; userinfo,
+    query and fragment are removed by `present_resource`. Applied at the
+    capability boundary (exception text) and at the engine's error boundary,
+    so a wrapped `OSError` or a re-raised `CapabilityError` cannot smuggle a
+    credential-bearing URL into a task error, event, episode or recovery row.
+    """
+    def _replace(match: re.Match[str]) -> str:
+        raw = match.group(0)
+        trailing = ""
+        while raw and raw[-1] in _URL_TRAILING:
+            trailing = raw[-1] + trailing
+            raw = raw[:-1]
+        if not raw:
+            return match.group(0)
+        scheme = raw.split("://", 1)[0].lower()
+        if scheme not in ("http", "https"):
+            # other schemes carry no credential material this scrubber is
+            # responsible for; rewriting them would destroy diagnostics.
+            return match.group(0)
+        display = present_resource("url", raw).display or "url:[redacted]"
+        return display + trailing
+
+    text = _one_line(str(value))
+    text = _URL_TOKEN.sub(_replace, text)
+    return _bound(text, max_chars)

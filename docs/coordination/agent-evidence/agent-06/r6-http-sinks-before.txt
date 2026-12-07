@@ -1,0 +1,15 @@
+tree: /tmp/wt-frozen2/arion/__init__.py
+{
+  "leaks": {
+    "step.error": true,
+    "task.error": true,
+    "events": true,
+    "episodes": true,
+    "reflections": true,
+    "approvals": false,
+    "recovery": false,
+    "scheduler": true
+  },
+  "step_error": "upstream failed for https://user:hunter2@api.example.invalid/v1/items?receipt=ARBITRARYVALUE42#frag"
+}
+RESULT: sinks_leaked=['episodes', 'events', 'reflections', 'scheduler', 'step.error', 'task.error']

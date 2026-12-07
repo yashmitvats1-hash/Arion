@@ -12,6 +12,7 @@ import re
 from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Iterable
+from arion.resource_identifiers import scrub_urls
 
 
 class ErrorSource(str, Enum):
@@ -93,6 +94,11 @@ def sanitize_error_text(
         text,
     )
     text = _OPENAI_STYLE_KEY.sub("<redacted>", text)
+    # Issue #79 P0: credentials hide in URL tokens, not only behind known
+    # query keys. Structural scrubbing runs last so it also catches URLs that
+    # arrived through a wrapped exception (nested OSError, re-raised
+    # CapabilityError) and cannot be defeated by renaming the query key.
+    text = scrub_urls(text, max_chars=max_length)
     return _bound(text, max_length)
 
 
