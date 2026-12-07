@@ -1,0 +1,166 @@
+=== Fresh-04 matrix run ===
+date_utc:        2026-12-06T05:17:02Z
+ref_label:       baseline-main-77dad38
+source_sha:      77dad38ed05e4992a471f86c205a626e96ab81a0
+arion_tree:      86d8375181a48b37d31b2167cd1058ca0ef905b8
+arion_file:      /home/user/Arion/arion/__init__.py
+python:          3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+pytest:          pytest 9.2.0
+command:         .venv/bin/python -m pytest docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py -v
+=== (local evidence — NOT GitHub Actions CI) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 32 items
+
+docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py . [  3%]
+sssssssss.s.....FsssssssssF....                                          [100%]
+
+=================================== FAILURES ===================================
+___________________ test_f04_outcome_case[C06-required-skip] ___________________
+
+case_id = 'C06-required-skip'
+step1 = {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'params': {'path': 'missing.txt'}, ...}
+decl = None, policy = None, handler = None, kind = 'norm-E1'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_f04_outcome_case_C06_requ0')
+
+    @pytest.mark.parametrize(
+        "case_id,step1,decl,policy,handler,kind",
+        OUTCOME_CASES, ids=[c[0] for c in OUTCOME_CASES],
+    )
+    def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path):
+        decl = _decl_or_skip(decl)
+        spec1 = dict(step1, decl=decl) if decl else step1
+        spec0 = READ_OK
+        if case_id == "C13-all-optional":  # BOTH steps optional: no required work at all
+            spec0 = dict(READ_OK, decl={"optional": True})
+        try:
+            engine, sandbox = _engine(tmp_path, [spec0, spec1], policy, handler)
+        except SurfaceAbsent as exc:
+            pytest.skip(f"declaration surface absent on this tree: {exc}")
+        try:
+            task = engine.execute_goal(f"fresh04 {case_id}")
+            obs = _observe(engine, task)
+            optional_case = bool(decl) and decl != {"required": True}
+            if case_id in ("C13-all-optional", "C15-conflict-failure",
+                           "C11-optional-denial", "C12-optional-approval"):
+                req_indices = None  # task-level verdict under Agent 3 review
+            elif optional_case:
+                req_indices = (0,)
+            else:
+                req_indices = (0, 1)
+            checks = _check_invariants(obs, required_indices=req_indices)
+            if optional_case:
+                # optional work must be representable as not-done without failing
+                # the task, and must never be promoted as achieved.
+                st1 = obs["steps"][1]["status"]
+                if kind == "norm-E2-opt":
+                    checks.append(
+                        ("E2-optional-failure-preserves-required-success",
+                         obs["task_status"] == "completed",
+                         f"task={obs['task_status']} step1={st1}")
+                    )
+                    ep = obs["episode"]
+                    checks.append(
+                        ("I5-optional-not-promoted",
+                         ep is None or 1 not in set(ep["verification_passed"]),
+                         f"episode.verification={ep}")
+                    )
+                if kind == "norm-E6":
+                    if "denial" in case_id:
+                        checks.append(
+                            ("E6-optional-denial-explicit",
+                             ("permission.denied" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+                        checks.append(
+                            ("I6-denied-effect-absent",
+                             not (sandbox / "out.txt").exists(),
+                             "denied write must not create out.txt")
+                        )
+                    else:  # approval-pending must be explicit, never silently done
+                        checks.append(
+                            ("E6-optional-approval-explicit",
+                             ("approval.requested" in obs["events"]) and st1 != "succeeded",
+                             f"events={obs['events']} step1={st1}")
+                        )
+            else:
+                if kind == "norm-E1":
+                    checks.append(
+                        ("E1-required-skip-non-success",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']} with required step skipped "
+                         f"(Issue #45: required skipped work must reach non-success)")
+                    )
+                if kind == "norm-E2-req":
+                    checks.append(
+                        ("E-req-nonsuccess-not-completed",
+                         obs["task_status"] != "completed",
+                         f"task={obs['task_status']}")
+                    )
+                if case_id == "C04-required-denial":
+                    checks.append(("I6-denied-effect-absent",
+                                   not (sandbox / "out.txt").exists(), ""))
+                    checks.append(("I6-denied-step-correlated",
+                                   len(obs["denial_step_ids"]) == 1
+                                   and str(obs["denial_step_ids"][0]) in ("step_1", "1"),
+                                   f"denial_step_ids={obs['denial_step_ids']}"))
+                if case_id == "C01-required-success":
+                    checks.append(("I-control-effect-present",
+                                   obs["task_status"] == "completed", ""))
+            if case_id == "C13-all-optional":
+                checks.append(("E-no-required-fail-closed",
+                               obs["task_status"] != "completed",
+                               "a plan with no required work must not be ACHIEVED"))
+            failed = [c for c in checks if not c[1]]
+            verdict = "PASS" if not failed else "FAIL"
+            _record(case_id, "run_task", obs, checks, verdict,
+                    "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+>           assert not failed, f"{case_id} failed checks: {failed}"
+E           AssertionError: C06-required-skip failed checks: [('I1-task-completed-iff-required-succeeded', False, 'task=completed required_not_succeeded=[1]'), ('E1-required-skip-non-success', False, 'task=completed with required step skipped (Issue #45: required skipped work must reach non-success)')]
+E           assert not [('I1-task-completed-iff-required-succeeded', False, 'task=completed required_not_succeeded=[1]'), ('E1-required-skip-...uccess', False, 'task=completed with required step skipped (Issue #45: required skipped work must reach non-success)')]
+
+docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py:519: AssertionError
+___________________ test_f04_M2_run_goal_bounded_repetition ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-0/test_f04_M2_run_goal_bounded_r0')
+
+    def test_f04_M2_run_goal_bounded_repetition(tmp_path):
+        """E5 (coordinator directive 2026-12-05): required failure must reach a
+        durable non-success state without creating a fresh failed task on every
+        repeated run_goal call."""
+        engine, _ = _engine(tmp_path, [READ_OK, READ_MISS])
+        try:
+            goal = engine.submit_goal("fresh04 M2 failing goal")
+            counts = []
+            statuses = []
+            for _ in range(3):
+                g = engine.run_goal(goal.id)
+                statuses.append(g.status.value)
+                counts.append(
+                    sum(1 for t in engine.storage.list_tasks()
+                        if t.status == TaskStatus.FAILED)
+                )
+            obs = {"goal_statuses": statuses, "failed_task_counts": counts}
+            checks = [
+                ("E5-no-failed-task-minting-growth", counts[-1] <= 1,
+                 f"failed task counts across 3 run_goal calls: {counts}"),
+                ("E5-durable-nonsuccess", statuses[-1] not in ("active",),
+                 f"goal statuses across calls: {statuses}"),
+            ]
+            failed = [c for c in checks if not c[1]]
+            _record("M2-run-goal-bounded", "run_goal", obs, checks,
+                    "PASS" if not failed else "FAIL",
+                    "; ".join(f"{c[0]}: {c[2]}" for c in failed))
+>           assert not failed, f"M2: {failed}"
+E           AssertionError: M2: [('E5-no-failed-task-minting-growth', False, 'failed task counts across 3 run_goal calls: [1, 2, 3]'), ('E5-durable-nonsuccess', False, "goal statuses across calls: ['active', 'active', 'active']")]
+E           assert not [('E5-no-failed-task-minting-growth', False, 'failed task counts across 3 run_goal calls: [1, 2, 3]'), ('E5-durable-nonsuccess', False, "goal statuses across calls: ['active', 'active', 'active']")]
+
+docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py:552: AssertionError
+=========================== short test summary info ============================
+FAILED docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py::test_f04_outcome_case[C06-required-skip]
+FAILED docs/coordination/agent-evidence/fresh-agent-04/matrix/fresh04_consistency_matrix.py::test_f04_M2_run_goal_bounded_repetition
+=================== 2 failed, 11 passed, 19 skipped in 1.50s ===================
+exit_code: 1
+results:   docs/coordination/agent-evidence/fresh-agent-04/matrix/baseline-main-77dad38-results.json
