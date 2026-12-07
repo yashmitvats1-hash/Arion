@@ -1,3 +1,5 @@
+> **DATED CORRECTION — 2026-12-07 (Issue #79).** The frozen candidate `5c505a4` writes `authz.py` and the CI workflow under scenario X with zero approval events, so R-P1 remains open on the candidate. Its `.git/hooks` write is refused at the engine level as well as the capability level. PR #31 is now `d0fc3f33`, not `9ad860fa`; the §1 and AC-4 values below for PR #31 and PR #30 are superseded by `docs/coordination/agent-evidence/agent-09/matrix-issue79-frozen-5c505a4.txt`. Denied-goal loop: bounded at 6 failed tasks after 10 repeats, but the first call leaves the goal `active`.
+
 # 09 — Protected control-plane policy (design only, Round 4)
 
 - **Status:** DESIGN PROPOSAL. Nothing in this file is implemented. No production code, no shared gate, no ADR number.

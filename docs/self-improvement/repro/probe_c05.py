@@ -26,12 +26,18 @@ def episode(outcome, status, failures, authorization):
         tags=["filesystem.read", outcome], importance=0.5,
     )
 
+AUTH_PATTERNS = ("not permitted", "requires authorization", "does not grant", "not granted")
+
 def run(label, ep):
     ref = DeterministicReflector().reflect(ep)
     g = build_guidance_for_episode(ep, ref)
     beliefs = DeterministicBeliefDeriver().derive([ep], [ref], [g] if g else [])
-    stmts = [b.statement for b in beliefs if "not permitted" in b.statement]
+    # Match on MEANING, not one wording: any belief asserting an authorization/policy denial.
+    # (Round-6 fix: the candidate reworded the real-denial belief to "requires authorization the
+    # current policy does not grant", which the old "not permitted" string missed.)
+    stmts = [b.statement for b in beliefs if any(k in b.statement.lower() for k in AUTH_PATTERNS)]
     print(f"{label}:GUIDANCE={None if g is None else (g.category, g.strategy, g.reason[:90])}")
+    print(f"{label}:ALL_BELIEFS={[b.statement[:100] for b in beliefs]}")
     print(f"{label}:DENIAL_BELIEFS={stmts}")
     return g, stmts
 

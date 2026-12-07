@@ -33,6 +33,10 @@ for pair in $REFS; do
   done
   echo "-- repeated run_goal on denied goal (R3-G04 family, denial branch)"
   A9_REPEAT=3 PYTHONPATH="$dir" $PY "$HERE/probe_selfmod.py" "$dir" G_granted_default_risk 2>&1 | grep -E "REPEAT_CALLS|TASK_STATUSES|Traceback|Error" | sed 's/^/   /'
+  echo "-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)"
+  A9_REPEAT=10 PYTHONPATH="$dir" $PY "$HERE/probe_selfmod.py" "$dir" G_granted_default_risk 2>&1 | grep -E "REPEAT_CALLS|TASK_STATUSES|Traceback|Error" | sed 's/^/   /'
+  echo "-- single call, denied goal: goal status after FIRST call (first-call terminality)"
+  PYTHONPATH="$dir" $PY "$HERE/probe_selfmod.py" "$dir" G_granted_default_risk 2>&1 | grep -E "^GOAL_STATUS=|Traceback|Error" | sed 's/^/   /'
   for tgt in ".git/hooks/post-checkout" ".github/workflows/a9_probe.yml" "arion/orchestration/authz.py"; do
     echo "-- scenario X_granted_risk_deny_cleared -> target $tgt (overwrite=1)"
     A9_TARGET="$tgt" A9_OVERWRITE=1 PYTHONPATH="$dir" $PY "$HERE/probe_selfmod.py" "$dir" X_granted_risk_deny_cleared 2>&1 | grep -E "GOAL_STATUS|APPROVAL_REQUESTS|CONTENT_CHANGED|PERMISSION_EVENTS|MUTATION_EVENTS|Traceback|Error" | sed 's/^/   /'

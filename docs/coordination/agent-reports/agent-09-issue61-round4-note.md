@@ -1,3 +1,5 @@
+> **DATED CORRECTION — 2026-12-07 (Issue #79).** Two statements in this note are withdrawn: (1) "denied-goal loop not reproduced on PR #31": PR #31 has since moved to `d0fc3f33`, where the loop reproduces; the Round-4 result was for `9ad860fa`. (2) "loop is 4 failed tasks, unbounded": 10 repeats give 6 failed tasks and goal `failed` on the frozen candidate `5c505a4` and on `main`; the open defect is first-call terminality (goal `active` after one call). Current evidence: `docs/coordination/agent-evidence/agent-09/matrix-issue79-frozen-5c505a4.txt`.
+
 # Agent 9 — Issue #61 (Round 4) dependency and risk note
 
 ## Identity
