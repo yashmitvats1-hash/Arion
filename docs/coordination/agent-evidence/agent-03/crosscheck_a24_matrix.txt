@@ -1,0 +1,60 @@
+# Confirmation of Agent 24's ordered memory-integrity matrix against the Round 6 contract (Agent 3, Issue #79 P1)
+# Agent 24 memory-integrity-ordered-matrix.json blob 5409f6f572349df542063b696b11cd5c5bf53f2c (origin/arena/ab1896cc-arion@fc576afcade08df11555ac26462526415e03e4c3)
+# sha256 crosscheck_a24_matrix.py bfe9205adf3ee49940f769b97dc1ace93fa4dfcb9cda36db050bc1fe03b0ef3b; sha256 matrix 41818b4f7d7841d5b742eb4a3062d00a7dba3806ba9f5257571ebcb3adb0cc9f
+# command: python crosscheck_a24_matrix.py /tmp/r6/a24_matrix_pinned.json
+clause tokens used: EXEC-3, MEM-5d, MEM-5e, MEM-6, MEM-8, MEM-8a, MEM-8b, MEM-8c, MEM-8d, control
+
+Fresh-08 findings cited: 14/14 (controls cited: ['F08-CTRL-01', 'F08-CTRL-02', 'F08-CTRL-05'])
+required dimensions: positive claim polarity=yes, negative claim polarity (permission)=yes, negative claim polarity (failure)=yes, fabricated episode id=yes, pruned episode id=yes, read-time exception fail-closed=yes, superseded filtering, Rule 2=yes, superseded filtering, Rule 4=yes, cross-goal separation=yes, supported-denial control=yes
+
+frozen 5c505a4: FAILED=19 PASSED=23; controls/guards=8 all green on the pin
+
+promotion cluster E: 8 rows; 7 decided by R6-MEM-1 (M-07, P24-21, P24-10, M-05, M-06, P24-15, P24-02), 1 control (R4-CTRL-01)
+
+| # | cluster | gate | kind | Agent 24 clause | Round 6 clause | frozen | expected |
+|---|---|---|---|---|---|---|---|
+| 1 | A | `M-09` | defect | MEM-8a | R6-MEM-2 (write boundary guards every polarity) | FAILED | PASS |
+| 2 | A | `P24-23` | defect | MEM-8a | R6-MEM-2 (write boundary guards every polarity) | FAILED | PASS |
+| 3 | A | `P24-16` | defect | MEM-8a/MEM-8d | R6-MEM-2 (write boundary guards every polarity) + R6-MEM-5 (superseded belief filtered in strategy Rules 2 and 4) | FAILED | PASS |
+| 4 | A | `P24-26` | defect | MEM-8b | R6-MEM-2 (fabricated or contradictory episode id is not admitted) | FAILED | PASS |
+| 5 | A | `P24-28` | defect | MEM-8b | R6-MEM-2 (fabricated or contradictory episode id is not admitted) | FAILED | PASS |
+| 6 | A | `P24-27` | defect | MEM-8a/MEM-8b | R6-MEM-2 (write boundary guards every polarity) + R6-MEM-2 (fabricated or contradictory episode id is not admitted) | FAILED | PASS |
+| 7 | A | `R5-CTRL-01` | control | control | control (must stay green) | PASSED | PASS |
+| 8 | B | `P24-20` | defect | MEM-8c | R6-MEM-4 (read boundary fails closed) | FAILED | PASS |
+| 9 | B | `P24-06` | defect | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 10 | B | `P24-07` | defect | MEM-8b/MEM-8c | R6-MEM-2 (fabricated or contradictory episode id is not admitted) + R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 11 | B | `P24-08` | defect | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 12 | B | `P24-09` | defect | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 13 | B | `P24-29` | regression_guard | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 14 | B | `P24-30` | regression_guard | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 15 | B | `M-21` | defect | MEM-8c | R6-MEM-4 (read boundary fails closed) | PASSED | PASS |
+| 16 | B | `M-22` | defect | MEM-8c/MEM-8d | R6-MEM-4 (read boundary fails closed) + R6-MEM-5 (superseded belief filtered in strategy Rules 2 and 4) | PASSED | PASS |
+| 17 | B | `CTRL-45-01` | control | control | control (must stay green) | PASSED | PASS |
+| 18 | C | `P24-22` | defect | MEM-8d | R6-MEM-5 (superseded belief filtered in strategy Rules 2 and 4) | FAILED | PASS |
+| 19 | C | `P24-24` | defect | MEM-8d | R6-MEM-5 (superseded belief filtered in strategy Rules 2 and 4) | FAILED | PASS |
+| 20 | C | `P24-25` | defect | MEM-8d | R6-MEM-5 (superseded belief filtered in strategy Rules 2 and 4) | FAILED | PASS |
+| 21 | C | `M-14` | defect | MEM-5e | R6-MEM-5 (durable per-subject active view, never a retrieval window) | FAILED | PASS |
+| 22 | C | `R6-CTRL-01` | control | control | control (must stay green) | PASSED | PASS |
+| 23 | C | `R6-CTRL-02` | control | control | control (must stay green) | PASSED | PASS |
+| 24 | D | `P24-13` | defect | MEM-5e | R6-MEM-5 (durable per-subject active view, never a retrieval window) | FAILED | PASS |
+| 25 | D | `P24-18` | defect | MEM-5e | R6-MEM-5 (durable per-subject active view, never a retrieval window) | FAILED | PASS |
+| 26 | D | `P24-19` | defect | MEM-5e | R6-MEM-5 (durable per-subject active view, never a retrieval window) | FAILED | PASS |
+| 27 | D | `M-15` | defect | MEM-5d | R6-MEM-5 (newest evidence decides; a later verified success clears) | PASSED | PASS |
+| 28 | D | `M-16` | defect | MEM-5d | R6-MEM-5 (newest evidence decides; a later verified success clears) | PASSED | PASS |
+| 29 | D | `CTRL-45-02` | control | control | control (must stay green) | PASSED | PASS |
+| 30 | E | `M-07` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | FAILED | PASS |
+| 31 | E | `P24-21` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | FAILED | PASS |
+| 32 | E | `P24-10` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | PASSED | PASS |
+| 33 | E | `M-05` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | PASSED | PASS |
+| 34 | E | `M-06` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | PASSED | PASS |
+| 35 | E | `P24-15` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | PASSED | PASS |
+| 36 | E | `P24-02` | defect | MEM-6 | R6-MEM-1 (positive guidance requires an achieved, re-derived episode) | PASSED | PASS |
+| 37 | E | `R4-CTRL-01` | control | control | control (must stay green) | PASSED | PASS |
+| 38 | F | `P24-17` | defect | MEM-5d | R6-MEM-5 (newest evidence decides; a later verified success clears) | FAILED | PASS |
+| 39 | F | `M-10` | defect | EXEC-3 | R6-MEM-1 (episode verification keeps its correlated audit event ids) | FAILED | PASS |
+| 40 | F | `M-11` | defect | MEM-8 | R6-MEM-6 + R6-MEM-2 + R6-MEM-4 (a pruned episode id orphans no claim) | FAILED | PASS |
+| 41 | F | `M-12` | defect | MEM-5d | R6-MEM-5 (newest evidence decides; a later verified success clears) | PASSED | PASS |
+| 42 | F | `P24-14` | defect | MEM-5d | R6-MEM-5 (newest evidence decides; a later verified success clears) | PASSED | PASS |
+
+problems: 0
+# exit code: 0
