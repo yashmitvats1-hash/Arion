@@ -1,0 +1,9 @@
+AGENT 18 — proposed ordinary-test module on 3fd5c03
+source SHA : 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+command    : ARION_EXPECT_SOURCE=/tmp/a18-proto PYTHONPATH=/tmp/a18-proto python -m pytest -o addopts='' -q --tb=no -p no:cacheprovider tests/independent/agent-18 -rf
+note       : module copied into the worktree (tests/conftest.py prepends its own repo root to sys.path)
+============================================================
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s10_transport_capability_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed
+2 failed, 13 passed in 1.12s
+exit=0

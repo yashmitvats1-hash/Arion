@@ -1,0 +1,16 @@
+AGENT 18 — proposed ordinary-test module on 5c505a4
+source SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+command    : ARION_EXPECT_SOURCE=/tmp/a18-frozen PYTHONPATH=/tmp/a18-frozen python -m pytest -o addopts='' -q --tb=no -p no:cacheprovider tests/independent/agent-18 -rf
+note       : module copied into the worktree (tests/conftest.py prepends its own repo root to sys.path)
+============================================================
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07a_capability_containment_escape_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07b_policy_boundary_rejection_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s08_redirect_limit_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s12_malformed_redirect_target_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s10_transport_capability_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s11_transport_exception_message_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s13_arbitrary_query_key_receipt_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s15_wrapped_oserror_carrying_the_url_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed
+9 failed, 6 passed in 1.08s
+exit=0

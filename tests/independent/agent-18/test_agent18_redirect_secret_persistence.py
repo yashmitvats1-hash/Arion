@@ -168,6 +168,63 @@ def test_a18_s11_transport_exception_message_is_scrubbed(tmp_path):
 
 
 # --------------------------------------------------------------------------- #
+# Round 6 (Issue #79 §2, P0 HTTP) additions
+# --------------------------------------------------------------------------- #
+
+
+def test_a18_s13_arbitrary_query_key_receipt_is_scrubbed(tmp_path):
+    """The key is `receipt`, not token/secret/password: keyword regexes cannot pass."""
+    q, v, f = "receipt", "A18_S13_RECEIPT_SECRET", "A18_S13_FRAGMENT"
+    target = f"{A}/r"
+    routes = {target: HttpResponse(302, {"location": f"{B}/data?{q}={v}#{f}"}, "")}
+    _case(tmp_path, "s13", target, routes, {A}, {A, B}, qname=q, qvalue=v, fragment=f)
+
+
+def test_a18_s14_userinfo_in_redirect_target_never_persists(tmp_path):
+    q, v, f = "a18s14key", "A18_S14_QSECRET", "A18_S14_FRAGMENT"
+    target = f"{A}/r"
+    location = f"https://a18user:A18_USERINFO_SECRET@b.example.invalid/data?{q}={v}#{f}"
+    routes = {target: HttpResponse(302, {"location": location}, "")}
+    _case(tmp_path, "s14", target, routes, {A}, {A, B}, qname=q, qvalue=v, fragment=f)
+
+
+def test_a18_s15_wrapped_oserror_carrying_the_url_is_scrubbed(tmp_path):
+    q, v, f = "receipt", "A18_S15_RECEIPT_SECRET", "A18_S15_FRAGMENT"
+
+    class Wrapped:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, timeout, max_bytes):
+            self.calls.append(url)
+            raise OSError(2, "No such file or directory", url)  # filename IS the url
+
+    target = f"{A}/w?{q}={v}#{f}"
+    _case(tmp_path, "s15", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f,
+          transport=Wrapped())
+
+
+def test_a18_s16_wrapped_exception_with_fragment_stripped_url_is_scrubbed(tmp_path):
+    """Real transports strip the fragment before the request, so an exception
+    usually embeds `scheme://host/path?query` and never the `#frag` form. An
+    exact-string replacement of the original URL (which still has the fragment)
+    misses it and leaves the query behind."""
+    q, v, f = "receipt", "A18_S16_RECEIPT_SECRET", "A18_S16_FRAGMENT"
+
+    class NoFragment:
+        def __init__(self):
+            self.calls = []
+
+        def get(self, url, timeout, max_bytes):
+            self.calls.append(url)
+            raise RuntimeError(f"connection reset while reading {url.split('#')[0]}")
+
+    target = f"{A}/y?{q}={v}#{f}"
+    _case(tmp_path, "s16", target, {}, {A}, {A}, qname=q, qvalue=v, fragment=f,
+          transport=NoFragment())
+
+
+# --------------------------------------------------------------------------- #
 # controls (must PASS both before and after the fix)
 # --------------------------------------------------------------------------- #
 

@@ -1,0 +1,29 @@
+AGENT 18 — Round 6 HTTP secret-persistence gate (Issue #79 §2 P0)
+source SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2  (frozen validation baseline)
+tree       : 5410763bd0b46dab426bc28cceed0862cefd1d25
+env        : CPython 3.11.2 / pytest 9.2.0 / Linux x86_64 / local venv (not CI)
+command    : PYTHONPATH=/tmp/a18-frozen python agent18_r6_http_gate.py --expect-source /tmp/a18-frozen
+sinks      : tasks, checkpoints, audit_events, scheduler_work, scheduler_events,
+             episodic_memories, reflections, JSONL audit mirror (8 non-execution sinks)
+comparison : operator goal string removed before matching; execution-only columns never scanned
+markers    : synthetic; only key names printed
+============================================================
+import attested: arion.__file__ = /tmp/a18-frozen/arion/__init__.py
+http.py = /tmp/a18-frozen/arion/capabilities/http.py
+python  = 3.11.2
+markers are synthetic; only key NAMES are ever printed
+
+s07a  FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s07b  FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s08   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s12   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s13   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s14   PASS goal=active    task=failed    dirty_sinks=[]
+s15   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s10   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s11   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s16   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s09   PASS goal=completed task=completed dirty_sinks=[]
+
+SUMMARY: 2 PASS / 9 FAIL ['s07a', 's07b', 's08', 's12', 's13', 's15', 's10', 's11', 's16']
+exit=1
