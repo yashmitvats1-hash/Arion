@@ -20,7 +20,7 @@ xfail/empty-param handling.*
 | Frozen branch / SHA | `candidate/reliability-2026-12-05` @ **`5c505a413de867d485a53ad8d66da5bd097cb9c2`** |
 | Candidate tree | `5410763bd0b46dab426bc28cceed0862cefd1d25` |
 | Report branch | `arena/d0367177-arion` |
-| Report commit | `<pending>` (pinned by the follow-up SHA-pin commit) |
+| Report commit | `699bea88606beaf3eceed56012d48aca84ba6438` (content commit; the PR head is the SHA-pin commit that follows it) |
 | Manifest / CI audited | PR #38 head `d635a517c8ec38233027859b257fa7b59c26a0f7` |
 | Environment | CPython 3.11.2, pytest 9.2.0 (isolated venv), Linux sandbox |
 
