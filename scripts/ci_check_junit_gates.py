@@ -192,6 +192,13 @@ def evaluate_gate_manifest(report: GateReport, manifest_path: pathlib.Path) -> d
     if not isinstance(gates, list) or not gates:
         raise ValueError(f"Gate manifest contains zero entries: {manifest_path}")
 
+    required = [g for g in gates if g.get("required_for_release", True)]
+    if not required:
+        raise ValueError("Gate manifest contains zero required release gates")
+    gate_ids = [g["gate_id"] for g in gates]
+    if len(gate_ids) != len(set(gate_ids)):
+        raise ValueError("Duplicate gate_id in manifest")
+
     passed_set = set(report.passed_ids)
     non_passed_map: dict[str, str] = {}
     for e in report.failures:
@@ -217,10 +224,10 @@ def evaluate_gate_manifest(report: GateReport, manifest_path: pathlib.Path) -> d
         jid = g.get("junit_id")
         if not jid:
             pending_node_id.append({"gate_id": gid, "status": str(g.get("status", "pending")), "note": str(g.get("note", ""))})
-        elif jid in passed_set:
-            passed_gates.append(gid)
         elif jid in non_passed_map:
             not_passed_gates.append({"gate_id": gid, "junit_id": str(jid), "outcome": non_passed_map[jid]})
+        elif jid in passed_set:
+            passed_gates.append(gid)
         else:
             missing_gates.append({"gate_id": gid, "junit_id": str(jid), "status": str(g.get("status", "missing"))})
 
@@ -349,6 +356,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--repo-root", type=pathlib.Path, default=None)
     args = parser.parse_args(argv)
+
+    if (args.release_gate or args.require_manifest) and args.gate_manifest is None:
+        print("RELEASE GATE CONFIGURATION ERROR: --gate-manifest is required", file=sys.stderr)
+        return 1
 
     sha, branch = _git_info(args.repo_root)
     raw_allow = set(args.allow_skip)

@@ -1,0 +1,1311 @@
+{
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "mode": "local Linux CPython 3.11 editable install; not Actions",
+  "collection_exit": 0,
+  "collected_total": 2797,
+  "gate_file_counts": {
+    "tests/test_canonical_outcome_contract.py": 32,
+    "tests/test_false_success_end_to_end.py": 21,
+    "tests/test_issue18_audit_regressions.py": 24,
+    "tests/test_round21_outcome_truth.py": 32,
+    "tests/test_round22_false_success_loop.py": 24,
+    "tests/test_round3_coordination_gates.py": 7,
+    "tests/test_round3_release_gates.py": 56
+  },
+  "gate_execution": {
+    "total": 196,
+    "passed": 195,
+    "skipped": 1,
+    "xfail": 0,
+    "failed": 0,
+    "errors": 0,
+    "exit": 0
+  },
+  "required_manifest_count": 214,
+  "rows": [
+    {
+      "gate_id": "F01",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F02",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F03",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F04",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F05",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F06",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F07",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F08",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F09",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F10",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F11",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "F12",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G01",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G02",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G03",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G04",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G05",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R3-G06",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C01-mem-on",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C01-restart",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C02-mem-on",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C03",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C04-mem-auth",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C05-perm-belief",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C06-http-200",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C07-no-policy",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C07-mem-on",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C07-empty-policy",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C07-mem-off",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C08-mem-on",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C09-mem-on",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C10-conflict",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C11-legacy-episode",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C11-poisoned-belief",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R21-C12-correct-avoid",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R22-C08-run_task",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R22-C08-run_tasks",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R22-C09-second-restart-on",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R22-C11-poisoned-prefer",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "R22-C14-restart-skip",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "A27-AUTONOMY-EXCL",
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A27-SYMLINK-ACTIVE",
+      "pytest_node_id": "tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PKG",
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-IMP",
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-PKG",
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-IMP",
+      "pytest_node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+      "pytest_node_id": null,
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M01B-HTTP200",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M08A-MISSING-STATUS",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M09-UNKNOWN-POLICY",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M11B-SCHEMA-NON-LIST",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M12A-NO-OVERRIDE",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A22-M12B-NO-WIDEN-5XX",
+      "pytest_node_id": "tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A29-SG-F10-CRASH-PIN",
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A29-SG-F10-CHILD-ATTEST",
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A29-SG-REGISTERED",
+      "pytest_node_id": "tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A29-SG-ISSUE18-ERRORS",
+      "pytest_node_id": "tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly",
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A30-GOAL-ACCEPTANCE",
+      "pytest_node_id": null,
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "A30-ISSUE45-PROBES",
+      "pytest_node_id": null,
+      "collected": false,
+      "measured_outcome": "NOT RUN"
+    },
+    {
+      "gate_id": "INVENTORY-060",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_all_required_steps_skipped_is_not_completion",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-061",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01b_goal_named_required_work_is_skipped_explicitly_and_blocks",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-062",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_memory_off_a_real_failure_stays_a_failure",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-063",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c02_some_required_steps_skipped_is_partial_not_completion",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-064",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-065",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-066",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c04_authorization_denial_stays_denied",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-067",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c04_memory_off_a_denial_stays_denied",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-068",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c05_execution_failure_is_failed_not_denied",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-069",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c05_memory_off_an_execution_failure_stays_failed",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-070",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c06_http_error_status_is_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-071",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c06_memory_off_http_error_status_is_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-072",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_unverifiable_read_is_not_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-073",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_fabricated_read_is_not_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-074",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_mutation_is_not_validated_by_the_executors_self_report",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-075",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-076",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-077",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c10_conflicting_observations_do_not_coexist",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-078",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_false_success_episode_does_not_become_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-079",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_false_negative_guidance_blocks_until_later_evidence_corrects_it",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-080",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c12_later_verified_success_corrects_earlier_failure",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-081",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-082",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-083",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c03_memory_off_failed_optional_step_does_not_block_completion",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-084",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_unverifiable_read_is_not_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-085",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_mutation_is_not_validated_by_self_report",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-086",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c07_memory_off_fabricated_read_is_not_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-087",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-088",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-089",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c10_memory_off_conflicting_observations_status_only",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-090",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c11_memory_off_no_knowledge_no_skip",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-091",
+      "pytest_node_id": "tests/test_canonical_outcome_contract.py::test_c12_memory_off_later_success_runs",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-092",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_skipped_required_work_does_not_complete_task_or_goal",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-093",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_skipped_required_work_is_not_recorded_as_completed_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-094",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_false_success_knowledge_does_not_survive_restart",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-095",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_episode_verification_names_steps_that_were_not_established",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-096",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_beliefs_about_one_resource_do_not_contradict",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-097",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_policy_denial_does_not_become_completion_or_achievable_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-098",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_human_denial_does_not_become_completion_or_achievable_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-099",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_failed_work_is_recorded_as_failure_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-100",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_retargeted_step_does_not_complete_the_goal",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-101",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_false_prefer_does_not_redirect_work",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-102",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_http_error_status_is_not_a_successful_fetch",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-103",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_unsupported_goal_is_not_completed_by_a_read",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-104",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_non_finite_observation_is_not_accepted",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-105",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_unverified_read_is_not_recorded_as_verified_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-106",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_model_plan_that_cannot_implement_the_goal_is_refused",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-107",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_plan_for_another_resource_does_not_complete_the_goal",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-108",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_redirect_hop_outside_the_policy_boundary_is_not_fetched",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-109",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_declaration_outside_the_closed_vocabulary_is_refused",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-110",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_provider_response_is_read_within_the_configured_bound",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-111",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_approval_authorizes_exactly_one_payload",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-112",
+      "pytest_node_id": "tests/test_false_success_end_to_end.py::test_crash_in_doubt_window_does_not_duplicate_append",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-113",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-114",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-115",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-116",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-117",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-118",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-119",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-120",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-121",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-122",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-123",
+      "pytest_node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-124",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-125",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-126",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-127",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-128",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-129",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-130",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-131",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-132",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-133",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-134",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-135",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-136",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-137",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-138",
+      "pytest_node_id": "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-139",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-140",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-141",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-142",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-143",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-144",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-145",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-146",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-147",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-148",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-149",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-150",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-151",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-152",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-153",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-154",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-155",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-156",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-157",
+      "pytest_node_id": "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-158",
+      "pytest_node_id": "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-159",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_optional_skip_does_not_block_verified_required_work",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-160",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_plan_without_required_work_is_refused",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-161",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_stored_plan_without_required_work_never_completes",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-162",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_model_plan_cannot_declare_a_step_optional",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-163",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_memory_guidance_never_changes_optionality",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-164",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c03_goal_evaluator_does_not_complete_an_all_optional_plan",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-165",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-166",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_task]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-167",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_tasks]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-168",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_step_that_fails_on_retry_fails_the_task",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-169",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_run_tasks_never_replays_an_interrupted_mutation",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-170",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_every_ambiguous_attempt_is_fenced",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-171",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_undeclared_action_is_fenced_not_replayed",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-172",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_mutation_with_recorded_attempt_is_fenced",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-173",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_interrupted_mutation_without_recorded_attempt_runs_exactly_once",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-174",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c08_real_crash_inside_an_undeclared_action_is_never_replayed",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-175",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_shaped_response_cannot_pass_a_structural_policy[ErrorShaped-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-176",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_shaped_response_cannot_pass_a_structural_policy[BareErrorShaped-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-177",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_error_status_is_a_contradiction_even_when_re_observed",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-178",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_status_is_authoritative[200]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-179",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_status_is_authoritative[500]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-180",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[True-succeeded]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-181",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[False-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-182",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_http_evidence_must_be_bound_to_the_requested_url[https://example.invalid/other-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-183",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_real_http_capability_binds_the_requested_url",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-184",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_empty_or_malformed_schema_keys_is_not_a_requirement",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-185",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_plan_schema_refuses_empty_schema_keys",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-186",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutating_capability_with_unusable_default_is_refused_before_execution",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-187",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[True-succeeded]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-188",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[False-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-189",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_mutation_is_established_only_by_post_state_observation[None-failed]",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-190",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_unknown_policy_fails_closed",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-191",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c07_execution_success_is_not_verification_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-192",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_capability_error_never_becomes_a_permission_belief",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-193",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_permission_belief_requires_the_exact_scope",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-194",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_real_denial_is_a_permission_belief",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-195",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_scope_denial_without_a_resource_is_not_attributed_to_a_target",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-196",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c05_uncertainty_and_missing_capability_produce_no_resource_belief",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-197",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_episode_claiming_success_over_a_skipped_step_is_not_promoted",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-198",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_legacy_episode_is_revalidated_not_trusted",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-199",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_poisoned_achievable_belief_is_retired_and_cannot_verify_a_strategy",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-200",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_poisoned_denial_belief_is_retired",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-201",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c11_genuine_achievable_belief_survives_revalidation",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-202",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_c12_later_verified_success_corrects_the_earlier_avoid",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-203",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_goal_blocks_on_skipped_required_work",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-204",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_blocked_goal_does_not_replan_in_a_loop",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-205",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_newer_plan_version_clears_the_stale_blocker_and_completes",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-206",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_shared_goal_loop_blocks_on_skipped_work",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-207",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_goal_named_avoided_resource_is_skipped_and_never_substituted",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-208",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_blocks_on_skipped_required_steps",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-209",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_skip_only_failure_is_skipped_work_not_a_replan_trigger",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-210",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_real_execution_failure_still_triggers_a_replan",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-211",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_optional_skip_does_not_block_and_duplicate_cannot_rescue",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-212",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_evaluator_work_skipped_blocker_is_a_mirror",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-213",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_skipped_work_is_a_typed_failure_record_not_success",
+      "collected": true,
+      "measured_outcome": "pass"
+    },
+    {
+      "gate_id": "INVENTORY-214",
+      "pytest_node_id": "tests/test_round3_release_gates.py::test_success_without_a_verification_policy_is_unverified_not_passed",
+      "collected": true,
+      "measured_outcome": "pass"
+    }
+  ]
+}

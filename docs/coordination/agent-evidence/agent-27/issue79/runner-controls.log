@@ -1,0 +1,79 @@
+test_duplicate_gate_id_is_rejected (__main__.RunnerControls.test_duplicate_gate_id_is_rejected) ... ERROR: failed to read JUnit XML or manifest /tmp/tmpm9vlvek2/report.xml: Duplicate gate_id in manifest
+ok
+test_forbidden_skip_is_rejected (__main__.RunnerControls.test_forbidden_skip_is_rejected) ... RELEASE GATE CONFIGURATION ERROR: forbidden --allow-skip entries in strict release mode (only 'tests.smoke.test_live_provider::test_live_provider_full_path' is permitted): ['tests.a::*']
+ok
+test_missing_manifest_is_rejected (__main__.RunnerControls.test_missing_manifest_is_rejected) ... RELEASE GATE CONFIGURATION ERROR: --gate-manifest is required
+ok
+test_null_node_is_rejected (__main__.RunnerControls.test_null_node_is_rejected) ... RELEASE GATE BLOCKED: exact gate manifest incomplete (passed=0/1, not_passed=0, missing=0, pending_node_id=1).
+ok
+test_pass_does_not_hide_same_node_error (__main__.RunnerControls.test_pass_does_not_hide_same_node_error) ... ok
+test_positive_complete_pass (__main__.RunnerControls.test_positive_complete_pass) ... ok
+test_xfail_is_not_pass (__main__.RunnerControls.test_xfail_is_not_pass) ... RELEASE GATE BLOCKED: exact gate manifest incomplete (passed=0/1, not_passed=1, missing=0, pending_node_id=0).
+ok
+test_zero_required_is_rejected (__main__.RunnerControls.test_zero_required_is_rejected) ... ERROR: failed to read JUnit XML or manifest /tmp/tmpc6cv32ln/report.xml: Gate manifest contains zero required release gates
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.030s
+
+OK
+## Arion CI Gate Summary — full-suite
+
+- **Verdict:** **NOT RELEASE-READY (unresolved strict xfails, unexpected skips, or failures present)**
+- **Branch / Commit:** `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7`
+- **Python:** `3.11.2`
+
+| Total | Passed | Failed | Errors | Skipped (`pytest.skip`) | Unexpected Skips | Unresolved Strict XFail Defects (`pytest.xfail`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0 | 0 | 0 | 0 | **0** |
+
+### Exact Gate Manifest Check
+
+- Required: **1** · Passed: **0** · Not Passed: **0** · Missing: **0** · Pending Node ID: **1** · All Passed: **`False`**
+
+## Arion CI Gate Summary — full-suite
+
+- **Verdict:** **NOT RELEASE-READY (unresolved strict xfails, unexpected skips, or failures present)**
+- **Branch / Commit:** `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7`
+- **Python:** `3.11.2`
+
+| Total | Passed | Failed | Errors | Skipped (`pytest.skip`) | Unexpected Skips | Unresolved Strict XFail Defects (`pytest.xfail`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | 0 | 1 | 0 | 0 | **0** |
+
+### Exact Gate Manifest Check
+
+- Required: **1** · Passed: **0** · Not Passed: **1** · Missing: **0** · Pending Node ID: **0** · All Passed: **`False`**
+
+## Arion CI Gate Summary — full-suite
+
+- **Verdict:** **RELEASE GATE GREEN (0 failures, 0 unexpected skips, 0 unresolved strict xfails)**
+- **Branch / Commit:** `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7`
+- **Python:** `3.11.2`
+
+| Total | Passed | Failed | Errors | Skipped (`pytest.skip`) | Unexpected Skips | Unresolved Strict XFail Defects (`pytest.xfail`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1 | 0 | 0 | 0 | 0 | **0** |
+
+### Exact Gate Manifest Check
+
+- Required: **1** · Passed: **1** · Not Passed: **0** · Missing: **0** · Pending Node ID: **0** · All Passed: **`True`**
+
+## Arion CI Gate Summary — full-suite
+
+- **Verdict:** **NOT RELEASE-READY (unresolved strict xfails, unexpected skips, or failures present)**
+- **Branch / Commit:** `arena/d5a28be7-arion` @ `d635a517c8ec38233027859b257fa7b59c26a0f7`
+- **Python:** `3.11.2`
+
+| Total | Passed | Failed | Errors | Skipped (`pytest.skip`) | Unexpected Skips | Unresolved Strict XFail Defects (`pytest.xfail`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 | 0 | 0 | **1** |
+
+### Unresolved Strict XFail Defect Gates (NOT passing release evidence)
+
+- `tests.a::test_ok` — 
+
+### Exact Gate Manifest Check
+
+- Required: **1** · Passed: **0** · Not Passed: **1** · Missing: **0** · Pending Node ID: **0** · All Passed: **`False`**
+

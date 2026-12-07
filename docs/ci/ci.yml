@@ -25,9 +25,9 @@ name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, coordination/30-agent-work-orders-2026-12-05]
   push:
-    branches: [main]
+    branches: [main, coordination/30-agent-work-orders-2026-12-05]
   workflow_dispatch:
     inputs:
       release_gate:
@@ -138,6 +138,7 @@ jobs:
           python scripts/ci_run_focused_suites.py --junitxml=pytest-focused.xml $extra
 
       - name: Verify focused-suite skip allowlist & record defect summary
+        if: always()
         env:
           # release_gate=true UNCONDITIONALLY forces strict skip enforcement
           RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
@@ -151,6 +152,7 @@ jobs:
           if [ "$STRICT_SKIPS" = "1" ]; then
             python scripts/ci_check_junit_gates.py pytest-focused.xml \
               --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+              --fail-on-xfail \
               --json-out ci-gate-report-focused.json
           else
             python scripts/ci_check_junit_gates.py pytest-focused.xml \
@@ -166,6 +168,7 @@ jobs:
           python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
 
       - name: Verify skip allowlist, exact gate manifest & strict-xfail defect report
+        if: always()
         # When release_gate=true:
         #   * `--release-gate` is passed unconditionally (strict skips forced;
         #     `[NOTSET]` and `test_escape_via_symlink_blocked` are FORBIDDEN;
