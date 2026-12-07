@@ -1,0 +1,38 @@
+.................................                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[failed for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-failed for https://allowed.example/fetch?[query omitted]#[fragment omitted]]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[raw1-expected1]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[https://user:pw@host.example/p?r6receipt=R6_QUERY_VALUE#f-https://host.example/p?[query omitted]#[fragment omitted]]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[see (https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT).-see (https://allowed.example/fetch?[query omitted]#[fragment omitted]).]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[https://allowed.example/a?x=1,https://user:pw@other.example/b?y=2-https://allowed.example/a?[query omitted],https://other.example/b?[query omitted]]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag-https://host.example:8443/p?[query omitted]#[fragment omitted]]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[malformed 'http://?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'-malformed 'url:[invalid resource]']
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[prefixhttps://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-prefixhttps://allowed.example/fetch?[query omitted]#[fragment omitted]]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[receipt]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[sig]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[X-Amz-Credential]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[a]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[token]
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_leave_the_tail_of_a_quoted_query_value_behind
+PASSED tests/test_round6_http_error_url_scrub.py::test_scrub_keeps_non_url_text_and_bounds_nothing_else
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_containment_escape
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_policy_boundary_refusal
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_redirect_limit
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_malformed_url_that_is_not_a_url_token
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_reraised_transport_capability_error
+PASSED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_wrapped_transport_exception_and_drops_the_cause
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[containment_escape]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[policy_boundary]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[redirect_limit]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[malformed_target]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[transport_capability_error]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[transport_oserror]
+PASSED tests/test_round6_http_error_url_scrub.py::test_http_200_control_is_unchanged
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_boundary_scrubs_any_capability_error[<lambda>0]
+PASSED tests/test_round6_http_error_url_scrub.py::test_engine_boundary_scrubs_any_capability_error[<lambda>1]
+PASSED tests/test_round6_http_error_url_scrub.py::test_non_primary_url_role_denial_persists_no_userinfo
+PASSED tests/test_round6_http_error_url_scrub.py::test_non_primary_url_role_control_runs_and_leaks_no_query
+PASSED tests/test_round6_http_error_url_scrub.py::test_sanitize_error_text_contract_is_unchanged
+33 passed in 1.40s
+EXIT=0

@@ -2,6 +2,8 @@
 
 > **Round 5 addendum (2026-12-06, Issue #78):** `docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md` — Fresh-11 Phase A verdicts and the scoped retry-declaration remediation on `958511d` (one commit on top of `5c505a4` on `arena/59278080-arion`). The Round 4 text below is unchanged. Release decision unchanged: HOLD / NOT READY.
 
+> **Round 6 increment (2026-12-07, Issue #79 P0):** `docs/coordination/agent-reports/agent-06-round6-http-error-url-redaction-2026-12-07.md` — tested SHA `547bdaccbf8d4c6a764a92ee7208f4165a99ce92`; HTTP error-path URL redaction (Agent 18 11/11, Agent 22 10/10, Fresh-03 24/41, shipped approval group 171/171, full tracked suite 2844 passed / 3 skipped, exit 0). Release posture unchanged: HOLD / NOT READY.
+
 ## Identity
 
 | field | value |

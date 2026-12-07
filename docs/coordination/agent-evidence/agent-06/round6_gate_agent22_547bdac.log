@@ -1,0 +1,15 @@
+..........                                                               [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_01_containment_escape_error_text_has_no_raw_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_02_policy_boundary_error_text_has_no_raw_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_03_redirect_limit_error_text_has_no_raw_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_04_engine_containment_escape_leaks_no_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_05_engine_policy_boundary_leaks_no_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_06_engine_redirect_limit_leaks_no_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_07_http_200_redacts_query_and_fragment_control
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_08_sanitize_error_text_alone_preserves_query_and_fragment_tokens
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_09_malformed_url_error_text_has_no_raw_query_or_fragment
+PASSED tests/independent/agent-22/test_round5_http_redirect_redaction.py::test_a22r5_10_transport_error_text_has_no_raw_query_or_fragment
+10 passed in 0.48s
+EXIT=0

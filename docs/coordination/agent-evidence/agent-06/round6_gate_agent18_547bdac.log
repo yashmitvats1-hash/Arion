@@ -1,0 +1,16 @@
+...........                                                              [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07a_capability_containment_escape_error_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07b_policy_boundary_rejection_error_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s08_redirect_limit_error_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s12_malformed_redirect_target_error_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s10_transport_capability_error_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s11_transport_exception_message_is_scrubbed
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s09_control_on_policy_success_keeps_url_out_of_diagnostics
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s09_control_goal_completes
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_git_metadata_append_refused
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_git_metadata_write_refused
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_symlink_escape_blocked_with_fresh_target
+11 passed in 0.93s
+EXIT=0
