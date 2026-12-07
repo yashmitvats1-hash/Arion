@@ -12,10 +12,12 @@
   - Issue #45 entry: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7433958106`
   - Issue #61 Round 4 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7436605127`
   - Issue #78 Round 5 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7455520031`
-  - Issue #79 Round 6 update: __PR57_ROUND6_COMMENT__
+  - Issue #79 Round 6 update: `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7476009186`
   - Peer coordination (Agent 18 / Fresh-03, PR #74): `https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7455521557`
   - Round 5 follow-up (proposal patch + combined-tree proof): `https://github.com/yashmitvats1-hash/Arion/pull/57#issuecomment-7455612381`
   - Production-writer handoff (Agent 6, PR #62): `https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7455613820`
+  - Round 6 handoff (Agent 6, PR #62): `https://github.com/yashmitvats1-hash/Arion/pull/62#issuecomment-7476012030`
+  - Round 6 handoff (Agent 18 / Fresh-03, PR #74): `https://github.com/yashmitvats1-hash/Arion/pull/74#issuecomment-7476014220`
 - **Report Commit SHAs:**
   - `8ad8db2e2b7a28933f4240872f0f0468d87d1e89` (Initial 30-agent report)
   - `beb7fdea944d921a282d40dfe150c6cf5eb75304` / `7fdb1b95e0a15a7bd3532f150da47b234268ddb1` (Issue #45 report & 4-head matrix)
