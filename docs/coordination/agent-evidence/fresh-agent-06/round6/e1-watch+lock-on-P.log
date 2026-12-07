@@ -1,0 +1,11 @@
+.......                                                                  [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cli_scheduler_watch.py::test_watch_json_output
+PASSED tests/test_cli_scheduler_watch.py::test_watch_human_output_and_filters
+PASSED tests/test_cli_scheduler_watch.py::test_watch_limit_bounded_fails_closed
+PASSED tests/test_cli_scheduler_watch.py::test_watch_no_events
+PASSED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+PASSED tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order
+PASSED tests/test_lock_fairness_subprocess.py::test_restart_preserves_queue_position
+7 passed in 11.22s

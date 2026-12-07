@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_issue18_desired_invariant[F10-crash-append] _______________
+tests/test_issue18_audit_regressions.py:42: in _run_probe
+    return probe(root)
+           ^^^^^^^^^^^
+scripts/audit_issue18_repro.py:432: in crash_append_duplicate
+    _attest_child_tree(root, child)
+scripts/audit_issue18_repro.py:90: in _attest_child_tree
+    raise RuntimeError(
+E   RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 630, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 610, in main\n    _crash_child(args.workdir)\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 402, in _crash_child\n    raise ImportError(\"fresh-06: simulated setup failure in the F10 crash child\")\nImportError: fresh-06: simulated setup failure in the F10 crash child\n", "parent_tree": "/tmp/f79/r6/scratch/e4/R-reg-broken/arion/__init__.py"}
+
+During handling of the above exception, another exception occurred:
+tests/test_issue18_audit_regressions.py:93: in test_issue18_desired_invariant
+    result = _run_probe(probe, finding, _root(tmp_path))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_issue18_audit_regressions.py:44: in _run_probe
+    pytest.fail(f"{finding}: probe did not execute to completion: {type(exc).__name__}: {exc}")
+E   Failed: F10: probe did not execute to completion: RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (most recent call last):\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 630, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 610, in main\n    _crash_child(args.workdir)\n  File \"/tmp/f79/r6/scratch/e4/R-reg-broken/scripts/audit_issue18_repro.py\", line 402, in _crash_child\n    raise ImportError(\"fresh-06: simulated setup failure in the F10 crash child\")\nImportError: fresh-06: simulated setup failure in the F10 crash child\n", "parent_tree": "/tmp/f79/r6/scratch/e4/R-reg-broken/arion/__init__.py"}
+=========================== short test summary info ============================
+FAILED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]
+1 failed in 0.30s

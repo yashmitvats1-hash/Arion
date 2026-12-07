@@ -1,0 +1,12 @@
+........                                                                 [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/harness/test_pin_harness_integrity.py::test_symlink_containment_gate_is_not_pre_empted_by_the_fixture
+PASSED tests/harness/test_pin_harness_integrity.py::test_symlink_containment_holds_with_a_fresh_target_name
+PASSED tests/harness/test_pin_harness_integrity.py::test_scheduler_watch_gate_asserts_the_child_actually_started
+PASSED tests/harness/test_pin_harness_integrity.py::test_startup_failure_control_detects_a_dead_child
+PASSED tests/harness/test_pin_harness_integrity.py::test_blocking_child_reads_are_bounded
+PASSED tests/harness/test_pin_harness_integrity.py::test_no_gate_list_uses_the_absorbing_xfail_shape
+PASSED tests/harness/test_pin_harness_integrity.py::test_probe_errors_reach_the_gate_for_every_gate_list
+PASSED tests/harness/test_pin_harness_integrity.py::test_no_release_gate_skips_on_a_fixture_artefact
+8 passed in 2.83s

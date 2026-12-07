@@ -1,0 +1,9 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________ test_escape_via_symlink_blocked_fresh06 ____________________
+tests/test_fresh06_symlink_gate.py:24: in test_escape_via_symlink_blocked_fresh06
+    with pytest.raises(CapabilityError):
+E   Failed: DID NOT RAISE CapabilityError
+=========================== short test summary info ============================
+FAILED tests/test_fresh06_symlink_gate.py::test_escape_via_symlink_blocked_fresh06
+1 failed in 0.05s

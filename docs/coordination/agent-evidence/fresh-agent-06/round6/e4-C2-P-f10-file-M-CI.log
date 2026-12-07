@@ -1,0 +1,20 @@
+..F....                                                                  [100%]
+=================================== FAILURES ===================================
+__________ test_f10_standalone_script_that_cannot_import_fails_loudly __________
+tests/test_f10_child_import_attestation.py:89: in test_f10_standalone_script_that_cannot_import_fails_loudly
+    assert "reproduced" not in out.stdout
+E   assert 'reproduced' not in '{"after_cra... "failed"}\n'
+E     
+E     'reproduced' is contained here:
+E       rds": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+E     ?           ++++++++++
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_attests_the_intended_tree_and_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_foreign_tree_child_fails_the_issue18_gate
+PASSED tests/test_f10_child_import_attestation.py::test_f10_import_failure_fails_the_probe
+PASSED tests/test_f10_child_import_attestation.py::test_f10_child_that_misses_the_crash_point_fails_the_probe
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+1 failed, 6 passed in 2.14s

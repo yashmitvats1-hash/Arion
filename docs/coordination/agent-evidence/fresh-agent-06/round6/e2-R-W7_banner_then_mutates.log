@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+tests/test_cli_scheduler_watch.py:145: in test_watch_follow_is_read_only
+    assert after == before, (before, after)
+E   AssertionError: ({'events': 2, 'instances': 1, 'running': 0}, {'events': 3, 'instances': 1, 'running': 0})
+E   assert {'events': 3,... 'running': 0} == {'events': 2,... 'running': 0}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'events': 3} != {'events': 2}
+E     Use -v to get more diff
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - As...
+1 failed in 1.24s

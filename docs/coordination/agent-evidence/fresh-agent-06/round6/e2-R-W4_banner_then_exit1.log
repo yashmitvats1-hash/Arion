@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+tests/test_cli_scheduler_watch.py:132: in test_watch_follow_is_read_only
+    assert proc.poll() is None, (
+E   AssertionError: watch child died during --follow rc=1
+E   assert 1 is None
+E    +  where 1 = poll()
+E    +    where poll = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv/bin/python', '-m', 'arion.int...>.poll
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - As...
+1 failed in 1.24s

@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+tests/test_cli_scheduler_watch.py:137: in test_watch_follow_is_read_only
+    rc = proc.wait(timeout=10)
+         ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1262: in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.11/subprocess.py:1989: in _wait
+    raise TimeoutExpired(self.args, timeout)
+E   subprocess.TimeoutExpired: Command '['/tmp/f79/r6/venv/bin/python', '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--follow', '--db', '/tmp/pytest-of-user/pytest-25/test_watch_follow_is_read_only0/cli.db']' timed out after 10 seconds
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - su...
+1 failed in 11.30s

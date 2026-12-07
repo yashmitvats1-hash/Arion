@@ -1,0 +1,4 @@
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - fresh-06 mutant: unconditional xfail in front of the probe
+1 xfailed in 0.06s

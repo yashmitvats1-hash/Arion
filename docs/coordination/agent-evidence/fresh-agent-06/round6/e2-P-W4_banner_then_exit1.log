@@ -1,0 +1,5 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only
+1 passed in 2.10s

@@ -1,0 +1,5 @@
+run	tree	interpreter	exit	seconds	final_line
+P-clean	tree=P	py=/tmp/f79/r6/venv/bin/python	exit=0	260.14 s	2794 passed, 3 skipped in 259.43s (0:04:19)
+R-clean	tree=R	py=/tmp/f79/r6/venv/bin/python	exit=0	263.16 s	2795 passed, 2 skipped in 262.38s (0:04:22)
+P-ci	tree=P	py=/tmp/f79/r6/venv_ci/bin/python	exit=1	253.64 s	1 failed, 2793 passed, 3 skipped in 252.91s (0:04:12)
+R-ci	tree=R	py=/tmp/f79/r6/venv_ci_r/bin/python	exit=1	255.99 s	1 failed, 2794 passed, 2 skipped in 255.20s (0:04:15)

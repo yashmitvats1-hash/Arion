@@ -57,6 +57,37 @@ comment refused: `Message: Resource not accessible by integration, Locations: [{
 | `experiment-scripts/probe_report.py` | Prints what each child shape resolves `arion` to. |
 | `experiment-scripts/condense_env_matrix.py` | Condenses a matrix run into `round5-environment-matrix.md`. |
 
+## Round 6 (Issue #79) — on the same frozen pin `5c505a413de867d485a53ad8d66da5bd097cb9c2`, plus Agent 29's patches as a non-candidate tree
+
+Scope label: **report-only local evidence; HOLD / NOT READY.** No remediation branch was designated while this was written: nothing
+read through 2026-12-07T08:59Z contains Agent 1's verified descendant record or a path-level permission for Agent 29's shared-test
+corrections. The only SHA tested is the frozen pin; "R" (pin + Agent 29's round-5 and round-6 patch files) is not a commit and not a
+candidate. No GitHub Actions run was made or claimed. Report:
+`docs/coordination/agent-reports/fresh-agent-06-round6-false-green-subprocess-ci.md`.
+
+**Report commit:** `PENDING` (adds the report and every Round-6 file listed below). This line is updated in the commit that follows it,
+so the report's own SHA is the one recorded here.
+
+| File | What it is |
+|---|---|
+| `round6/r6-provenance.txt` | Branch, HEAD, clone depth, pin tree and blob IDs, the four files in which R differs from P with sha256, the two patch files' sha256, the detector module's sha256, interpreter/package versions, and where each venv resolves `arion` from `/tmp`. |
+| `round6/setup-provenance.txt` | Output of `round6_setup.sh`: export sizes, the R diff, the venvs. |
+| `round6/e1-*` | Agent 29's eight round-6 detectors on the pin (5 failed / 3 passed) and on pin + patches (8 passed), plus the four gate files. |
+| `round6/e2-*` | Watch-child startup shapes W0–W7 and W2b on P and R, the leak check, and the per-shape logs (the W2b hang stack is in `e2-R-W2b_fully_silent_live-rerun.log`). |
+| `round6/e3-*` | Lock-fairness shapes S1–S4 (20 s and 120 s bounds), six direct `_read_json` probes, 15 repeat runs per tree. |
+| `round6/e4-*` | Symlink gate (healthy, sabotaged capability, three "no outside link" mutants), the `UNFIXED_GATES` lane, the F10 "cannot import" control in M-CLEAN and M-CI, and the environment-invariant prototype. |
+| `round6/e5-*` | Negative controls against the detectors themselves (uncollectable gate, unconditional skip, xfail before a broken probe, foreign install, count-like log line). |
+| `round6/e6-*` | The 86 spawning tests under the poison and foreign import hooks, on P and R: per-node outcomes, per-test hook reach, hook logs, run summary. |
+| `round6/e7-*` | Whole-suite runs in the declared mode (M-CLEAN) and in M-CI on P and R: summary, JUnit totals, non-passing nodes, logs, JUnit XML. |
+| `round6/rank-pin.tsv`, `rank-pin-summary.md` | Static inventory (101 spawn sites / 86 tests / 29 files) with tree-proof, exit/output, absence and unbounded-read columns. |
+| `round6/rank-measured.tsv`, `rank-measured-summary.md` | The same 86 tests with the measured hook outcomes and the tier (A1 / A2 / B / U / X). |
+| `round6/manifest-reconcile.tsv`, `manifest-reconcile.md` | Agent 27's 214-row manifest reconciled against the declared-mode pin run (195 collect, 16 absent, 3 null; skip policy). |
+| `experiment-scripts/round6_*.sh`, `round6_*.py` | The Round-6 drivers and the two import hooks. **Evidence only** — they live under `docs/`, are not under `tests/`, and are not collected by `testpaths = ["tests"]`. They reference the throwaway layout `/tmp/fresh06-round6/` (used here as `/tmp/f79/r6`). |
+
+Correction recorded in the report (§15): the Round-5 children-only import recorder classified the parent by "is pytest in
+`sys.modules`?", which is true in any child that loads a test module before importing `arion`; its `10 failed, 368 passed` result
+therefore under-reported. The Round-6 hooks use an `argv[0]` discriminator and log every application per test.
+
 ## Not present by design
 
 No probe/test files were added to `tests/`: the Issue #77 assignment permits uniquely owned probes "where approved", and no approval has

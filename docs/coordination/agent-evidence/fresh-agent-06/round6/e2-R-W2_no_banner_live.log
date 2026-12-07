@@ -1,0 +1,10 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+tests/test_cli_scheduler_watch.py:127: in test_watch_follow_is_read_only
+    assert "watching scheduler events" in banner, (
+E   AssertionError: watch child never announced startup; got '2026-12-07T08:29:01.025239+00:00  scheduler.registered     who=sched_72de14e48383   goal=-            work=-           \n'
+E   assert 'watching scheduler events' in '2026-12-07T08:29:01.025239+00:00  scheduler.registered     who=sched_72de14e48383   goal=-            work=-           \n'
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - As...
+1 failed in 0.24s

@@ -1,0 +1,6 @@
+P	W5_banner_then_ignore_sigterm	0	0
+P	W2b_fully_silent_live	0	0
+P	W6_banner_then_idle	0	0
+R	W5_banner_then_ignore_sigterm	1	1
+R	W2b_fully_silent_live	124	0
+R	W6_banner_then_idle	0	0

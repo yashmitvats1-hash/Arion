@@ -1,0 +1,9 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________________ test_escape_via_symlink_blocked ________________________
+tests/test_capabilities.py:60: in test_escape_via_symlink_blocked
+    with pytest.raises(CapabilityError):
+E   Failed: DID NOT RAISE CapabilityError
+=========================== short test summary info ============================
+FAILED tests/test_capabilities.py::test_escape_via_symlink_blocked - Failed: ...
+1 failed in 0.05s

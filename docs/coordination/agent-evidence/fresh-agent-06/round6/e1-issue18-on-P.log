@@ -1,0 +1,28 @@
+............s...........                                                 [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]
+PASSED tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]
+PASSED tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]
+PASSED tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+23 passed, 1 skipped in 1.50s

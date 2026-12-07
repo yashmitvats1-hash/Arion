@@ -1,0 +1,78 @@
+=== Part A: symlink gate ===
+A1-P-gate-healthy	GREEN	0	0.32	1 skipped in 0.03s	SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+A2-R-gate-healthy	GREEN	0	0.36	1 passed in 0.04s	-
+A3-P-gate-capability-mutant	GREEN	0	0.32	1 skipped in 0.03s	SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+A4-R-gate-capability-mutant	RED	1	0.41	1 failed in 0.05s	Failed: DID NOT RAISE CapabilityError
+A5-R-gate-fresh-link-inside	GREEN	0	0.34	1 passed in 0.04s	-
+A6-P-prototype-healthy	GREEN	0	0.33	1 passed in 0.03s	-
+A7-P-prototype-capability-mutant	RED	1	0.31	1 failed in 0.04s	Failed: DID NOT RAISE CapabilityError
+A6-R-prototype-healthy	GREEN	0	0.34	1 passed in 0.03s	-
+A7-R-prototype-capability-mutant	RED	1	0.35	1 failed in 0.05s	Failed: DID NOT RAISE CapabilityError
+
+=== Part B: the UNFIXED_GATES lane with a newly registered gate ===
+B1-P-registered-broken-probe	GREEN	0	0.65	1 xfailed in 0.35s	-
+B2-R-registered-broken-probe	RED	1	0.58	1 failed in 0.30s	RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (mo
+B3-P-registered-not-reproduced	RED	1	0.41	1 failed in 0.13s	-
+B4-R-registered-not-reproduced	GREEN	0	0.45	1 passed in 0.13s	-
+B5-P-registered-skip-probe	GREEN	0	0.34	1 skipped in 0.04s	SKIPPED [1] tests/test_issue18_audit_regressions.py:97: fresh-06: synthetic skip
+B6-R-registered-skip-probe	GREEN	0	0.31	1 skipped in 0.04s	SKIPPED [1] tests/test_issue18_audit_regressions.py:99: fresh-06: synthetic skip
+B7-R-registered-broken-imperative-xfail	GREEN	0	0.37	1 xfailed in 0.06s	-
+
+=== Part C: the F10 'cannot import' control in M-CLEAN and M-CI ===
+M-CI(R) arion -> /tmp/f79/r6/R/arion/__init__.py
+C1-P-f10-file-M-CLEAN	GREEN	0	1.98	7 passed in 1.68s	-
+C2-P-f10-file-M-CI	RED	1	2.44	1 failed, 6 passed in 2.14s	assert 'reproduced' not in '{"after_cra... "failed"}\n'
+C3-R-f10-file-M-CLEAN	GREEN	0	1.94	7 passed in 1.67s	-
+C4-R-f10-file-M-CI	RED	1	2.18	1 failed, 6 passed in 1.92s	assert 'reproduced' not in '{"after_cra... "failed"}\n'
+C5-P-prototype-M-CLEAN	GREEN	0	0.37	1 passed in 0.10s	-
+C6-P-prototype-M-CI	GREEN	0	0.38	1 passed in 0.11s	-
+C7-P-f10-file-plus-prototype-M-CI	GREEN	0	2.23	8 passed in 1.95s	-
+C8-P-prototype-verdict-mutant-M-CLEAN	RED	1	0.36	1 failed in 0.10s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C9-P-prototype-verdict-mutant-M-CI	RED	1	0.37	1 failed in 0.11s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C5-R-prototype-M-CLEAN	GREEN	0	0.37	1 passed in 0.09s	-
+C6-R-prototype-M-CI	GREEN	0	0.37	1 passed in 0.10s	-
+C7-R-f10-file-plus-prototype-M-CI	GREEN	0	2.31	8 passed in 2.03s	-
+C8-R-prototype-verdict-mutant-M-CLEAN	RED	1	0.40	1 failed in 0.10s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C9-R-prototype-verdict-mutant-M-CI	RED	1	0.39	1 failed in 0.12s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+
+=== Part D: the R gate's own link is decorative ===
+D1-R-gate-own-link-points-inside	GREEN	0	0.34	1 passed in 0.05s	-
+D2-R-gate-no-symlink-anywhere	GREEN	0	0.30	1 passed in 0.03s	-
+D3-R-gate-no-outside-link-at-all	GREEN	0	0.33	1 passed in 0.04s	-
+
+=== all rows ===
+case	verdict	exit	seconds	final_line	first_message
+A1-P-gate-healthy	GREEN	0	0.32	1 skipped in 0.03s	SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+A2-R-gate-healthy	GREEN	0	0.36	1 passed in 0.04s	-
+A3-P-gate-capability-mutant	GREEN	0	0.32	1 skipped in 0.03s	SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+A4-R-gate-capability-mutant	RED	1	0.41	1 failed in 0.05s	Failed: DID NOT RAISE CapabilityError
+A5-R-gate-fresh-link-inside	GREEN	0	0.34	1 passed in 0.04s	-
+A6-P-prototype-healthy	GREEN	0	0.33	1 passed in 0.03s	-
+A7-P-prototype-capability-mutant	RED	1	0.31	1 failed in 0.04s	Failed: DID NOT RAISE CapabilityError
+A6-R-prototype-healthy	GREEN	0	0.34	1 passed in 0.03s	-
+A7-R-prototype-capability-mutant	RED	1	0.35	1 failed in 0.05s	Failed: DID NOT RAISE CapabilityError
+B1-P-registered-broken-probe	GREEN	0	0.65	1 xfailed in 0.35s	-
+B2-R-registered-broken-probe	RED	1	0.58	1 failed in 0.30s	RuntimeError: crash child did not attest its import (import/setup failure): {"child_returncode": 1, "child_stdout": "", "child_stderr": "Traceback (mo
+B3-P-registered-not-reproduced	RED	1	0.41	1 failed in 0.13s	-
+B4-R-registered-not-reproduced	GREEN	0	0.45	1 passed in 0.13s	-
+B5-P-registered-skip-probe	GREEN	0	0.34	1 skipped in 0.04s	SKIPPED [1] tests/test_issue18_audit_regressions.py:97: fresh-06: synthetic skip
+B6-R-registered-skip-probe	GREEN	0	0.31	1 skipped in 0.04s	SKIPPED [1] tests/test_issue18_audit_regressions.py:99: fresh-06: synthetic skip
+B7-R-registered-broken-imperative-xfail	GREEN	0	0.37	1 xfailed in 0.06s	-
+C1-P-f10-file-M-CLEAN	GREEN	0	1.98	7 passed in 1.68s	-
+C2-P-f10-file-M-CI	RED	1	2.44	1 failed, 6 passed in 2.14s	assert 'reproduced' not in '{"after_cra... "failed"}\n'
+C3-R-f10-file-M-CLEAN	GREEN	0	1.94	7 passed in 1.67s	-
+C4-R-f10-file-M-CI	RED	1	2.18	1 failed, 6 passed in 1.92s	assert 'reproduced' not in '{"after_cra... "failed"}\n'
+C5-P-prototype-M-CLEAN	GREEN	0	0.37	1 passed in 0.10s	-
+C6-P-prototype-M-CI	GREEN	0	0.38	1 passed in 0.11s	-
+C7-P-f10-file-plus-prototype-M-CI	GREEN	0	2.23	8 passed in 1.95s	-
+C8-P-prototype-verdict-mutant-M-CLEAN	RED	1	0.36	1 failed in 0.10s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C9-P-prototype-verdict-mutant-M-CI	RED	1	0.37	1 failed in 0.11s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C5-R-prototype-M-CLEAN	GREEN	0	0.37	1 passed in 0.09s	-
+C6-R-prototype-M-CI	GREEN	0	0.37	1 passed in 0.10s	-
+C7-R-f10-file-plus-prototype-M-CI	GREEN	0	2.31	8 passed in 2.03s	-
+C8-R-prototype-verdict-mutant-M-CLEAN	RED	1	0.40	1 failed in 0.10s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+C9-R-prototype-verdict-mutant-M-CI	RED	1	0.39	1 failed in 0.12s	AssertionError: {"case": "crash_append_duplicate", "reproduced": false}
+D1-R-gate-own-link-points-inside	GREEN	0	0.34	1 passed in 0.05s	-
+D2-R-gate-no-symlink-anywhere	GREEN	0	0.30	1 passed in 0.03s	-
+D3-R-gate-no-outside-link-at-all	GREEN	0	0.33	1 passed in 0.04s	-
+E4_DONE

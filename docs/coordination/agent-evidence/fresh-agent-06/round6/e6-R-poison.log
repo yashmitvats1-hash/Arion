@@ -1,0 +1,1286 @@
+FFFFFFFFFFFFFFF..FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 77%]
+FFFFFFFFFFFFFFFFFFFFF                                                    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nim...>.returncode
+/tmp/f79/r6/R/tests/test_belief_invariant.py:474: AssertionError: Traceback (most recent call last):
+E   AssertionError: crash harness did not crash: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py", line 101, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import importlib.util, sys\nfrom pathlib import Path...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py:1427: AssertionError: crash harness did not crash: Traceback (most recent call last):
+E   AssertionError: crash harness did not crash: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py", line 101, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import importlib.util, sys\nfrom pathlib import Path...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py:952: AssertionError: crash harness did not crash: Traceback (most recent call last):
+E   AssertionError: crash harness did not crash: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py", line 101, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import importlib.util, sys\nfrom pathlib import Path...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py:1016: AssertionError: crash harness did not crash: Traceback (most recent call last):
+E   AssertionError: crash harness did not crash: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py", line 101, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import importlib.util, sys\nfrom pathlib import Path...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_canonical_outcome_contract.py:1471: AssertionError: crash harness did not crash: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_capacity_planning_cross_process.py:64: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_capacity_planning_cross_process.py:64: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_capacity_planning_cross_process.py:64: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:67: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:67: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'claim-...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:53: AssertionError: worker failed:  Traceback (most recent call last):
+E   IndexError: list index out of range
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:157: IndexError: list index out of range
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:67: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_ceiling_cross_process.py:67: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: watch child never announced startup; got ''
+    assert 'watching scheduler events' in ''
+/tmp/f79/r6/R/tests/test_cli_scheduler_watch.py:127: AssertionError: watch child never announced startup; got ''
+E   AssertionError: hard exit: child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_journal_row_survives_a_ha0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: hard exit: child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'record_before': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w0_crash_before_the_journ0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'record_before': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'cap_before': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w1_w2_w3_crash_around_the0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'cap_before': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'cap_after': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w1_w2_w3_crash_around_the1/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'cap_after': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'settle1_before': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w4_crash_after_the_capabi0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'settle1_before': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'settle1_before_lockable': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w5_lockable_durable_outco0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'settle1_before_lockable': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'settle2_before': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w5_non_lockable_crash_bef0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'settle2_before': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'settle1_after': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w6_settled_before_the_dur0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'settle1_after': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: mode 'settle2_after': child did not attest its import (import/setup failure): rc=1
+      Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert False
+     +  where False = exists()
+     +    where exists = PosixPath('/tmp/pytest-of-user/pytest-154/test_w9_after_everything_is_du0/child-import.txt').exists
+/tmp/f79/r6/R/tests/test_f10_crash_recovery_verification.py:397: AssertionError: mode 'settle2_after': child did not attest its import (import/setup failure): rc=1
+E   AssertionError: crash harness did not crash: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_false_success_end_to_end.py", line 80, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import importlib.util, sys\nfrom pathlib import Path...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_false_success_end_to_end.py:831: AssertionError: crash harness did not crash: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 'DONE-EXC' in 'Traceback (most recent call last):\n  File "<string>", line 5, in <module>\n  File "/tmp/f79/r6/hooks/poison/sitecust...arion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n'
+/tmp/f79/r6/R/tests/test_git_meta_robustness.py:150: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 'DONE' in 'Traceback (most recent call last):\n  File "<string>", line 5, in <module>\n  File "/tmp/f79/r6/hooks/poison/sitecust...arion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n'
+/tmp/f79/r6/R/tests/test_git_meta_robustness.py:122: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 'DONE' in 'Traceback (most recent call last):\n  File "<string>", line 5, in <module>\n  File "/tmp/f79/r6/hooks/poison/sitecust...arion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n'
+/tmp/f79/r6/R/tests/test_git_meta_robustness.py:101: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 'DONE' in 'Traceback (most recent call last):\n  File "<string>", line 5, in <module>\n  File "/tmp/f79/r6/hooks/poison/sitecust...arion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n'
+/tmp/f79/r6/R/tests/test_git_meta_robustness.py:101: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 'DONE' in 'Traceback (most recent call last):\n  File "<string>", line 5, in <module>\n  File "/tmp/f79/r6/hooks/poison/sitecust...arion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n'
+/tmp/f79/r6/R/tests/test_git_meta_robustness.py:101: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nim...>.returncode
+/tmp/f79/r6/R/tests/test_goal_transition_invariant.py:752: AssertionError: Traceback (most recent call last):
+E   AssertionError: helper failed: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_learning_restart.py:104: AssertionError: helper failed: Traceback (most recent call last):
+E   AssertionError: helper failed: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_learning_restart.py:104: AssertionError: helper failed: Traceback (most recent call last):
+E   AssertionError: helper failed: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_learning_restart.py:104: AssertionError: helper failed: Traceback (most recent call last):
+E   AssertionError: helper failed: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_learning_restart.py:104: AssertionError: helper failed: Traceback (most recent call last):
+E   AssertionError: helper failed: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_learning_restart.py:104: AssertionError: helper failed: Traceback (most recent call last):
+E   AssertionError: assert '' == 'HOLDING'
+      
+      - HOLDING
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_lock_demo_worker.py", line 38, in <module>
+    from arion.capabilities.filesystem import FilesystemReadCapability
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/tmp/f79/r6/R/tests/test_lock_fairness_subprocess.py:141: AssertionError: assert '' == 'HOLDING'
+E   AssertionError: assert '' == 'HOLDING'
+      
+      - HOLDING
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_lock_demo_worker.py", line 38, in <module>
+    from arion.capabilities.filesystem import FilesystemReadCapability
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/tmp/f79/r6/R/tests/test_lock_fairness_subprocess.py:85: AssertionError: assert '' == 'HOLDING'
+E   AssertionError: assert '' == 'HOLDING'
+      
+      - HOLDING
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_lock_demo_worker.py", line 38, in <module>
+    from arion.capabilities.filesystem import FilesystemReadCapability
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/tmp/f79/r6/R/tests/test_lock_waiting_subprocess.py:46: AssertionError: assert '' == 'HOLDING'
+E   AssertionError: assert '' == 'HOLDING'
+      
+      - HOLDING
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_lock_demo_worker.py", line 38, in <module>
+    from arion.capabilities.filesystem import FilesystemReadCapability
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/tmp/f79/r6/R/tests/test_lock_waiting_subprocess.py:75: AssertionError: assert '' == 'HOLDING'
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'claim-...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_multi_process_scheduler.py:54: AssertionError: worker failed:  Traceback (most recent call last):
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+    from arion.state.locks import canonical_resource
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/usr/lib/python3.11/json/decoder.py:355: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+    from arion.state.locks import canonical_resource
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/usr/lib/python3.11/json/decoder.py:355: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'claim-...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_multi_process_scheduler.py:54: AssertionError: worker failed:  Traceback (most recent call last):
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'race-c...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_multi_process_scheduler.py:54: AssertionError: worker failed:  Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_mutation_crash_integrity.py", line 35, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_mutation_crash_integrity.py:320: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_mutation_crash_integrity.py", line 35, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 87
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_mutation_crash_integrity.py:422: AssertionError: Traceback (most recent call last):
+E   AssertionError: assert (1 == 0)
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nim...>.returncode
+/tmp/f79/r6/R/tests/test_plan_hardening.py:215: AssertionError: assert (1 == 0)
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sys\nsys.path.insert(0, \'/tmp/f79/r6...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_plan_hardening.py:195: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nim...>.returncode
+/tmp/f79/r6/R/tests/test_plan_invariant.py:171: AssertionError: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, os, sqlite3, sys\nsys.path.insert(0, ...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_prune_restart.py:208: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   IndexError: list index out of range
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:233: IndexError: list index out of range
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'race-c...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:57: AssertionError: worker failed:  Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:69: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:69: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'claim-...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:57: AssertionError: worker failed:  Traceback (most recent call last):
+E   AssertionError: worker failed: Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = <Popen: returncode: 1 args: ['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r...>.returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:69: AssertionError: worker failed: Traceback (most recent call last):
+E   AssertionError: worker failed:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'race-c...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_reservation_cross_process.py:57: AssertionError: worker failed:  Traceback (most recent call last):
+E   assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--json...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_reservation_observability.py:155: assert 1 == 0
+E   IndexError: list index out of range
+/tmp/f79/r6/R/tests/test_reservation_restart.py:155: IndexError: list index out of range
+E   IndexError: list index out of range
+/tmp/f79/r6/R/tests/test_reservation_restart.py:196: IndexError: list index out of range
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round21_outcome_truth.py", line 38, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round21_outcome_truth.py:878: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round21_outcome_truth.py", line 38, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round21_outcome_truth.py:878: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round22_false_success_loop.py", line 39, in <module>
+          from arion.capabilities.registry import ActionSpec, CapabilityRegistry
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:618: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round22_false_success_loop.py", line 39, in <module>
+          from arion.capabilities.registry import ActionSpec, CapabilityRegistry
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:618: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round22_false_success_loop.py", line 39, in <module>
+          from arion.capabilities.registry import ActionSpec, CapabilityRegistry
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:618: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round22_false_success_loop.py", line 39, in <module>
+          from arion.capabilities.registry import ActionSpec, CapabilityRegistry
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:475: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round21_outcome_truth.py", line 38, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import sys\nfrom pathlib import Path\nsys.path.inser...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:716: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 5, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round21_outcome_truth.py", line 38, in <module>
+          from arion.bootstrap import build_engine
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', "import sys\nfrom pathlib import Path\nsys.path.inser...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round22_false_success_loop.py:716: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_coordination_gates.py", line 71, in <module>
+          from arion.capabilities.registry import ActionSpec
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_coordination_gates.py:462: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:515: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:515: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:515: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:515: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:925: AssertionError: Traceback (most recent call last):
+E   AssertionError: Traceback (most recent call last):
+        File "<string>", line 6, in <module>
+        File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+          return _bootstrap._gcd_import(name[level:], package, level)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+        File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+        File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+        File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+        File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+        File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+        File "/tmp/f79/r6/R/tests/test_round3_release_gates.py", line 41, in <module>
+          from arion.capabilities.filesystem import FilesystemReadCapability
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 86
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport sys\nfrom pathlib import Path\nsys.path.ins...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_round3_release_gates.py:648: AssertionError: Traceback (most recent call last):
+E   assert 0 == 1
+     +  where 0 = len([])
+/tmp/f79/r6/R/tests/test_scheduler_restart.py:335: assert 0 == 1
+E   assert 0 == 1
+     +  where 0 = len([])
+/tmp/f79/r6/R/tests/test_scheduler_restart.py:335: assert 0 == 1
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sqlite3, sys\nsys.path.insert(0, \'/t...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_strategy_outcome_crossprocess.py:125: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sqlite3, sys\nsys.path.insert(0, \'/t...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_strategy_outcome_crossprocess.py:125: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+        File "<string>", line 4, in <module>
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '-c', '\nimport json, sqlite3, sys\nsys.path.insert(0, \'/t...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_strategy_outcome_crossprocess.py:125: AssertionError: helper ('seed',) rc=1: Traceback (most recent call last):
+E   json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+    from arion.state.locks import canonical_resource
+  File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+    raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+/usr/lib/python3.11/json/decoder.py:355: json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+E   AssertionError:  Traceback (most recent call last):
+        File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+          from arion.state.locks import canonical_resource
+        File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+          raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+      ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+/tmp/f79/r6/R/tests/test_weighted_cross_process.py:55: AssertionError:  Traceback (most recent call last):
+E   assert (0, 6) == (6, 6)
+      
+      At index 0 diff: 0 != 6
+      Use -v to get more diff
+/tmp/f79/r6/R/tests/test_weighted_cross_process.py:203: assert (0, 6) == (6, 6)
+E   assert (0, 0, 0) == (12, 6, 6)
+      
+      At index 0 diff: 0 != 12
+      Use -v to get more diff
+/tmp/f79/r6/R/tests/test_weighted_cross_process.py:143: assert (0, 0, 0) == (12, 6, 6)
+E   AssertionError: (0, 24)
+    assert (0, 24) == (24, 24)
+      
+      At index 0 diff: 0 != 24
+      Use -v to get more diff
+/tmp/f79/r6/R/tests/test_weighted_cross_process.py:106: AssertionError: (0, 24)
+=============================== warnings summary ===============================
+tests/test_weighted_cross_process.py::test_rapid_claimant_cannot_starve_low_weight_goal
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (worker_hot)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 189, in worker_hot
+      results["hot"] = _run_weighted(db, row.work_id)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_rapid_claimant_cannot_starve_low_weight_goal
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (worker_low)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 193, in worker_low
+      results["low"] = _run_weighted(db, row.work_id)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_three_processes_respect_2_1_1_weights
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-5 (worker)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 130, in worker
+      results[goal] = _run_weighted(db, row.work_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_three_processes_respect_2_1_1_weights
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-4 (worker)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 130, in worker
+      results[goal] = _run_weighted(db, row.work_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_three_processes_respect_2_1_1_weights
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-3 (worker)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 130, in worker
+      results[goal] = _run_weighted(db, row.work_id)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_two_processes_respect_2_to_1_weights
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-6 (worker_a)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 92, in worker_a
+      results["a"] = _run_weighted(db, row.work_id)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+tests/test_weighted_cross_process.py::test_two_processes_respect_2_to_1_weights
+  /tmp/f79/r6/venv_diag/lib/python3.11/site-packages/_pytest/threadexception.py:54: PytestUnhandledThreadExceptionWarning: Exception in thread Thread-7 (worker_b)
+  
+  Traceback (most recent call last):
+    File "/usr/lib/python3.11/threading.py", line 1038, in _bootstrap_inner
+      self.run()
+    File "/usr/lib/python3.11/threading.py", line 975, in run
+      self._target(*self._args, **self._kwargs)
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 96, in worker_b
+      results["b"] = _run_weighted(db, row.work_id)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/tmp/f79/r6/R/tests/test_weighted_cross_process.py", line 55, in _run_weighted
+      assert proc.returncode == 0, f"{proc.stdout[-600:]} {proc.stderr[-600:]}"
+  AssertionError:  Traceback (most recent call last):
+      File "/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py", line 42, in <module>
+        from arion.state.locks import canonical_resource
+      File "/tmp/f79/r6/hooks/poison/sitecustomize.py", line 45, in find_spec
+        raise ImportError("fresh-06 E6 poison: `arion` cannot be imported in this child")
+    ImportError: fresh-06 E6 poison: `arion` cannot be imported in this child
+    
+  assert 1 == 0
+   +  where 1 = CompletedProcess(args=['/tmp/f79/r6/venv_diag/bin/python', '/tmp/f79/r6/R/scripts/_scheduler_multi_worker.py', 'weight...rion` cannot be imported in this child")\nImportError: fresh-06 E6 poison: `arion` cannot be imported in this child\n').returncode
+  
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_run_reaches_the_crash_point
+PASSED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+FAILED tests/test_belief_invariant.py::test_cross_process_concurrent_persist
+FAILED tests/test_canonical_outcome_contract.py::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success
+FAILED tests/test_canonical_outcome_contract.py::test_c08_task_interrupted_before_execution_is_not_run_and_not_success
+FAILED tests/test_canonical_outcome_contract.py::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated
+FAILED tests/test_canonical_outcome_contract.py::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated
+FAILED tests/test_capacity_planning_cross_process.py::test_dwrr_credit_changes_during_observation
+FAILED tests/test_capacity_planning_cross_process.py::test_planning_read_only_while_workers_claim
+FAILED tests/test_capacity_planning_cross_process.py::test_planning_while_multiple_schedulers_active
+FAILED tests/test_ceiling_cross_process.py::test_global_cap_and_floors_stay_authoritative
+FAILED tests/test_ceiling_cross_process.py::test_race_for_final_ceiling_slot_exactly_one_owner
+FAILED tests/test_ceiling_cross_process.py::test_restart_preserves_ceiling_and_disable_permits_immediately
+FAILED tests/test_ceiling_cross_process.py::test_stale_reclaim_frees_ceiling_slot
+FAILED tests/test_ceiling_cross_process.py::test_three_processes_cannot_exceed_ceiling
+FAILED tests/test_ceiling_cross_process.py::test_two_processes_cannot_exceed_ceiling
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - As...
+FAILED tests/test_f10_crash_recovery_verification.py::test_journal_row_survives_a_hard_process_exit
+FAILED tests/test_f10_crash_recovery_verification.py::test_w0_crash_before_the_journal_row_replays_exactly_once
+FAILED tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+FAILED tests/test_f10_crash_recovery_verification.py::test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+FAILED tests/test_f10_crash_recovery_verification.py::test_w4_crash_after_the_capability_before_the_settle_fences
+FAILED tests/test_f10_crash_recovery_verification.py::test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+FAILED tests/test_f10_crash_recovery_verification.py::test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+FAILED tests/test_f10_crash_recovery_verification.py::test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+FAILED tests/test_f10_crash_recovery_verification.py::test_w9_after_everything_is_durable_nothing_is_in_doubt
+FAILED tests/test_false_success_end_to_end.py::test_crash_in_doubt_window_does_not_duplicate_append
+FAILED tests/test_git_meta_robustness.py::test_append_fifo_toctou_window_refused_not_blocking
+FAILED tests/test_git_meta_robustness.py::test_append_to_fifo_never_blocks - ...
+FAILED tests/test_git_meta_robustness.py::test_fifo_git_metadata_never_blocks[HEAD]
+FAILED tests/test_git_meta_robustness.py::test_fifo_git_metadata_never_blocks[logs/HEAD]
+FAILED tests/test_git_meta_robustness.py::test_fifo_git_metadata_never_blocks[packed-refs]
+FAILED tests/test_goal_transition_invariant.py::test_subprocess_pause_vs_blocked
+FAILED tests/test_learning_restart.py::test_concurrent_learning_workers_do_not_double_apply
+FAILED tests/test_learning_restart.py::test_crash_after_episode_persistence_is_recoverable
+FAILED tests/test_learning_restart.py::test_crash_before_episode_persistence_is_recovered_by_catch_up
+FAILED tests/test_learning_restart.py::test_episode_survives_process_restart
+FAILED tests/test_learning_restart.py::test_learning_recovery_leaves_scheduler_authority_untouched
+FAILED tests/test_lock_fairness_subprocess.py::test_restart_preserves_queue_position
+FAILED tests/test_lock_fairness_subprocess.py::test_three_subprocesses_fifo_order
+FAILED tests/test_lock_waiting_subprocess.py::test_two_subprocesses_contention_bounded_wait_then_success
+FAILED tests/test_lock_waiting_subprocess.py::test_two_subprocesses_timeout_no_mutation_no_recovery
+FAILED tests/test_multi_process_scheduler.py::test_claimed_row_never_run_twice
+FAILED tests/test_multi_process_scheduler.py::test_subprocess_dies_holding_mutation_lock_recovery_no_duplicate
+FAILED tests/test_multi_process_scheduler.py::test_subprocess_dies_running_stale_lease_reclaimed
+FAILED tests/test_multi_process_scheduler.py::test_subprocess_stops_heartbeating_then_reclaimed
+FAILED tests/test_multi_process_scheduler.py::test_two_processes_race_one_queued_item_exactly_one_owner
+FAILED tests/test_mutation_crash_integrity.py::test_crash_window_no_blind_replay_and_recovery_fences
+FAILED tests/test_mutation_crash_integrity.py::test_retry_safe_mutation_is_not_replayed_after_crash
+FAILED tests/test_plan_hardening.py::test_cross_process_rollback_single_version_single_event
+FAILED tests/test_plan_hardening.py::test_rollback_lost_race_replay_returns_existing
+FAILED tests/test_plan_invariant.py::test_subprocess_divergent_concurrent_claims
+FAILED tests/test_prune_restart.py::test_cognitive_prunes_survive_restart - A...
+FAILED tests/test_prune_restart.py::test_consolidation_belief_consistency_after_restart
+FAILED tests/test_prune_restart.py::test_crash_during_bounded_prune_recovers
+FAILED tests/test_prune_restart.py::test_prune_survives_restart_reopen_consistent
+FAILED tests/test_prune_restart.py::test_repeated_prune_after_recovery_idempotent
+FAILED tests/test_prune_restart.py::test_scheduler_state_byte_identical_after_restart_prune
+FAILED tests/test_reservation_cross_process.py::test_crashed_worker_does_not_permanently_consume_floor
+FAILED tests/test_reservation_cross_process.py::test_fair_share_binds_before_floor_across_processes
+FAILED tests/test_reservation_cross_process.py::test_parallel_hot_goal_cannot_consume_reserved_capacity
+FAILED tests/test_reservation_cross_process.py::test_racing_processes_both_denied_protected_slot
+FAILED tests/test_reservation_cross_process.py::test_rapid_sequential_claims_cannot_bypass_floor
+FAILED tests/test_reservation_cross_process.py::test_reservations_never_exceed_cap_across_processes
+FAILED tests/test_reservation_cross_process.py::test_two_processes_share_registry_and_reservations
+FAILED tests/test_reservation_observability.py::test_cli_watch_shows_reservation_kinds
+FAILED tests/test_reservation_restart.py::test_crashed_scheduler_cannot_permanently_consume_other_goals_floor
+FAILED tests/test_reservation_restart.py::test_mutation_lock_recovery_unchanged_by_reservations
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]
+FAILED tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]
+FAILED tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+FAILED tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]
+FAILED tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]
+FAILED tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration
+FAILED tests/test_round3_release_gates.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal
+FAILED tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_task]
+FAILED tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified[run_tasks]
+FAILED tests/test_round3_release_gates.py::test_c08_interrupted_step_that_fails_on_retry_fails_the_task
+FAILED tests/test_round3_release_gates.py::test_c08_real_crash_inside_an_undeclared_action_is_never_replayed
+FAILED tests/test_round3_release_gates.py::test_c08_run_tasks_never_replays_an_interrupted_mutation
+FAILED tests/test_scheduler_restart.py::test_subprocess_crash_before_the_attempt_reclaims_and_reruns_exactly_once
+FAILED tests/test_scheduler_restart.py::test_subprocess_crash_inside_a_mutation_is_fenced_and_never_replayed
+FAILED tests/test_strategy_outcome_crossprocess.py::test_concurrent_repair_no_authority_mutation
+FAILED tests/test_strategy_outcome_crossprocess.py::test_concurrent_repair_workers_no_duplicates_deterministic
+FAILED tests/test_strategy_outcome_crossprocess.py::test_created_at_stable_across_repeated_repair
+FAILED tests/test_telemetry_restart.py::test_subprocess_crash_claim_then_reclaim_with_event
+FAILED tests/test_weighted_cross_process.py::test_racing_claims_cannot_bypass_weights
+FAILED tests/test_weighted_cross_process.py::test_rapid_claimant_cannot_starve_low_weight_goal
+FAILED tests/test_weighted_cross_process.py::test_three_processes_respect_2_1_1_weights
+FAILED tests/test_weighted_cross_process.py::test_two_processes_respect_2_to_1_weights
+91 failed, 2 passed, 7 warnings in 12.94s

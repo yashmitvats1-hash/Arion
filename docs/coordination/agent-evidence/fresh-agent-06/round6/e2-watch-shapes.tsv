@@ -1,0 +1,17 @@
+tree	shape	exit	verdict	seconds	final_line	first_message	stack_at_bound
+P	W0_healthy	0	GREEN	2.40	1 passed in 2.11s	-	-
+P	W1_cannot_start	0	GREEN	2.36	1 passed in 2.09s	-	-
+P	W2_no_banner_live	0	GREEN	2.36	1 passed in 2.10s	-	-
+P	W3_banner_then_exit0	0	GREEN	2.35	1 passed in 2.09s	-	-
+P	W4_banner_then_exit1	0	GREEN	2.36	1 passed in 2.10s	-	-
+P	W5_banner_then_ignore_sigterm	0	GREEN	12.38	1 passed in 12.12s	-	-
+P	W6_banner_then_idle	0	GREEN	2.35	1 passed in 2.09s	-	-
+P	W7_banner_then_mutates	1	RED	2.41	1 failed in 2.13s	AssertionError: ({'events': 2, 'instances': 1, 'running': 0}, {'events': 3, 'instances': 1, 'running': 0})	-
+R	W0_healthy	0	GREEN	1.48	1 passed in 1.22s	-	-
+R	W1_cannot_start	1	RED	0.49	1 failed in 0.23s	AssertionError: watch child never announced startup; got ''	-
+R	W2_no_banner_live	1	RED	0.50	1 failed in 0.24s	AssertionError: watch child never announced startup; got '2026-12-07T08:29:01.025239+00:00  scheduler.registered     who=sched_72de14e48383   goal=-            work=-    	-
+R	W3_banner_then_exit0	1	RED	1.48	1 failed in 1.23s	AssertionError: watch child died during --follow rc=0	-
+R	W4_banner_then_exit1	1	RED	1.50	1 failed in 1.24s	AssertionError: watch child died during --follow rc=1	-
+R	W5_banner_then_ignore_sigterm	1	RED	11.57	1 failed in 11.30s	subprocess.TimeoutExpired: Command '['/tmp/f79/r6/venv/bin/python', '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--follow', '--db', '/tmp/pytest-of-user/pytest-25	-
+R	W6_banner_then_idle	0	GREEN	1.57	1 passed in 1.24s	-	-
+R	W7_banner_then_mutates	1	RED	1.51	1 failed in 1.24s	AssertionError: ({'events': 2, 'instances': 1, 'running': 0}, {'events': 3, 'instances': 1, 'running': 0})	-
