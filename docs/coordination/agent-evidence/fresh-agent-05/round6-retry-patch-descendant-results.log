@@ -1,0 +1,134 @@
+============================= test session starts ==============================
+collecting ... collected 15 items
+
+../fresh05-tests/test_durability.py::test_w_dur_01_write_staging_fsync_before_publish FAILED [  6%]
+../fresh05-tests/test_durability.py::test_w_dur_01_positive_control_detection_mechanism PASSED [ 13%]
+../fresh05-tests/test_durability.py::test_w_dur_02_write_parent_dir_fsync_after_publish FAILED [ 20%]
+../fresh05-tests/test_durability.py::test_a_dur_01_append_fsync_after_write FAILED [ 26%]
+../fresh05-tests/test_durability.py::test_p_dur_01_write_content_complete_not_torn PASSED [ 33%]
+../fresh05-tests/test_durability.py::test_p_dur_01_append_preserves_prior_content PASSED [ 40%]
+../fresh05-tests/test_durability.py::test_p_dur_02_no_directory_fsync_detected PASSED [ 46%]
+../fresh05-tests/test_durability.py::test_w_dur_03_power_loss_mid_write PASSED [ 53%]
+../fresh05-tests/test_durability.py::test_a_dur_02_torn_append_possible PASSED [ 60%]
+../fresh05-tests/test_durability.py::test_tier_boundary_summary PASSED   [ 66%]
+../fresh05-tests/test_guarantees.py::test_write_target_atomic_crash_mid_staging PASSED [ 73%]
+../fresh05-tests/test_guarantees.py::test_write_target_atomic_no_overwrite_crash_mid_staging PASSED [ 80%]
+../fresh05-tests/test_guarantees.py::test_append_torn_on_crash_mid_write_all PASSED [ 86%]
+../fresh05-tests/test_guarantees.py::test_append_per_write_position_atomic PASSED [ 93%]
+../fresh05-tests/test_guarantees.py::test_guarantee_definitions_summary PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_w_dur_01_write_staging_fsync_before_publish _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_w_dur_01_write_staging_fs0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff4322df190>
+
+    def test_w_dur_01_write_staging_fsync_before_publish(tmp_path, monkeypatch):
+        """W-DUR-01: the write capability must fsync staging content before
+        publishing. Tier-2 (power-loss-safe) precondition.
+    
+        Expected on canonical candidate: FAIL — no fsync of staging fd.
+        """
+        recorder = FsyncRecorder()
+        monkeypatch.setattr(os, "fsync", recorder)
+    
+        sandbox = _sandbox(tmp_path)
+        cap = FilesystemWriteCapability(sandbox)
+        result = cap.execute("write", {
+            "path": "report.txt",
+            "content": "PAYLOAD",
+            "overwrite": False,
+        })
+        assert result["written"] is True
+    
+        # The staging fd must have been fsync'd before publish.
+>       assert len(recorder.calls) >= 1, (
+            "W-DUR-01 FAIL: no os.fsync call on any fd during write. "
+            "Tier 2 (power-loss-safe) not satisfied — staging content is not "
+            "durably synced before publish."
+        )
+E       AssertionError: W-DUR-01 FAIL: no os.fsync call on any fd during write. Tier 2 (power-loss-safe) not satisfied — staging content is not durably synced before publish.
+E       assert 0 >= 1
+E        +  where 0 = len([])
+E        +    where [] = <test_durability.FsyncRecorder object at 0x7ff4322df010>.calls
+
+../fresh05-tests/test_durability.py:72: AssertionError
+______________ test_w_dur_02_write_parent_dir_fsync_after_publish ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_w_dur_02_write_parent_dir0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff4322bbd90>
+
+    def test_w_dur_02_write_parent_dir_fsync_after_publish(tmp_path, monkeypatch):
+        """W-DUR-02: the write capability must fsync the parent directory after
+        publishing (to make the name→inode mapping durable). Tier-2 precondition.
+    
+        Expected on canonical candidate: FAIL — no directory fsync.
+        """
+        recorder = FsyncRecorder()
+        monkeypatch.setattr(os, "fsync", recorder)
+    
+        sandbox = _sandbox(tmp_path)
+        cap = FilesystemWriteCapability(sandbox)
+        cap.execute("write", {
+            "path": "sub/report.txt",
+            "content": "PAYLOAD",
+            "overwrite": False,
+        })
+        assert (sandbox / "sub" / "report.txt").exists()
+    
+        # After publish, at least one fsync must target the parent directory fd.
+        # We cannot easily distinguish dir vs file fsync from the fd alone,
+        # but the capability must call fsync AT ALL after publish.
+>       assert len(recorder.calls) >= 1, (
+            "W-DUR-02 FAIL: no os.fsync call after publish. "
+            "Tier 2 (power-loss-safe) not satisfied — directory entry is not "
+            "durably synced after the name swap."
+        )
+E       AssertionError: W-DUR-02 FAIL: no os.fsync call after publish. Tier 2 (power-loss-safe) not satisfied — directory entry is not durably synced after the name swap.
+E       assert 0 >= 1
+E        +  where 0 = len([])
+E        +    where [] = <test_durability.FsyncRecorder object at 0x7ff4322bacd0>.calls
+
+../fresh05-tests/test_durability.py:119: AssertionError
+____________________ test_a_dur_01_append_fsync_after_write ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-4/test_a_dur_01_append_fsync_aft0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff4322fec90>
+
+    def test_a_dur_01_append_fsync_after_write(tmp_path, monkeypatch):
+        """A-DUR-01: the append capability must fsync the file after appending.
+        Tier-2 precondition.
+    
+        Expected on canonical candidate: FAIL — no fsync of append fd.
+        """
+        recorder = FsyncRecorder()
+        monkeypatch.setattr(os, "fsync", recorder)
+    
+        sandbox = _sandbox(tmp_path)
+        target = sandbox / "notes.txt"
+        target.write_text("ORIGINAL", encoding="utf-8")
+    
+        cap = FilesystemAppendCapability(sandbox)
+        result = cap.execute("append", {
+            "path": "notes.txt",
+            "content": " WORLD",
+            "create": False,
+        })
+        assert result["appended"] is True
+    
+>       assert len(recorder.calls) >= 1, (
+            "A-DUR-01 FAIL: no os.fsync call on the append fd. "
+            "Tier 2 (power-loss-safe) not satisfied — appended data is not "
+            "durably synced."
+        )
+E       AssertionError: A-DUR-01 FAIL: no os.fsync call on the append fd. Tier 2 (power-loss-safe) not satisfied — appended data is not durably synced.
+E       assert 0 >= 1
+E        +  where 0 = len([])
+E        +    where [] = <test_durability.FsyncRecorder object at 0x7ff4322fecd0>.calls
+
+../fresh05-tests/test_durability.py:151: AssertionError
+=========================== short test summary info ============================
+FAILED ../fresh05-tests/test_durability.py::test_w_dur_01_write_staging_fsync_before_publish
+FAILED ../fresh05-tests/test_durability.py::test_w_dur_02_write_parent_dir_fsync_after_publish
+FAILED ../fresh05-tests/test_durability.py::test_a_dur_01_append_fsync_after_write
+========================= 3 failed, 12 passed in 0.21s =========================

@@ -99,4 +99,47 @@ VERDICT (corrected): canonical candidate 5c505a4:
   No fsync anywhere in write.py, append.py, or dirfs.py. Tier boundary to
   declare explicitly, not a defect introduced by the tests.
 
+ROUND 6 (Issue #79 §2 P2): retry-patch descendant verification + consolidated spec
+  Frozen baseline: 5c505a4 (unchanged, not moved)
+  Agent 6 retry patch: 958511d37117dbfac5761b2165d9e03073e31ac6
+    Changed: arion/capabilities/registry.py, arion/orchestration/engine.py,
+             tests/test_round5_retry_declaration_gates.py
+    Does NOT touch write.py/append.py/dirfs.py (byte-identical to 5c505a4)
+  PR #62 head (unverified descendant): 81c013cc6d18ae88edec17097fba107dc55cf2d2
+  Verified remediation branch: NONE (Agent 1 has not yet verified a descendant)
+
+  Fresh-05 durability+guarantee tests on 81c013c:
+    Command: pytest test_durability.py test_guarantees.py -v
+    Result: 3 failed, 12 passed (IDENTICAL to frozen baseline 5c505a4)
+    The 3 FAILs are the same Tier-2 gap negative confirmations (W-DUR-01,
+    W-DUR-02, A-DUR-01). All 12 guarantee/positive-control/boundary tests PASS.
+  Byte-identity: git diff --stat 5c505a4..81c013c -- write.py append.py dirfs.py -> empty
+  fsync absence on 81c013c: confirmed (no fsync/sync/flush in write/append/dirfs)
+
+  Baseline suite on 81c013c: 121 passed (104 original + 17 retry-gate tests), 0 failed
+  Child-import attestation on 81c013c: PASS
+
+  Consolidated specification (see report §9.3):
+    - fsync/file sync: zero fsync in write/append/dirfs; Tier 2 requires
+      fsync(staging) before publish, fsync(parent_dir) after publish (write),
+      fsync(append_fd) after append. All absent.
+    - Atomic publication: write uses os.link/os.rename via /proc/self/fd
+      (Tier 1a PASS). Append has no publication (in-place write).
+    - Directory sync: NO directory fsync (Tier 2 gap).
+    - Append guarantee: per-write position-atomic (Tier 1b PASS) ONLY;
+      whole-operation atomic NOT guaranteed (Tier 1c FAIL, torn append on
+      crash mid-write_all). O_APPEND alone does not guarantee whole-op atomicity.
+    - Platform: Linux = identity-bound publish available; macOS/Windows =
+      fail-closed (no /proc / no POSIX dir_fd). Hardlink-less filesystems
+      fail-closed by accident (os.link OSError), not explicit detection.
+    - NO power-loss safety claimed (zero fsync).
+
+VERDICT (corrected + Round 6): canonical candidate 5c505a4 and retry-patch
+descendant 81c013c:
+  - WRITE:  target-name atomic (Tier 1a/1c), NOT power-loss safe (Tier 2 FAIL)
+  - APPEND: per-write position-atomic only (Tier 1b), NOT whole-operation
+            atomic (Tier 1c FAIL), NOT power-loss safe (Tier 2 FAIL)
+  Retry patch 958511d does NOT change filesystem durability (byte-identical).
+  No power-loss safety claimed. Tier boundary to declare explicitly.
+
 No production code modified. No shared tests/CI/ADRs/branch modified.

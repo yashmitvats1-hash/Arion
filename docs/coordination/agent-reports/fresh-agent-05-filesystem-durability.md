@@ -248,12 +248,110 @@ This is consistent with ADR-041's explicit limitation: "Hard process death after
 5. **ADR-041 not modified.** This report proposes a durability tier contract but does not edit ADR-041 (per assignment constraint). Agent 5/Agent 6 should decide whether ADR-041 or a new ADR records the filesystem durability tier.
 6. **Test files location.** The Fresh-05 fault-injection tests live in `/tmp/fresh05-tests/` (scratch, outside the repo). They are **not** committed to the candidate tree (no shared-test edits). A copy of the test file is preserved in the evidence directory for reproducibility.
 
-## 9. Confirmation
+## 9. Round 6 (Issue #79) — P2: durability specification and retry-patch descendant verification
+
+**Assignment:** Issue #79 §2 P2 — "Distinguish process-crash from power-loss durability. Specify fsync/file sync, atomic publication/rename, directory sync, append guarantees and platform limitations. Do not claim power-loss safety without evidence." Coordinate with Agent 5 (durability specification) and Agent 23 (crash/restart).
+
+### 9.1 Remediation descendant status (Issue #79 §0/§4)
+
+- **Frozen baseline:** `candidate/reliability-2026-12-05` @ `5c505a413de867d485a53ad8d66da5bd097cb9c2` (tree `5410763b`) — **unchanged, not moved**.
+- **Agent 6 retry patch:** commit `958511d37117dbfac5761b2165d9e03073e31ac6` ("a mutation is repeated only on an explicit retry_safe + idempotent declaration"). Changed files: `arion/capabilities/registry.py`, `arion/orchestration/engine.py`, `tests/test_round5_retry_declaration_gates.py`. **Does NOT touch `write.py`, `append.py`, or `dirfs.py`.**
+- **PR #62 head (unverified descendant):** `81c013cc6d18ae88edec17097fba107dc55cf2d2` (report commit on top of `958511d`). CI status: `pending`, **0 commit checks**. **Not yet Agent-1-verified as a canonical remediation descendant** (Issue #79 §0: Agent 1 must verify parent chain, merge base, source tree and exact changed paths).
+- **No verified remediation branch exists** (checked `gh api .../branches` for `remed|remediation|round.?6` — no match). Per Issue #79 §4 Phase B, Fresh-05 P2 work remains against the **frozen baseline**, with interim verification on the retry-patch descendant `81c013c` labeled as **interim/non-canonical**.
+
+### 9.2 Retry-patch descendant durability verification (`81c013c`)
+
+**Command:**
+```
+cd /tmp/arion-canonical && PYTHONPATH=/tmp/arion-canonical \
+  /tmp/arion-venv/bin/python -m pytest /tmp/fresh05-tests/test_durability.py \
+  /tmp/fresh05-tests/test_guarantees.py -v --no-header -p no:cacheprovider
+```
+**Runtime:** Python 3.11.2, pytest 9.2.0, Linux sandbox. Worktree at `81c013c` (detached).
+**Result:** **3 failed, 12 passed, 0 skipped, 0 xfailed** in 0.21s. Exit code 1 (pytest returns 1 due to the 3 expected FAILs).
+
+**Identical to frozen baseline `5c505a4`** (3 failed, 12 passed). The 3 FAILs are the same Tier-2 gap negative confirmations (W-DUR-01, W-DUR-02, A-DUR-01). All 12 guarantee/positive-control/boundary tests PASS identically.
+
+**Byte-identity confirmation:** `git diff --stat 5c505a4..81c013c -- arion/capabilities/write.py arion/capabilities/append.py arion/capabilities/dirfs.py` → **empty** (no changes). `grep` for `fsync|os.sync|fdatasync|flush` in the three files on `81c013c` → **no matches** (identical to frozen baseline).
+
+**Baseline suite on `81c013c`:** 121 passed (104 original write/append/dirfs/durability + 17 new `test_round5_retry_declaration_gates.py` from the retry patch), 0 failed, 0 skipped, 0 xfailed in 6.40s. Exit code 0.
+
+**Child-import attestation:** PASS — subprocess imported `/tmp/arion-canonical/arion/__init__.py` (the `81c013c` tree), read the marker file. Not the repo checkout.
+
+**Conclusion:** Agent 6's retry patch does **not** change filesystem write/append durability. All Fresh-05 verdicts from §7 hold identically on the retry-patch descendant.
+
+### 9.3 Consolidated durability specification (Issue #79 §2 P2)
+
+**Process-crash vs power-loss distinction:**
+
+| Dimension | Process-crash safe | Power-loss safe |
+|---|---|---|
+| Definition | Data and names are consistent after the Arion process dies (SIGKILL, exception, OOM) | Data and names survive a host power loss / OS crash |
+| Achieved by | Atomic name operations (`os.link`/`os.rename`), `O_APPEND` positioning, in-process crash handling | `fsync` of file content + directory entries before declaring success |
+| Current candidate | **Partial** (see per-operation table below) | **No** (zero fsync in write/append/dirfs) |
+
+**fsync / file sync specification:**
+
+The candidate's `filesystem.write`, `filesystem.append`, and `dirfs` contain **zero** `fsync`, `os.sync`, `fdatasync`, or `flush` calls. For power-loss safety (Tier 2), the following fsync calls are required but **absent**:
+
+1. **Write — staging content fsync before publish:** `os.fsync(staging_fd)` after `dirfs.write_all` and before `publish_no_overwrite`/`publish_replace`. Currently absent → W-DUR-01 FAIL.
+2. **Write — parent directory fsync after publish:** `os.fsync(parent_fd)` after the atomic name swap. Currently absent → W-DUR-02 FAIL.
+3. **Append — file fsync after write:** `os.fsync(append_fd)` after `dirfs.write_all` and before `os.close(fd)`. Currently absent → A-DUR-01 FAIL.
+
+The only fsync in the candidate's `arion/` tree is SQLite `synchronous=FULL` in `arion/state/store.py` (Agent 5's lane), which makes the **mutation-intent journal** power-loss durable but does **not** make the **filesystem side effect** durable.
+
+**Atomic publication / rename specification:**
+
+| Operation | Publication mechanism | Atomicity |
+|---|---|---|
+| Write (`overwrite=false`) | `os.link(staging → leaf)` through held parent descriptor (`/proc/self/fd` identity-bound) | Name is atomic: concurrent creator wins (`EEXIST`), staging never clobbers. Target = old or absent, never partial. **Tier 1a PASS** |
+| Write (`overwrite=true`) | Trash rename + `os.link(staging → leaf)` via `/proc/self/fd`; NO-REPLACE rollback on failure | Name is atomic: leaf = old or new, never a mix. Brief window where leaf is absent (rolled back NO-REPLACE on conflict). **Tier 1a PASS** |
+| Append | No publication — writes **directly** to target via `O_APPEND` | **No name swap** — in-place write. Per-write position-atomic only. **Tier 1b PASS, Tier 1c FAIL** |
+
+**Directory sync specification:**
+
+After any name-changing operation (`os.link`, `os.rename` in write publish; `os.rename` in staging cleanup/rollback), the **parent directory inode** must be `fsync`'d for the name→inode mapping to survive power loss. The candidate does **not** fsync any directory. This is a Tier-2 gap (W-DUR-02, P-DUR-02). Without directory sync, a power loss after `os.rename` may lose the name mapping even if the file data was flushed.
+
+**Append guarantee specification (corrected):**
+
+- **Per-write position-atomic (Tier 1b):** `O_APPEND` makes each `os.write` call position-atomic at end-of-file. Verified: APPEND-ATOM-02 PASS.
+- **Whole-operation atomic (Tier 1c): NOT guaranteed.** `dirfs.write_all` is a multi-call loop writing directly to the target. A crash mid-loop leaves a **torn append** (prior content + partial appended buffer). Verified: APPEND-ATOM-01 PASS (torn confirmed deterministically).
+- **Power-loss safe (Tier 2): NOT guaranteed.** No `os.fsync(fd)` after append. A-DUR-01 FAIL.
+- **`O_APPEND` alone does not guarantee whole-operation atomicity.** The actual append guarantee is **per-write position-atomicity only**.
+
+**Platform limitations:**
+
+| Platform | `O_NOFOLLOW`/`O_DIRECTORY`/`dir_fd` | Identity-bound publish (`/proc/self/fd`) | fsync available | Fail-closed |
+|---|---|---|---|---|
+| Linux | Yes | Yes | Yes (`os.fsync`) | Candidate fails closed if identity-bound publish unavailable (`require_identity_bound_publish()`) |
+| macOS | Partial (`O_NOFOLLOW` yes, `dir_fd` partial) | No `/proc` | Yes (`fsync`) | `require_identity_bound_publish()` **fails closed** (no name-based fallback) |
+| Windows | No POSIX `O_NOFOLLOW`/`dir_fd` | No | `FlushFileBuffers` (not `os.fsync`) | `require_secure_primitives()` **fails closed** |
+
+**Filesystems without hardlinks:** `os.link` (used by `publish_no_overwrite` and `publish_replace` rollback) requires hardlink support. FAT32, some network filesystems, and some container overlays may not support hardlinks. The candidate does **not** detect this explicitly; `os.link` raises `OSError` (`EPERM`/`ENOSYS`) and the capability fails with `CapabilityError("write failed: ...")` — **fail-closed by accident**, not by explicit detection. **Specification:** if the filesystem does not support hardlinks, the capability should fail closed **before** staging (explicit detection), not after a failed `os.link`.
+
+**No power-loss safety claimed.** Per Issue #79 §2 P2: "Do not claim power-loss safety without evidence." The candidate has **zero fsync** in write/append/dirfs, so power-loss safety is **not** claimed. The mutation-intent journal (SQLite, `synchronous=FULL`) is power-loss durable for **dispatch bookkeeping** but does **not** make the filesystem side effect durable.
+
+### 9.4 Round 6 verdicts
+
+| Item | Verdict | Evidence |
+|---|---|---|
+| Frozen baseline `5c505a4` durability verdicts (from §7) | **Hold** | Re-confirmed: 3 failed, 12 passed |
+| Retry patch `958511d` touches write/append/dirfs | **No** (byte-identical) | `git diff --stat 5c505a4..81c013c -- write.py append.py dirfs.py` → empty |
+| Retry-patch descendant `81c013c` durability tests | **3 failed, 12 passed** (identical to baseline) | `round6-retry-patch-descendant-results.log` |
+| Retry-patch descendant baseline suite | **121 passed** | 104 original + 17 retry-gate tests |
+| Child-import attestation on `81c013c` | **PASS** | subprocess imported `81c013c` tree |
+| Verified remediation descendant exists | **NO** | No `remed*`/`remediation*` branch; Agent 1 has not yet verified |
+| CI on `81c013c` | **0 commit checks** | `state: pending`, `total_count: 0`; workflows 404 |
+| Power-loss safety claimed | **NO** | Zero fsync in write/append/dirfs; Tier 2 unmet |
+
+**Overall (Round 6):** Agent 6's retry patch (`958511d`) does **not** change filesystem durability. All Fresh-05 verdicts hold identically on the retry-patch descendant `81c013c`. The consolidated durability specification (§9.3) defines the exact fsync/file sync, atomic publication, directory sync, append guarantees, and platform limitations required for the P2 workstream. **No power-loss safety is claimed.** The frozen baseline remains the validation reference; no verified remediation descendant exists yet.
+
+## 10. Confirmation
 
 - **No production code changed.** `arion/**` is untouched (canonical tree read-only via detached worktree).
 - **No shared tests, conftest, CI workflows, ADRs, or another agent's branch modified.**
 - **No merge, force push, deployment, or release approval.**
-- **No unsupported claims:** local pytest results are labeled local (not CI); the 3 FAILs are explicitly identified as negative confirmations of a Tier-2 gap, not defects introduced by the tests; lineage discrepancy recorded; **append Tier-1 claim corrected** (was overclaimed as whole-operation atomic — now precisely defined as per-write position-atomic only, with deterministic torn-append evidence).
+- **No unsupported claims:** local pytest results are labeled local (not CI); the 3 FAILs are explicitly identified as negative confirmations of a Tier-2 gap, not defects introduced by the tests; lineage discrepancy recorded; **append Tier-1 claim corrected** (was overclaimed as whole-operation atomic — now precisely defined as per-write position-atomic only, with deterministic torn-append evidence); **Round 6**: retry-patch descendant `81c013c` verified as byte-identical for write/append/dirfs — no power-loss safety claimed.
 - **Files added by this report:**
   - `docs/coordination/agent-reports/fresh-agent-05-filesystem-durability.md` (this file, updated)
   - `docs/coordination/agent-evidence/fresh-agent-05/filesystem-durability-snapshot.txt` (updated)
@@ -261,3 +359,4 @@ This is consistent with ADR-041's explicit limitation: "Hard process death after
   - `docs/coordination/agent-evidence/fresh-agent-05/durability-test-results.log` (raw pytest output)
   - `docs/coordination/agent-evidence/fresh-agent-05/test_guarantees.py` (guarantee probe test file)
   - `docs/coordination/agent-evidence/fresh-agent-05/guarantee-test-results.log` (raw pytest output)
+  - `docs/coordination/agent-evidence/fresh-agent-05/round6-retry-patch-descendant-results.log` (Round 6 raw pytest output on `81c013c`)
