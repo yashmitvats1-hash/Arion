@@ -84,6 +84,7 @@ Corrections are recorded at the top of `docs/self-improvement/08-reliability-rou
 - Files changed: this report; `docs/self-improvement/repro/probe_c05.py` (meaning-based match); `docs/self-improvement/repro/run_all.sh` (repeat-10 and first-call checks); three dated correction blocks; new evidence file.
 - No production file, shared gate, `.github/**`, `pyproject.toml` or `tests/` file changed.
 - Pushed only to `arena/39a8d010-arion`, fast-forward. PR #47 open and unmerged.
+- **Publication record:** an Issue #79 comment failed with `Resource not accessible by integration` (exit 1). The summary is in PR #47's conversation (comment 7475867279). The same error occurred on Issues #32 and #61.
 
 ## Limitations
 - Probes are function-level or engine-level on `git archive` copies, one machine, one run per cell. No GitHub Actions run exists for the candidate.
