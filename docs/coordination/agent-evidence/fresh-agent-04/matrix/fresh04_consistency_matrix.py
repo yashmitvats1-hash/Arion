@@ -454,6 +454,11 @@ OUTCOME_CASES = [
     # must never demote required work (author wrote optional='false' = required).
     ("C16-malformed-optional-endtoend", READ_MISS, {"optional": "false"}, None, None,
      "norm-E4-endtoend"),
+    # Issue #79 P1 overcorrection guard: step0 OPTIONAL fails first, step1
+    # REQUIRED fails -> the task fails BECAUSE OF THE REQUIRED STEP; the optional
+    # failure must stay classified optional (never silently become required).
+    ("C17-required-fail-optional-fail", READ_MISS, {"required": True}, None, None,
+     "overcorrection-guard"),
 ]
 
 
@@ -467,6 +472,10 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
     spec0 = READ_OK
     if case_id == "C13-all-optional":  # BOTH steps optional: no required work at all
         spec0 = dict(READ_OK, decl={"optional": True})
+    elif case_id == "C17-required-fail-optional-fail":
+        # step0 = optional failure (runs first, must not block by itself);
+        # step1 = required failure (the sole legitimate blocking reason).
+        spec0 = dict(READ_MISS, decl={"optional": True})
     try:
         engine, sandbox = _engine(tmp_path, [spec0, spec1], policy, handler)
     except SurfaceAbsent as exc:
@@ -480,6 +489,8 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
             req_indices = None  # task-level verdict under Agent 3 review
         elif case_id == "C16-malformed-optional-endtoend":
             req_indices = (0, 1)  # malformed optional='false' must fail closed to required
+        elif case_id == "C17-required-fail-optional-fail":
+            req_indices = (1,)  # only step1 is required (declared required=True)
         elif optional_case:
             req_indices = (0,)
         else:
@@ -592,6 +603,35 @@ def test_f04_outcome_case(case_id, step1, decl, policy, handler, kind, tmp_path)
             if case_id == "C01-required-success":
                 checks.append(("I-control-effect-present",
                                obs["task_status"] == "completed", ""))
+        if kind == "overcorrection-guard":
+            ep = obs["episode"]
+            # The REQUIRED failure must block (nothing may wave a failed task through).
+            checks.append(
+                ("E7-required-failure-blocks",
+                 obs["task_status"] == "failed",
+                 f"task={obs['task_status']} with required step1 failed")
+            )
+            # The optional failure must stay classified OPTIONAL even on a failed
+            # task — 'treating optional failure as required failure' (issue #79
+            # P1 prohibition) must never become the fix.
+            if ep is not None:
+                checks.append(
+                    ("E7-optional-stays-optional-on-failed-task",
+                     ep["verification_required"] == [1]
+                     and ep["verification_optional"] == [0],
+                     f"episode lists required={ep['verification_required']} "
+                     f"optional={ep['verification_optional']}, contract: required=[1] optional=[0]")
+                )
+                checks.append(
+                    ("E7-optional-failure-never-promoted",
+                     0 not in set(ep["verification_passed"]),
+                     f"episode.verification={ep}")
+                )
+                checks.append(
+                    ("E7-required-failure-auditable",
+                     1 in set(ep["failures"]),
+                     f"episode.failures={ep['failures']} must record the required failure")
+                )
         if case_id == "C13-all-optional":
             checks.append(("E-no-required-fail-closed",
                            obs["task_status"] != "completed",

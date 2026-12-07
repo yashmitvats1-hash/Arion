@@ -103,3 +103,24 @@ non-canonical** (Issue #77 rule 5) and are local evidence, **not CI**.
   baseline: task row and episode agree in all probe cases.
 
 Full per-case verdicts: run the matrix (`run.sh` in this directory) → `baseline-main-77dad38-results.json`.
+
+## 4. Later increments (dated notes; sections 1–3 are the original design record)
+
+- **2026-12-06, candidate validation (Issue #77):** the block above is stale — the pin
+  `5c505a413de8…` was published and validated; 32-node matrix (sha256 `39df6167…`),
+  run label `candidate-5c505a4`: 24 PASS · 1 INCONCLUSIVE (D5) · 7 FAIL. Report:
+  `fresh-agent-04-candidate-validation-5c505a4.md` (commit `62bcd2e`).
+- **2026-12-06, Round 5 Phase A (Issue #78):** matrix v3 (34 nodes, sha256 `5e22f796…`)
+  adds I9 (episode-list contract), I10 (completion-predicate agreement),
+  C16 (end-to-end false completion via `optional="false"`) and M7 (restart-separated
+  repetition). Run label `candidate-5c505a4-r5phaseA`: 25 PASS · 9 FAIL. Spec report:
+  `fresh-agent-04-round5-phaseA-spec.md` (commit `ad36995`, AC-1..AC-6).
+- **2026-12-07, Issue #79 P1 truth-table freeze:** matrix v4 (35 nodes, sha256
+  `8f45f29dc13496ee8f463ec1ceae3995e9e430deee7a9111ff00cccab94e15a9`) adds
+  `C17-required-fail-optional-fail` (PC-3 overcorrection guard: optional failure + required
+  failure ⇒ fails for the required step, optional stays optional). Run label
+  `candidate-5c505a4-r6p1truth` on frozen `5c505a4`: 26 PASS · 9 FAIL · D5 INCONCLUSIVE.
+  Normative artifact: `fresh-agent-04-truth-table-declaration-outcome.md`
+  (Tables 1–3 + positive controls PC-1..PC-4; ratification pending Agents 3/15/21).
+  Positive controls: PC-1 valid optional failure = `C08`; PC-2 verified required success
+  = `C01`; PC-4 zero-required fail-closed decision = `C13` (its record fails as F04-C3).
