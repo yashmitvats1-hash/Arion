@@ -1,0 +1,144 @@
+{
+  "probe": "P0 all-optional SUCCEEDS",
+  "tree": "/tmp/agent21-retry",
+  "cases": {
+    "required": {
+      "step_fields": {
+        "required": true,
+        "optional": false
+      },
+      "returned_status": "completed",
+      "durable_goal_status": "completed",
+      "blockers": [],
+      "task_statuses": [
+        "completed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded"
+        ]
+      ],
+      "step_outcomes": [
+        [
+          "succeeded"
+        ]
+      ],
+      "persisted_steps": [
+        1
+      ],
+      "completed_events": [
+        "task.completed"
+      ],
+      "episodes": 1,
+      "progress_metadata_status": "completed"
+    },
+    "required_false": {
+      "step_fields": {
+        "required": false,
+        "optional": false
+      },
+      "returned_status": "completed",
+      "durable_goal_status": "completed",
+      "blockers": [],
+      "task_statuses": [
+        "completed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded"
+        ]
+      ],
+      "step_outcomes": [
+        [
+          "succeeded"
+        ]
+      ],
+      "persisted_steps": [
+        1
+      ],
+      "completed_events": [
+        "task.completed"
+      ],
+      "episodes": 1,
+      "progress_metadata_status": "completed"
+    },
+    "optional_true": {
+      "step_fields": {
+        "required": true,
+        "optional": true
+      },
+      "returned_status": "active",
+      "durable_goal_status": "active",
+      "blockers": [],
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        []
+      ],
+      "step_outcomes": [
+        []
+      ],
+      "persisted_steps": [
+        0
+      ],
+      "completed_events": [],
+      "episodes": 1,
+      "progress_metadata_status": "active"
+    },
+    "both_false": {
+      "step_fields": {
+        "required": false,
+        "optional": false
+      },
+      "returned_status": "completed",
+      "durable_goal_status": "completed",
+      "blockers": [],
+      "task_statuses": [
+        "completed"
+      ],
+      "step_statuses": [
+        [
+          "succeeded"
+        ]
+      ],
+      "step_outcomes": [
+        [
+          "succeeded"
+        ]
+      ],
+      "persisted_steps": [
+        1
+      ],
+      "completed_events": [
+        "task.completed"
+      ],
+      "episodes": 1,
+      "progress_metadata_status": "completed"
+    },
+    "conflict": {
+      "step_fields": {
+        "required": true,
+        "optional": true
+      },
+      "returned_status": "active",
+      "durable_goal_status": "active",
+      "blockers": [],
+      "task_statuses": [
+        "failed"
+      ],
+      "step_statuses": [
+        []
+      ],
+      "step_outcomes": [
+        []
+      ],
+      "persisted_steps": [
+        0
+      ],
+      "completed_events": [],
+      "episodes": 1,
+      "progress_metadata_status": "active"
+    }
+  }
+}

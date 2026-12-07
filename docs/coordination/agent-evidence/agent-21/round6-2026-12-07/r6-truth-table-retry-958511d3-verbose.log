@@ -1,0 +1,1753 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/agent21-probe
+collecting ... collected 132 items
+
+r6-outcome-truth-table.py::test_r6_the_declared_sha_matches_the_imported_tree PASSED [  0%]
+r6-outcome-truth-table.py::test_r6_the_canonical_vocabulary_this_table_is_written_in_exists PASSED [  1%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[empty] PASSED [  2%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[required_true] PASSED [  3%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[required_false] FAILED [  3%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[optional_true] PASSED [  4%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[optional_false] PASSED [  5%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_true_opt_false] PASSED [  6%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_false_opt_true] PASSED [  6%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_false_opt_false] FAILED [  7%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[conflict_req_true_opt_true] PASSED [  8%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_false] FAILED [  9%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_no] FAILED [  9%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_zero] FAILED [ 10%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_one] FAILED [ 11%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_yes] FAILED [ 12%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_true] FAILED [ 12%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_empty] PASSED [ 13%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_none] PASSED [ 14%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_int_zero] PASSED [ 15%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_int_one] FAILED [ 15%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_list] FAILED [ 16%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_dict] FAILED [ 17%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_str_true] PASSED [ 18%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_str_false] PASSED [ 18%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_int_zero] PASSED [ 19%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_int_one] PASSED [ 20%]
+r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_none] PASSED [ 21%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[empty] PASSED [ 21%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[required_true] PASSED [ 22%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[required_false] PASSED [ 23%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[optional_true] PASSED [ 24%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[optional_false] PASSED [ 25%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_true_opt_false] PASSED [ 25%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_false_opt_true] PASSED [ 26%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_false_opt_false] PASSED [ 27%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[conflict_req_true_opt_true] PASSED [ 28%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_false] PASSED [ 28%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_no] PASSED [ 29%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_zero] PASSED [ 30%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_one] PASSED [ 31%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_yes] PASSED [ 31%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_true] PASSED [ 32%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_str_empty] PASSED [ 33%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_none] PASSED [ 34%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_int_zero] PASSED [ 34%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_int_one] PASSED [ 35%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_list] PASSED [ 36%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[opt_dict] PASSED [ 37%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_str_true] PASSED [ 37%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_str_false] PASSED [ 38%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_int_zero] PASSED [ 39%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_int_one] PASSED [ 40%]
+r6-outcome-truth-table.py::test_r6_from_dict_and_round_trip_agree_with_the_constructor[req_none] PASSED [ 40%]
+r6-outcome-truth-table.py::test_r6_production_consumes_the_canonical_completion_verdict FAILED [ 41%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_success] PASSED [ 42%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_failed] PASSED [ 43%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_skipped] PASSED [ 43%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_denied] PASSED [ 44%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_unverifiable] PASSED [ 45%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_in_doubt] PASSED [ 46%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[required_not_run] PASSED [ 46%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_failed] FAILED [ 47%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_true_failed] PASSED [ 48%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_skipped] FAILED [ 49%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[all_optional_required_false_succeeded] FAILED [ 50%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[all_optional_true_succeeded] PASSED [ 50%]
+r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[conflict_required_true_optional_true_failed] PASSED [ 51%]
+r6-outcome-truth-table.py::test_r6_a_cached_success_label_can_remove_success_but_never_create_it FAILED [ 52%]
+r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[failure] FAILED [ 53%]
+r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[skip] FAILED [ 53%]
+r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[denial] FAILED [ 54%]
+r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[unverifiable] FAILED [ 55%]
+r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[scope_denial] FAILED [ 56%]
+r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[failure] FAILED [ 56%]
+r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[skip] FAILED [ 57%]
+r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[denial] FAILED [ 58%]
+r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[unverifiable] FAILED [ 59%]
+r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[scope_denial] FAILED [ 59%]
+r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[failure] FAILED [ 60%]
+r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[skip] FAILED [ 61%]
+r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[denial] FAILED [ 62%]
+r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[unverifiable] FAILED [ 62%]
+r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[scope_denial] FAILED [ 63%]
+r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[failure] PASSED [ 64%]
+r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[skip] FAILED [ 65%]
+r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[denial] PASSED [ 65%]
+r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[unverifiable] PASSED [ 66%]
+r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[scope_denial] PASSED [ 67%]
+r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[failure] FAILED [ 68%]
+r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[skip] PASSED [ 68%]
+r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[denial] FAILED [ 69%]
+r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[unverifiable] FAILED [ 70%]
+r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[scope_denial] FAILED [ 71%]
+r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[failure] PASSED [ 71%]
+r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[skip] FAILED [ 72%]
+r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[denial] FAILED [ 73%]
+r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[unverifiable] PASSED [ 74%]
+r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[scope_denial] FAILED [ 75%]
+r6-outcome-truth-table.py::test_r6_the_same_required_work_is_classified_identically_in_every_task FAILED [ 75%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_failure-required_false] FAILED [ 76%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_failure-optional_true] PASSED [ 77%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_skip-required_false] FAILED [ 78%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_skip-optional_true] PASSED [ 78%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_failure-required_false] PASSED [ 79%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_failure-optional_true] PASSED [ 80%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_skip-required_false] FAILED [ 81%]
+r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_skip-optional_true] PASSED [ 81%]
+r6-outcome-truth-table.py::test_r6_a_refused_plan_preserves_every_planned_step[required_false] PASSED [ 82%]
+r6-outcome-truth-table.py::test_r6_a_refused_plan_preserves_every_planned_step[optional_true] FAILED [ 83%]
+r6-outcome-truth-table.py::test_r6_an_all_optional_plan_whose_steps_succeed_is_never_completed[required_false] FAILED [ 84%]
+r6-outcome-truth-table.py::test_r6_an_all_optional_plan_whose_steps_succeed_is_never_completed[optional_true] PASSED [ 84%]
+r6-outcome-truth-table.py::test_r6_a_refused_all_optional_plan_is_terminal[required_false] FAILED [ 85%]
+r6-outcome-truth-table.py::test_r6_a_refused_all_optional_plan_is_terminal[optional_true] FAILED [ 86%]
+r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[failure] PASSED [ 87%]
+r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[skip] FAILED [ 87%]
+r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[denial] PASSED [ 88%]
+r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[unverifiable] PASSED [ 89%]
+r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[scope_denial] PASSED [ 90%]
+r6-outcome-truth-table.py::test_r6_control_verified_required_success_completes_the_goal PASSED [ 90%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[denial] PASSED [ 91%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[failure] PASSED [ 92%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[optional_failure] PASSED [ 93%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[optional_skip] PASSED [ 93%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[skip] PASSED [ 94%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[success] PASSED [ 95%]
+r6-outcome-truth-table.py::test_r6_control_every_planned_step_is_preserved[unverifiable] PASSED [ 96%]
+r6-outcome-truth-table.py::test_r6_control_a_legacy_record_without_flags_rehydrates_as_required PASSED [ 96%]
+r6-outcome-truth-table.py::test_r6_control_cancellation_is_terminal_and_stable PASSED [ 97%]
+r6-outcome-truth-table.py::test_r6_control_repeated_invocations_over_success_add_nothing PASSED [ 98%]
+r6-outcome-truth-table.py::test_r6_control_an_all_optional_plan_with_unsuccessful_steps_is_refused[required_false] PASSED [ 99%]
+r6-outcome-truth-table.py::test_r6_control_an_all_optional_plan_with_unsuccessful_steps_is_refused[optional_true] PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_r6_declaration_verdict_matches_the_frozen_table[required_false] _____
+
+record_id = 'required_false'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+>       assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+E       AssertionError: declaration required_false {'required': False}: outcomes.step_is_required says optional while models.task_required_steps says required. The engine consumes the models spelling (engine.py:3566-3583), so the same persisted plan means two different things depending on which predicate reads it.
+E       assert False == True
+
+r6-outcome-truth-table.py:424: AssertionError
+__ test_r6_declaration_verdict_matches_the_frozen_table[req_false_opt_false] ___
+
+record_id = 'req_false_opt_false'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+>       assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+E       AssertionError: declaration req_false_opt_false {'required': False, 'optional': False}: outcomes.step_is_required says optional while models.task_required_steps says required. The engine consumes the models spelling (engine.py:3566-3583), so the same persisted plan means two different things depending on which predicate reads it.
+E       assert False == True
+
+r6-outcome-truth-table.py:424: AssertionError
+_____ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_false] ______
+
+record_id = 'opt_str_false'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_false optional='false' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+_______ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_no] _______
+
+record_id = 'opt_str_no'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_no optional='no' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+______ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_zero] ______
+
+record_id = 'opt_str_zero'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_zero optional='0' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+______ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_one] _______
+
+record_id = 'opt_str_one'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_one optional='1' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+______ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_yes] _______
+
+record_id = 'opt_str_yes'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_yes optional='yes' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+______ test_r6_declaration_verdict_matches_the_frozen_table[opt_str_true] ______
+
+record_id = 'opt_str_true'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_str_true optional='true' is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+______ test_r6_declaration_verdict_matches_the_frozen_table[opt_int_one] _______
+
+record_id = 'opt_int_one'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_int_one optional=1 is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+________ test_r6_declaration_verdict_matches_the_frozen_table[opt_list] ________
+
+record_id = 'opt_list'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_list optional=['x'] is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+________ test_r6_declaration_verdict_matches_the_frozen_table[opt_dict] ________
+
+record_id = 'opt_dict'
+
+    @pytest.mark.parametrize("record_id", DECLARATION_IDS)
+    def test_r6_declaration_verdict_matches_the_frozen_table(record_id):
+        """T1: one declaration record -> exactly one canonical REQUIRED verdict.
+    
+        Three obligations per cell, in the order issue #79 §2 P1(a) states them:
+        (i) the two production predicates must AGREE - a plan cannot mean two
+        things; (ii) the verdict must equal the frozen table's; (iii) a
+        non-boolean declaration must never remove work from the required set.
+        Cells marked OPEN assert (i) only and record how the tree resolves them,
+        because the normative ruling is Agent 3's.
+        """
+        step = _step_from(record_id)
+        canonical = DECLARATION_CANONICAL[record_id]
+        by_outcomes = step_is_required(step)
+        by_models = _models_required(step)
+        resolved = "required" if by_outcomes else "optional"
+        _record("T1_declaration_verdict", record=record_id,
+                fields=DECLARATION_FIELDS[record_id], canonical=canonical,
+                step_is_required=by_outcomes, task_required_steps=by_models,
+                resolved=resolved, persisted_required=step.required,
+                persisted_optional=step.optional)
+        assert by_outcomes == by_models, (
+            f"declaration {record_id} {DECLARATION_FIELDS[record_id]!r}: "
+            f"outcomes.step_is_required says {resolved} while "
+            f"models.task_required_steps says "
+            f"{'required' if by_models else 'optional'}. The engine consumes the "
+            f"models spelling (engine.py:3566-3583), so the same persisted plan "
+            f"means two different things depending on which predicate reads it.")
+        value = DECLARATION_FIELDS[record_id].get("optional", None)
+        if "optional" in DECLARATION_FIELDS[record_id] and not isinstance(value, bool):
+>           assert by_models and by_outcomes, (
+                f"declaration {record_id} optional={value!r} is not a boolean and "
+                f"removed the step from the required set. A malformed declaration "
+                f"must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).")
+E           AssertionError: declaration opt_dict optional={'yes': True} is not a boolean and removed the step from the required set. A malformed declaration must reject or fail closed as REQUIRED (issue #79 §2 P1(a)).
+E           assert (False)
+
+r6-outcome-truth-table.py:433: AssertionError
+_________ test_r6_production_consumes_the_canonical_completion_verdict _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_production_consumes_th0')
+
+    def test_r6_production_consumes_the_canonical_completion_verdict(tmp_path):
+        """E1: ``evaluate_completion`` is documented as *the authoritative
+        task-completion predicate* - and at the frozen baseline nothing calls it.
+    
+        This is a static scan of the imported tree's own ``arion/`` sources: a
+        production caller must exist outside ``arion/state/outcomes.py``.
+        """
+        root = Path(arion.__file__).resolve().parent
+        callers = []
+        for path in sorted(root.rglob("*.py")):
+            if "__pycache__" in path.parts:
+                continue
+            rel = path.relative_to(root).as_posix()
+            if rel == "state/outcomes.py":
+                continue
+            for number, line in enumerate(
+                    path.read_text(encoding="utf-8").splitlines(), 1):
+                if re.search(r"\bevaluate_completion\b", line):
+                    callers.append(f"arion/{rel}:{number}")
+        _record("E1_canonical_verdict_callers", callers=callers,
+                scanned_files=sum(1 for p in root.rglob("*.py")
+                                  if "__pycache__" not in p.parts))
+>       assert callers, (
+            "no production code calls arion.state.outcomes.evaluate_completion, the "
+            "predicate its own docstring calls 'The authoritative task-completion "
+            "predicate'. The engine instead inlines a different predicate "
+            "(engine.py:3566-3583) built on models.task_required_steps, which "
+            "disagrees with it. Issue #79 §2 P1(b) asks for ONE completion verdict; "
+            "the canonical one already exists and is dead code.")
+E       AssertionError: no production code calls arion.state.outcomes.evaluate_completion, the predicate its own docstring calls 'The authoritative task-completion predicate'. The engine instead inlines a different predicate (engine.py:3566-3583) built on models.task_required_steps, which disagrees with it. Issue #79 §2 P1(b) asks for ONE completion verdict; the canonical one already exists and is dead code.
+E       assert []
+
+r6-outcome-truth-table.py:499: AssertionError
+_ test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_failed] _
+
+case_id = 'req_ok_optional_required_false_failed'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_live_and_canonical7')
+
+    @pytest.mark.parametrize("case_id", PREDICATE_IDS)
+    def test_r6_the_live_and_canonical_predicates_agree(case_id, tmp_path):
+        """E2: for one task row, the LIVE engine predicate and the canonical one
+        must return the same achieved/not-achieved verdict.
+    
+        The live predicate is called for real (``ArionEngine._task_completion``),
+        not replicated, so this cannot drift from production.
+        """
+        specs = dict((c[0], c[1]) for c in PREDICATE_CASES)[case_id]
+        expected = dict((c[0], c[2]) for c in PREDICATE_CASES)[case_id]
+        task = _synthetic_task(specs)
+        canonical = evaluate_completion(task, events=None, registry=None)
+        with R5._reopen(tmp_path / "state.db", tmp_path, [P._step(0, P.PRESENT)]) as engine:
+            achieved, reason, unachieved = _engine_predicate(engine, task)
+        _record("E2_predicate_agreement", case=case_id,
+                canonical_achieved=canonical.achieved,
+                canonical_achievement=canonical.achievement.value,
+                canonical_required=canonical.required,
+                canonical_optional_not_done=canonical.optional_not_done,
+                engine_achieved=achieved, engine_reason=reason,
+                engine_unachieved=[s.index for s in unachieved],
+                frozen_table_achieved=expected)
+>       assert bool(achieved) == bool(canonical.achieved), (
+            f"{case_id}: engine._task_completion says achieved={achieved} "
+            f"(reason {reason!r}) while evaluate_completion says "
+            f"achieved={canonical.achieved} ({canonical.achievement.value}, "
+            f"required={canonical.required}). Two predicates, one task row.")
+E       AssertionError: req_ok_optional_required_false_failed: engine._task_completion says achieved=False (reason 'required_step_failed') while evaluate_completion says achieved=True (achieved, required=[0]). Two predicates, one task row.
+E       assert False == True
+E        +  where False = bool(False)
+E        +  and   True = bool(True)
+E        +    where True = CompletionVerdict(achieved=True, achievement=<Achievement.ACHIEVED: 'achieved'>, reason='every required step executed and passed authoritative verification', blocking=[], outcomes={0: 'succeeded', 1: 'failed'}, required=[0], optional_not_done=[1]).achieved
+
+r6-outcome-truth-table.py:530: AssertionError
+_ test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_skipped] _
+
+case_id = 'req_ok_optional_required_false_skipped'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_live_and_canonical9')
+
+    @pytest.mark.parametrize("case_id", PREDICATE_IDS)
+    def test_r6_the_live_and_canonical_predicates_agree(case_id, tmp_path):
+        """E2: for one task row, the LIVE engine predicate and the canonical one
+        must return the same achieved/not-achieved verdict.
+    
+        The live predicate is called for real (``ArionEngine._task_completion``),
+        not replicated, so this cannot drift from production.
+        """
+        specs = dict((c[0], c[1]) for c in PREDICATE_CASES)[case_id]
+        expected = dict((c[0], c[2]) for c in PREDICATE_CASES)[case_id]
+        task = _synthetic_task(specs)
+        canonical = evaluate_completion(task, events=None, registry=None)
+        with R5._reopen(tmp_path / "state.db", tmp_path, [P._step(0, P.PRESENT)]) as engine:
+            achieved, reason, unachieved = _engine_predicate(engine, task)
+        _record("E2_predicate_agreement", case=case_id,
+                canonical_achieved=canonical.achieved,
+                canonical_achievement=canonical.achievement.value,
+                canonical_required=canonical.required,
+                canonical_optional_not_done=canonical.optional_not_done,
+                engine_achieved=achieved, engine_reason=reason,
+                engine_unachieved=[s.index for s in unachieved],
+                frozen_table_achieved=expected)
+>       assert bool(achieved) == bool(canonical.achieved), (
+            f"{case_id}: engine._task_completion says achieved={achieved} "
+            f"(reason {reason!r}) while evaluate_completion says "
+            f"achieved={canonical.achieved} ({canonical.achievement.value}, "
+            f"required={canonical.required}). Two predicates, one task row.")
+E       AssertionError: req_ok_optional_required_false_skipped: engine._task_completion says achieved=False (reason 'required_step_skipped') while evaluate_completion says achieved=True (achieved, required=[0]). Two predicates, one task row.
+E       assert False == True
+E        +  where False = bool(False)
+E        +  and   True = bool(True)
+E        +    where True = CompletionVerdict(achieved=True, achievement=<Achievement.ACHIEVED: 'achieved'>, reason='every required step executed and passed authoritative verification', blocking=[], outcomes={0: 'succeeded', 1: 'skipped'}, required=[0], optional_not_done=[1]).achieved
+
+r6-outcome-truth-table.py:530: AssertionError
+_ test_r6_the_live_and_canonical_predicates_agree[all_optional_required_false_succeeded] _
+
+case_id = 'all_optional_required_false_succeeded'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_live_and_canonical10')
+
+    @pytest.mark.parametrize("case_id", PREDICATE_IDS)
+    def test_r6_the_live_and_canonical_predicates_agree(case_id, tmp_path):
+        """E2: for one task row, the LIVE engine predicate and the canonical one
+        must return the same achieved/not-achieved verdict.
+    
+        The live predicate is called for real (``ArionEngine._task_completion``),
+        not replicated, so this cannot drift from production.
+        """
+        specs = dict((c[0], c[1]) for c in PREDICATE_CASES)[case_id]
+        expected = dict((c[0], c[2]) for c in PREDICATE_CASES)[case_id]
+        task = _synthetic_task(specs)
+        canonical = evaluate_completion(task, events=None, registry=None)
+        with R5._reopen(tmp_path / "state.db", tmp_path, [P._step(0, P.PRESENT)]) as engine:
+            achieved, reason, unachieved = _engine_predicate(engine, task)
+        _record("E2_predicate_agreement", case=case_id,
+                canonical_achieved=canonical.achieved,
+                canonical_achievement=canonical.achievement.value,
+                canonical_required=canonical.required,
+                canonical_optional_not_done=canonical.optional_not_done,
+                engine_achieved=achieved, engine_reason=reason,
+                engine_unachieved=[s.index for s in unachieved],
+                frozen_table_achieved=expected)
+>       assert bool(achieved) == bool(canonical.achieved), (
+            f"{case_id}: engine._task_completion says achieved={achieved} "
+            f"(reason {reason!r}) while evaluate_completion says "
+            f"achieved={canonical.achieved} ({canonical.achievement.value}, "
+            f"required={canonical.required}). Two predicates, one task row.")
+E       AssertionError: all_optional_required_false_succeeded: engine._task_completion says achieved=True (reason 'achieved') while evaluate_completion says achieved=False (not_achieved, required=[]). Two predicates, one task row.
+E       assert True == False
+E        +  where True = bool(True)
+E        +  and   False = bool(False)
+E        +    where False = CompletionVerdict(achieved=False, achievement=<Achievement.NOT_ACHIEVED: 'not_achieved'>, reason='the plan declares no required work; nothing can be reported as achieved', blocking=[], outcomes={0: 'succeeded'}, required=[], optional_not_done=[]).achieved
+
+r6-outcome-truth-table.py:530: AssertionError
+____ test_r6_a_cached_success_label_can_remove_success_but_never_create_it _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_a_cached_success_label0')
+
+    def test_r6_a_cached_success_label_can_remove_success_but_never_create_it(tmp_path):
+        """E3/E4 (issue #79 §2 P1(b)): a persisted lifecycle label is evidence only
+        in the pessimistic direction.
+    
+        ``status=SUCCEEDED`` with a durable ``outcome`` that contradicts it must NOT
+        count as success; ``outcome=SUCCEEDED`` with a contradicting status must not
+        manufacture success either; and an unsettled mutation under a SUCCEEDED label
+        must demote, never confirm.
+        """
+        plain = P._step(0, P.PRESENT)
+        plain.status = StepStatus.SUCCEEDED
+        plain.outcome = "failed"
+        demoted = evaluate_completion(
+            _synthetic_task([(StepStatus.SUCCEEDED, "failed", {})]))
+        promoted = evaluate_completion(
+            _synthetic_task([(StepStatus.FAILED, "succeeded", {})]))
+        confirmed = evaluate_completion(
+            _synthetic_task([(StepStatus.SUCCEEDED, "succeeded", {})]))
+        _record("E3E4_cached_labels",
+                label_succeeded_outcome_failed=demoted.achieved,
+                label_failed_outcome_succeeded=promoted.achieved,
+                label_succeeded_outcome_succeeded=confirmed.achieved,
+                step_is_required_of_demoted=step_is_required(plain))
+        assert not demoted.achieved, (
+            "a SUCCEEDED lifecycle label overrode a durable `outcome=failed`: a "
+            "cached label CREATED success")
+>       assert not promoted.achieved, (
+            "a rehydrated `outcome=succeeded` overrode a FAILED lifecycle label and "
+            "reported achievement without an executed, verified step: a cached "
+            "label CREATED success. `PlanStep.from_dict` accepts any known outcome "
+            "string from a stored record, so this is reachable from a corrupt or "
+            "hostile plan row (issue #79 §2 P1(b)).")
+E       AssertionError: a rehydrated `outcome=succeeded` overrode a FAILED lifecycle label and reported achievement without an executed, verified step: a cached label CREATED success. `PlanStep.from_dict` accepts any known outcome string from a stored record, so this is reachable from a corrupt or hostile plan row (issue #79 §2 P1(b)).
+E       assert not True
+E        +  where True = CompletionVerdict(achieved=True, achievement=<Achievement.ACHIEVED: 'achieved'>, reason='every required step executed and passed authoritative verification', blocking=[], outcomes={0: 'succeeded'}, required=[0], optional_not_done=[]).achieved
+
+r6-outcome-truth-table.py:566: AssertionError
+_ test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[failure] _
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_first_invocation_i0')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker(
+            outcome, tmp_path):
+        """U1 (P1c): ONE invocation over required work that can never succeed must
+        land in a durable non-success state carrying a blocker that names the cause.
+    
+        ``scope_denial`` is Agent 6's own probe scenario (every scope denied), added
+        because it is the one denial mechanism that does produce a blocker - on the
+        SECOND invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        first = views[0]
+        _record("U1_first_invocation", outcome=outcome, **first)
+>       assert first["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE invocation the goal is "
+            f"{first['durable_goal_status']!r} with blockers "
+            f"{first['goal_blockers']!r} while its only task is terminally "
+            f"{first['task_statuses']!r}. A terminal task must not leave an "
+            f"unexplained active goal (issue #79 §2 P1(c)).")
+E       AssertionError: failure: after ONE invocation the goal is 'active' with blockers [] while its only task is terminally ['failed']. A terminal task must not leave an unexplained active goal (issue #79 §2 P1(c)).
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:595: AssertionError
+_ test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[skip] _
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_first_invocation_i1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker(
+            outcome, tmp_path):
+        """U1 (P1c): ONE invocation over required work that can never succeed must
+        land in a durable non-success state carrying a blocker that names the cause.
+    
+        ``scope_denial`` is Agent 6's own probe scenario (every scope denied), added
+        because it is the one denial mechanism that does produce a blocker - on the
+        SECOND invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        first = views[0]
+        _record("U1_first_invocation", outcome=outcome, **first)
+>       assert first["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE invocation the goal is "
+            f"{first['durable_goal_status']!r} with blockers "
+            f"{first['goal_blockers']!r} while its only task is terminally "
+            f"{first['task_statuses']!r}. A terminal task must not leave an "
+            f"unexplained active goal (issue #79 §2 P1(c)).")
+E       AssertionError: skip: after ONE invocation the goal is 'active' with blockers [] while its only task is terminally ['failed']. A terminal task must not leave an unexplained active goal (issue #79 §2 P1(c)).
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:595: AssertionError
+_ test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[denial] _
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_first_invocation_i2')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker(
+            outcome, tmp_path):
+        """U1 (P1c): ONE invocation over required work that can never succeed must
+        land in a durable non-success state carrying a blocker that names the cause.
+    
+        ``scope_denial`` is Agent 6's own probe scenario (every scope denied), added
+        because it is the one denial mechanism that does produce a blocker - on the
+        SECOND invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        first = views[0]
+        _record("U1_first_invocation", outcome=outcome, **first)
+>       assert first["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE invocation the goal is "
+            f"{first['durable_goal_status']!r} with blockers "
+            f"{first['goal_blockers']!r} while its only task is terminally "
+            f"{first['task_statuses']!r}. A terminal task must not leave an "
+            f"unexplained active goal (issue #79 §2 P1(c)).")
+E       AssertionError: denial: after ONE invocation the goal is 'active' with blockers [] while its only task is terminally ['failed']. A terminal task must not leave an unexplained active goal (issue #79 §2 P1(c)).
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:595: AssertionError
+_ test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[unverifiable] _
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_first_invocation_i3')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker(
+            outcome, tmp_path):
+        """U1 (P1c): ONE invocation over required work that can never succeed must
+        land in a durable non-success state carrying a blocker that names the cause.
+    
+        ``scope_denial`` is Agent 6's own probe scenario (every scope denied), added
+        because it is the one denial mechanism that does produce a blocker - on the
+        SECOND invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        first = views[0]
+        _record("U1_first_invocation", outcome=outcome, **first)
+>       assert first["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE invocation the goal is "
+            f"{first['durable_goal_status']!r} with blockers "
+            f"{first['goal_blockers']!r} while its only task is terminally "
+            f"{first['task_statuses']!r}. A terminal task must not leave an "
+            f"unexplained active goal (issue #79 §2 P1(c)).")
+E       AssertionError: unverifiable: after ONE invocation the goal is 'active' with blockers [] while its only task is terminally ['failed']. A terminal task must not leave an unexplained active goal (issue #79 §2 P1(c)).
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:595: AssertionError
+_ test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[scope_denial] _
+
+outcome = 'scope_denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_first_invocation_i4')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker(
+            outcome, tmp_path):
+        """U1 (P1c): ONE invocation over required work that can never succeed must
+        land in a durable non-success state carrying a blocker that names the cause.
+    
+        ``scope_denial`` is Agent 6's own probe scenario (every scope denied), added
+        because it is the one denial mechanism that does produce a blocker - on the
+        SECOND invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        first = views[0]
+        _record("U1_first_invocation", outcome=outcome, **first)
+>       assert first["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE invocation the goal is "
+            f"{first['durable_goal_status']!r} with blockers "
+            f"{first['goal_blockers']!r} while its only task is terminally "
+            f"{first['task_statuses']!r}. A terminal task must not leave an "
+            f"unexplained active goal (issue #79 §2 P1(c)).")
+E       AssertionError: scope_denial: after ONE invocation the goal is 'active' with blockers [] while its only task is terminally ['failed']. A terminal task must not leave an unexplained active goal (issue #79 §2 P1(c)).
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:595: AssertionError
+_____ test_r6_repeated_invocations_add_no_rows_and_change_nothing[failure] _____
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_repeated_invocations_a0')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_repeated_invocations_add_no_rows_and_change_nothing(outcome, tmp_path):
+        """U2 (P1c): invocations 2..N must add no task row and change no decision."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        counts = [v["task_count"] for v in views]
+        statuses = [v["durable_goal_status"] for v in views]
+        _record("U2_repeated_invocations", outcome=outcome, task_counts=counts,
+                goal_statuses=statuses,
+                blockers=[v["goal_blockers"] for v in views])
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: repeated run_goal minted task rows {counts}. One durable "
+            f"decision must not be re-litigated per invocation.")
+E       AssertionError: failure: repeated run_goal minted task rows [1, 2, 3, 4, 5]. One durable decision must not be re-litigated per invocation.
+E       assert 5 == 1
+E        +  where 5 = len({1, 2, 3, 4, 5})
+E        +    where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+
+r6-outcome-truth-table.py:615: AssertionError
+______ test_r6_repeated_invocations_add_no_rows_and_change_nothing[skip] _______
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_repeated_invocations_a1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_repeated_invocations_add_no_rows_and_change_nothing(outcome, tmp_path):
+        """U2 (P1c): invocations 2..N must add no task row and change no decision."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        counts = [v["task_count"] for v in views]
+        statuses = [v["durable_goal_status"] for v in views]
+        _record("U2_repeated_invocations", outcome=outcome, task_counts=counts,
+                goal_statuses=statuses,
+                blockers=[v["goal_blockers"] for v in views])
+        assert len(set(counts)) == 1, (
+            f"{outcome}: repeated run_goal minted task rows {counts}. One durable "
+            f"decision must not be re-litigated per invocation.")
+>       assert len(set(statuses)) == 1, (
+            f"{outcome}: the durable goal status moved across invocations: {statuses}")
+E       AssertionError: skip: the durable goal status moved across invocations: ['active', 'blocked', 'blocked', 'blocked', 'blocked']
+E       assert 2 == 1
+E        +  where 2 = len({'active', 'blocked'})
+E        +    where {'active', 'blocked'} = set(['active', 'blocked', 'blocked', 'blocked', 'blocked'])
+
+r6-outcome-truth-table.py:618: AssertionError
+_____ test_r6_repeated_invocations_add_no_rows_and_change_nothing[denial] ______
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_repeated_invocations_a2')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_repeated_invocations_add_no_rows_and_change_nothing(outcome, tmp_path):
+        """U2 (P1c): invocations 2..N must add no task row and change no decision."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        counts = [v["task_count"] for v in views]
+        statuses = [v["durable_goal_status"] for v in views]
+        _record("U2_repeated_invocations", outcome=outcome, task_counts=counts,
+                goal_statuses=statuses,
+                blockers=[v["goal_blockers"] for v in views])
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: repeated run_goal minted task rows {counts}. One durable "
+            f"decision must not be re-litigated per invocation.")
+E       AssertionError: denial: repeated run_goal minted task rows [1, 2, 3, 4, 5]. One durable decision must not be re-litigated per invocation.
+E       assert 5 == 1
+E        +  where 5 = len({1, 2, 3, 4, 5})
+E        +    where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+
+r6-outcome-truth-table.py:615: AssertionError
+__ test_r6_repeated_invocations_add_no_rows_and_change_nothing[unverifiable] ___
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_repeated_invocations_a3')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_repeated_invocations_add_no_rows_and_change_nothing(outcome, tmp_path):
+        """U2 (P1c): invocations 2..N must add no task row and change no decision."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        counts = [v["task_count"] for v in views]
+        statuses = [v["durable_goal_status"] for v in views]
+        _record("U2_repeated_invocations", outcome=outcome, task_counts=counts,
+                goal_statuses=statuses,
+                blockers=[v["goal_blockers"] for v in views])
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: repeated run_goal minted task rows {counts}. One durable "
+            f"decision must not be re-litigated per invocation.")
+E       AssertionError: unverifiable: repeated run_goal minted task rows [1, 2, 3, 4, 5]. One durable decision must not be re-litigated per invocation.
+E       assert 5 == 1
+E        +  where 5 = len({1, 2, 3, 4, 5})
+E        +    where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+
+r6-outcome-truth-table.py:615: AssertionError
+__ test_r6_repeated_invocations_add_no_rows_and_change_nothing[scope_denial] ___
+
+outcome = 'scope_denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_repeated_invocations_a4')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_repeated_invocations_add_no_rows_and_change_nothing(outcome, tmp_path):
+        """U2 (P1c): invocations 2..N must add no task row and change no decision."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        counts = [v["task_count"] for v in views]
+        statuses = [v["durable_goal_status"] for v in views]
+        _record("U2_repeated_invocations", outcome=outcome, task_counts=counts,
+                goal_statuses=statuses,
+                blockers=[v["goal_blockers"] for v in views])
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: repeated run_goal minted task rows {counts}. One durable "
+            f"decision must not be re-litigated per invocation.")
+E       AssertionError: scope_denial: repeated run_goal minted task rows [1, 2, 3, 4, 5]. One durable decision must not be re-litigated per invocation.
+E       assert 5 == 1
+E        +  where 5 = len({1, 2, 3, 4, 5})
+E        +    where {1, 2, 3, 4, 5} = set([1, 2, 3, 4, 5])
+
+r6-outcome-truth-table.py:615: AssertionError
+____________ test_r6_the_terminal_state_survives_a_restart[failure] ____________
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_terminal_state_sur0')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_terminal_state_survives_a_restart(outcome, tmp_path):
+        """U3 (P1c): every invocation above is already restart-separated; this pins
+        the durable row itself against a fresh engine."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps,
+                                    _policy_for(outcome))
+        _record("U3_restart", outcome=outcome, invocation_1=views[0],
+                durable_after_restart=durable)
+>       assert durable["goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after a restart the durable goal row is "
+            f"{durable['goal_status']!r} with blockers {durable['goal_blockers']!r}, "
+            f"although its task row is {durable['task_status']!r}")
+E       AssertionError: failure: after a restart the durable goal row is 'active' with blockers [], although its task row is 'failed'
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:631: AssertionError
+_____________ test_r6_the_terminal_state_survives_a_restart[skip] ______________
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_terminal_state_sur1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_terminal_state_survives_a_restart(outcome, tmp_path):
+        """U3 (P1c): every invocation above is already restart-separated; this pins
+        the durable row itself against a fresh engine."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps,
+                                    _policy_for(outcome))
+        _record("U3_restart", outcome=outcome, invocation_1=views[0],
+                durable_after_restart=durable)
+>       assert durable["goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after a restart the durable goal row is "
+            f"{durable['goal_status']!r} with blockers {durable['goal_blockers']!r}, "
+            f"although its task row is {durable['task_status']!r}")
+E       AssertionError: skip: after a restart the durable goal row is 'active' with blockers [], although its task row is 'failed'
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:631: AssertionError
+____________ test_r6_the_terminal_state_survives_a_restart[denial] _____________
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_terminal_state_sur2')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_terminal_state_survives_a_restart(outcome, tmp_path):
+        """U3 (P1c): every invocation above is already restart-separated; this pins
+        the durable row itself against a fresh engine."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps,
+                                    _policy_for(outcome))
+        _record("U3_restart", outcome=outcome, invocation_1=views[0],
+                durable_after_restart=durable)
+>       assert durable["goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after a restart the durable goal row is "
+            f"{durable['goal_status']!r} with blockers {durable['goal_blockers']!r}, "
+            f"although its task row is {durable['task_status']!r}")
+E       AssertionError: denial: after a restart the durable goal row is 'active' with blockers [], although its task row is 'failed'
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:631: AssertionError
+_________ test_r6_the_terminal_state_survives_a_restart[unverifiable] __________
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_terminal_state_sur3')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_terminal_state_survives_a_restart(outcome, tmp_path):
+        """U3 (P1c): every invocation above is already restart-separated; this pins
+        the durable row itself against a fresh engine."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps,
+                                    _policy_for(outcome))
+        _record("U3_restart", outcome=outcome, invocation_1=views[0],
+                durable_after_restart=durable)
+>       assert durable["goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after a restart the durable goal row is "
+            f"{durable['goal_status']!r} with blockers {durable['goal_blockers']!r}, "
+            f"although its task row is {durable['task_status']!r}")
+E       AssertionError: unverifiable: after a restart the durable goal row is 'active' with blockers [], although its task row is 'failed'
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:631: AssertionError
+_________ test_r6_the_terminal_state_survives_a_restart[scope_denial] __________
+
+outcome = 'scope_denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_terminal_state_sur4')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_terminal_state_survives_a_restart(outcome, tmp_path):
+        """U3 (P1c): every invocation above is already restart-separated; this pins
+        the durable row itself against a fresh engine."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps,
+                                    _policy_for(outcome))
+        _record("U3_restart", outcome=outcome, invocation_1=views[0],
+                durable_after_restart=durable)
+>       assert durable["goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{outcome}: after a restart the durable goal row is "
+            f"{durable['goal_status']!r} with blockers {durable['goal_blockers']!r}, "
+            f"although its task row is {durable['task_status']!r}")
+E       AssertionError: scope_denial: after a restart the durable goal row is 'active' with blockers [], although its task row is 'failed'
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:631: AssertionError
+________ test_r6_the_entry_path_does_not_change_the_durable_state[skip] ________
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_entry_path_does_no1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_entry_path_does_not_change_the_durable_state(outcome, tmp_path):
+        """U4 (round-5 N1): pre-planning then running, versus plainly running, must
+        leave the same durable state.  The operator/CLI path is the plain one."""
+        pre_root = tmp_path / "pre"
+        plain_root = tmp_path / "plain"
+        pre_root.mkdir(parents=True, exist_ok=True)
+        plain_root.mkdir(parents=True, exist_ok=True)
+        _, _, _, _, _, pre_views = _run_series(pre_root, outcome, 1)
+        steps = _steps_for(outcome)
+        sandbox = plain_root / "sandbox"
+        sandbox.mkdir(parents=True, exist_ok=True)
+        (sandbox / P.PRESENT).write_text("agent21 payload", encoding="utf-8")
+        db = plain_root / "state.db"
+        policy = _policy_for(outcome)
+        with R5._reopen(db, sandbox, steps, policy) as engine:
+            goal = engine.submit_goal(P.MIXED_GOAL)
+            plain = R4._goal_view(engine, goal.id)
+        _record("U4_entry_path", outcome=outcome, pre_planned=pre_views[0],
+                plain_run_goal=plain)
+>       assert (pre_views[0]["durable_goal_status"], pre_views[0]["goal_blockers"]) == \
+               (plain["durable_goal_status"], plain["goal_blockers"]), (
+            f"{outcome}: the durable state depends on the ENTRY PATH - "
+            f"pre-planned gives {pre_views[0]['durable_goal_status']!r} "
+            f"{pre_views[0]['goal_blockers']!r}, plain run_goal gives "
+            f"{plain['durable_goal_status']!r} {plain['goal_blockers']!r}")
+E       AssertionError: skip: the durable state depends on the ENTRY PATH - pre-planned gives 'active' [], plain run_goal gives 'blocked' ['work_skipped']
+E       assert ('active', []) == ('blocked', ['work_skipped'])
+E         
+E         At index 0 diff: 'active' != 'blocked'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E         +     'active',
+E         -     'blocked',...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r6-outcome-truth-table.py:659: AssertionError
+_____________ test_r6_the_blocker_names_the_actual_cause[failure] ______________
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_blocker_names_the_0')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_blocker_names_the_actual_cause(outcome, tmp_path):
+        """U5 (P1e): a blocker must classify its cause.  An authorization refusal
+        reported as ``work_skipped`` tells an operator to look in the wrong place."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        blockers = [b for v in views for b in v["goal_blockers"]]
+        expected = BLOCKER_CLASS[outcome]
+        forbidden = MUST_NOT_LOOK_LIKE.get(outcome, ())
+        _record("U5_blocker_classification", outcome=outcome, blockers=blockers,
+                expected_tokens=expected, forbidden_tokens=forbidden)
+>       assert blockers, (
+            f"{outcome}: no blocker was ever recorded in {len(views)} invocations, "
+            f"so there is nothing to classify")
+E       AssertionError: failure: no blocker was ever recorded in 5 invocations, so there is nothing to classify
+E       assert []
+
+r6-outcome-truth-table.py:677: AssertionError
+______________ test_r6_the_blocker_names_the_actual_cause[denial] ______________
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_blocker_names_the_2')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_blocker_names_the_actual_cause(outcome, tmp_path):
+        """U5 (P1e): a blocker must classify its cause.  An authorization refusal
+        reported as ``work_skipped`` tells an operator to look in the wrong place."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        blockers = [b for v in views for b in v["goal_blockers"]]
+        expected = BLOCKER_CLASS[outcome]
+        forbidden = MUST_NOT_LOOK_LIKE.get(outcome, ())
+        _record("U5_blocker_classification", outcome=outcome, blockers=blockers,
+                expected_tokens=expected, forbidden_tokens=forbidden)
+>       assert blockers, (
+            f"{outcome}: no blocker was ever recorded in {len(views)} invocations, "
+            f"so there is nothing to classify")
+E       AssertionError: denial: no blocker was ever recorded in 5 invocations, so there is nothing to classify
+E       assert []
+
+r6-outcome-truth-table.py:677: AssertionError
+___________ test_r6_the_blocker_names_the_actual_cause[unverifiable] ___________
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_blocker_names_the_3')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_blocker_names_the_actual_cause(outcome, tmp_path):
+        """U5 (P1e): a blocker must classify its cause.  An authorization refusal
+        reported as ``work_skipped`` tells an operator to look in the wrong place."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        blockers = [b for v in views for b in v["goal_blockers"]]
+        expected = BLOCKER_CLASS[outcome]
+        forbidden = MUST_NOT_LOOK_LIKE.get(outcome, ())
+        _record("U5_blocker_classification", outcome=outcome, blockers=blockers,
+                expected_tokens=expected, forbidden_tokens=forbidden)
+>       assert blockers, (
+            f"{outcome}: no blocker was ever recorded in {len(views)} invocations, "
+            f"so there is nothing to classify")
+E       AssertionError: unverifiable: no blocker was ever recorded in 5 invocations, so there is nothing to classify
+E       assert []
+
+r6-outcome-truth-table.py:677: AssertionError
+___________ test_r6_the_blocker_names_the_actual_cause[scope_denial] ___________
+
+outcome = 'scope_denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_blocker_names_the_4')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_blocker_names_the_actual_cause(outcome, tmp_path):
+        """U5 (P1e): a blocker must classify its cause.  An authorization refusal
+        reported as ``work_skipped`` tells an operator to look in the wrong place."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        blockers = [b for v in views for b in v["goal_blockers"]]
+        expected = BLOCKER_CLASS[outcome]
+        forbidden = MUST_NOT_LOOK_LIKE.get(outcome, ())
+        _record("U5_blocker_classification", outcome=outcome, blockers=blockers,
+                expected_tokens=expected, forbidden_tokens=forbidden)
+>       assert blockers, (
+            f"{outcome}: no blocker was ever recorded in {len(views)} invocations, "
+            f"so there is nothing to classify")
+E       AssertionError: scope_denial: no blocker was ever recorded in 5 invocations, so there is nothing to classify
+E       assert []
+
+r6-outcome-truth-table.py:677: AssertionError
+___ test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[skip] ____
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_canonical_outcome_1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth(outcome, tmp_path):
+        """U6 (round-6 D8): the row already knows WHY the work failed; the
+        goal-level truth must not throw that away.
+    
+        Measured at the frozen baseline, a policy-denied required read persists
+        lifecycle status ``failed`` while the canonical ``StepOutcome`` derived from
+        the durable ledger is ``denied`` - so the cause IS recorded.  The goal loop
+        nevertheless emits no blocker at all, and where it does emit one it is
+        derived from the lifecycle label, not from the canonical outcome.
+    
+        Also pins blocker stability: the same policy and the same sandbox must not
+        produce a different goal-level story on a later invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        classifications = [tuple(v["first_task_steps"]) for v in views]
+        outcomes_seen = [tuple(v["first_task_outcomes"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        canonical = [o for row in outcomes_seen for o in row if o]
+        _record("U6_canonical_outcome_vs_goal_truth", outcome=outcome,
+                persisted_step_statuses=classifications,
+                persisted_step_outcomes=outcomes_seen,
+                canonical_outcomes=sorted(set(canonical)), blockers=blockers)
+>       assert len(set(blockers)) == 1, (
+            f"{outcome}: the goal-level blocker changed across invocations "
+            f"{[list(b) for b in blockers]} although the policy, the plan and the "
+            f"sandbox did not. The reported cause must not depend on which attempt "
+            f"happened to be classified last.")
+E       AssertionError: skip: the goal-level blocker changed across invocations [[], ['work_skipped'], ['work_skipped'], ['work_skipped'], ['work_skipped']] although the policy, the plan and the sandbox did not. The reported cause must not depend on which attempt happened to be classified last.
+E       assert 2 == 1
+E        +  where 2 = len({(), ('work_skipped',)})
+E        +    where {(), ('work_skipped',)} = set([(), ('work_skipped',), ('work_skipped',), ('work_skipped',), ('work_skipped',)])
+
+r6-outcome-truth-table.py:714: AssertionError
+__ test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[denial] ___
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_canonical_outcome_2')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth(outcome, tmp_path):
+        """U6 (round-6 D8): the row already knows WHY the work failed; the
+        goal-level truth must not throw that away.
+    
+        Measured at the frozen baseline, a policy-denied required read persists
+        lifecycle status ``failed`` while the canonical ``StepOutcome`` derived from
+        the durable ledger is ``denied`` - so the cause IS recorded.  The goal loop
+        nevertheless emits no blocker at all, and where it does emit one it is
+        derived from the lifecycle label, not from the canonical outcome.
+    
+        Also pins blocker stability: the same policy and the same sandbox must not
+        produce a different goal-level story on a later invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        classifications = [tuple(v["first_task_steps"]) for v in views]
+        outcomes_seen = [tuple(v["first_task_outcomes"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        canonical = [o for row in outcomes_seen for o in row if o]
+        _record("U6_canonical_outcome_vs_goal_truth", outcome=outcome,
+                persisted_step_statuses=classifications,
+                persisted_step_outcomes=outcomes_seen,
+                canonical_outcomes=sorted(set(canonical)), blockers=blockers)
+        assert len(set(blockers)) == 1, (
+            f"{outcome}: the goal-level blocker changed across invocations "
+            f"{[list(b) for b in blockers]} although the policy, the plan and the "
+            f"sandbox did not. The reported cause must not depend on which attempt "
+            f"happened to be classified last.")
+        if "denied" in canonical:
+            joined = " ".join(str(b).lower() for b in blockers)
+>           assert any(token in joined for token in DENIAL_TOKENS), (
+                f"{outcome}: the canonical outcome of the required step is DENIED "
+                f"(persisted outcomes {outcomes_seen}) but the goal-level blockers "
+                f"are {[list(b) for b in blockers]} - an authorization refusal is "
+                f"invisible to an operator reading the goal.")
+E           AssertionError: denial: the canonical outcome of the required step is DENIED (persisted outcomes [('denied',), ('denied',), ('denied',), ('denied',), ('denied',)]) but the goal-level blockers are [[], [], [], [], []] - an authorization refusal is invisible to an operator reading the goal.
+E           assert False
+E            +  where False = any(<generator object test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth.<locals>.<genexpr> at 0x7ffb10a17bc0>)
+
+r6-outcome-truth-table.py:721: AssertionError
+_ test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[scope_denial] _
+
+outcome = 'scope_denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_canonical_outcome_4')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth(outcome, tmp_path):
+        """U6 (round-6 D8): the row already knows WHY the work failed; the
+        goal-level truth must not throw that away.
+    
+        Measured at the frozen baseline, a policy-denied required read persists
+        lifecycle status ``failed`` while the canonical ``StepOutcome`` derived from
+        the durable ledger is ``denied`` - so the cause IS recorded.  The goal loop
+        nevertheless emits no blocker at all, and where it does emit one it is
+        derived from the lifecycle label, not from the canonical outcome.
+    
+        Also pins blocker stability: the same policy and the same sandbox must not
+        produce a different goal-level story on a later invocation.
+        """
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome)
+        classifications = [tuple(v["first_task_steps"]) for v in views]
+        outcomes_seen = [tuple(v["first_task_outcomes"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        canonical = [o for row in outcomes_seen for o in row if o]
+        _record("U6_canonical_outcome_vs_goal_truth", outcome=outcome,
+                persisted_step_statuses=classifications,
+                persisted_step_outcomes=outcomes_seen,
+                canonical_outcomes=sorted(set(canonical)), blockers=blockers)
+        assert len(set(blockers)) == 1, (
+            f"{outcome}: the goal-level blocker changed across invocations "
+            f"{[list(b) for b in blockers]} although the policy, the plan and the "
+            f"sandbox did not. The reported cause must not depend on which attempt "
+            f"happened to be classified last.")
+        if "denied" in canonical:
+            joined = " ".join(str(b).lower() for b in blockers)
+>           assert any(token in joined for token in DENIAL_TOKENS), (
+                f"{outcome}: the canonical outcome of the required step is DENIED "
+                f"(persisted outcomes {outcomes_seen}) but the goal-level blockers "
+                f"are {[list(b) for b in blockers]} - an authorization refusal is "
+                f"invisible to an operator reading the goal.")
+E           AssertionError: scope_denial: the canonical outcome of the required step is DENIED (persisted outcomes [('denied',), ('denied',), ('denied',), ('denied',), ('denied',)]) but the goal-level blockers are [[], [], [], [], []] - an authorization refusal is invisible to an operator reading the goal.
+E           assert False
+E            +  where False = any(<generator object test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth.<locals>.<genexpr> at 0x7ffb10a15700>)
+
+r6-outcome-truth-table.py:721: AssertionError
+____ test_r6_the_same_required_work_is_classified_identically_in_every_task ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_same_required_work0')
+
+    def test_r6_the_same_required_work_is_classified_identically_in_every_task(tmp_path):
+        """U6b (round-6 D8, cross-task): Agent 6's own probe construction.
+    
+        ``scripts/probe_round5_goal_terminality.py`` (commit ``3fd5c037``) submits a
+        natural-language goal to the REAL planner with every scope denied and its
+        recorded evidence shows the required read classified ``failed`` in the task
+        created by invocation 1 and ``skipped`` in the task created by invocation 2,
+        with the goal blocker derived from the second.  This reproduces that exact
+        construction and asserts the classification is the same in every task, so
+        the reconciliation is machine-checked rather than prose.
+        """
+        from arion.bootstrap import build_engine
+        sandbox = tmp_path / "repo"
+        sandbox.mkdir(parents=True, exist_ok=True)
+        (sandbox / "README.md").write_text("hello\n", encoding="utf-8")
+        engine = build_engine(db_path=str(tmp_path / "arion.db"),
+                              sandbox_root=str(sandbox),
+                              policy=_scope_denial_policy())
+        goal = engine.submit_goal("read README.md")
+        rows = []
+        try:
+            for index in range(SERIES_CALLS):
+                result = engine.run_goal(goal.id)
+                history = engine.goal_manager.task_history(goal.id)
+                rows.append({
+                    "invocation": index + 1,
+                    "returned": result.status.value,
+                    "durable": engine.goal_manager.get_goal(goal.id).status.value,
+                    "blockers": [b.get("type") or b.get("key")
+                                 for b in (result.blockers or [])],
+                    "tasks": len(history),
+                    "task_statuses": [t.status.value for t in history],
+                    "step_statuses": [[s.status.value for s in t.steps]
+                                      for t in history],
+                    "step_outcomes": [[getattr(s, "outcome", None) for s in t.steps]
+                                      for t in history],
+                })
+        finally:
+            engine.shutdown()
+        per_task = [s[0] for r in rows for s in r["step_statuses"] if s]
+        _record("U6b_agent6_probe_construction", rows=rows,
+                first_step_status_per_task=per_task)
+>       assert len(set(per_task)) <= 1, (
+            f"the same required read under an unchanged all-denied policy is "
+            f"classified differently in different tasks: {per_task}. The goal-level "
+            f"blocker is then derived from whichever task was created last "
+            f"({[r['blockers'] for r in rows]}), not from the first attempt.")
+E       AssertionError: the same required read under an unchanged all-denied policy is classified differently in different tasks: ['failed', 'failed', 'skipped', 'failed', 'skipped', 'failed', 'skipped', 'failed', 'skipped']. The goal-level blocker is then derived from whichever task was created last ([[], ['work_skipped'], ['work_skipped'], ['work_skipped'], ['work_skipped']]), not from the first attempt.
+E       assert 2 <= 1
+E        +  where 2 = len({'failed', 'skipped'})
+E        +    where {'failed', 'skipped'} = set(['failed', 'failed', 'skipped', 'failed', 'skipped', 'failed', ...])
+
+r6-outcome-truth-table.py:770: AssertionError
+_ test_r6_optional_unsuccess_never_erases_verified_required_success[optional_failure-required_false] _
+
+spelling = 'required_false', case = 'optional_failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_optional_unsuccess_nev0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    def test_r6_optional_unsuccess_never_erases_verified_required_success(
+            spelling, case, tmp_path):
+        """U7 (P1b, positive control required by issue #79 §2): verified required
+        success must survive an unsuccessful OPTIONAL step, in both spellings."""
+        steps = R5._mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        with R5._reopen(db, sandbox, steps) as engine:
+            engine.run_goal(goal_id)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("U7_optional_unsuccess", spelling=spelling, case=case, **durable)
+>       assert durable["task_status"] == "completed", (
+            f"{spelling}/{case}: an optional step's {case} erased verified required "
+            f"success - task {durable['task_status']!r}, steps "
+            f"{durable['step_statuses']!r}")
+E       AssertionError: required_false/optional_failure: an optional step's optional_failure erased verified required success - task 'failed', steps ['succeeded', 'failed']
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r6-outcome-truth-table.py:793: AssertionError
+_ test_r6_optional_unsuccess_never_erases_verified_required_success[optional_skip-required_false] _
+
+spelling = 'required_false', case = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_optional_unsuccess_nev2')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    def test_r6_optional_unsuccess_never_erases_verified_required_success(
+            spelling, case, tmp_path):
+        """U7 (P1b, positive control required by issue #79 §2): verified required
+        success must survive an unsuccessful OPTIONAL step, in both spellings."""
+        steps = R5._mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        with R5._reopen(db, sandbox, steps) as engine:
+            engine.run_goal(goal_id)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("U7_optional_unsuccess", spelling=spelling, case=case, **durable)
+>       assert durable["task_status"] == "completed", (
+            f"{spelling}/{case}: an optional step's {case} erased verified required "
+            f"success - task {durable['task_status']!r}, steps "
+            f"{durable['step_statuses']!r}")
+E       AssertionError: required_false/optional_skip: an optional step's optional_skip erased verified required success - task 'failed', steps ['succeeded', 'skipped']
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r6-outcome-truth-table.py:793: AssertionError
+_ test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_skip-required_false] _
+
+spelling = 'required_false', case = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_optional_unsuccess_nev6')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    def test_r6_optional_unsuccess_never_blocks_a_satisfied_goal(spelling, case, tmp_path):
+        """U8: the negative control against over-blocking.  Issue #79 §2 forbids
+        solving this by "simply setting all goals to blocked"."""
+        steps = R5._mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        seen = []
+        for _ in range(SERIES_CALLS):
+            with R5._reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                goal = engine.goal_manager.get_goal(goal_id)
+                seen.append((goal.status_value,
+                             [b.get("key") or b.get("type")
+                              for b in (goal.blockers or [])]))
+        _record("U8_no_over_blocking", spelling=spelling, case=case, series=seen)
+        blocked = [s for s in seen if s[0] == "blocked"]
+>       assert not blocked, (
+            f"{spelling}/{case}: a goal whose required work was verified became "
+            f"BLOCKED {blocked} because an OPTIONAL step was unsuccessful. Issue "
+            f"#79 §2 forbids solving the terminality defect by over-blocking.")
+E       AssertionError: required_false/optional_skip: a goal whose required work was verified became BLOCKED [('blocked', ['work_skipped']), ('blocked', ['work_skipped']), ('blocked', ['work_skipped']), ('blocked', ['work_skipped'])] because an OPTIONAL step was unsuccessful. Issue #79 §2 forbids solving the terminality defect by over-blocking.
+E       assert not [('blocked', ['work_skipped']), ('blocked', ['work_skipped']), ('blocked', ['work_skipped']), ('blocked', ['work_skipped'])]
+
+r6-outcome-truth-table.py:819: AssertionError
+______ test_r6_a_refused_plan_preserves_every_planned_step[optional_true] ______
+
+spelling = 'optional_true'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_a_refused_plan_preserv1')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r6_a_refused_plan_preserves_every_planned_step(spelling, tmp_path):
+        """U9 (P1d): refusing a plan must not erase it.  Round-5 N2."""
+        steps = R5._all_optional_steps(spelling)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        with R5._reopen(db, sandbox, steps) as engine:
+            engine.run_goal(goal_id)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("U9_refused_plan_preservation", spelling=spelling,
+                planned=len(steps), **durable)
+>       assert durable["step_count"] == len(steps), (
+            f"{spelling}: the plan declared {len(steps)} steps and the task row "
+            f"persists {durable['step_count']}. A refusal that erases the refused "
+            f"plan leaves no durable record of what was refused (issue #79 §2 "
+            f"P1(d)).")
+E       AssertionError: optional_true: the plan declared 2 steps and the task row persists 0. A refusal that erases the refused plan leaves no durable record of what was refused (issue #79 §2 P1(d)).
+E       assert 0 == 2
+E        +  where 2 = len([PlanStep(index=0, intent='read agent21-present.txt', capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'agent21-present.txt'}, verification=VerificationPolicy(policy='schema_keys', args={'keys': ['content']}), status=<StepStatus.PENDING: 'pending'>, attempts=0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, optional=True, verification_absent=False, required=True, outcome=None), PlanStep(index=1, intent='read agent21-absent.txt', capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'agent21-absent.txt'}, verification=VerificationPolicy(policy='schema_keys', args={'keys': ['content']}), status=<StepStatus.PENDING: 'pending'>, attempts=0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, optional=True, verification_absent=False, required=True, outcome=None)])
+
+r6-outcome-truth-table.py:835: AssertionError
+_ test_r6_an_all_optional_plan_whose_steps_succeed_is_never_completed[required_false] _
+
+spelling = 'required_false'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_an_all_optional_plan_w0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r6_an_all_optional_plan_whose_steps_succeed_is_never_completed(
+            spelling, tmp_path):
+        """U10 (P0, NEW in round 6): a plan that declares NO required work must
+        never be reported completed - not even when every step succeeds.
+    
+        Round 5 probed the all-optional plan with an UNSUCCESSFUL tail step and so
+        never reached this cell.  With two steps that both execute and verify, the
+        ``required=False`` spelling is reported COMPLETED at the frozen baseline.
+        """
+        steps = _all_optional_success_steps(spelling)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        with R5._reopen(db, sandbox, steps) as engine:
+            view = R4._goal_view(engine, goal_id)
+        durable = R5._durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("U10_all_optional_success", spelling=spelling, planned=len(steps),
+                goal_view=view, **durable)
+>       assert durable["task_status"] != "completed", (
+            f"{spelling}: a plan whose every step is declared optional was reported "
+            f"COMPLETED (task {durable['task_status']!r}, goal "
+            f"{durable['goal_status']!r}, steps {durable['step_statuses']!r}, events "
+            f"{durable['event_kinds']!r}). P0: 'nothing was required' is not "
+            f"evidence that anything was accomplished.")
+E       AssertionError: required_false: a plan whose every step is declared optional was reported COMPLETED (task 'completed', goal 'completed', steps ['succeeded', 'succeeded'], events ['belief.derived', 'capability.discovered', 'capability.executed', 'checkpoint.persisted', 'memory.episode.recorded', 'memory.retrieval.completed', 'observation.recorded', 'permission.checked', 'plan.produced', 'planning.context.created', 'planning.memory.influence', 'reflection.created', 'step.started', 'strategy.selected', 'task.completed', 'task.created', 'task.planning', 'task.resumed', 'verification.passed']). P0: 'nothing was required' is not evidence that anything was accomplished.
+E       assert 'completed' != 'completed'
+
+r6-outcome-truth-table.py:859: AssertionError
+_______ test_r6_a_refused_all_optional_plan_is_terminal[required_false] ________
+
+spelling = 'required_false'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_a_refused_all_optional0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r6_a_refused_all_optional_plan_is_terminal(spelling, tmp_path):
+        """U11: the refusal path must itself be terminal.  At the baseline the
+        ``optional=True`` spelling refuses correctly but then leaves the goal
+        ``active`` with zero blockers and mints a new empty task per invocation."""
+        steps = R5._all_optional_steps(spelling)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        views = []
+        for index in range(SERIES_CALLS):
+            with R5._reopen(db, sandbox, steps) as engine:
+                view = R4._goal_view(engine, goal_id)
+                view["invocation"] = index + 1
+                views.append(view)
+        _record("U11_refusal_terminality", spelling=spelling,
+                task_counts=[v["task_count"] for v in views],
+                goal_statuses=[v["durable_goal_status"] for v in views],
+                blockers=[v["goal_blockers"] for v in views])
+>       assert views[0]["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{spelling}: after refusing the plan the goal is "
+            f"{views[0]['durable_goal_status']!r} with blockers "
+            f"{views[0]['goal_blockers']!r} - a refusal is a decision, not an "
+            f"open-ended state")
+E       AssertionError: required_false: after refusing the plan the goal is 'active' with blockers [] - a refusal is a decision, not an open-ended state
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:890: AssertionError
+________ test_r6_a_refused_all_optional_plan_is_terminal[optional_true] ________
+
+spelling = 'optional_true'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_a_refused_all_optional1')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r6_a_refused_all_optional_plan_is_terminal(spelling, tmp_path):
+        """U11: the refusal path must itself be terminal.  At the baseline the
+        ``optional=True`` spelling refuses correctly but then leaves the goal
+        ``active`` with zero blockers and mints a new empty task per invocation."""
+        steps = R5._all_optional_steps(spelling)
+        db, sandbox, goal_id, task_id = R5._scenario_steps(tmp_path, steps)
+        views = []
+        for index in range(SERIES_CALLS):
+            with R5._reopen(db, sandbox, steps) as engine:
+                view = R4._goal_view(engine, goal_id)
+                view["invocation"] = index + 1
+                views.append(view)
+        _record("U11_refusal_terminality", spelling=spelling,
+                task_counts=[v["task_count"] for v in views],
+                goal_statuses=[v["durable_goal_status"] for v in views],
+                blockers=[v["goal_blockers"] for v in views])
+>       assert views[0]["durable_goal_status"] in DURABLE_NON_SUCCESS, (
+            f"{spelling}: after refusing the plan the goal is "
+            f"{views[0]['durable_goal_status']!r} with blockers "
+            f"{views[0]['goal_blockers']!r} - a refusal is a decision, not an "
+            f"open-ended state")
+E       AssertionError: optional_true: after refusing the plan the goal is 'active' with blockers [] - a refusal is a decision, not an open-ended state
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+
+r6-outcome-truth-table.py:890: AssertionError
+_______ test_r6_the_progress_snapshot_is_concordant_with_the_rows[skip] ________
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-14/test_r6_the_progress_snapshot_1')
+
+    @pytest.mark.parametrize("outcome", TERMINAL_ENGINE_OUTCOMES)
+    def test_r6_the_progress_snapshot_is_concordant_with_the_rows(outcome, tmp_path):
+        """U12 (P1f, round-5 N4): the persisted progress snapshot must not
+        contradict the rows it summarizes."""
+        db, sandbox, goal_id, task_id, steps, views = _run_series(tmp_path, outcome, 1)
+        with R5._reopen(db, sandbox, steps, _policy_for(outcome)) as engine:
+            goal = engine.goal_manager.get_goal(goal_id)
+            meta = dict(getattr(goal, "progress_metadata", None) or {})
+            tasks = engine.goal_manager.task_history(goal_id)
+            row_statuses = [t.status.value for t in tasks]
+            row_status = goal.status_value if goal is not None else None
+        _record("U12_progress_snapshot", outcome=outcome, snapshot=meta,
+                goal_row_status=row_status, task_row_statuses=row_statuses)
+        if not meta:
+            return  # nothing persisted to contradict; recorded above
+>       assert meta.get("status") in (None, row_status), (
+            f"{outcome}: the persisted snapshot says status={meta.get('status')!r} "
+            f"while the goal row says {row_status!r}")
+E       AssertionError: skip: the persisted snapshot says status='blocked' while the goal row says 'active'
+E       assert 'blocked' in (None, 'active')
+E        +  where 'blocked' = <built-in method get of dict object at 0x7ffb108cee00>('status')
+E        +    where <built-in method get of dict object at 0x7ffb108cee00> = {'goal_id': 'goal_2cabfc27845e', 'progress': 0.0, 'status': 'blocked', 'blockers': [{'type': 'work_skipped', 'plan_version': 1, 'steps': [{'step_index': 0, 'capability': 'filesystem.read', 'action': 'read', 'reason': 'prior failure (execution): not a file'}], 'detail': "1 required step(s) of plan v1 were skipped (memory guidance) and never succeeded; the goal's work was not performed"}], ...}.get
+
+r6-outcome-truth-table.py:916: AssertionError
+=========================== short test summary info ============================
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[required_false]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[req_false_opt_false]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_false]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_no]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_zero]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_one]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_yes]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_str_true]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_int_one]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_list]
+FAILED r6-outcome-truth-table.py::test_r6_declaration_verdict_matches_the_frozen_table[opt_dict]
+FAILED r6-outcome-truth-table.py::test_r6_production_consumes_the_canonical_completion_verdict
+FAILED r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_failed]
+FAILED r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[req_ok_optional_required_false_skipped]
+FAILED r6-outcome-truth-table.py::test_r6_the_live_and_canonical_predicates_agree[all_optional_required_false_succeeded]
+FAILED r6-outcome-truth-table.py::test_r6_a_cached_success_label_can_remove_success_but_never_create_it
+FAILED r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[failure]
+FAILED r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[skip]
+FAILED r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[unverifiable]
+FAILED r6-outcome-truth-table.py::test_r6_the_first_invocation_is_durably_non_success_with_a_typed_blocker[scope_denial]
+FAILED r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[failure]
+FAILED r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[skip]
+FAILED r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[denial]
+FAILED r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[unverifiable]
+FAILED r6-outcome-truth-table.py::test_r6_repeated_invocations_add_no_rows_and_change_nothing[scope_denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[failure]
+FAILED r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[skip]
+FAILED r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[unverifiable]
+FAILED r6-outcome-truth-table.py::test_r6_the_terminal_state_survives_a_restart[scope_denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_entry_path_does_not_change_the_durable_state[skip]
+FAILED r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[failure]
+FAILED r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[unverifiable]
+FAILED r6-outcome-truth-table.py::test_r6_the_blocker_names_the_actual_cause[scope_denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[skip]
+FAILED r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_canonical_outcome_is_not_lost_in_the_goal_level_truth[scope_denial]
+FAILED r6-outcome-truth-table.py::test_r6_the_same_required_work_is_classified_identically_in_every_task
+FAILED r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_failure-required_false]
+FAILED r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_erases_verified_required_success[optional_skip-required_false]
+FAILED r6-outcome-truth-table.py::test_r6_optional_unsuccess_never_blocks_a_satisfied_goal[optional_skip-required_false]
+FAILED r6-outcome-truth-table.py::test_r6_a_refused_plan_preserves_every_planned_step[optional_true]
+FAILED r6-outcome-truth-table.py::test_r6_an_all_optional_plan_whose_steps_succeed_is_never_completed[required_false]
+FAILED r6-outcome-truth-table.py::test_r6_a_refused_all_optional_plan_is_terminal[required_false]
+FAILED r6-outcome-truth-table.py::test_r6_a_refused_all_optional_plan_is_terminal[optional_true]
+FAILED r6-outcome-truth-table.py::test_r6_the_progress_snapshot_is_concordant_with_the_rows[skip]
+======================== 48 failed, 84 passed in 13.04s ========================

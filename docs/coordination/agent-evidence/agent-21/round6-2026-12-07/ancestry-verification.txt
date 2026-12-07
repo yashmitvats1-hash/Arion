@@ -1,0 +1,91 @@
+# Agent 21 round 6 - ancestry and tree verification (issue #79 §0, §4 morning phase)
+# generated 2026-12-07T08:33:55Z from the GitHub REST API and pristine codeload extractions
+
+## 1. the frozen ref was not moved
+$ git ls-remote --heads origin candidate/reliability-2026-12-05
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+$ gh api repos/yashmitvats1-hash/Arion/branches/candidate%2Freliability-2026-12-05
+{"committed":"2026-12-05T10:10:50Z","head":"5c505a413de867d485a53ad8d66da5bd097cb9c2"}
+
+## 2. compare frozen-baseline...X
+958511d37117dbfac5761b2165d9e03073e31ac6   status=ahead ahead=1 behind=0 merge_base=5c505a413de867d485a53ad8d66da5bd097cb9c2 files=3
+81c013cc6d18ae88edec17097fba107dc55cf2d2   status=ahead ahead=2 behind=0 merge_base=5c505a413de867d485a53ad8d66da5bd097cb9c2 files=15
+ba3308ec83                                 status=diverged ahead=17 behind=64 merge_base=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 files=300
+3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf   status=diverged ahead=18 behind=64 merge_base=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 files=300
+
+## 3. commit trees and subtrees
+5c505a413d   tree=5410763b  arion=ad5e617d  scripts=4d762df6  tests=bba9a3b9
+958511d371   tree=f4d65477  arion=c8a503ce  scripts=4d762df6  tests=c30187e6
+ba3308ec83   tree=5f703f9b  arion=ad5e617d  scripts=4d762df6  tests=bba9a3b9
+3fd5c037fd   tree=813a9e1f  arion=3e0fd098  scripts=010fa592  tests=8b82ef3d
+55c9f768af   tree=679a60d8  arion=94be44c9  scripts=7dc078d4  tests=35ca9e43
+81c013cc6d   tree=7dc780ff  arion=c8a503ce  scripts=4d762df6  tests=c30187e6
+
+## 4. parent chains (does the chain reach the pin?)
+-- 958511d371
+   ^1 5c505a413d
+   => REACHES THE FROZEN BASELINE at depth 1
+-- 3fd5c037fd56
+   ^1 ba3308ec83
+   ^2 55c9f768af
+   ^3 37effda998
+   ^4 0464924eb1
+   ^5 9ad860fa1b
+   ^6 5c87781bb1
+-- ba3308ec83
+   ^1 55c9f768af
+   ^2 37effda998
+   ^3 0464924eb1
+   ^4 9ad860fa1b
+   ^5 5c87781bb1
+   ^6 5e8ac2b982
+
+## 5. extraction diffs (content vs ancestry)
+# __pycache__ is excluded: running the suites writes .pyc into the tree used as
+# PYTHONPATH. The inventory digests in the report exclude __pycache__ too, so the
+# measurements are unaffected - re-verified below.
+
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/arion /tmp/agent21-retry/arion   # pin vs 958511d371: the retry patch's production delta
+Files /tmp/agent21-pin/arion/capabilities/registry.py and /tmp/agent21-retry/arion/capabilities/registry.py differ
+Files /tmp/agent21-pin/arion/orchestration/engine.py and /tmp/agent21-retry/arion/orchestration/engine.py differ
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/tests /tmp/agent21-retry/tests   # pin vs 958511d371: tests delta
+Only in /tmp/agent21-retry/tests: test_round5_retry_declaration_gates.py
+$ diff -rq --exclude=__pycache__ /tmp/agent21-retry/arion /tmp/agent21-a6head/arion   # 958511d371 vs 81c013cc: no further code change
+   IDENTICAL
+$ diff -rq --exclude=__pycache__ /tmp/agent21-retry/tests /tmp/agent21-a6head/tests   # 958511d371 vs 81c013cc: no further test change
+   IDENTICAL
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/arion /tmp/agent21-http/arion   # pin vs 3fd5c037: the HTTP prototype's production delta
+Files /tmp/agent21-pin/arion/capabilities/http.py and /tmp/agent21-http/arion/capabilities/http.py differ
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/tests /tmp/agent21-http/tests   # pin vs 3fd5c037: tests delta
+Only in /tmp/agent21-http/tests: test_round5_http_error_redaction.py
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/arion /tmp/agent21-rbase/arion   # pin vs ba3308ec83 (the 'tree-equivalent' remediation base)
+   IDENTICAL
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/tests /tmp/agent21-rbase/tests   # pin vs ba3308ec83: tests
+   IDENTICAL
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pin/docs /tmp/agent21-rbase/docs   # pin vs ba3308ec83: docs - NOT tree-equivalent
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: candidate-validation-round2.md
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: issue32-comment-attempt.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: pytest-candidate-after-fix.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: pytest-full-suite.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: r3-g03-probe-after.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: r3-g03-probe-before.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: r3-g04-candidate-after-fix.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: r3-g04-goal-terminality-after.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: r3-g04-goal-terminality-before.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-evidence/agent-06: task-episode-agreement.txt
+Only in /tmp/agent21-rbase/docs/coordination/agent-reports: agent-06-interim-status-2026-12-05.md
+Only in /tmp/agent21-rbase/docs/coordination/agent-reports: agent-06-issue32-entry.md
+Only in /tmp/agent21-rbase/docs/coordination/agent-reports: agent-06-port-queue.md
+Only in /tmp/agent21-rbase/docs/coordination/agent-reports: agent-06-reliability-implementation.md
+Only in /tmp/agent21-rbase/docs/coordination/agent-reports: agent-06-response.md
+
+## 6. inventory digests re-verified AFTER the suites wrote .pyc files into the trees
+$ python3 scripts/agent21_r6_inventory.py /tmp/agent21-pin arion
+arion    tree=/tmp/agent21-pin  files=  78  inventory_md5=a5c8328f5b6b90ef678eb0b46266edb9
+         declare with: AGENT21_R6_INVENTORY_MD5=a5c8328f5b6b90ef678eb0b46266edb9 AGENT21_R6_FILE_COUNT=78   (for AGENT21_R6_SHA=<full sha>)
+$ python3 scripts/agent21_r6_inventory.py /tmp/agent21-retry arion
+arion    tree=/tmp/agent21-retry  files=  78  inventory_md5=8e602d3a5b3dcfbb4041c7cca1d559cc
+         declare with: AGENT21_R6_INVENTORY_MD5=8e602d3a5b3dcfbb4041c7cca1d559cc AGENT21_R6_FILE_COUNT=78   (for AGENT21_R6_SHA=<full sha>)
+$ python3 scripts/agent21_r6_inventory.py /tmp/agent21-http arion
+arion    tree=/tmp/agent21-http  files=  78  inventory_md5=2501d419a32fc6fb200acc854ded279c
+         declare with: AGENT21_R6_INVENTORY_MD5=2501d419a32fc6fb200acc854ded279c AGENT21_R6_FILE_COUNT=78   (for AGENT21_R6_SHA=<full sha>)

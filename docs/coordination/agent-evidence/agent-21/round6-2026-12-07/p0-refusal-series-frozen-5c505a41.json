@@ -1,0 +1,272 @@
+{
+  "probe": "P0-refusal-series",
+  "tree": "/tmp/agent21-pin",
+  "report": {
+    "optional_true": {
+      "series": [
+        {
+          "invocation": 1,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "failed"
+          ],
+          "persisted_steps": [
+            0
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 2,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 2,
+          "task_statuses": [
+            "failed",
+            "failed"
+          ],
+          "persisted_steps": [
+            0,
+            0
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 3,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 3,
+          "task_statuses": [
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "persisted_steps": [
+            0,
+            0,
+            0
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 4,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 4,
+          "task_statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "persisted_steps": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 5,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 5,
+          "task_statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "persisted_steps": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 6,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 6,
+          "task_statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ],
+          "persisted_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "planned": 2
+        }
+      ],
+      "episodes": [
+        {
+          "error": "AttributeError(\"'SQLiteMemoryStore' object has no attribute 'list_episodes'\")"
+        }
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "goal.created",
+        "goal.evaluated",
+        "goal.run.claimed",
+        "goal.run.released",
+        "goal.submitted",
+        "memory.consolidated",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "progress.evaluated",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ]
+    },
+    "required_false": {
+      "series": [
+        {
+          "invocation": 1,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 2,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 3,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 4,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 5,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        },
+        {
+          "invocation": 6,
+          "returned": "completed",
+          "durable": "completed",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "completed"
+          ],
+          "persisted_steps": [
+            2
+          ],
+          "planned": 2
+        }
+      ],
+      "episodes": [
+        {
+          "error": "AttributeError(\"'SQLiteMemoryStore' object has no attribute 'list_episodes'\")"
+        }
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "goal.created",
+        "goal.evaluated",
+        "goal.run.claimed",
+        "goal.run.released",
+        "goal.state.changed",
+        "goal.submitted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "plan.versioned",
+        "planning.context.created",
+        "planning.memory.influence",
+        "progress.evaluated",
+        "reflection.created",
+        "step.started",
+        "strategy.outcome",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ]
+    }
+  }
+}
