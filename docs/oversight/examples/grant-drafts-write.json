@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "grant_id": "grant_3c9e1a7b2d40",
+  "created_at": "2026-12-03T18:00:00+00:00",
+  "created_by": "user:owner",
+  "reason": "Drafting session: up to ten small writes under drafts/ while I am at the keyboard.",
+  "policy_version": 2,
+  "policy_digest": "sha256:def5ead26d079a3b842bf9b38dde160f874d730542cab3c36219a60b7c1e3ca5",
+  "scope": "goal",
+  "goal_id": "goal_5b1c0d2e3f44",
+  "task_id": null,
+  "capability": "filesystem.write",
+  "action": "write",
+  "required_scope": "filesystem:write",
+  "boundary": {
+    "filesystem:path": {
+      "kind": "path_prefix",
+      "allowed_prefixes": [
+        "drafts/"
+      ]
+    }
+  },
+  "param_constraints": [
+    {
+      "name": "content",
+      "kind": "max_bytes",
+      "max_bytes": 4096,
+      "note": "Size only. A grant never pre-approves content."
+    },
+    {
+      "name": "overwrite",
+      "kind": "bool",
+      "value": false,
+      "note": "An existing file is never replaced under this grant."
+    },
+    {
+      "name": "path",
+      "kind": "prefix",
+      "prefix": "drafts/",
+      "note": "Restates the boundary so the brief can show it next to the parameter."
+    }
+  ],
+  "max_uses": 10,
+  "uses": 0,
+  "expires_at": "2026-12-03T20:00:00+00:00",
+  "allow_irreversible": false,
+  "suspend_on_uncertainty": true,
+  "status": "active",
+  "last_used_at": null,
+  "revoked_at": null,
+  "revoked_by": null,
+  "revoke_reason": null,
+  "invalidated_by_policy_version": null,
+  "grant_digest": "sha256:bc5f0c4687681facf00268c6ffacd86436a2bf282087e95038f9a2701905e949"
+}

@@ -51,6 +51,12 @@ class FlakyCapability:
             raise CapabilityError("transient failure")
         return {"content": "ok"}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"content": "ok"}
+
 
 def _make_task(engine, capability, max_attempts=2, verification=None):
     goal = engine.submit_goal("run")

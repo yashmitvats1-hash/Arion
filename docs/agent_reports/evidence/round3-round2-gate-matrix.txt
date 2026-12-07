@@ -1,0 +1,26 @@
+ARION ROUND 3 - ROUND 2 GATE MATRIX ON EVERY ACTIVE HEAD
+==============================================================================
+Date (UTC): 2026-12-04   Author: Agent 1
+Identical to the Round 2 table in round3-gate-matrix.txt (same runs).
+
+    tree    sha      C03         C05         C07         C11-legacy  C11-poisonedC12         R22-C08     other
+    main    77dad38  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    mine    0b00b32  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        0
+    a6      0ba6b8e  ok          ok          FAIL        ok          FAIL        ok          ok          10
+    a6r3    baa315b  ok          ok          FAIL        ok          FAIL        ok          ok          8
+    a3      0dae803  ok          ok          FAIL        ok          FAIL        ok          ok          7
+    a3r3    f10fda7  ok          ok          FAIL        ok          FAIL        ok          ok          7
+    a10     f52539d  ok          ok          FAIL        ok          FAIL        ok          ok          9
+    a10r3   1b1f691  ok          ok          FAIL        ok          FAIL        ok          ok          9
+    a11     865a55c  FAIL        FAIL        FAIL        ok          FAIL        FAIL        FAIL        11
+    a11r3   39ade73  FAIL        FAIL        FAIL        ok          FAIL        FAIL        FAIL        11
+    a12     62a5355  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a12r3   0a4c9b4  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a4      6a89076  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a4r3    127f475  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a8      cbd98b0  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a9      0ffa517  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a22r3   5a2714b  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a24     82b6673  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a27     5d0067f  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11
+    a19     3b7fb57  FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        FAIL        11

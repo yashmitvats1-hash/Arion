@@ -18,6 +18,7 @@ from arion.capabilities.registry import (
     CapabilityRegistry,
     HISTORICAL_DEFAULT_POLICY,
     KNOWN_VERIFICATION_POLICIES,
+    NO_EVIDENCE_POLICY,
     VerificationResolutionError,
     is_mutating,
     resolve_verification_policy,
@@ -56,11 +57,16 @@ def test_registry_default_applies_when_read_only_request_missing():
     assert args == {"keys": ["x"]}
 
 
-def test_read_only_missing_everything_falls_back_to_history():
-    """The historical default survives for reads - M7 fixes MUTATIONS only."""
+def test_read_only_missing_everything_is_no_evidence_not_history():
+    """Canonical outcome contract (Round 2.2, T3): a read that declares no
+    evidence anywhere does NOT inherit the historical `non_empty` shape check.
+    It resolves to NO_EVIDENCE_POLICY, which is deliberately not a member of
+    the known policies and whose outcome can only be UNVERIFIABLE."""
     policy, args, authority = resolve_verification_policy(_spec(), None)
-    assert policy == HISTORICAL_DEFAULT_POLICY
-    assert authority == "historical_default"
+    assert policy == NO_EVIDENCE_POLICY
+    assert authority == "no_evidence"
+    assert policy not in KNOWN_VERIFICATION_POLICIES
+    assert policy != HISTORICAL_DEFAULT_POLICY
 
 
 def test_read_only_unknown_policy_is_left_for_verify_to_fail():
@@ -113,6 +119,32 @@ def test_mutation_with_unknown_policy_and_no_default_fails_closed():
     assert "'made_up'" in str(exc.value)
 
 
+# ---------------------------------------------------------------------------
+# F04: a semantic registry default outranks the proposer for READ-ONLY actions
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("proposed", ["non_empty", "schema_keys", "http_status_ok", None])
+def test_semantic_default_outranks_the_proposer_for_read_only(proposed):
+    """An HTTP 500 has `status` and `body` keys; shape-only verification
+    would call that a successful fetch."""
+    spec = _spec(default={"policy": "http_status_ok", "args": {"min": 200, "max": 299}})
+    requested = VerificationPolicy(proposed) if proposed else None
+    policy, args, authority = resolve_verification_policy(spec, requested)
+    assert policy == "http_status_ok"
+    assert args == {"min": 200, "max": 299}
+    assert authority == "registry"
+
+
+def test_shape_only_default_still_leaves_read_only_explicit_policy_honoured():
+    """The F04 rule is scoped to SEMANTIC defaults: a shape-only registry
+    default does not start outranking an explicit read-only request."""
+    spec = _spec(default={"policy": "non_empty"})
+    policy, _, authority = resolve_verification_policy(
+        spec, VerificationPolicy("schema_keys", {"keys": ["content"]}))
+    assert (policy, authority) == ("schema_keys", "explicit")
+
+
 def test_custom_mutating_capability_with_explicit_known_policy_still_runs():
     """A mutating capability declaring no default is NOT bricked.
 
@@ -128,7 +160,8 @@ def test_custom_mutating_capability_with_explicit_known_policy_still_runs():
 
 def test_known_policies_match_what_verify_implements():
     assert KNOWN_VERIFICATION_POLICIES == frozenset(
-        {"non_empty", "schema_keys", "write_verified", "append_verified"}
+        {"non_empty", "schema_keys", "write_verified", "append_verified",
+         "http_status_ok"}
     )
 
 

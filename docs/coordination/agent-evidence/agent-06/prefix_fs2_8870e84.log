@@ -1,0 +1,31 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_plan_for_another_resource_does_not_complete_the_goal ___________
+
+root = PosixPath('/tmp/pytest-of-user/pytest-19/test_plan_for_another_resource0')
+
+    @_baseline_defect("FS-2", "a plan that reads a different resource completes the goal")
+    def test_plan_for_another_resource_does_not_complete_the_goal(root):
+        """Coverage is about the goal's own resource: reading other.txt is not
+        an implementation of 'read notes.txt'."""
+        (root / "sandbox" / "notes.txt").write_text("NOTES", encoding="utf-8")
+        (root / "sandbox" / "other.txt").write_text("OTHER", encoding="utf-8")
+        planner = RealModelPlanner(_MisplanningRouter([_model_read_step("other.txt")]),
+                                   fallback_enabled=False)
+        with closing(_engine(root, planner=planner)) as engine:
+            goal = engine.submit_goal("read notes.txt")
+            after = engine.run_goal(goal.id)
+            task = _last_task(engine, goal.id)
+            executed = [s.params.get("path") for s in task.steps
+                        if s.status == StepStatus.SUCCEEDED]
+            if "notes.txt" not in executed:
+>               assert task.status != TaskStatus.COMPLETED, "the goal's own resource was never read"
+E               AssertionError: the goal's own resource was never read
+E               assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_d21924c81ca1', goal_id='goal_e84d49e26d46', description='read notes.txt', status=<TaskStatus.COMPLETED: ...06:54:27.582381+00:00', updated_at='2026-12-05T06:54:27.617301+00:00', completed_at='2026-12-05T06:54:27.617281+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_false_success_end_to_end.py:595: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_false_success_end_to_end.py::test_plan_for_another_resource_does_not_complete_the_goal
+EXIT=1

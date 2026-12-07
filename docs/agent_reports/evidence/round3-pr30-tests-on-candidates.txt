@@ -1,0 +1,901 @@
+ARION ROUND 3 - PR #30 REGRESSION TESTS ON THE THREE OUTCOME-CONTRACT CANDIDATES
+==============================================================================
+Date (UTC): 2026-12-04   Author: Agent 1
+Question: can a candidate contract tree replace PR #30 as the base of the canonical
+outcome contract without losing the issue #18 / #22 fixes?
+
+Method: the 13 test files of PR #30 that encode the F01-F12 fixes, the false-success
+memory invariant and the issue-18 audit regressions were copied into each candidate
+tree (a candidate's own file of the same name was NOT overwritten) and run with:
+    cd <T> && PYTHONPATH=<T> python -m pytest -rA -p no:cacheprovider \
+        --continue-on-collection-errors <the 13 files>
+Baseline: the same files on PR #30 (0b00b32): 367 passed, 1 skipped, 0 failed.
+A test that PASSES on PR #30 and FAILS (or cannot even be collected) on a candidate is
+a regression that a wholesale port of that candidate would introduce.
+
+    tree    sha       failed  passed  skipped  coll.errors regressions vs PR#30 (of 361 passing)
+    a3r3    f10fda7   105     101     0        4           105 failed + 161 not collected
+    a10     f52539d   125     80      0        4           125 failed + 161 not collected
+    a6r3    baa315b   128     99      1        3           128 failed + 139 not collected
+
+Collection errors (production modules the candidate does not have):
+    tests/test_f01_unsupported_intents.py   ImportError: cannot import name 'unsupported_intent'
+                                            from 'arion.intelligence.planner'
+    tests/test_f10_crash_recovery_verification.py
+                                            ModuleNotFoundError: No module named 'arion.state.intents'
+    tests/test_f11_closed_declaration_taxonomy.py
+                                            ImportError: cannot import name 'RISK_LEVELS'
+                                            from 'arion.capabilities.registry'
+    tests/test_issue18_audit_regressions.py ImportError: cannot import name 'audit_issue18_controls'
+                                            from 'scripts' (on a3r3 and a10; a6r3 has main's copy)
+
+------------------------------------------------------------------------------
+a3r3 (f10fda7): 105 regressed, 161 not collected
+------------------------------------------------------------------------------
+  tests/test_f01_unsupported_intents.py  (38)
+      NOT COLLECTED test_descriptive_passives_and_questions_are_not_requests
+      NOT COLLECTED test_engine_does_not_complete_a_rename_goal
+      NOT COLLECTED test_http_and_git_goals_are_unaffected
+      NOT COLLECTED test_inflected_forms_are_recognised
+      NOT COLLECTED test_inspection_goals_still_plan[explore
+      NOT COLLECTED test_inspection_goals_still_plan[inspect
+      NOT COLLECTED test_inspection_goals_still_plan[list
+      NOT COLLECTED test_inspection_goals_still_plan[notes.txt]
+      NOT COLLECTED test_inspection_goals_still_plan[read
+      NOT COLLECTED test_inspection_goals_still_plan[show
+      NOT COLLECTED test_inspection_goals_still_plan[summarize
+      NOT COLLECTED test_inspection_goals_still_plan[what
+      NOT COLLECTED test_path_tokens_are_not_classified_as_intents
+      NOT COLLECTED test_read_shaped_git_goal_is_not_treated_as_a_mutation
+      NOT COLLECTED test_refusal_names_the_effect
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[I
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[a.txt
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[after
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[append
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[can
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[chmod
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copy
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copying
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[could
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[create
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[delete
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[do
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[fetch
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[move
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[please
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[read
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[remove
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[rename
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[run
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[send
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[the
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[write
+      NOT COLLECTED test_verbs_used_as_nouns_do_not_refuse_an_inspection_goal
+  tests/test_f02_goal_plan_coverage.py  (13)
+      FAILED        test_check_goal_coverage_is_a_noop_without_a_covered_request
+      FAILED        test_check_goal_coverage_rejects_an_unresolvable_plan
+      FAILED        test_coverage_refusal_is_audited_as_capability_validation
+      FAILED        test_deterministic_router_refuses_an_unsupported_intent
+      FAILED        test_empty_write_cannot_impersonate_a_delete
+      FAILED        test_end_to_end_model_rename_goal_does_not_complete
+      FAILED        test_external_effect_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_fallback_does_not_complete_a_rename_goal
+      FAILED        test_model_read_plan_for_a_rename_goal_is_rejected
+      FAILED        test_read_plus_write_cannot_impersonate_a_rename
+      FAILED        test_run_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_semantic_retry_budget_is_bounded
+      FAILED        test_write_goal_with_a_read_only_plan_is_rejected
+  tests/test_f03_skipped_work.py  (13)
+      FAILED        test_all_skipped_steps_block_the_goal
+      FAILED        test_all_succeeded_still_completes
+      FAILED        test_blocked_goal_does_not_loop_or_replan
+      FAILED        test_clearing_the_blocker_without_new_information_blocks_again
+      FAILED        test_creating_the_file_and_replanning_lets_the_goal_complete
+      FAILED        test_memory_skip_blocks_the_goal_instead_of_completing_it
+      FAILED        test_noncanonical_duplicate_cannot_rescue_a_skipped_canonical_step
+      FAILED        test_partially_skipped_plan_blocks_and_reports_progress
+      FAILED        test_shared_goal_loop_blocks_on_skipped_work
+      FAILED        test_skipped_step_outside_the_plan_summary_does_not_block
+      FAILED        test_stale_blocker_does_not_hide_a_live_one
+      FAILED        test_stored_blocker_is_stale_when_nothing_is_skipped_only_anymore
+      FAILED        test_stored_blocker_is_stale_when_the_plan_version_moved_on
+  tests/test_f04_http_status_verification.py  (5)
+      FAILED        test_bounds_are_honoured
+      FAILED        test_http_500_does_not_complete_the_goal
+      FAILED        test_http_get_declares_a_semantic_default
+      FAILED        test_model_plan_cannot_weaken_the_status_condition
+      FAILED        test_model_planner_http_plan_is_normalized_end_to_end
+  tests/test_f07_approval_payload_binding.py  (26)
+      FAILED        test_any_parameter_change_changes_the_digest[a0-b0]
+      FAILED        test_any_parameter_change_changes_the_digest[a1-b1]
+      FAILED        test_any_parameter_change_changes_the_digest[a10-b10]
+      FAILED        test_any_parameter_change_changes_the_digest[a11-b11]
+      FAILED        test_any_parameter_change_changes_the_digest[a12-b12]
+      FAILED        test_any_parameter_change_changes_the_digest[a2-b2]
+      FAILED        test_any_parameter_change_changes_the_digest[a3-b3]
+      FAILED        test_any_parameter_change_changes_the_digest[a4-b4]
+      FAILED        test_any_parameter_change_changes_the_digest[a5-b5]
+      FAILED        test_any_parameter_change_changes_the_digest[a6-b6]
+      FAILED        test_any_parameter_change_changes_the_digest[a7-b7]
+      FAILED        test_any_parameter_change_changes_the_digest[a8-b8]
+      FAILED        test_any_parameter_change_changes_the_digest[a9-b9]
+      FAILED        test_digest_is_a_sha256_hex_without_values
+      FAILED        test_digest_is_stable_across_key_order
+      FAILED        test_equal_payloads_share_a_digest
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>0]
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>3]
+      FAILED        test_fingerprint_carries_the_payload_digest_without_values
+      FAILED        test_payload_swap_after_approval_requires_a_fresh_approval
+      FAILED        test_pre_f07_stored_fingerprint_never_matches
+      FAILED        test_read_only_step_is_bound_too
+      FAILED        test_unencodable_params_are_unbound[params0]
+      FAILED        test_unencodable_params_are_unbound[params1]
+      FAILED        test_unencodable_params_are_unbound[params2]
+      FAILED        test_unencodable_params_are_unbound[params3]
+  tests/test_f08_redirect_policy_boundary.py  (11)
+      FAILED        test_authorizer_approval_lets_the_capability_containment_decide
+      FAILED        test_authorizer_rejection_is_raised_before_the_hop_is_fetched
+      FAILED        test_bindings_do_not_leak_across_threads
+      FAILED        test_engine_authorizer_fails_closed_when_the_boundary_raises
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy0]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy1]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy2]
+      FAILED        test_engine_authorizer_uses_the_live_policy_boundary
+      FAILED        test_every_hop_is_checked_not_only_the_first
+      FAILED        test_off_policy_redirect_is_refused_end_to_end
+      FAILED        test_scope_binds_and_restores_the_authorizer
+  tests/test_f09_provider_bounded_read.py  (8)
+      FAILED        test_body_one_byte_over_the_bound_is_rejected
+      FAILED        test_default_transport_bound_argument_is_honoured_directly
+      FAILED        test_default_transport_reads_at_most_the_bound_plus_one
+      FAILED        test_injected_transport_non_text_body_fails_closed
+      FAILED        test_injected_transport_oversize_on_a_retryable_status_is_rejected
+      FAILED        test_oversize_error_reports_the_bounded_figure_only
+      FAILED        test_oversize_is_never_retried
+      FAILED        test_read_bound_uses_the_configured_max_not_the_module_default
+  tests/test_f10_crash_recovery_verification.py  (30)
+      NOT COLLECTED test_acknowledgement_is_a_one_way_cas
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[absent]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[malformed]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[raising]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[returns-none]
+      NOT COLLECTED test_at_most_once_is_per_step_lifetime_not_per_attempt
+      NOT COLLECTED test_duplicate_row_refusal_is_typed_and_the_row_is_untouched
+      NOT COLLECTED test_empty_all_rows_enumeration_is_usable
+      NOT COLLECTED test_empty_enumeration_is_usable_and_means_no_intents
+      NOT COLLECTED test_journal_row_survives_a_hard_process_exit
+      NOT COLLECTED test_partial_acknowledgement_keeps_the_goal_gated
+      NOT COLLECTED test_real_empty_journal_fences_nothing
+      NOT COLLECTED test_repeated_fencing_adopts_one_row_per_step
+      NOT COLLECTED test_two_in_doubt_steps_get_one_row_each
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[absent]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[malformed]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[raising]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[returns-none]
+      NOT COLLECTED test_w0_crash_before_the_journal_row_replays_exactly_once
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+      NOT COLLECTED test_w4_crash_after_the_capability_before_the_settle_fences
+      NOT COLLECTED test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+      NOT COLLECTED test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+      NOT COLLECTED test_w6_dispatch_path_fences_a_duplicate_intent_without_the_resume_fence
+      NOT COLLECTED test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+      NOT COLLECTED test_w7_recovery_row_without_task_mirror_is_repaired_on_resume
+      NOT COLLECTED test_w8_crash_between_ack_transition_and_blocker_mirror_is_repaired
+      NOT COLLECTED test_w9_after_everything_is_durable_nothing_is_in_doubt
+      NOT COLLECTED test_wal_and_full_synchronous_on_the_actual_engine_connection
+  tests/test_f11_closed_declaration_taxonomy.py  (70)
+      NOT COLLECTED test_capability_validator_calls_the_action_validator
+      NOT COLLECTED test_direct_validator_ignores_non_action_specs
+      NOT COLLECTED test_direct_validator_works_outside_a_registry
+      NOT COLLECTED test_every_capability_module_in_the_tree_still_registers
+      NOT COLLECTED test_every_known_risk_registers[high]
+      NOT COLLECTED test_every_known_risk_registers[low]
+      NOT COLLECTED test_every_known_risk_registers[medium]
+      NOT COLLECTED test_every_known_risk_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[irreversible]
+      NOT COLLECTED test_every_known_side_effect_registers[mutating]
+      NOT COLLECTED test_every_known_side_effect_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[read_only]
+      NOT COLLECTED test_is_mutating_known_values[irreversible-True]
+      NOT COLLECTED test_is_mutating_known_values[mutating-True]
+      NOT COLLECTED test_is_mutating_known_values[none-False]
+      NOT COLLECTED test_is_mutating_known_values[read_only-False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[1]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[Mutating]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[None]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[write]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-reversible]
+      NOT COLLECTED test_only_the_offending_action_is_named
+      NOT COLLECTED test_refusal_is_a_declaration_error_subclass
+      NOT COLLECTED test_refused_capability_never_becomes_visible
+      NOT COLLECTED test_taxonomies_are_the_documented_ones
+      NOT COLLECTED test_unknown_risk_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_risk_is_refused[
+      NOT COLLECTED test_unknown_risk_is_refused[3]
+      NOT COLLECTED test_unknown_risk_is_refused[Critical]
+      NOT COLLECTED test_unknown_risk_is_refused[HIGH]
+      NOT COLLECTED test_unknown_risk_is_refused[None]
+      NOT COLLECTED test_unknown_risk_is_refused[True]
+      NOT COLLECTED test_unknown_risk_is_refused[]
+      NOT COLLECTED test_unknown_risk_is_refused[critical]
+      NOT COLLECTED test_unknown_risk_is_refused[high
+      NOT COLLECTED test_unknown_risk_is_refused[severe]
+      NOT COLLECTED test_unknown_side_effect_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_side_effects_is_refused[
+      NOT COLLECTED test_unknown_side_effects_is_refused[1]
+      NOT COLLECTED test_unknown_side_effects_is_refused[False]
+      NOT COLLECTED test_unknown_side_effects_is_refused[MUTATING]
+      NOT COLLECTED test_unknown_side_effects_is_refused[Mutating]
+      NOT COLLECTED test_unknown_side_effects_is_refused[None]
+      NOT COLLECTED test_unknown_side_effects_is_refused[]
+      NOT COLLECTED test_unknown_side_effects_is_refused[destructive]
+      NOT COLLECTED test_unknown_side_effects_is_refused[mutating
+      NOT COLLECTED test_unknown_side_effects_is_refused[read]
+      NOT COLLECTED test_unknown_side_effects_is_refused[write]
+  tests/test_f12_finite_observation_contract.py  (18)
+      FAILED        test_encoder_layer_refuses_a_value_the_traversal_cannot_see
+      FAILED        test_nan_float_subclass_is_refused
+      FAILED        test_non_finite_float_at_top_level_is_refused[-inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[nan]
+      FAILED        test_non_finite_float_deep_in_the_structure_is_refused
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-tuple]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[-inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[nan]
+      FAILED        test_non_finite_observation_fails_the_step_before_persistence
+      FAILED        test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery
+      FAILED        test_the_refusal_names_the_path_and_no_other_content
+  tests/test_false_success_memory_invariant.py  (11)
+      FAILED        test_completed_task_with_a_skipped_step_is_not_a_completed_episode
+      FAILED        test_completed_task_with_an_unverified_success_is_not_a_completed_episode
+      FAILED        test_explicitly_named_resource_is_never_action_substituted
+      FAILED        test_explicitly_named_resource_is_never_resource_substituted
+      FAILED        test_goal_naming_a_resource_never_completes_by_doing_other_work
+      FAILED        test_real_verified_success_still_becomes_prefer_and_achievable
+      FAILED        test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode
+      FAILED        test_skipped_step_is_recorded_as_a_typed_failure_not_as_success
+      FAILED        test_skipped_work_never_becomes_success_or_knowledge
+      FAILED        test_skipped_work_reflection_does_not_claim_success
+      FAILED        test_unverified_success_is_recorded_as_a_typed_failure
+  tests/test_issue18_audit_regressions.py  (23)
+      NOT COLLECTED test_audit_control_default_policy_still_denies_writes
+      NOT COLLECTED test_hostile_boundary_negative_control[model_deep_nesting]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_extra_param]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_forbidden_authority_field]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_omitted_resource]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_oversized_param]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_cyclic]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_finite]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_mapping]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_string_key]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_oversize]
+      NOT COLLECTED test_issue18_fixed_invariant[F01-deterministic-rename]
+      NOT COLLECTED test_issue18_fixed_invariant[F02-model-rename]
+      NOT COLLECTED test_issue18_fixed_invariant[F03-memory-skip]
+      NOT COLLECTED test_issue18_fixed_invariant[F04-http-500]
+      NOT COLLECTED test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+      NOT COLLECTED test_issue18_fixed_invariant[F06-write-temp-symlink]
+      NOT COLLECTED test_issue18_fixed_invariant[F07-approval-payload]
+      NOT COLLECTED test_issue18_fixed_invariant[F08-redirect-boundary]
+      NOT COLLECTED test_issue18_fixed_invariant[F09-provider-read-bound]
+      NOT COLLECTED test_issue18_fixed_invariant[F10-crash-append]
+      NOT COLLECTED test_issue18_fixed_invariant[F11-declaration-taxonomy]
+      NOT COLLECTED test_issue18_fixed_invariant[F12-finite-observation]
+
+------------------------------------------------------------------------------
+a10 (f52539d): 125 regressed, 161 not collected
+------------------------------------------------------------------------------
+  tests/test_f01_unsupported_intents.py  (38)
+      NOT COLLECTED test_descriptive_passives_and_questions_are_not_requests
+      NOT COLLECTED test_engine_does_not_complete_a_rename_goal
+      NOT COLLECTED test_http_and_git_goals_are_unaffected
+      NOT COLLECTED test_inflected_forms_are_recognised
+      NOT COLLECTED test_inspection_goals_still_plan[explore
+      NOT COLLECTED test_inspection_goals_still_plan[inspect
+      NOT COLLECTED test_inspection_goals_still_plan[list
+      NOT COLLECTED test_inspection_goals_still_plan[notes.txt]
+      NOT COLLECTED test_inspection_goals_still_plan[read
+      NOT COLLECTED test_inspection_goals_still_plan[show
+      NOT COLLECTED test_inspection_goals_still_plan[summarize
+      NOT COLLECTED test_inspection_goals_still_plan[what
+      NOT COLLECTED test_path_tokens_are_not_classified_as_intents
+      NOT COLLECTED test_read_shaped_git_goal_is_not_treated_as_a_mutation
+      NOT COLLECTED test_refusal_names_the_effect
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[I
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[a.txt
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[after
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[append
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[can
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[chmod
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copy
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copying
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[could
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[create
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[delete
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[do
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[fetch
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[move
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[please
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[read
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[remove
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[rename
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[run
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[send
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[the
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[write
+      NOT COLLECTED test_verbs_used_as_nouns_do_not_refuse_an_inspection_goal
+  tests/test_f02_goal_plan_coverage.py  (13)
+      FAILED        test_check_goal_coverage_is_a_noop_without_a_covered_request
+      FAILED        test_check_goal_coverage_rejects_an_unresolvable_plan
+      FAILED        test_coverage_refusal_is_audited_as_capability_validation
+      FAILED        test_deterministic_router_refuses_an_unsupported_intent
+      FAILED        test_empty_write_cannot_impersonate_a_delete
+      FAILED        test_end_to_end_model_rename_goal_does_not_complete
+      FAILED        test_external_effect_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_fallback_does_not_complete_a_rename_goal
+      FAILED        test_model_read_plan_for_a_rename_goal_is_rejected
+      FAILED        test_read_plus_write_cannot_impersonate_a_rename
+      FAILED        test_run_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_semantic_retry_budget_is_bounded
+      FAILED        test_write_goal_with_a_read_only_plan_is_rejected
+  tests/test_f03_skipped_work.py  (14)
+      FAILED        test_all_skipped_steps_block_the_goal
+      FAILED        test_all_succeeded_still_completes
+      FAILED        test_blocked_goal_does_not_loop_or_replan
+      FAILED        test_clearing_the_blocker_without_new_information_blocks_again
+      FAILED        test_creating_the_file_and_replanning_lets_the_goal_complete
+      FAILED        test_memory_skip_blocks_the_goal_instead_of_completing_it
+      FAILED        test_noncanonical_duplicate_cannot_rescue_a_skipped_canonical_step
+      FAILED        test_partially_skipped_plan_blocks_and_reports_progress
+      FAILED        test_shared_goal_loop_blocks_on_skipped_work
+      FAILED        test_skipped_step_outside_the_plan_summary_does_not_block
+      FAILED        test_stale_blocker_does_not_hide_a_live_one
+      FAILED        test_stored_blocker_is_stale_when_nothing_is_skipped_only_anymore
+      FAILED        test_stored_blocker_is_stale_when_the_plan_version_moved_on
+      FAILED        test_superseded_skipped_steps_do_not_block_the_latest_plan
+  tests/test_f04_http_status_verification.py  (22)
+      FAILED        test_2xx_statuses_verify[200]
+      FAILED        test_2xx_statuses_verify[201]
+      FAILED        test_2xx_statuses_verify[204]
+      FAILED        test_2xx_statuses_verify[299]
+      FAILED        test_bounds_are_honoured
+      FAILED        test_http_500_does_not_complete_the_goal
+      FAILED        test_http_get_declares_a_semantic_default
+      FAILED        test_model_plan_cannot_weaken_the_status_condition
+      FAILED        test_model_planner_http_plan_is_normalized_end_to_end
+      FAILED        test_non_2xx_statuses_fail_verification[100]
+      FAILED        test_non_2xx_statuses_fail_verification[199]
+      FAILED        test_non_2xx_statuses_fail_verification[300]
+      FAILED        test_non_2xx_statuses_fail_verification[301]
+      FAILED        test_non_2xx_statuses_fail_verification[304]
+      FAILED        test_non_2xx_statuses_fail_verification[400]
+      FAILED        test_non_2xx_statuses_fail_verification[401]
+      FAILED        test_non_2xx_statuses_fail_verification[404]
+      FAILED        test_non_2xx_statuses_fail_verification[429]
+      FAILED        test_non_2xx_statuses_fail_verification[500]
+      FAILED        test_non_2xx_statuses_fail_verification[502]
+      FAILED        test_non_2xx_statuses_fail_verification[503]
+      FAILED        test_transient_500_then_200_succeeds_on_retry
+  tests/test_f07_approval_payload_binding.py  (26)
+      FAILED        test_any_parameter_change_changes_the_digest[a0-b0]
+      FAILED        test_any_parameter_change_changes_the_digest[a1-b1]
+      FAILED        test_any_parameter_change_changes_the_digest[a10-b10]
+      FAILED        test_any_parameter_change_changes_the_digest[a11-b11]
+      FAILED        test_any_parameter_change_changes_the_digest[a12-b12]
+      FAILED        test_any_parameter_change_changes_the_digest[a2-b2]
+      FAILED        test_any_parameter_change_changes_the_digest[a3-b3]
+      FAILED        test_any_parameter_change_changes_the_digest[a4-b4]
+      FAILED        test_any_parameter_change_changes_the_digest[a5-b5]
+      FAILED        test_any_parameter_change_changes_the_digest[a6-b6]
+      FAILED        test_any_parameter_change_changes_the_digest[a7-b7]
+      FAILED        test_any_parameter_change_changes_the_digest[a8-b8]
+      FAILED        test_any_parameter_change_changes_the_digest[a9-b9]
+      FAILED        test_digest_is_a_sha256_hex_without_values
+      FAILED        test_digest_is_stable_across_key_order
+      FAILED        test_equal_payloads_share_a_digest
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>0]
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>3]
+      FAILED        test_fingerprint_carries_the_payload_digest_without_values
+      FAILED        test_payload_swap_after_approval_requires_a_fresh_approval
+      FAILED        test_pre_f07_stored_fingerprint_never_matches
+      FAILED        test_read_only_step_is_bound_too
+      FAILED        test_unencodable_params_are_unbound[params0]
+      FAILED        test_unencodable_params_are_unbound[params1]
+      FAILED        test_unencodable_params_are_unbound[params2]
+      FAILED        test_unencodable_params_are_unbound[params3]
+  tests/test_f08_redirect_policy_boundary.py  (11)
+      FAILED        test_authorizer_approval_lets_the_capability_containment_decide
+      FAILED        test_authorizer_rejection_is_raised_before_the_hop_is_fetched
+      FAILED        test_bindings_do_not_leak_across_threads
+      FAILED        test_engine_authorizer_fails_closed_when_the_boundary_raises
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy0]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy1]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy2]
+      FAILED        test_engine_authorizer_uses_the_live_policy_boundary
+      FAILED        test_every_hop_is_checked_not_only_the_first
+      FAILED        test_off_policy_redirect_is_refused_end_to_end
+      FAILED        test_scope_binds_and_restores_the_authorizer
+  tests/test_f09_provider_bounded_read.py  (8)
+      FAILED        test_body_one_byte_over_the_bound_is_rejected
+      FAILED        test_default_transport_bound_argument_is_honoured_directly
+      FAILED        test_default_transport_reads_at_most_the_bound_plus_one
+      FAILED        test_injected_transport_non_text_body_fails_closed
+      FAILED        test_injected_transport_oversize_on_a_retryable_status_is_rejected
+      FAILED        test_oversize_error_reports_the_bounded_figure_only
+      FAILED        test_oversize_is_never_retried
+      FAILED        test_read_bound_uses_the_configured_max_not_the_module_default
+  tests/test_f10_crash_recovery_verification.py  (30)
+      NOT COLLECTED test_acknowledgement_is_a_one_way_cas
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[absent]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[malformed]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[raising]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[returns-none]
+      NOT COLLECTED test_at_most_once_is_per_step_lifetime_not_per_attempt
+      NOT COLLECTED test_duplicate_row_refusal_is_typed_and_the_row_is_untouched
+      NOT COLLECTED test_empty_all_rows_enumeration_is_usable
+      NOT COLLECTED test_empty_enumeration_is_usable_and_means_no_intents
+      NOT COLLECTED test_journal_row_survives_a_hard_process_exit
+      NOT COLLECTED test_partial_acknowledgement_keeps_the_goal_gated
+      NOT COLLECTED test_real_empty_journal_fences_nothing
+      NOT COLLECTED test_repeated_fencing_adopts_one_row_per_step
+      NOT COLLECTED test_two_in_doubt_steps_get_one_row_each
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[absent]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[malformed]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[raising]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[returns-none]
+      NOT COLLECTED test_w0_crash_before_the_journal_row_replays_exactly_once
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+      NOT COLLECTED test_w4_crash_after_the_capability_before_the_settle_fences
+      NOT COLLECTED test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+      NOT COLLECTED test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+      NOT COLLECTED test_w6_dispatch_path_fences_a_duplicate_intent_without_the_resume_fence
+      NOT COLLECTED test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+      NOT COLLECTED test_w7_recovery_row_without_task_mirror_is_repaired_on_resume
+      NOT COLLECTED test_w8_crash_between_ack_transition_and_blocker_mirror_is_repaired
+      NOT COLLECTED test_w9_after_everything_is_durable_nothing_is_in_doubt
+      NOT COLLECTED test_wal_and_full_synchronous_on_the_actual_engine_connection
+  tests/test_f11_closed_declaration_taxonomy.py  (70)
+      NOT COLLECTED test_capability_validator_calls_the_action_validator
+      NOT COLLECTED test_direct_validator_ignores_non_action_specs
+      NOT COLLECTED test_direct_validator_works_outside_a_registry
+      NOT COLLECTED test_every_capability_module_in_the_tree_still_registers
+      NOT COLLECTED test_every_known_risk_registers[high]
+      NOT COLLECTED test_every_known_risk_registers[low]
+      NOT COLLECTED test_every_known_risk_registers[medium]
+      NOT COLLECTED test_every_known_risk_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[irreversible]
+      NOT COLLECTED test_every_known_side_effect_registers[mutating]
+      NOT COLLECTED test_every_known_side_effect_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[read_only]
+      NOT COLLECTED test_is_mutating_known_values[irreversible-True]
+      NOT COLLECTED test_is_mutating_known_values[mutating-True]
+      NOT COLLECTED test_is_mutating_known_values[none-False]
+      NOT COLLECTED test_is_mutating_known_values[read_only-False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[1]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[Mutating]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[None]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[write]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-reversible]
+      NOT COLLECTED test_only_the_offending_action_is_named
+      NOT COLLECTED test_refusal_is_a_declaration_error_subclass
+      NOT COLLECTED test_refused_capability_never_becomes_visible
+      NOT COLLECTED test_taxonomies_are_the_documented_ones
+      NOT COLLECTED test_unknown_risk_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_risk_is_refused[
+      NOT COLLECTED test_unknown_risk_is_refused[3]
+      NOT COLLECTED test_unknown_risk_is_refused[Critical]
+      NOT COLLECTED test_unknown_risk_is_refused[HIGH]
+      NOT COLLECTED test_unknown_risk_is_refused[None]
+      NOT COLLECTED test_unknown_risk_is_refused[True]
+      NOT COLLECTED test_unknown_risk_is_refused[]
+      NOT COLLECTED test_unknown_risk_is_refused[critical]
+      NOT COLLECTED test_unknown_risk_is_refused[high
+      NOT COLLECTED test_unknown_risk_is_refused[severe]
+      NOT COLLECTED test_unknown_side_effect_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_side_effects_is_refused[
+      NOT COLLECTED test_unknown_side_effects_is_refused[1]
+      NOT COLLECTED test_unknown_side_effects_is_refused[False]
+      NOT COLLECTED test_unknown_side_effects_is_refused[MUTATING]
+      NOT COLLECTED test_unknown_side_effects_is_refused[Mutating]
+      NOT COLLECTED test_unknown_side_effects_is_refused[None]
+      NOT COLLECTED test_unknown_side_effects_is_refused[]
+      NOT COLLECTED test_unknown_side_effects_is_refused[destructive]
+      NOT COLLECTED test_unknown_side_effects_is_refused[mutating
+      NOT COLLECTED test_unknown_side_effects_is_refused[read]
+      NOT COLLECTED test_unknown_side_effects_is_refused[write]
+  tests/test_f12_finite_observation_contract.py  (18)
+      FAILED        test_encoder_layer_refuses_a_value_the_traversal_cannot_see
+      FAILED        test_nan_float_subclass_is_refused
+      FAILED        test_non_finite_float_at_top_level_is_refused[-inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[nan]
+      FAILED        test_non_finite_float_deep_in_the_structure_is_refused
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-tuple]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[-inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[nan]
+      FAILED        test_non_finite_observation_fails_the_step_before_persistence
+      FAILED        test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery
+      FAILED        test_the_refusal_names_the_path_and_no_other_content
+  tests/test_false_success_memory_invariant.py  (13)
+      FAILED        test_completed_task_with_a_skipped_step_is_not_a_completed_episode
+      FAILED        test_completed_task_with_an_unverified_success_is_not_a_completed_episode
+      FAILED        test_explicitly_named_resource_is_never_action_substituted
+      FAILED        test_explicitly_named_resource_is_never_resource_substituted
+      FAILED        test_goal_naming_a_resource_never_completes_by_doing_other_work
+      FAILED        test_mixed_episode_avoids_only_the_step_that_really_failed
+      FAILED        test_real_failure_still_yields_avoid_guidance
+      FAILED        test_real_success_still_yields_prefer_guidance
+      FAILED        test_recovered_task_with_a_skipped_step_is_not_a_recovered_episode
+      FAILED        test_skipped_step_is_recorded_as_a_typed_failure_not_as_success
+      FAILED        test_skipped_work_never_becomes_success_or_knowledge
+      FAILED        test_skipped_work_reflection_does_not_claim_success
+      FAILED        test_unverified_success_is_recorded_as_a_typed_failure
+  tests/test_issue18_audit_regressions.py  (23)
+      NOT COLLECTED test_audit_control_default_policy_still_denies_writes
+      NOT COLLECTED test_hostile_boundary_negative_control[model_deep_nesting]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_extra_param]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_forbidden_authority_field]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_omitted_resource]
+      NOT COLLECTED test_hostile_boundary_negative_control[model_oversized_param]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_cyclic]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_finite]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_mapping]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_string_key]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_oversize]
+      NOT COLLECTED test_issue18_fixed_invariant[F01-deterministic-rename]
+      NOT COLLECTED test_issue18_fixed_invariant[F02-model-rename]
+      NOT COLLECTED test_issue18_fixed_invariant[F03-memory-skip]
+      NOT COLLECTED test_issue18_fixed_invariant[F04-http-500]
+      NOT COLLECTED test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+      NOT COLLECTED test_issue18_fixed_invariant[F06-write-temp-symlink]
+      NOT COLLECTED test_issue18_fixed_invariant[F07-approval-payload]
+      NOT COLLECTED test_issue18_fixed_invariant[F08-redirect-boundary]
+      NOT COLLECTED test_issue18_fixed_invariant[F09-provider-read-bound]
+      NOT COLLECTED test_issue18_fixed_invariant[F10-crash-append]
+      NOT COLLECTED test_issue18_fixed_invariant[F11-declaration-taxonomy]
+      NOT COLLECTED test_issue18_fixed_invariant[F12-finite-observation]
+
+------------------------------------------------------------------------------
+a6r3 (baa315b): 128 regressed, 139 not collected
+------------------------------------------------------------------------------
+  tests/test_f01_unsupported_intents.py  (38)
+      NOT COLLECTED test_descriptive_passives_and_questions_are_not_requests
+      NOT COLLECTED test_engine_does_not_complete_a_rename_goal
+      NOT COLLECTED test_http_and_git_goals_are_unaffected
+      NOT COLLECTED test_inflected_forms_are_recognised
+      NOT COLLECTED test_inspection_goals_still_plan[explore
+      NOT COLLECTED test_inspection_goals_still_plan[inspect
+      NOT COLLECTED test_inspection_goals_still_plan[list
+      NOT COLLECTED test_inspection_goals_still_plan[notes.txt]
+      NOT COLLECTED test_inspection_goals_still_plan[read
+      NOT COLLECTED test_inspection_goals_still_plan[show
+      NOT COLLECTED test_inspection_goals_still_plan[summarize
+      NOT COLLECTED test_inspection_goals_still_plan[what
+      NOT COLLECTED test_path_tokens_are_not_classified_as_intents
+      NOT COLLECTED test_read_shaped_git_goal_is_not_treated_as_a_mutation
+      NOT COLLECTED test_refusal_names_the_effect
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[I
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[a.txt
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[after
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[append
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[can
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[chmod
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copy
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[copying
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[could
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[create
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[delete
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[do
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[fetch
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[move
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[please
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[read
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[remove
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[rename
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[run
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[send
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[the
+      NOT COLLECTED test_unsupported_intents_are_refused_by_the_planner[write
+      NOT COLLECTED test_verbs_used_as_nouns_do_not_refuse_an_inspection_goal
+  tests/test_f02_goal_plan_coverage.py  (13)
+      FAILED        test_check_goal_coverage_is_a_noop_without_a_covered_request
+      FAILED        test_check_goal_coverage_rejects_an_unresolvable_plan
+      FAILED        test_coverage_refusal_is_audited_as_capability_validation
+      FAILED        test_deterministic_router_refuses_an_unsupported_intent
+      FAILED        test_empty_write_cannot_impersonate_a_delete
+      FAILED        test_end_to_end_model_rename_goal_does_not_complete
+      FAILED        test_external_effect_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_fallback_does_not_complete_a_rename_goal
+      FAILED        test_model_read_plan_for_a_rename_goal_is_rejected
+      FAILED        test_read_plus_write_cannot_impersonate_a_rename
+      FAILED        test_run_goal_with_a_read_only_plan_is_rejected
+      FAILED        test_semantic_retry_budget_is_bounded
+      FAILED        test_write_goal_with_a_read_only_plan_is_rejected
+  tests/test_f03_skipped_work.py  (13)
+      FAILED        test_all_skipped_steps_block_the_goal
+      FAILED        test_all_succeeded_still_completes
+      FAILED        test_blocked_goal_does_not_loop_or_replan
+      FAILED        test_clearing_the_blocker_without_new_information_blocks_again
+      FAILED        test_creating_the_file_and_replanning_lets_the_goal_complete
+      FAILED        test_memory_skip_blocks_the_goal_instead_of_completing_it
+      FAILED        test_noncanonical_duplicate_cannot_rescue_a_skipped_canonical_step
+      FAILED        test_partially_skipped_plan_blocks_and_reports_progress
+      FAILED        test_shared_goal_loop_blocks_on_skipped_work
+      FAILED        test_skipped_step_outside_the_plan_summary_does_not_block
+      FAILED        test_stale_blocker_does_not_hide_a_live_one
+      FAILED        test_stored_blocker_is_stale_when_nothing_is_skipped_only_anymore
+      FAILED        test_stored_blocker_is_stale_when_the_plan_version_moved_on
+  tests/test_f04_http_status_verification.py  (21)
+      FAILED        test_2xx_statuses_verify[200]
+      FAILED        test_2xx_statuses_verify[201]
+      FAILED        test_2xx_statuses_verify[204]
+      FAILED        test_2xx_statuses_verify[299]
+      FAILED        test_bounds_are_honoured
+      FAILED        test_http_500_does_not_complete_the_goal
+      FAILED        test_http_get_declares_a_semantic_default
+      FAILED        test_model_plan_cannot_weaken_the_status_condition
+      FAILED        test_model_planner_http_plan_is_normalized_end_to_end
+      FAILED        test_non_2xx_statuses_fail_verification[100]
+      FAILED        test_non_2xx_statuses_fail_verification[199]
+      FAILED        test_non_2xx_statuses_fail_verification[300]
+      FAILED        test_non_2xx_statuses_fail_verification[301]
+      FAILED        test_non_2xx_statuses_fail_verification[304]
+      FAILED        test_non_2xx_statuses_fail_verification[400]
+      FAILED        test_non_2xx_statuses_fail_verification[401]
+      FAILED        test_non_2xx_statuses_fail_verification[404]
+      FAILED        test_non_2xx_statuses_fail_verification[429]
+      FAILED        test_non_2xx_statuses_fail_verification[500]
+      FAILED        test_non_2xx_statuses_fail_verification[502]
+      FAILED        test_non_2xx_statuses_fail_verification[503]
+  tests/test_f07_approval_payload_binding.py  (26)
+      FAILED        test_any_parameter_change_changes_the_digest[a0-b0]
+      FAILED        test_any_parameter_change_changes_the_digest[a1-b1]
+      FAILED        test_any_parameter_change_changes_the_digest[a10-b10]
+      FAILED        test_any_parameter_change_changes_the_digest[a11-b11]
+      FAILED        test_any_parameter_change_changes_the_digest[a12-b12]
+      FAILED        test_any_parameter_change_changes_the_digest[a2-b2]
+      FAILED        test_any_parameter_change_changes_the_digest[a3-b3]
+      FAILED        test_any_parameter_change_changes_the_digest[a4-b4]
+      FAILED        test_any_parameter_change_changes_the_digest[a5-b5]
+      FAILED        test_any_parameter_change_changes_the_digest[a6-b6]
+      FAILED        test_any_parameter_change_changes_the_digest[a7-b7]
+      FAILED        test_any_parameter_change_changes_the_digest[a8-b8]
+      FAILED        test_any_parameter_change_changes_the_digest[a9-b9]
+      FAILED        test_digest_is_a_sha256_hex_without_values
+      FAILED        test_digest_is_stable_across_key_order
+      FAILED        test_equal_payloads_share_a_digest
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>0]
+      FAILED        test_every_kind_of_param_change_forces_a_fresh_approval[<lambda>3]
+      FAILED        test_fingerprint_carries_the_payload_digest_without_values
+      FAILED        test_payload_swap_after_approval_requires_a_fresh_approval
+      FAILED        test_pre_f07_stored_fingerprint_never_matches
+      FAILED        test_read_only_step_is_bound_too
+      FAILED        test_unencodable_params_are_unbound[params0]
+      FAILED        test_unencodable_params_are_unbound[params1]
+      FAILED        test_unencodable_params_are_unbound[params2]
+      FAILED        test_unencodable_params_are_unbound[params3]
+  tests/test_f08_redirect_policy_boundary.py  (11)
+      FAILED        test_authorizer_approval_lets_the_capability_containment_decide
+      FAILED        test_authorizer_rejection_is_raised_before_the_hop_is_fetched
+      FAILED        test_bindings_do_not_leak_across_threads
+      FAILED        test_engine_authorizer_fails_closed_when_the_boundary_raises
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy0]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy1]
+      FAILED        test_engine_authorizer_fails_closed_without_a_usable_boundary[policy2]
+      FAILED        test_engine_authorizer_uses_the_live_policy_boundary
+      FAILED        test_every_hop_is_checked_not_only_the_first
+      FAILED        test_off_policy_redirect_is_refused_end_to_end
+      FAILED        test_scope_binds_and_restores_the_authorizer
+  tests/test_f09_provider_bounded_read.py  (8)
+      FAILED        test_body_one_byte_over_the_bound_is_rejected
+      FAILED        test_default_transport_bound_argument_is_honoured_directly
+      FAILED        test_default_transport_reads_at_most_the_bound_plus_one
+      FAILED        test_injected_transport_non_text_body_fails_closed
+      FAILED        test_injected_transport_oversize_on_a_retryable_status_is_rejected
+      FAILED        test_oversize_error_reports_the_bounded_figure_only
+      FAILED        test_oversize_is_never_retried
+      FAILED        test_read_bound_uses_the_configured_max_not_the_module_default
+  tests/test_f10_crash_recovery_verification.py  (30)
+      NOT COLLECTED test_acknowledgement_is_a_one_way_cas
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[absent]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[malformed]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[raising]
+      NOT COLLECTED test_all_rows_enumeration_is_unknown_when_unusable[returns-none]
+      NOT COLLECTED test_at_most_once_is_per_step_lifetime_not_per_attempt
+      NOT COLLECTED test_duplicate_row_refusal_is_typed_and_the_row_is_untouched
+      NOT COLLECTED test_empty_all_rows_enumeration_is_usable
+      NOT COLLECTED test_empty_enumeration_is_usable_and_means_no_intents
+      NOT COLLECTED test_journal_row_survives_a_hard_process_exit
+      NOT COLLECTED test_partial_acknowledgement_keeps_the_goal_gated
+      NOT COLLECTED test_real_empty_journal_fences_nothing
+      NOT COLLECTED test_repeated_fencing_adopts_one_row_per_step
+      NOT COLLECTED test_two_in_doubt_steps_get_one_row_each
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[absent]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[malformed]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[raising]
+      NOT COLLECTED test_unusable_enumeration_is_unknown_never_empty[returns-none]
+      NOT COLLECTED test_w0_crash_before_the_journal_row_replays_exactly_once
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W1/W2-before-effect]
+      NOT COLLECTED test_w1_w2_w3_crash_around_the_side_effect_fences[W3-after-effect]
+      NOT COLLECTED test_w4_crash_after_the_capability_before_the_settle_fences
+      NOT COLLECTED test_w5_lockable_durable_outcome_before_the_settle_leaves_an_orphan_row
+      NOT COLLECTED test_w5_non_lockable_crash_before_the_second_settle_is_harmless
+      NOT COLLECTED test_w6_dispatch_path_fences_a_duplicate_intent_without_the_resume_fence
+      NOT COLLECTED test_w6_settled_before_the_durable_outcome_fences_instead_of_replanning
+      NOT COLLECTED test_w7_recovery_row_without_task_mirror_is_repaired_on_resume
+      NOT COLLECTED test_w8_crash_between_ack_transition_and_blocker_mirror_is_repaired
+      NOT COLLECTED test_w9_after_everything_is_durable_nothing_is_in_doubt
+      NOT COLLECTED test_wal_and_full_synchronous_on_the_actual_engine_connection
+  tests/test_f11_closed_declaration_taxonomy.py  (70)
+      NOT COLLECTED test_capability_validator_calls_the_action_validator
+      NOT COLLECTED test_direct_validator_ignores_non_action_specs
+      NOT COLLECTED test_direct_validator_works_outside_a_registry
+      NOT COLLECTED test_every_capability_module_in_the_tree_still_registers
+      NOT COLLECTED test_every_known_risk_registers[high]
+      NOT COLLECTED test_every_known_risk_registers[low]
+      NOT COLLECTED test_every_known_risk_registers[medium]
+      NOT COLLECTED test_every_known_risk_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[irreversible]
+      NOT COLLECTED test_every_known_side_effect_registers[mutating]
+      NOT COLLECTED test_every_known_side_effect_registers[none]
+      NOT COLLECTED test_every_known_side_effect_registers[read_only]
+      NOT COLLECTED test_is_mutating_known_values[irreversible-True]
+      NOT COLLECTED test_is_mutating_known_values[mutating-True]
+      NOT COLLECTED test_is_mutating_known_values[none-False]
+      NOT COLLECTED test_is_mutating_known_values[read_only-False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[1]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[False]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[Mutating]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[None]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[]
+      NOT COLLECTED test_is_mutating_unknown_value_fails_closed[write]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[1.0-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[None-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[false-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[value5-reversible]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-idempotent]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-retry_safe]
+      NOT COLLECTED test_non_bool_execution_semantics_are_refused[yes-reversible]
+      NOT COLLECTED test_only_the_offending_action_is_named
+      NOT COLLECTED test_refusal_is_a_declaration_error_subclass
+      NOT COLLECTED test_refused_capability_never_becomes_visible
+      NOT COLLECTED test_taxonomies_are_the_documented_ones
+      NOT COLLECTED test_unknown_risk_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_risk_is_refused[
+      NOT COLLECTED test_unknown_risk_is_refused[3]
+      NOT COLLECTED test_unknown_risk_is_refused[Critical]
+      NOT COLLECTED test_unknown_risk_is_refused[HIGH]
+      NOT COLLECTED test_unknown_risk_is_refused[None]
+      NOT COLLECTED test_unknown_risk_is_refused[True]
+      NOT COLLECTED test_unknown_risk_is_refused[]
+      NOT COLLECTED test_unknown_risk_is_refused[critical]
+      NOT COLLECTED test_unknown_risk_is_refused[high
+      NOT COLLECTED test_unknown_risk_is_refused[severe]
+      NOT COLLECTED test_unknown_side_effect_capability_cannot_be_registered
+      NOT COLLECTED test_unknown_side_effects_is_refused[
+      NOT COLLECTED test_unknown_side_effects_is_refused[1]
+      NOT COLLECTED test_unknown_side_effects_is_refused[False]
+      NOT COLLECTED test_unknown_side_effects_is_refused[MUTATING]
+      NOT COLLECTED test_unknown_side_effects_is_refused[Mutating]
+      NOT COLLECTED test_unknown_side_effects_is_refused[None]
+      NOT COLLECTED test_unknown_side_effects_is_refused[]
+      NOT COLLECTED test_unknown_side_effects_is_refused[destructive]
+      NOT COLLECTED test_unknown_side_effects_is_refused[mutating
+      NOT COLLECTED test_unknown_side_effects_is_refused[read]
+      NOT COLLECTED test_unknown_side_effects_is_refused[write]
+  tests/test_f12_finite_observation_contract.py  (18)
+      FAILED        test_encoder_layer_refuses_a_value_the_traversal_cannot_see
+      FAILED        test_nan_float_subclass_is_refused
+      FAILED        test_non_finite_float_at_top_level_is_refused[-inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[inf]
+      FAILED        test_non_finite_float_at_top_level_is_refused[nan]
+      FAILED        test_non_finite_float_deep_in_the_structure_is_refused
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[-inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[inf-tuple]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-list]
+      FAILED        test_non_finite_float_in_a_sequence_is_refused[nan-tuple]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[-inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[inf]
+      FAILED        test_non_finite_float_in_nested_mapping_is_refused[nan]
+      FAILED        test_non_finite_observation_fails_the_step_before_persistence
+      FAILED        test_non_finite_observation_from_a_non_retry_safe_mutation_requires_recovery
+      FAILED        test_the_refusal_names_the_path_and_no_other_content
+  tests/test_false_success_memory_invariant.py  (9)
+      FAILED        test_explicitly_named_resource_is_never_action_substituted
+      FAILED        test_explicitly_named_resource_is_never_resource_substituted
+      FAILED        test_goal_naming_a_resource_never_completes_by_doing_other_work
+      FAILED        test_real_verified_success_still_becomes_prefer_and_achievable
+      FAILED        test_skipped_step_is_recorded_as_a_typed_failure_not_as_success
+      FAILED        test_skipped_work_never_becomes_success_or_knowledge
+      FAILED        test_substitution_still_applies_when_the_goal_does_not_name_the_resource
+      FAILED        test_unverified_success_is_recorded_as_a_typed_failure
+      FAILED        test_unverified_work_yields_no_guidance
+  tests/test_issue18_audit_regressions.py  (10)
+      FAILED        test_issue18_fixed_invariant[F01-deterministic-rename]
+      FAILED        test_issue18_fixed_invariant[F02-model-rename]
+      FAILED        test_issue18_fixed_invariant[F05-git-dotgit-symlink]
+      FAILED        test_issue18_fixed_invariant[F06-write-temp-symlink]
+      FAILED        test_issue18_fixed_invariant[F07-approval-payload]
+      FAILED        test_issue18_fixed_invariant[F08-redirect-boundary]
+      FAILED        test_issue18_fixed_invariant[F09-provider-read-bound]
+      FAILED        test_issue18_fixed_invariant[F11-declaration-taxonomy]
+      FAILED        test_issue18_fixed_invariant[F12-finite-observation]
+      NOT COLLECTED test_hostile_boundary_negative_control[tool_output_non_finite]
+
+==============================================================================
+End of structured evidence. The per-test outcome lines were produced with `pytest -rA`;
+they are fully enumerated above, so the raw logs are not duplicated here.

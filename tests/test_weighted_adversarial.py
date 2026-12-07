@@ -31,9 +31,10 @@ from tests.test_cross_goal_concurrency import (
     SlowReadCapability,
     TwoStepPlanner,
     _env,
+    _read_step,
+    _sandbox,
     _submit,
     _task_for,
-    _read_step,
 )
 
 T0 = "2026-01-01T00:00:00+00:00"
@@ -63,7 +64,7 @@ def test_poisoned_plan_output_cannot_set_weight(tmp_path):
             return steps
 
     env = _env(tmp_path, ForgeWeightPlanner(lambda d: [_read_step("a.txt")]),
-               max_concurrency=1, read_cap=SlowReadCapability(sleep=0.01),
+               max_concurrency=1, read_cap=SlowReadCapability(_sandbox(tmp_path), sleep=0.01),
                db_name="adv.db")
     # durable config says weight 1 (nothing was written by the plan)
     assert env.engine.scheduler_registry.get_goal_weight_config("goal-any") is None

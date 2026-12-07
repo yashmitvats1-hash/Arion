@@ -105,6 +105,7 @@ class _SlowCapability:
     def __init__(self, label: str):
         self.label = label
         self.calls = 0
+        self.applied: set[str] = set()
 
     def execute(self, action, params):
         self.calls += 1
@@ -116,7 +117,17 @@ class _SlowCapability:
             _Tracker.release_first.wait(timeout=5)
         with _Tracker.lock:
             _Tracker.active -= 1
+            self.applied.add(params["path"])
         return {"written": True, "size": 0}
+
+    def observe_effect(self, action, params):
+        """Separate, read-only post-state observation (Round 2.2).
+
+        The step carries no planned bytes at a path, so the engine cannot read
+        the effect back itself; it asks for this observation instead. The
+        executor's own report is never evidence for a mutation.
+        """
+        return params.get("path") in self.applied
 
 
 class _Planner:

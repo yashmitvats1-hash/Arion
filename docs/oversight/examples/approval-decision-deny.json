@@ -1,0 +1,6 @@
+{
+  "outcome": "denied",
+  "fingerprint_digest": "sha256:e2b6db2678773f7a2c5b581fb5054836db764795515a641ddc58a357d98e25cf",
+  "reason": "Not this file. Write to notes/inbox.md instead and show me the diff first.",
+  "channel": "cli"
+}

@@ -198,6 +198,12 @@ class _ParamCapability:
         self.values.append(params["value"])
         return {"value": params["value"]}
 
+    def observe_read(self, action, params, reported):
+        """Separate, read-only re-observation (Round 2.2): the engine never
+        accepts a read's own report as evidence; this re-derives the
+        observation for the requested resource and compares it."""
+        return reported == {"value": params["value"]}
+
 
 def _param_engine(db: Path, capability: _ParamCapability) -> ArionEngine:
     storage = SQLiteStorage(db)

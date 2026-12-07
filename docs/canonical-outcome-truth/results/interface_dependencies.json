@@ -1,0 +1,7990 @@
+{
+ "base": "main",
+ "base_commit": "8e490ef\n",
+ "candidates": {
+  "pr21": {
+   "ref": "origin/arena/82c68d7f-arion",
+   "commit": "1bbad35\n",
+   "title": "PR #21 hostile-input harness",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-controls.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-final-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-probes.json",
+      "status": "A"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/audit_issue18_controls.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/audit_issue18_repro.py",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_issue18_audit_regressions.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [],
+   "tests": [
+    {
+     "path": "tests/test_issue18_audit_regressions.py",
+     "status": "A",
+     "imports": {}
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "7 files changed, 1228 insertions(+)"
+  },
+  "pr25": {
+   "ref": "origin/arena/8f47cc1a-arion",
+   "commit": "7c3bce9\n",
+   "title": "PR #25 F05 + crash-safety",
+   "merge_base_is_main": true,
+   "files": {
+    "production": [
+     {
+      "path": "arion/capabilities/append.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/dirfs.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/filesystem.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/git.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/search.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/write.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/orchestration/engine.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/intents.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/state/store.py",
+      "status": "M"
+     }
+    ],
+    "docs": [
+     {
+      "path": "docs/adr/ADR-010-execution-semantics.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-020-append-and-mutation-recovery.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-026-cross-process-scheduler.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-controls.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-final-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-probes.json",
+      "status": "A"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/audit_issue18_controls.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/audit_issue18_repro.py",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_checkpoint_retention.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_generic_git_metadata_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_meta_robustness.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_read_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_worktree_indirection.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_issue18_audit_regressions.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_journal_interface_adapters.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_crash_integrity.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_intent_interface.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_recovery_invariant.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_path_component_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_recovery_ack_fresh_authorization.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_root_anchoring.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_scheduler_restart.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_sqlite_durability_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_staging_publish_interposition.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_result_semantics.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_tempfile_safety.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/capabilities/append.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Appends plain text to a sandboxed, repo-relative file:",
+      "class FilesystemAppendCapability:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/dirfs.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "arion/capabilities/filesystem.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemReadCapability:",
+      "for the requested mode.",
+      "from typing import Any",
+      "import os"
+     ]
+    },
+    {
+     "path": "arion/capabilities/git.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Security:",
+      "_MAX_REF_LINES = 500",
+      "class GitLogCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/search.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ]
+     },
+     "changed_defs": [
+      "authorization exists to prevent. A plan must name the directory it searches.",
+      "class FilesystemSearchCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path"
+     ]
+    },
+    {
+     "path": "arion/capabilities/write.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemWriteCapability:",
+      "filesystem.write is the ONLY write path in Arion:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/orchestration/engine.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.observations": [
+       "normalize_observation"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.cognition.goals": [
+       "GoalPlanLineageError"
+      ],
+      "arion.cognition.strategy": [
+       "STRATEGY_NAMES"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanValidationError"
+      ],
+      "arion.intelligence.plan_validator": [
+       "topo_sort_steps"
+      ],
+      "arion.intelligence.planner": [
+       "Planner"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.consolidation": [
+       "MemoryConsolidator"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "sanitize_error_text",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent",
+       "AuthorizationEventDetails",
+       "EventDetails",
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "ApprovalHandler",
+       "ApprovalOutcome",
+       "AuthorizationRequest",
+       "PendingApprovalHandler",
+       "PermissionPolicy",
+       "PolicyDecision",
+       "PolicyOutcome",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.resource_set": [
+       "primary_resource",
+       "resolve_resources"
+      ],
+      "arion.orchestration.scheduler": [
+       "StepScheduler"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.runtime.lifecycle": [
+       "ComponentHealth",
+       "HealthReport",
+       "HealthStatus",
+       "LifecycleState",
+       "ResourceLifecycle"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus",
+       "ApprovalStore"
+      ],
+      "arion.state.intents": [
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_FAILED",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.locks": [
+       "GOAL_RUN_RESOURCE_KIND",
+       "MutationLockError",
+       "MutationLockTimeoutError",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "GoalStateError",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TASK_TERMINAL_STATUSES",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerStateError",
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "Storage"
+      ]
+     },
+     "changed_defs": [
+      "class ArionEngine:",
+      "from arion.state.locks import GOAL_RUN_RESOURCE_KIND"
+     ]
+    },
+    {
+     "path": "arion/state/intents.py",
+     "status": "A",
+     "imports": {
+      "arion.state.models": [
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/state/store.py",
+     "status": "M",
+     "imports": {
+      "arion.notifications.models": [
+       "DeliveryStatus",
+       "MANUALLY_RETRYABLE_STATUSES",
+       "SecretVersionStatus",
+       "WebhookDelivery",
+       "WebhookSecretVersion",
+       "WebhookStateError",
+       "WebhookSubscription",
+       "iso_plus_days"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus"
+      ],
+      "arion.state.intents": [
+       "INTENT_OUTCOMES",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY"
+      ],
+      "arion.state.locks": [
+       "INTERNAL_LOCK_RESOURCE_KINDS",
+       "LockWaiter",
+       "LockWaiterStatus",
+       "MutationLock",
+       "MutationLockError",
+       "_add_seconds",
+       "_parse_iso"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "TASK_TERMINAL_STATUSES",
+       "TASK_TRANSITIONS",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerRegistryError",
+       "SchedulerStateError",
+       "SchedulerWork",
+       "SchedulerWorkStatus",
+       "legal_transition"
+      ]
+     },
+     "changed_defs": [
+      "CREATE INDEX IF NOT EXISTS idx_recoveries_task ON mutation_recoveries(task_id, s",
+      "class SQLiteStorage:"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_checkpoint_retention.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_generic_git_metadata_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_meta_robustness.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "TaskStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_read_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_worktree_indirection.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_issue18_audit_regressions.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "tests/test_journal_interface_adapters.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentError"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_crash_integrity.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_intent_interface.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_OUTCOMES",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_recovery_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_path_component_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_recovery_ack_fresh_authorization.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_root_anchoring.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.dirfs": [
+       "normalize_rel_parts",
+       "open_contained_parent",
+       "refuse_git_metadata",
+       "root_identity",
+       "split_rooted"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_scheduler_restart.py",
+     "status": "M",
+     "imports": {
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_sqlite_durability_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "MutationIntent"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_staging_publish_interposition.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_result_semantics.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_tempfile_safety.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE TABLE IF NOT EXISTS mutation_intents ("
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE INDEX IF NOT EXISTS idx_intents_status ON mutation_intents(status);"
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "\"ALTER TABLE mutation_intents ADD COLUMN recovery_id TEXT\""
+    }
+   ],
+   "shortstat": "39 files changed, 7308 insertions(+), 50 deletions(-)"
+  },
+  "pr27": {
+   "ref": "origin/arena/54b03334-arion",
+   "commit": "563f7f4\n",
+   "title": "PR #27 CI dependency lock",
+   "merge_base_is_main": true,
+   "files": {
+    "other": [
+     {
+      "path": ".gitignore",
+      "status": "M"
+     },
+     {
+      "path": "requirements-dev.lock",
+      "status": "A"
+     }
+    ],
+    "production": [
+     {
+      "path": "arion/capabilities/append.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/dirfs.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/filesystem.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/git.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/search.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/write.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/orchestration/engine.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/intents.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/state/store.py",
+      "status": "M"
+     }
+    ],
+    "docs": [
+     {
+      "path": "docs/adr/ADR-010-execution-semantics.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-020-append-and-mutation-recovery.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-026-cross-process-scheduler.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-controls.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-final-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-probes.json",
+      "status": "A"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/audit_issue18_controls.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/audit_issue18_repro.py",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_checkpoint_retention.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_generic_git_metadata_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_meta_robustness.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_read_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_worktree_indirection.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_issue18_audit_regressions.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_journal_interface_adapters.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_crash_integrity.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_intent_interface.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_recovery_invariant.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_path_component_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_recovery_ack_fresh_authorization.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_root_anchoring.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_scheduler_restart.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_sqlite_durability_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_staging_publish_interposition.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_result_semantics.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_tempfile_safety.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/capabilities/append.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Appends plain text to a sandboxed, repo-relative file:",
+      "class FilesystemAppendCapability:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/dirfs.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "arion/capabilities/filesystem.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemReadCapability:",
+      "for the requested mode.",
+      "from typing import Any",
+      "import os"
+     ]
+    },
+    {
+     "path": "arion/capabilities/git.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Security:",
+      "_MAX_REF_LINES = 500",
+      "class GitLogCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/search.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ]
+     },
+     "changed_defs": [
+      "authorization exists to prevent. A plan must name the directory it searches.",
+      "class FilesystemSearchCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path"
+     ]
+    },
+    {
+     "path": "arion/capabilities/write.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemWriteCapability:",
+      "filesystem.write is the ONLY write path in Arion:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/orchestration/engine.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.observations": [
+       "normalize_observation"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.cognition.goals": [
+       "GoalPlanLineageError"
+      ],
+      "arion.cognition.strategy": [
+       "STRATEGY_NAMES"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanValidationError"
+      ],
+      "arion.intelligence.plan_validator": [
+       "topo_sort_steps"
+      ],
+      "arion.intelligence.planner": [
+       "Planner"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.consolidation": [
+       "MemoryConsolidator"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "sanitize_error_text",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent",
+       "AuthorizationEventDetails",
+       "EventDetails",
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "ApprovalHandler",
+       "ApprovalOutcome",
+       "AuthorizationRequest",
+       "PendingApprovalHandler",
+       "PermissionPolicy",
+       "PolicyDecision",
+       "PolicyOutcome",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.resource_set": [
+       "primary_resource",
+       "resolve_resources"
+      ],
+      "arion.orchestration.scheduler": [
+       "StepScheduler"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.runtime.lifecycle": [
+       "ComponentHealth",
+       "HealthReport",
+       "HealthStatus",
+       "LifecycleState",
+       "ResourceLifecycle"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus",
+       "ApprovalStore"
+      ],
+      "arion.state.intents": [
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_FAILED",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.locks": [
+       "GOAL_RUN_RESOURCE_KIND",
+       "MutationLockError",
+       "MutationLockTimeoutError",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "GoalStateError",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TASK_TERMINAL_STATUSES",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerStateError",
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "Storage"
+      ]
+     },
+     "changed_defs": [
+      "class ArionEngine:",
+      "from arion.state.locks import GOAL_RUN_RESOURCE_KIND"
+     ]
+    },
+    {
+     "path": "arion/state/intents.py",
+     "status": "A",
+     "imports": {
+      "arion.state.models": [
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/state/store.py",
+     "status": "M",
+     "imports": {
+      "arion.notifications.models": [
+       "DeliveryStatus",
+       "MANUALLY_RETRYABLE_STATUSES",
+       "SecretVersionStatus",
+       "WebhookDelivery",
+       "WebhookSecretVersion",
+       "WebhookStateError",
+       "WebhookSubscription",
+       "iso_plus_days"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus"
+      ],
+      "arion.state.intents": [
+       "INTENT_OUTCOMES",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY"
+      ],
+      "arion.state.locks": [
+       "INTERNAL_LOCK_RESOURCE_KINDS",
+       "LockWaiter",
+       "LockWaiterStatus",
+       "MutationLock",
+       "MutationLockError",
+       "_add_seconds",
+       "_parse_iso"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "TASK_TERMINAL_STATUSES",
+       "TASK_TRANSITIONS",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerRegistryError",
+       "SchedulerStateError",
+       "SchedulerWork",
+       "SchedulerWorkStatus",
+       "legal_transition"
+      ]
+     },
+     "changed_defs": [
+      "CREATE INDEX IF NOT EXISTS idx_recoveries_task ON mutation_recoveries(task_id, s",
+      "class SQLiteStorage:"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_checkpoint_retention.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_generic_git_metadata_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_meta_robustness.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "TaskStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_read_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_worktree_indirection.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_issue18_audit_regressions.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "tests/test_journal_interface_adapters.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentError"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_crash_integrity.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_intent_interface.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_OUTCOMES",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_recovery_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_path_component_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_recovery_ack_fresh_authorization.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_root_anchoring.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.dirfs": [
+       "normalize_rel_parts",
+       "open_contained_parent",
+       "refuse_git_metadata",
+       "root_identity",
+       "split_rooted"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_scheduler_restart.py",
+     "status": "M",
+     "imports": {
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_sqlite_durability_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "MutationIntent"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_staging_publish_interposition.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_result_semantics.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_tempfile_safety.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE TABLE IF NOT EXISTS mutation_intents ("
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE INDEX IF NOT EXISTS idx_intents_status ON mutation_intents(status);"
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "\"ALTER TABLE mutation_intents ADD COLUMN recovery_id TEXT\""
+    }
+   ],
+   "shortstat": "41 files changed, 7353 insertions(+), 50 deletions(-)"
+  },
+  "pr28": {
+   "ref": "origin/arena/39a8d010-arion",
+   "commit": "32c945d\n",
+   "title": "PR #28 integration report + e2e gate",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "docs/adr/ADR-064-safe-self-improvement-boundary.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_INTEGRATION_ROUND.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/01-workflow-audit.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/02-self-improvement-pipeline.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/03-patch-lifecycle.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/04-evaluation-framework.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/05-experiment-catalog.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/06-rollback-approval-policy.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/07-risk-assessment.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/self-improvement/README.md",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_false_success_memory_e2e.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [],
+   "tests": [
+    {
+     "path": "tests/test_false_success_memory_e2e.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.cognition.deriver": [
+       "DeterministicBeliefDeriver"
+      ],
+      "arion.memory.guidance": [
+       "build_guidance_for_episode"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "11 files changed, 3769 insertions(+)"
+  },
+  "pr29": {
+   "ref": "origin/arena/9ec54f5d-arion",
+   "commit": "8bdff5f\n",
+   "title": "PR #29 resource layer + memory guards",
+   "merge_base_is_main": true,
+   "files": {
+    "production": [
+     {
+      "path": "arion/memory/guidance.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/memory/reflector.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/resource/__init__.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/budget.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/cache.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/degradation.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/errors.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/estimator.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/governor.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/limits.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/model_policy.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/pricing.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/resource/scheduling.py",
+      "status": "A"
+     }
+    ],
+    "docs": [
+     {
+      "path": "docs/adr/ADR-064-resource-governor-budgeting.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-11-benchmark-results-2026-12-03.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-11-resource-management-2026-12-03.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/architecture.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/central-integration-review-2026-12-03.md",
+      "status": "A"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/benchmark_agent11_resources.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/demo_adr064_resource_governor.py",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_false_success_regression.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_budget.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_cache.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_degradation.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_estimator.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_governor.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_limits.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_model_policy.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_resource_scheduling.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/memory/guidance.py",
+     "status": "M",
+     "imports": {
+      "arion.memory.models": [
+       "Episode",
+       "Reflection"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "VerificationPolicy",
+       "new_id"
+      ]
+     },
+     "changed_defs": [
+      "def build_guidance_for_episode(episode: Episode, reflection: Reflection | None ="
+     ]
+    },
+    {
+     "path": "arion/memory/reflector.py",
+     "status": "M",
+     "imports": {
+      "arion.memory.models": [
+       "Episode",
+       "Reflection"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicReflector:"
+     ]
+    },
+    {
+     "path": "arion/resource/__init__.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.budget": [
+       "BudgetExhaustedError",
+       "BudgetLedger",
+       "BudgetRegistry",
+       "Dimension",
+       "Reservation",
+       "ResourceBudget"
+      ],
+      "arion.resource.cache": [
+       "BoundedTTLCache",
+       "PlanningCache"
+      ],
+      "arion.resource.degradation": [
+       "DegradationController",
+       "DegradationDecision",
+       "DegradationLevel",
+       "PressureSample"
+      ],
+      "arion.resource.estimator": [
+       "EstimateConfig",
+       "ResourceEstimate",
+       "StepCostProfile",
+       "assess_difficulty",
+       "estimate_from_history",
+       "estimate_plan"
+      ],
+      "arion.resource.governor": [
+       "Admission",
+       "ResourceGovernor",
+       "ResourceGovernorConfig"
+      ],
+      "arion.resource.limits": [
+       "ExperimentLimiter",
+       "RetryDecision",
+       "RetryGovernor"
+      ],
+      "arion.resource.model_policy": [
+       "ModelCatalog",
+       "ModelProfile",
+       "ModelTier",
+       "RouteDecision",
+       "RoutingPolicy",
+       "select_route"
+      ],
+      "arion.resource.pricing": [
+       "ModelPrice",
+       "PriceTable"
+      ],
+      "arion.resource.scheduling": [
+       "SchedCandidate",
+       "SchedulingPolicy",
+       "monetize",
+       "priority",
+       "rank",
+       "rank_with_budget"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/budget.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "BudgetExhaustedError"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/cache.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/resource/degradation.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/resource/errors.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/resource/estimator.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "EstimateError"
+      ],
+      "arion.resource.pricing": [
+       "PriceTable"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/governor.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.budget": [
+       "BudgetExhaustedError",
+       "BudgetLedger",
+       "BudgetRegistry",
+       "Dimension",
+       "Reservation",
+       "ResourceBudget"
+      ],
+      "arion.resource.cache": [
+       "PlanningCache"
+      ],
+      "arion.resource.degradation": [
+       "DegradationController",
+       "DegradationDecision",
+       "DegradationLevel",
+       "PressureSample"
+      ],
+      "arion.resource.errors": [
+       "ResourceGovernorError"
+      ],
+      "arion.resource.estimator": [
+       "EstimateConfig",
+       "ResourceEstimate",
+       "assess_difficulty",
+       "estimate_plan"
+      ],
+      "arion.resource.limits": [
+       "ExperimentLimiter",
+       "RetryGovernor"
+      ],
+      "arion.resource.model_policy": [
+       "ModelCatalog",
+       "RouteDecision",
+       "RoutingPolicy",
+       "select_route"
+      ],
+      "arion.resource.pricing": [
+       "PriceTable"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/limits.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "LimitExceededError"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/model_policy.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.degradation": [
+       "DegradationLevel"
+      ],
+      "arion.resource.errors": [
+       "ModelPolicyError"
+      ],
+      "arion.resource.estimator": [
+       "DifficultyAssessment",
+       "ResourceEstimate"
+      ]
+     }
+    },
+    {
+     "path": "arion/resource/pricing.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/resource/scheduling.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "ResourceGovernorError"
+      ]
+     }
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_false_success_regression.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.cognition.deriver": [
+       "DeterministicBeliefDeriver"
+      ],
+      "arion.cognition.state": [
+       "CognitiveState"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_budget.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.budget": [
+       "BudgetExhaustedError",
+       "BudgetLedger",
+       "BudgetRegistry",
+       "Dimension",
+       "ResourceBudget",
+       "_ReservationState"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_cache.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.cache": [
+       "BoundedTTLCache",
+       "PlanningCache",
+       "catalog_fingerprint",
+       "plan_cache_key"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_degradation.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.degradation": [
+       "DegradationConfig",
+       "DegradationController",
+       "DegradationLevel",
+       "LEVEL_ACTIONS",
+       "PressureSample"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_estimator.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "EstimateError"
+      ],
+      "arion.resource.estimator": [
+       "DEFAULT_STEP_PROFILES",
+       "EstimateConfig",
+       "ResourceEstimate",
+       "assess_difficulty",
+       "estimate_from_history",
+       "estimate_plan",
+       "profile_for"
+      ],
+      "arion.resource.pricing": [
+       "ModelPrice",
+       "PriceTable"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_governor.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.budget": [
+       "Dimension",
+       "ResourceBudget"
+      ],
+      "arion.resource.degradation": [
+       "DegradationLevel"
+      ],
+      "arion.resource.errors": [
+       "BudgetExhaustedError",
+       "ResourceGovernorError"
+      ],
+      "arion.resource.governor": [
+       "ResourceGovernor"
+      ],
+      "arion.resource.model_policy": [
+       "ModelCatalog",
+       "ModelProfile",
+       "ModelTier"
+      ],
+      "arion.resource.pricing": [
+       "PriceTable"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_limits.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "LimitExceededError"
+      ],
+      "arion.resource.limits": [
+       "ExperimentLimiter",
+       "RetryGovernor",
+       "enforce_limit"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_model_policy.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.degradation": [
+       "DegradationLevel"
+      ],
+      "arion.resource.errors": [
+       "ModelPolicyError"
+      ],
+      "arion.resource.estimator": [
+       "DifficultyAssessment",
+       "ResourceEstimate",
+       "assess_difficulty"
+      ],
+      "arion.resource.model_policy": [
+       "ModelCatalog",
+       "ModelProfile",
+       "ModelTier",
+       "RoutingPolicy",
+       "TIER_ORDER",
+       "select_route"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_resource_scheduling.py",
+     "status": "A",
+     "imports": {
+      "arion.resource.errors": [
+       "ResourceGovernorError"
+      ],
+      "arion.resource.scheduling": [
+       "SchedCandidate",
+       "SchedulingPolicy",
+       "monetize",
+       "priority",
+       "rank",
+       "rank_with_budget"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "29 files changed, 7161 insertions(+), 5 deletions(-)"
+  },
+  "pr30": {
+   "ref": "origin/arena/851b650e-arion",
+   "commit": "5c77a23\n",
+   "title": "PR #30 851b650e: issue-18 fixes + memory layer",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "ARION_CURRENT_STATE_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "CONTINUOUS_LEARNING_DESIGN.md",
+      "status": "A"
+     },
+     {
+      "path": "F10_CRASH_RECOVERY_VERIFICATION.md",
+      "status": "A"
+     },
+     {
+      "path": "RESIDUAL_RISK_DISPOSITION.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/adr/ADR-010-execution-semantics.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-020-append-and-mutation-recovery.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-026-cross-process-scheduler.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_INTEGRATION_REVIEW_2026-12-04.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/integration-round-false-success.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-controls.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-final-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-probes.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-clean-env-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-controls-after.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-demos.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-repro-after.json",
+      "status": "A"
+     }
+    ],
+    "production": [
+     {
+      "path": "arion/capabilities/append.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/dirfs.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/filesystem.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/git.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/http.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/observations.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/redirects.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/registry.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/search.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/write.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/cognition/deriver.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/cognition/progress.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/goal_coverage.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/intelligence/model_planner.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/planner.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/providers/openai_compat.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/router.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/memory/guidance.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/memory/lifecycle.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/memory/models.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/memory/reflector.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/observability/events.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/orchestration/engine.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/intents.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/state/models.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/store.py",
+      "status": "M"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/audit_issue18_controls.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/audit_issue18_repro.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/demo_adr016_goal_replan.py",
+      "status": "M"
+     },
+     {
+      "path": "scripts/demo_goal_replan.py",
+      "status": "M"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_checkpoint_retention.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_cleanup_isolation.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_cross_goal_concurrency.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_f01_unsupported_intents.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f02_goal_plan_coverage.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f03_skipped_work.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f04_http_status_verification.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f07_approval_payload_binding.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f08_redirect_policy_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f09_provider_bounded_read.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f10_crash_recovery_verification.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f11_closed_declaration_taxonomy.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f12_finite_observation_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_false_success_memory_invariant.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_fingerprint_hardening.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_generic_git_metadata_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_meta_robustness.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_aliases.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_read_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_worktree_indirection.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_issue18_audit_regressions.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_journal_interface_adapters.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_crash_integrity.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_intent_interface.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_recovery_invariant.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_path_component_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_read_list_descriptor_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_recovery_ack_fresh_authorization.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_replanning.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_root_anchoring.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_scheduler_restart.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_sqlite_durability_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_staging_publish_interposition.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_step_skipped.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_url_boundary.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_verification_authority.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_write_authorization.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_write_result_semantics.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_tempfile_safety.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/capabilities/append.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Appends plain text to a sandboxed, repo-relative file:",
+      "class FilesystemAppendCapability:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/dirfs.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "arion/capabilities/filesystem.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "_MAX_READ_BYTES = 1_000_000  # 1 MB per file, hard cap",
+      "and uses NO shell execution. All paths are resolved against the configured",
+      "class FilesystemReadCapability:",
+      "from typing import Any",
+      "import os"
+     ]
+    },
+    {
+     "path": "arion/capabilities/git.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Security:",
+      "_MAX_REF_LINES = 500",
+      "class GitLogCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/http.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.redirects": [
+       "current_redirect_authorizer"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource"
+      ]
+     },
+     "changed_defs": [
+      "Security model (network access is NOT arbitrary):",
+      "class HttpGetCapability:",
+      "from urllib.parse import urljoin, urlsplit"
+     ]
+    },
+    {
+     "path": "arion/capabilities/observations.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class ObservationContractError(CapabilityError):",
+      "def _validate_mapping_keys(value: Any, path: str = \"observation\") -> None:",
+      "def normalize_observation(",
+      "import json"
+     ]
+    },
+    {
+     "path": "arion/capabilities/redirects.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/capabilities/registry.py",
+     "status": "M",
+     "imports": {},
+     "changed_defs": [
+      "KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({",
+      "class Capability(Protocol):",
+      "class CapabilityDeclarationError(ValueError):",
+      "def is_mutating(spec: ActionSpec) -> bool:",
+      "def resolve_verification_policy(",
+      "def validate_capability_declaration(capability: Any) -> None:"
+     ]
+    },
+    {
+     "path": "arion/capabilities/search.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ]
+     },
+     "changed_defs": [
+      "authorization exists to prevent. A plan must name the directory it searches.",
+      "class FilesystemSearchCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path"
+     ]
+    },
+    {
+     "path": "arion/capabilities/write.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemWriteCapability:",
+      "filesystem.write is the ONLY write path in Arion:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/cognition/deriver.py",
+     "status": "M",
+     "imports": {
+      "arion.cognition.models": [
+       "Belief"
+      ],
+      "arion.memory.guidance": [
+       "MemoryGuidance"
+      ],
+      "arion.memory.models": [
+       "Episode",
+       "Reflection"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicBeliefDeriver:"
+     ]
+    },
+    {
+     "path": "arion/cognition/progress.py",
+     "status": "M",
+     "imports": {
+      "arion.state.models": [
+       "Goal",
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicProgressEvaluator:",
+      "next_action values:"
+     ]
+    },
+    {
+     "path": "arion/intelligence/goal_coverage.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry",
+       "is_mutating"
+      ],
+      "arion.intelligence.errors": [
+       "PlanCapabilityValidationError"
+      ],
+      "arion.intelligence.planner": [
+       "requested_effects"
+      ],
+      "arion.state.models": [
+       "PlanStep"
+      ]
+     }
+    },
+    {
+     "path": "arion/intelligence/model_planner.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.errors": [
+       "PlanValidationError",
+       "PlanningError"
+      ],
+      "arion.intelligence.goal_coverage": [
+       "check_goal_coverage"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanSchema"
+      ],
+      "arion.intelligence.plan_validator": [
+       "PlanValidator"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner",
+       "planner_requirements"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.guidance": [
+       "apply_guidance_to_steps",
+       "registry_resource_param"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.models": [
+       "PlanStep"
+      ]
+     },
+     "changed_defs": [
+      "The model proposes a structured plan; the PlanValidator validates it against",
+      "class RealModelPlanner:",
+      "from arion.intelligence.errors import PlanValidationError, PlanningError"
+     ]
+    },
+    {
+     "path": "arion/intelligence/planner.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.guidance": [
+       "apply_guidance_to_steps",
+       "registry_resource_param"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     },
+     "changed_defs": [
+      "_ACTION_TEMPLATES: dict[str, dict[str, Any]] = {",
+      "class DeterministicPlanner:"
+     ]
+    },
+    {
+     "path": "arion/intelligence/providers/openai_compat.py",
+     "status": "M",
+     "imports": {
+      "arion.intelligence.errors": [
+       "MalformedProviderResponseError",
+       "PlanSchemaValidationError",
+       "ProviderAuthenticationError",
+       "ProviderConfigurationError",
+       "ProviderRateLimitError",
+       "ProviderUnavailableError"
+      ],
+      "arion.intelligence.plan_schema": [
+       "MAX_JSON_DEPTH",
+       "MAX_MODEL_RESPONSE_BYTES",
+       "MAX_PARAMS_PER_STEP",
+       "MAX_PLAN_STEPS",
+       "MAX_STEP_STRING",
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "PlanValidationError",
+       "json_text_depth"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "ErrorSummary",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ]
+     },
+     "changed_defs": [
+      "class OpenAICompatModelRouter:",
+      "def _default_transport(url: str, headers: dict[str, str], body: str, timeout: fl",
+      "def _make_timeout_transport(timeout: float) -> Transport:",
+      "def _parse_retry_after(value: str | None) -> float | None:",
+      "library (urllib), so there is no hard SDK dependency."
+     ]
+    },
+    {
+     "path": "arion/intelligence/router.py",
+     "status": "M",
+     "imports": {
+      "arion.intelligence.errors": [
+       "ModelPlanError"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.planner": [
+       "unsupported_intent"
+      ],
+      "arion.state.models": [
+       "VerificationPolicy"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicRouter:"
+     ]
+    },
+    {
+     "path": "arion/memory/guidance.py",
+     "status": "M",
+     "imports": {
+      "arion.memory.models": [
+       "Episode",
+       "NON_EXECUTION_FAILURE_CATEGORIES",
+       "Reflection"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "VerificationPolicy",
+       "new_id"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicMemoryGuidance:",
+      "def apply_guidance_to_steps(",
+      "def build_guidance_for_episode(episode: Episode, reflection: Reflection | None =",
+      "from typing import Any, Callable"
+     ]
+    },
+    {
+     "path": "arion/memory/lifecycle.py",
+     "status": "M",
+     "imports": {
+      "arion.memory.models": [
+       "EPISODE_OUTCOMES",
+       "Episode",
+       "NON_EXECUTION_FAILURE_CATEGORIES"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "_DENY_MARKERS = (\"not permitted\", \"outside boundary\", \"no resource boundary\", \"a",
+      "def build_episode_from_task(",
+      "def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> s",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/memory/models.py",
+     "status": "M",
+     "imports": {
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "EPISODE_OUTCOMES = (\"completed\", \"failed\", \"denied\", \"recovered\")"
+     ]
+    },
+    {
+     "path": "arion/memory/reflector.py",
+     "status": "M",
+     "imports": {
+      "arion.memory.models": [
+       "Episode",
+       "NON_EXECUTION_FAILURE_CATEGORIES",
+       "Reflection"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicReflector:",
+      "from typing import Protocol"
+     ]
+    },
+    {
+     "path": "arion/observability/events.py",
+     "status": "M",
+     "imports": {
+      "arion.observability.error_boundary": [
+       "sanitize_error_text"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "EVENT_KINDS = ("
+     ]
+    },
+    {
+     "path": "arion/orchestration/engine.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.observations": [
+       "normalize_observation"
+      ],
+      "arion.capabilities.redirects": [
+       "redirect_authorizer_scope"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.cognition.goals": [
+       "GoalPlanLineageError"
+      ],
+      "arion.cognition.strategy": [
+       "STRATEGY_NAMES"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanValidationError"
+      ],
+      "arion.intelligence.plan_validator": [
+       "topo_sort_steps"
+      ],
+      "arion.intelligence.planner": [
+       "Planner"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.consolidation": [
+       "MemoryConsolidator"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "sanitize_error_text",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent",
+       "AuthorizationEventDetails",
+       "EventDetails",
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "ApprovalHandler",
+       "ApprovalOutcome",
+       "AuthorizationRequest",
+       "PendingApprovalHandler",
+       "PermissionPolicy",
+       "PolicyDecision",
+       "PolicyOutcome",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.resource_set": [
+       "primary_resource",
+       "resolve_resources"
+      ],
+      "arion.orchestration.scheduler": [
+       "StepScheduler"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.runtime.lifecycle": [
+       "ComponentHealth",
+       "HealthReport",
+       "HealthStatus",
+       "LifecycleState",
+       "ResourceLifecycle"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus",
+       "ApprovalStore"
+      ],
+      "arion.state.intents": [
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_FAILED",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.locks": [
+       "GOAL_RUN_RESOURCE_KIND",
+       "MutationLockError",
+       "MutationLockTimeoutError",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "GoalStateError",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TASK_TERMINAL_STATUSES",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerStateError",
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "Storage"
+      ]
+     },
+     "changed_defs": [
+      "_RECOVERY_PERSISTENCE_MARKER = \"mutation recovery persistence failed\"",
+      "class ArionEngine:",
+      "from __future__ import annotations",
+      "from arion.capabilities.observations import normalize_observation",
+      "from arion.state.locks import GOAL_RUN_RESOURCE_KIND"
+     ]
+    },
+    {
+     "path": "arion/state/intents.py",
+     "status": "A",
+     "imports": {
+      "arion.state.models": [
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/state/models.py",
+     "status": "M",
+     "imports": {},
+     "changed_defs": [
+      "class VerificationPolicy:"
+     ]
+    },
+    {
+     "path": "arion/state/store.py",
+     "status": "M",
+     "imports": {
+      "arion.notifications.models": [
+       "DeliveryStatus",
+       "MANUALLY_RETRYABLE_STATUSES",
+       "SecretVersionStatus",
+       "WebhookDelivery",
+       "WebhookSecretVersion",
+       "WebhookStateError",
+       "WebhookSubscription",
+       "iso_plus_days"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus"
+      ],
+      "arion.state.intents": [
+       "INTENT_OUTCOMES",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY"
+      ],
+      "arion.state.locks": [
+       "INTERNAL_LOCK_RESOURCE_KINDS",
+       "LockWaiter",
+       "LockWaiterStatus",
+       "MutationLock",
+       "MutationLockError",
+       "_add_seconds",
+       "_parse_iso"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "TASK_TERMINAL_STATUSES",
+       "TASK_TRANSITIONS",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerRegistryError",
+       "SchedulerStateError",
+       "SchedulerWork",
+       "SchedulerWorkStatus",
+       "legal_transition"
+      ]
+     },
+     "changed_defs": [
+      "CREATE INDEX IF NOT EXISTS idx_recoveries_task ON mutation_recoveries(task_id, s",
+      "class SQLiteStorage:"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_checkpoint_retention.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_cleanup_isolation.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_cross_goal_concurrency.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f01_unsupported_intents.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner",
+       "unsupported_intent"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f02_goal_plan_coverage.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.errors": [
+       "ModelPlanError",
+       "PlanCapabilityValidationError"
+      ],
+      "arion.intelligence.goal_coverage": [
+       "check_goal_coverage"
+      ],
+      "arion.intelligence.model_planner": [
+       "RealModelPlanner"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f03_skipped_work.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.state.models": [
+       "Goal",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f04_http_status_verification.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "SEMANTIC_VERIFICATION_POLICIES",
+       "resolve_verification_policy"
+      ],
+      "arion.intelligence.model_planner": [
+       "RealModelPlanner"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.plan_validator": [
+       "PlanValidator"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f07_approval_payload_binding.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f08_redirect_policy_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.redirects": [
+       "current_redirect_authorizer",
+       "redirect_authorizer_scope"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f09_provider_bounded_read.py",
+     "status": "A",
+     "imports": {
+      "arion.intelligence.errors": [
+       "MalformedProviderResponseError",
+       "ProviderRateLimitError",
+       "ProviderUnavailableError"
+      ],
+      "arion.intelligence.providers": [
+       "openai_compat"
+      ],
+      "arion.intelligence.providers.openai_compat": [
+       "OpenAICompatModelRouter"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f10_crash_recovery_verification.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentAlreadyJournaled"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f11_closed_declaration_taxonomy.py",
+     "status": "A",
+     "imports": {
+      "arion": [
+       "capabilities"
+      ],
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.registry": [
+       "ActionDeclarationError",
+       "ActionSpec",
+       "CapabilityDeclarationError",
+       "CapabilityRegistry",
+       "RISK_LEVELS",
+       "SIDE_EFFECTS",
+       "is_mutating",
+       "validate_action_declaration",
+       "validate_capability_declaration"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f12_finite_observation_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.observations": [
+       "ObservationContractError",
+       "normalize_observation"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_false_success_memory_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.memory.guidance": [
+       "MemoryGuidance",
+       "apply_guidance_to_steps",
+       "build_guidance_for_episode"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task",
+       "episode_outcome_for"
+      ],
+      "arion.memory.models": [
+       "ContextBudget",
+       "EpisodeFilter"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.orchestration.authz": [
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_fingerprint_hardening.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_generic_git_metadata_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_meta_robustness.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_aliases.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "is_git_metadata_component"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "TaskStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_read_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_worktree_indirection.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_issue18_audit_regressions.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "tests/test_journal_interface_adapters.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentError"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_crash_integrity.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_intent_interface.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_OUTCOMES",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_recovery_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_path_component_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_read_list_descriptor_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.dirfs": [
+       "open_contained_directory"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_recovery_ack_fresh_authorization.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_replanning.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_root_anchoring.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.dirfs": [
+       "normalize_rel_parts",
+       "open_contained_parent",
+       "refuse_git_metadata",
+       "root_identity",
+       "split_rooted"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_scheduler_restart.py",
+     "status": "M",
+     "imports": {
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_sqlite_durability_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "MutationIntent"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_staging_publish_interposition.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_step_skipped.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.guidance": [
+       "MemoryGuidance"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_url_boundary.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.http": [
+       "CapabilityError",
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "StdlibHttpTransport",
+       "UrlBoundary"
+      ],
+      "arion.orchestration.authz": [
+       "AuthorizationRequest",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_verification_authority.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.http": [
+       "HttpGetCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry",
+       "HISTORICAL_DEFAULT_POLICY",
+       "KNOWN_VERIFICATION_POLICIES",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_authorization.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.models": [
+       "Episode"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_result_semantics.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_tempfile_safety.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [
+    "goal.work_skipped"
+   ],
+   "event_kinds_removed": [],
+   "schema_changes": [
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE TABLE IF NOT EXISTS mutation_intents ("
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE INDEX IF NOT EXISTS idx_intents_status ON mutation_intents(status);"
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "\"ALTER TABLE mutation_intents ADD COLUMN recovery_id TEXT\""
+    }
+   ],
+   "shortstat": "89 files changed, 16039 insertions(+), 168 deletions(-)"
+  },
+  "agent3": {
+   "ref": "origin/arena/b359d664-arion",
+   "commit": "e7b78bb\n",
+   "title": "Agent 3 review (docs/evidence)",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "docs/research/agent3-central-integration-review.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-continuous-learning-engine.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/README.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/chain_54b0.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/chain_851b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/chain_8f47.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/chain_9ec5b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/chain_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/claims_9ec5b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/claims_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/false_success_chain.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/guard_unit_Arion.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/guard_unit_arion_9ec5b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/paraphrase_851b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/paraphrase_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_cases2.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_cases2_9ec5b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_cases2_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_events_growth.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_guard_unit.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_paraphrase.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probe_residual.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probes_851b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/probes_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/residual_Arion.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/residual_arion_9ec5b.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/run_issue18_probes.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/shadow_feasibility.py",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/shadow_main.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_54b0_summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_851b_summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_9ec5b_isolated.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_9ec5b_summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_final_tree.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/suite_main_summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/research/agent3-integration-evidence/verify_claims.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [],
+   "tests": [],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "36 files changed, 7151 insertions(+)"
+  },
+  "agent4": {
+   "ref": "origin/arena/774aeba4-arion",
+   "commit": "6e56856\n",
+   "title": "Agent 4 review + R-01 gates",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "docs/agent-4-long-term-memory/01-audit-existing.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/02-taxonomy-architecture.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/03-schema.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/04-pipeline-retrieval.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/05-maintenance.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/06-provenance-correction.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/07-storage-evaluation.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/08-benchmarks.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/09-test-cases.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/10-threat-model.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-4-long-term-memory/README.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/AGENT4_INTEGRATION_REVIEW.md",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_agent4_false_success_memory_regression.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [],
+   "tests": [
+    {
+     "path": "tests/test_agent4_false_success_memory_regression.py",
+     "status": "A",
+     "imports": {
+      "arion.cognition.deriver": [
+       "DeterministicBeliefDeriver"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "PlanningContext"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "utcnow"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "13 files changed, 3388 insertions(+)"
+  },
+  "agent10": {
+   "ref": "origin/arena/b976ac2b-arion",
+   "commit": "198f356\n",
+   "title": "Agent 10 invariant gate + review",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "docs/agent10-capability-system-design.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent10-integration-review-2026-12-03.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent10-sandbox-testing-spec.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent10-skill-acquisition-benchmarks.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/authority-grant.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/benchmarks.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/common.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/authority-grant-filesystem-read.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/learned-procedure-count-lines.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/sandbox-report-count-lines.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/skill-archive-file.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/skill-count-lines.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/skill-state-count-lines.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/tool-filesystem-read.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/tool-text-stats.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/examples/workflow-count-and-archive.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/learned-procedure.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/sandbox-report.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/skill-manifest.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/skill-state.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/tool-manifest.schema.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/schemas/agent10/workflow-manifest.schema.json",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_no_false_success_invariant.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [],
+   "tests": [
+    {
+     "path": "tests/test_no_false_success_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "AutoDenyHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "23 files changed, 6916 insertions(+)"
+  },
+  "agent12": {
+   "ref": "origin/arena/6e25153b-arion",
+   "commit": "b86f960\n",
+   "title": "Agent 12 bounded collaboration",
+   "merge_base_is_main": true,
+   "files": {
+    "production": [
+     {
+      "path": "arion/collaboration/__init__.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/benchmarks.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/conflict.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/delegation.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/evidence.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/misinformation.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/protocol.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/collaboration/verification.py",
+      "status": "A"
+     }
+    ],
+    "docs": [
+     {
+      "path": "docs/adr/DRAFT-bounded-multi-agent-collaboration.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-12-central-integration-review-2026-12-03.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent-12-multi-agent-collaboration.md",
+      "status": "A"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/run_agent12_benchmarks.py",
+      "status": "A"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_false_success_memory_reliability_e2e.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_multi_agent_collaboration.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/collaboration/__init__.py",
+     "status": "A",
+     "imports": {
+      "arion.collaboration.benchmarks": [
+       "BENCHMARK_CATALOG",
+       "BenchmarkRunResult",
+       "BenchmarkSpec",
+       "BenchmarkSuiteRunner",
+       "summarize_benchmark_results"
+      ],
+      "arion.collaboration.conflict": [
+       "CandidateBundle",
+       "ConflictResolutionResult",
+       "ConflictResolver",
+       "HumanEscalationDossier",
+       "ResolutionStatus"
+      ],
+      "arion.collaboration.delegation": [
+       "AgentCircuitBreaker",
+       "AgentUnavailableError",
+       "ArchitectureMode",
+       "CircuitState",
+       "CollaborationOutcome",
+       "ComplexityRiskRouter",
+       "CostMetrics",
+       "LeaseEntry",
+       "LeaseTable",
+       "RoutingDecision",
+       "aggregate_subplan_proposals",
+       "validate_subtask_dag"
+      ],
+      "arion.collaboration.evidence": [
+       "ClaimRecord",
+       "EvidenceForgeryError",
+       "EvidenceLedger",
+       "EvidenceRecord",
+       "EvidenceTrustTier",
+       "GroundingStatus",
+       "MemoryPromotionGate",
+       "PromotionDecision",
+       "StagingBlackboard"
+      ],
+      "arion.collaboration.misinformation": [
+       "CorrelatedMisinformationDetector",
+       "MisinformationAuditResult",
+       "MisinformationStatus",
+       "RecommendedEpistemicAction"
+      ],
+      "arion.collaboration.protocol": [
+       "AMP_SCHEMA_VERSION",
+       "AgentEnvelope",
+       "AgentRole",
+       "CritiqueIssue",
+       "CritiqueSeverity",
+       "CritiqueVerdict",
+       "DelegatedIdentity",
+       "FORBIDDEN_AUTHORITY_KEYS",
+       "MessageKind",
+       "PlanProposal",
+       "PrivilegeEscalationError",
+       "ProtocolValidationError",
+       "ROLE_CONTRACTS",
+       "RoleSpec",
+       "StaleEpochOrLeaseError",
+       "SubTaskSpec",
+       "attenuate_identity"
+      ],
+      "arion.collaboration.verification": [
+       "CleanRoomCriticInput",
+       "CleanRoomVerificationReport",
+       "DeterministicAdversarialCritic",
+       "IndependentClaimVerifier",
+       "build_clean_room_critic_input"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/benchmarks.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.http": [
+       "HttpGetCapability",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry",
+       "ResourceRole",
+       "is_mutating"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.collaboration.conflict": [
+       "CandidateBundle",
+       "ConflictResolver",
+       "HumanEscalationDossier",
+       "ResolutionStatus"
+      ],
+      "arion.collaboration.delegation": [
+       "AgentCircuitBreaker",
+       "AgentUnavailableError",
+       "ArchitectureMode",
+       "CollaborationOutcome",
+       "ComplexityRiskRouter",
+       "CostMetrics",
+       "LeaseTable",
+       "SubTaskSpec",
+       "aggregate_subplan_proposals",
+       "validate_subtask_dag"
+      ],
+      "arion.collaboration.evidence": [
+       "EvidenceLedger",
+       "EvidenceTrustTier",
+       "MemoryPromotionGate",
+       "StagingBlackboard",
+       "_KernelEvidenceAuthority"
+      ],
+      "arion.collaboration.misinformation": [
+       "CorrelatedMisinformationDetector"
+      ],
+      "arion.collaboration.protocol": [
+       "AgentEnvelope",
+       "AgentRole",
+       "CritiqueIssue",
+       "CritiqueSeverity",
+       "CritiqueVerdict",
+       "MessageKind",
+       "PlanProposal",
+       "StaleEpochOrLeaseError",
+       "attenuate_identity"
+      ],
+      "arion.collaboration.verification": [
+       "CleanRoomVerificationReport",
+       "DeterministicAdversarialCritic",
+       "IndependentClaimVerifier"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/conflict.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry",
+       "is_mutating"
+      ],
+      "arion.collaboration.evidence": [
+       "EvidenceLedger",
+       "EvidenceTrustTier"
+      ],
+      "arion.collaboration.misinformation": [
+       "MisinformationAuditResult"
+      ],
+      "arion.collaboration.protocol": [
+       "CritiqueVerdict",
+       "PlanProposal"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/delegation.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry",
+       "is_mutating"
+      ],
+      "arion.collaboration.conflict": [
+       "CandidateBundle",
+       "ConflictResolutionResult",
+       "ConflictResolver",
+       "HumanEscalationDossier",
+       "ResolutionStatus"
+      ],
+      "arion.collaboration.evidence": [
+       "EvidenceLedger",
+       "StagingBlackboard",
+       "_KernelEvidenceAuthority"
+      ],
+      "arion.collaboration.misinformation": [
+       "CorrelatedMisinformationDetector",
+       "MisinformationAuditResult"
+      ],
+      "arion.collaboration.protocol": [
+       "AgentEnvelope",
+       "AgentRole",
+       "CritiqueVerdict",
+       "DelegatedIdentity",
+       "MAX_SUBTASKS_PER_GOAL",
+       "MessageKind",
+       "PlanProposal",
+       "ProtocolValidationError",
+       "StaleEpochOrLeaseError",
+       "SubTaskSpec",
+       "attenuate_identity"
+      ],
+      "arion.collaboration.verification": [
+       "CleanRoomVerificationReport",
+       "DeterministicAdversarialCritic",
+       "IndependentClaimVerifier"
+      ],
+      "arion.intelligence.plan_validator": [
+       "topo_sort_steps"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "PermissionPolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "new_id"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/evidence.py",
+     "status": "A",
+     "imports": {
+      "arion.cognition.models": [
+       "Belief"
+      ],
+      "arion.state.models": [
+       "new_id"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/misinformation.py",
+     "status": "A",
+     "imports": {
+      "arion.collaboration.evidence": [
+       "ClaimRecord",
+       "EvidenceLedger",
+       "EvidenceRecord",
+       "EvidenceTrustTier",
+       "GroundingStatus",
+       "StagingBlackboard"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/protocol.py",
+     "status": "A",
+     "imports": {
+      "arion.orchestration.authz": [
+       "Actor"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "new_id",
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/collaboration/verification.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry",
+       "is_mutating"
+      ],
+      "arion.collaboration.evidence": [
+       "EvidenceLedger",
+       "EvidenceRecord",
+       "EvidenceTrustTier"
+      ],
+      "arion.collaboration.misinformation": [
+       "MisinformationAuditResult"
+      ],
+      "arion.collaboration.protocol": [
+       "AgentRole",
+       "CritiqueIssue",
+       "CritiqueSeverity",
+       "CritiqueVerdict",
+       "DelegatedIdentity",
+       "PlanProposal",
+       "ROLE_CONTRACTS"
+      ],
+      "arion.orchestration.authz": [
+       "AuthorizationRequest",
+       "PermissionPolicy",
+       "PolicyOutcome"
+      ],
+      "arion.orchestration.resource_set": [
+       "canonical_identities",
+       "resolve_resources",
+       "unresolved_roles"
+      ]
+     }
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_false_success_memory_reliability_e2e.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.collaboration": [
+       "AgentRole",
+       "CorrelatedMisinformationDetector",
+       "DeterministicAdversarialCritic",
+       "EvidenceLedger",
+       "EvidenceTrustTier",
+       "MemoryPromotionGate",
+       "PlanProposal",
+       "StagingBlackboard",
+       "attenuate_identity"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_multi_agent_collaboration.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.collaboration": [
+       "AMP_SCHEMA_VERSION",
+       "AgentCircuitBreaker",
+       "AgentEnvelope",
+       "AgentRole",
+       "ArchitectureMode",
+       "BENCHMARK_CATALOG",
+       "BenchmarkSuiteRunner",
+       "CandidateBundle",
+       "CircuitState",
+       "CollaborationOutcome",
+       "ComplexityRiskRouter",
+       "ConflictResolver",
+       "CorrelatedMisinformationDetector",
+       "CostMetrics",
+       "CritiqueIssue",
+       "CritiqueSeverity",
+       "CritiqueVerdict",
+       "DeterministicAdversarialCritic",
+       "EvidenceForgeryError",
+       "EvidenceLedger",
+       "EvidenceTrustTier",
+       "GroundingStatus",
+       "IndependentClaimVerifier",
+       "LeaseTable",
+       "MemoryPromotionGate",
+       "MessageKind",
+       "MisinformationStatus",
+       "PlanProposal",
+       "PrivilegeEscalationError",
+       "ProtocolValidationError",
+       "ROLE_CONTRACTS",
+       "RecommendedEpistemicAction",
+       "ResolutionStatus",
+       "RoleSpec",
+       "StagingBlackboard",
+       "StaleEpochOrLeaseError",
+       "SubTaskSpec",
+       "aggregate_subplan_proposals",
+       "attenuate_identity",
+       "build_clean_room_critic_input",
+       "summarize_benchmark_results",
+       "validate_subtask_dag"
+      ],
+      "arion.collaboration.evidence": [
+       "_KernelEvidenceAuthority"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [],
+   "event_kinds_removed": [],
+   "schema_changes": [],
+   "shortstat": "14 files changed, 7084 insertions(+)"
+  },
+  "9589780": {
+   "ref": "9589780",
+   "commit": "9589780\n",
+   "title": "851b650e before PR #30 (Round 1 tip)",
+   "merge_base_is_main": true,
+   "files": {
+    "docs": [
+     {
+      "path": "ARION_CURRENT_STATE_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "CONTINUOUS_LEARNING_DESIGN.md",
+      "status": "A"
+     },
+     {
+      "path": "F10_CRASH_RECOVERY_VERIFICATION.md",
+      "status": "A"
+     },
+     {
+      "path": "RESIDUAL_RISK_DISPOSITION.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/adr/ADR-010-execution-semantics.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-020-append-and-mutation-recovery.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-026-cross-process-scheduler.md",
+      "status": "M"
+     },
+     {
+      "path": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-controls.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-final-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue18-probes.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-clean-env-summary.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-controls-after.json",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-demos.txt",
+      "status": "A"
+     },
+     {
+      "path": "docs/agent_reports/evidence/issue22-repro-after.json",
+      "status": "A"
+     }
+    ],
+    "production": [
+     {
+      "path": "arion/capabilities/append.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/dirfs.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/filesystem.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/git.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/http.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/observations.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/redirects.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/capabilities/registry.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/search.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/capabilities/write.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/cognition/progress.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/goal_coverage.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/intelligence/model_planner.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/planner.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/providers/openai_compat.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/intelligence/router.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/observability/events.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/orchestration/engine.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/intents.py",
+      "status": "A"
+     },
+     {
+      "path": "arion/state/models.py",
+      "status": "M"
+     },
+     {
+      "path": "arion/state/store.py",
+      "status": "M"
+     }
+    ],
+    "scripts": [
+     {
+      "path": "scripts/audit_issue18_controls.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/audit_issue18_repro.py",
+      "status": "A"
+     },
+     {
+      "path": "scripts/demo_adr016_goal_replan.py",
+      "status": "M"
+     },
+     {
+      "path": "scripts/demo_goal_replan.py",
+      "status": "M"
+     }
+    ],
+    "tests": [
+     {
+      "path": "tests/test_checkpoint_retention.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_cleanup_isolation.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_cross_goal_concurrency.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_f01_unsupported_intents.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f02_goal_plan_coverage.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f03_skipped_work.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f04_http_status_verification.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f07_approval_payload_binding.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f08_redirect_policy_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f09_provider_bounded_read.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f10_crash_recovery_verification.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f11_closed_declaration_taxonomy.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_f12_finite_observation_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_fingerprint_hardening.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_generic_git_metadata_boundary.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_meta_robustness.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_aliases.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_metadata_read_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_git_worktree_indirection.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_issue18_audit_regressions.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_journal_interface_adapters.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_crash_integrity.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_intent_interface.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_mutation_recovery_invariant.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_path_component_substitution.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_read_list_descriptor_containment.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_recovery_ack_fresh_authorization.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_replanning.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_root_anchoring.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_scheduler_restart.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_sqlite_durability_contract.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_staging_publish_interposition.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_url_boundary.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_verification_authority.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_write_authorization.py",
+      "status": "M"
+     },
+     {
+      "path": "tests/test_write_result_semantics.py",
+      "status": "A"
+     },
+     {
+      "path": "tests/test_write_tempfile_safety.py",
+      "status": "A"
+     }
+    ]
+   },
+   "production": [
+    {
+     "path": "arion/capabilities/append.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Appends plain text to a sandboxed, repo-relative file:",
+      "class FilesystemAppendCapability:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/dirfs.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "arion/capabilities/filesystem.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "_MAX_READ_BYTES = 1_000_000  # 1 MB per file, hard cap",
+      "and uses NO shell execution. All paths are resolved against the configured",
+      "class FilesystemReadCapability:",
+      "from typing import Any",
+      "import os"
+     ]
+    },
+    {
+     "path": "arion/capabilities/git.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "Security:",
+      "_MAX_REF_LINES = 500",
+      "class GitLogCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/capabilities/http.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.redirects": [
+       "current_redirect_authorizer"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource"
+      ]
+     },
+     "changed_defs": [
+      "Security model (network access is NOT arbitrary):",
+      "class HttpGetCapability:",
+      "from urllib.parse import urljoin, urlsplit"
+     ]
+    },
+    {
+     "path": "arion/capabilities/observations.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class ObservationContractError(CapabilityError):",
+      "def _validate_mapping_keys(value: Any, path: str = \"observation\") -> None:",
+      "def normalize_observation(",
+      "import json"
+     ]
+    },
+    {
+     "path": "arion/capabilities/redirects.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "arion/capabilities/registry.py",
+     "status": "M",
+     "imports": {},
+     "changed_defs": [
+      "KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({",
+      "class Capability(Protocol):",
+      "class CapabilityDeclarationError(ValueError):",
+      "def is_mutating(spec: ActionSpec) -> bool:",
+      "def resolve_verification_policy(",
+      "def validate_capability_declaration(capability: Any) -> None:"
+     ]
+    },
+    {
+     "path": "arion/capabilities/search.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "refuse_git_metadata_access"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ]
+     },
+     "changed_defs": [
+      "authorization exists to prevent. A plan must name the directory it searches.",
+      "class FilesystemSearchCapability:",
+      "from __future__ import annotations",
+      "from pathlib import Path"
+     ]
+    },
+    {
+     "path": "arion/capabilities/write.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError"
+      ]
+     },
+     "changed_defs": [
+      "class FilesystemWriteCapability:",
+      "filesystem.write is the ONLY write path in Arion:",
+      "from __future__ import annotations",
+      "from typing import Any"
+     ]
+    },
+    {
+     "path": "arion/cognition/progress.py",
+     "status": "M",
+     "imports": {
+      "arion.state.models": [
+       "Goal",
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicProgressEvaluator:",
+      "next_action values:"
+     ]
+    },
+    {
+     "path": "arion/intelligence/goal_coverage.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry",
+       "is_mutating"
+      ],
+      "arion.intelligence.errors": [
+       "PlanCapabilityValidationError"
+      ],
+      "arion.intelligence.planner": [
+       "requested_effects"
+      ],
+      "arion.state.models": [
+       "PlanStep"
+      ]
+     }
+    },
+    {
+     "path": "arion/intelligence/model_planner.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.errors": [
+       "PlanValidationError",
+       "PlanningError"
+      ],
+      "arion.intelligence.goal_coverage": [
+       "check_goal_coverage"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanSchema"
+      ],
+      "arion.intelligence.plan_validator": [
+       "PlanValidator"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner",
+       "planner_requirements"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.guidance": [
+       "apply_guidance_to_steps",
+       "registry_resource_param"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.models": [
+       "PlanStep"
+      ]
+     },
+     "changed_defs": [
+      "The model proposes a structured plan; the PlanValidator validates it against",
+      "class RealModelPlanner:",
+      "from arion.intelligence.errors import PlanValidationError, PlanningError"
+     ]
+    },
+    {
+     "path": "arion/intelligence/planner.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.guidance": [
+       "apply_guidance_to_steps",
+       "registry_resource_param"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     },
+     "changed_defs": [
+      "_ACTION_TEMPLATES: dict[str, dict[str, Any]] = {",
+      "class DeterministicPlanner:"
+     ]
+    },
+    {
+     "path": "arion/intelligence/providers/openai_compat.py",
+     "status": "M",
+     "imports": {
+      "arion.intelligence.errors": [
+       "MalformedProviderResponseError",
+       "PlanSchemaValidationError",
+       "ProviderAuthenticationError",
+       "ProviderConfigurationError",
+       "ProviderRateLimitError",
+       "ProviderUnavailableError"
+      ],
+      "arion.intelligence.plan_schema": [
+       "MAX_JSON_DEPTH",
+       "MAX_MODEL_RESPONSE_BYTES",
+       "MAX_PARAMS_PER_STEP",
+       "MAX_PLAN_STEPS",
+       "MAX_STEP_STRING",
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "PlanValidationError",
+       "json_text_depth"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "ErrorSummary",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ]
+     },
+     "changed_defs": [
+      "class OpenAICompatModelRouter:",
+      "def _default_transport(url: str, headers: dict[str, str], body: str, timeout: fl",
+      "def _make_timeout_transport(timeout: float) -> Transport:",
+      "def _parse_retry_after(value: str | None) -> float | None:",
+      "library (urllib), so there is no hard SDK dependency."
+     ]
+    },
+    {
+     "path": "arion/intelligence/router.py",
+     "status": "M",
+     "imports": {
+      "arion.intelligence.errors": [
+       "ModelPlanError"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.planner": [
+       "unsupported_intent"
+      ],
+      "arion.state.models": [
+       "VerificationPolicy"
+      ]
+     },
+     "changed_defs": [
+      "class DeterministicRouter:"
+     ]
+    },
+    {
+     "path": "arion/observability/events.py",
+     "status": "M",
+     "imports": {
+      "arion.observability.error_boundary": [
+       "sanitize_error_text"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.state.models": [
+       "new_id",
+       "utcnow"
+      ]
+     },
+     "changed_defs": [
+      "EVENT_KINDS = ("
+     ]
+    },
+    {
+     "path": "arion/orchestration/engine.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.observations": [
+       "normalize_observation"
+      ],
+      "arion.capabilities.redirects": [
+       "redirect_authorizer_scope"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.cognition.goals": [
+       "GoalPlanLineageError"
+      ],
+      "arion.cognition.strategy": [
+       "STRATEGY_NAMES"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PlanValidationError"
+      ],
+      "arion.intelligence.plan_validator": [
+       "topo_sort_steps"
+      ],
+      "arion.intelligence.planner": [
+       "Planner"
+      ],
+      "arion.intelligence.router": [
+       "ModelRouter"
+      ],
+      "arion.memory.consolidation": [
+       "MemoryConsolidator"
+      ],
+      "arion.memory.guidance": [
+       "DeterministicMemoryGuidance"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.observability.error_boundary": [
+       "ErrorSource",
+       "classify_error_source",
+       "sanitize_error_text",
+       "summarize_error"
+      ],
+      "arion.observability.events": [
+       "AuditEvent",
+       "AuthorizationEventDetails",
+       "EventDetails",
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "Actor",
+       "ApprovalHandler",
+       "ApprovalOutcome",
+       "AuthorizationRequest",
+       "PendingApprovalHandler",
+       "PermissionPolicy",
+       "PolicyDecision",
+       "PolicyOutcome",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.resource_set": [
+       "primary_resource",
+       "resolve_resources"
+      ],
+      "arion.orchestration.scheduler": [
+       "StepScheduler"
+      ],
+      "arion.resource_identifiers": [
+       "present_resource",
+       "present_resource_reason"
+      ],
+      "arion.runtime.lifecycle": [
+       "ComponentHealth",
+       "HealthReport",
+       "HealthStatus",
+       "LifecycleState",
+       "ResourceLifecycle"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus",
+       "ApprovalStore"
+      ],
+      "arion.state.intents": [
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_FAILED",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.locks": [
+       "GOAL_RUN_RESOURCE_KIND",
+       "MutationLockError",
+       "MutationLockTimeoutError",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "GoalStateError",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TASK_TERMINAL_STATUSES",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerStateError",
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "Storage"
+      ]
+     },
+     "changed_defs": [
+      "_RECOVERY_PERSISTENCE_MARKER = \"mutation recovery persistence failed\"",
+      "class ArionEngine:",
+      "from __future__ import annotations",
+      "from arion.capabilities.observations import normalize_observation",
+      "from arion.state.locks import GOAL_RUN_RESOURCE_KIND"
+     ]
+    },
+    {
+     "path": "arion/state/intents.py",
+     "status": "A",
+     "imports": {
+      "arion.state.models": [
+       "utcnow"
+      ]
+     }
+    },
+    {
+     "path": "arion/state/models.py",
+     "status": "M",
+     "imports": {},
+     "changed_defs": [
+      "class VerificationPolicy:"
+     ]
+    },
+    {
+     "path": "arion/state/store.py",
+     "status": "M",
+     "imports": {
+      "arion.notifications.models": [
+       "DeliveryStatus",
+       "MANUALLY_RETRYABLE_STATUSES",
+       "SecretVersionStatus",
+       "WebhookDelivery",
+       "WebhookSecretVersion",
+       "WebhookStateError",
+       "WebhookSubscription",
+       "iso_plus_days"
+      ],
+      "arion.observability.events": [
+       "AuditEvent"
+      ],
+      "arion.state.approvals": [
+       "ApprovalError",
+       "ApprovalRequest",
+       "ApprovalStatus"
+      ],
+      "arion.state.intents": [
+       "INTENT_OUTCOMES",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY"
+      ],
+      "arion.state.locks": [
+       "INTERNAL_LOCK_RESOURCE_KINDS",
+       "LockWaiter",
+       "LockWaiterStatus",
+       "MutationLock",
+       "MutationLockError",
+       "_add_seconds",
+       "_parse_iso"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "Goal",
+       "TASK_TERMINAL_STATUSES",
+       "TASK_TRANSITIONS",
+       "Task",
+       "TaskStateError",
+       "TaskStatus",
+       "new_id",
+       "utcnow"
+      ],
+      "arion.state.recovery": [
+       "MutationRecovery",
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerRegistryError",
+       "SchedulerStateError",
+       "SchedulerWork",
+       "SchedulerWorkStatus",
+       "legal_transition"
+      ]
+     },
+     "changed_defs": [
+      "CREATE INDEX IF NOT EXISTS idx_recoveries_task ON mutation_recoveries(task_id, s",
+      "class SQLiteStorage:"
+     ]
+    }
+   ],
+   "tests": [
+    {
+     "path": "tests/test_checkpoint_retention.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "Checkpoint",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "DEFAULT_CHECKPOINT_RETENTION",
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_cleanup_isolation.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_cross_goal_concurrency.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f01_unsupported_intents.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner",
+       "unsupported_intent"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f02_goal_plan_coverage.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.errors": [
+       "ModelPlanError",
+       "PlanCapabilityValidationError"
+      ],
+      "arion.intelligence.goal_coverage": [
+       "check_goal_coverage"
+      ],
+      "arion.intelligence.model_planner": [
+       "RealModelPlanner"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f03_skipped_work.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.state.models": [
+       "Goal",
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f04_http_status_verification.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "SEMANTIC_VERIFICATION_POLICIES",
+       "resolve_verification_policy"
+      ],
+      "arion.intelligence.model_planner": [
+       "RealModelPlanner"
+      ],
+      "arion.intelligence.plan_schema": [
+       "PLAN_SCHEMA_VERSION",
+       "PlanSchema",
+       "StructuredStep"
+      ],
+      "arion.intelligence.plan_validator": [
+       "PlanValidator"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f07_approval_payload_binding.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f08_redirect_policy_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.http": [
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "UrlBoundary"
+      ],
+      "arion.capabilities.redirects": [
+       "current_redirect_authorizer",
+       "redirect_authorizer_scope"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f09_provider_bounded_read.py",
+     "status": "A",
+     "imports": {
+      "arion.intelligence.errors": [
+       "MalformedProviderResponseError",
+       "ProviderRateLimitError",
+       "ProviderUnavailableError"
+      ],
+      "arion.intelligence.providers": [
+       "openai_compat"
+      ],
+      "arion.intelligence.providers.openai_compat": [
+       "OpenAICompatModelRouter"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f10_crash_recovery_verification.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentAlreadyJournaled"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryError",
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f11_closed_declaration_taxonomy.py",
+     "status": "A",
+     "imports": {
+      "arion": [
+       "capabilities"
+      ],
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.registry": [
+       "ActionDeclarationError",
+       "ActionSpec",
+       "CapabilityDeclarationError",
+       "CapabilityRegistry",
+       "RISK_LEVELS",
+       "SIDE_EFFECTS",
+       "is_mutating",
+       "validate_action_declaration",
+       "validate_capability_declaration"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_f12_finite_observation_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.observations": [
+       "ObservationContractError",
+       "normalize_observation"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_fingerprint_hardening.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_generic_git_metadata_boundary.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_meta_robustness.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_aliases.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.dirfs": [
+       "has_git_metadata_component",
+       "is_git_metadata_component"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.search": [
+       "FilesystemSearchCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "TaskStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_metadata_read_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "git"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_git_worktree_indirection.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_issue18_audit_regressions.py",
+     "status": "A",
+     "imports": {}
+    },
+    {
+     "path": "tests/test_journal_interface_adapters.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "MutationIntentError"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_crash_integrity.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "Task",
+       "TaskStatus",
+       "VerificationPolicy",
+       "new_id"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_intent_interface.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "INTENT_OUTCOMES",
+       "INTENT_SETTLED",
+       "MutationIntent",
+       "MutationIntentError",
+       "OUTCOME_RECOVERY",
+       "OUTCOME_SUCCEEDED"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_mutation_recovery_invariant.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.intents": [
+       "INTENT_IN_FLIGHT",
+       "MutationIntent"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_path_component_substitution.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_read_list_descriptor_containment.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.dirfs": [
+       "open_contained_directory"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_recovery_ack_fresh_authorization.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_replanning.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityError",
+       "CapabilityRegistry"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.lifecycle": [
+       "build_episode_from_task"
+      ],
+      "arion.memory.models": [
+       "ContextBudget"
+      ],
+      "arion.memory.reflector": [
+       "DeterministicReflector"
+      ],
+      "arion.memory.retrieval": [
+       "MemoryRetriever",
+       "build_planning_context"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_root_anchoring.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.dirfs": [
+       "normalize_rel_parts",
+       "open_contained_parent",
+       "refuse_git_metadata",
+       "root_identity",
+       "split_rooted"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_scheduler_restart.py",
+     "status": "M",
+     "imports": {
+      "arion.state.locks": [
+       "LockWaiterStatus",
+       "canonical_resource"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "StepStatus",
+       "TaskStatus"
+      ],
+      "arion.state.recovery": [
+       "RecoveryStatus"
+      ],
+      "arion.state.scheduler_work": [
+       "SchedulerWorkStatus"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_sqlite_durability_contract.py",
+     "status": "A",
+     "imports": {
+      "arion.state.intents": [
+       "MutationIntent"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_staging_publish_interposition.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_url_boundary.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.http": [
+       "CapabilityError",
+       "FakeTransport",
+       "HttpGetCapability",
+       "HttpResponse",
+       "StdlibHttpTransport",
+       "UrlBoundary"
+      ],
+      "arion.orchestration.authz": [
+       "AuthorizationRequest",
+       "ResourcePolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_verification_authority.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.append": [
+       "FilesystemAppendCapability"
+      ],
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.git": [
+       "GitLogCapability"
+      ],
+      "arion.capabilities.http": [
+       "HttpGetCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry",
+       "HISTORICAL_DEFAULT_POLICY",
+       "KNOWN_VERIFICATION_POLICIES",
+       "VerificationResolutionError",
+       "is_mutating",
+       "resolve_verification_policy"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "StepStatus",
+       "VerificationPolicy"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_authorization.py",
+     "status": "M",
+     "imports": {
+      "arion.capabilities.filesystem": [
+       "FilesystemReadCapability"
+      ],
+      "arion.capabilities.registry": [
+       "ActionSpec",
+       "CapabilityRegistry"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.cognition.goals": [
+       "GoalManager"
+      ],
+      "arion.cognition.progress": [
+       "DeterministicProgressEvaluator"
+      ],
+      "arion.cognition.store": [
+       "SQLiteCognitiveStore"
+      ],
+      "arion.cognition.strategy": [
+       "StrategySelector"
+      ],
+      "arion.cognition.world_state": [
+       "WorldStateMonitor"
+      ],
+      "arion.intelligence.planner": [
+       "DeterministicPlanner"
+      ],
+      "arion.intelligence.router": [
+       "DeterministicRouter"
+      ],
+      "arion.memory.models": [
+       "Episode"
+      ],
+      "arion.memory.store": [
+       "SQLiteMemoryStore"
+      ],
+      "arion.observability.events": [
+       "EventLogger"
+      ],
+      "arion.orchestration.authz": [
+       "ApprovalOutcome",
+       "PendingApprovalHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.orchestration.engine": [
+       "ArionEngine"
+      ],
+      "arion.state.models": [
+       "GoalStatus",
+       "PlanStep",
+       "StepStatus",
+       "TaskStatus",
+       "VerificationPolicy"
+      ],
+      "arion.state.store": [
+       "SQLiteStorage"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_result_semantics.py",
+     "status": "A",
+     "imports": {
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ]
+     }
+    },
+    {
+     "path": "tests/test_write_tempfile_safety.py",
+     "status": "A",
+     "imports": {
+      "arion.bootstrap": [
+       "build_engine"
+      ],
+      "arion.capabilities": [
+       "dirfs"
+      ],
+      "arion.capabilities.registry": [
+       "CapabilityError"
+      ],
+      "arion.capabilities.write": [
+       "FilesystemWriteCapability"
+      ],
+      "arion.orchestration.authz": [
+       "AutoApproveHandler",
+       "RelativePathBoundary",
+       "ResourcePolicy"
+      ],
+      "arion.state.models": [
+       "PlanStep",
+       "VerificationPolicy"
+      ]
+     }
+    }
+   ],
+   "event_kinds_added": [
+    "goal.work_skipped"
+   ],
+   "event_kinds_removed": [],
+   "schema_changes": [
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE TABLE IF NOT EXISTS mutation_intents ("
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "CREATE INDEX IF NOT EXISTS idx_intents_status ON mutation_intents(status);"
+    },
+    {
+     "path": "arion/state/store.py",
+     "sql": "\"ALTER TABLE mutation_intents ADD COLUMN recovery_id TEXT\""
+    }
+   ],
+   "shortstat": "80 files changed, 14682 insertions(+), 137 deletions(-)"
+  }
+ },
+ "production_overlap": {
+  "arion/capabilities/append.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/capabilities/dirfs.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/capabilities/filesystem.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/capabilities/git.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/capabilities/http.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/capabilities/observations.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/capabilities/redirects.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/capabilities/registry.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/capabilities/search.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/capabilities/write.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/cognition/progress.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/intelligence/goal_coverage.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/intelligence/model_planner.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/intelligence/planner.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/intelligence/providers/openai_compat.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/intelligence/router.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/memory/guidance.py": [
+   "pr29",
+   "pr30"
+  ],
+  "arion/memory/reflector.py": [
+   "pr29",
+   "pr30"
+  ],
+  "arion/observability/events.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/orchestration/engine.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/state/intents.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ],
+  "arion/state/models.py": [
+   "9589780",
+   "pr30"
+  ],
+  "arion/state/store.py": [
+   "9589780",
+   "pr25",
+   "pr27",
+   "pr30"
+  ]
+ },
+ "production_single_owner": {
+  "arion/cognition/deriver.py": "pr30",
+  "arion/collaboration/__init__.py": "agent12",
+  "arion/collaboration/benchmarks.py": "agent12",
+  "arion/collaboration/conflict.py": "agent12",
+  "arion/collaboration/delegation.py": "agent12",
+  "arion/collaboration/evidence.py": "agent12",
+  "arion/collaboration/misinformation.py": "agent12",
+  "arion/collaboration/protocol.py": "agent12",
+  "arion/collaboration/verification.py": "agent12",
+  "arion/memory/lifecycle.py": "pr30",
+  "arion/memory/models.py": "pr30",
+  "arion/resource/__init__.py": "pr29",
+  "arion/resource/budget.py": "pr29",
+  "arion/resource/cache.py": "pr29",
+  "arion/resource/degradation.py": "pr29",
+  "arion/resource/errors.py": "pr29",
+  "arion/resource/estimator.py": "pr29",
+  "arion/resource/governor.py": "pr29",
+  "arion/resource/limits.py": "pr29",
+  "arion/resource/model_policy.py": "pr29",
+  "arion/resource/pricing.py": "pr29",
+  "arion/resource/scheduling.py": "pr29"
+ }
+}

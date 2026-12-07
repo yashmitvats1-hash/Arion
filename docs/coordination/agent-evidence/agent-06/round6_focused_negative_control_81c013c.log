@@ -1,0 +1,866 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFF.FFF..                                        [100%]
+=================================== FAILURES ===================================
+_ test_scrub_url_tokens_reduces_every_url_token[failed for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-failed for https://allowed.example/fetch?[query omitted]#[fragment omitted]] _
+
+raw = 'failed for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+expected = 'failed for https://allowed.example/fetch?[query omitted]#[fragment omitted]'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+________ test_scrub_url_tokens_reduces_every_url_token[raw1-expected1] _________
+
+raw = "failed for 'https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT' (initial 'https://allowed.example')"
+expected = "failed for 'https://allowed.example/fetch?[query omitted]#[fragment omitted]' (initial 'https://allowed.example')"
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[https://user:pw@host.example/p?r6receipt=R6_QUERY_VALUE#f-https://host.example/p?[query omitted]#[fragment omitted]] _
+
+raw = 'https://user:pw@host.example/p?r6receipt=R6_QUERY_VALUE#f'
+expected = 'https://host.example/p?[query omitted]#[fragment omitted]'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[see (https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT).-see (https://allowed.example/fetch?[query omitted]#[fragment omitted]).] _
+
+raw = 'see (https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT).'
+expected = 'see (https://allowed.example/fetch?[query omitted]#[fragment omitted]).'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[https://allowed.example/a?x=1,https://user:pw@other.example/b?y=2-https://allowed.example/a?[query omitted],https://other.example/b?[query omitted]] _
+
+raw = 'https://allowed.example/a?x=1,https://user:pw@other.example/b?y=2'
+expected = 'https://allowed.example/a?[query omitted],https://other.example/b?[query omitted]'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag-https://host.example:8443/p?[query omitted]#[fragment omitted]] _
+
+raw = 'HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag'
+expected = 'https://host.example:8443/p?[query omitted]#[fragment omitted]'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[malformed 'http://?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'-malformed 'url:[invalid resource]'] _
+
+raw = "malformed 'http://?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'"
+expected = "malformed 'url:[invalid resource]'"
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+_ test_scrub_url_tokens_reduces_every_url_token[prefixhttps://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-prefixhttps://allowed.example/fetch?[query omitted]#[fragment omitted]] _
+
+raw = 'prefixhttps://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+expected = 'prefixhttps://allowed.example/fetch?[query omitted]#[fragment omitted]'
+
+    @pytest.mark.parametrize("raw, expected", [
+        (f"failed for {SECRET_URL}",
+         f"failed for {ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+        (f"failed for '{SECRET_URL}' (initial '{ALLOWED}')",
+         f"failed for '{ALLOWED}/fetch?[query omitted]#[fragment omitted]' (initial '{ALLOWED}')"),
+        (f"https://user:pw@host.example/p?{QNAME}={QVAL}#f",
+         "https://host.example/p?[query omitted]#[fragment omitted]"),
+        (f"see ({SECRET_URL}).",
+         f"see ({ALLOWED}/fetch?[query omitted]#[fragment omitted])."),
+        (f"{ALLOWED}/a?x=1,https://user:pw@other.example/b?y=2",
+         f"{ALLOWED}/a?[query omitted],https://other.example/b?[query omitted]"),
+        ("HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag",
+         "https://host.example:8443/p?[query omitted]#[fragment omitted]"),
+        (f"malformed 'http://?{QNAME}={QVAL}#{FRAG}'",
+         "malformed 'url:[invalid resource]'"),
+        (f"prefix{SECRET_URL}", f"prefix{ALLOWED}/fetch?[query omitted]#[fragment omitted]"),
+    ])
+    def test_scrub_url_tokens_reduces_every_url_token(raw, expected):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:90: AssertionError
+__________ test_scrub_does_not_depend_on_the_parameter_name[receipt] ___________
+
+name = 'receipt'
+
+    @pytest.mark.parametrize("name", ["receipt", "sig", "X-Amz-Credential", "a", "token"])
+    def test_scrub_does_not_depend_on_the_parameter_name(name):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:100: AssertionError
+____________ test_scrub_does_not_depend_on_the_parameter_name[sig] _____________
+
+name = 'sig'
+
+    @pytest.mark.parametrize("name", ["receipt", "sig", "X-Amz-Credential", "a", "token"])
+    def test_scrub_does_not_depend_on_the_parameter_name(name):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:100: AssertionError
+______ test_scrub_does_not_depend_on_the_parameter_name[X-Amz-Credential] ______
+
+name = 'X-Amz-Credential'
+
+    @pytest.mark.parametrize("name", ["receipt", "sig", "X-Amz-Credential", "a", "token"])
+    def test_scrub_does_not_depend_on_the_parameter_name(name):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:100: AssertionError
+_____________ test_scrub_does_not_depend_on_the_parameter_name[a] ______________
+
+name = 'a'
+
+    @pytest.mark.parametrize("name", ["receipt", "sig", "X-Amz-Credential", "a", "token"])
+    def test_scrub_does_not_depend_on_the_parameter_name(name):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:100: AssertionError
+___________ test_scrub_does_not_depend_on_the_parameter_name[token] ____________
+
+name = 'token'
+
+    @pytest.mark.parametrize("name", ["receipt", "sig", "X-Amz-Credential", "a", "token"])
+    def test_scrub_does_not_depend_on_the_parameter_name(name):
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:100: AssertionError
+______ test_scrub_does_not_leave_the_tail_of_a_quoted_query_value_behind _______
+
+    def test_scrub_does_not_leave_the_tail_of_a_quoted_query_value_behind():
+        """A delimiter inside a query value must not end the token."""
+>       scrubbed = scrub_url_tokens(f"GET '{ALLOWED}/p?{QNAME}=A'B' failed")
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/test_round6_http_error_url_scrub.py:109: TypeError
+____________ test_scrub_keeps_non_url_text_and_bounds_nothing_else _____________
+
+    def test_scrub_keeps_non_url_text_and_bounds_nothing_else():
+>       assert scrub_url_tokens is not None, (
+            "arion.resource_identifiers does not expose scrub_url_tokens")
+E       AssertionError: arion.resource_identifiers does not expose scrub_url_tokens
+E       assert None is not None
+
+tests/test_round6_http_error_url_scrub.py:116: AssertionError
+__________________ test_capability_scrubs_containment_escape ___________________
+
+    def test_capability_scrubs_containment_escape():
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        error = str(_direct_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED}))
+        assert "redirect escaped allowed origin" in error
+        assert "evil.example/collect" in error, "the refused target must stay diagnosable"
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = "redirect escaped allowed origin: 'https://evil.example/collect?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT' (initial 'https://allowed.example')"
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: redirect escaped allowed origin: 'https://evil.example/collect?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+________________ test_capability_scrubs_policy_boundary_refusal ________________
+
+    def test_capability_scrubs_policy_boundary_refusal():
+        target = f"https://cdn.example/asset?{QNAME}={QVAL}#{FRAG}"
+        error = str(_direct_error(
+            f"{ALLOWED}/start",
+            {f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")},
+            allowed_origins={ALLOWED, "https://cdn.example"},
+            authorizer=lambda initial, hop: False))
+        assert "policy url boundary" in error
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = "redirect target rejected by the policy url boundary: 'https://cdn.example/asset?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT' (initial 'https://allowed.example')"
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: redirect target rejected by the policy url boundary: 'https://cdn.example/asset?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT' (initial 'https://allowed.example')
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+____________________ test_capability_scrubs_redirect_limit _____________________
+
+    def test_capability_scrubs_redirect_limit():
+        error = str(_direct_error(
+            SECRET_URL,
+            {SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+             f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")},
+            allowed_origins={ALLOWED}))
+        assert "too many redirects" in error
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = "too many redirects (>5) for 'https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'"
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: too many redirects (>5) for 'https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+_________ test_capability_scrubs_malformed_url_that_is_not_a_url_token _________
+
+    def test_capability_scrubs_malformed_url_that_is_not_a_url_token():
+        error = str(_direct_error(f"not-a-url?{QNAME}={QVAL}#{FRAG}", {}, allowed_origins={ALLOWED}))
+        assert "malformed URL" in error
+        assert "not-a-url" in error, "the malformed head must stay diagnosable"
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:182: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = "malformed URL: 'not-a-url?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'"
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: malformed URL: 'not-a-url?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+__________ test_capability_scrubs_reraised_transport_capability_error __________
+
+    def test_capability_scrubs_reraised_transport_capability_error():
+        """The shipped FakeTransport raises ``no route for {url}``; the capability
+        used to re-raise it verbatim."""
+        error = str(_direct_error(SECRET_URL, {}, allowed_origins={ALLOWED}))
+        assert "no route for" in error
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:190: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = 'no route for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: no route for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+____ test_capability_scrubs_wrapped_transport_exception_and_drops_the_cause ____
+
+    def test_capability_scrubs_wrapped_transport_exception_and_drops_the_cause():
+        class _UrlEchoingTransport:
+            def __init__(self):
+                self.calls = []
+    
+            def get(self, url, timeout, max_bytes):
+                self.calls.append(url)
+                raise OSError(f"connection reset while fetching {url}")
+    
+        transport = _UrlEchoingTransport()
+        exc = _direct_error(SECRET_URL, {}, allowed_origins={ALLOWED}, transport=transport)
+        error = str(exc)
+        assert "http get failed" in error and "connection reset" in error
+>       _assert_no_tokens(error)
+
+tests/test_round6_http_error_url_scrub.py:206: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+error = 'http get failed: connection reset while fetching https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'
+
+    def _assert_no_tokens(error: str) -> None:
+        present = [token for token in TOKENS if token in error]
+>       assert not present, f"capability error carries raw URL tokens {present}: {error}"
+E       AssertionError: capability error carries raw URL tokens ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']: http get failed: connection reset while fetching https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT
+E       assert not ['r6receipt', 'R6_QUERY_VALUE', 'R6_FRAGMENT']
+
+tests/test_round6_http_error_url_scrub.py:143: AssertionError
+_____ test_engine_sinks_have_no_url_query_or_fragment[containment_escape] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_0')
+mode = 'containment_escape'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: containment_escape: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+_______ test_engine_sinks_have_no_url_query_or_fragment[policy_boundary] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_1')
+mode = 'policy_boundary'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: policy_boundary: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+_______ test_engine_sinks_have_no_url_query_or_fragment[redirect_limit] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_2')
+mode = 'redirect_limit'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: redirect_limit: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+______ test_engine_sinks_have_no_url_query_or_fragment[malformed_target] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_3')
+mode = 'malformed_target'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: malformed_target: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+_ test_engine_sinks_have_no_url_query_or_fragment[transport_capability_error] __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_4')
+mode = 'transport_capability_error'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: transport_capability_error: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+______ test_engine_sinks_have_no_url_query_or_fragment[transport_oserror] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_sinks_have_no_url_5')
+mode = 'transport_oserror'
+
+    @pytest.mark.parametrize("mode", [
+        "containment_escape", "policy_boundary", "redirect_limit",
+        "malformed_target", "transport_capability_error", "transport_oserror",
+    ])
+    def test_engine_sinks_have_no_url_query_or_fragment(tmp_path, mode):
+        target = f"https://evil.example/collect?{QNAME}={QVAL}#{FRAG}"
+        transport = None
+        if mode == "containment_escape":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {ALLOWED}
+        elif mode == "policy_boundary":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(status=302, headers={"location": target}, body="")}, {
+                ALLOWED, "https://evil.example"}
+        elif mode == "redirect_limit":
+            url, routes, origins = SECRET_URL, {
+                SECRET_URL: HttpResponse(status=302, headers={"location": "/loop"}, body=""),
+                f"{ALLOWED}/loop": HttpResponse(status=302, headers={"location": "/loop"}, body="")}, {ALLOWED}
+        elif mode == "malformed_target":
+            url, routes, origins = f"{ALLOWED}/start", {
+                f"{ALLOWED}/start": HttpResponse(
+                    status=302, headers={"location": f"http://?{QNAME}={QVAL}#{FRAG}"}, body="")}, {ALLOWED}
+        elif mode == "transport_capability_error":
+            url, routes, origins = SECRET_URL, {}, {ALLOWED}
+        else:
+            class _OsErrorTransport(FakeTransport):
+                def get(self, url, timeout, max_bytes):
+                    self.calls.append(url)
+                    raise OSError(f"dial failed for {url}")
+            url, routes, origins, transport = SECRET_URL, {}, {ALLOWED}, _OsErrorTransport()
+    
+        engine, jsonl, _sandbox = _http_engine(
+            tmp_path, url, routes, capability_origins=origins, transport=transport)
+        try:
+            final, tasks = _run(engine)
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks and all(task.status.value == "failed" for task in tasks)
+        assert tasks[-1].steps[0].params["url"] == url, "execution params keep the exact URL"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"{mode}: URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: transport_oserror: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:356: AssertionError
+_________ test_engine_boundary_scrubs_any_capability_error[<lambda>0] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_boundary_scrubs_an0')
+exc_factory = <function <lambda> at 0x7f0314abefc0>
+
+    @pytest.mark.parametrize("exc_factory", [
+        lambda: CapabilityError(f"upstream rejected {SECRET_URL} with 403"),
+        lambda: RuntimeError(f"unexpected: {SECRET_URL}"),
+    ])
+    def test_engine_boundary_scrubs_any_capability_error(tmp_path, exc_factory):
+        """The engine boundary does not depend on the capability scrubbing itself."""
+        engine, jsonl, capability = _probe_engine(tmp_path, exc_factory)
+        try:
+            final, tasks = _run(engine, "r6 probe scrub")
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert capability.calls >= 1
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: URL query/fragment persisted in non-execution sinks: ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(4)', 'audit_events.detail(4)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:428: AssertionError
+_________ test_engine_boundary_scrubs_any_capability_error[<lambda>1] __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_engine_boundary_scrubs_an1')
+exc_factory = <function <lambda> at 0x7f0314abf060>
+
+    @pytest.mark.parametrize("exc_factory", [
+        lambda: CapabilityError(f"upstream rejected {SECRET_URL} with 403"),
+        lambda: RuntimeError(f"unexpected: {SECRET_URL}"),
+    ])
+    def test_engine_boundary_scrubs_any_capability_error(tmp_path, exc_factory):
+        """The engine boundary does not depend on the capability scrubbing itself."""
+        engine, jsonl, capability = _probe_engine(tmp_path, exc_factory)
+        try:
+            final, tasks = _run(engine, "r6 probe scrub")
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert capability.calls >= 1
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl)
+>       assert not leaks, f"URL query/fragment persisted in non-execution sinks: {leaks}"
+E       AssertionError: URL query/fragment persisted in non-execution sinks: ['jsonl_log(2)', 'audit_events.detail(2)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(2)', 'audit_events.detail(2)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:428: AssertionError
+____________ test_non_primary_url_role_denial_persists_no_userinfo _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-8/test_non_primary_url_role_deni0')
+
+    def test_non_primary_url_role_denial_persists_no_userinfo(tmp_path):
+        """Fresh-03 s06: the boundary denial of a NON-primary url role used to
+        persist ``https://user:password@host/...`` in every non-execution sink."""
+        engine, jsonl, capability = _two_role_engine(
+            tmp_path, f"https://{USER}:{PASSWORD}@{ALLOWED.split('//', 1)[1]}/x")
+        try:
+            final, tasks = _run(engine, "r6 non-primary userinfo denial")
+        finally:
+            engine.close()
+        assert final.status.value != "completed"
+        assert tasks[-1].status.value == "failed"
+        assert capability.calls == [], "the denial must happen before execution"
+        leaks = _scan_sinks(tmp_path / "state.db", jsonl, tokens=(USER, PASSWORD))
+>       assert not leaks, f"userinfo persisted in non-execution sinks: {leaks}"
+E       AssertionError: userinfo persisted in non-execution sinks: ['jsonl_log(3)', 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', 'episodic_memories.authorization(1)', 'reflections.what_failed(1)', 'tasks.error_fields']
+E       assert not ['jsonl_log(3)', 'audit_events.detail(3)', 'scheduler_work.error(1)', 'scheduler_events.reason(1)', 'scheduler_events.detail(1)', 'episodic_memories.failures(1)', ...]
+
+tests/test_round6_http_error_url_scrub.py:491: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_round6_http_error_url_scrub.py::test_http_200_control_is_unchanged
+PASSED tests/test_round6_http_error_url_scrub.py::test_non_primary_url_role_control_runs_and_leaks_no_query
+PASSED tests/test_round6_http_error_url_scrub.py::test_sanitize_error_text_contract_is_unchanged
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[failed for https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-failed for https://allowed.example/fetch?[query omitted]#[fragment omitted]]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[raw1-expected1]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[https://user:pw@host.example/p?r6receipt=R6_QUERY_VALUE#f-https://host.example/p?[query omitted]#[fragment omitted]]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[see (https://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT).-see (https://allowed.example/fetch?[query omitted]#[fragment omitted]).]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[https://allowed.example/a?x=1,https://user:pw@other.example/b?y=2-https://allowed.example/a?[query omitted],https://other.example/b?[query omitted]]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[HTTPS://Host.Example:8443/p?X-Amz-Credential=ABC#frag-https://host.example:8443/p?[query omitted]#[fragment omitted]]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[malformed 'http://?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT'-malformed 'url:[invalid resource]']
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_url_tokens_reduces_every_url_token[prefixhttps://allowed.example/fetch?r6receipt=R6_QUERY_VALUE#R6_FRAGMENT-prefixhttps://allowed.example/fetch?[query omitted]#[fragment omitted]]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[receipt]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[sig]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[X-Amz-Credential]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[a]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_depend_on_the_parameter_name[token]
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_does_not_leave_the_tail_of_a_quoted_query_value_behind
+FAILED tests/test_round6_http_error_url_scrub.py::test_scrub_keeps_non_url_text_and_bounds_nothing_else
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_containment_escape
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_policy_boundary_refusal
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_redirect_limit
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_malformed_url_that_is_not_a_url_token
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_reraised_transport_capability_error
+FAILED tests/test_round6_http_error_url_scrub.py::test_capability_scrubs_wrapped_transport_exception_and_drops_the_cause
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[containment_escape]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[policy_boundary]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[redirect_limit]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[malformed_target]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[transport_capability_error]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_sinks_have_no_url_query_or_fragment[transport_oserror]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_boundary_scrubs_any_capability_error[<lambda>0]
+FAILED tests/test_round6_http_error_url_scrub.py::test_engine_boundary_scrubs_any_capability_error[<lambda>1]
+FAILED tests/test_round6_http_error_url_scrub.py::test_non_primary_url_role_denial_persists_no_userinfo
+30 failed, 3 passed in 1.65s
+EXIT=1

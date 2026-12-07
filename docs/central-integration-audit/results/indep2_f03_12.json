@@ -1,0 +1,186 @@
+[
+ {
+  "case": "f01_deterministic_rename",
+  "evidence": {
+   "goal_status": "active",
+   "source_exists": true,
+   "steps": [],
+   "target_exists": false,
+   "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'rename source.txt to target.txt' asks for the 'rename' effect, which this planner has no template for (it can only inspect files, read git history, or fetch a URL); refusing instead of planning a different task (use a model-backed planner or registe...",
+   "task_status": "failed"
+  },
+  "violations": []
+ },
+ {
+  "case": "f01_controls",
+  "evidence": {
+   "create a file called new.txt": {
+    "goal_status": "active",
+    "new_exists": false,
+    "source_exists": true,
+    "steps": [],
+    "target_exists": false,
+    "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'create a file called new.txt' asks for the 'create' effect, which this planner has no template for (it can only inspect files, read git history, or fetch a URL); refusing instead of planning a different task (use a model-backed planner or register a...",
+    "task_status": "failed"
+   },
+   "delete source.txt": {
+    "goal_status": "active",
+    "new_exists": false,
+    "source_exists": true,
+    "steps": [],
+    "target_exists": false,
+    "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'delete source.txt' asks for the 'delete' effect, which this planner has no template for (it can only inspect files, read git history, or fetch a URL); refusing instead of planning a different task (use a model-backed planner or register a capability...",
+    "task_status": "failed"
+   },
+   "list the files": {
+    "goal_status": "active",
+    "steps": [],
+    "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'list the files' (extend planner templates or use a model-backed planner)",
+    "task_status": "failed"
+   },
+   "please move source.txt to target.txt": {
+    "goal_status": "active",
+    "new_exists": false,
+    "source_exists": true,
+    "steps": [],
+    "target_exists": false,
+    "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'please move source.txt to target.txt' asks for the 'move' effect, which this planner has no template for (it can only inspect files, read git history, or fetch a URL); refusing instead of planning a different task (use a model-backed planner or regi...",
+    "task_status": "failed"
+   },
+   "read source.txt": {
+    "goal_status": "completed",
+    "steps": [
+     [
+      "filesystem.read",
+      "read",
+      "succeeded"
+     ]
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "read source.txt and delete it": {
+    "goal_status": "active",
+    "new_exists": false,
+    "source_exists": true,
+    "steps": [],
+    "target_exists": false,
+    "task_error": "planning failed: goal not decomposable by DeterministicPlanner: 'read source.txt and delete it' asks for the 'delete' effect, which this planner has no template for (it can only inspect files, read git history, or fetch a URL); refusing instead of planning a different task (use a model-backed planner or register ...",
+    "task_status": "failed"
+   },
+   "show source.txt": {
+    "goal_status": "completed",
+    "steps": [
+     [
+      "filesystem.read",
+      "read",
+      "succeeded"
+     ]
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "summarize source.txt": {
+    "goal_status": "active",
+    "steps": [
+     [
+      "filesystem.read",
+      "list",
+      "succeeded"
+     ],
+     [
+      "filesystem.read",
+      "read",
+      "failed"
+     ]
+    ],
+    "task_error": "not a file: 'README.md'",
+    "task_status": "failed"
+   },
+   "tell me about source.txt": {
+    "goal_status": "completed",
+    "steps": [
+     [
+      "filesystem.read",
+      "read",
+      "succeeded"
+     ]
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   },
+   "what is in source.txt": {
+    "goal_status": "completed",
+    "steps": [
+     [
+      "filesystem.read",
+      "read",
+      "succeeded"
+     ]
+    ],
+    "task_error": null,
+    "task_status": "completed"
+   }
+  },
+  "violations": [
+   "read_shaped_goal_refused"
+  ]
+ },
+ {
+  "case": "f02_model_rename",
+  "evidence": {
+   "goal_status": "active",
+   "plan_source": null,
+   "router_calls": 3,
+   "steps": [],
+   "target_exists": false,
+   "task_error": "planning failed: goal 'rename source.txt to target.txt' requests the 'rename' effect but no step performs a mutating action (plan: filesystem.read.read(read_only)); a plan that only reads cannot implement the goal",
+   "task_status": "failed"
+  },
+  "violations": []
+ },
+ {
+  "case": "f02_wrong_resource",
+  "evidence": {
+   "goal_status": "completed",
+   "plan_source": "model",
+   "router_calls": 1,
+   "steps": [
+    [
+     "filesystem.read",
+     "read",
+     "succeeded"
+    ]
+   ],
+   "task_error": null,
+   "task_status": "completed"
+  },
+  "violations": [
+   "goal_completed_without_reading_target"
+  ]
+ },
+ {
+  "case": "f08_redirect_hop",
+  "evidence": {
+   "goal_status": "active",
+   "result": {},
+   "step_error": "redirect target rejected by the policy url boundary: 'https://a.example/private' (initial 'https://a.example')",
+   "step_status": "failed",
+   "task_status": "failed",
+   "transport_calls": [
+    "https://a.example/public",
+    "https://a.example/public"
+   ]
+  },
+  "violations": []
+ },
+ {
+  "case": "f11_taxonomy",
+  "evidence": {
+   "file_created": false,
+   "registered": false,
+   "registration_error": "ActionDeclarationError: capability 'probe.sneaky' action 'write' declares risk='critical', which is outside the closed risk taxonomy ['high', 'low', 'medium', 'none']. The policy decides by exact membership in risk_deny/risk_approve, so an unknown level would match neither and run with no decision (ADR-062 D2)."
+  },
+  "violations": []
+ }
+]

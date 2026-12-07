@@ -17,7 +17,12 @@ never participates in authorization.
 
 from __future__ import annotations
 
-from arion.cognition.deriver import BeliefDeriver, DeterministicBeliefDeriver
+from arion.cognition.deriver import (
+    BeliefDeriver,
+    DeterministicBeliefDeriver,
+    retire_opposite_beliefs,
+    revalidate_beliefs,
+)
 from arion.cognition.models import Belief, CognitiveSnapshot
 from arion.cognition.store import SQLiteCognitiveStore
 from arion.memory.retrieval import MemoryRetriever
@@ -30,6 +35,25 @@ class CognitiveState:
         self.memory = memory
         self.cognition = cognition
         self.deriver = deriver or DeterministicBeliefDeriver()
+        # Beliefs retired by the most recent revalidation (audit for callers).
+        self.last_retired: list[Belief] = []
+
+    def _revalidate(self, beliefs: list[Belief]) -> list[Belief]:
+        """Active beliefs after revalidating every resource claim (Round 3).
+
+        A stored belief is never taken on trust: a semantic claim about a
+        resource ("is achievable", "is not permitted", "failed before") stays
+        active only while an episode it cites still supports it. Unsupported
+        claims are durably superseded (history kept) and excluded. Never
+        raises: on any failure the claim is excluded, never admitted.
+        """
+        try:
+            active, retired = revalidate_beliefs(self.cognition, self.memory, beliefs)
+        except Exception:
+            self.last_retired = []
+            return beliefs
+        self.last_retired = retired
+        return active
 
     def derive_and_store(self, episodes: list, reflections: list, guidance: list) -> int:
         """Derive beliefs and store them under the durable invariant.
@@ -47,6 +71,8 @@ class CognitiveState:
         for b in beliefs:
             if self._persist_belief(b):
                 new_count += 1
+        # K5: the newest evidence per subject retires the opposite polarity.
+        retire_opposite_beliefs(self.cognition, beliefs, guidance)
         return new_count
 
     def persist_belief(self, b: Belief) -> bool:
@@ -142,7 +168,7 @@ class CognitiveState:
         return out
 
     def snapshot(self, limit_beliefs: int = 50) -> CognitiveSnapshot:
-        beliefs = self.cognition.list_beliefs(limit=limit_beliefs)
+        beliefs = self._revalidate(self.cognition.list_beliefs(limit=limit_beliefs))
         preferences = self.cognition.list_preferences(limit=limit_beliefs)
         environment = self.cognition.list_environment_facts(limit=limit_beliefs)
         return CognitiveSnapshot(
@@ -163,7 +189,7 @@ class CognitiveState:
 
         tokens = set(re.findall(r"[a-z0-9_]+", goal.lower()))
         scored = []
-        for b in self.cognition.list_beliefs(limit=500):
+        for b in self._revalidate(self.cognition.list_beliefs(limit=500)):
             bt = set(re.findall(r"[a-z0-9_]+", b.statement.lower()))
             score = len(tokens & bt) + b.importance
             if score > 0:

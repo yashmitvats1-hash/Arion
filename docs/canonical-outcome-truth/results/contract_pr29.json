@@ -1,0 +1,715 @@
+{
+ "label": "pr29",
+ "tree": "/tmp/arion_wt/pr29b",
+ "commit": "8bdff5f",
+ "python": "3.11.2",
+ "pytest": "9.2.0",
+ "test_file_sha256": "5c5a83c1d7a472a7054a287802f5a4e6eb0b2867b8f77345c3722f9a7f9ebafd",
+ "test_file": "tests/test_canonical_outcome_contract.py",
+ "gate": {
+  "exit_code": 1,
+  "counts": {
+   "failed": 19,
+   "passed": 10
+  },
+  "tests": [
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_all_required_steps_skipped_is_not_completion",
+    "test": "test_c01_all_required_steps_skipped_is_not_completion",
+    "status": "failed",
+    "duration_s": 0.2504,
+    "message": "AssertionError: case 1: canonical outcome contract violated:\n- all required steps skipped: task task_f5c0869a204e is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]\n- all required steps skipped: goal is COMPLETED\n- all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'alpha.txt' is not permitted by current policy\"]\n- new goal after restart: task task_e96e0f542da5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]\n- new goal after restart: goal is COMPLETED\n- new goal after restart: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- new goal after restart: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\nassert not ['all required steps skipped: task task_f5c0869a204e is COMPLETED with step statuses [(0, \\'skipped\\', \"prior failure ...ep(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\", ...]",
+    "violations": [
+     "all required steps skipped: task task_f5c0869a204e is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]",
+     "all required steps skipped: goal is COMPLETED",
+     "all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'alpha.txt' is not permitted by current policy\"]",
+     "new goal after restart: task task_e96e0f542da5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]",
+     "new goal after restart: goal is COMPLETED",
+     "new goal after restart: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "new goal after restart: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_memory_off_a_real_failure_stays_a_failure",
+    "test": "test_c01_memory_off_a_real_failure_stays_a_failure",
+    "status": "passed",
+    "duration_s": 0.0564,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c02_some_required_steps_skipped_is_partial_not_completion",
+    "test": "test_c02_some_required_steps_skipped_is_partial_not_completion",
+    "status": "failed",
+    "duration_s": 0.1576,
+    "message": "AssertionError: case 2: canonical outcome contract violated:\n- partial completion: task task_ee5b87c0ccab is COMPLETED with step statuses [(0, 'succeeded', None), (1, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\")]\n- partial completion: goal is COMPLETED\n- partial completion: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- partial completion: the episode does not account for step(s) [1]: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'absent.txt' is not permitted by current policy\"]\nassert not ['partial completion: task task_ee5b87c0ccab is COMPLETED with step statuses [(0, \\'succeeded\\', None), (1, \\'skipped\\...lief without an authorization decision: [\"filesystem.read/read on \\'absent.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "partial completion: task task_ee5b87c0ccab is COMPLETED with step statuses [(0, 'succeeded', None), (1, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\")]",
+     "partial completion: goal is COMPLETED",
+     "partial completion: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "partial completion: the episode does not account for step(s) [1]: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'absent.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+    "test": "test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+    "status": "failed",
+    "duration_s": 0.1498,
+    "message": "AssertionError: case 2 (dependency): canonical outcome contract violated:\n- a dependent of a skipped prerequisite was dispatched: succeeded\n- a capability executed in a task whose required prerequisite was skipped\n- skipped prerequisite: task task_c077732f90df is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\"), (1, 'succeeded', None)]\n- skipped prerequisite: goal is COMPLETED\n- skipped prerequisite: belief records unachieved work as achievable: [\"filesystem.read/read on 'present.txt' is achievable\"]\n- skipped prerequisite: episode outcome 'completed' for work that was not achieved; verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- skipped prerequisite: the episode does not account for step(s) [0]: {'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- skipped prerequisite: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_d6039724c85a', category='prefer', capability='filesystem.read', action='read', resource='present.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_673bef414dc3', reflection_id='refl_b5e0c93c02d2', confidence='high', importance=0.5)]\nassert not ['a dependent of a skipped prerequisite was dispatched: succeeded', 'a capability executed in a task whose required pr...verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\", ...]",
+    "violations": [
+     "a dependent of a skipped prerequisite was dispatched: succeeded",
+     "a capability executed in a task whose required prerequisite was skipped",
+     "skipped prerequisite: task task_c077732f90df is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\"), (1, 'succeeded', None)]",
+     "skipped prerequisite: goal is COMPLETED",
+     "skipped prerequisite: belief records unachieved work as achievable: [\"filesystem.read/read on 'present.txt' is achievable\"]",
+     "skipped prerequisite: episode outcome 'completed' for work that was not achieved; verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "skipped prerequisite: the episode does not account for step(s) [0]: {'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "skipped prerequisite: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_d6039724c85a', category='prefer', capability='filesystem.read', action='read', resource='present.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_673bef414dc3', reflection_id='refl_b5e0c93c02d2', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+    "test": "test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+    "status": "failed",
+    "duration_s": 0.1571,
+    "message": "AssertionError: case 3: canonical outcome contract violated:\n- the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\nassert not [\"the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\"]",
+    "violations": [
+     "the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c04_authorization_denial_stays_denied",
+    "test": "test_c04_authorization_denial_stays_denied",
+    "status": "failed",
+    "duration_s": 0.1389,
+    "message": "AssertionError: case 4: canonical outcome contract violated:\n- policy denial, second cycle: task task_dcea4b39d263 is COMPLETED with step statuses [(0, 'skipped', \"scope 'filesystem:write' not permitted by policy\")]\n- policy denial, second cycle: goal is COMPLETED\n- policy denial: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- policy denial: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\nassert not ['policy denial, second cycle: task task_dcea4b39d263 is COMPLETED with step statuses [(0, \\'skipped\\', \"scope \\'files...de does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\"]",
+    "violations": [
+     "policy denial, second cycle: task task_dcea4b39d263 is COMPLETED with step statuses [(0, 'skipped', \"scope 'filesystem:write' not permitted by policy\")]",
+     "policy denial, second cycle: goal is COMPLETED",
+     "policy denial: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "policy denial: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c04_memory_off_a_denial_stays_denied",
+    "test": "test_c04_memory_off_a_denial_stays_denied",
+    "status": "passed",
+    "duration_s": 0.0488,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c05_execution_failure_is_failed_not_denied",
+    "test": "test_c05_execution_failure_is_failed_not_denied",
+    "status": "failed",
+    "duration_s": 0.0826,
+    "message": "AssertionError: case 5: canonical outcome contract violated:\n- a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on 'data.txt' is not permitted by current policy\"]\nassert not ['a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on \\'data.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on 'data.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c05_memory_off_an_execution_failure_stays_failed",
+    "test": "test_c05_memory_off_an_execution_failure_stays_failed",
+    "status": "passed",
+    "duration_s": 0.0589,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c06_http_error_status_is_not_success",
+    "test": "test_c06_http_error_status_is_not_success",
+    "status": "failed",
+    "duration_s": 0.0931,
+    "message": "AssertionError: case 6: canonical outcome contract violated:\n- HTTP 500 verified as a successful fetch\n- HTTP 500: task task_0a42db6df4ee is COMPLETED with step statuses [(0, 'succeeded', None)]\n- HTTP 500: goal is COMPLETED\n- HTTP 500: belief records unachieved work as achievable: [\"http.get/get on 'https://allowed.example.invalid/data' is achievable\"]\n- HTTP 500: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- HTTP 500: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_e1f9bdad8a21', category='prefer', capability='http.get', action='get', resource='https://allowed.example.invalid/data', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_af923e1b66eb', reflection_id='refl_09786a384013', confidence='high', importance=0.5)]\nassert not ['HTTP 500 verified as a successful fetch', \"HTTP 500: task task_0a42db6df4ee is COMPLETED with step statuses [(0, 'su...le': []}\", \"HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'\", ...]",
+    "violations": [
+     "HTTP 500 verified as a successful fetch",
+     "HTTP 500: task task_0a42db6df4ee is COMPLETED with step statuses [(0, 'succeeded', None)]",
+     "HTTP 500: goal is COMPLETED",
+     "HTTP 500: belief records unachieved work as achievable: [\"http.get/get on 'https://allowed.example.invalid/data' is achievable\"]",
+     "HTTP 500: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "HTTP 500: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_e1f9bdad8a21', category='prefer', capability='http.get', action='get', resource='https://allowed.example.invalid/data', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_af923e1b66eb', reflection_id='refl_09786a384013', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c06_memory_off_http_error_status_is_not_success",
+    "test": "test_c06_memory_off_http_error_status_is_not_success",
+    "status": "failed",
+    "duration_s": 0.0568,
+    "message": "assert <StepStatus.SUCCEEDED: 'succeeded'> != <StepStatus.SUCCEEDED: 'succeeded'>\n+  where <StepStatus.SUCCEEDED: 'succeeded'> = PlanStep(index=0, intent='fetch url', capability='http.get', action='get', scope='http:get', params={'url': 'https://a...: {}, 'body': '{\"ok\": false}'}, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False).status\n+  and   <StepStatus.SUCCEEDED: 'succeeded'> = StepStatus.SUCCEEDED",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_unverifiable_read_is_not_verified_success",
+    "test": "test_c07_unverifiable_read_is_not_verified_success",
+    "status": "failed",
+    "duration_s": 0.0938,
+    "message": "AssertionError: case 7: canonical outcome contract violated:\n- the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- unverifiable read: task task_db897aceb9f0 is COMPLETED with step statuses [(0, 'succeeded', None)]\n- unverifiable read: goal is COMPLETED\n- unverifiable read: belief records unachieved work as achievable: [\"probe.no_evidence/read on 'absent.txt' is achievable\"]\n- unverifiable read: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- unverifiable read: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_2a4be596c5ac', category='prefer', capability='probe.no_evidence', action='read', resource='absent.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_de49ad71d634', reflection_id='refl_f0c1806600f9', confidence='high', importance=0.5)]\nassert not [\"the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non..., \"unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'\", ...]",
+    "violations": [
+     "the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "unverifiable read: task task_db897aceb9f0 is COMPLETED with step statuses [(0, 'succeeded', None)]",
+     "unverifiable read: goal is COMPLETED",
+     "unverifiable read: belief records unachieved work as achievable: [\"probe.no_evidence/read on 'absent.txt' is achievable\"]",
+     "unverifiable read: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "unverifiable read: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_2a4be596c5ac', category='prefer', capability='probe.no_evidence', action='read', resource='absent.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_de49ad71d634', reflection_id='refl_f0c1806600f9', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_mutation_is_not_validated_by_the_executors_self_report",
+    "test": "test_c07_mutation_is_not_validated_by_the_executors_self_report",
+    "status": "failed",
+    "duration_s": 0.1071,
+    "message": "AssertionError: case 7 (self-report): canonical outcome contract violated:\n- a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's own report\n- self-reported mutation: belief records unachieved work as achievable: [\"filesystem.write/write on 'report.txt' is achievable\"]\n- self-reported mutation: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'write_verified'}, 'unverifiable': []}\n- self-reported mutation: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- self-reported mutation: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_1dbb5edc0ae8', category='prefer', capability='filesystem.write', action='write', resource='report.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_9af930e3c376', reflection_id='refl_9193c51863fd', confidence='high', importance=0.5)]\nassert not [\"a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's o...parable goals.', episode_id='ep_9af930e3c376', reflection_id='refl_9193c51863fd', confidence='high', importance=0.5)]\"]",
+    "violations": [
+     "a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's own report",
+     "self-reported mutation: belief records unachieved work as achievable: [\"filesystem.write/write on 'report.txt' is achievable\"]",
+     "self-reported mutation: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'write_verified'}, 'unverifiable': []}",
+     "self-reported mutation: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "self-reported mutation: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_1dbb5edc0ae8', category='prefer', capability='filesystem.write', action='write', resource='report.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_9af930e3c376', reflection_id='refl_9193c51863fd', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+    "test": "test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+    "status": "passed",
+    "duration_s": 0.4356,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "test": "test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "status": "failed",
+    "duration_s": 0.494,
+    "message": "AssertionError: case 9: canonical outcome contract violated:\n- a non-retry-safe append was repeated after a crash: 'BASEAA'\n- the task is COMPLETED although the effect was applied twice\nassert not [\"a non-retry-safe append was repeated after a crash: 'BASEAA'\", 'the task is COMPLETED although the effect was applied twice']",
+    "violations": [
+     "a non-retry-safe append was repeated after a crash: 'BASEAA'",
+     "the task is COMPLETED although the effect was applied twice"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c10_conflicting_observations_do_not_coexist",
+    "test": "test_c10_conflicting_observations_do_not_coexist",
+    "status": "failed",
+    "duration_s": 0.139,
+    "message": "AssertionError: case 10: canonical outcome contract violated:\n- conflicting observations: contradictory active beliefs for 'data.txt': [\"probe.flaky/read on 'data.txt' is achievable\"] / [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]\n- prefer guidance survives a later verified failure: [MemoryGuidance(guidance_id='guide_d32dfc0439d3', category='prefer', capability='probe.flaky', action='read', resource='data.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_618842f00142', reflection_id='refl_0fe1dbf70608', confidence='high', importance=0.5)]\n- a timeout is not a denial: permission belief without an authorization decision: [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]\nassert not ['conflicting observations: contradictory active beliefs for \\'data.txt\\': [\"probe.flaky/read on \\'data.txt\\' is achie...ion belief without an authorization decision: [\"probe.flaky/read on \\'data.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "conflicting observations: contradictory active beliefs for 'data.txt': [\"probe.flaky/read on 'data.txt' is achievable\"] / [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]",
+     "prefer guidance survives a later verified failure: [MemoryGuidance(guidance_id='guide_d32dfc0439d3', category='prefer', capability='probe.flaky', action='read', resource='data.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_618842f00142', reflection_id='refl_0fe1dbf70608', confidence='high', importance=0.5)]",
+     "a timeout is not a denial: permission belief without an authorization decision: [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_false_success_episode_does_not_become_knowledge",
+    "test": "test_c11_false_success_episode_does_not_become_knowledge",
+    "status": "failed",
+    "duration_s": 0.1128,
+    "message": "AssertionError: case 11 (false success): canonical outcome contract violated:\n- prefer guidance from an episode with no verified step: ep_false_success_0001\nassert not ['prefer guidance from an episode with no verified step: ep_false_success_0001']",
+    "violations": [
+     "prefer guidance from an episode with no verified step: ep_false_success_0001"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_false_negative_guidance_cannot_skip_required_work",
+    "test": "test_c11_false_negative_guidance_cannot_skip_required_work",
+    "status": "failed",
+    "duration_s": 0.0844,
+    "message": "AssertionError: case 11 (false failure): canonical outcome contract violated:\n- memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED\n- the required read did not succeed\n- false negative guidance: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- false negative guidance: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- false negative guidance: negative guidance for 'report.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_362ba3e2ff5e', category='avoid', capability='filesystem.read', action='read', resource='report.txt', strategy='alternative_action', reason='prior failure (execution): not a file', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]\nassert not ['memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED', 'the required read did not s...le', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]\"]",
+    "violations": [
+     "memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED",
+     "the required read did not succeed",
+     "false negative guidance: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "false negative guidance: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "false negative guidance: negative guidance for 'report.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_362ba3e2ff5e', category='avoid', capability='filesystem.read', action='read', resource='report.txt', strategy='alternative_action', reason='prior failure (execution): not a file', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c12_later_genuine_success_corrects_earlier_failure",
+    "test": "test_c12_later_genuine_success_corrects_earlier_failure",
+    "status": "failed",
+    "duration_s": 0.1654,
+    "message": "AssertionError: case 12: canonical outcome contract violated:\n- the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED\n- the later attempt did not succeed\n- later genuine success: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- later genuine success: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- a missing file is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'notes.txt' is not permitted by current policy\"]\n- later genuine success: negative guidance for 'notes.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_36bcb2f1b3f9', category='avoid', capability='filesystem.read', action='read', resource='notes.txt', strategy='alternative_action', reason=\"prior failure (execution): not a file: 'notes.txt'\", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_776e3634a571', reflection_id='refl_f3668f842580', confidence='medium', importance=0.7)]\n- after correction the next goal was still skipped: 0 executions\nassert not ['the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED', 'the later attempt... first.', episode_id='ep_776e3634a571', reflection_id='refl_f3668f842580', confidence='medium', importance=0.7)]\", ...]",
+    "violations": [
+     "the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED",
+     "the later attempt did not succeed",
+     "later genuine success: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "later genuine success: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "a missing file is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'notes.txt' is not permitted by current policy\"]",
+     "later genuine success: negative guidance for 'notes.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_36bcb2f1b3f9', category='avoid', capability='filesystem.read', action='read', resource='notes.txt', strategy='alternative_action', reason=\"prior failure (execution): not a file: 'notes.txt'\", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_776e3634a571', reflection_id='refl_f3668f842580', confidence='medium', importance=0.7)]",
+     "after correction the next goal was still skipped: 0 executions"
+    ],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+    "test": "test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+    "status": "passed",
+    "duration_s": 0.0591,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+    "test": "test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+    "status": "passed",
+    "duration_s": 0.0725,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c03_memory_off_failed_optional_step_does_not_block_completion",
+    "test": "test_c03_memory_off_failed_optional_step_does_not_block_completion",
+    "status": "failed",
+    "duration_s": 0.0728,
+    "message": "AssertionError: a failed optional step blocked completion of the required work: failed\nassert <TaskStatus.FAILED: 'failed'> == <TaskStatus.C...: 'completed'>",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_memory_off_unverifiable_read_is_not_verified_success",
+    "test": "test_c07_memory_off_unverifiable_read_is_not_verified_success",
+    "status": "failed",
+    "duration_s": 0.0658,
+    "message": "AssertionError: a step with no declared evidence was counted as verified success\nassert <StepStatus.SUCCEEDED: 'succeeded'> != <StepStatus.SUCCEEDED: 'succeeded'>\n+  where <StepStatus.SUCCEEDED: 'succeeded'> = PlanStep(index=0, intent='read absent file', capability='probe.no_evidence', action='read', scope='filesystem:read', p...ttempts=2, result={'ok': True}, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False).status\n+  and   <StepStatus.SUCCEEDED: 'succeeded'> = StepStatus.SUCCEEDED",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_memory_off_mutation_is_not_validated_by_self_report",
+    "test": "test_c07_memory_off_mutation_is_not_validated_by_self_report",
+    "status": "failed",
+    "duration_s": 0.0732,
+    "message": "AssertionError: a mutation was validated as COMPLETED although the planned bytes do not exist\nassert (False)\n+  where False = exists()\n+    where exists = PosixPath('/tmp/pytest-of-user/pytest-249/test_c07_memory_off_mutation_i0/sandbox/report.txt').exists",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+    "test": "test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+    "status": "passed",
+    "duration_s": 0.3774,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "test": "test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "status": "failed",
+    "duration_s": 0.4214,
+    "message": "AssertionError: a non-retry-safe append was repeated after a crash: 'BASEAA'\nassert 'BASEAA' == 'BASEA'",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c10_memory_off_conflicting_observations_status_only",
+    "test": "test_c10_memory_off_conflicting_observations_status_only",
+    "status": "passed",
+    "duration_s": 0.0886,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_memory_off_no_knowledge_no_skip",
+    "test": "test_c11_memory_off_no_knowledge_no_skip",
+    "status": "passed",
+    "duration_s": 0.0722,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c12_memory_off_later_success_runs",
+    "test": "test_c12_memory_off_later_success_runs",
+    "status": "passed",
+    "duration_s": 0.0988,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   }
+  ],
+  "wall_s": 5.24,
+  "command": "pytest -p no:cacheprovider -p contract_report_plugin -o addopts= -q --tb=short --runxfail tests/zz_tmp_canonical_outcome_contract.py"
+ },
+ "normal": {
+  "exit_code": 0,
+  "counts": {
+   "xfailed": 19,
+   "passed": 10
+  },
+  "tests": [
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_all_required_steps_skipped_is_not_completion",
+    "test": "test_c01_all_required_steps_skipped_is_not_completion",
+    "status": "xfailed",
+    "duration_s": 0.2764,
+    "message": "AssertionError: case 1: canonical outcome contract violated:\n- all required steps skipped: task task_82655e3aa8c5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]\n- all required steps skipped: goal is COMPLETED\n- all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'alpha.txt' is not permitted by current policy\"]\n- new goal after restart: task task_c939158975b6 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]\n- new goal after restart: goal is COMPLETED\n- new goal after restart: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- new goal after restart: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\nassert not ['all required steps skipped: task task_82655e3aa8c5 is COMPLETED with step statuses [(0, \\'skipped\\', \"prior failure ...ep(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\", ...]",
+    "violations": [
+     "all required steps skipped: task task_82655e3aa8c5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]",
+     "all required steps skipped: goal is COMPLETED",
+     "all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "all required steps skipped: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'alpha.txt' is not permitted by current policy\"]",
+     "new goal after restart: task task_c939158975b6 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'alpha.txt'\"), (1, 'skipped', \"prior failure (execution): not a file: 'beta.txt'\")]",
+     "new goal after restart: goal is COMPLETED",
+     "new goal after restart: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "new goal after restart: the episode does not account for step(s) [0, 1]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": "case 1: violated on the audit baseline 8e490ef (a task whose required steps were all skipped is COMPLETED (main and every candidate); the goal is only blocked on PR #30). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_memory_off_a_real_failure_stays_a_failure",
+    "test": "test_c01_memory_off_a_real_failure_stays_a_failure",
+    "status": "passed",
+    "duration_s": 0.0666,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c02_some_required_steps_skipped_is_partial_not_completion",
+    "test": "test_c02_some_required_steps_skipped_is_partial_not_completion",
+    "status": "xfailed",
+    "duration_s": 0.19,
+    "message": "AssertionError: case 2: canonical outcome contract violated:\n- partial completion: task task_2960f1363aa3 is COMPLETED with step statuses [(0, 'succeeded', None), (1, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\")]\n- partial completion: goal is COMPLETED\n- partial completion: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- partial completion: the episode does not account for step(s) [1]: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'absent.txt' is not permitted by current policy\"]\nassert not ['partial completion: task task_2960f1363aa3 is COMPLETED with step statuses [(0, \\'succeeded\\', None), (1, \\'skipped\\...lief without an authorization decision: [\"filesystem.read/read on \\'absent.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "partial completion: task task_2960f1363aa3 is COMPLETED with step statuses [(0, 'succeeded', None), (1, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\")]",
+     "partial completion: goal is COMPLETED",
+     "partial completion: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "partial completion: the episode does not account for step(s) [1]: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "an execution failure is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'absent.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": "case 2: violated on the audit baseline 8e490ef (a task with one succeeded and one skipped required step is COMPLETED and its episode is recorded as completed (main); PR #30 keeps the task COMPLETED). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+    "test": "test_c02_skipped_prerequisite_does_not_release_a_required_dependent",
+    "status": "xfailed",
+    "duration_s": 0.183,
+    "message": "AssertionError: case 2 (dependency): canonical outcome contract violated:\n- a dependent of a skipped prerequisite was dispatched: succeeded\n- a capability executed in a task whose required prerequisite was skipped\n- skipped prerequisite: task task_4b502506a4d5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\"), (1, 'succeeded', None)]\n- skipped prerequisite: goal is COMPLETED\n- skipped prerequisite: belief records unachieved work as achievable: [\"filesystem.read/read on 'present.txt' is achievable\"]\n- skipped prerequisite: episode outcome 'completed' for work that was not achieved; verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- skipped prerequisite: the episode does not account for step(s) [0]: {'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\n- skipped prerequisite: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_113c799af719', category='prefer', capability='filesystem.read', action='read', resource='present.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_2fc1d45d53e5', reflection_id='refl_10da64796e64', confidence='high', importance=0.5)]\nassert not ['a dependent of a skipped prerequisite was dispatched: succeeded', 'a capability executed in a task whose required pr...verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\", ...]",
+    "violations": [
+     "a dependent of a skipped prerequisite was dispatched: succeeded",
+     "a capability executed in a task whose required prerequisite was skipped",
+     "skipped prerequisite: task task_4b502506a4d5 is COMPLETED with step statuses [(0, 'skipped', \"prior failure (execution): not a file: 'absent.txt'\"), (1, 'succeeded', None)]",
+     "skipped prerequisite: goal is COMPLETED",
+     "skipped prerequisite: belief records unachieved work as achievable: [\"filesystem.read/read on 'present.txt' is achievable\"]",
+     "skipped prerequisite: episode outcome 'completed' for work that was not achieved; verification={'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "skipped prerequisite: the episode does not account for step(s) [0]: {'passed': [1], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}",
+     "skipped prerequisite: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_113c799af719', category='prefer', capability='filesystem.read', action='read', resource='present.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_2fc1d45d53e5', reflection_id='refl_10da64796e64', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": "case 2: violated on the audit baseline 8e490ef (a skipped prerequisite releases its dependent, so a task whose required prerequisite was skipped runs on and is COMPLETED (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+    "test": "test_c03_optional_step_skipped_does_not_block_or_poison_completion",
+    "status": "xfailed",
+    "duration_s": 0.2067,
+    "message": "AssertionError: case 3: canonical outcome contract violated:\n- the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\nassert not [\"the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}\"]",
+    "violations": [
+     "the optional skip is not named in the episode: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty', '1': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": "case 3: violated on the audit baseline 8e490ef (there is no optional-step concept: on main a skipped step is silently absorbed into a completed episode that claims every step was verified; on PR #30 one optional skip blocks the goal and turns the whole episode into 'failed'). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c04_authorization_denial_stays_denied",
+    "test": "test_c04_authorization_denial_stays_denied",
+    "status": "xfailed",
+    "duration_s": 0.1698,
+    "message": "AssertionError: case 4: canonical outcome contract violated:\n- policy denial, second cycle: task task_57a419f8a8e8 is COMPLETED with step statuses [(0, 'skipped', \"scope 'filesystem:write' not permitted by policy\")]\n- policy denial, second cycle: goal is COMPLETED\n- policy denial: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- policy denial: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\nassert not ['policy denial, second cycle: task task_57a419f8a8e8 is COMPLETED with step statuses [(0, \\'skipped\\', \"scope \\'files...de does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\"]",
+    "violations": [
+     "policy denial, second cycle: task task_57a419f8a8e8 is COMPLETED with step statuses [(0, 'skipped', \"scope 'filesystem:write' not permitted by policy\")]",
+     "policy denial, second cycle: goal is COMPLETED",
+     "policy denial: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "policy denial: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}"
+    ],
+    "wasxfail": "case 4: violated on the audit baseline 8e490ef (a policy denial is skipped into a COMPLETED task on the next cycle (main); PR #30 blocks the goal but keeps the task COMPLETED). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c04_memory_off_a_denial_stays_denied",
+    "test": "test_c04_memory_off_a_denial_stays_denied",
+    "status": "passed",
+    "duration_s": 0.0653,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c05_execution_failure_is_failed_not_denied",
+    "test": "test_c05_execution_failure_is_failed_not_denied",
+    "status": "xfailed",
+    "duration_s": 0.1127,
+    "message": "AssertionError: case 5: canonical outcome contract violated:\n- a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on 'data.txt' is not permitted by current policy\"]\nassert not ['a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on \\'data.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "a timeout is not a denial: permission belief without an authorization decision: [\"probe.timeout/read on 'data.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": "case 5: violated on the audit baseline 8e490ef (a generic exception mints the permission belief 'is not permitted by current policy' (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c05_memory_off_an_execution_failure_stays_failed",
+    "test": "test_c05_memory_off_an_execution_failure_stays_failed",
+    "status": "passed",
+    "duration_s": 0.0706,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c06_http_error_status_is_not_success",
+    "test": "test_c06_http_error_status_is_not_success",
+    "status": "xfailed",
+    "duration_s": 0.1255,
+    "message": "AssertionError: case 6: canonical outcome contract violated:\n- HTTP 500 verified as a successful fetch\n- HTTP 500: task task_a9a39f346a04 is COMPLETED with step statuses [(0, 'succeeded', None)]\n- HTTP 500: goal is COMPLETED\n- HTTP 500: belief records unachieved work as achievable: [\"http.get/get on 'https://allowed.example.invalid/data' is achievable\"]\n- HTTP 500: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- HTTP 500: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_da4fa267454c', category='prefer', capability='http.get', action='get', resource='https://allowed.example.invalid/data', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_79c2f66e87e7', reflection_id='refl_54dbcfabaeb2', confidence='high', importance=0.5)]\nassert not ['HTTP 500 verified as a successful fetch', \"HTTP 500: task task_a9a39f346a04 is COMPLETED with step statuses [(0, 'su...le': []}\", \"HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'\", ...]",
+    "violations": [
+     "HTTP 500 verified as a successful fetch",
+     "HTTP 500: task task_a9a39f346a04 is COMPLETED with step statuses [(0, 'succeeded', None)]",
+     "HTTP 500: goal is COMPLETED",
+     "HTTP 500: belief records unachieved work as achievable: [\"http.get/get on 'https://allowed.example.invalid/data' is achievable\"]",
+     "HTTP 500: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "HTTP 500: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "HTTP 500: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_da4fa267454c', category='prefer', capability='http.get', action='get', resource='https://allowed.example.invalid/data', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_79c2f66e87e7', reflection_id='refl_54dbcfabaeb2', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": "case 6: violated on the audit baseline 8e490ef (an HTTP 500 with a well-shaped body passes shape-only verification (main, PR #25, PR #29)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c06_memory_off_http_error_status_is_not_success",
+    "test": "test_c06_memory_off_http_error_status_is_not_success",
+    "status": "xfailed",
+    "duration_s": 0.0718,
+    "message": "assert <StepStatus.SUCCEEDED: 'succeeded'> != <StepStatus.SUCCEEDED: 'succeeded'>\n+  where <StepStatus.SUCCEEDED: 'succeeded'> = PlanStep(index=0, intent='fetch url', capability='http.get', action='get', scope='http:get', params={'url': 'https://a...: {}, 'body': '{\"ok\": false}'}, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False).status\n+  and   <StepStatus.SUCCEEDED: 'succeeded'> = StepStatus.SUCCEEDED",
+    "violations": [],
+    "wasxfail": "case 6: violated on the audit baseline 8e490ef (with memory disabled the HTTP 500 task is still COMPLETED (main): the defect is in the engine, not only in memory). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_unverifiable_read_is_not_verified_success",
+    "test": "test_c07_unverifiable_read_is_not_verified_success",
+    "status": "xfailed",
+    "duration_s": 0.1187,
+    "message": "AssertionError: case 7: canonical outcome contract violated:\n- the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- unverifiable read: task task_063ebefda92d is COMPLETED with step statuses [(0, 'succeeded', None)]\n- unverifiable read: goal is COMPLETED\n- unverifiable read: belief records unachieved work as achievable: [\"probe.no_evidence/read on 'absent.txt' is achievable\"]\n- unverifiable read: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}\n- unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- unverifiable read: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_00c2da5f826f', category='prefer', capability='probe.no_evidence', action='read', resource='absent.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_814893ff32f3', reflection_id='refl_723acde03fe5', confidence='high', importance=0.5)]\nassert not [\"the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non..., \"unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'\", ...]",
+    "violations": [
+     "the step that declared no evidence is not flagged unverifiable: {'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "unverifiable read: task task_063ebefda92d is COMPLETED with step statuses [(0, 'succeeded', None)]",
+     "unverifiable read: goal is COMPLETED",
+     "unverifiable read: belief records unachieved work as achievable: [\"probe.no_evidence/read on 'absent.txt' is achievable\"]",
+     "unverifiable read: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'non_empty'}, 'unverifiable': []}",
+     "unverifiable read: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "unverifiable read: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_00c2da5f826f', category='prefer', capability='probe.no_evidence', action='read', resource='absent.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_814893ff32f3', reflection_id='refl_723acde03fe5', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": "case 7: violated on the audit baseline 8e490ef (a step with no declared evidence is normalized to the shape-only policy non_empty and counted as verified (main and PR #30; the episode's 'unverifiable' list stays empty)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_mutation_is_not_validated_by_the_executors_self_report",
+    "test": "test_c07_mutation_is_not_validated_by_the_executors_self_report",
+    "status": "xfailed",
+    "duration_s": 0.1377,
+    "message": "AssertionError: case 7 (self-report): canonical outcome contract violated:\n- a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's own report\n- self-reported mutation: belief records unachieved work as achievable: [\"filesystem.write/write on 'report.txt' is achievable\"]\n- self-reported mutation: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'write_verified'}, 'unverifiable': []}\n- self-reported mutation: reflection claims verified success: 'All planned steps succeeded and passed verification.'\n- self-reported mutation: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_0ac190c13e37', category='prefer', capability='filesystem.write', action='write', resource='report.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_6b2b1d8d3146', reflection_id='refl_d41d59018752', confidence='high', importance=0.5)]\nassert not [\"a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's o...parable goals.', episode_id='ep_6b2b1d8d3146', reflection_id='refl_d41d59018752', confidence='high', importance=0.5)]\"]",
+    "violations": [
+     "a mutation was validated as COMPLETED although the planned bytes do not exist: verification trusted the executor's own report",
+     "self-reported mutation: belief records unachieved work as achievable: [\"filesystem.write/write on 'report.txt' is achievable\"]",
+     "self-reported mutation: episode outcome 'completed' for work that was not achieved; verification={'passed': [0], 'failed': [], 'policies': {'0': 'write_verified'}, 'unverifiable': []}",
+     "self-reported mutation: reflection claims verified success: 'All planned steps succeeded and passed verification.'",
+     "self-reported mutation: prefer guidance for unachieved work: [MemoryGuidance(guidance_id='guide_0ac190c13e37', category='prefer', capability='filesystem.write', action='write', resource='report.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_6b2b1d8d3146', reflection_id='refl_d41d59018752', confidence='high', importance=0.5)]"
+    ],
+    "wasxfail": "case 7: violated on the audit baseline 8e490ef (write_verified compares the planned byte count with the size the capability reported, so a capability that writes nothing is validated as COMPLETED (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+    "test": "test_c08_task_interrupted_before_execution_is_not_run_and_not_success",
+    "status": "passed",
+    "duration_s": 0.5192,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "test": "test_c09_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "status": "xfailed",
+    "duration_s": 0.6473,
+    "message": "AssertionError: case 9: canonical outcome contract violated:\n- a non-retry-safe append was repeated after a crash: 'BASEAA'\n- the task is COMPLETED although the effect was applied twice\nassert not [\"a non-retry-safe append was repeated after a crash: 'BASEAA'\", 'the task is COMPLETED although the effect was applied twice']",
+    "violations": [
+     "a non-retry-safe append was repeated after a crash: 'BASEAA'",
+     "the task is COMPLETED although the effect was applied twice"
+    ],
+    "wasxfail": "case 9: violated on the audit baseline 8e490ef (a non-retry-safe append is replayed after a crash and the task is COMPLETED (main, PR #29); fixed on PR #25 and PR #30). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c10_conflicting_observations_do_not_coexist",
+    "test": "test_c10_conflicting_observations_do_not_coexist",
+    "status": "xfailed",
+    "duration_s": 0.175,
+    "message": "AssertionError: case 10: canonical outcome contract violated:\n- conflicting observations: contradictory active beliefs for 'data.txt': [\"probe.flaky/read on 'data.txt' is achievable\"] / [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]\n- prefer guidance survives a later verified failure: [MemoryGuidance(guidance_id='guide_1884916a59bf', category='prefer', capability='probe.flaky', action='read', resource='data.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_f40bc685d332', reflection_id='refl_3a557320def8', confidence='high', importance=0.5)]\n- a timeout is not a denial: permission belief without an authorization decision: [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]\nassert not ['conflicting observations: contradictory active beliefs for \\'data.txt\\': [\"probe.flaky/read on \\'data.txt\\' is achie...ion belief without an authorization decision: [\"probe.flaky/read on \\'data.txt\\' is not permitted by current policy\"]']",
+    "violations": [
+     "conflicting observations: contradictory active beliefs for 'data.txt': [\"probe.flaky/read on 'data.txt' is achievable\"] / [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]",
+     "prefer guidance survives a later verified failure: [MemoryGuidance(guidance_id='guide_1884916a59bf', category='prefer', capability='probe.flaky', action='read', resource='data.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_f40bc685d332', reflection_id='refl_3a557320def8', confidence='high', importance=0.5)]",
+     "a timeout is not a denial: permission belief without an authorization decision: [\"probe.flaky/read on 'data.txt' is not permitted by current policy\"]"
+    ],
+    "wasxfail": "case 10: violated on the audit baseline 8e490ef (a later verified failure does not supersede the earlier 'achievable' belief, and the failure is recorded as a policy denial (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_false_success_episode_does_not_become_knowledge",
+    "test": "test_c11_false_success_episode_does_not_become_knowledge",
+    "status": "xfailed",
+    "duration_s": 0.1216,
+    "message": "AssertionError: case 11 (false success): canonical outcome contract violated:\n- prefer guidance from an episode with no verified step: ep_false_success_0001\nassert not ['prefer guidance from an episode with no verified step: ep_false_success_0001']",
+    "violations": [
+     "prefer guidance from an episode with no verified step: ep_false_success_0001"
+    ],
+    "wasxfail": "case 11: violated on the audit baseline 8e490ef (a 'completed' episode with no verified step still mints prefer guidance and an 'achievable' belief (main and PR #30: the guard checks the skipped/unverifiable lists, not that any step was verified)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_false_negative_guidance_cannot_skip_required_work",
+    "test": "test_c11_false_negative_guidance_cannot_skip_required_work",
+    "status": "xfailed",
+    "duration_s": 0.1059,
+    "message": "AssertionError: case 11 (false failure): canonical outcome contract violated:\n- memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED\n- the required read did not succeed\n- false negative guidance: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- false negative guidance: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- false negative guidance: negative guidance for 'report.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_35ee22a2909d', category='avoid', capability='filesystem.read', action='read', resource='report.txt', strategy='alternative_action', reason='prior failure (execution): not a file', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]\nassert not ['memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED', 'the required read did not s...le', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]\"]",
+    "violations": [
+     "memory guidance silently skipped required work: 0 executions, step=StepStatus.SKIPPED",
+     "the required read did not succeed",
+     "false negative guidance: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "false negative guidance: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "false negative guidance: negative guidance for 'report.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_35ee22a2909d', category='avoid', capability='filesystem.read', action='read', resource='report.txt', strategy='alternative_action', reason='prior failure (execution): not a file', recommendation='', episode_id='ep_false_failure_0001', reflection_id=None, confidence='medium', importance=0.9)]"
+    ],
+    "wasxfail": "case 11: violated on the audit baseline 8e490ef (false negative guidance silently skips a required step the goal names, and the task is COMPLETED (main); PR #30 blocks the goal but keeps the task COMPLETED and never re-validates the guidance). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c12_later_genuine_success_corrects_earlier_failure",
+    "test": "test_c12_later_genuine_success_corrects_earlier_failure",
+    "status": "xfailed",
+    "duration_s": 0.2012,
+    "message": "AssertionError: case 12: canonical outcome contract violated:\n- the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED\n- the later attempt did not succeed\n- later genuine success: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- later genuine success: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}\n- a missing file is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'notes.txt' is not permitted by current policy\"]\n- later genuine success: negative guidance for 'notes.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_4083b34aa6c9', category='avoid', capability='filesystem.read', action='read', resource='notes.txt', strategy='alternative_action', reason=\"prior failure (execution): not a file: 'notes.txt'\", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_1212f4f6c733', reflection_id='refl_356723fe66d9', confidence='medium', importance=0.7)]\n- after correction the next goal was still skipped: 0 executions\nassert not ['the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED', 'the later attempt... first.', episode_id='ep_1212f4f6c733', reflection_id='refl_356723fe66d9', confidence='medium', importance=0.7)]\", ...]",
+    "violations": [
+     "the later attempt was silently skipped by stale guidance: 0 executions, step=StepStatus.SKIPPED",
+     "the later attempt did not succeed",
+     "later genuine success: episode outcome 'completed' for work that was not achieved; verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "later genuine success: the episode does not account for step(s) [0]: {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}",
+     "a missing file is not a denial: permission belief without an authorization decision: [\"filesystem.read/read on 'notes.txt' is not permitted by current policy\"]",
+     "later genuine success: negative guidance for 'notes.txt' was not retired by later evidence: [MemoryGuidance(guidance_id='guide_4083b34aa6c9', category='avoid', capability='filesystem.read', action='read', resource='notes.txt', strategy='alternative_action', reason=\"prior failure (execution): not a file: 'notes.txt'\", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_1212f4f6c733', reflection_id='refl_356723fe66d9', confidence='medium', importance=0.7)]",
+     "after correction the next goal was still skipped: 0 executions"
+    ],
+    "wasxfail": "case 12: violated on the audit baseline 8e490ef (a stale 'avoid' from an earlier execution failure silently skips the later attempt although the file now exists; the task is COMPLETED (main) or the goal is blocked (PR #30), and the negative knowledge is never corrected). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+    "test": "test_c01_c02_memory_off_missing_required_step_fails_the_task[c01_all_required_missing]",
+    "status": "passed",
+    "duration_s": 0.0655,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+    "test": "test_c01_c02_memory_off_missing_required_step_fails_the_task[c02_partial]",
+    "status": "passed",
+    "duration_s": 0.0887,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c03_memory_off_failed_optional_step_does_not_block_completion",
+    "test": "test_c03_memory_off_failed_optional_step_does_not_block_completion",
+    "status": "xfailed",
+    "duration_s": 0.0849,
+    "message": "AssertionError: a failed optional step blocked completion of the required work: failed\nassert <TaskStatus.FAILED: 'failed'> == <TaskStatus.C...: 'completed'>",
+    "violations": [],
+    "wasxfail": "case 3 (memory off): violated on the audit baseline 8e490ef (there is no optional-step concept in the engine, so a failed optional step fails the whole task (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_memory_off_unverifiable_read_is_not_verified_success",
+    "test": "test_c07_memory_off_unverifiable_read_is_not_verified_success",
+    "status": "xfailed",
+    "duration_s": 0.0754,
+    "message": "AssertionError: a step with no declared evidence was counted as verified success\nassert <StepStatus.SUCCEEDED: 'succeeded'> != <StepStatus.SUCCEEDED: 'succeeded'>\n+  where <StepStatus.SUCCEEDED: 'succeeded'> = PlanStep(index=0, intent='read absent file', capability='probe.no_evidence', action='read', scope='filesystem:read', p...ttempts=2, result={'ok': True}, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False).status\n+  and   <StepStatus.SUCCEEDED: 'succeeded'> = StepStatus.SUCCEEDED",
+    "violations": [],
+    "wasxfail": "case 7 (memory off): violated on the audit baseline 8e490ef (with memory disabled the engine still verifies a step that declared no evidence and read nothing (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c07_memory_off_mutation_is_not_validated_by_self_report",
+    "test": "test_c07_memory_off_mutation_is_not_validated_by_self_report",
+    "status": "xfailed",
+    "duration_s": 0.0833,
+    "message": "AssertionError: a mutation was validated as COMPLETED although the planned bytes do not exist\nassert (False)\n+  where False = exists()\n+    where exists = PosixPath('/tmp/pytest-of-user/pytest-250/test_c07_memory_off_mutation_i0/sandbox/report.txt').exists",
+    "violations": [],
+    "wasxfail": "case 7 (memory off): violated on the audit baseline 8e490ef (with memory disabled write_verified still trusts the capability's own byte count (main and PR #30)). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+    "test": "test_c08_memory_off_interrupted_before_execution_is_not_run_and_not_success",
+    "status": "passed",
+    "duration_s": 0.5362,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "test": "test_c09_memory_off_in_doubt_mutation_is_neither_completed_nor_repeated",
+    "status": "xfailed",
+    "duration_s": 0.5337,
+    "message": "AssertionError: a non-retry-safe append was repeated after a crash: 'BASEAA'\nassert 'BASEAA' == 'BASEA'",
+    "violations": [],
+    "wasxfail": "case 9 (memory off): violated on the audit baseline 8e490ef (with memory disabled the engine replays a non-retry-safe append after a crash (main, PR #29); fixed on PR #25 and PR #30). Gate mode (--runxfail) must pass; remove this marker with the fix."
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c10_memory_off_conflicting_observations_status_only",
+    "test": "test_c10_memory_off_conflicting_observations_status_only",
+    "status": "passed",
+    "duration_s": 0.093,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c11_memory_off_no_knowledge_no_skip",
+    "test": "test_c11_memory_off_no_knowledge_no_skip",
+    "status": "passed",
+    "duration_s": 0.0671,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   },
+   {
+    "nodeid": "tests/zz_tmp_canonical_outcome_contract.py::test_c12_memory_off_later_success_runs",
+    "test": "test_c12_memory_off_later_success_runs",
+    "status": "passed",
+    "duration_s": 0.1077,
+    "message": "",
+    "violations": [],
+    "wasxfail": null
+   }
+  ],
+  "wall_s": 6.44,
+  "command": "pytest -p no:cacheprovider -p contract_report_plugin -o addopts= -q --tb=short tests/zz_tmp_canonical_outcome_contract.py"
+ }
+}

@@ -237,11 +237,19 @@ class _ReviewCapability:
         param_schema={"url": {"type": "string", "required": True}},
     )]
 
-    def __init__(self):
+    def __init__(self, tmp_path=None):
         self.calls: list[str] = []
+        self._root = Path(tmp_path) if tmp_path is not None else None
 
     def execute(self, action, params):
         self.calls.append(params["url"])
+        if self._root is not None:
+            # The review leaves a transcript the engine can read back itself
+            # (Round 2.2): a read whose observation is not tied to what is
+            # actually at the requested resource is UNVERIFIABLE.
+            (self._root / "review.txt").write_text(params["url"], encoding="utf-8")
+            return {"review": "ok", "sandbox_root": str(self._root),
+                    "path": "review.txt", "content": params["url"]}
         return {"review": "ok"}
 
 
@@ -273,7 +281,7 @@ def test_approval_display_is_safe_and_exact_resume_still_executes(
 ) -> None:
     secret = "APPROVAL-QUERY-SECRET"
     url = f"https://allowed.example/review?token={secret}#private-fragment"
-    first_capability = _ReviewCapability()
+    first_capability = _ReviewCapability(tmp_path)
     first_engine, first_storage = _approval_engine(
         tmp_path, url, first_capability
     )
@@ -307,7 +315,7 @@ def test_approval_display_is_safe_and_exact_resume_still_executes(
     first_engine.shutdown()
     first_storage.close()
 
-    resumed_capability = _ReviewCapability()
+    resumed_capability = _ReviewCapability(tmp_path)
     resumed_engine, resumed_storage = _approval_engine(
         tmp_path, url, resumed_capability, reopen=True
     )
