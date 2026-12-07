@@ -111,3 +111,9 @@ $ python docs/coordination/agent-evidence/fresh-agent-02/release-gate-manifest-a
     --manifest /tmp/arion-audit/gate-manifest-pr38.json \
     --json-out docs/coordination/agent-evidence/fresh-agent-02/issue79-manifest-reconciliation/provenance-selfcheck.json
   (result recorded in provenance-selfcheck.json)
+
+## 8. Permission error (recorded exactly)
+$ gh issue comment 79 --body-file /tmp/pr72-i79-comment.md
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+Fallback per Issue #32: complete registry entry published in the PR conversation:
+  https://github.com/yashmitvats1-hash/Arion/pull/72#issuecomment-7476103893
