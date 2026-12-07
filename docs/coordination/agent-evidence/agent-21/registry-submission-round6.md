@@ -106,3 +106,39 @@ AC-1…AC-16 stand (round-5 report §6). Added, each bound to node IDs in `tests
 | **Implementation — one writer** | **Not mine.** Agent 6 only. |
 | **Independent check — no premature freeze** | **DONE for my lane.** Truth table frozen and executable; measured against two immutable SHAs, quoted with both; failures, controls and cross-suite compatibility identified; no moving name was tested. |
 | **End-of-day gate** | **Not mine.** Agent 1 designates; Agent 2/27 supply manifest and CI status; Agent 28 evaluates only after a new SHA is frozen. **My verdict on both SHAs measured: HOLD / NOT READY.** |
+
+## 9. Addendum — issue #79 §4 revalidation at Agent 6's new working SHA (extends §2, §3 and §7)
+
+PR #62's head moved during the round and Agent 6 published a second increment, so two more SHAs were measured. This section extends §2 (SHAs measured), §3 (results) and §7 (publication actions); it does not alter any number already recorded there. Report §14 and `command-manifest.txt` §11 carry the detail; evidence files `ancestry-verification-addendum.txt`, `p1-surface-unchanged.txt`, `suite-a6r6-877ead85-runs.log`, `suite-a6r6-877ead85-skip-ids.log`, `r6-failing-nodes-a6r6-877ead85.txt`, `r6-failing-nodes-a6p0-eebcb07.txt`, `r5-failing-nodes-a6r6-877ead85.txt`, `runner-run-r6.sh`. Commits: `7385936bd0d657c8a76f23af2a9638e029a19d57` (measurement + report §14) and this file's follow-up commit.
+
+### 9.1 Additional SHAs measured
+
+| Role | SHA | Ancestry vs the frozen baseline `5c505a413d…` | `arion` inventory md5 / files |
+|---|---|---|---|
+| Agent 6 HTTP production commit | `547bdaccbf8d4c6a764a92ee7208f4165a99ce92` | **TRUE descendant** — `compare` `status=ahead, ahead_by=3, behind_by=0, merge_base=5c505a413d`; parent `81c013cc6d18` | (measured through its child) |
+| **PR #62 head / working SHA** | `877ead85928b5052dd1e68ac9b9118391da6dbcb` | **TRUE descendant** — parent `547bdaccbf8d`; trees `arion ced4839f`, `tests b995bd36`, `scripts 4d762df6` | `f246c164fe1dfee7b42e26e344e6d605` / 78 |
+| Agent 6 P0 replay increment | `eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c` | **NOT a descendant** — `status=diverged, ahead_by=20, behind_by=64, merge_base=8e490eff8f`; parent `d0fc3f33c8` (arion subtree `3e0fd098` = the `3fd5c037` prototype's). Extraction diff vs the pin: `arion/` 5 files, `tests/` 3 new files, `tests/conftest.py` byte-identical, `engine.py` 2 additive hunks `+104/−0` | `7afc01066b74a14d54c0ac617710124a` / 78 |
+
+Both were declared to the module's A1 guard via `scripts/agent21_r6_inventory.py` (`AGENT21_R6_SHA` + `AGENT21_R6_INVENTORY_MD5` + `AGENT21_R6_FILE_COUNT`) with **no module edit** — first live exercise of the SHA-declaration contract. All `eebcb07` numbers are **NON-CANONICAL, patch-proposal-only, never pooled**; it is not a candidate and cannot become one. `3fd5c037` remains unmeasured (report §14.4 records the refined rule).
+
+### 9.2 Results at the additional SHAs
+
+| Measurement | `877ead85` (true descendant) | `eebcb07` (non-canonical) |
+|---|---|---|
+| Round-6 truth table (132 items) | **48 failed / 84 passed / 0 skipped**, exit 1, 12.40 s | **48 failed / 84 passed / 0 skipped**, exit 1, 12.79 s |
+| Failing node IDs | identical to `958511d371` and to the pin (pairwise `diff` empty) | identical |
+| Round-5 module (108; fingerprint guard deselected) | **39F / 67P / 1S / 1 deselected**, 39-node set identical to the control; the guard alone fails by design and is reported separately, never counted | not run |
+| Agent 6's gates | `test_round5_retry_declaration_gates.py` **17 passed**; `test_round6_http_error_url_scrub.py` **33 passed**; 50 together, exit 0 | not run |
+| Full suite (shipped `addopts` + `-rf`, each run alone on host) | **2844 passed / 3 skipped, exit 0, twice** (239.29 s, 239.43 s); `--collect-only` **2847**; the 3 skip node IDs identical to the control and to the pin | not run |
+
+`+33` versus `958511d371`'s 2811 is exactly the new HTTP scrub module. The round-5 flake did not occur in either run and is **not** claimed as fixed. **Why nothing moved:** `state/models.py`, `state/outcomes.py`, `cognition/progress.py`, `memory/guidance.py` and `memory/lifecycle.py` are byte-identical to the pin at both new SHAs, and the extracted bodies of `engine._task_completion` (md5 `26546582c1`) and `engine._block_on_skipped_work` (md5 `344d7cfb27`) are identical at the pin, `958511d371`, `877ead85` and `eebcb07`. All 48 P1 cells — including the P0 N6 false completion — therefore survive both P0 increments; AC-23 holds at `877ead85` for the 84 passing items and the ten controls.
+
+### 9.3 Additional publication actions
+
+| Action | Target | Result |
+|---|---|---|
+| COMMENT review, §4 working-SHA feedback to the sole production writer | PR #62 anchored at **`877ead85928b5052dd1e68ac9b9118391da6dbcb`** | review **6218259357**, `COMMENTED`, 2026-12-07T09:00:54Z — https://github.com/yashmitvats1-hash/Arion/pull/62#pullrequestreview-6218259357 |
+| PR body update (round-6 §14 addendum summary above the round-6 section) | PR #44 | `PATCH /repos/yashmitvats1-hash/Arion/pulls/44` → HTTP 200, `state=open`, `merged=false`, body **63,008** chars (was 57,956 after the round-6 PATCH, 42,141 before it), `updated_at=2026-12-07T09:01:42Z`. `gh pr edit`/GraphQL remain unusable in this session, so the REST PATCH is the channel |
+| Report §14 + evidence + manifest §11 | `arena/b8381118-arion` | commit `7385936bd0d657c8a76f23af2a9638e029a19d57`, 11 files, **0 under `arion/`** |
+
+Verdict unchanged and now covering four SHAs: **HOLD / NOT READY** on `5c505a413d`, `958511d371`, `877ead85` and (non-canonically) `eebcb07`. `candidate/reliability-2026-12-05` still resolves to `5c505a413d…` and `main` to `77dad38e…`; neither was moved by me.
