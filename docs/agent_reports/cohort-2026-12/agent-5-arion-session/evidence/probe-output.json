@@ -1,0 +1,90 @@
+{
+  "catchup_is_explicit_not_startup": {
+    "episode_exists_after_explicit_catchup": true,
+    "episode_exists_immediately_after_engine_start": false,
+    "explicit_catchup_returned": 1,
+    "reflection_link_after_catchup": "refl_9aff83f6149b"
+  },
+  "fabricated_belief_provenance": {
+    "created": true,
+    "source_resolution": {
+      "episode_ids": false,
+      "guidance_ids": false,
+      "reflection_ids": false
+    },
+    "source_rows_resolve": false,
+    "stored_provenance": {
+      "episode_ids": [
+        "ep-does-not-exist"
+      ],
+      "guidance_ids": [
+        "guide-does-not-exist"
+      ],
+      "reflection_ids": [
+        "ref-does-not-exist"
+      ]
+    }
+  },
+  "mismatched_reflection_episode": {
+    "association_mismatch": true,
+    "episode_reflection_link": "ref-mismatched",
+    "input_episode_id": "ep-actual",
+    "stored_reflection_episode_id": "ep-foreign"
+  },
+  "prune_preserves_consolidation_ids": {
+    "consolidation_source_episode_ids": [
+      "ep-prune-a",
+      "ep-prune-b"
+    ],
+    "consolidation_survives": true,
+    "episodes_pruned": 2,
+    "remaining_episode_ids": [
+      null,
+      null
+    ]
+  },
+  "reflected_stage_catchup": {
+    "beliefs": 0,
+    "catchup_returned": 0,
+    "consolidations": 0,
+    "episode_lifecycle_after": "reflected",
+    "episode_lifecycle_before": "reflected"
+  },
+  "reflection_write_failure_blocks_catchup": {
+    "episode_created": true,
+    "episode_reflection_id": "refl_799832bc9255",
+    "explicit_catchup_returned": 0,
+    "linked_reflection_row_exists": false,
+    "reflection_count": 0
+  },
+  "unrelated_memory_learning_control": {
+    "executed_actions": [
+      "list",
+      "list"
+    ],
+    "final_goal_task_status": "completed",
+    "planned_actions_after_learning": [
+      "list",
+      "list"
+    ],
+    "unrelated_episode_selected": false,
+    "unrelated_reflection_available_in_context": true,
+    "unrelated_reflection_used_for_guidance": false
+  },
+  "unrelated_reflection_to_planner": {
+    "guidance_episode_ids": [
+      "ep-related"
+    ],
+    "planner_step_count": 1,
+    "selected_episode_ids": [
+      "ep-related"
+    ],
+    "selected_reflection_ids": [
+      "ref-unrelated",
+      "ref-related"
+    ],
+    "unrelated_episode_excluded": true,
+    "unrelated_reflection_in_digest": true,
+    "unrelated_reflection_in_provenance": true
+  }
+}
