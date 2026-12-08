@@ -1,0 +1,4 @@
+second_creation= FileExistsError errno= 17
+real_capability= PASS (refused)
+vulnerable_control= FAIL (escape accepted)
+in_root_positive={'action': 'read', 'capability': 'filesystem.read', 'path': 'ok', 'size': 2, 'truncated': False, 'content': 'ok'}

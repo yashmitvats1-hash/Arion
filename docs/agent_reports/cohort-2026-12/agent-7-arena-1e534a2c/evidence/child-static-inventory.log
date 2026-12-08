@@ -1,0 +1,162 @@
+
+tests/test_belief_invariant.py
+329: READER: barrier.wait()
+334: READER: t_a.join()
+334: READER: t_b.join()
+364: READER: barrier.wait()
+369: READER: t_a.join()
+369: READER: t_b.join()
+464: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'A', '0.6', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+468: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'B', '0.9', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+472: READER: p_a.communicate(timeout=60)
+473: READER: p_b.communicate(timeout=60)
+
+tests/test_capacity_planning_cross_process.py
+48: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+57: SPAWN: subprocess.Popen([sys.executable, WORKER, *argv], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+63: READER: p.communicate(timeout=timeout)
+
+tests/test_ceiling_cross_process.py
+51: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+60: SPAWN: subprocess.Popen([sys.executable, WORKER, *argv], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+66: READER: p.communicate(timeout=timeout)
+150: SPAWN: subprocess.Popen([sys.executable, WORKER, 'crash-claimed', '--db', db, '--work-id', rows[0].work_id, '--lease', '60.0'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+155: READER: proc.communicate(timeout=90)
+
+tests/test_cli_scheduler_watch.py
+122: SPAWN: subprocess.Popen([sys.executable, '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--follow', '--db', db], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, cwd=str(Path(__file__).resolve().parent.parent)
+130: READER: proc.wait(timeout=10)
+
+tests/test_goal_transition_invariant.py
+91: READER: barrier.wait(timeout=30)
+139: READER: t_a.join(timeout=60)
+139: READER: t_b.join(timeout=60)
+184: READER: t_a.join(timeout=60)
+184: READER: t_b.join(timeout=60)
+303: READER: t_a.join(timeout=60)
+303: READER: t_b.join(timeout=60)
+381: READER: t_a.join(timeout=60)
+381: READER: t_b.join(timeout=60)
+424: READER: t_a.join(timeout=60)
+424: READER: t_b.join(timeout=60)
+477: READER: t_a.join(timeout=60)
+477: READER: t_b.join(timeout=60)
+536: READER: t.join(timeout=60)
+744: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'pause', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+747: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'block', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+750: READER: p_a.communicate(timeout=60)
+751: READER: p_b.communicate(timeout=60)
+
+tests/test_learning_restart.py
+101: SPAWN: subprocess.run([sys.executable, '-c', code, str(db), str(sandbox), *args], capture_output=True, text=True, timeout=120)
+110: SPAWN: subprocess.run([sys.executable, '-c', code, str(db), str(sandbox), *args], capture_output=True, text=True, timeout=120)
+203: SPAWN: subprocess.Popen([sys.executable, '-c', code, db, str(sandbox), 'learn-catchup'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+208: READER: p.communicate(timeout=120)
+
+tests/test_lock_fairness_subprocess.py
+25: SPAWN: subprocess.Popen([sys.executable, WORKER, *argv], stdout=subprocess.PIPE, text=True, bufsize=1)
+30: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+41: READER: proc.stdout.readline()
+48: READER: proc.wait(timeout=5)
+70: READER: a.stdout.readline()
+78: READER: b.stdout.readline()
+89: READER: c.stdout.readline()
+98: READER: a.wait(timeout=10)
+126: READER: a.stdout.readline()
+132: READER: b.stdout.readline()
+141: READER: c.stdout.readline()
+148: READER: b.wait(timeout=10)
+155: READER: a.stdout.readline()
+156: READER: a.wait(timeout=10)
+
+tests/test_lock_waiting_subprocess.py
+26: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+33: SPAWN: subprocess.Popen([sys.executable, WORKER, *argv], stdout=subprocess.PIPE, text=True, bufsize=1)
+45: READER: a.stdout.readline()
+51: READER: a.wait()
+75: READER: a.stdout.readline()
+
+tests/test_multi_process_scheduler.py
+51: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+120: READER: t1.join(timeout=90)
+120: READER: t2.join(timeout=90)
+234: SPAWN: subprocess.Popen([sys.executable, WORKER, 'crash-claimed', '--db', db, '--work-id', row.work_id, '--lease', '0.5'], stdout=subprocess.PIPE, text=True)
+238: READER: proc.stdout.readline()
+240: READER: proc.wait(timeout=30)
+294: SPAWN: subprocess.Popen([sys.executable, WORKER, 'claim-lock-crash', '--db', db, '--work-id', row.work_id, '--lease', '0.5'], stdout=subprocess.PIPE, text=True)
+298: READER: proc.stdout.readline()
+299: READER: proc.wait(timeout=30)
+382: READER: t.join(timeout=60)
+
+tests/test_plan_hardening.py
+192: SPAWN: subprocess.run([sys.executable, '-c', _HELPER, str(db), gid], capture_output=True, text=True, timeout=120)
+202: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, str(db), gid], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+213: READER: a.communicate(timeout=120)
+214: READER: b.communicate(timeout=120)
+
+tests/test_plan_invariant.py
+98: READER: barrier.wait(timeout=30)
+108: READER: t_a.join(timeout=60)
+108: READER: t_b.join(timeout=60)
+163: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'A', 'list', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+166: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, db, 'B', 'read', str(barrier_dir)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+169: READER: p_a.communicate(timeout=60)
+170: READER: p_b.communicate(timeout=60)
+203: READER: barrier.wait(timeout=30)
+209: READER: t_a.join(timeout=60)
+209: READER: t_b.join(timeout=60)
+248: READER: barrier.wait(timeout=30)
+261: READER: t.join(timeout=60)
+409: READER: barrier.wait(timeout=30)
+416: READER: t_a.join(timeout=60)
+416: READER: t_b.join(timeout=60)
+
+tests/test_prune_restart.py
+205: SPAWN: subprocess.run([sys.executable, '-c', _HELPER, str(db), *args], capture_output=True, text=True, timeout=120)
+
+tests/test_reservation_cross_process.py
+55: SPAWN: subprocess.run([sys.executable, WORKER, *argv], capture_output=True, text=True, timeout=timeout)
+63: SPAWN: subprocess.Popen([sys.executable, WORKER, *argv], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+68: READER: p.communicate(timeout=timeout)
+226: SPAWN: subprocess.Popen([sys.executable, WORKER, 'crash-claimed', '--db', db, '--work-id', b_rows[0].work_id, '--lease', '60.0'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+231: READER: proc.communicate(timeout=90)
+
+tests/test_reservation_observability.py
+151: SPAWN: subprocess.run([sys.executable, '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--json', '--db', str(db)], capture_output=True, text=True, timeout=60, cwd=str(REPO))
+164: SPAWN: subprocess.run([sys.executable, '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--type', 'reservation.satisfied', '--db', str(db)], capture_output=True, text=True, timeout=60, cwd=str(REPO))
+
+tests/test_reservation_restart.py
+148: SPAWN: subprocess.Popen([sys.executable, WORKER, 'crash-claimed', '--db', db, '--work-id', b_rows[0].work_id, '--lease', '0.3'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+153: READER: proc.communicate(timeout=90)
+189: SPAWN: subprocess.Popen([sys.executable, WORKER, 'claim-lock-crash', '--db', db, '--work-id', row.work_id, '--sandbox', str(sandbox), '--lease', '0.3'], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+194: READER: proc.communicate(timeout=90)
+
+tests/test_scheduler_restart.py
+332: SPAWN: subprocess.run([sys.executable, WORKER, 'crash-running', '--db', db, '--sandbox', str(sb), '--lease', '1.0'], capture_output=True, text=True, timeout=120)
+
+tests/test_strategy_outcome_crossprocess.py
+122: SPAWN: subprocess.run([sys.executable, '-c', _HELPER, str(db), *args], capture_output=True, text=True, timeout=timeout)
+131: SPAWN: subprocess.Popen([sys.executable, '-c', _HELPER, str(db), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+144: READER: a.communicate(timeout=180)
+145: READER: b.communicate(timeout=180)
+196: READER: gate.wait(10)
+208: READER: b_read_missing.wait(10)
+213: READER: t.join(timeout=10)
+253: READER: a.communicate(timeout=180)
+254: READER: b.communicate(timeout=180)
+
+tests/test_telemetry_restart.py
+52: SPAWN: subprocess.Popen([sys.executable, WORKER, 'crash-claimed', '--db', db, '--work-id', row.work_id, '--lease', '0.5'], stdout=subprocess.PIPE, text=True)
+56: READER: proc.stdout.readline()
+58: READER: proc.wait(timeout=30)
+
+tests/test_weighted_cross_process.py
+51: SPAWN: subprocess.run([sys.executable, WORKER, 'weighted-claim-run', '--db', db, '--work-id', work_id, '--retries', str(retries)], capture_output=True, text=True, timeout=120)
+101: READER: ta.join(timeout=180)
+101: READER: tb.join(timeout=180)
+137: READER: t.join(timeout=240)
+198: READER: ta.join(timeout=240)
+198: READER: tb.join(timeout=240)
+254: READER: ta.join(timeout=120)
+254: READER: tb.join(timeout=120)
+256: READER: obs.join(timeout=30)

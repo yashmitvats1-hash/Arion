@@ -1,0 +1,118 @@
+=== watch mode=never_starts ===
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________________________ test_watch_follow_is_read_only ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-1/test_watch_follow_is_read_only0')
+
+    def test_watch_follow_is_read_only(tmp_path):
+        """--follow must not register/heartbeat/claim or mutate: run it briefly
+        in a subprocess while an event is appended; the registry state is
+        unchanged afterwards."""
+        env = _seed(tmp_path)
+        db = str(env.engine.storage.db_path)
+        st = env.engine.storage
+        st.append_scheduler_event(AuditEvent(
+            kind="work.claimed", ts=T0,
+            detail={"scheduler_id": "s-1", "worker_id": "w-1", "goal_id": "g-1",
+                    "work_id": "sw-1"}))
+        before = {
+            "events": st.scheduler_event_count(),
+            "instances": st._conn.execute(
+                "SELECT COUNT(*) FROM scheduler_instances").fetchone()[0],
+            "running": len(st.list_work(status="running")) if False else
+            len([r for r in st.list_work() if r.status.value == "running"]),
+        }
+>       proc = subprocess.Popen(
+            [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+             "--follow", "--db", db],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+            cwd=str(Path(__file__).resolve().parent.parent))
+
+tests/test_cli_scheduler_watch.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (['/tmp/arion7-venv/bin/python', '-m', 'arion.interfaces.cli', 'scheduler', 'watch', '--follow', ...],)
+kwargs = {'stdout': -1, 'stderr': -3, 'text': True, 'cwd': '/home/user/Arion'}
+
+    def spawn(*args, **kwargs):
+>       if mode == 'never_starts': raise FileNotFoundError('synthetic child launch failure')
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: synthetic child launch failure
+
+docs/agent_reports/cohort-2026-12/agent-7-arena-1e534a2c/evidence/probe_plugin.py:25: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_cli_scheduler_watch.py::test_watch_follow_is_read_only - Fi...
+1 failed in 0.09s
+exit=1 elapsed_seconds=0 marker=absent preterminate_status=unobserved
+=== watch mode=import_fails ===
+.                                                                        [100%]
+1 passed in 2.07s
+exit=0 elapsed_seconds=3 marker=started preterminate_status=1
+=== watch mode=early_exits ===
+.                                                                        [100%]
+1 passed in 2.31s
+exit=0 elapsed_seconds=2 marker=started preterminate_status=0
+=== watch mode=hangs ===
+.                                                                        [100%]
+1 passed in 2.08s
+exit=0 elapsed_seconds=3 marker=started preterminate_status=None
+=== watch mode=succeeds ===
+.                                                                        [100%]
+1 passed in 2.07s
+exit=0 elapsed_seconds=2 marker=fake success preterminate_status=0
+=== watch mode=original ===
+.                                                                        [100%]
+1 passed in 2.08s
+exit=0 elapsed_seconds=2 marker=absent preterminate_status=unobserved
+=== xfail mode=setup_error ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.04s
+exit=0 elapsed_seconds=1
+=== xfail mode=import_error ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.04s
+exit=0 elapsed_seconds=0
+=== xfail mode=transport_error ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.04s
+exit=0 elapsed_seconds=0
+=== xfail mode=assertion_error ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.04s
+exit=0 elapsed_seconds=1
+=== xfail mode=skip ===
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_issue18_audit_regressions.py:51: synthetic explicit skip
+1 skipped in 0.03s
+exit=0 elapsed_seconds=0
+=== xfail mode=defect ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.04s
+exit=0 elapsed_seconds=0
+=== xfail mode=fixed ===
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________ test_issue18_desired_invariant[F01-deterministic-rename] ___________
+[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+=========================== short test summary info ============================
+FAILED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename]
+1 failed in 0.03s
+exit=1 elapsed_seconds=0
+=== xfail mode=original ===
+x                                                                        [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+1 xfailed in 0.16s
+exit=0 elapsed_seconds=1

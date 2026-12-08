@@ -1,0 +1,71 @@
+scripts/_scheduler_restart_worker.py:28:sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+scripts/_lock_demo_worker.py:36:sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+scripts/_scheduler_multi_worker.py:40:sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+tests/test_weighted_cross_process.py:31:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_scheduler_multi_worker.py")
+tests/test_weighted_cross_process.py:51:    proc = subprocess.run([sys.executable, WORKER, "weighted-claim-run",
+tests/test_telemetry_restart.py:26:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_scheduler_multi_worker.py")
+tests/test_telemetry_restart.py:52:    proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+tests/test_strategy_outcome_crossprocess.py:32:    sys.path.insert(0, %(repo)r)
+tests/test_strategy_outcome_crossprocess.py:115:    "repo": str(Path(__file__).resolve().parent.parent),
+tests/test_strategy_outcome_crossprocess.py:123:        [sys.executable, "-c", _HELPER, str(db), *args],
+tests/test_strategy_outcome_crossprocess.py:132:        [sys.executable, "-c", _HELPER, str(db), *args],
+tests/test_scheduler_restart.py:48:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_scheduler_restart_worker.py")
+tests/test_scheduler_restart.py:332:    proc = subprocess.run([sys.executable, WORKER, "crash-running",
+tests/test_reservation_restart.py:26:WORKER = str(Path(__file__).resolve().parent.parent / "scripts"
+tests/test_reservation_restart.py:148:    proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+tests/test_reservation_restart.py:189:    proc = subprocess.Popen([sys.executable, WORKER, "claim-lock-crash",
+tests/test_reservation_observability.py:24:REPO = Path(__file__).resolve().parent.parent
+tests/test_reservation_observability.py:152:        [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+tests/test_reservation_observability.py:165:        [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+tests/test_reservation_cross_process.py:30:WORKER = str(Path(__file__).resolve().parent.parent / "scripts"
+tests/test_reservation_cross_process.py:55:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_reservation_cross_process.py:63:    procs = [subprocess.Popen([sys.executable, WORKER, *argv],
+tests/test_reservation_cross_process.py:226:    proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+tests/test_prune_restart.py:31:    sys.path.insert(0, %(repo)r)
+tests/test_prune_restart.py:198:    "repo": str(Path(__file__).resolve().parent.parent),
+tests/test_prune_restart.py:206:        [sys.executable, "-c", _HELPER, str(db), *args],
+tests/test_plan_invariant.py:57:REPO = Path(__file__).resolve().parent.parent
+tests/test_plan_invariant.py:131:    sys.path.insert(0, %r)
+tests/test_plan_invariant.py:164:        [sys.executable, "-c", _HELPER, db, "A", "list", str(barrier_dir)],
+tests/test_plan_invariant.py:167:        [sys.executable, "-c", _HELPER, db, "B", "read", str(barrier_dir)],
+tests/test_plan_hardening.py:180:    sys.path.insert(0, %(repo)r)
+tests/test_plan_hardening.py:188:) % {"repo": str(Path(__file__).resolve().parent.parent)}
+tests/test_plan_hardening.py:193:        [sys.executable, "-c", _HELPER, str(db), gid],
+tests/test_plan_hardening.py:203:        [sys.executable, "-c", _HELPER, str(db), gid],
+tests/test_multi_process_scheduler.py:42:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_scheduler_multi_worker.py")
+tests/test_multi_process_scheduler.py:51:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_multi_process_scheduler.py:234:    proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+tests/test_multi_process_scheduler.py:294:    proc = subprocess.Popen([sys.executable, WORKER, "claim-lock-crash",
+tests/test_m9a_model_integration.py:20:sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+tests/test_lock_waiting_subprocess.py:22:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_lock_demo_worker.py")
+tests/test_lock_waiting_subprocess.py:26:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_lock_waiting_subprocess.py:33:    return subprocess.Popen([sys.executable, WORKER, *argv],
+tests/test_lock_fairness_subprocess.py:20:WORKER = str(Path(__file__).resolve().parent.parent / "scripts" / "_lock_demo_worker.py")
+tests/test_lock_fairness_subprocess.py:25:    return subprocess.Popen([sys.executable, WORKER, *argv],
+tests/test_lock_fairness_subprocess.py:30:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_learning_restart.py:41:    sys.path.insert(0, %(repo)r)
+tests/test_learning_restart.py:100:    code = _HELPER % {"repo": str(Path(__file__).resolve().parent.parent)}
+tests/test_learning_restart.py:102:        [sys.executable, "-c", code, str(db), str(sandbox), *args],
+tests/test_learning_restart.py:109:    code = _HELPER % {"repo": str(Path(__file__).resolve().parent.parent)}
+tests/test_learning_restart.py:111:        [sys.executable, "-c", code, str(db), str(sandbox), *args],
+tests/test_learning_restart.py:201:    code = _HELPER % {"repo": str(Path(__file__).resolve().parent.parent)}
+tests/test_learning_restart.py:204:            [sys.executable, "-c", code, db, str(sandbox), "learn-catchup"],
+tests/test_goal_transition_invariant.py:53:REPO = Path(__file__).resolve().parent.parent
+tests/test_goal_transition_invariant.py:574:    sys.path.insert(0, %r)
+tests/test_goal_transition_invariant.py:745:        [sys.executable, "-c", _HELPER, db, "pause", str(barrier_dir)],
+tests/test_goal_transition_invariant.py:748:        [sys.executable, "-c", _HELPER, db, "block", str(barrier_dir)],
+tests/test_cli_scheduler_watch.py:123:        [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+tests/test_cli_scheduler_watch.py:126:        cwd=str(Path(__file__).resolve().parent.parent))
+tests/test_ceiling_cross_process.py:30:WORKER = str(Path(__file__).resolve().parent.parent / "scripts"
+tests/test_ceiling_cross_process.py:51:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_ceiling_cross_process.py:60:    procs = [subprocess.Popen([sys.executable, WORKER, *argv],
+tests/test_ceiling_cross_process.py:150:    proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+tests/test_capacity_planning_cross_process.py:29:WORKER = str(Path(__file__).resolve().parent.parent / "scripts"
+tests/test_capacity_planning_cross_process.py:48:    proc = subprocess.run([sys.executable, WORKER, *argv],
+tests/test_capacity_planning_cross_process.py:57:    procs = [subprocess.Popen([sys.executable, WORKER, *argv],
+tests/test_belief_invariant.py:50:REPO = Path(__file__).resolve().parent.parent
+tests/test_belief_invariant.py:426:    sys.path.insert(0, %r)
+tests/test_belief_invariant.py:464:    p_a = subprocess.Popen([sys.executable, "-c", _HELPER, db, "A", "0.6",
+tests/test_belief_invariant.py:468:    p_b = subprocess.Popen([sys.executable, "-c", _HELPER, db, "B", "0.9",
+tests/test_api_authz_unification.py:78:    source = open(cli.__file__).read()
+tests/conftest.py:15:sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

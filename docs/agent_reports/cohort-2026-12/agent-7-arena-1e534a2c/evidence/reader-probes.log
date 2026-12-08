@@ -1,0 +1,11 @@
+=== responsive ===
+start responsive
+result ({'ok': True}, [])
+outer_exit=0 elapsed_seconds=0
+=== dead ===
+start dead
+exception AssertionError worker did not emit JSON; lines=[]
+outer_exit=0 elapsed_seconds=0
+=== silent ===
+start silent
+outer_exit=124 elapsed_seconds=2

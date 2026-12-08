@@ -1,0 +1,46 @@
+=== clean install, repository cwd ===
+/home/user/Arion/arion/__init__.py
+=== clean install, /tmp cwd ===
+/tmp/arion7-venv/lib/python3.11/site-packages/arion/__init__.py
+=== clean install, /tmp cwd with foreign PYTHONPATH ===
+/tmp/arion7-shadow/arion/__init__.py foreign-shadow
+=== pytest with foreign PYTHONPATH: conftest inserts checkout ===
+.                                                                        [100%]
+1 passed in 0.03s
+exit=0
+=== flags default and override collection ===
+tests/test_capabilities.py::test_action_metadata_declared
+
+10 tests collected in 0.02s
+exit=0
+tests/test_capabilities.py::test_action_metadata_declared
+
+10 tests collected in 0.02s
+exit=0
+=== install editable ===
+Obtaining file:///home/user/Arion
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: arion
+  Building editable for arion (pyproject.toml): started
+  Building editable for arion (pyproject.toml): finished with status 'done'
+  Created wheel for arion: filename=arion-0.1.0-0.editable-py3-none-any.whl size=3266 sha256=eb0e73ead92a820e839dc971a8a5b99f955b2828ed7c05b85203161c7be7c47c
+  Stored in directory: /tmp/pip-ephem-wheel-cache-_569avh1/wheels/bf/b7/ec/56dce08920e8e2404d963bfb531f97eb42219957465c98c7f8
+Successfully built arion
+Installing collected packages: arion
+  Attempting uninstall: arion
+    Found existing installation: arion 0.1.0
+    Uninstalling arion-0.1.0:
+      Successfully uninstalled arion-0.1.0
+Successfully installed arion-0.1.0
+install_exit=0
+=== editable, /tmp cwd ===
+/home/user/Arion/arion/__init__.py
+=== editable, /tmp cwd foreign shadow ===
+/tmp/arion7-shadow/arion/__init__.py foreign-shadow
