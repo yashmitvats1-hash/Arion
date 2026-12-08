@@ -1,0 +1,34 @@
+Fresh-05 onboarding — source snapshot (read-only inspection, 2026-12-06)
+======================================================================
+main SHA (before merge): 77dad38ed05e4992a471f86c205a626e96ab81a0
+coordination SHA: a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+  (621d3e6 + a4e3fa4 ahead of main; adds docs/coordination/30-agent-work-orders-2026-12-05.md only)
+report branch: arena/7a576b79-arion (fast-forwarded to a4e3fa4, then report-only commit)
+PR #62 head: 5c505a413de867d485a53ad8d66da5bd097cb9c2 (arena/59278080-arion, draft, OPEN)
+  canonical base: d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  tested source: c850715082d3618c7617669718ac785f4dec2401
+  candidate tip (Agent 21): e0905fdc2b150a281cc38bd8b23dd1671e330061
+PR #63 head: 15a3dd0f2ea6c25288635bbdee08b47f3f089f09 (arena/851b650e-arion, draft, OPEN)
+  report commit: 49f76ad4d3ee469fb086021c355a6b815612cff1
+PR #30 head: 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+PR #31 head (pinned): 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+candidate branch check: NO candidate/reliability/canonical/integration branch found
+  (gh api repos/.../branches | grep -i candidate|reliability|canonical|integration -> no match)
+CI check:
+  gh run list -> empty
+  gh api .../actions/runs total_count -> 0
+  gh api .../contents/.github/workflows -> 404 Not Found
+  local .github/ -> absent
+Issue #64 comment attempt:
+  $ gh issue comment 64 --body "Fresh-05 onboarding: testing comment path"
+  Message: Resource not accessible by integration, Locations: [{Line:1 Column:49}]
+  (exit code 1)
+  -> fallback used: complete report in PR conversation + committed file (Issue #64 §5)
+Commands run (all read-only):
+  git rev-parse HEAD; git log --oneline; git branch -a; ls -R
+  gh issue view 64/32/45/61 --json title,body,state
+  gh pr view 62/63/44/57/40/38/58/59 --json title,body,state,headRefName,headRefOid
+  gh pr list --state all --limit 70
+  gh api repos/.../branches; gh run list; gh api .../actions/runs
+  git fetch origin coordination/...; git ls-tree -r; git merge (fast-forward)
+No pytest run in this onboarding (read-only). No production code modified.

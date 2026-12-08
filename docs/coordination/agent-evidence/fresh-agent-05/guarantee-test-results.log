@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+collecting ... collected 5 items
+
+../fresh05-tests/test_guarantees.py::test_write_target_atomic_crash_mid_staging PASSED [ 20%]
+../fresh05-tests/test_guarantees.py::test_write_target_atomic_no_overwrite_crash_mid_staging PASSED [ 40%]
+../fresh05-tests/test_guarantees.py::test_append_torn_on_crash_mid_write_all PASSED [ 60%]
+../fresh05-tests/test_guarantees.py::test_append_per_write_position_atomic PASSED [ 80%]
+../fresh05-tests/test_guarantees.py::test_guarantee_definitions_summary PASSED [100%]
+
+============================== 5 passed in 0.15s ===============================
