@@ -1,0 +1,25 @@
+usage: arion [-h]
+             {run,api,resume,status,tasks,events,capabilities,memory,cognition,goals,approvals,recovery,locks,scheduler}
+             ...
+
+Arion - autonomous personal computing system
+
+positional arguments:
+  {run,api,resume,status,tasks,events,capabilities,memory,cognition,goals,approvals,recovery,locks,scheduler}
+    run                 submit a goal and execute it end-to-end
+    api                 run the authenticated approval API server (M6-A)
+    resume              resume a persisted task after a process restart
+    status              show status of a task
+    tasks               list persisted tasks
+    events              show the audit event trail (optionally for one task)
+    capabilities        list registered capabilities
+    memory              inspect the persistent cognitive memory
+    cognition           inspect the cognitive state / world model (ADR-014)
+    goals               durable goal management (ADR-016)
+    approvals           durable approval queue (ADR-018)
+    recovery            mutation recovery registry (ADR-020)
+    locks               advisory mutation locks (ADR-021)
+    scheduler           durable scheduler/work registry (ADR-025)
+
+options:
+  -h, --help            show this help message and exit

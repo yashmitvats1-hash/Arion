@@ -1,0 +1,7 @@
+tree: /tmp/cand (clone of candidate/reliability-2026-12-05)
+HEAD: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+branch: candidate/reliability-2026-12-05
+python: Python 3.11.2
+pytest 9.2.0
+install states tested: (A) pip install -e /tmp/cand; (B) pip uninstall -y arion, PYTHONPATH unset
+collected: 2797

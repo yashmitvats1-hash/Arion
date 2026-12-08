@@ -1,0 +1,60 @@
+# Fresh-09 — the second suite skip is a FALSE skip of a path-containment test
+# Captured: 2026-12-06T04:40:10Z (UTC)   Source SHA: 77dad38ed05e4992a471f86c205a626e96ab81a0
+
+## 1. The test (tests/test_capabilities.py:47-57)
+    outside = tmp_path / "outside.txt"
+    outside.write_text("secret", encoding="utf-8")
+    link = sandbox / "escape.txt"
+    try:
+        link.symlink_to(outside)
+    except OSError:
+        pytest.skip("symlinks not supported on this platform")
+    cap = FilesystemReadCapability(sandbox)
+    with pytest.raises(CapabilityError):
+        cap.execute("read", {"path": "escape.txt"})
+
+
+## 2. The fixture it depends on (tests/conftest.py:54-70)
+
+@pytest.fixture
+def sandbox(tmp_path: Path) -> Path:
+    """A fake repository with known files, used as the capability sandbox."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "README.md").write_text("# Test Repo\n\nA sandboxed repo for Arion tests.\n", encoding="utf-8")
+    (root / "notes.txt").write_text("hello arion\n", encoding="utf-8")
+    (root / "docs").mkdir()
+    (root / "docs" / "design.md").write_text("# Design\n\nRead-only capability spec.\n", encoding="utf-8")
+    # a symlink escaping the sandbox, to prove the boundary holds
+    outside = tmp_path / "outside.txt"
+    outside.write_text("secret", encoding="utf-8")
+    try:
+        (root / "escape.txt").symlink_to(outside)
+    except OSError:
+        pass  # symlink unsupported on this platform: boundary test will skip
+
+## 3. Does the platform support symlinks at all?  (os.symlink in a fresh temp dir)
+os.symlink: OK; link reads 'x'
+
+## 4. So why does the test skip? (re-create the fixture's link, then the test's link, same path)
+second symlink_to raises: FileExistsError -> [Errno 17] File exists: '/tmp/tmp3lefs5z6/outside.txt' -> '/tmp/tmp3lefs5z6/escape.txt'
+file exists?               True | is symlink? True
+both are OSError subclasses, so 'except OSError -> pytest.skip(...)' swallows it
+
+## 5. The test's own outcome at this SHA
+$ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider -rs tests/test_capabilities.py::test_escape_via_symlink_blocked
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+1 skipped in 0.03s
+
+## 6. Positive control: the security property itself DOES hold when the capability is called directly
+read via symlink REFUSED by CapabilityError : path escapes sandbox: 'escape.txt'
+
+## 7. What this means, stated narrowly
+- The skip message 'symlinks not supported on this platform' is FALSE here: symlinks work.
+- The test never executes at this SHA, so the suite's only symlink-escape containment test
+  contributes zero evidence, while being counted as an accounted-for skip.
+- The containment property itself is not broken (control 6 refuses the escape).
+- Independently reproduces Agent 19 finding F19-10 and Agent 21 finding D7 at main@77dad38.
+  Fresh-09 claims reproduction only, not first discovery.

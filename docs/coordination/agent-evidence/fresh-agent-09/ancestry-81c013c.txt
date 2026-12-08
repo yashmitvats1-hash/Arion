@@ -1,0 +1,51 @@
+Fresh-09 ancestry and identity check - 2026-12-07T08:17Z
+
+## refs (git ls-remote origin)
+candidate/reliability-2026-12-05  5c505a413de867d485a53ad8d66da5bd097cb9c2
+main                              77dad38ed05e4992a471f86c205a626e96ab81a0
+
+## PR 62 head (gh api pulls/62 .head.sha)
+81c013cc6d18ae88edec17097fba107dc55cf2d2  branch arena/59278080-arion
+
+## fetched via: git fetch origin refs/pull/62/head:refs/heads/pr62
+
+## object types (git cat-file -t)
+81c013cc6d18ae88edec17097fba107dc55cf2d2   commit
+958511d371                                 commit
+3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf   fatal: git cat-file: could not get object info
+5410763bd0b46dab426bc28cceed0862cefd1d25   tree
+
+## ancestry
+merge-base(5c505a4, 81c013c) = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+81c013c^ = 958511d37117dbfac5761b2165d9e03073e31ac6
+958511d^ = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+rev-list --count 5c505a4..81c013c = 2
+commits:
+  81c013c Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d
+  958511d Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration
+
+## trees
+5c505a4 root=5410763bd0b46dab426bc28cceed0862cefd1d25 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 docs=3d72e5f860507d3bcab899e3f2451b9dce20d3df
+958511d root=f4d65477b36204362df01b11101303a3cfd1886e arion=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0 tests=c30187e6a89daa30387f33fcf58b60ad53a8e13f docs=3d72e5f860507d3bcab899e3f2451b9dce20d3df
+81c013c root=7dc780ff344c1b40318f86c61d918f8e6d6ea818 arion=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0 tests=c30187e6a89daa30387f33fcf58b60ad53a8e13f docs=fb9988d885708d0b97848828f4d4246cc59b097b
+
+## 5410763b is the root tree of 5c505a4: YES
+
+## changed paths 5c505a4..81c013c
+  arion/capabilities/registry.py
+  arion/orchestration/engine.py
+  docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log
+  docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py
+  docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt
+  docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt
+  docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log
+  docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log
+  docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log
+  docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log
+  docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log
+  docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log
+  docs/coordination/agent-reports/agent-06-reliability-candidate.md
+  docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md
+  tests/test_round5_retry_declaration_gates.py
+
+## non-coordination docs changed: 0

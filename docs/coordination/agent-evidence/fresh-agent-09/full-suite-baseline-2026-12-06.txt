@@ -1,0 +1,50 @@
+# Fresh-09 — full-suite measurement at main@77dad38, and the pytest tally trap
+# Captured: 2026-12-06T04:41Z (UTC)   Source SHA: 77dad38ed05e4992a471f86c205a626e96ab81a0
+
+Environment: CPython 3.11.2, pytest 9.2.0, git 2.39.5, 2 vCPU, Debian-based container.
+Interpreter: /tmp/avenv (outside the repo). No GitHub Actions run exists for any SHA
+(see source-snapshot-and-live-state-2026-12-06.txt) - every number below is LOCAL.
+
+## Run 1 - package NOT installed (child processes cannot import arion)
+$ /tmp/avenv/bin/python -m pytest -q -p no:cacheprovider tests   # addopts already adds -q
+  -> tally line ABSENT (see trap below); exit code 1
+$ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider -rxX --tb=no tests
+  1 failed, 2063 passed, 2 skipped, 11 xfailed in 196.20s
+  FAILED tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]
+  [XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+
+## Run 2 - same SHA, package installed with the README's own command
+$ /tmp/avenv/bin/pip install -e .
+$ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider -rsxX --tb=no tests
+  2063 passed, 2 skipped, 12 xfailed in 198.29s   exit 0
+
+  Total collected identical in both runs (2077). ONE test changed state:
+  F10-crash-append, XPASS(strict)->XFAIL, purely because the child process could resolve
+  'arion'. See f10-environment-controls-2026-12-06.txt for the isolated control pair.
+
+## The two skips, verbatim from run 2
+  SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped.
+  SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+  The first is legitimate here (no provider configured). The second is FALSE - see
+  false-skip-symlink-2026-12-06.txt.
+
+## The 12 xfails (all strict) are the issue-18 defect gates, parameterised:
+  tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01..F12]
+  They are unresolved defects, not passes. Every suite summary quoted from this repo that
+  omits an xfail column should be read with that in mind.
+
+## TRAP worth recording for every future agent (found the hard way here)
+  pyproject.toml sets  addopts = "-q" .  Writing 'pytest -q ...' therefore runs at -qq,
+  and pytest suppresses the final summary tally line at -qq. My first two full-suite runs
+  printed a progress bar, a FAILURES block, and NO counts at all - a non-zero exit code
+  with nothing quotable. Reproduce:
+  $ /tmp/avenv/bin/python -m pytest -q -p no:cacheprovider tests | tail -3   # no tally
+  $ /tmp/avenv/bin/python -m pytest -o addopts="" -q -p no:cacheprovider tests | tail -3  # tally
+  Recommend: always pass -o addopts="" (or drop the -q) when a count will be published.
+
+## Scope limits of this measurement
+  * One platform, one Python, one pytest version, one CPU count. No matrix.
+  * No live provider; the model-backed path is not exercised (its smoke test skips).
+  * Not CI: no GitHub Actions run exists on this or any SHA in this repository.
+  * This is a baseline snapshot, NOT a candidate measurement: no canonical candidate ref
+    exists (verified). It says nothing about any candidate's readiness.

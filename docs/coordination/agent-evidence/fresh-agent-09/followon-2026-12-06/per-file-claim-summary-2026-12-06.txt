@@ -1,0 +1,63 @@
+# Fresh-09 follow-on — per-file claim summary (docs with numeric/demo claims)
+# Source: main@77dad38 (README.md + docs/**/*.md, docs/coordination excluded)
+# 'pinned' = a commit-id token within +/-3 lines of the claim line. Pinned is a PRECONDITION for
+# auditing, not a verdict: a pinned claim can still be wrong (C-11 has two unresolvable pins).
+
+file                                                        claims  pinned
+docs/adr/057-model-backed-intelligence-path.md                  1       1
+docs/adr/ADR-014-cognitive-state-world-model.md                 2       0
+docs/adr/ADR-015-world-state-and-long-horizon-goals.md          3       0
+docs/adr/ADR-016-durable-goal-management.md                     4       1
+docs/adr/ADR-018-approval-queue-and-url-boundary.md             1       0
+docs/adr/ADR-024-in-process-concurrency.md                      1       0
+docs/adr/ADR-026-cross-process-scheduler.md                     3       0
+docs/adr/ADR-027-weighted-goal-shares.md                        2       0
+docs/adr/ADR-028-scheduler-observability.md                     1       0
+docs/adr/ADR-029-per-goal-capacity-reservation.md               2       0
+docs/adr/ADR-030-reservation-aware-capacity-planning.md         2       0
+docs/adr/ADR-031-per-goal-concurrency-ceiling.md                2       0
+docs/adr/ADR-032-runtime-lifecycle-consolidation.md             3       0
+docs/adr/ADR-033-event-contract-consolidation.md                4       0
+docs/adr/ADR-034-sensitive-error-boundary.md                    3       0
+docs/adr/ADR-035-capability-observation-retention.md            3       0
+docs/adr/ADR-036-bounded-full-checkpoint-retention.md           3       0
+docs/adr/ADR-037-resource-presentation-boundary.md              3       0
+docs/adr/ADR-038-atomic-approval-decisions.md                   3       0
+docs/adr/ADR-039-mutation-lock-lease-ownership.md               3       0
+docs/adr/ADR-040-task-lifecycle-revision-fencing.md             4       0
+docs/adr/ADR-041-persistence-crash-consistency.md               4       1
+docs/adr/ADR-042-atomic-scheduler-lease-transitions.md          4       1
+docs/adr/ADR-043-atomic-recovery-acknowledgement.md             4       1
+docs/adr/ADR-044-approval-compatibility-fencing.md              4       1
+docs/adr/ADR-045-per-goal-run-lease.md                          4       1
+docs/adr/ADR-046-task-resume-goal-ownership.md                  4       1
+docs/adr/ADR-047-paused-goal-execution-boundary.md              4       1
+docs/adr/ADR-048-latest-plan-completion-authority.md            4       1
+docs/adr/ADR-049-latest-plan-execution-authority.md             4       1
+docs/adr/ADR-050-plan-task-publication-ordering.md              4       1
+docs/adr/ADR-051-exact-plan-task-claim.md                       4       1
+docs/adr/ADR-052-goal-run-lease-ownership-fencing.md            4       1
+docs/adr/ADR-053-latest-plan-coordination-authority.md          3       2
+docs/adr/ADR-054-plan-version-fenced-goal-completion.md         3       2
+docs/adr/ADR-055-plan-version-fenced-goal-failure.md            3       2
+docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md      3       2
+docs/adr/ADR-062-capability-declaration-contract.md             3       1
+docs/adr/ADR-063-approval-and-lock-identity-projections.md      1       1
+docs/architecture.md                                            1       0
+docs/m0-completion-report-2026-08-29.md                         9       0
+docs/m1-completion-report-2026-08-29.md                         3       0
+docs/m2-completion-report-2026-08-29.md                         2       0
+docs/m3-completion-report-2026-08-29.md                         2       1
+docs/m4-completion-report-2026-08-30.md                         3       1
+docs/m5-completion-report-2026-08-30.md                         4       2
+docs/m7-capability-audit-2026-09-05.md                          1       1
+docs/m8-completion-note-2026-09-06.md                           1       1
+docs/m9-architecture-sequencing-proposal.md                     2       2
+docs/m9b.1-completion.md                                        2       1
+docs/m9b.2-architecture-proposal.md                             1       1
+docs/m9b.2-completion.md                                        3       2
+docs/phase-transition-audit-2026-08-29.md                      10       0
+TOTAL                                                         161      36
+
+README.md contributes 0 numeric suite claims; its claims are structural (status, commands,
+paths) and are covered by C-03 (CLI surface) and C-08 (path references).

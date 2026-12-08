@@ -1,0 +1,61 @@
+# Fresh-09 — source snapshot and live-state probe
+# Captured: 2026-12-06T04:39:17Z  (UTC)
+# Working directory: /home/user/Arion   Read-only: no file outside docs/coordination/** was modified.
+
+## 1. Environment
+$ uname -srm | nproc
+Linux 6.1.158+ x86_64
+2
+$ python3 -V
+Python 3.11.2
+$ git --version
+git version 2.39.5
+$ gh --version | head -1
+gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+$ .venv? (created at /tmp/avenv, outside the repository)
+Python 3.11.2
+pytest 9.2.0
+
+## 2. Baseline refs (git ls-remote, live)
+$ git ls-remote origin refs/heads/main
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+$ git ls-remote origin 'refs/heads/coordination/*'
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+$ git ls-remote origin 'refs/heads/candidate/*' 'refs/heads/canonical/*' 'refs/heads/reliability/*' 'refs/heads/integration/*'
+(exit=0; no output above means no such ref exists)
+
+## 3. GitHub Actions state (API)
+$ gh api repos/yashmitvats1-hash/Arion/actions/runs --jq .total_count
+0
+$ gh api repos/yashmitvats1-hash/Arion/actions/workflows --jq .total_count
+0
+$ gh api repos/yashmitvats1-hash/Arion/commits/main/check-runs --jq .total_count
+0
+$ ls -a .github
+ls: cannot access '.github': No such file or directory
+
+## 4. PRs cited by Issue #64
+$ gh api repos/yashmitvats1-hash/Arion/pulls/62 (selected fields)
+{"base_ref":"coordination/30-agent-work-orders-2026-12-05","draft":true,"head_ref":"arena/59278080-arion","head_sha":"5c505a413de867d485a53ad8d66da5bd097cb9c2","number":62,"state":"open"}
+$ gh api repos/yashmitvats1-hash/Arion/pulls/63 (selected fields)
+{"base_ref":"coordination/30-agent-work-orders-2026-12-05","draft":true,"head_ref":"arena/851b650e-arion","head_sha":"15a3dd0f2ea6c25288635bbdee08b47f3f089f09","number":63,"state":"open"}
+
+## 5. Repository composition at main@77dad38 (local HEAD)
+$ git rev-parse HEAD
+77dad38ed05e4992a471f86c205a626e96ab81a0
+ADR files in docs/adr: 63
+test files (tests/**/test_*.py): 183
+markdown files in docs/: 81
+
+## 6. Open onboarding PRs observed at capture time (state=all, created after 2026-12-06)
+#73 2026-12-06T04:37:04Z Fresh-01 — Arion onboarding report (Issue #64): pinned snapshot, comprehension answers, and three reproducible evidence checks
+#72 2026-12-06T04:32:17Z Fresh-02 — Arion onboarding report (Issue #64, report-only, do not merge)
+#71 2026-12-06T04:28:42Z Fresh-08 — Arion onboarding report (Issue #64, report-only, do not merge)
+#70 2026-12-06T04:28:05Z Fresh-04 — Arion onboarding report (Issue #64) — report only, do not merge
+#69 2026-12-06T04:25:34Z Fresh-11 — Arion onboarding report (Issue #64, report-only, do not merge)
+#68 2026-12-06T04:25:07Z Fresh-10 — Arion onboarding report (Issue #64, report-only, do not merge)
+#67 2026-12-06T04:25:05Z Fresh-12 — Arion onboarding report (Issue #64, report-only, do not merge)
+#66 2026-12-06T04:24:44Z Fresh-05 — Arion onboarding report (Issue #64, report-only, do not merge)
+#65 2026-12-06T04:24:04Z Fresh-06 — Arion onboarding report (Issue #64, report-only, do not merge)
+$ gh api repos/yashmitvats1-hash/Arion/issues/64/comments --jq length
+0
