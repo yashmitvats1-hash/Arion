@@ -47,7 +47,34 @@ class CognitiveState:
         for b in beliefs:
             if self._persist_belief(b):
                 new_count += 1
+        new_count += self.apply_corrections(episodes)
         return new_count
+
+    def apply_corrections(self, episodes: list) -> int:
+        """Round 2.2 P4: correct achievability beliefs the evidence contradicts.
+
+        A later episode that did NOT achieve what an ACTIVE "is achievable"
+        belief claims produces a corrected belief (its own provenance, lower
+        confidence) and supersedes the contradicted row. Nothing is deleted:
+        the old revision, its provenance and the original episodes all stay in
+        history. Idempotent - once superseded, the old row is no longer active
+        and no further correction is produced for it.
+        """
+        from arion.memory.promotion import corrections_for
+
+        try:
+            active = self.cognition.list_beliefs(limit=200)
+        except Exception:
+            return 0
+        count = 0
+        for old, corrected in corrections_for(active, episodes):
+            if self._persist_belief(corrected):
+                count += 1
+            try:
+                self.cognition.supersede_belief(old.belief_id)
+            except Exception:
+                pass
+        return count
 
     def persist_belief(self, b: Belief) -> bool:
         """Authoritative belief persistence (see ``SQLiteCognitiveStore.persist_belief``).
@@ -117,6 +144,8 @@ class CognitiveState:
         """
         from arion.state.models import new_id
 
+        from arion.memory.promotion import guard_beliefs, resolve_episodes
+
         out: list[Belief] = []
         for c in consolidations:
             statement = (c.merged_lesson or "").strip()
@@ -139,7 +168,13 @@ class CognitiveState:
                 created_at=c.created_at,
                 updated_at=c.created_at,
             ))
-        return out
+        # Round 2.2: a merged lesson is still a claim - it passes the same
+        # promotion gate as every other belief (positive claims need an
+        # achieving source episode).
+        sources = resolve_episodes(self.memory, {
+            eid for b in out for eid in (b.provenance.get("episode_ids") or [])
+        })
+        return guard_beliefs(out, sources)
 
     def snapshot(self, limit_beliefs: int = 50) -> CognitiveSnapshot:
         beliefs = self.cognition.list_beliefs(limit=limit_beliefs)

@@ -1,0 +1,20 @@
+== R1: mixed plan (skipped resource step + succeeded resource-less step)
+-- cycle 1: task=failed steps=[(0, 'failed', ''), (1, 'pending', '')]
+   episode: denied | verification: {'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys', '1': 'non_empty'}, 'unverifiable': []} | resources: [('secret.txt', 'failed')]
+   reflection: high | This goal requires authorization the current policy does not grant.
+   guidance: [('avoid', 'filesystem.read', 'read', 'secret.txt')]
+-- cycle 2: task=failed steps=[(0, 'failed', ''), (1, 'pending', '')]
+   episode: denied | verification: {'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys', '1': 'non_empty'}, 'unverifiable': []} | resources: [('secret.txt', 'failed')]
+   reflection: high | This goal requires authorization the current policy does not grant.
+   guidance: [('avoid', 'filesystem.read', 'read', 'secret.txt')]
+-- cycle 3: task=failed steps=[(0, 'failed', ''), (1, 'pending', '')]
+   episode: denied | verification: {'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys', '1': 'non_empty'}, 'unverifiable': []} | resources: [('secret.txt', 'failed')]
+   reflection: high | This goal requires authorization the current policy does not grant.
+   guidance: [('avoid', 'filesystem.read', 'read', 'secret.txt')]
+   semantic beliefs: [("filesystem.read/read on 'secret.txt' is not permitted by current policy", 0.742)]
+   procedural beliefs: [('This goal requires authorization the current policy does not grant.', 0.9)]
+== R2: zero-step task
+   task: failed | episode: failed | reflection: ('medium', "Goal 'do nothing' failed and may need a different plan, capability, or authorization.") | guidance: [('avoid', None)]
+== R3: planner returns an empty plan (goal loop)
+   goal: active | tasks: [('task_dbeb500', 'failed', 0)] | error: planning produced no steps
+   episode: failed | reflection: ('medium', "Goal 'do nothing at all' failed and may need a different plan, capability, or authorization.")

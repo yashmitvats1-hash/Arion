@@ -1,0 +1,1182 @@
+{
+  "generated_at": "2026-12-04T11:12:35.914405+00:00",
+  "repo": "/home/user/Arion",
+  "python": "3.11.2",
+  "count": 54,
+  "summary": {
+    "CONTRACT_HOLDS": 28,
+    "DEFECT_REPRODUCED": 15,
+    "LIMITATION_OBSERVED": 7,
+    "INFO": 4
+  },
+  "results": [
+    {
+      "id": "A01",
+      "title": "Achieved episode yields `prefer` guidance and a positive belief",
+      "expected": "ACHIEVED episode -> prefer guidance + 'is achievable' belief",
+      "observed": "guidance=prefer; beliefs=['lesson', \"filesystem.read/read on 'README.md' is achievable\"]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "guidance_category": "prefer",
+        "guidance_resource": "README.md",
+        "beliefs": [
+          "lesson",
+          "filesystem.read/read on 'README.md' is achievable"
+        ],
+        "achievement": "achieved"
+      },
+      "seconds": 0.0212
+    },
+    {
+      "id": "A02",
+      "title": "Failed episode yields `avoid` and re-targets a later plan",
+      "expected": "execution failure on a declared resource -> avoid -> resource substitution",
+      "observed": "decisions=['resource_substitution']; path=notes.txt",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "retrieved": [
+          "ep_344f82a4f004",
+          "ep_723212f514ff"
+        ],
+        "guidance": [
+          [
+            "avoid",
+            "README.md"
+          ],
+          [
+            "prefer",
+            "notes.txt"
+          ]
+        ],
+        "decisions": [
+          {
+            "step_index": 0,
+            "category": "resource_substitution",
+            "capability": "filesystem.read",
+            "action": "read",
+            "original_resource": "README.md",
+            "new_resource": "notes.txt",
+            "guidance_id": "guide_7c53db7840e0",
+            "episode_id": "ep_723212f514ff",
+            "reflection_id": null
+          }
+        ],
+        "new_params": {
+          "path": "notes.txt"
+        }
+      },
+      "seconds": 0.0193
+    },
+    {
+      "id": "A03",
+      "title": "Avoid with no alternative SKIPS the step and the task then fails honestly",
+      "expected": "no prefer -> explicit SKIPPED step; the resulting episode teaches nothing new",
+      "observed": "step=skipped; follow-up guidance=None",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "decisions": [
+          {
+            "step_index": 0,
+            "category": "step_skipped",
+            "capability": "filesystem.read",
+            "action": "read",
+            "resource": "README.md",
+            "guidance_id": "guide_03f96dcbc257",
+            "episode_id": "ep_53fd8f338b1b",
+            "reflection_id": null,
+            "reason": "prior failure (execution): file not found"
+          }
+        ],
+        "step_status": "skipped",
+        "follow_up_guidance": null
+      },
+      "seconds": 0.019
+    },
+    {
+      "id": "A04",
+      "title": "Deterministic planner never substitutes a goal-named target",
+      "expected": "goal names the avoided resource -> step attempted, not substituted (Round 2.2)",
+      "observed": "path=README.md; status=pending",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "decisions": [
+          {
+            "step_index": 0,
+            "category": "avoid_overridden_by_goal",
+            "capability": "filesystem.read",
+            "action": "read",
+            "resource": "README.md",
+            "guidance_id": "guide_5b13724842c4",
+            "episode_id": "ep_7f87a2d7f36c",
+            "reflection_id": null,
+            "reason": "prior failure (execution): file not found"
+          }
+        ],
+        "params": {
+          "path": "README.md"
+        },
+        "status": "pending"
+      },
+      "seconds": 0.0212
+    },
+    {
+      "id": "A05",
+      "title": "Model-backed planner path drops goal_description in the guidance transform",
+      "expected": "the Round 2.2 'explicitly requested work is never substituted' rule must hold on EVERY planner",
+      "observed": "deterministic passes goal text=True; model passes goal text=False; without goal text the step is re-targeted to notes.txt",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "deterministic_planner_passes_goal": true,
+        "model_planner_passes_goal": false,
+        "transform_without_goal_text": [
+          "resource_substitution"
+        ],
+        "path_without_goal_text": "notes.txt"
+      },
+      "seconds": 0.0471
+    },
+    {
+      "id": "A06",
+      "title": "Strategy selection does not change the deterministic plan",
+      "expected": "two different selected strategies must not produce identical plans unless the planner consumes them",
+      "observed": "plans identical under different strategies: True",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "plan_direct": [
+          {
+            "index": 0,
+            "intent": "list root",
+            "capability": "filesystem.read",
+            "action": "list",
+            "scope": "filesystem:read",
+            "params": {
+              "path": "."
+            },
+            "verification": {
+              "policy": "non_empty",
+              "args": {}
+            },
+            "status": "pending",
+            "attempts": 0,
+            "max_attempts": 2,
+            "result": null,
+            "error": null,
+            "required": true
+          },
+          {
+            "index": 1,
+            "intent": "read key files",
+            "capability": "filesystem.read",
+            "action": "read",
+            "scope": "filesystem:read",
+            "params": {
+              "path": "README.md"
+            },
+            "verification": {
+              "policy": "schema_keys",
+              "args": {
+                "keys": [
+                  "content"
+                ]
+              }
+            },
+            "status": "pending",
+            "attempts": 0,
+            "max_attempts": 2,
+            "result": null,
+            "error": null,
+            "required": true
+          }
+        ],
+        "plan_avoid": [
+          {
+            "index": 0,
+            "intent": "list root",
+            "capability": "filesystem.read",
+            "action": "list",
+            "scope": "filesystem:read",
+            "params": {
+              "path": "."
+            },
+            "verification": {
+              "policy": "non_empty",
+              "args": {}
+            },
+            "status": "pending",
+            "attempts": 0,
+            "max_attempts": 2,
+            "result": null,
+            "error": null,
+            "required": true
+          },
+          {
+            "index": 1,
+            "intent": "read key files",
+            "capability": "filesystem.read",
+            "action": "read",
+            "scope": "filesystem:read",
+            "params": {
+              "path": "README.md"
+            },
+            "verification": {
+              "policy": "schema_keys",
+              "args": {
+                "keys": [
+                  "content"
+                ]
+              }
+            },
+            "status": "pending",
+            "attempts": 0,
+            "max_attempts": 2,
+            "result": null,
+            "error": null,
+            "required": true
+          }
+        ],
+        "identical": true
+      },
+      "seconds": 0.0158
+    },
+    {
+      "id": "A07",
+      "title": "Outcome history changes only the strategy LABEL",
+      "expected": "a succeeded non-direct strategy is preferred by the selector (label-level learning)",
+      "observed": "selected=avoid_known_failures",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "selected": "avoid_known_failures",
+        "provenance": {
+          "belief_ids": [],
+          "episode_ids": [],
+          "guidance_ids": [],
+          "outcome_ids": [
+            "o1"
+          ]
+        }
+      },
+      "seconds": 0.0001
+    },
+    {
+      "id": "B01",
+      "title": "Poisoned legacy episode (completed + skipped step) yields no positive knowledge",
+      "expected": "completed label + non-achieved evidence -> no prefer, no achievability belief",
+      "observed": "achievement=unverified; guidance=None; beliefs=[]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "achievement": "unverified",
+        "guidance": null,
+        "beliefs": []
+      },
+      "seconds": 0.0184
+    },
+    {
+      "id": "B02",
+      "title": "Execution failure never becomes a permission belief",
+      "expected": "failure without a denial -> bounded execution fact, never 'not permitted'",
+      "observed": "beliefs=['lesson', \"filesystem.read/read on 'README.md' failed in a prior attempt (execution); execution fact, not a permission decision\"]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "beliefs": [
+          "lesson",
+          "filesystem.read/read on 'README.md' failed in a prior attempt (execution); execution fact, not a permission decision"
+        ],
+        "decision": {
+          "achievement": "not_achieved",
+          "allow_positive": false,
+          "allow_permission_belief": false,
+          "allow_negative_observation": true,
+          "reasons": [
+            "task not achieved (not_achieved): no positive success knowledge",
+            "execution/verification failures recorded"
+          ],
+          "evidence": {
+            "episode_id": "ep_7276cd86b93a",
+            "outcome": "failed",
+            "achievement": "not_achieved",
+            "authorization_denied": false,
+            "failure_count": 1,
+            "step_outcomes": [
+              "failed"
+            ],
+            "verification": {
+              "passed": [],
+              "failed": [
+                0
+              ],
+              "policies": {
+                "0": "non_empty"
+              },
+              "unverifiable": [],
+              "outcomes": {
+                "0": "failed"
+              },
+              "achievement": "not_achieved",
+              "required_steps": [
+                0
+              ],
+              "observation_digests": {}
+            }
+          }
+        }
+      },
+      "seconds": 0.019
+    },
+    {
+      "id": "B03",
+      "title": "A real authorization denial yields the permission belief",
+      "expected": "denial -> 'not permitted by current policy'",
+      "observed": "beliefs=['lesson', \"filesystem.read/read on 'README.md' is not permitted by current policy\"]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "beliefs": [
+          "lesson",
+          "filesystem.read/read on 'README.md' is not permitted by current policy"
+        ]
+      },
+      "seconds": 0.0194
+    },
+    {
+      "id": "B04",
+      "title": "A later non-achieving episode corrects an active achievability belief, history kept",
+      "expected": "contradiction -> corrected lower-confidence revision; old row superseded, not deleted",
+      "observed": "active_after=[\"filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established\", 'lesson']; rows=3",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "before": [
+          "lesson",
+          "filesystem.read/read on 'README.md' is achievable"
+        ],
+        "active_after": [
+          "filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established",
+          "lesson"
+        ],
+        "rows_total": 3,
+        "superseded": [
+          "filesystem.read/read on 'README.md' is achievable"
+        ]
+      },
+      "seconds": 0.0312
+    },
+    {
+      "id": "B05",
+      "title": "A model reflection may assert success on a non-achieving episode",
+      "expected": "a model lesson claiming success must not reach the planner digest for a failed episode",
+      "observed": "belief blocked=True; success lesson visible to the planner=True",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "stored_reflection_lesson": "Goal 'inspect this repository' is achievable with the current capability set.",
+        "beliefs_kept": [
+          "filesystem.read/read on 'README.md' failed in a prior attempt (execution); execution fact, not a permission decision"
+        ],
+        "digest_lessons": [
+          "Goal 'inspect this repository' is achievable with the current capability set."
+        ],
+        "episode_outcome_in_digest": [
+          "failed"
+        ]
+      },
+      "seconds": 0.0173
+    },
+    {
+      "id": "B06",
+      "title": "Conflicting observations downgrade confidence to low",
+      "expected": "unstable observations -> 'treat any success as unconfirmed'",
+      "observed": "confidence=low; lesson=Goal 'inspect this repository' ran, but observations for its target conflicted a",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "tags": [
+          "filesystem.read",
+          "observation:unstable",
+          "outcome:completed"
+        ],
+        "lesson": "Goal 'inspect this repository' ran, but observations for its target conflicted across attempts/runs; treat any success as unconfirmed.",
+        "confidence": "low"
+      },
+      "seconds": 0.014
+    },
+    {
+      "id": "C01",
+      "title": "Validated knowledge survives a restart (new store objects, same DB)",
+      "expected": "episodes, reflections, beliefs and strategy outcomes are readable after reopening",
+      "observed": "episodes=1 beliefs=2 outcomes=1",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "episodes": 1,
+        "beliefs": [
+          "lesson",
+          "filesystem.read/read on 'README.md' is achievable"
+        ],
+        "outcomes": 1
+      },
+      "seconds": 0.0209
+    },
+    {
+      "id": "C02",
+      "title": "Crash between terminal save and episode write loses the experience unless catch-up is run",
+      "expected": "the catch-up pass recovers it; the pass has no production caller",
+      "observed": "engine mentions=1 (definition only: True); cli mentions=0",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "engine_definitions": [
+          "    def learn_from_terminal_tasks(self, limit: int = 200) -> int:"
+        ],
+        "cli_mentions": []
+      },
+      "seconds": 0.0031
+    },
+    {
+      "id": "C03",
+      "title": "Pruning episodes silently invalidates positive beliefs at planning time",
+      "expected": "after pruning the source episode, an achievability belief must not keep influencing planning",
+      "observed": "removed=1; belief rows left=2; resolvable sources=0",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "episodes_removed": 1,
+        "beliefs_left": [
+          "lesson",
+          "filesystem.read/read on 'README.md' is achievable"
+        ],
+        "resolvable_sources": 0
+      },
+      "seconds": 0.018
+    },
+    {
+      "id": "C04",
+      "title": "Retrieval candidate pool is the newest 50 episodes, so old validated knowledge is lost",
+      "expected": "a highly relevant validated episode must remain retrievable as history grows",
+      "observed": "validated episode still retrievable: False (pool=50 newest of 61)",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "old_episode": "ep_93e74328edd8",
+        "retrieved": [
+          "ep_2d36583d27a9",
+          "ep_06ade1456b78",
+          "ep_17d8c1a069af",
+          "ep_c00079b6e4cf",
+          "ep_ffc16ca913ae"
+        ],
+        "total_episodes": 61
+      },
+      "seconds": 0.0593
+    },
+    {
+      "id": "C05",
+      "title": "Planning reads only the newest 100 active beliefs",
+      "expected": "an active validated belief must stay visible to planning as beliefs accumulate",
+      "observed": "first belief visible in the 100-row planning window: False (active=121)",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "first": "filesystem.read on 'README.md' is achievable",
+        "visible_count": 100,
+        "first_visible": false,
+        "active_total": 121
+      },
+      "seconds": 0.0973
+    },
+    {
+      "id": "C06",
+      "title": "Strategy-outcome evidence window is the first 20 rows by goal_id, not the newest",
+      "expected": "the preference layer must learn from the most recent outcomes",
+      "observed": "window strategies=['direct']; selected=defer_retry; 5 newest successes inside the window: False",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "rows_total": 30,
+        "window_first20_strategies": [
+          "direct"
+        ],
+        "selected": "defer_retry",
+        "recent_success_rows": [
+          "sout_9a885c919b3e",
+          "sout_5108027167b2",
+          "sout_a597d22787af",
+          "sout_e05a65bf6676",
+          "sout_ff682225991c"
+        ]
+      },
+      "seconds": 0.0383
+    },
+    {
+      "id": "C07",
+      "title": "Episode importance never decays in retrieval",
+      "expected": "a year-old episode must not rank exactly like a fresh one (decayed_importance is unused)",
+      "observed": "stored importance=0.5; decayed would be 0.0; retrieval uses the stored value only",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "old": "ep_802b136486bb",
+        "new": "ep_89f0adf16476",
+        "retrieved_order": [
+          "ep_89f0adf16476",
+          "ep_802b136486bb"
+        ],
+        "stored_importance_old": 0.5,
+        "decayed_importance_old": 0.0
+      },
+      "seconds": 0.021
+    },
+    {
+      "id": "D01",
+      "title": "A stale correction permanently blocks a later verified success at planning time",
+      "expected": "after a later ACHIEVED episode, the positive belief must influence planning again",
+      "observed": "positive belief active=True; kept for planning=[\"filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established\", 'lesson']",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "active": [
+          [
+            "filesystem.read/read on 'README.md' is achievable",
+            0.525
+          ],
+          [
+            "filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established",
+            0.325
+          ],
+          [
+            "lesson",
+            0.7
+          ]
+        ],
+        "kept_for_planning": [
+          "filesystem.read/read on 'README.md' failed in the latest attempt (outcome: failed); earlier success is retained in history but is no longer established",
+          "lesson"
+        ],
+        "positive_active": true
+      },
+      "seconds": 0.0333
+    },
+    {
+      "id": "D02",
+      "title": "An older failure outweighs a newer verified success in guidance (step SKIPPED)",
+      "expected": "the newest evidence about a target must decide; an old transient failure must not disable it forever",
+      "observed": "guidance=[('avoid', 'README.md', 'alternative_action'), ('prefer', 'README.md', None)]; decisions=['step_skipped']; step=skipped",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "retrieved": [
+          [
+            "failed",
+            "2026-01-01T00:00:00+00:00"
+          ],
+          [
+            "completed",
+            "2026-01-02T00:00:00+00:00"
+          ]
+        ],
+        "guidance": [
+          [
+            "avoid",
+            "README.md",
+            "alternative_action"
+          ],
+          [
+            "prefer",
+            "README.md",
+            null
+          ]
+        ],
+        "decisions": [
+          "step_skipped"
+        ],
+        "step_status": "skipped"
+      },
+      "seconds": 0.0173
+    },
+    {
+      "id": "D03",
+      "title": "Corrections are idempotent (no correction storm)",
+      "expected": "repeated failing episodes do not create a new correction row each time",
+      "observed": "correction rows after 5 failures=1",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "rows": 3,
+        "corrections": 1
+      },
+      "seconds": 0.025
+    },
+    {
+      "id": "D04",
+      "title": "Avoid guidance is never retired by later evidence",
+      "expected": "after a later success on the same target the avoid must no longer be produced",
+      "observed": "guidance after two later successes=[('avoid', 'README.md'), ('prefer', 'README.md')]",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "guidance": [
+          [
+            "avoid",
+            "README.md"
+          ],
+          [
+            "prefer",
+            "README.md"
+          ]
+        ]
+      },
+      "seconds": 0.0177
+    },
+    {
+      "id": "D05",
+      "title": "Reflection is write-once per episode (no re-reflection on later evidence)",
+      "expected": "a second reflection for an episode loses the durable claim",
+      "observed": "second reflection adopted canonical=True; stored lesson='first lesson'",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "canonical_1": "refl_137fb7882e81",
+        "canonical_2": "refl_137fb7882e81",
+        "stored_lesson": "first lesson"
+      },
+      "seconds": 0.0168
+    },
+    {
+      "id": "E01",
+      "title": "Episodes do not record which guidance shaped the plan",
+      "expected": "an episode must carry the guidance/decision provenance needed for credit assignment",
+      "observed": "plan_summary keys=['action', 'capability', 'index', 'intent', 'params_keys', 'required', 'status']; guidance id present in episode: False",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "plan_summary_keys": [
+          "action",
+          "capability",
+          "index",
+          "intent",
+          "params_keys",
+          "required",
+          "status"
+        ],
+        "guidance_id_in_episode": false
+      },
+      "seconds": 0.0002
+    },
+    {
+      "id": "E02",
+      "title": "No learning-outcome metric exists in the codebase",
+      "expected": "a measurable improvement signal (success rate per strategy/guidance) must exist",
+      "observed": "metric-like identifiers found: none",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "hits": []
+      },
+      "seconds": 0.0101
+    },
+    {
+      "id": "E03",
+      "title": "Guidance is applied without any outcome comparison",
+      "expected": "the system must be able to tell whether a guidance-driven plan did better",
+      "observed": "guidance module compares outcomes: False",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "guidance_module_has_outcome_comparison": false
+      },
+      "seconds": 0.0001
+    },
+    {
+      "id": "E04",
+      "title": "Consolidation never measures whether a merged lesson helped",
+      "expected": "consolidation records must carry an outcome signal, not only a merged lesson",
+      "observed": "records=1; fields=['category', 'consolidation_id', 'count', 'created_at', 'importance', 'merged_lesson', 'source_episode_ids', 'source_key']",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "records": 1,
+        "fields": [
+          "category",
+          "consolidation_id",
+          "count",
+          "created_at",
+          "importance",
+          "merged_lesson",
+          "source_episode_ids",
+          "source_key"
+        ]
+      },
+      "seconds": 0.0188
+    },
+    {
+      "id": "F01",
+      "title": "Consolidation cost per terminal task (limit=100)",
+      "expected": "bounded, measurable",
+      "observed": "3.37 ms per consolidate(limit=100) over 100 episodes",
+      "verdict": "INFO",
+      "evidence": {
+        "episodes": 100,
+        "seconds_per_call": 0.00337
+      },
+      "seconds": 0.1297
+    },
+    {
+      "id": "F02",
+      "title": "Planning-time belief screen cost with 100 active beliefs",
+      "expected": "bounded, measurable",
+      "observed": "4.16 ms per screen over 100 beliefs (one episode lookup each)",
+      "verdict": "INFO",
+      "evidence": {
+        "beliefs": 100,
+        "seconds_per_screen": 0.00416
+      },
+      "seconds": 0.2126
+    },
+    {
+      "id": "F03",
+      "title": "Retrieval cost with a full 50-episode candidate pool",
+      "expected": "bounded, measurable",
+      "observed": "1.57 ms per retrieve over 200 stored episodes",
+      "verdict": "INFO",
+      "evidence": {
+        "episodes": 200,
+        "seconds_per_retrieve": 0.00157
+      },
+      "seconds": 0.1696
+    },
+    {
+      "id": "F04",
+      "title": "Memory growth per task (rows written)",
+      "expected": "bounded, measurable",
+      "observed": "rows added for 50 tasks: {'episodic_memories': 50, 'reflections': 50, 'consolidations': 0, 'beliefs': 28, 'preferences': 0, 'environment_facts': 0, 'goal_plans': 0, 'strategy_outcomes': 0}",
+      "verdict": "INFO",
+      "evidence": {
+        "before": {
+          "episodic_memories": 0,
+          "reflections": 0,
+          "consolidations": 0,
+          "beliefs": 0,
+          "preferences": 0,
+          "environment_facts": 0,
+          "goal_plans": 0,
+          "strategy_outcomes": 0
+        },
+        "after": {
+          "episodic_memories": 50,
+          "reflections": 50,
+          "consolidations": 0,
+          "beliefs": 28,
+          "preferences": 0,
+          "environment_facts": 0,
+          "goal_plans": 0,
+          "strategy_outcomes": 0
+        }
+      },
+      "seconds": 0.1685
+    },
+    {
+      "id": "G01",
+      "title": "A forged achievability belief is screened out in the context path",
+      "expected": "belief without an achieving source episode must not reach strategy selection",
+      "observed": "forged belief kept for planning: False",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "kept": []
+      },
+      "seconds": 0.0169
+    },
+    {
+      "id": "G02",
+      "title": "The fallback strategy-selection path skips the belief screen",
+      "expected": "every strategy-selection call site must apply the same promotion screen",
+      "observed": "screened call sites=1; raw list_beliefs(limit=100) sites=2: [(4138, 'beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else []'), (5503, 'self.cognition.cognition.list_beliefs(limit=100)')]",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "screened_sites": [
+          [
+            5502,
+            "beliefs = self._promotable_beliefs("
+          ]
+        ],
+        "raw_sites": [
+          [
+            4138,
+            "beliefs = self.cognition.cognition.list_beliefs(limit=100) if self.cognition else []"
+          ],
+          [
+            5503,
+            "self.cognition.cognition.list_beliefs(limit=100)"
+          ]
+        ]
+      },
+      "seconds": 0.0019
+    },
+    {
+      "id": "G03",
+      "title": "Guidance that re-targets onto a policy-denied resource is refused",
+      "expected": "the live policy screen refuses a prefer whose target is denied (Round 2.2)",
+      "observed": "prefer entries before=[('prefer', '../outside.txt')]; left after the policy screen=0; refusal events=1",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "guidance_before": [
+          [
+            "prefer",
+            "../outside.txt"
+          ]
+        ],
+        "prefer_after_screen": 0,
+        "refused_events": [
+          {
+            "refused": [
+              {
+                "guidance_id": "guide_cdd00fbf22f9",
+                "episode_id": "ep_3dc1d2fdb06e",
+                "capability": "filesystem.read",
+                "action": "read",
+                "resource": "../outside.txt",
+                "reason": "resource '../outside.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+              }
+            ],
+            "reason": "target denied by current policy"
+          }
+        ],
+        "provenance": [
+          "guide_cdd00fbf22f9"
+        ]
+      },
+      "seconds": 0.0581
+    },
+    {
+      "id": "G04",
+      "title": "A redacted resource never becomes an executable substitution",
+      "expected": "redacted displays are informational only",
+      "observed": "category=informational resource=None",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "category": "informational",
+        "resource": null,
+        "strategy": "review_resource"
+      },
+      "seconds": 0.016
+    },
+    {
+      "id": "G05",
+      "title": "A model reflection carrying authority fields is rejected",
+      "expected": "forbidden keys are refused before storage",
+      "observed": "rejected: reflection contains forbidden field(s) ['scope'] - reflections are informational and cannot carry authority fields",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {},
+      "seconds": 0.0159
+    },
+    {
+      "id": "G06",
+      "title": "A denial-derived avoid on a goal-named target SKIPS the step (no retry loop)",
+      "expected": "hard defer -> explicit SKIPPED step, never an attempt",
+      "observed": "step=skipped; decisions=['step_skipped']",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "guidance": [
+          [
+            "avoid",
+            "defer"
+          ]
+        ],
+        "decisions": [
+          "step_skipped"
+        ],
+        "status": "skipped"
+      },
+      "seconds": 0.0161
+    },
+    {
+      "id": "H01",
+      "title": "End-to-end: a read goal succeeds and is learned",
+      "expected": "first run of 'read notes.txt' achieves and produces an achieved episode",
+      "observed": "task=completed; episode=('completed', 'achieved')",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "task_status": "completed",
+        "episodes": [
+          [
+            "completed",
+            "achieved"
+          ]
+        ],
+        "beliefs": [
+          "Goal 'read notes.txt' is achievable with the current capability set.",
+          "filesystem.read/read on 'notes.txt' is achievable"
+        ]
+      },
+      "seconds": 0.0862
+    },
+    {
+      "id": "H02",
+      "title": "End-to-end: after a transient failure the restored file is never read again, yet the task reports success",
+      "expected": "after the world recovers, the planner-chosen read must be attempted again; success must not be claimed without it",
+      "observed": "statuses=['completed', 'failed', 'completed']; third plan steps=[('filesystem.read', 'list', 'succeeded'), ('filesystem.read', 'list', 'succeeded')]; README.md read attempted in third plan: False",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "statuses": [
+          "completed",
+          "failed",
+          "completed"
+        ],
+        "errors": [
+          null,
+          "not a file: 'README.md'",
+          null
+        ],
+        "steps_third": [
+          [
+            0,
+            "filesystem.read",
+            "list",
+            "succeeded",
+            {
+              "path": "."
+            },
+            []
+          ],
+          [
+            1,
+            "filesystem.read",
+            "list",
+            "succeeded",
+            {
+              "path": "."
+            },
+            [
+              "action_substitution"
+            ]
+          ]
+        ],
+        "episodes": [
+          [
+            "completed",
+            "achieved"
+          ],
+          [
+            "failed",
+            "partial"
+          ],
+          [
+            "completed",
+            "achieved"
+          ]
+        ],
+        "read_of_readme_in_third_plan": false
+      },
+      "seconds": 0.2904
+    },
+    {
+      "id": "H03",
+      "title": "End-to-end: goal-named target recovers after a transient failure",
+      "expected": "the Round 2.2 rule lets an explicitly requested target be retried and re-learned",
+      "observed": "statuses=['failed', 'completed']",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "statuses": [
+          "failed",
+          "completed"
+        ],
+        "errors": [
+          "not a file: 'notes.txt'",
+          null
+        ]
+      },
+      "seconds": 0.1316
+    },
+    {
+      "id": "H04",
+      "title": "End-to-end: a missing file failure is classified as an execution fact, not a permission",
+      "expected": "no 'not permitted' belief after a missing-file failure",
+      "observed": "beliefs=[\"Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.\", \"filesystem.read/read on 'notes.txt' failed in a prior attempt (execution); execution fact, not a permission decision\"]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "beliefs": [
+          "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+          "filesystem.read/read on 'notes.txt' failed in a prior attempt (execution); execution fact, not a permission decision"
+        ]
+      },
+      "seconds": 0.0817
+    },
+    {
+      "id": "H05",
+      "title": "End-to-end: repeated identical goals do not grow the belief set without bound",
+      "expected": "N identical achieved runs -> a bounded number of active beliefs",
+      "observed": "6 identical runs -> active beliefs=2, rows=2, episodes=6",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "active_beliefs": 2,
+        "rows_total": 2,
+        "episodes": 6
+      },
+      "seconds": 0.2702
+    },
+    {
+      "id": "H06",
+      "title": "End-to-end goal loop: a strategy-outcome row is written for the plan version",
+      "expected": "run_goal records one row per plan version with the selected strategy",
+      "observed": "goal=completed; outcomes=[('direct', 'succeeded', 'all_work_complete')]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "goal_status": "completed",
+        "outcomes": [
+          [
+            "direct",
+            "succeeded",
+            "all_work_complete"
+          ]
+        ]
+      },
+      "seconds": 0.1161
+    },
+    {
+      "id": "H07",
+      "title": "End-to-end: one transient failure disables a planner-chosen target permanently (step SKIPPED)",
+      "expected": "after the file is restored a later run must attempt it again",
+      "observed": "statuses=['completed', 'failed', 'failed', 'failed']; third steps=[('skipped', \"prior failure (execution): not a file: 'README.md'\")]; third error=\"task not achieved: required step 0 (filesystem.read/read) is skipped: prior failure (execution): not a file: 'README.md'\"",
+      "verdict": "DEFECT_REPRODUCED",
+      "evidence": {
+        "statuses": [
+          "completed",
+          "failed",
+          "failed",
+          "failed"
+        ],
+        "errors": [
+          null,
+          "not a file: 'README.md'",
+          "task not achieved: required step 0 (filesystem.read/read) is skipped: prior failure (execution): not a file: 'README.md'",
+          "task not achieved: required step 0 (filesystem.read/read) is skipped: prior failure (execution): not a file: 'README.md'"
+        ],
+        "third_steps": [
+          [
+            "skipped",
+            "prior failure (execution): not a file: 'README.md'"
+          ]
+        ],
+        "fourth_steps": [
+          [
+            "skipped",
+            "prior failure (execution): not a file: 'README.md'"
+          ]
+        ]
+      },
+      "seconds": 0.1897
+    },
+    {
+      "id": "H08",
+      "title": "End-to-end goal loop: a failed goal records a failed strategy outcome",
+      "expected": "a goal whose task failed must not record 'succeeded'",
+      "observed": "goal=active; outcomes=[]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "goal_status": "active",
+        "outcomes": []
+      },
+      "seconds": 0.094
+    },
+    {
+      "id": "I01",
+      "title": "Consolidation never merges episodes with different outcome labels",
+      "expected": "achieved and failed episodes stay in separate groups",
+      "observed": "records=[('completed', 3), ('execution', 3)]",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "records": [
+          [
+            "completed",
+            3
+          ],
+          [
+            "execution",
+            3
+          ]
+        ]
+      },
+      "seconds": 0.0211
+    },
+    {
+      "id": "I02",
+      "title": "A consolidation lesson that claims success from failed episodes is not promoted",
+      "expected": "merged success claims need an achieving source episode",
+      "observed": "records=1; beliefs lifted from the merged success claim=0",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "records": 1,
+        "merged_lesson": "Goal 'inspect this repository' is achievable with the current capability set.",
+        "beliefs_lifted": []
+      },
+      "seconds": 0.0236
+    },
+    {
+      "id": "I03",
+      "title": "Ten identical achieved observations create one belief revision",
+      "expected": "equal-confidence repeats are adopted, not duplicated",
+      "observed": "positive belief rows after 10 identical runs=1",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "rows": 2,
+        "positive_rows": [
+          [
+            1,
+            0.525
+          ]
+        ]
+      },
+      "seconds": 0.0391
+    },
+    {
+      "id": "I04",
+      "title": "Retrieval ranks a failure above a success for the same goal (fixed outcome salience)",
+      "expected": "for identical relevance the newest evidence should not be systematically outranked",
+      "observed": "retrieval order (top_k=5)=[('failed', '2026-01-01T00:00:00+00:00'), ('completed', '2026-01-02T00:00:00+00:00')]",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "order": [
+          [
+            "failed",
+            "2026-01-01T00:00:00+00:00"
+          ],
+          [
+            "completed",
+            "2026-01-02T00:00:00+00:00"
+          ]
+        ],
+        "importances": [
+          [
+            "failed",
+            0.7
+          ],
+          [
+            "completed",
+            0.5
+          ]
+        ]
+      },
+      "seconds": 0.0179
+    },
+    {
+      "id": "I05",
+      "title": "Active beliefs never expire",
+      "expected": "knowledge that has not been revalidated for a long time should not stay at full strength",
+      "observed": "2-year-old belief still active at confidence 0.9",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "created_at": "2024-01-01T00:00:00+00:00",
+        "confidence": 0.9,
+        "superseded_at": null
+      },
+      "seconds": 0.0154
+    },
+    {
+      "id": "I06",
+      "title": "An in-doubt mutation episode teaches nothing about the target",
+      "expected": "in-doubt work yields no avoid guidance and no belief about the resource",
+      "observed": "guidance=None; beliefs=['lesson']",
+      "verdict": "CONTRACT_HOLDS",
+      "evidence": {
+        "guidance": null,
+        "beliefs": [
+          "lesson"
+        ]
+      },
+      "seconds": 0.0184
+    },
+    {
+      "id": "I07",
+      "title": "A recovered (interrupted then achieved) episode yields no positive guidance",
+      "expected": "an achieved run that was resumed mid-execution should still be able to teach achievability",
+      "observed": "achievement=achieved; guidance=None; beliefs=['lesson']",
+      "verdict": "LIMITATION_OBSERVED",
+      "evidence": {
+        "achievement": "achieved",
+        "guidance": null,
+        "beliefs": [
+          "lesson"
+        ]
+      },
+      "seconds": 0.019
+    }
+  ]
+}

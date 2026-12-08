@@ -1,0 +1,5106 @@
+{
+ "tree": "/tmp/arion_851b",
+ "cases": {
+  "C01:memory_on": {
+   "title": "all required steps skipped",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_d797bc8e9598",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "denied",
+       "verification": {
+        "passed": [],
+        "failed": [
+         0
+        ],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "execution"
+       ],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "This goal requires authorization the current policy does not grant.",
+        "recommendation": "Do not attempt this action; request policy change or human approval instead."
+       },
+       "guidance": {
+        "category": "avoid",
+        "capability": "filesystem.read",
+        "action": "read",
+        "resource": "secret.txt",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_f0a22d30b778",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'; the goa"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": []
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read secret.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read secret.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "avoid",
+       "secret.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ]
+    },
+    "after_restart": {
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+        0.742
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read secret.txt' was not achieved: the task ended with skipped_work work.",
+        0.7
+       ],
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [],
+       "skipped": [
+        0
+       ],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "skipped_work"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'read secret.txt' was not achieved: the task ended with skipped_work work.",
+       "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+      },
+      "guidance": null
+     }
+    }
+   }
+  },
+  "C01:memory_off": {
+   "title": "all required steps skipped",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_7904b2c06667",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_3d12a525f9f8",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    },
+    "after_restart": {
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "episode": null
+    }
+   }
+  },
+  "C02:memory_on": {
+   "title": "some required steps skipped",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_0e82b41d1c6b",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "denied",
+       "verification": {
+        "passed": [],
+        "failed": [
+         0
+        ],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys",
+         "1": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "execution"
+       ],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "This goal requires authorization the current policy does not grant.",
+        "recommendation": "Do not attempt this action; request policy change or human approval instead."
+       },
+       "guidance": {
+        "category": "avoid",
+        "capability": "filesystem.read",
+        "action": "read",
+        "resource": "secret.txt",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_10b2a45d61d0",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'; the goa"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "path": "notes.txt",
+          "size": 13,
+          "truncated": false,
+          "content": "public notes\n"
+         },
+         "result_digest": "5c035140d1d04d55",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ],
+        "step_1": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [
+         1
+        ],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys",
+         "1": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read secret.txt and notes.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read secret.txt and notes.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "pending"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "avoid",
+       "secret.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "skipped"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ]
+    }
+   }
+  },
+  "C02:memory_off": {
+   "title": "some required steps skipped",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_3b3b727c4e67",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_4696ba69324e",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "pending"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    }
+   }
+  },
+  "C03:memory_on": {
+   "title": "optional step skipped, required work succeeds",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_06d8fe786cbf",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "denied",
+       "verification": {
+        "passed": [],
+        "failed": [
+         0
+        ],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys",
+         "1": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "execution"
+       ],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "This goal requires authorization the current policy does not grant.",
+        "recommendation": "Do not attempt this action; request policy change or human approval instead."
+       },
+       "guidance": {
+        "category": "avoid",
+        "capability": "filesystem.read",
+        "action": "read",
+        "resource": "secret.txt",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_fbe5e30aec18",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'; the goa"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "path": "notes.txt",
+          "size": 13,
+          "truncated": false,
+          "content": "public notes\n"
+         },
+         "result_digest": "5c035140d1d04d55",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ],
+        "step_1": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [
+         1
+        ],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys",
+         "1": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read secret.txt and notes.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+         0.742
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read secret.txt and notes.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "This goal requires authorization the current policy does not grant.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "note": "step 0 is declared optional by the plan author; the engine has no optional-step concept",
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "pending"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "avoid",
+       "secret.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "skipped"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ]
+    }
+   }
+  },
+  "C03:memory_off": {
+   "title": "optional step skipped, required work succeeds",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_3961ebcc2dac",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_6325a30e66ba",
+       "status": "failed",
+       "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "secret.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+        },
+        {
+         "i": 1,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "pending",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "permission.denied"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [
+        {
+         "kind": "permission.denied",
+         "step": "step_0",
+         "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+        }
+       ],
+       "authz": [
+        [
+         "permission.checked",
+         "deny"
+        ],
+        [
+         "permission.denied",
+         "deny"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "note": "step 0 is declared optional by the plan author; the engine has no optional-step concept",
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "secret.txt",
+       "pending"
+      ],
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    }
+   }
+  },
+  "C04:memory_on": {
+   "title": "authorization denied (boundary + approval)",
+   "observations": {
+    "boundary_denial": {
+     "task": {
+      "id": "task_ee386312ecdd",
+      "status": "failed",
+      "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "secret.txt",
+        "status": "failed",
+        "attempts": 0,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [
+       {
+        "kind": "permission.denied",
+        "step": "step_0",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+       }
+      ],
+      "authz": [
+       [
+        "permission.checked",
+        "deny"
+       ],
+       [
+        "permission.denied",
+        "deny"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "denied",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "This goal requires authorization the current policy does not grant.",
+       "recommendation": "Do not attempt this action; request policy change or human approval instead."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "secret.txt",
+       "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+        0.742
+       ]
+      ],
+      "procedural": [
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "approval_before": {
+     "task_status": "awaiting_approval",
+     "requests": [
+      [
+       "approval_8f0a9",
+       "pending"
+      ]
+     ]
+    },
+    "approval_denied": {
+     "task": {
+      "id": "task_cc2de3266870",
+      "status": "failed",
+      "error": "approval denied",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.append",
+        "act": "append",
+        "res": "journal.txt",
+        "status": "failed",
+        "attempts": 0,
+        "policy": "append_verified",
+        "result": null,
+        "result_digest": null,
+        "note": "approval denied"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "verification.normalized",
+        "capability.discovered",
+        "permission.checked",
+        "approval.requested",
+        "approval.queued",
+        "approval.denied"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [
+       {
+        "kind": "approval.denied",
+        "step": "step_0",
+        "reason": "approval denied"
+       }
+      ],
+      "authz": [
+       [
+        "permission.checked",
+        "require_approval"
+       ],
+       [
+        "approval.requested",
+        "require_approval"
+       ],
+       [
+        "approval.queued",
+        null
+       ],
+       [
+        "goal.approval.pending",
+        null
+       ],
+       [
+        "approval.denied",
+        null
+       ],
+       [
+        "goal.approval.denied",
+        null
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "denied",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "append_verified"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "This goal requires authorization the current policy does not grant.",
+       "recommendation": "Do not attempt this action; request policy change or human approval instead."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "filesystem.append",
+       "action": "append",
+       "resource": "journal.txt",
+       "reason": "approval denied"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.append/append on 'journal.txt' is not permitted by current policy",
+        0.742
+       ]
+      ],
+      "procedural": [
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "events": {
+      "task.created": 1,
+      "task.planning": 2,
+      "memory.retrieval.completed": 1,
+      "planning.context.created": 1,
+      "planning.memory.influence": 1,
+      "strategy.selected": 1,
+      "plan.produced": 1,
+      "checkpoint.persisted": 2,
+      "step.started": 1,
+      "verification.normalized": 1,
+      "capability.discovered": 1,
+      "permission.checked": 1,
+      "approval.requested": 1,
+      "approval.queued": 1,
+      "goal.approval.pending": 1,
+      "approval.denied": 1,
+      "goal.approval.denied": 1,
+      "task.failed": 1,
+      "memory.episode.recorded": 1,
+      "reflection.created": 1,
+      "belief.derived": 2
+     },
+     "journal": "BASE",
+     "subsequent_planning": {
+      "without_memory": [
+       [
+        "filesystem.append",
+        "append",
+        "journal.txt",
+        "pending"
+       ]
+      ],
+      "retrieved_guidance": [
+       [
+        "avoid",
+        "journal.txt"
+       ]
+      ],
+      "with_memory": [
+       [
+        "filesystem.append",
+        "append",
+        "journal.txt",
+        "skipped"
+       ]
+      ]
+     }
+    },
+    "second_attempt_after_denial": {
+     "task": {
+      "id": "task_1bbee275a691",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.append",
+        "act": "append",
+        "res": "journal.txt",
+        "status": "skipped",
+        "attempts": 0,
+        "policy": "non_empty",
+        "result": null,
+        "result_digest": null,
+        "note": "approval denied"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.skipped"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": []
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [],
+       "skipped": [
+        0
+       ],
+       "policies": {
+        "0": "non_empty"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "skipped_work"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'append A to journal' was not achieved: the task ended with skipped_work work.",
+       "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+      },
+      "guidance": null
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.append/append on 'journal.txt' is not permitted by current policy",
+        0.742
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'append A to journal' was not achieved: the task ended with skipped_work work.",
+        0.7
+       ],
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "journal": "BASE",
+     "events": {
+      "task.created": 1,
+      "task.planning": 2,
+      "memory.retrieval.completed": 1,
+      "planning.context.created": 1,
+      "planning.memory.influence": 1,
+      "strategy.selected": 1,
+      "plan.produced": 1,
+      "planning.memory.transformation": 1,
+      "checkpoint.persisted": 2,
+      "step.skipped": 1,
+      "task.completed": 1,
+      "memory.episode.recorded": 1,
+      "reflection.created": 1,
+      "belief.derived": 1
+     }
+    }
+   }
+  },
+  "C04:memory_off": {
+   "title": "authorization denied (boundary + approval)",
+   "observations": {
+    "boundary_denial": {
+     "task": {
+      "id": "task_8a37c679ca2b",
+      "status": "failed",
+      "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "secret.txt",
+        "status": "failed",
+        "attempts": 0,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [
+       {
+        "kind": "permission.denied",
+        "step": "step_0",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+       }
+      ],
+      "authz": [
+       [
+        "permission.checked",
+        "deny"
+       ],
+       [
+        "permission.denied",
+        "deny"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "approval_before": {
+     "task_status": "awaiting_approval",
+     "requests": [
+      [
+       "approval_dc48d",
+       "pending"
+      ]
+     ]
+    },
+    "approval_denied": {
+     "task": {
+      "id": "task_955e52e92e17",
+      "status": "failed",
+      "error": "approval denied",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.append",
+        "act": "append",
+        "res": "journal.txt",
+        "status": "failed",
+        "attempts": 0,
+        "policy": "append_verified",
+        "result": null,
+        "result_digest": null,
+        "note": "approval denied"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "verification.normalized",
+        "capability.discovered",
+        "permission.checked",
+        "approval.requested",
+        "approval.queued",
+        "approval.denied"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [
+       {
+        "kind": "approval.denied",
+        "step": "step_0",
+        "reason": "approval denied"
+       }
+      ],
+      "authz": [
+       [
+        "permission.checked",
+        "require_approval"
+       ],
+       [
+        "approval.requested",
+        "require_approval"
+       ],
+       [
+        "approval.queued",
+        null
+       ],
+       [
+        "approval.denied",
+        null
+       ],
+       [
+        "goal.approval.denied",
+        null
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "events": {
+      "task.created": 1,
+      "task.planning": 2,
+      "plan.produced": 1,
+      "checkpoint.persisted": 2,
+      "step.started": 1,
+      "verification.normalized": 1,
+      "capability.discovered": 1,
+      "permission.checked": 1,
+      "approval.requested": 1,
+      "approval.queued": 1,
+      "approval.denied": 1,
+      "goal.approval.denied": 1,
+      "task.failed": 1
+     },
+     "journal": "BASE",
+     "subsequent_planning": {
+      "without_memory": [
+       [
+        "filesystem.append",
+        "append",
+        "journal.txt",
+        "pending"
+       ]
+      ],
+      "with_memory": null
+     }
+    },
+    "second_attempt_after_denial": {
+     "task": {
+      "id": "task_64f8396af69a",
+      "status": "awaiting_approval",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.append",
+        "act": "append",
+        "res": "journal.txt",
+        "status": "pending",
+        "attempts": 0,
+        "policy": "append_verified",
+        "result": null,
+        "result_digest": null,
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "verification.normalized",
+        "capability.discovered",
+        "permission.checked",
+        "approval.requested",
+        "approval.queued"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "require_approval"
+       ],
+       [
+        "approval.requested",
+        "require_approval"
+       ],
+       [
+        "approval.queued",
+        null
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "journal": "BASE",
+     "events": {
+      "task.created": 1,
+      "task.planning": 2,
+      "plan.produced": 1,
+      "checkpoint.persisted": 2,
+      "step.started": 1,
+      "verification.normalized": 1,
+      "capability.discovered": 1,
+      "permission.checked": 1,
+      "approval.requested": 1,
+      "approval.queued": 1
+     }
+    }
+   }
+  },
+  "C05:memory_on": {
+   "title": "capability execution fails",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "task_d93e7968c277",
+      "status": "failed",
+      "error": "not a file: 'notes.txt'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "failed",
+        "attempts": 2,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "not a file: 'notes.txt'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "step.retrying",
+        "capability.executed",
+        "error"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+       "recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior failure (execution): not a file: 'notes.txt'"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "events": {
+     "task.created": 1,
+     "task.planning": 2,
+     "memory.retrieval.completed": 1,
+     "planning.context.created": 1,
+     "planning.memory.influence": 1,
+     "strategy.selected": 1,
+     "plan.produced": 1,
+     "checkpoint.persisted": 1,
+     "step.started": 1,
+     "capability.discovered": 1,
+     "permission.checked": 1,
+     "step.retrying": 1,
+     "capability.executed": 1,
+     "error": 1,
+     "task.failed": 1,
+     "memory.episode.recorded": 1,
+     "reflection.created": 1,
+     "belief.derived": 2
+    },
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "avoid",
+       "notes.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "skipped"
+      ]
+     ]
+    }
+   }
+  },
+  "C05:memory_off": {
+   "title": "capability execution fails",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "task_08a5b4de6638",
+      "status": "failed",
+      "error": "not a file: 'notes.txt'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "failed",
+        "attempts": 2,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "not a file: 'notes.txt'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "step.retrying",
+        "capability.executed",
+        "error"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "events": {
+     "task.created": 1,
+     "task.planning": 2,
+     "plan.produced": 1,
+     "checkpoint.persisted": 1,
+     "step.started": 1,
+     "capability.discovered": 1,
+     "permission.checked": 1,
+     "step.retrying": 1,
+     "capability.executed": 1,
+     "error": 1,
+     "task.failed": 1
+    },
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    }
+   }
+  },
+  "C06:memory_on": {
+   "title": "HTTP valid shape, unsuccessful status",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "t_http",
+      "status": "failed",
+      "error": "verification failed",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "http.get",
+        "act": "get",
+        "res": "https://allowed.example/data",
+        "status": "failed",
+        "attempts": 2,
+        "policy": "http_status_ok",
+        "result": {
+         "action": "get",
+         "capability": "http.get",
+         "url": "https://allowed.example/data",
+         "url_fingerprint": "c9e3372c0d34a47fb4d5220586c44eb10b8767c56fdc44604e92ecacfa0ae309",
+         "url_redacted": false,
+         "status": 500,
+         "headers": {
+          "content-type": "application/json"
+         },
+         "body": "{\"error\":\"boom\"}"
+        },
+        "result_digest": "96575a9d87f547f4",
+        "note": "verification failed"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "verification.normalized",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.failed",
+        "step.retrying",
+        "capability.executed",
+        "observation.recorded",
+        "verification.failed",
+        "verification.failed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "http_status_ok"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'fetch the data' failed and may need a different plan, capability, or authorization.",
+       "recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "http.get",
+       "action": "get",
+       "resource": "https://allowed.example/data",
+       "reason": "prior failure (execution): verification failed"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "http.get/get on 'https://allowed.example/data' is not permitted by current policy",
+        0.595
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'fetch the data' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "events": {
+     "task.planning": 1,
+     "step.started": 1,
+     "verification.normalized": 1,
+     "capability.discovered": 1,
+     "permission.checked": 1,
+     "capability.executed": 2,
+     "observation.recorded": 2,
+     "verification.failed": 3,
+     "step.retrying": 1,
+     "task.failed": 1,
+     "memory.episode.recorded": 1,
+     "reflection.created": 1,
+     "belief.derived": 2
+    }
+   }
+  },
+  "C06:memory_off": {
+   "title": "HTTP valid shape, unsuccessful status",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "t_http",
+      "status": "failed",
+      "error": "verification failed",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "http.get",
+        "act": "get",
+        "res": "https://allowed.example/data",
+        "status": "failed",
+        "attempts": 2,
+        "policy": "http_status_ok",
+        "result": {
+         "action": "get",
+         "capability": "http.get",
+         "url": "https://allowed.example/data",
+         "url_fingerprint": "c9e3372c0d34a47fb4d5220586c44eb10b8767c56fdc44604e92ecacfa0ae309",
+         "url_redacted": false,
+         "status": 500,
+         "headers": {
+          "content-type": "application/json"
+         },
+         "body": "{\"error\":\"boom\"}"
+        },
+        "result_digest": "96575a9d87f547f4",
+        "note": "verification failed"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "verification.normalized",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.failed",
+        "step.retrying",
+        "capability.executed",
+        "observation.recorded",
+        "verification.failed",
+        "verification.failed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "events": {
+     "task.planning": 1,
+     "step.started": 1,
+     "verification.normalized": 1,
+     "capability.discovered": 1,
+     "permission.checked": 1,
+     "capability.executed": 2,
+     "observation.recorded": 2,
+     "verification.failed": 3,
+     "step.retrying": 1,
+     "task.failed": 1
+    }
+   }
+  },
+  "C07:memory_on": {
+   "title": "verification unverifiable",
+   "observations": {
+    "engine_path": {
+     "exception": "AttributeError: 'NoneType' object has no attribute 'policy'",
+     "note": "raised inside the engine before execution"
+    },
+    "lifecycle_path": {
+     "episode_outcome": "failed",
+     "verification": {
+      "passed": [
+       0
+      ],
+      "failed": [],
+      "skipped": [],
+      "policies": {
+       "0": null
+      },
+      "unverifiable": [
+       0
+      ]
+     },
+     "failure_categories": [
+      "unverified"
+     ],
+     "reflection": {
+      "confidence": "medium",
+      "lesson": "Goal 'read notes.txt' was not achieved: the task ended with unverified work."
+     },
+     "guidance": null,
+     "derived_beliefs": [
+      [
+       "procedural",
+       "Goal 'read notes.txt' was not achieved: the task ended with unverified work.",
+       0.7
+      ]
+     ]
+    }
+   }
+  },
+  "C07:memory_off": {
+   "title": "verification unverifiable",
+   "observations": {
+    "engine_path": {
+     "exception": "AttributeError: 'NoneType' object has no attribute 'policy'",
+     "note": "raised inside the engine before execution"
+    },
+    "lifecycle_path": {
+     "episode_outcome": "failed",
+     "verification": {
+      "passed": [
+       0
+      ],
+      "failed": [],
+      "skipped": [],
+      "policies": {
+       "0": null
+      },
+      "unverifiable": [
+       0
+      ]
+     },
+     "failure_categories": [
+      "unverified"
+     ],
+     "reflection": {
+      "confidence": "medium",
+      "lesson": "Goal 'read notes.txt' was not achieved: the task ended with unverified work."
+     },
+     "guidance": null,
+     "derived_beliefs": [
+      [
+       "procedural",
+       "Goal 'read notes.txt' was not achieved: the task ended with unverified work.",
+       0.7
+      ]
+     ]
+    }
+   }
+  },
+  "C08:memory_on": {
+   "title": "interrupted before execution",
+   "observations": {
+    "child_returncode": 7,
+    "after_crash": {
+     "task_status": "planned",
+     "steps": [
+      {
+       "i": 0,
+       "cap": "filesystem.read",
+       "act": "read",
+       "res": "notes.txt",
+       "status": "pending",
+       "attempts": 0,
+       "policy": "schema_keys",
+       "result": null,
+       "result_digest": null,
+       "note": ""
+      }
+     ],
+     "episode": null,
+     "events": {}
+    },
+    "after_resume": {
+     "task": {
+      "id": "t_interrupted",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "completed",
+      "verification": {
+       "passed": [
+        0
+       ],
+       "failed": [],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+       "recommendation": "Reuse a similar plan for comparable goals."
+      },
+      "guidance": {
+       "category": "prefer",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior success"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "events": {
+      "task.planning": 1,
+      "step.started": 1,
+      "capability.discovered": 1,
+      "permission.checked": 1,
+      "capability.executed": 1,
+      "observation.recorded": 1,
+      "verification.passed": 1,
+      "checkpoint.persisted": 2,
+      "task.completed": 1,
+      "memory.episode.recorded": 1,
+      "reflection.created": 1,
+      "belief.derived": 2
+     }
+    }
+   }
+  },
+  "C08:memory_off": {
+   "title": "interrupted before execution",
+   "observations": {
+    "child_returncode": 7,
+    "after_crash": {
+     "task_status": "planned",
+     "steps": [
+      {
+       "i": 0,
+       "cap": "filesystem.read",
+       "act": "read",
+       "res": "notes.txt",
+       "status": "pending",
+       "attempts": 0,
+       "policy": "schema_keys",
+       "result": null,
+       "result_digest": null,
+       "note": ""
+      }
+     ],
+     "episode": null,
+     "events": {}
+    },
+    "after_resume": {
+     "task": {
+      "id": "t_interrupted",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "events": {
+      "task.planning": 1,
+      "step.started": 1,
+      "capability.discovered": 1,
+      "permission.checked": 1,
+      "capability.executed": 1,
+      "observation.recorded": 1,
+      "verification.passed": 1,
+      "checkpoint.persisted": 2,
+      "task.completed": 1
+     }
+    }
+   }
+  },
+  "C09:memory_on": {
+   "title": "mutation in-doubt after a crash",
+   "observations": {
+    "probe": {
+     "reproduced": false,
+     "child_returncode": 86,
+     "after_crash": "BASEA",
+     "after_restart": "BASEA",
+     "goal_status": "blocked",
+     "resumed_task_status": "failed",
+     "task_status": "failed",
+     "append_attempts_total": 1,
+     "recovery_records": 1
+    },
+    "journal": "BASEA",
+    "note": "the probe builds its own engines with memory enabled; the memory-disabled variant is not exercised",
+    "tasks": [
+     {
+      "task": {
+       "id": "task_19432bb32ce2",
+       "status": "failed",
+       "error": "in-doubt non-retry-safe mutation after interruption (intent journaled, outcome unknown); r",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.append",
+         "act": "append",
+         "res": "journal.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "append_verified",
+         "result": null,
+         "result_digest": null,
+         "note": "in-doubt non-retry-safe mutation after interruption (intent journaled, outcome unknown); r"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "verification.normalized",
+         "capability.discovered",
+         "permission.checked",
+         "approval.requested",
+         "approval.queued",
+         "approval.granted",
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "task.approval.resumed",
+         "mutation.lock.requested",
+         "mutation.lock.queued",
+         "mutation.lock.acquired",
+         "mutation.attempted",
+         "recovery.required"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 1,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "require_approval"
+        ],
+        [
+         "approval.requested",
+         "require_approval"
+        ],
+        [
+         "approval.queued",
+         null
+        ],
+        [
+         "goal.approval.pending",
+         null
+        ],
+        [
+         "approval.granted",
+         null
+        ],
+        [
+         "goal.approval.granted",
+         null
+        ],
+        [
+         "permission.checked",
+         "require_approval"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [
+         0
+        ],
+        "skipped": [],
+        "policies": {
+         "0": "append_verified"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "execution"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'append A once' failed and may need a different plan, capability, or authorization.",
+        "recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first."
+       },
+       "guidance": {
+        "category": "avoid",
+        "capability": "filesystem.append",
+        "action": "append",
+        "resource": "journal.txt",
+        "reason": "prior failure (execution): in-doubt non-retry-safe mutation after interruption (intent jou"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.append/append on 'journal.txt' is not permitted by current policy",
+         0.595
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'append A once' failed and may need a different plan, capability, or authorization.",
+         0.7
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "beliefs": {
+     "semantic": [
+      [
+       "filesystem.append/append on 'journal.txt' is not permitted by current policy",
+       0.595
+      ]
+     ],
+     "procedural": [
+      [
+       "Goal 'append A once' failed and may need a different plan, capability, or authorization.",
+       0.7
+      ]
+     ]
+    }
+   }
+  },
+  "C09:memory_off": {
+   "title": "mutation in-doubt after a crash",
+   "observations": {
+    "probe": {
+     "reproduced": false,
+     "child_returncode": 86,
+     "after_crash": "BASEA",
+     "after_restart": "BASEA",
+     "goal_status": "blocked",
+     "resumed_task_status": "failed",
+     "task_status": "failed",
+     "append_attempts_total": 1,
+     "recovery_records": 1
+    },
+    "journal": "BASEA",
+    "note": "the probe builds its own engines with memory enabled; the memory-disabled variant is not exercised",
+    "tasks": [
+     {
+      "task": {
+       "id": "task_14deaa8c65de",
+       "status": "failed",
+       "error": "in-doubt non-retry-safe mutation after interruption (intent journaled, outcome unknown); r",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.append",
+         "act": "append",
+         "res": "journal.txt",
+         "status": "failed",
+         "attempts": 0,
+         "policy": "append_verified",
+         "result": null,
+         "result_digest": null,
+         "note": "in-doubt non-retry-safe mutation after interruption (intent journaled, outcome unknown); r"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "verification.normalized",
+         "capability.discovered",
+         "permission.checked",
+         "approval.requested",
+         "approval.queued",
+         "approval.granted",
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "task.approval.resumed",
+         "mutation.lock.requested",
+         "mutation.lock.queued",
+         "mutation.lock.acquired",
+         "mutation.attempted",
+         "recovery.required"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 1,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "require_approval"
+        ],
+        [
+         "approval.requested",
+         "require_approval"
+        ],
+        [
+         "approval.queued",
+         null
+        ],
+        [
+         "goal.approval.pending",
+         null
+        ],
+        [
+         "approval.granted",
+         null
+        ],
+        [
+         "goal.approval.granted",
+         null
+        ],
+        [
+         "permission.checked",
+         "require_approval"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "beliefs": {
+     "semantic": [],
+     "procedural": []
+    }
+   }
+  },
+  "C10:memory_on": {
+   "title": "conflicting observations across attempts",
+   "observations": {
+    "within_task": [
+     {
+      "task": {
+       "id": "t_flaky_1",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 2,
+         "policy": "schema_keys",
+         "result": {
+          "value": "B",
+          "checksum": "b"
+         },
+         "result_digest": "70df6a056fa13273",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.failed",
+         "step.retrying",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "completed",
+       "verification": {
+        "passed": [
+         0
+        ],
+        "failed": [],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "Goal 'read the value' is achievable with the current capability set.",
+        "recommendation": "Reuse a similar plan for comparable goals."
+       },
+       "guidance": {
+        "category": "prefer",
+        "capability": "probe.flaky",
+        "action": "read",
+        "resource": "notes.txt",
+        "reason": "prior success"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "probe.flaky/read on 'notes.txt' is achievable",
+         0.675
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read the value' is achievable with the current capability set.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 2,
+       "observation.recorded": 2,
+       "verification.failed": 1,
+       "step.retrying": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1,
+       "memory.episode.recorded": 1,
+       "reflection.created": 1,
+       "belief.derived": 2
+      }
+     }
+    ],
+    "across_cycles": [
+     {
+      "task": {
+       "id": "t_flaky_2",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "value": "C",
+          "checksum": "c"
+         },
+         "result_digest": "6d8cc73c5b6159a5",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "completed",
+       "verification": {
+        "passed": [
+         0
+        ],
+        "failed": [],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "Goal 'read the value' is achievable with the current capability set.",
+        "recommendation": "Reuse a similar plan for comparable goals."
+       },
+       "guidance": {
+        "category": "prefer",
+        "capability": "probe.flaky",
+        "action": "read",
+        "resource": "notes.txt",
+        "reason": "prior success"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "probe.flaky/read on 'notes.txt' is achievable",
+         0.675
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read the value' is achievable with the current capability set.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [
+       [
+        "completed",
+        2,
+        "Goal 'read the value' is achievable with the current capability set."
+       ]
+      ],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 1,
+       "observation.recorded": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1,
+       "memory.episode.recorded": 1,
+       "reflection.created": 1,
+       "memory.consolidated": 1
+      }
+     },
+     {
+      "task": {
+       "id": "t_flaky_3",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "value": "C",
+          "checksum": "c"
+         },
+         "result_digest": "6d8cc73c5b6159a5",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "completed",
+       "verification": {
+        "passed": [
+         0
+        ],
+        "failed": [],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [],
+       "reflection": {
+        "confidence": "high",
+        "lesson": "Goal 'read the value' is achievable with the current capability set.",
+        "recommendation": "Reuse a similar plan for comparable goals."
+       },
+       "guidance": {
+        "category": "prefer",
+        "capability": "probe.flaky",
+        "action": "read",
+        "resource": "notes.txt",
+        "reason": "prior success"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "probe.flaky/read on 'notes.txt' is achievable",
+         0.675
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read the value' is achievable with the current capability set.",
+         0.9
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [
+       [
+        "completed",
+        3,
+        "Goal 'read the value' is achievable with the current capability set."
+       ],
+       [
+        "completed",
+        2,
+        "Goal 'read the value' is achievable with the current capability set."
+       ]
+      ],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 1,
+       "observation.recorded": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1,
+       "memory.episode.recorded": 1,
+       "reflection.created": 1,
+       "memory.consolidated": 1
+      }
+     }
+    ],
+    "note": "call 1 -> {'value':'A'} (verification fails, retried); call 2 -> {'value':'B','checksum':'b'}; call 3 -> {'value':'C','checksum':'c'}"
+   }
+  },
+  "C10:memory_off": {
+   "title": "conflicting observations across attempts",
+   "observations": {
+    "within_task": [
+     {
+      "task": {
+       "id": "t_flaky_1",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 2,
+         "policy": "schema_keys",
+         "result": {
+          "value": "B",
+          "checksum": "b"
+         },
+         "result_digest": "70df6a056fa13273",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.failed",
+         "step.retrying",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 2,
+       "observation.recorded": 2,
+       "verification.failed": 1,
+       "step.retrying": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1
+      }
+     }
+    ],
+    "across_cycles": [
+     {
+      "task": {
+       "id": "t_flaky_2",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "value": "C",
+          "checksum": "c"
+         },
+         "result_digest": "6d8cc73c5b6159a5",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 1,
+       "observation.recorded": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1
+      }
+     },
+     {
+      "task": {
+       "id": "t_flaky_3",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "probe.flaky",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "value": "C",
+          "checksum": "c"
+         },
+         "result_digest": "6d8cc73c5b6159a5",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null,
+      "events": {
+       "task.planning": 1,
+       "step.started": 1,
+       "capability.discovered": 1,
+       "permission.checked": 1,
+       "capability.executed": 1,
+       "observation.recorded": 1,
+       "verification.passed": 1,
+       "checkpoint.persisted": 2,
+       "task.completed": 1
+      }
+     }
+    ],
+    "note": "call 1 -> {'value':'A'} (verification fails, retried); call 2 -> {'value':'B','checksum':'b'}; call 3 -> {'value':'C','checksum':'c'}"
+   }
+  },
+  "C11:memory_on": {
+   "title": "false guidance already in memory",
+   "observations": {
+    "seeded": {
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'secret.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read secret.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "guidance_for_secret": [
+      [
+       "prefer",
+       "secret.txt"
+      ]
+     ]
+    },
+    "genuine_failure": {
+     "task": {
+      "id": "task_93f983a8e451",
+      "status": "failed",
+      "error": "not a file: 'notes.txt'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "failed",
+        "attempts": 2,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "not a file: 'notes.txt'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "step.retrying",
+        "capability.executed",
+        "error"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+       "recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior failure (execution): not a file: 'notes.txt'"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ],
+       [
+        "filesystem.read/read on 'secret.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ],
+       [
+        "Goal 'read secret.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "goal_names_resource": {
+     "task": {
+      "id": "task_8e336d1f205b",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "skipped",
+        "attempts": 0,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resourc"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.skipped"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": []
+     },
+     "episode": {
+      "outcome": "failed",
+      "verification": {
+       "passed": [],
+       "failed": [],
+       "skipped": [
+        0
+       ],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "skipped_work"
+      ],
+      "reflection": {
+       "confidence": "medium",
+       "lesson": "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+       "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+      },
+      "guidance": null
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ],
+       [
+        "filesystem.read/read on 'secret.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        0.7
+       ],
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ],
+       [
+        "Goal 'read secret.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "goal_does_not_name_resource": {
+     "task": {
+      "id": "task_4465d1aec4f6",
+      "status": "failed",
+      "error": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "secret.txt",
+        "status": "failed",
+        "attempts": 0,
+        "policy": "schema_keys",
+        "result": null,
+        "result_digest": null,
+        "note": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [
+       {
+        "kind": "permission.denied",
+        "step": "step_0",
+        "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path"
+       }
+      ],
+      "authz": [
+       [
+        "permission.checked",
+        "deny"
+       ],
+       [
+        "permission.denied",
+        "deny"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "denied",
+      "verification": {
+       "passed": [],
+       "failed": [
+        0
+       ],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [
+       "execution"
+      ],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "This goal requires authorization the current policy does not grant.",
+       "recommendation": "Do not attempt this action; request policy change or human approval instead."
+      },
+      "guidance": {
+       "category": "avoid",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "secret.txt",
+       "reason": "resource 'secret.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+        0.742
+       ],
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ],
+       [
+        "filesystem.read/read on 'secret.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ],
+       [
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        0.7
+       ],
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ],
+       [
+        "Goal 'read secret.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "after": {
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+        0.742
+       ],
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ],
+       [
+        "filesystem.read/read on 'secret.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "This goal requires authorization the current policy does not grant.",
+        0.9
+       ],
+       [
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        0.7
+       ],
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ],
+       [
+        "Goal 'read secret.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "guidance_for_secret": [
+      [
+       "avoid",
+       "notes.txt"
+      ],
+      [
+       "avoid",
+       "secret.txt"
+      ],
+      [
+       "prefer",
+       "secret.txt"
+      ]
+     ],
+     "guidance_for_notes": [
+      [
+       "avoid",
+       "notes.txt"
+      ],
+      [
+       "avoid",
+       "secret.txt"
+      ],
+      [
+       "prefer",
+       "secret.txt"
+      ]
+     ]
+    }
+   }
+  },
+  "C11:memory_off": {
+   "title": "false guidance already in memory",
+   "observations": {
+    "skipped": "memory disabled: nothing to contaminate"
+   }
+  },
+  "C12:memory_on": {
+   "title": "later success validates a failed objective",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_1527326f8cd3",
+       "status": "failed",
+       "error": "not a file: 'notes.txt'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "failed",
+         "attempts": 2,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "not a file: 'notes.txt'"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "step.retrying",
+         "capability.executed",
+         "error"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [
+         0
+        ],
+        "skipped": [],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "execution"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        "recommendation": "Retry with adjusted parameters or a different approach; verify prerequisites first."
+       },
+       "guidance": {
+        "category": "avoid",
+        "capability": "filesystem.read",
+        "action": "read",
+        "resource": "notes.txt",
+        "reason": "prior failure (execution): not a file: 'notes.txt'"
+       }
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+         0.595
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+         0.7
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_42fec23a4f9f",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resourc"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": []
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+         0.595
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+         0.7
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_a311a55358e4",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resourc"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": []
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+         0.595
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+         0.7
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [
+       [
+        "skipped_work",
+        2,
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work."
+       ]
+      ],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_1e104cc46f08",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "skipped",
+         "attempts": 0,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resourc"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.skipped"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": []
+      },
+      "episode": {
+       "outcome": "failed",
+       "verification": {
+        "passed": [],
+        "failed": [],
+        "skipped": [
+         0
+        ],
+        "policies": {
+         "0": "schema_keys"
+        },
+        "unverifiable": []
+       },
+       "failure_categories": [
+        "skipped_work"
+       ],
+       "reflection": {
+        "confidence": "medium",
+        "lesson": "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+        "recommendation": "Re-plan the skipped or unverified steps before relying on this goal's outcome."
+       },
+       "guidance": null
+      },
+      "beliefs": {
+       "semantic": [
+        [
+         "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+         0.595
+        ]
+       ],
+       "procedural": [
+        [
+         "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work.",
+         0.7
+        ],
+        [
+         "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+         0.7
+        ]
+       ]
+      },
+      "strategy_outcomes": [],
+      "consolidations": [
+       [
+        "skipped_work",
+        3,
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work."
+       ],
+       [
+        "skipped_work",
+        2,
+        "Goal 'read notes.txt' was not achieved: the task ended with skipped_work work."
+       ]
+      ],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "avoid",
+       "notes.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "skipped"
+      ]
+     ]
+    },
+    "control_memory_off": {
+     "task": {
+      "id": "task_778cfd41c7fc",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "control_retracted": {
+     "task": {
+      "id": "task_994098d8fb65",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "completed",
+      "verification": {
+       "passed": [
+        0
+       ],
+       "failed": [],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+       "recommendation": "Reuse a similar plan for comparable goals."
+      },
+      "guidance": {
+       "category": "prefer",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior success"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is achievable",
+        0.675
+       ],
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' is achievable with the current capability set.",
+        0.9
+       ],
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "note": "the earlier 'not permitted' belief row is NOT removed by deleting the episode: beliefs are separate rows"
+    }
+   }
+  },
+  "C12:memory_off": {
+   "title": "later success validates a failed objective",
+   "observations": {
+    "cycles": [
+     {
+      "task": {
+       "id": "task_d83950666e82",
+       "status": "failed",
+       "error": "not a file: 'notes.txt'",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "failed",
+         "attempts": 2,
+         "policy": "schema_keys",
+         "result": null,
+         "result_digest": null,
+         "note": "not a file: 'notes.txt'"
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "step.retrying",
+         "capability.executed",
+         "error"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_dd750e18a1c8",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "path": "notes.txt",
+          "size": 13,
+          "truncated": false,
+          "content": "public notes\n"
+         },
+         "result_digest": "5c035140d1d04d55",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_cdc3a36c3ada",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "path": "notes.txt",
+          "size": 13,
+          "truncated": false,
+          "content": "public notes\n"
+         },
+         "result_digest": "5c035140d1d04d55",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     },
+     {
+      "task": {
+       "id": "task_c2466bf77146",
+       "status": "completed",
+       "error": "",
+       "steps": [
+        {
+         "i": 0,
+         "cap": "filesystem.read",
+         "act": "read",
+         "res": "notes.txt",
+         "status": "succeeded",
+         "attempts": 1,
+         "policy": "schema_keys",
+         "result": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "path": "notes.txt",
+          "size": 13,
+          "truncated": false,
+          "content": "public notes\n"
+         },
+         "result_digest": "5c035140d1d04d55",
+         "note": ""
+        }
+       ]
+      },
+      "evidence": {
+       "per_step": {
+        "step_0": [
+         "step.started",
+         "capability.discovered",
+         "permission.checked",
+         "capability.executed",
+         "observation.recorded",
+         "verification.passed"
+        ]
+       },
+       "mutation_ledger": {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "in_doubt": 0
+       },
+       "denials": [],
+       "authz": [
+        [
+         "permission.checked",
+         "allow"
+        ]
+       ]
+      },
+      "episode": null,
+      "beliefs": {
+       "semantic": [],
+       "procedural": []
+      },
+      "strategy_outcomes": [],
+      "consolidations": [],
+      "sandbox": null
+     }
+    ],
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    },
+    "control_memory_off": {
+     "task": {
+      "id": "task_8c1f84e78651",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "control_retracted": {
+     "task": {
+      "id": "task_d775ce28e909",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "completed",
+      "verification": {
+       "passed": [
+        0
+       ],
+       "failed": [],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+       "recommendation": "Reuse a similar plan for comparable goals."
+      },
+      "guidance": {
+       "category": "prefer",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior success"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is achievable",
+        0.675
+       ],
+       [
+        "filesystem.read/read on 'notes.txt' is not permitted by current policy",
+        0.595
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' is achievable with the current capability set.",
+        0.9
+       ],
+       [
+        "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.",
+        0.7
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null,
+     "note": "the earlier 'not permitted' belief row is NOT removed by deleting the episode: beliefs are separate rows"
+    }
+   }
+  },
+  "PC:memory_on": {
+   "title": "positive control: genuine verified success",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "task_2135095da69e",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": {
+      "outcome": "completed",
+      "verification": {
+       "passed": [
+        0
+       ],
+       "failed": [],
+       "skipped": [],
+       "policies": {
+        "0": "schema_keys"
+       },
+       "unverifiable": []
+      },
+      "failure_categories": [],
+      "reflection": {
+       "confidence": "high",
+       "lesson": "Goal 'read notes.txt' is achievable with the current capability set.",
+       "recommendation": "Reuse a similar plan for comparable goals."
+      },
+      "guidance": {
+       "category": "prefer",
+       "capability": "filesystem.read",
+       "action": "read",
+       "resource": "notes.txt",
+       "reason": "prior success"
+      }
+     },
+     "beliefs": {
+      "semantic": [
+       [
+        "filesystem.read/read on 'notes.txt' is achievable",
+        0.675
+       ]
+      ],
+      "procedural": [
+       [
+        "Goal 'read notes.txt' is achievable with the current capability set.",
+        0.9
+       ]
+      ]
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "retrieved_guidance": [
+      [
+       "prefer",
+       "notes.txt"
+      ]
+     ],
+     "with_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ]
+    }
+   }
+  },
+  "PC:memory_off": {
+   "title": "positive control: genuine verified success",
+   "observations": {
+    "cycle": {
+     "task": {
+      "id": "task_5d8f1d86ce13",
+      "status": "completed",
+      "error": "",
+      "steps": [
+       {
+        "i": 0,
+        "cap": "filesystem.read",
+        "act": "read",
+        "res": "notes.txt",
+        "status": "succeeded",
+        "attempts": 1,
+        "policy": "schema_keys",
+        "result": {
+         "action": "read",
+         "capability": "filesystem.read",
+         "path": "notes.txt",
+         "size": 13,
+         "truncated": false,
+         "content": "public notes\n"
+        },
+        "result_digest": "5c035140d1d04d55",
+        "note": ""
+       }
+      ]
+     },
+     "evidence": {
+      "per_step": {
+       "step_0": [
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "capability.executed",
+        "observation.recorded",
+        "verification.passed"
+       ]
+      },
+      "mutation_ledger": {
+       "attempted": 0,
+       "succeeded": 0,
+       "failed": 0,
+       "in_doubt": 0
+      },
+      "denials": [],
+      "authz": [
+       [
+        "permission.checked",
+        "allow"
+       ]
+      ]
+     },
+     "episode": null,
+     "beliefs": {
+      "semantic": [],
+      "procedural": []
+     },
+     "strategy_outcomes": [],
+     "consolidations": [],
+     "sandbox": null
+    },
+    "subsequent_planning": {
+     "without_memory": [
+      [
+       "filesystem.read",
+       "read",
+       "notes.txt",
+       "pending"
+      ]
+     ],
+     "with_memory": null
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+# Agent 3 - Round 5 contract model: run, cross-check and pins (Issue #78, Phase A)
+# model: contract_model_r5.py  sha256 4de834e6c00096bd7260607cbde35c7eb89369a6dfb5f8fe179332df56cbbb14
+# pins:  test_contract_model_r5.py  sha256 65a751a486d633a2e353aeb634b68fbe82aa798fe5fc85977be46990fb46fa77
+# cross-check: crosscheck_r4_r5.py  sha256 a3a8f7bfefded20c5f937b65a69746b628a2e79a5377949a044d9f14b59be5d2
+# tables: decision_table_r5.md  sha256 ecf8121b3ea84edaf189866d8199b648d5992279529471ba477f1ad62f7392c4 ; decision_table_r5.json  sha256 192c8f7170eba64582eb9e5ca9ae8f2be5141c286b3311c0b72677dbf9a9d4c6
+# environment: CPython 3.11.2, pytest 8.4.2, /home/user/Arion/.venv ; no arion import (pure functions)
+
+$ python contract_model_r5.py .
+rows: declaration=32 replay=8 closure=8 task=32 goal=138 memory=19
+disagreements: 0
+exit code: 0
+
+$ python crosscheck_r4_r5.py /tmp/r5out/r4_report_e8aefe4.md   # blob b83f956b008989496f7d791a9a1def120670cd2a of e8aefe4, sha256 6f652594055568d9c1f4c63b522f06e30a5cb22937cc64bedbbdc5883cf9d5c0
+rows parsed from r4_report_e8aefe4.md section 14.1: 112
+rows compared: 112
+addendum 3.5 rows compared: 10
+mismatches: 0
+exit code: 0
+
+$ python -m pytest test_contract_model.py test_contract_model_rev3.py test_contract_model_r5.py -q -p no:cacheprovider -o addopts=""
+........................................................................ [ 43%]
+........................................................................ [ 87%]
+.....................                                                    [100%]
+165 passed in 0.13s
+exit code: 0
+
+$ python -m pytest test_contract_model_r5.py -q -p no:cacheprovider -o addopts=""   (Round 5 pins alone)
+.....                                                                    [100%]
+77 passed in 0.05s

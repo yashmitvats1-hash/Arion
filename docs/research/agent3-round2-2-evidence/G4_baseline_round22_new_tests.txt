@@ -1,0 +1,31 @@
+# G4 - the new Round 2.2 tests run against the UNMODIFIED baseline 0967bcd
+# command: pytest tests/test_round2_strategy_outcome_achievement.py tests/test_round2_retrieval_provenance.py
+FFFFFFFF..FFF.F.                                                         [100%]
+=================================== FAILURES ===================================
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:116: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:127: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:138: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:183: AssertionError: assert 'succeeded' == 'failed'
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:198: AssertionError: assert ['succeeded'] == ['failed']
+/tmp/arion_baseline/tests/test_round2_strategy_outcome_achievement.py:215: AssertionError: assert 'complete' != 'complete'
+/tmp/arion_baseline/tests/test_round2_retrieval_provenance.py:102: assert 'is achievable' not in "goal 'deplo...ability set."
+=========================== short test summary info ============================
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[skipped-skipped]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[failed-failed]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[denied-failed]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[unverifiable-succeeded]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[in_doubt-succeeded]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_without_achievement_records_failed[not_run-pending]
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_with_no_task_at_all_records_failed
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_completed_goal_with_no_required_work_records_failed
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_repair_cannot_manufacture_a_success
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_unachieved_completion_never_feeds_the_success_preference
+FAILED tests/test_round2_strategy_outcome_achievement.py::test_goal_loop_never_completes_on_a_non_succeeded_required_outcome
+FAILED tests/test_round2_retrieval_provenance.py::test_unpaired_reflection_of_a_false_success_never_claims_achievable
+12 failed, 4 passed in 0.77s
+exit=1

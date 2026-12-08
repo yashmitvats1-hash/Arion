@@ -1,0 +1,72 @@
+# Agent 3 Round 6 probe on pin 5c505a413de867d485a53ad8d66da5bd097cb9c2 (root tree 5410763bd0b46dab426bc28cceed0862cefd1d25, arion/ ad5e617d0d3b5fc1e2b21d57a96d52a850f80709)
+# export /tmp/r6pin (git archive 5c505a4); python 3.11.2; sha256 round6_probe.py 3decb05691f83e9d08311a67ad7c90bac17b4b600a6233ca3561d410f1c2c610
+# command: /tmp/r6venv/bin/python round6_probe.py /tmp/r6pin
+Agent 3 Round 6 probe
+tree under test                                                                /tmp/r6pin
+arion.__file__                                                                 /tmp/r6pin/arion/__init__.py
+python                                                                         3.11.2
+
+S  can the pin represent a completed effect?
+--------------------------------------------
+PlanStep fields                                                                ['index', 'intent', 'capability', 'action', 'scope', 'params', 'verification', 'status', 'attempts', 'max_attempts', 'result', 'error', 'depends_on', 'guidance', 'skipped_reason', 'optional', 'verification_absent', 'required', 'outcome']
+PlanStep fields matching a receipt/effect/occurrence token                     []
+Task fields                                                                    ['id', 'goal_id', 'description', 'status', 'steps', 'current_step', 'error', 'plan_version', 'revision', 'approvals', 'lock_wait', 'created_at', 'updated_at', 'completed_at']
+Task fields matching a receipt/effect/occurrence token                         []
+token occurrences in arion/**/*.py                                             {'receipt': 0, 'effect_id': 0, 'preserved_from': 0, 'already_completed': 0, 'completed_effect': 0, 'effect_digest': 0, 'occurrence': 0, 'preserv': 56}
+storage tables                                                                 ['approval_requests', 'audit_events', 'checkpoints', 'goals', 'mutation_intents', 'mutation_lock_waiters', 'mutation_locks', 'mutation_recoveries', 'scheduler_config', 'scheduler_events', 'scheduler_goal_ceilings', 'scheduler_goal_reservations', 'scheduler_goal_state', 'scheduler_goal_weights', 'scheduler_instances', 'scheduler_work', 'tasks', 'webhook_deliveries', 'webhook_secret_versions', 'webhook_sequence', 'webhook_subscriptions']
+table count                                                                    21
+tables matching a receipt/effect token                                         []
+ArionEngine.create_task signature                                              (self, goal: 'Goal', plan_version: 'int | None' = None) -> 'Task'
+create_task mentions a parent/lineage parameter                                False
+engine source mentions 'preserv'                                               14
+
+D  shipped declarations and the two predicates
+----------------------------------------------
+spec filesystem.append.append                                                  side_effects=mutating idempotent=False retry_safe=False replay_declared=False declared=True/True/True
+spec filesystem.read.read                                                      side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+spec filesystem.read.list                                                      side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+spec filesystem.search.search                                                  side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+spec filesystem.write.write                                                    side_effects=mutating idempotent=False retry_safe=False replay_declared=False declared=True/True/True
+spec git.log.log                                                               side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+spec git.log.branches                                                          side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+spec http.get.get                                                              side_effects=read_only idempotent=True retry_safe=True replay_declared=True declared=True/True/True
+shipped action count                                                           8
+shipped mutating actions                                                       [('filesystem.append', 'append'), ('filesystem.write', 'write')]
+shipped mutating actions declared repeatable                                   []
+ActionSpec.to_dict() keys                                                      ['default_verification', 'description', 'idempotent', 'name', 'param_schema', 'params', 'required_scope', 'resource_kind', 'resource_param', 'resources', 'retry_safe', 'reversible', 'risk', 'security_relevant_params', 'side_effects', 'trusted_verification']
+to_dict() exposes *_declared                                                   False
+engine.py bare `spec.retry_safe` reads (lines)                                 [1814, 5782, 5899, 5912, 5927, 5964, 5978, 6005, 6034]
+engine.py declaration-aware reads (lines)                                      [3462, 3498, 3527]
+
+U  unknown-outcome handling
+---------------------------
+_settle_interrupted_mutations exists                                           True
+its docstring: retry_safe governs a REPORTED failure                           True
+_recover_interrupted_steps docstring names replay_declared                     True
+_recover_interrupted_steps: absence of an attempt record proves never invoked  True
+acknowledge_recovery signature                                                 (self, recovery_id: 'str', actor: 'str' = 'operator') -> 'MutationRecovery'
+acknowledge_recovery: acknowledgement is NOT authorization                     True
+recovery statuses                                                              ['required', 'acknowledged']
+
+P  preservation behaviour (engine runs on a temporary sandbox)
+--------------------------------------------------------------
+P1 cycle-1 goal status                                                         active
+P1 cycle-2 goal status                                                         completed
+P1 task count                                                                  2
+P1 marker lines after cycle 1                                                  ['marker-A']
+P1 marker lines after cycle 2                                                  ['marker-A', 'marker-A']
+P1 verified effect replayed                                                    True
+P1 task row                                                                    {'task': 'task_cb7d6d1', 'status': 'failed', 'steps': [(0, 'succeeded', 'succeeded'), (1, 'failed', 'failed')]}
+P1 task row                                                                    {'task': 'task_20dd406', 'status': 'completed', 'steps': [(0, 'succeeded', 'succeeded'), (1, 'succeeded', 'succeeded')]}
+P2 control goal status                                                         completed
+P2 control task count                                                          1
+P2 control marker lines                                                        ['marker-A']
+P2 task row                                                                    {'task': 'task_2a4be39', 'status': 'completed', 'steps': [(0, 'succeeded', 'succeeded'), (1, 'succeeded', 'succeeded')]}
+P3 cycle-2 goal status                                                         completed
+P3 lines after cycle 1                                                         ['marker-A']
+P3 lines after cycle 2                                                         ['marker-A', 'marker-A', 'marker-B']
+P3 expected under the Round 6 rule                                             ['marker-A', 'marker-B']
+P3 task count                                                                  2
+
+probe complete
+# exit code: 0

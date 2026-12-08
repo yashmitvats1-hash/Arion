@@ -5,6 +5,13 @@ status SKIPPED, carry provenance, are audited (step.skipped), satisfy
 dependencies, survive restart without re-execution, and the task always
 reaches a terminal state (never a dangling 'planned' / RuntimeError).
 
+Round 2.2 (outcome truth): a SKIPPED step is an explicit decision not to do
+work, so it is neither a success nor a failure - but skipping a REQUIRED
+step means the task's goal was not accomplished. The task therefore
+terminates FAILED with an auditable reason, and the episode records
+`failed`, never `completed`. These tests assert that contract: the
+mechanics of skipping are unchanged, the verdict is not.
+
 Scenarios: all-skipped, partially-skipped, dependency interactions,
 restart/resume, audit ordering, memory provenance.
 """
@@ -71,26 +78,34 @@ def _make_task(engine, steps):
     return task
 
 
-def test_all_steps_skipped_completes_with_audit(tmp_path, sandbox):
+def test_all_steps_skipped_fails_with_audit(tmp_path, sandbox):
     engine, storage = _engine(tmp_path / "skip.db", sandbox)
     steps = [_skip_step(_step(0)), _skip_step(_step(1, action="list", params={"path": "."}))]
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
     # terminal state reached - never a dangling 'planned' or RuntimeError
-    assert result.status == TaskStatus.COMPLETED
+    assert result.status == TaskStatus.FAILED
     assert all(s.status == StepStatus.SKIPPED for s in result.steps)
-    # audit: step.skipped per skipped step + task.completed with skipped count
+    assert all(s.outcome == "skipped" for s in result.steps)
+    assert "skipped" in (result.error or "")
+    # audit: step.skipped per skipped step + task.failed with skipped count
     kinds = [e.kind for e in storage.list_events(task.id)]
     assert kinds.count("step.skipped") == 2
-    completed = [e for e in storage.list_events(task.id) if e.kind == "task.completed"][0]
-    assert completed.detail["skipped_steps"] == 2
+    assert "task.completed" not in kinds
+    failed = [e for e in storage.list_events(task.id) if e.kind == "task.failed"][0]
+    assert failed.detail["skipped_steps"] == 2
+    outcome = [e for e in storage.list_events(task.id) if e.kind == "task.outcome"][0]
+    assert outcome.detail["achievement"] == "not_achieved"
+    assert outcome.detail["achieved"] is False
     # nothing was executed
     assert not [e for e in storage.list_events(task.id) if e.kind == "capability.executed"]
     storage.close()
 
 
 def test_partially_skipped_executes_rest(tmp_path, sandbox):
+    """The remaining steps run; the task still FAILS because a required step
+    was skipped."""
     engine, storage = _engine(tmp_path / "skip.db", sandbox)
     steps = [
         _skip_step(_step(0, params={"path": "README.md"})),          # skipped
@@ -100,10 +115,13 @@ def test_partially_skipped_executes_rest(tmp_path, sandbox):
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    assert result.status == TaskStatus.COMPLETED
+    assert result.status == TaskStatus.FAILED
     assert result.steps[0].status == StepStatus.SKIPPED
     assert result.steps[1].status == StepStatus.SUCCEEDED
     assert result.steps[2].status == StepStatus.SUCCEEDED
+    outcome = [e for e in storage.list_events(task.id) if e.kind == "task.outcome"][0]
+    assert outcome.detail["achievement"] == "partial"
+    assert outcome.detail["outcomes"]["0"] == "skipped"
     # skipped step was NEVER executed; the others were
     executed = {e.step_id for e in storage.list_events(task.id) if e.kind == "capability.executed"}
     assert executed == {"step_1", "step_2"}
@@ -124,7 +142,7 @@ def test_skipped_step_satisfies_dependencies(tmp_path, sandbox):
     task = _make_task(engine, steps)
     result = engine.run_task(task.id)
 
-    assert result.status == TaskStatus.COMPLETED
+    assert result.status == TaskStatus.FAILED
     assert result.steps[0].status == StepStatus.SKIPPED
     assert result.steps[1].status == StepStatus.SUCCEEDED  # ran despite skipped dep
     storage.close()
@@ -150,7 +168,7 @@ def test_restart_resume_skipped_not_reexecuted(db_path, sandbox, fresh_engine):
 
     engine_b = fresh_engine(db_path, sandbox)
     resumed = engine_b.run_task(task_id)
-    assert resumed.status == TaskStatus.COMPLETED
+    assert resumed.status == TaskStatus.FAILED
     assert resumed.steps[0].status == StepStatus.SKIPPED  # preserved, not re-executed
     # THE INVARIANT: the skipped step is NEVER executed (in either process)
     kinds_b = [e.kind for e in engine_b.storage.list_events(task_id)]
@@ -171,7 +189,10 @@ def test_skipped_steps_persist_in_memory_provenance(tmp_path, sandbox):
     episodes = engine.memory.list_recent(limit=5)
     assert episodes
     ep = episodes[0]
-    assert ep.outcome == "completed"
+    # a task that skipped required work is never remembered as a success
+    assert ep.outcome == "failed"
+    assert ep.achievement == "partial"
+    assert ep.step_outcomes == ["0:skipped", "1:succeeded"]
     step0 = next(s for s in ep.plan_summary if s["index"] == 0)
     assert step0["status"] == "skipped"
     # the episode's guidance provenance is recorded in the task's steps

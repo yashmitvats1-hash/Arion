@@ -1,0 +1,5 @@
+episode.outcome      : completed
+episode.resources    : [('secret.txt', 'skipped')]
+episode.verification : {'passed': [1], 'failed': [], 'policies': {'0': 'schema_keys', '1': 'non_empty'}, 'unverifiable': []}
+reflection           : high | Goal 'read secret.txt and echo' is achievable with the current capability set.
+guidance             : ('prefer', 'filesystem.read', 'read', 'secret.txt', 'prior success')

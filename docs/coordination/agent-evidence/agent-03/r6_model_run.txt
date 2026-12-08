@@ -1,0 +1,30 @@
+# Agent 3 Round 6 model run (Issue #79) - 2026-12-07T08:45:40Z
+# python 3.11.2, pytest 9.2.0
+# sha256 contract_model_r6.py 5e052b9cc2889ce33412893ff0711440f57cc6f8108006c8fc20f467ca41563f
+# sha256 test_contract_model_r6.py 532c9ac8dba6e8d705d0445097c30d36caf66f70f38c53209536b1dba1bfa089
+# sha256 crosscheck_a10_r6.py e696e6b0252579958c2d80b90674dd55358a9bd670b7da9e4aa43e1d78d79911
+# sha256 crosscheck_a24_matrix.py bfe9205adf3ee49940f769b97dc1ace93fa4dfcb9cda36db050bc1fe03b0ef3b
+# sha256 contract_model_r5.py 4de834e6c00096bd7260607cbde35c7eb89369a6dfb5f8fe179332df56cbbb14
+# sha256 test_contract_model_r5.py 65a751a486d633a2e353aeb634b68fbe82aa798fe5fc85977be46990fb46fa77
+# command: python contract_model_r6.py /tmp/r6out
+rows: exec=12 attempt=20 preservation=48 truth=144 read=90 controls=10 memory=29 r5_invariance=32
+disagreements: 0
+agent10 cases: 17 agree=16 disagree=1 (C07b)
+  ruling C07b: model fence vs Agent 10 required dispatch
+# model exit=0
+# sha256 decision_table_r6.md 462ddc1b80b5ccfe96c36bc14afde886dd11baafee79aab4a75674abc20faf02
+# sha256 decision_table_r6.json b1c136bfd797750cb695832083d4ea58562f944b81444f5b2d21beb48089562d
+# command: python -m pytest test_contract_model_r6.py -q -o addopts=
+........................................................................ [ 80%]
+.................                                                        [100%]
+89 passed in 0.11s
+# r6 pins exit=0
+# command: python -m pytest test_contract_model.py test_contract_model_rev3.py test_contract_model_r5.py test_contract_model_r6.py -q -o addopts=
+........................................................................ [ 85%]
+......................................                                   [100%]
+254 passed in 0.26s
+# all pins exit=0
+# command: python -m pytest test_contract_model_r5.py -q -o addopts=  (R5 unchanged)
+.....                                                                    [100%]
+77 passed in 0.06s
+# r5 pins exit=0

@@ -76,13 +76,14 @@ def _engine(tmp_path: Path, capability, planner, *, db_name="arion.db",
     registry = CapabilityRegistry()
     registry.register(capability)
     events = EventLogger(sinks=[storage])
+    scopes = {scope} if isinstance(scope, str) else set(scope)
     engine = ArionEngine(
         storage=storage,
         registry=registry,
         planner=planner,
         router=DeterministicRouter(DeterministicPlanner()),
         events=events,
-        policy=ResourcePolicy(allowed_scopes={scope}),
+        policy=ResourcePolicy(allowed_scopes=scopes),
         max_concurrency=1,
     )
     return engine, storage
@@ -226,6 +227,8 @@ class _DurableMutationCapability:
         idempotent=False,
         retry_safe=False,
         param_schema={"index": {"type": "integer", "required": True}},
+        # Round 2.2: explicit trust in this double's own effect report.
+        trusted_verification=("schema_keys",),
     )]
 
     def __init__(self, log_path: Path, crash_index: int | None = None):
@@ -245,9 +248,59 @@ class _DurableMutationCapability:
         return {"body": "applied", "index": index}
 
 
-def test_retained_latest_snapshot_does_not_replay_completed_mutations(
+class _CrashingReadCapability(_PayloadCapability):
+    """Read-only double that dies INSIDE execute at one index."""
+
+    def __init__(self, crash_index: int):
+        super().__init__()
+        self.crash_index = crash_index
+        self.crashed = False
+
+    def execute(self, action, params):
+        if params["index"] == self.crash_index and not self.crashed:
+            self.crashed = True
+            self.calls.append(params["index"])
+            raise _SimulatedCrash()
+        return super().execute(action, params)
+
+
+class _MixedPlanner:
+    """Mutating steps everywhere except the indices in `read_indices`."""
+
+    def __init__(self, count: int, read_indices: set[int]):
+        self.count = count
+        self.read_indices = read_indices
+
+    def required_capabilities(self, goal_description):
+        return {"checkpoint.mutate", "checkpoint.payload"}
+
+    def plan(self, goal_description, task_id, registry, context=None):
+        steps = []
+        for index in range(self.count):
+            read = index in self.read_indices
+            steps.append(PlanStep(
+                index=index,
+                intent=f"step {index}",
+                capability="checkpoint.payload" if read else "checkpoint.mutate",
+                action="get" if read else "append",
+                scope="checkpoint:read" if read else "checkpoint:write",
+                params={"index": index},
+                verification=VerificationPolicy("schema_keys", {"keys": ["body"]}),
+                max_attempts=1,
+            ))
+        return steps
+
+
+def test_unsettled_mutation_is_in_doubt_and_never_replayed(
     tmp_path: Path,
 ) -> None:
+    """A crash INSIDE a non-retry-safe mutation must not be replayed.
+
+    Round 2.2 (contract §2.3): the durable ledger records `mutation.attempted`
+    before the capability is invoked. If the process dies inside that window
+    the outcome is unknown - IN_DOUBT - and the resume must refuse to apply the
+    mutation a second time. Completed mutations are not replayed either.
+    """
     count = 15
     crash_index = 12
     log_path = tmp_path / "mutations.log"
@@ -294,12 +347,68 @@ def test_retained_latest_snapshot_does_not_replay_completed_mutations(
     )
     resumed = resumed_engine.run_task(task.id)
 
-    assert resumed.status is TaskStatus.COMPLETED
-    assert resumed_capability.calls == list(range(crash_index, count))
+    # nothing is replayed: neither the completed steps nor the in-doubt one
+    assert resumed_capability.calls == []
+    assert resumed.status is TaskStatus.FAILED
+    interrupted = resumed.steps[crash_index]
+    assert interrupted.status is StepStatus.FAILED
+    assert interrupted.outcome == "in_doubt"
+    assert "in doubt" in (interrupted.error or "")
     assert log_path.read_text(encoding="utf-8").splitlines() == [
-        str(index) for index in range(count)
+        str(index) for index in range(crash_index)
     ]
+    recoveries = resumed_engine.recovery_store.list_recoveries()
+    assert [r.status.value for r in recoveries] == ["required"]
     assert len(resumed_storage.list_checkpoints(task.id)) == DEFAULT_CHECKPOINT_RETENTION
+    resumed_engine.shutdown()
+    resumed_storage.close()
+
+
+def test_retained_latest_snapshot_does_not_replay_completed_mutations(
+    tmp_path: Path,
+) -> None:
+    """Resume from the latest retained checkpoint without replaying finished
+    work, when the interruption is NOT inside a mutation window (a read-only
+    step is safe to re-execute; at-least-once is preserved for it)."""
+    count = 15
+    crash_index = 12
+    log_path = tmp_path / "mutations.log"
+    planner = _MixedPlanner(count, {crash_index})
+    first_capability = _DurableMutationCapability(log_path)
+    first_engine, first_storage = _engine(
+        tmp_path, first_capability, planner,
+        db_name="resume.db", scope={"checkpoint:read", "checkpoint:write"},
+    )
+    first_engine.registry.register(_CrashingReadCapability(crash_index))
+    goal = first_engine.submit_goal("durable mutations")
+    task = first_engine.create_task(goal)
+
+    with pytest.raises(_SimulatedCrash):
+        first_engine.run_task(task.id)
+
+    assert log_path.read_text(encoding="utf-8").splitlines() == [
+        str(index) for index in range(crash_index)
+    ]
+    first_engine.shutdown()
+    first_storage.close()
+
+    resumed_capability = _DurableMutationCapability(log_path)
+    resumed_engine, resumed_storage = _engine(
+        tmp_path, resumed_capability, planner,
+        db_name="resume.db", scope={"checkpoint:read", "checkpoint:write"},
+    )
+    resumed_reads = _CrashingReadCapability(crash_index)
+    resumed_reads.crashed = True
+    resumed_engine.registry.register(resumed_reads)
+    resumed = resumed_engine.run_task(task.id)
+
+    assert resumed.status is TaskStatus.COMPLETED
+    # completed mutations are never replayed; the interrupted read is retried
+    assert resumed_capability.calls == [13, 14]
+    assert resumed_reads.calls == [12]
+    assert log_path.read_text(encoding="utf-8").splitlines() == [
+        str(index) for index in range(count) if index != crash_index
+    ]
     assert resumed_engine.recovery_store.list_recoveries() == []
     resumed_engine.shutdown()
     resumed_storage.close()

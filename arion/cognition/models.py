@@ -24,8 +24,17 @@ from arion.state.models import new_id, utcnow
 
 BELIEF_CATEGORIES = ("semantic", "procedural", "preference", "environment")
 BELIEF_SOURCES = ("deterministic", "model")
-PROVENANCE_KEYS = frozenset({"episode_ids", "reflection_ids", "guidance_ids",
-                             "consolidation_ids"})
+# Round 2.2 outcome truth: a belief records not only WHERE it came from but
+# what that evidence actually showed - the episode outcome labels, the
+# task-level achievement verdicts, the verification status, the source
+# episodes that carried a genuine authorization denial, and (for a corrected
+# belief) which belief it supersedes and why. Every value stays a list of
+# non-empty strings.
+PROVENANCE_KEYS = frozenset({
+    "episode_ids", "reflection_ids", "guidance_ids", "consolidation_ids",
+    "outcomes", "achievements", "verification_status",
+    "denial_episode_ids", "superseded_belief_ids", "correction_reasons",
+})
 STATEMENT_MAX = 600
 
 

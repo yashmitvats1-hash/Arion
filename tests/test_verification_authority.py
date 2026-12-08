@@ -127,8 +127,12 @@ def test_custom_mutating_capability_with_explicit_known_policy_still_runs():
 
 
 def test_known_policies_match_what_verify_implements():
+    # Round 2.2 added `http_status_ok` (an explicit, outcome-aware policy the
+    # engine evaluates in `_verify`); the registry constant and `_verify` must
+    # stay in step.
     assert KNOWN_VERIFICATION_POLICIES == frozenset(
-        {"non_empty", "schema_keys", "write_verified", "append_verified"}
+        {"non_empty", "schema_keys", "write_verified", "append_verified",
+         "http_status_ok"}
     )
 
 

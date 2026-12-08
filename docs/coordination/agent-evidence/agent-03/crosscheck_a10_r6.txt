@@ -1,0 +1,30 @@
+# Cross-check: Agent 10 round-6 challenge timelines vs the Round 6 model (Agent 3, Issue #79)
+# Agent 10 replay_challenge.py blob 94c6e800eb3adaa22097e1c8b855773095c3f898 (origin/arena/b976ac2b-arion@10a41aaf34ff159bcd7559c2f808f9d2888a45dc)
+# sha256 crosscheck_a10_r6.py e696e6b0252579958c2d80b90674dd55358a9bd670b7da9e4aa43e1d78d79911; sha256 agent-10 module 7034df064b3911e534c149cbf5248f3f436a542015d37031bdf480abbf75a35c
+# command: python crosscheck_a10_r6.py /tmp/r6/a10_replay_challenge.py
+C01   a10_required=dispatch             r6=dispatch             AGREE  the plan legitimately appends the same line twice
+C02   a10_required=dispatch             r6=dispatch             AGREE  same file, different content
+C03   a10_required=dispatch             r6=dispatch             AGREE  a second goal appends the same line
+C04   a10_required=preserve             r6=preserve             AGREE  the replan reorders the plan
+C05   a10_required=preserve             r6=preserve             AGREE  the replan renames the step
+C06   a10_required=preserve             r6=preserve             AGREE  the Agent 25 shape: verified append, later step fails, restart, replan
+C07   a10_required=fence                r6=fence                AGREE  the earlier attempt may or may not have applied
+C07b  a10_required=dispatch             r6=fence                DIFFER  the same in-doubt attempt, declared idempotent and retry-safe
+C08   a10_required=fence                r6=fence                AGREE  crash after the effect, before any receipt was written
+C09   a10_required=preserve             r6=preserve             AGREE  the same params recorded with a different key order
+C10   a10_required=preserve             r6=preserve             AGREE  the approval binding changed but the effect identity did not
+C11   a10_required=dispatch             r6=dispatch             AGREE  two sandboxes with the same relative path
+C12   a10_required=fence                r6=fence                AGREE  a verified attempt 1, then attempt 2 in doubt
+C13   a10_required=achieved             r6=achieved             AGREE  a preserved step and a freshly dispatched success in one task
+C14   a10_required=preserve             r6=preserve             AGREE  the effect is declared idempotent and retry-safe, and already verified
+C15   a10_required=verify_postcondition r6=verify_postcondition AGREE  the replan silently drops a step whose effect already exists
+C16   a10_required=complete             r6=complete             AGREE  the literal predicate reading: a verified non-idempotent effect, re-dispatch forbidden, nothing preserved
+
+timelines=17 agree=16 differ=1
+documented ruling C07b: a mutating action is never re-dispatched after an unknown outcome, however idempotent and retry-safe it declares itself to be. The pin's own test states the rule: tests/test_mutation_crash_integrity.py::test_retry_safe_mutation_is_not_replayed_after_crash (R3-G06 / R22-C08): 'A mutation is not effect-free - however retry-safe and idempotent it is - so an interrupted retry-safe mutation is fenced in doubt: never replayed, never reported as success, and only an explicit acknowledgement lets a fresh, freshly authorized task apply it.' The module docstring line 16 ('retry-safe mutations still replay after a crash') is stale against that test. Effect-free declared actions are re-dispatched (tests/test_round3_release_gates.py::test_c08_interrupted_retry_safe_step_is_re_executed_and_verified)
+# exit code: 0
+# Agent 10's own pins on the same blob (attestation of the artifact cross-checked, not an Agent 3 result):
+# command: python -m pytest test_agent10_replay_challenge.py -q -o addopts=  (cwd /tmp/r6)
+..............................                                           [100%]
+30 passed in 0.02s
+# exit code: 0

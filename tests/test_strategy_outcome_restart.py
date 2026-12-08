@@ -50,6 +50,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved, seed_achieved_task
 
 T0 = "2026-01-01T00:00:00+00:00"
 FS = "filesystem:path"
@@ -202,7 +203,7 @@ def test_outcomes_survive_store_reopen_deterministic(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     created = [r["created_at"] for r in gm.strategy_outcomes(gid)]
     storage.close()
     cognitive.close()
@@ -224,7 +225,7 @@ def test_outcomes_survive_fresh_goal_manager(tmp_path):
     gm, storage, cognitive = _gm(db)
     gid = gm.create_goal("inspect").id
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -250,6 +251,8 @@ def test_repair_reconstructs_missing_transition_outcome(tmp_path):
         plans=[(1, "direct", "initial_plan"),
                (2, "capability_verified", "replan_world_changed")])
     gm, storage, _ = _gm(db)
+    # Round 2.2: the repaired row may say `succeeded` only with achieved work
+    seed_achieved_task(storage, "g-done", 2)
     written = gm.repair_strategy_outcomes()
     assert written == 2                      # exactly one per missing version
     rows = {r["plan_version"]: r for r in gm.strategy_outcomes("g-done")}
@@ -314,6 +317,7 @@ def test_repair_skips_unknown_strategy_fail_closed(tmp_path):
         plans=[(1, "evil_strategy", "initial_plan"),
                (2, "direct", "replan_x")])
     gm, storage, _ = _gm(db)
+    seed_achieved_task(storage, "g-evil", 2)   # achieved work for the latest version
     assert gm.repair_strategy_outcomes() == 1  # only the valid strategy row
     rows = gm.strategy_outcomes("g-evil")
     assert len(rows) == 1 and rows[0]["plan_version"] == 2
@@ -387,6 +391,7 @@ def test_existing_rows_never_overwritten_by_repair(tmp_path):
     conn.commit()
     conn.close()
     gm, storage, _ = _gm(db)
+    seed_achieved_task(storage, "g-keep", 2)
     assert gm.repair_strategy_outcomes() == 1      # only v2 backfilled
     rows = {r["plan_version"]: r for r in gm.strategy_outcomes("g-keep")}
     assert rows[1]["outcome"] == "failed"          # existing row preserved
@@ -417,7 +422,7 @@ def test_prune_goal_plans_removes_coupled_outcomes(tmp_path):
                            reason="replan_task_failed")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     assert len(gm.strategy_outcomes(gid)) == 3
     storage.close()
     cognitive.close()
@@ -440,7 +445,7 @@ def test_prune_goal_plans_dry_run_outcome_byte_identical(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
     before = _dump(db, ("goal_plans", "strategy_outcomes"))
@@ -459,7 +464,7 @@ def test_prune_coupled_outcomes_idempotent_and_restart_consistent(tmp_path):
     gm.record_plan_version(gid, "direct", [{"index": 0}], reason="initial_plan")
     gm.record_plan_version(gid, "capability_verified", [{"index": 0}],
                            reason="replan_world_changed")
-    gm.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm, gid, reason="all_work_complete")
     storage.close()
     cognitive.close()
 
@@ -583,7 +588,7 @@ def test_forged_outcome_rows_cannot_manufacture_goal_success(tmp_path):
     gm2, storage2, _ = _gm(db)
     assert gm2.get_goal(gid).status_value == GoalStatus.ACTIVE.value
     # the goal can only become completed through the authoritative transition
-    gm2.complete_goal(gid, reason="all_work_complete")
+    complete_goal_achieved(gm2, gid, reason="all_work_complete")
     assert gm2.get_goal(gid).status_value == GoalStatus.COMPLETED.value
     storage2.close()
 

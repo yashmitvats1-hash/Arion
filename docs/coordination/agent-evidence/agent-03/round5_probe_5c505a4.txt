@@ -1,0 +1,153 @@
+# Agent 3 - Round 5 probe of the frozen validation SHA (Issue #78, Phase A)
+# subject: candidate/reliability-2026-12-05 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2   (git ls-remote, 2026-12-06)
+# root tree 5410763bd0b46dab426bc28cceed0862cefd1d25 | arion/ ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 | tests/ bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+# blobs: state/models.py 5110bc5d95757af752ce027821e19a72cd72c243 | state/outcomes.py a2bf98a25a4c8791cd4bbe646ea9028df166b6ec | memory/lifecycle.py c17c9fdadb9949f0f52df1ce758c48cc419f5f49 | memory/promotion.py d39afbfdc8df088b80c92a680063f0c9025f242d | orchestration/engine.py cf14d09775b2ce7f26672a5e7f3f35495e54a9bc | capabilities/registry.py fcd022940e8697a2b1a6074c3729dd0e5b889f09 | cognition/deriver.py ffec03f4c130b09fdd710f8b5d296f05e4c42012 | cognition/state.py b4191360aedc55e43129d7ab4ada4904e20fbed8 | cognition/store.py 14a5431e415680b45e2752038e7c331240b6f848 | cognition/strategy.py f46a6269c4513d0efaee133b0c1286183d51d361 | memory/retrieval.py 6d7dff1e2bdf831888085144ad40fd1da697451d | memory/store.py c1e93a0502573e1ef5ad9cf7640511f5cb4581a3 | state/approvals.py c4bfe1d8c66313e218a1d4f5d75ae2d9523f9853 | cognition/goals.py 90024da301e5a0365cafcce4db068cc791ec3bc3 | bootstrap.py 5ca749c002a738775a0912ac7cd4ce2201d5dc5c
+# tree under test: git archive 5c505a413de867d485a53ad8d66da5bd097cb9c2 | tar -x -C /tmp/r5pin   (scratch; the repository was not modified)
+# probe: docs/coordination/agent-evidence/agent-03/round5_probe.py  sha256 c2ae250ffb6f3e4ad09b2467385c16459a9479350da14a327a58711e6592dadb
+# command: /tmp/r5venv/bin/python round5_probe.py /tmp/r5pin      (r5venv: CPython 3.11.2, pytest 9.2.0, editable install of /tmp/r5pin)
+# exit code: 0
+
+Agent 3 Round 5 probe
+tree under test                                                            /tmp/r5pin
+arion.__file__                                                             /tmp/r5pin/arion/__init__.py
+python                                                                     3.11.2
+
+N  required/optional declaration normalization (pure functions)
+---------------------------------------------------------------
+N01 absent (legacy) stored (required, optional)                            ('True', 'False')
+N01 absent (legacy) step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N01 absent (legacy) from_dict(raw row)                                     accepted -> step_is_required=True stored=(True, False)
+N01 absent (legacy) to_dict persists                                       {} (neither key)
+N02 required=True stored (required, optional)                              ('True', 'False')
+N02 required=True step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N02 required=True from_dict(raw row)                                       accepted -> step_is_required=True stored=(True, False)
+N02 required=True to_dict persists                                         {} (neither key)
+N03 required=False stored (required, optional)                             ('False', 'False')
+N03 required=False step_is_required / engine task_required_steps / episode lists False / True / required=[0, 1] optional=[]
+N03 required=False from_dict(raw row)                                      accepted -> step_is_required=False stored=(False, False)
+N03 required=False to_dict persists                                        {'required': False}
+N04 optional=True stored (required, optional)                              ('True', 'True')
+N04 optional=True step_is_required / engine task_required_steps / episode lists False / False / required=[0] optional=[1]
+N04 optional=True from_dict(raw row)                                       accepted -> step_is_required=False stored=(True, True)
+N04 optional=True to_dict persists                                         {'optional': True}
+N05 required=False, optional=True stored (required, optional)              ('False', 'True')
+N05 required=False, optional=True step_is_required / engine task_required_steps / episode lists False / False / required=[0] optional=[1]
+N05 required=False, optional=True from_dict(raw row)                       accepted -> step_is_required=False stored=(False, True)
+N05 required=False, optional=True to_dict persists                         {'optional': True, 'required': False}
+N06 required=True, optional=True (conflict) stored (required, optional)    ('True', 'True')
+N06 required=True, optional=True (conflict) step_is_required / engine task_required_steps / episode lists False / False / required=[0] optional=[1]
+N06 required=True, optional=True (conflict) from_dict(raw row)             accepted -> step_is_required=False stored=(True, True)
+N06 required=True, optional=True (conflict) to_dict persists               {'optional': True}
+N07 required=False, optional=False (conflict) stored (required, optional)  ('False', 'False')
+N07 required=False, optional=False (conflict) step_is_required / engine task_required_steps / episode lists False / True / required=[0, 1] optional=[]
+N07 required=False, optional=False (conflict) from_dict(raw row)           accepted -> step_is_required=False stored=(False, False)
+N07 required=False, optional=False (conflict) to_dict persists             {'required': False}
+N08 required='true' (str) stored (required, optional)                      ("'true'", 'False')
+N08 required='true' (str) step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N08 required='true' (str) from_dict(raw row)                               accepted -> step_is_required=True stored=(True, False)
+N08 required='true' (str) to_dict persists                                 {} (neither key)
+N09 required=1 (int) stored (required, optional)                           ('1', 'False')
+N09 required=1 (int) step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N09 required=1 (int) from_dict(raw row)                                    accepted -> step_is_required=True stored=(True, False)
+N09 required=1 (int) to_dict persists                                      {} (neither key)
+N10 required=None stored (required, optional)                              ('None', 'False')
+N10 required=None step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N10 required=None from_dict(raw row)                                       accepted -> step_is_required=True stored=(True, False)
+N10 required=None to_dict persists                                         {} (neither key)
+N11 optional='false' (str) stored (required, optional)                     ('True', "'false'")
+N11 optional='false' (str) step_is_required / engine task_required_steps / episode lists False / False / required=[0] optional=[1]
+N11 optional='false' (str) from_dict(raw row)                              accepted -> step_is_required=False stored=(True, True)
+N11 optional='false' (str) to_dict persists                                {'optional': True}
+N12 optional=1 (int) stored (required, optional)                           ('True', '1')
+N12 optional=1 (int) step_is_required / engine task_required_steps / episode lists False / False / required=[0] optional=[1]
+N12 optional=1 (int) from_dict(raw row)                                    accepted -> step_is_required=False stored=(True, True)
+N12 optional=1 (int) to_dict persists                                      {'optional': True}
+N13 optional=None stored (required, optional)                              ('True', 'None')
+N13 optional=None step_is_required / engine task_required_steps / episode lists True / True / required=[0, 1] optional=[]
+N13 optional=None from_dict(raw row)                                       accepted -> step_is_required=True stored=(True, False)
+N13 optional=None to_dict persists                                         {} (neither key)
+
+R  retry / replay declaration predicate
+---------------------------------------
+R01 all three omitted resolved                                             retry_safe=True idempotent=True side_effects='read_only' mutating=False
+R01 all three omitted declared flags                                       retry_safe=False idempotent=False side_effects=False -> replay_declared=False
+R01 all three omitted in-step retry gate `not spec.retry_safe` would       RETRY
+R01 all three omitted registry validation                                  accepted
+R02 explicit permissive resolved                                           retry_safe=True idempotent=True side_effects='read_only' mutating=False
+R02 explicit permissive declared flags                                     retry_safe=True idempotent=True side_effects=True -> replay_declared=True
+R02 explicit permissive in-step retry gate `not spec.retry_safe` would     RETRY
+R02 explicit permissive registry validation                                accepted
+R03 explicit mutating resolved                                             retry_safe=False idempotent=False side_effects='mutating' mutating=True
+R03 explicit mutating declared flags                                       retry_safe=True idempotent=True side_effects=True -> replay_declared=False
+R03 explicit mutating in-step retry gate `not spec.retry_safe` would       NOT retry
+R03 explicit mutating registry validation                                  accepted
+R04 retry_safe='false' (str) resolved                                      retry_safe='false' idempotent=False side_effects='mutating' mutating=True
+R04 retry_safe='false' (str) declared flags                                retry_safe=True idempotent=True side_effects=True -> replay_declared=False
+R04 retry_safe='false' (str) in-step retry gate `not spec.retry_safe` would RETRY
+R04 retry_safe='false' (str) registry validation                           REFUSED ActionDeclarationError: action 'probe' declares retry_safe='false'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+R05 retry_safe=None resolved                                               retry_safe=None idempotent=False side_effects='mutating' mutating=True
+R05 retry_safe=None declared flags                                         retry_safe=True idempotent=True side_effects=True -> replay_declared=False
+R05 retry_safe=None in-step retry gate `not spec.retry_safe` would         NOT retry
+R05 retry_safe=None registry validation                                    REFUSED ActionDeclarationError: action 'probe' declares retry_safe=None; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+R06 retry_safe omitted, side_effects=mutating resolved                     retry_safe=True idempotent=True side_effects='mutating' mutating=True
+R06 retry_safe omitted, side_effects=mutating declared flags               retry_safe=False idempotent=False side_effects=True -> replay_declared=False
+R06 retry_safe omitted, side_effects=mutating in-step retry gate `not spec.retry_safe` would RETRY
+R06 retry_safe omitted, side_effects=mutating registry validation          accepted
+engine.py lines reading bare spec.retry_safe                               [1814, 5782, 5899, 5912, 5927, 5964, 5978, 6005, 6034]
+engine.py lines reading replay_declared                                    [3462, 3498, 3527]
+engine.py:1814                                                             retry_safe=spec.retry_safe,
+engine.py:3462                                                             effect-free (``ActionSpec.replay_declared``); or
+AuthorizationRequest defaults (authz.py)                                   ['112: idempotent: bool = True', '113: retry_safe: bool = True']
+registry.py UNDECLARED resolution                                          ['211: if self.side_effects is UNDECLARED:', '213: if self.idempotent is UNDECLARED:', '215: if self.retry_safe is UNDECLARED:']
+registry.py to_dict exposes *_declared                                     False
+
+A  approval closure, expiry and system decision actors
+------------------------------------------------------
+ApprovalStatus members                                                     ['pending', 'approved', 'denied', 'expired']
+system decision actors in engine.py                                        ['system:expiry', 'system:missing_task', 'system:superseded_plan', 'system:terminal_goal', 'system:terminal_task']
+GoalManager.cancel body                                                    def cancel(self, goal_id: str, reason: str = "explicit_cancel") -> Goal: |         return self.transition(goal_id, GoalStatus.CANCELLED.value, reason)
+GoalManager.cancel mentions approvals                                      False
+_after_approval_commit emits approval.denied for every non-APPROVED/EXPIRED target True
+_apply_approval_status step outcome for a DENIED target                    ['step.status = (StepStatus.FAILED if denied else StepStatus.NOT_RUN)', 'step.outcome = (StepOutcome.DENIED.value if denied']
+bootstrap.py passes approval_ttl_seconds                                   False
+
+T  denial terminality and approval system-closure provenance (engine runs)
+--------------------------------------------------------------------------
+T1 required policy denial, run_goal #1                                     goal=active blockers=[] tasks=[('8a6a', 'failed')]
+T1 required policy denial, run_goal #2                                     goal=active blockers=[] tasks=[('8a6a', 'failed'), ('806a', 'failed')]
+T1 required policy denial, run_goal #3                                     goal=active blockers=[] tasks=[('8a6a', 'failed'), ('806a', 'failed'), ('21f8', 'failed')]
+T1 task status / error                                                     failed / scope 'filesystem:write' not permitted by policy
+T1 step outcomes                                                           [(0, 'succeeded', 'succeeded'), (1, 'failed', 'denied')]
+T1 denial events                                                           [('permission.denied', 'step_1')]
+T1 effect absent (out.txt)                                                 True
+T1 episode outcome / authorization.denials                                 ('denied', 1)
+T1 beliefs mentioning 'not permitted'                                      ["filesystem.write/write on 'out.txt' is not permitted by current policy"]
+T2 optional policy denial, run_goal #1                                     goal=completed blockers=[] task=completed steps=[(0, 'succeeded', 'succeeded'), (1, 'failed', 'denied')]
+T2 episode outcome / denials / verification lists                          ('completed', 1, [0], [1])
+T2 beliefs mentioning 'not permitted'                                      []
+T3 pending approvals after run_goal                                        [('approval_bed266eb1a58', 'pending', 1)]
+T3 goal after cancel                                                       cancelled blockers=['approval_pending']
+T3 approvals still pending after cancel                                    [('approval_bed266eb1a58', 'pending')]
+T3 approve after cancel                                                    raised ApprovalError: approval approval_bed266eb1a58 cannot revive a terminal goal
+T3 approval row after the rejected approve                                 status=denied decision_actor=system:terminal_goal
+T3 task / step after system closure                                        failed / ('failed', 'denied')
+T3 events emitted by the system closure                                    [('approval.requested', 'step_1'), ('approval.queued', 'step_1'), ('goal.approval.pending', None), ('approval.denied', 'step_1'), ('goal.approval.denied', None)]
+T3 episode outcome / authorization.denials                                 ('denied', [{'scope': 'filesystem:write', 'resource_kind': None, 'resource': 'out.txt', 'resource_fingerprint': None, 'resource_redacted': False, 'reason': 'approval rejected: terminal goal'}])
+T3 beliefs mentioning 'not permitted'                                      ["filesystem.write/write on 'out.txt' is not permitted by current policy"]
+T3 effect absent (out.txt)                                                 True
+T4 expire_stale_approvals() with the shipped composition                   []
+T4 engine.approval_ttl_seconds                                             None
+
+M  memory write / read / derive boundaries
+------------------------------------------
+M1 persist_belief(polarity claim, provenance={})                           ACCEPTED (no error)
+M2 persist_belief(fabricated episode id)                                   ACCEPTED (no error)
+M3a _revalidate when every episode lookup raises                           returned 0 of 1 (fail-closed=True)
+M3b snapshot() when revalidation itself raises                             admitted 1 unsupported claim(s) (fail-open=True): ["filesystem.read/read on 'README.md' is achievable"]
+M4 beliefs derived from a FAILED episode + a model lesson                  [('procedural', "filesystem.read/read on 'secret.txt' is achievable")]
+M5 strategy.py mentions superseded_at                                      False
+M6 retrieval.py failure salience / budget                                  ['87: score += 1.5', '117: episodes = retriever.retrieve(goal, top_k=budget.max_episodes,']
+M7 prune() calls any belief/cognition write                                False
+M8 revalidate_beliefs on a procedural achievability claim citing a missing episode kept=1 retired=0 (never revalidated=True)
+
+probe complete

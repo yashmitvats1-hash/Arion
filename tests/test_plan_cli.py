@@ -41,6 +41,7 @@ from arion.orchestration.authz import Actor, RelativePathBoundary, ResourcePolic
 from arion.orchestration.engine import ArionEngine
 from arion.state.models import GoalStatus, PlanStep, Task, TaskStatus
 from arion.state.store import SQLiteStorage
+from conftest import complete_goal_achieved
 
 T0 = "2026-01-01T00:00:00+00:00"
 FS = "filesystem:path"
@@ -378,7 +379,7 @@ def test_rollback_fail_closed(tmp_path, capsys):
     done = gm.create_goal("done goal").id
     gm.record_plan_version(done, "direct", [_step(0).to_dict()],
                            reason="initial_plan")
-    gm.complete_goal(done, reason="all_work_complete")
+    complete_goal_achieved(gm, done, reason="all_work_complete")
     storage.close()
     cognitive.close()
 

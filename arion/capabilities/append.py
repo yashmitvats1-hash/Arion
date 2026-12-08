@@ -54,6 +54,10 @@ class FilesystemAppendCapability:
                 "create": {"type": "boolean", "required": False},
             },
             default_verification={"policy": "append_verified", "args": {}},
+            # Round 2.2: see FilesystemWriteCapability - explicit, auditable
+            # trust in this capability's own postcondition report. An
+            # independent read-back is still missing (Q2/A1 open).
+            trusted_verification=("append_verified",),
             security_relevant_params=["create"],
         ),
     ]

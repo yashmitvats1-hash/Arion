@@ -108,6 +108,13 @@ class ActionSpec:
       Phase D). The resource parameter is always fingerprinted via `resource`.
       Operational parameters (limits, formatting, ...) are NOT fingerprinted
       unless declared here.
+    - trusted_verification (Round 2.2): the verification policies this
+      capability's AUTHOR explicitly declares authoritative evidence of this
+      action's EFFECT. A mutation verified by anything else - a shape-only
+      policy, or a self-report the author has not declared trusted - is
+      UNVERIFIABLE, because a non-empty response is not proof that the effect
+      happened. The declaration is capability metadata (trusted code), never
+      something a plan or a model can set.
     """
 
     name: str
@@ -125,6 +132,7 @@ class ActionSpec:
     default_verification: dict[str, Any] | None = None
     security_relevant_params: list[str] = field(default_factory=list)
     resources: list[ResourceRole] = field(default_factory=list)
+    trusted_verification: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         """Normalize the two spellings into exactly one representation.
@@ -385,6 +393,22 @@ KNOWN_VERIFICATION_POLICIES: frozenset[str] = frozenset({
     "schema_keys",
     "write_verified",
     "append_verified",
+    "http_status_ok",
+})
+
+# Round 2.2: policies that compare numbers the EXECUTOR ITSELF returned.
+# For a mutating action such a policy is only authoritative when the
+# capability's own ActionSpec explicitly declares it trusted
+# (`trusted_verification`); otherwise the step's outcome is UNVERIFIABLE.
+SELF_REPORT_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "write_verified",
+    "append_verified",
+})
+# Policies that establish only the SHAPE of a result. Adequate for a read
+# ("the content was returned"), never for an effect ("the file was written").
+SHAPE_ONLY_VERIFICATION_POLICIES: frozenset[str] = frozenset({
+    "non_empty",
+    "schema_keys",
 })
 
 # The historical rehydration default (`PlanStep.from_dict`). Retained for

@@ -23,6 +23,7 @@ from typing import Protocol
 from arion.cognition.models import Belief
 from arion.memory.guidance import MemoryGuidance
 from arion.memory.models import Episode, Reflection
+from arion.memory.promotion import classify_guidance, guard_beliefs, lesson_claims_success
 from arion.state.models import new_id, utcnow
 
 _CONFIDENCE_MAP = {"low": 0.4, "medium": 0.7, "high": 0.9}
@@ -51,12 +52,20 @@ class DeterministicBeliefDeriver:
     """Rule-based belief derivation: deterministic, offline, explainable.
 
     Rules:
-      - avoid (denied)   -> semantic belief: "X on R is not permitted by current policy"
-      - avoid (failed)   -> semantic belief: "X on R fails (category)"
-      - prefer           -> semantic belief: "X on R is achievable"
-      - reflection lesson-> procedural belief: how-to lesson (bounded)
-      - recommendation   -> procedural belief: recommended future behavior
+      - avoid + ACTUAL authorization denial
+                       -> semantic belief: "X on R is not permitted by current policy"
+      - avoid, no denial (execution/verification failure)
+                       -> semantic belief: "X on R failed in a prior attempt (...)"
+                          - an execution fact, never a permission fact (Round 2.2 P2)
+      - prefer + ACHIEVED episode
+                       -> semantic belief: "X on R is achievable"
+      - reflection lesson-> procedural belief: how-to lesson (bounded), unless
+                          the lesson claims success and the episode did not achieve
     Deduplicated by (category, statement) keeping the highest confidence.
+
+    Every derived belief then passes the ONE promotion gate
+    (`arion.memory.promotion.guard_beliefs`), so no caller of this deriver can
+    promote an unsupported positive or permission claim.
     """
 
     def derive(self, episodes: list[Episode], reflections: list[Reflection], guidance: list[MemoryGuidance]) -> list[Belief]:
@@ -69,29 +78,45 @@ class DeterministicBeliefDeriver:
             ref = ref_by_ep.get(ep.episode_id)
             prov = _provenance_for(ep, ref, g)
             conf = _confidence(ref, g.importance)
+            decision = classify_guidance(ep)
             if g.category == "avoid":
-                statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                if decision.allow_permission_belief:
+                    statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                else:
+                    category = next(
+                        (f.get("category") for f in (ep.failures or []) if f.get("category")),
+                        "execution",
+                    )
+                    statement = (
+                        f"{g.capability}/{g.action} on {g.resource!r} failed in a prior "
+                        f"attempt ({category}); execution fact, not a permission decision"
+                    )
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
                     confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
                 ))
-            elif g.category == "prefer":
+            elif g.category == "prefer" and decision.allow_positive:
                 statement = f"{g.capability}/{g.action} on {g.resource!r} is achievable"
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="semantic", statement=statement,
                     confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
                 ))
         # procedural beliefs from reflections (bounded statements)
+        ep_by_id = {e.episode_id: e for e in episodes}
         for ref in reflections:
             prov = {"episode_ids": [ref.episode_id], "reflection_ids": [ref.reflection_id], "guidance_ids": []}
             conf = _CONFIDENCE_MAP.get(ref.confidence, 0.5)
             if ref.lesson:
+                source = ep_by_id.get(ref.episode_id)
+                if (source is not None and lesson_claims_success(ref.lesson)
+                        and not classify_guidance(source).allow_positive):
+                    continue  # P1: no success knowledge from a non-achieving episode
                 beliefs.append(Belief(
                     belief_id=new_id("belief"), category="procedural",
                     statement=ref.lesson[:500], confidence=conf, importance=ref.importance,
                     provenance=prov, source="deterministic",
                 ))
-        return _dedupe(beliefs)
+        return guard_beliefs(_dedupe(beliefs), episodes, reflections)
 
 
 def _dedupe(beliefs: list[Belief]) -> list[Belief]:

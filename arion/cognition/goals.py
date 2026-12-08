@@ -307,6 +307,12 @@ class GoalManager:
             # on failure. Informational, best-effort, idempotent (UNIQUE
             # goal_id+plan_version); never breaks the state machine.
             #
+            # Round 2.2 (outcome truth): the row is derived from the canonical
+            # ACHIEVEMENT of the plan version's authoritative task, not from the
+            # goal status alone - see `_record_terminal_outcome`. A completed
+            # goal whose required work was not established as achieved records
+            # `failed`.
+            #
             # ADR-056: when the atomic path ran, ``validated_plan_version`` is
             # the plan version that was authoritative at the moment the goal CAS
             # committed (returned by cas_goal_terminal_fenced).  Use it directly
@@ -320,19 +326,15 @@ class GoalManager:
                     # outcome record (informational, best-effort, idempotent).
                     latest = self.latest_plan(goal_id)
                     strategy = (latest.get("strategy", "") if latest else "") or ""
-                    outcome_str = ("succeeded" if to_state == GoalStatus.COMPLETED.value
-                                   else "failed")
-                    self._record_strategy_outcome(
-                        goal_id, validated_plan_version, strategy, outcome_str, reason)
+                    self._record_terminal_outcome(
+                        goal_id, validated_plan_version, strategy, to_state, reason)
                 else:
                     # Original path: re-read latest_plan post-commit.
                     latest = self.latest_plan(goal_id)
                     if latest is not None:
-                        outcome_str = ("succeeded" if to_state == GoalStatus.COMPLETED.value
-                                       else "failed")
-                        self._record_strategy_outcome(
+                        self._record_terminal_outcome(
                             goal_id, latest["plan_version"],
-                            latest.get("strategy", ""), outcome_str, reason)
+                            latest.get("strategy", ""), to_state, reason)
             return goal
         raise self._contention_error(goal_id, "transition")
 
@@ -1024,6 +1026,70 @@ class GoalManager:
             "identical": (sa == sb and pa.get("strategy") == pb.get("strategy")),
         }
 
+    def _achievement_for_plan(self, goal_id: str,
+                              plan_version: int) -> tuple[bool, str]:
+        """Canonical achievement of the authoritative work for one plan version.
+
+        Round 2.2 (outcome truth): a strategy-outcome row is a durable claim
+        about what a plan version's strategy ACCOMPLISHED, and it is what the
+        selector later learns from. It may say ``succeeded`` only when the
+        authoritative task implementing that version achieved every REQUIRED
+        step (``arion.state.outcomes.evaluate_completion``). No task, no
+        required work, or any required step that did not succeed fails closed.
+
+        Authority matches progress evaluation exactly: the canonical
+        exact-version task (ADR-051/053), or the legacy unversioned task set
+        when no exact-version task exists. Every authoritative task must be
+        achieved.
+        """
+        from arion.state.outcomes import evaluate_completion
+
+        try:
+            tasks = [t for t in self.storage.list_tasks() if t.goal_id == goal_id]
+        except Exception:
+            return False, "task history unavailable"
+        canonical = canonical_exact_task(tasks, plan_version)
+        authoritative = (
+            [canonical] if canonical is not None
+            else [t for t in tasks if t.plan_version is None]
+        )
+        if not authoritative:
+            return False, "no authoritative task implements this plan version"
+        unmet: list[str] = []
+        for task in authoritative:
+            try:
+                events = self.storage.list_events(task.id)
+            except Exception:
+                events = []
+            verdict = evaluate_completion(task, events, None)
+            if not verdict.achieved:
+                unmet.append(f"{verdict.achievement.value}: {verdict.reason}")
+        if unmet:
+            return False, "; ".join(unmet)
+        return True, "every required step executed and passed authoritative verification"
+
+    def _record_terminal_outcome(self, goal_id: str, plan_version: int,
+                                 strategy: str, to_state: str,
+                                 reason: str) -> bool:
+        """Record the terminal strategy outcome of one plan version.
+
+        The goal row says what the LIFECYCLE did; the row records what the
+        plan version's strategy ACCOMPLISHED. A completed goal whose
+        authoritative work is not canonically achieved is recorded as
+        ``failed``, with the verdict in the reason - a completion summary is
+        never evidence of success.
+        """
+        if to_state != GoalStatus.COMPLETED.value:
+            return self._record_strategy_outcome(
+                goal_id, plan_version, strategy, "failed", reason)
+        achieved, why = self._achievement_for_plan(goal_id, plan_version)
+        if achieved:
+            return self._record_strategy_outcome(
+                goal_id, plan_version, strategy, "succeeded", reason)
+        return self._record_strategy_outcome(
+            goal_id, plan_version, strategy, "failed",
+            f"{reason} (not achieved: {why})")
+
     def _record_strategy_outcome(self, goal_id: str, plan_version: int,
                                  strategy: str, outcome: str,
                                  reason: str) -> bool:
@@ -1071,9 +1137,11 @@ class GoalManager:
         """Backfill MISSING strategy-outcome rows from AUTHORITATIVE state.
 
         Sources of truth: goals.status (terminal) + goal_plans (version
-        order). For every plan version with a HIGHER version number the row
-        is `superseded` (reason = the higher version's reason); the LATEST
-        version of a COMPLETED goal is `succeeded`; of a FAILED goal is
+        order) + the authoritative tasks' canonical achievement. For every
+        plan version with a HIGHER version number the row is `superseded`
+        (reason = the higher version's reason); the LATEST version of a
+        COMPLETED goal is `succeeded` only when its authoritative work is
+        canonically achieved (otherwise `failed`); of a FAILED goal is
         `failed`. Active/paused/blocked/cancelled latest versions and goals
         without plans get NO row. Existing rows are NEVER overwritten.
         Idempotent; deterministic; informational only.
@@ -1100,9 +1168,11 @@ class GoalManager:
                             next_reason):
                         written += 1
                 elif goal.status_value == GoalStatus.COMPLETED.value:
-                    if self._record_strategy_outcome(
-                            goal.id, version, strategy, "succeeded",
-                            "all_work_complete"):
+                    # Same achievement gate as the live transition: a repaired
+                    # row may not claim success without evidence.
+                    if self._record_terminal_outcome(
+                            goal.id, version, strategy,
+                            GoalStatus.COMPLETED.value, "all_work_complete"):
                         written += 1
                 elif goal.status_value == GoalStatus.FAILED.value:
                     if self._record_strategy_outcome(

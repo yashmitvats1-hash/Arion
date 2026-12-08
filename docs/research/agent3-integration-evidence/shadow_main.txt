@@ -1,0 +1,14 @@
+production task: completed [('read', 'succeeded')]
+production rows before: {'audit_events': 27, 'beliefs': 2, 'checkpoints': 3, 'environment_facts': 1, 'episodic_memories': 1, 'goal_plans': 1, 'goals': 1, 'reflections': 1, 'scheduler_events': 6, 'scheduler_instances': 1, 'scheduler_work': 1, 'tasks': 1}
+shadow task     : completed [('read', 'succeeded')]
+shadow read     : FIXTURE content, not production data
+shadow write    : failed | error: scope 'filesystem:write' not permitted by policy
+shadow approval : awaiting_approval | error: 
+
+production DB sha256 unchanged : True
+production WAL sha256 unchanged: True
+production row counts unchanged: True
+production sandbox unchanged   : True
+ALL PRODUCTION STATE IDENTICAL : True
+shadow files created outside production: ['prod.db', 'prod.db-shm', 'prod.db-wal', 'prod.jsonl', 'prod_sb', 'shadow.db', 'shadow.db-shm', 'shadow.db-wal', 'shadow2.db', 'shadow2.db-shm', 'shadow2.db-wal', 'shadow_sb']
+production JSONL lines: 27

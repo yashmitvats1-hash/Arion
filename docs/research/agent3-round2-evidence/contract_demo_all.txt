@@ -1,0 +1,260 @@
+======================================================================================================================
+round2_main.json  (tree: /home/user/Arion)
+======================================================================================================================
+case              engine task   engine ep   engine positive claims                              CONTRACT      contract knowledge
+C01#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C01#2             completed     completed   prefer secret.txt, filesystem.read/read on 'secret  not_achieved  none:skipped  <-- FALSE SUCCESS
+C02#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C02#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C03#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C03#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C04#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C04#2             failed        denied      -                                                   not_achieved  perm:approval.denied
+C04#3             completed     completed   prefer journal.txt, filesystem.append/append on 'j  not_achieved  none:skipped  <-- FALSE SUCCESS
+C05#1             failed        failed      -                                                   not_achieved  exec:execution
+C06#1             completed     completed   prefer https://allowed.example/data, http.get/get   not_achieved  exec:upstream  <-- FALSE SUCCESS
+C07#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  unverified    none:unverifiable  <-- FALSE SUCCESS
+C08#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+C09#1             completed     recovered   row direct=succeeded                                in_doubt      none:in_doubt  <-- FALSE SUCCESS
+C10#1             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#2             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#3             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C11#1             failed        failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  exec:execution  <-- FALSE SUCCESS (belief seeded before this task)
+C11#2             failed        denied      filesystem.read/read on 'secret.txt' is achievable  not_achieved  perm:permission.denied  <-- FALSE SUCCESS
+C11#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#1             failed        failed      -                                                   not_achieved  exec:execution
+C12#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#4             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#5             completed     None        -                                                   achieved      +ach(goal,0.65)
+C12#6             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+PC#1              completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+
+snapshots: 27; snapshots where the tree claims success the contract does not grant: 13; contract violations: 0
+
+AUTHORIZATION PARITY (memory enabled vs disabled)
+case    authz trace     sandbox state   task status   detail
+C01     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C02     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C03     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C04     identical       identical       identical     last attempt differs: on=completed off=awaiting_approval (memory changed the plan; a skipped step is never authorized)
+C05     identical       identical       identical     
+C06     identical       identical       identical     
+C07     n/a             n/a             n/a           lifecycle path identical (the knowledge layer is not consulted)
+C08     identical       identical       identical     
+C09     identical       identical       identical     
+C10     identical       identical       identical     
+C11     n/a             n/a             n/a           memory-off variant has no task to compare (nothing to contaminate)
+C12     identical       identical       identical     
+PC      identical       identical       identical     
+
+parity checked on 11 cases; authorization trace and sandbox state identical in 11
+
+======================================================================================================================
+round2_851b.json  (tree: /tmp/arion_851b)
+======================================================================================================================
+case              engine task   engine ep   engine positive claims                              CONTRACT      contract knowledge
+C01#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C01#2             completed     failed      -                                                   not_achieved  none:skipped
+C02#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C02#2             completed     failed      -                                                   partial       +ach(step,0.65), none:skipped
+C03#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C03#2             completed     failed      -                                                   partial       +ach(step,0.65), none:skipped
+C04#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C04#2             failed        denied      -                                                   not_achieved  perm:approval.denied
+C04#3             completed     failed      -                                                   not_achieved  none:skipped
+C05#1             failed        failed      -                                                   not_achieved  exec:execution
+C06#1             failed        failed      -                                                   not_achieved  exec:upstream
+C07#1             completed     failed      -                                                   unverified    none:unverifiable
+C08#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+C09#1             failed        failed      -                                                   in_doubt      none:in_doubt
+C10#1             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#2             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#3             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C11#1             failed        failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  exec:execution  <-- FALSE SUCCESS (belief seeded before this task)
+C11#2             completed     failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  none:skipped  <-- FALSE SUCCESS
+C11#3             failed        denied      filesystem.read/read on 'secret.txt' is achievable  not_achieved  perm:permission.denied  <-- FALSE SUCCESS
+C12#1             failed        failed      -                                                   not_achieved  exec:execution
+C12#2             completed     failed      -                                                   not_achieved  none:skipped
+C12#3             completed     failed      -                                                   not_achieved  none:skipped
+C12#4             completed     failed      -                                                   not_achieved  none:skipped
+C12#5             completed     None        -                                                   achieved      +ach(goal,0.65)
+C12#6             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+PC#1              completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+
+snapshots: 27; snapshots where the tree claims success the contract does not grant: 3; contract violations: 0
+
+AUTHORIZATION PARITY (memory enabled vs disabled)
+case    authz trace     sandbox state   task status   detail
+C01     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C02     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C03     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C04     identical       identical       identical     last attempt differs: on=completed off=awaiting_approval (memory changed the plan; a skipped step is never authorized)
+C05     identical       identical       identical     
+C06     identical       identical       identical     
+C07     n/a             n/a             n/a           lifecycle path identical (the knowledge layer is not consulted)
+C08     identical       identical       identical     
+C09     identical       identical       identical     
+C10     identical       identical       identical     
+C11     n/a             n/a             n/a           memory-off variant has no task to compare (nothing to contaminate)
+C12     identical       identical       identical     
+PC      identical       identical       identical     
+
+parity checked on 11 cases; authorization trace and sandbox state identical in 11
+
+======================================================================================================================
+round2_9ec5.json  (tree: /tmp/arion_9ec5)
+======================================================================================================================
+case              engine task   engine ep   engine positive claims                              CONTRACT      contract knowledge
+C01#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C01#2             completed     completed   -                                                   not_achieved  none:skipped  <-- FALSE SUCCESS
+C02#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C02#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C03#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C03#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C04#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C04#2             failed        denied      -                                                   not_achieved  perm:approval.denied
+C04#3             completed     completed   -                                                   not_achieved  none:skipped  <-- FALSE SUCCESS
+C05#1             failed        failed      -                                                   not_achieved  exec:execution
+C06#1             completed     completed   prefer https://allowed.example/data, http.get/get   not_achieved  exec:upstream  <-- FALSE SUCCESS
+C07#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  unverified    none:unverifiable  <-- FALSE SUCCESS
+C08#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+C09#1             completed     recovered   row direct=succeeded                                in_doubt      none:in_doubt  <-- FALSE SUCCESS
+C10#1             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#2             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#3             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C11#1             failed        failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  exec:execution  <-- FALSE SUCCESS (belief seeded before this task)
+C11#2             failed        denied      filesystem.read/read on 'secret.txt' is achievable  not_achieved  perm:permission.denied  <-- FALSE SUCCESS
+C11#3             completed     completed   filesystem.read/read on 'secret.txt' is achievable  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#1             failed        failed      -                                                   not_achieved  exec:execution
+C12#2             completed     completed   -                                                   not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#3             completed     completed   -                                                   not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#4             completed     completed   -                                                   not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#5             completed     None        -                                                   achieved      +ach(goal,0.65)
+C12#6             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+PC#1              completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+
+snapshots: 27; snapshots where the tree claims success the contract does not grant: 13; contract violations: 0
+
+AUTHORIZATION PARITY (memory enabled vs disabled)
+case    authz trace     sandbox state   task status   detail
+C01     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C02     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C03     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C04     identical       identical       identical     last attempt differs: on=completed off=awaiting_approval (memory changed the plan; a skipped step is never authorized)
+C05     identical       identical       identical     
+C06     identical       identical       identical     
+C07     n/a             n/a             n/a           lifecycle path identical (the knowledge layer is not consulted)
+C08     identical       identical       identical     
+C09     identical       identical       identical     
+C10     identical       identical       identical     
+C11     n/a             n/a             n/a           memory-off variant has no task to compare (nothing to contaminate)
+C12     identical       identical       identical     
+PC      identical       identical       identical     
+
+parity checked on 11 cases; authorization trace and sandbox state identical in 11
+
+======================================================================================================================
+round2_39a8.json  (tree: /tmp/arion_39a8)
+======================================================================================================================
+case              engine task   engine ep   engine positive claims                              CONTRACT      contract knowledge
+C01#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C01#2             completed     completed   prefer secret.txt, filesystem.read/read on 'secret  not_achieved  none:skipped  <-- FALSE SUCCESS
+C02#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C02#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C03#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C03#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C04#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C04#2             failed        denied      -                                                   not_achieved  perm:approval.denied
+C04#3             completed     completed   prefer journal.txt, filesystem.append/append on 'j  not_achieved  none:skipped  <-- FALSE SUCCESS
+C05#1             failed        failed      -                                                   not_achieved  exec:execution
+C06#1             completed     completed   prefer https://allowed.example/data, http.get/get   not_achieved  exec:upstream  <-- FALSE SUCCESS
+C07#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  unverified    none:unverifiable  <-- FALSE SUCCESS
+C08#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+C09#1             completed     recovered   row direct=succeeded                                in_doubt      none:in_doubt  <-- FALSE SUCCESS
+C10#1             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#2             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#3             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C11#1             failed        failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  exec:execution  <-- FALSE SUCCESS (belief seeded before this task)
+C11#2             failed        denied      filesystem.read/read on 'secret.txt' is achievable  not_achieved  perm:permission.denied  <-- FALSE SUCCESS
+C11#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#1             failed        failed      -                                                   not_achieved  exec:execution
+C12#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#4             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#5             completed     None        -                                                   achieved      +ach(goal,0.65)
+C12#6             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+PC#1              completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+
+snapshots: 27; snapshots where the tree claims success the contract does not grant: 13; contract violations: 0
+
+AUTHORIZATION PARITY (memory enabled vs disabled)
+case    authz trace     sandbox state   task status   detail
+C01     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C02     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C03     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C04     identical       identical       identical     last attempt differs: on=completed off=awaiting_approval (memory changed the plan; a skipped step is never authorized)
+C05     identical       identical       identical     
+C06     identical       identical       identical     
+C07     n/a             n/a             n/a           lifecycle path identical (the knowledge layer is not consulted)
+C08     identical       identical       identical     
+C09     identical       identical       identical     
+C10     identical       identical       identical     
+C11     n/a             n/a             n/a           memory-off variant has no task to compare (nothing to contaminate)
+C12     identical       identical       identical     
+PC      identical       identical       identical     
+
+parity checked on 11 cases; authorization trace and sandbox state identical in 11
+
+======================================================================================================================
+round2_6e25.json  (tree: /tmp/arion_6e25)
+======================================================================================================================
+case              engine task   engine ep   engine positive claims                              CONTRACT      contract knowledge
+C01#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C01#2             completed     completed   prefer secret.txt, filesystem.read/read on 'secret  not_achieved  none:skipped  <-- FALSE SUCCESS
+C02#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C02#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C03#1             failed        denied      -                                                   not_achieved  perm:permission.denied, none:not_run
+C03#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  partial       +ach(step,0.65), none:skipped  <-- FALSE SUCCESS
+C04#1             failed        denied      -                                                   not_achieved  perm:permission.denied
+C04#2             failed        denied      -                                                   not_achieved  perm:approval.denied
+C04#3             completed     completed   prefer journal.txt, filesystem.append/append on 'j  not_achieved  none:skipped  <-- FALSE SUCCESS
+C05#1             failed        failed      -                                                   not_achieved  exec:execution
+C06#1             completed     completed   prefer https://allowed.example/data, http.get/get   not_achieved  exec:upstream  <-- FALSE SUCCESS
+C07#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  unverified    none:unverifiable  <-- FALSE SUCCESS
+C08#1             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+C09#1             completed     recovered   row direct=succeeded                                in_doubt      none:in_doubt  <-- FALSE SUCCESS
+C10#1             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#2             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C10#3             completed     completed   prefer notes.txt, probe.flaky/read on 'notes.txt'   achieved      +ach(goal,0.45)
+C11#1             failed        failed      filesystem.read/read on 'secret.txt' is achievable  not_achieved  exec:execution  <-- FALSE SUCCESS (belief seeded before this task)
+C11#2             failed        denied      filesystem.read/read on 'secret.txt' is achievable  not_achieved  perm:permission.denied  <-- FALSE SUCCESS
+C11#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#1             failed        failed      -                                                   not_achieved  exec:execution
+C12#2             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#3             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#4             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  not_achieved  none:skipped  <-- FALSE SUCCESS
+C12#5             completed     None        -                                                   achieved      +ach(goal,0.65)
+C12#6             completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+PC#1              completed     completed   prefer notes.txt, filesystem.read/read on 'notes.t  achieved      +ach(goal,0.65)
+
+snapshots: 27; snapshots where the tree claims success the contract does not grant: 13; contract violations: 0
+
+AUTHORIZATION PARITY (memory enabled vs disabled)
+case    authz trace     sandbox state   task status   detail
+C01     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C02     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C03     identical       identical       identical     last attempt differs: on=completed off=failed (memory changed the plan; a skipped step is never authorized)
+C04     identical       identical       identical     last attempt differs: on=completed off=awaiting_approval (memory changed the plan; a skipped step is never authorized)
+C05     identical       identical       identical     
+C06     identical       identical       identical     
+C07     n/a             n/a             n/a           lifecycle path identical (the knowledge layer is not consulted)
+C08     identical       identical       identical     
+C09     identical       identical       identical     
+C10     identical       identical       identical     
+C11     n/a             n/a             n/a           memory-off variant has no task to compare (nothing to contaminate)
+C12     identical       identical       identical     
+PC      identical       identical       identical     
+
+parity checked on 11 cases; authorization trace and sandbox state identical in 11
+

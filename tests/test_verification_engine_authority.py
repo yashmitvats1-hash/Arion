@@ -77,6 +77,22 @@ class _UndeclaredMutation:
         return {"did_something": True}
 
 
+class _TrustedMutation(_UndeclaredMutation):
+    """Same capability, but its author VOUCHES for `non_empty` as evidence of
+    the effect (Round 2.2: a mutation is verified only by a policy its own
+    ActionSpec declares trusted)."""
+
+    actions = [
+        ActionSpec(
+            name="mutate", description="mutate something",
+            required_scope="filesystem:write", risk="low",
+            side_effects="mutating", retry_safe=True,
+            default_verification=None,
+            trusted_verification=("non_empty",),
+        )
+    ]
+
+
 class _UndeclaredPlanner:
     def __init__(self, policy):
         self.policy = policy
@@ -259,7 +275,13 @@ def test_refusal_diagnostic_names_the_action_and_the_missing_declaration(tmp_pat
 
 
 def test_custom_mutation_with_explicit_known_policy_still_executes(tmp_path, sandbox):
-    """Fail-closed must not brick capabilities that declare no default."""
+    """Fail-closed must not brick capabilities that declare no default.
+
+    Round 2.2: the step still EXECUTES (the capability is not refused), but a
+    shape-only policy is not proof of an effect, so the outcome is
+    UNVERIFIABLE - never SUCCEEDED - unless the capability declares the policy
+    trusted (see the companion test below).
+    """
     engine, storage, gm = _engine(
         tmp_path / "g.db", sandbox,
         _UndeclaredPlanner(VerificationPolicy("non_empty")),
@@ -269,8 +291,29 @@ def test_custom_mutation_with_explicit_known_policy_still_executes(tmp_path, san
     engine.run_goal(gid)
     task = gm.task_history(gid)[-1]
 
-    assert task.steps[0].status == StepStatus.SUCCEEDED
+    assert "capability.executed" in _events(storage, task.id)
     assert task.steps[0].verification.policy == "non_empty"
+    assert task.steps[0].status is StepStatus.FAILED
+    assert task.steps[0].outcome == "unverifiable"
+    assert task.status is TaskStatus.FAILED
+    storage.close()
+
+
+def test_custom_mutation_succeeds_when_its_author_declares_the_policy_trusted(
+    tmp_path, sandbox,
+):
+    engine, storage, gm = _engine(
+        tmp_path / "g2.db", sandbox,
+        _UndeclaredPlanner(VerificationPolicy("non_empty")),
+        extra=_TrustedMutation(),
+    )
+    gid = engine.submit_goal("do the thing").id
+    engine.run_goal(gid)
+    task = gm.task_history(gid)[-1]
+
+    assert task.steps[0].status == StepStatus.SUCCEEDED
+    assert task.steps[0].outcome == "succeeded"
+    assert task.status is TaskStatus.COMPLETED
     storage.close()
 
 
