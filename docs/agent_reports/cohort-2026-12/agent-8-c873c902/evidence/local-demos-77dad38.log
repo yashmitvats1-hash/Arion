@@ -1,0 +1,27 @@
+# Local Offline Demo Execution Log on main@77dad38ed05e4992a471f86c205a626e96ab81a0
+# Environment: /tmp/arion-agent8-venv/bin/python (Python 3.11.2, editable console script installed in /tmp/arion-agent8-venv)
+# Evidence label: LOCAL (not CI)
+
+scripts/demo_adr013_learning_loop.py             | exit=0 |  0.91s | ==============================================================================
+scripts/demo_adr014_cognitive_archival.py        | exit=0 |  0.44s | ==============================================================================
+scripts/demo_adr015_strategy_learning.py         | exit=0 |  0.54s | ==============================================================================
+scripts/demo_adr016_goal_replan.py               | exit=0 |  0.39s | ==============================================================================
+scripts/demo_adr016_plan_management.py           | exit=0 |  1.05s | ==============================================================================
+scripts/demo_adr019_write_approval.py            | exit=0 |  0.65s | ==============================================================================
+scripts/demo_adr020_append_recovery.py           | exit=0 |  0.77s | ==============================================================================
+scripts/demo_adr021_lock_two_process.py          | exit=0 |  6.54s | ==============================================================================
+scripts/demo_adr022_lock_wait.py                 | exit=0 |  3.81s | ==============================================================================
+scripts/demo_adr023_lock_fairness.py             | exit=0 | 14.63s | ==============================================================================
+scripts/demo_adr024_concurrency.py               | exit=0 |  3.01s | ==============================================================================
+scripts/demo_adr025_cross_goal_concurrency.py    | exit=0 |  1.46s | ==============================================================================
+scripts/demo_adr026_cross_process_scheduler.py   | exit=0 |  2.52s | ==============================================================================
+scripts/demo_adr027_weighted_scheduler.py        | exit=0 |  0.69s | ==============================================================================
+scripts/demo_adr028_scheduler_observability.py   | exit=0 |  0.75s | ==============================================================================
+scripts/demo_adr029_reserved_capacity.py         | exit=0 |  1.92s | ==============================================================================
+scripts/demo_adr030_capacity_planning.py         | exit=0 |  1.52s | ==============================================================================
+scripts/demo_adr031_goal_ceilings.py             | exit=0 |  1.08s | ==============================================================================
+scripts/demo_approval_queue.py                   | exit=0 |  0.66s | DEMO PASSED: all checks ok
+scripts/demo_goal_approval.py                    | exit=0 |  0.53s | DEMO PASSED: all checks ok
+scripts/demo_goal_replan.py                      | exit=0 |  0.53s | DEMO PASSED: all checks ok
+
+TOTAL: 21/21 demo scripts exited 0 in editable venv (note: demo_approval_queue.py exits 1 without installed arion console script because line 160 resolves Path(sys.executable).parent / "arion").
