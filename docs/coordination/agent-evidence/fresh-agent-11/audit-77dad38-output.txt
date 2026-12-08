@@ -1,0 +1,52 @@
+arion.__file__ = /home/user/Arion/arion/__init__.py
+
+=== A. Registered ActionSpec inventory (bootstrap, main @77dad38) ===
+filesystem.append.append: scope='filesystem:write' risk='high' side_effects='mutating' reversible=False idempotent=False retry_safe=False resource='filesystem:path'/'path' verif={'policy': 'append_verified', 'args': {}} srp=['create'] is_mutating=True
+filesystem.read.read: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'path' verif={'policy': 'schema_keys', 'args': {'keys': ['content']}} srp=[] is_mutating=False
+filesystem.read.list: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'path' verif={'policy': 'non_empty'} srp=[] is_mutating=False
+filesystem.search.search: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'directory' verif={'policy': 'schema_keys', 'args': {'keys': ['results', 'count']}} srp=[] is_mutating=False
+filesystem.write.write: scope='filesystem:write' risk='high' side_effects='mutating' reversible=False idempotent=False retry_safe=False resource='filesystem:path'/'path' verif={'policy': 'write_verified', 'args': {}} srp=['overwrite'] is_mutating=True
+git.log.log: scope='git:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'repo' verif={'policy': 'schema_keys', 'args': {'keys': ['commits']}} srp=[] is_mutating=False
+git.log.branches: scope='git:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'repo' verif={'policy': 'schema_keys', 'args': {'keys': ['branches']}} srp=[] is_mutating=False
+http.get.get: scope='http:get' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='url'/'url' verif={'policy': 'schema_keys', 'args': {'keys': ['status', 'body']}} srp=[] is_mutating=False
+
+--- omitted-field check: construct minimal ActionSpec ---
+minimal defaults: retry_safe=True idempotent=True reversible=True side_effects='read_only' risk='low'
+NOTE: defaults are permissive (True/read_only/low). Omitted == declared-safe.
+
+=== B. Registration validation: malformed retry fields accepted? ===
+retry_safe='yes' (string): REGISTERED (no error) -> retry_safe='yes' side_effects='read_only' is_mutating=False
+retry_safe='false' (string): REGISTERED (no error) -> retry_safe='false' side_effects='read_only' is_mutating=False
+retry_safe=None: REGISTERED (no error) -> retry_safe=None side_effects='read_only' is_mutating=False
+retry_safe=1 (int): REGISTERED (no error) -> retry_safe=1 side_effects='read_only' is_mutating=False
+side_effects='Mutating' (case): REGISTERED (no error) -> retry_safe=True side_effects='Mutating' is_mutating=False
+side_effects='mutating ' (trailing space): REGISTERED (no error) -> retry_safe=True side_effects='mutating ' is_mutating=False
+side_effects=None: REGISTERED (no error) -> retry_safe=True side_effects=None is_mutating=False
+idempotent='yes' (string): REGISTERED (no error) -> retry_safe=True side_effects='read_only' is_mutating=False
+risk='critical' (unknown): REGISTERED (no error) -> retry_safe=True side_effects='read_only' is_mutating=False
+
+=== C. Engine truthiness: what does `if not spec.retry_safe` do? ===
+retry_safe=True     -> bool=True  -> engine retries=True
+retry_safe=False    -> bool=False -> engine retries=False
+retry_safe=None     -> bool=False -> engine retries=False
+retry_safe='yes'    -> bool=True  -> engine retries=True
+retry_safe='false'  -> bool=True  -> engine retries=True
+retry_safe=''       -> bool=False -> engine retries=False
+retry_safe=0        -> bool=False -> engine retries=False
+retry_safe=1        -> bool=True  -> engine retries=True
+
+=== D. Authz fingerprint sensitivity to retry-field changes ===
+base fingerprint keys: ['action', 'capability', 'resource', 'resource_fingerprint', 'resource_kind', 'resource_redacted', 'risk', 'scope', 'security_relevant_params', 'side_effects']
+base: {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', 'side_effects': 'read_only', 'resource_kind': 'filesystem:path', 'security_relevant_params': {}, 'resource': 'README.md', 'resource_fingerprint': 'add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615', 'resource_redacted': False}
+after retry_safe True->False: identical=True -> {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', 'side_effects': 'read_only', 'resource_kind': 'filesystem:path', 'security_relevant_params': {}, 'resource': 'README.md', 'resource_fingerprint': 'add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615', 'resource_redacted': False}
+after side_effects read_only->mutating: identical=False
+
+=== E. capabilities_summary includes retry fields? ===
+summary action keys: ['default_verification', 'description', 'idempotent', 'name', 'param_schema', 'params', 'required_scope', 'resource_kind', 'resource_param', 'resources', 'retry_safe', 'reversible', 'risk', 'security_relevant_params', 'side_effects']
+retry_safe in summary: True, value=False
+default_verification in summary: {'policy': 'append_verified', 'args': {}}
+
+=== F. AuthorizationRequest defaults ===
+hand-built request defaults: retry_safe=True idempotent=True risk='low' side_effects='read_only'
+
+AUDIT DONE (baseline/non-canonical). No production code modified.

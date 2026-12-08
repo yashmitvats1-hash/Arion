@@ -1,0 +1,52 @@
+arion.__file__ = /tmp/canon/arion/__init__.py
+
+=== A. Registered ActionSpec inventory (bootstrap, main @77dad38) ===
+filesystem.append.append: scope='filesystem:write' risk='high' side_effects='mutating' reversible=False idempotent=False retry_safe=False resource='filesystem:path'/'path' verif={'policy': 'append_verified', 'args': {}} srp=['create'] is_mutating=True
+filesystem.read.read: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'path' verif={'policy': 'schema_keys', 'args': {'keys': ['content']}} srp=[] is_mutating=False
+filesystem.read.list: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'path' verif={'policy': 'non_empty'} srp=[] is_mutating=False
+filesystem.search.search: scope='filesystem:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'directory' verif={'policy': 'schema_keys', 'args': {'keys': ['results', 'count']}} srp=[] is_mutating=False
+filesystem.write.write: scope='filesystem:write' risk='high' side_effects='mutating' reversible=False idempotent=False retry_safe=False resource='filesystem:path'/'path' verif={'policy': 'write_verified', 'args': {}} srp=['overwrite'] is_mutating=True
+git.log.log: scope='git:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'repo' verif={'policy': 'schema_keys', 'args': {'keys': ['commits']}} srp=[] is_mutating=False
+git.log.branches: scope='git:read' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='filesystem:path'/'repo' verif={'policy': 'schema_keys', 'args': {'keys': ['branches']}} srp=[] is_mutating=False
+http.get.get: scope='http:get' risk='low' side_effects='read_only' reversible=True idempotent=True retry_safe=True resource='url'/'url' verif={'policy': 'http_status_ok', 'args': {'min': 200, 'max': 299}} srp=[] is_mutating=False
+
+--- omitted-field check: construct minimal ActionSpec ---
+minimal defaults: retry_safe=True idempotent=True reversible=True side_effects='read_only' risk='low'
+NOTE: defaults are permissive (True/read_only/low). Omitted == declared-safe.
+
+=== B. Registration validation: malformed retry fields accepted? ===
+retry_safe='yes' (string): REFUSED: capability 'fake.cap' action 'a' declares retry_safe='yes'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+retry_safe='false' (string): REFUSED: capability 'fake.cap' action 'a' declares retry_safe='false'; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+retry_safe=None: REFUSED: capability 'fake.cap' action 'a' declares retry_safe=None; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+retry_safe=1 (int): REFUSED: capability 'fake.cap' action 'a' declares retry_safe=1; a non-bool is read as truthy by every gate that tests it, so a partial effect could be retried (ADR-062 D2).
+side_effects='Mutating' (case): REFUSED: capability 'fake.cap' action 'a' declares side_effects='Mutating', which is outside the closed side-effect taxonomy ['irreversible', 'mutating', 'none', 'read_only']. Containment reads this value through is_mutating(), so an unknown value would skip the mutation lock and the durable mutation intent (ADR-062 D2).
+side_effects='mutating ' (trailing space): REFUSED: capability 'fake.cap' action 'a' declares side_effects='mutating ', which is outside the closed side-effect taxonomy ['irreversible', 'mutating', 'none', 'read_only']. Containment reads this value through is_mutating(), so an unknown value would skip the mutation lock and the durable mutation intent (ADR-062 D2).
+side_effects=None: REFUSED: capability 'fake.cap' action 'a' declares side_effects=None, which is outside the closed side-effect taxonomy ['irreversible', 'mutating', 'none', 'read_only']. Containment reads this value through is_mutating(), so an unknown value would skip the mutation lock and the durable mutation intent (ADR-062 D2).
+idempotent='yes' (string): REFUSED: capability 'fake.cap' action 'a' declares idempotent='yes'; a non-bool is read as truthy by every gate that tests it (ADR-062 D2).
+risk='critical' (unknown): REFUSED: capability 'fake.cap' action 'a' declares risk='critical', which is outside the closed risk taxonomy ['high', 'low', 'medium', 'none']. The policy decides by exact membership in risk_deny/risk_approve, so an unknown level would match neither and run with no decision (ADR-062 D2).
+
+=== C. Engine truthiness: what does `if not spec.retry_safe` do? ===
+retry_safe=True     -> bool=True  -> engine retries=True
+retry_safe=False    -> bool=False -> engine retries=False
+retry_safe=None     -> bool=False -> engine retries=False
+retry_safe='yes'    -> bool=True  -> engine retries=True
+retry_safe='false'  -> bool=True  -> engine retries=True
+retry_safe=''       -> bool=False -> engine retries=False
+retry_safe=0        -> bool=False -> engine retries=False
+retry_safe=1        -> bool=True  -> engine retries=True
+
+=== D. Authz fingerprint sensitivity to retry-field changes ===
+base fingerprint keys: ['action', 'capability', 'params_digest', 'resource', 'resource_fingerprint', 'resource_kind', 'resource_redacted', 'risk', 'scope', 'security_relevant_params', 'side_effects']
+base: {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', 'side_effects': 'read_only', 'resource_kind': 'filesystem:path', 'security_relevant_params': {}, 'params_digest': '7d6441497d2a000b8143602a7817c90abe7db88e139f89c062a1c36cfe0ad9d6', 'resource': 'README.md', 'resource_fingerprint': 'add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615', 'resource_redacted': False}
+after retry_safe True->False: identical=True -> {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', 'side_effects': 'read_only', 'resource_kind': 'filesystem:path', 'security_relevant_params': {}, 'params_digest': '7d6441497d2a000b8143602a7817c90abe7db88e139f89c062a1c36cfe0ad9d6', 'resource': 'README.md', 'resource_fingerprint': 'add2fbae57d1765d36bd2f4836c9cf254e3f15b116024b1c058e296f98246615', 'resource_redacted': False}
+after side_effects read_only->mutating: identical=False
+
+=== E. capabilities_summary includes retry fields? ===
+summary action keys: ['default_verification', 'description', 'idempotent', 'name', 'param_schema', 'params', 'required_scope', 'resource_kind', 'resource_param', 'resources', 'retry_safe', 'reversible', 'risk', 'security_relevant_params', 'side_effects', 'trusted_verification']
+retry_safe in summary: True, value=False
+default_verification in summary: {'policy': 'append_verified', 'args': {}}
+
+=== F. AuthorizationRequest defaults ===
+hand-built request defaults: retry_safe=True idempotent=True risk='low' side_effects='read_only'
+
+AUDIT DONE (baseline/non-canonical). No production code modified.
