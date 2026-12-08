@@ -1,0 +1,147 @@
+Issue #79 Agent 12 — local evidence, not CI
+Checkout:
+## arena/6e25153b-arion
+?? docs/coordination/agent-evidence/agent-12/issue79-local-evidence.txt
+?? tests/test_agent12_issue79_backlog_probes.py
+c0b34c9e048ea698e7ddf41cae8bc77e867f0038
+true
+Environment:
+Linux 6.1.158+ x86_64
+Python 3.11.2
+pytest 9.2.0
+arion import: /home/user/Arion/arion/__init__.py
+New probe SHA256:
+32dd3e87e4b8b978fa23c34377a27a8d80f4afdf3374b8feccc80c5dc89016b3  tests/test_agent12_issue79_backlog_probes.py
+Checker origin: f822a5e82f8ad4c4cc60bde8e37d0c738eeab243:docs/coordination/agent-evidence/agent-19/check_agent19_autonomy_exclusion.py
+632974c9c268d5a15bd76ffd6d006dd43ad04cb86ccf207f7af14cf00c1e101a  /tmp/agent12-issue79/check_agent19_autonomy_exclusion.py
+=== archive checker: 5c505a413de867d485a53ad8d66da5bd097cb9c2; arion tree ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 ===
+PASS: no autonomy subsystem present and none imported
+checker exit=0
+=== archive checker: 81c013cc6d18ae88edec17097fba107dc55cf2d2; arion tree c8a503ce6be44bc1a4603026fb60a22c73d4a4c0 ===
+PASS: no autonomy subsystem present and none imported
+checker exit=0
+=== archive checker: 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf; arion tree 3e0fd098840a4499d0517332589d7a70deddde88 ===
+PASS: no autonomy subsystem present and none imported
+checker exit=0
+=== archive checker: 0a4c9b42e16c496305424dbbc8a4417201f1d808; arion tree fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0 ===
+FAIL: 29 autonomy-expansion violation(s)
+  - excluded package present: arion/collaboration/ (9 module(s): __init__.py, benchmarks.py, canonical_contracts.py, conflict.py...)
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.conflict
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.canonical_contracts
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.evidence
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.benchmarks
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.verification
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.protocol
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.delegation
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.verification
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.protocol
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.delegation
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.conflict
+  - import of excluded subsystem: arion/collaboration/benchmarks.py imports arion.collaboration.evidence
+  - import of excluded subsystem: arion/collaboration/conflict.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/conflict.py imports arion.collaboration.protocol
+  - import of excluded subsystem: arion/collaboration/conflict.py imports arion.collaboration.evidence
+  - import of excluded subsystem: arion/collaboration/delegation.py imports arion.collaboration.conflict
+  - import of excluded subsystem: arion/collaboration/delegation.py imports arion.collaboration.verification
+  - import of excluded subsystem: arion/collaboration/delegation.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/delegation.py imports arion.collaboration.protocol
+  - import of excluded subsystem: arion/collaboration/delegation.py imports arion.collaboration.evidence
+  - import of excluded subsystem: arion/collaboration/evidence.py imports arion.collaboration.canonical_contracts
+  - import of excluded subsystem: arion/collaboration/misinformation.py imports arion.collaboration.evidence
+  - import of excluded subsystem: arion/collaboration/verification.py imports arion.collaboration.canonical_contracts
+  - import of excluded subsystem: arion/collaboration/verification.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/verification.py imports arion.collaboration.protocol
+  - import of excluded subsystem: arion/collaboration/verification.py imports arion.collaboration.evidence
+checker exit=1
+=== ancestry ===
+commit 5c505a413de867d485a53ad8d66da5bd097cb9c2
+parents 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+tree 5410763bd0b46dab426bc28cceed0862cefd1d25
+arion tree ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+commit 81c013cc6d18ae88edec17097fba107dc55cf2d2
+parents 958511d37117dbfac5761b2165d9e03073e31ac6
+tree 7dc780ff344c1b40318f86c61d918f8e6d6ea818
+arion tree c8a503ce6be44bc1a4603026fb60a22c73d4a4c0
+commit 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+parents ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+tree 813a9e1f620de9e78c55a0372a5b44d15a02f577
+arion tree 3e0fd098840a4499d0517332589d7a70deddde88
+commit ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+parents 55c9f768afa31696134d4c76a9c83fdce5cc943a
+tree 5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb
+arion tree ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+ancestor check 81c013cc6d18ae88edec17097fba107dc55cf2d2 exit=0
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+ancestor check 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf exit=1
+8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7
+=== probe normal ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_agent12_issue79_backlog_probes.py::test_p12_no_live_collaboration_spine_references PASSED [ 20%]
+tests/test_agent12_issue79_backlog_probes.py::test_p13_explicitly_unsafe_mutation_is_flagged PASSED [ 40%]
+tests/test_agent12_issue79_backlog_probes.py::test_p14_ledger_preserves_benign_data PASSED [ 60%]
+tests/test_agent12_issue79_backlog_probes.py::test_x15_omitted_retry_declaration_must_be_flagged XFAIL [ 80%]
+tests/test_agent12_issue79_backlog_probes.py::test_x16_ledger_should_not_retain_url_credentials XFAIL [100%]
+
+=========================== short test summary info ============================
+XFAIL tests/test_agent12_issue79_backlog_probes.py::test_x15_omitted_retry_declaration_must_be_flagged - F-COL-15: critic uses resolved retry_safe and accepts omitted declaration
+XFAIL tests/test_agent12_issue79_backlog_probes.py::test_x16_ledger_should_not_retain_url_credentials - F-COL-16: collaboration evidence ledger stores unredacted URL fields
+========================= 3 passed, 2 xfailed in 0.07s =========================
+pytest exit=0
+=== probe runxfail ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collecting ... collected 5 items
+
+tests/test_agent12_issue79_backlog_probes.py::test_p12_no_live_collaboration_spine_references PASSED [ 20%]
+tests/test_agent12_issue79_backlog_probes.py::test_p13_explicitly_unsafe_mutation_is_flagged PASSED [ 40%]
+tests/test_agent12_issue79_backlog_probes.py::test_p14_ledger_preserves_benign_data PASSED [ 60%]
+tests/test_agent12_issue79_backlog_probes.py::test_x15_omitted_retry_declaration_must_be_flagged FAILED [ 80%]
+tests/test_agent12_issue79_backlog_probes.py::test_x16_ledger_should_not_retain_url_credentials FAILED [100%]
+
+=================================== FAILURES ===================================
+______________ test_x15_omitted_retry_declaration_must_be_flagged ______________
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+        reason="F-COL-15: critic uses resolved retry_safe and accepts omitted declaration")
+    def test_x15_omitted_retry_declaration_must_be_flagged():
+        codes = critic_codes(explicit_unsafe=False)
+>       assert "NON_IDEMPOTENT_RETRY_HAZARD" in codes, f"critic issue codes: {sorted(codes)}"
+E       AssertionError: critic issue codes: []
+E       assert 'NON_IDEMPOTENT_RETRY_HAZARD' in set()
+
+tests/test_agent12_issue79_backlog_probes.py:78: AssertionError
+______________ test_x16_ledger_should_not_retain_url_credentials _______________
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError,
+        reason="F-COL-16: collaboration evidence ledger stores unredacted URL fields")
+    def test_x16_ledger_should_not_retain_url_credentials():
+        authority = _KernelEvidenceAuthority()
+        ledger = EvidenceLedger(authority)
+        rec = ledger.mint_from_capability(authority, goal_id="test", capability="http.get",
+            action="get", source_uri="https://userpass@allowed.example.invalid/start?receipt=RECEIPTSECRET123#frag",
+            independence_group="http", trust_tier=EvidenceTrustTier.EXTERNAL_UNTRUSTED,
+            observation={"status": 200, "url": "https://allowed.example.invalid/data?receipt=RECEIPTSECRET123#frag"},
+            captured_at_ms=100)
+        serialized = repr(rec.to_dict())
+        leaked = [s for s in ("userpass", "RECEIPTSECRET123", "#frag") if s in serialized]
+>       assert not leaked, f"synthetic credential components retained: {leaked}"
+E       AssertionError: synthetic credential components retained: ['userpass', 'RECEIPTSECRET123', '#frag']
+E       assert not ['userpass', 'RECEIPTSECRET123', '#frag']
+
+tests/test_agent12_issue79_backlog_probes.py:93: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent12_issue79_backlog_probes.py::test_x15_omitted_retry_declaration_must_be_flagged
+FAILED tests/test_agent12_issue79_backlog_probes.py::test_x16_ledger_should_not_retain_url_credentials
+========================= 2 failed, 3 passed in 0.07s ==========================
+pytest exit=1

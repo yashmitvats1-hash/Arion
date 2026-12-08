@@ -1,0 +1,68 @@
+{
+  "agent": "Agent 12 — Collaboration",
+  "issue": 45,
+  "registry_issue": 32,
+  "report_pr": 42,
+  "branch": "arena/6e25153b-arion",
+  "tested_collaboration_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+  "main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "pr30_agent1_sha": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+  "pr31_sha": "4346f1fa5223dbbed5c26e135fb01a17b38148c4",
+  "agent3_contract_sha": "f10fda73f2b99812beb7847f8ba3ff577a4b96c6",
+  "isolation_confirmed": true,
+  "live_orchestrator_built": false,
+  "production_arion_diff_lines": 0,
+  "github_actions_ci": "NOT RUN",
+  "allocated_adr_from_agent1": "ADR-069 (deferred until post-reliability)",
+  "backlog_items": [
+    {
+      "id": "COL-REM-01",
+      "topic": "contract_divergence",
+      "defects": ["F-COL-09", "F-COL-10", "F-COL-11", "C-AUD-06"],
+      "unresolved_xfail_probes": ["test_x09", "test_x10", "test_x11", "ADV-35"],
+      "depends_on": ["Agent 3 normative contract", "Agent 6 canonical outcomes.py + promotion.py", "Agent 28 PASS"]
+    },
+    {
+      "id": "COL-REM-02",
+      "topic": "replay_and_duplicate_ids",
+      "defects": ["F-COL-01", "F-COL-08"],
+      "unresolved_xfail_probes": ["test_x01", "test_x08"]
+    },
+    {
+      "id": "COL-REM-03",
+      "topic": "lease_binding",
+      "defects": ["F-COL-02"],
+      "unresolved_xfail_probes": ["test_x02"]
+    },
+    {
+      "id": "COL-REM-04",
+      "topic": "persistence_and_restart",
+      "defects": ["F-COL-03"],
+      "unresolved_xfail_probes": ["test_x03"]
+    },
+    {
+      "id": "COL-REM-05",
+      "topic": "scoped_cancellation",
+      "defects": ["F-COL-04"],
+      "unresolved_xfail_probes": ["test_x04"]
+    },
+    {
+      "id": "COL-REM-06",
+      "topic": "malformed_envelopes_and_aggregation",
+      "defects": ["F-COL-05", "F-COL-07", "C-AUD-01", "C-AUD-02", "C-AUD-03", "C-AUD-04", "C-AUD-05"],
+      "unresolved_xfail_probes": ["test_x05", "test_x07", "ADV-12", "ADV-28", "ADV-29", "ADV-31", "ADV-32"]
+    },
+    {
+      "id": "COL-REM-07",
+      "topic": "prompt_injection_and_exfiltration",
+      "defects": ["F-COL-06"],
+      "unresolved_xfail_probes": ["test_x06"]
+    },
+    {
+      "id": "COL-REM-08",
+      "topic": "adr_069_renumbering",
+      "defects": ["ADR-TBD"],
+      "allocated_target": "docs/adr/ADR-069-risk-gated-multi-agent-collaboration.md"
+    }
+  ]
+}

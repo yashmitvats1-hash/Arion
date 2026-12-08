@@ -1,0 +1,245 @@
+=== 1. SAME-SHA AUTONOMY/COLLABORATION EXCLUSION AUDIT (Agent 19 checker @ ef89174) ===
+[main @ 77dad38ed05e4992a471f86c205a626e96ab81a0] arion_tree=86d8375181a48b37d31b2167cd1058ca0ef905b8 exit_code=0
+PASS: no autonomy subsystem present and none imported
+[canonical_base_step1 @ d03f4b02d8dc68efe589f5f86d23d4f84091a235] arion_tree=906776843295cac07afa3b498dbe8af851086911 exit_code=0
+PASS: no autonomy subsystem present and none imported
+[agent6_port_tested @ c850715082d3618c7617669718ac785f4dec2401] arion_tree=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 exit_code=0
+PASS: no autonomy subsystem present and none imported
+[agent6_pr62_tip @ 8959ba233e3599e70ecf3f85a27967a2dc8a36ce] arion_tree=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 exit_code=0
+PASS: no autonomy subsystem present and none imported
+[agent12_branch_control @ 0a4c9b42e16c496305424dbbc8a4417201f1d808] arion_tree=fcf6f29e7bd96a143be31a5a23dc3a6b6ddb1cf0 exit_code=1
+FAIL: 29 autonomy-expansion violation(s)
+  - excluded package present: arion/collaboration/ (9 module(s): __init__.py, benchmarks.py, canonical_contracts.py, conflict.py...)
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.benchmarks
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.misinformation
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.canonical_contracts
+  - import of excluded subsystem: arion/collaboration/__init__.py imports arion.collaboration.verification
+
+=== 2. ISSUE #61 ROUND 4 BACKLOG PROBES (NORMAL RUN) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 4 items
+
+tests/test_agent12_round4_issue61_backlog_probes.py .xxx                 [100%]
+
+========================= 1 passed, 3 xfailed in 0.08s =========================
+
+=== 3. ISSUE #61 ROUND 4 BACKLOG PROBES (--runxfail EXECUTION PROOF) ===
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 4 items
+
+tests/test_agent12_round4_issue61_backlog_probes.py .FFF                 [100%]
+
+=================================== FAILURES ===================================
+______ test_x12_blank_schema_keys_and_error_shaped_observations_fail_open ______
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason=(
+            "F-COL-12 (Issue #61 / Agent 22 / Agent 3 V-AUTH-1b,2,2c): collaboration classifiers "
+            "accept blank/non-string schema_keys.keys and classify {'ok': False} / {'error': 'boom'} "
+            "non-HTTP observations as SUCCEEDED."
+        ),
+    )
+    def test_x12_blank_schema_keys_and_error_shaped_observations_fail_open() -> None:
+        # Precondition / positive control: valid schema_keys with non-empty string key is True
+        assert is_verification_policy_non_vacuous(
+            VerificationPolicy(policy="schema_keys", args={"keys": ["content"]})
+        ) is True
+    
+        # 1. Malformed schema_keys.keys: empty/whitespace strings and non-string ints
+        blank_keys_accepted = is_verification_policy_non_vacuous(
+            VerificationPolicy(policy="schema_keys", args={"keys": ["", "   "]})
+        )
+        int_keys_accepted = is_verification_policy_non_vacuous(
+            VerificationPolicy(policy="schema_keys", args={"keys": [123]})
+        )
+    
+        # 2. Explicit ok=False and top-level error-shaped dict on non-HTTP capability
+        out_ok_false, _ = classify_executed_step_outcome(
+            capability="filesystem.read",
+            action="read",
+            verification=VerificationPolicy(policy="non_empty", args={}),
+            verification_passed=True,
+            observation={"ok": False, "content": "partial"},
+            attempts=1,
+        )
+        out_err_dict, _ = classify_executed_step_outcome(
+            capability="filesystem.read",
+            action="read",
+            verification=VerificationPolicy(policy="non_empty", args={}),
+            verification_passed=True,
+            observation={"error": "disk_io_failure"},
+            attempts=1,
+        )
+    
+        kernel = _KernelEvidenceAuthority()
+        ledger = EvidenceLedger(kernel)
+        ev_err = ledger.mint_from_capability(
+            kernel,
+            goal_id="g-x12",
+            capability="filesystem.read",
+            action="read",
+            source_uri="filesystem:bad.txt",
+            independence_group="fs_live",
+            trust_tier=EvidenceTrustTier.AUTHORITATIVE_LIVE,
+            observation={"ok": False, "error": "read_failed"},
+            captured_at_ms=100,
+        )
+    
+>       assert (
+            not blank_keys_accepted
+            and not int_keys_accepted
+            and out_ok_false == CanonicalStepOutcome.FAILED
+            and out_err_dict == CanonicalStepOutcome.FAILED
+            and not ev_err.is_verified_success()
+        ), (
+            f"Fail-open on Issue #61 verification rules: blank_keys_accepted={blank_keys_accepted}, "
+            f"int_keys_accepted={int_keys_accepted}, out_ok_false={out_ok_false}, "
+            f"out_err_dict={out_err_dict}, ev_err.is_verified_success={ev_err.is_verified_success()}"
+        )
+E       AssertionError: Fail-open on Issue #61 verification rules: blank_keys_accepted=True, int_keys_accepted=True, out_ok_false=CanonicalStepOutcome.SUCCEEDED, out_err_dict=CanonicalStepOutcome.SUCCEEDED, ev_err.is_verified_success=True
+E       assert (not True)
+
+tests/test_agent12_round4_issue61_backlog_probes.py:153: AssertionError
+_ test_x13_conflicting_authoritative_live_observations_certified_verified_instead_of_fail_closed _
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason=(
+            "F-COL-13 (Issue #61 / Agent 3 D-4 OBS-1..4): IndependentClaimVerifier.verify_disjoint "
+            "returns verified=True when two fresh AUTHORITATIVE_LIVE observations disagree on the same topic."
+        ),
+    )
+    def test_x13_conflicting_authoritative_live_observations_certified_verified_instead_of_fail_closed() -> None:
+        kernel = _KernelEvidenceAuthority()
+        ledger = EvidenceLedger(kernel)
+    
+        # Two distinct, fresh AUTHORITATIVE_LIVE sources report contradictory values for service.port
+        ev1 = ledger.mint_from_capability(
+            kernel,
+            goal_id="g-x13",
+            capability="filesystem.read",
+            action="read",
+            source_uri="filesystem:config_primary.json",
+            independence_group="cfg_primary",
+            trust_tier=EvidenceTrustTier.AUTHORITATIVE_LIVE,
+            observation={"port": 8080},
+            extracted_facts={"service.port": "8080"},
+            captured_at_ms=100,
+        )
+        ev2 = ledger.mint_from_capability(
+            kernel,
+            goal_id="g-x13",
+            capability="filesystem.read",
+            action="read",
+            source_uri="filesystem:config_replica.json",
+            independence_group="cfg_replica",
+            trust_tier=EvidenceTrustTier.AUTHORITATIVE_LIVE,
+            observation={"port": 9443},
+            extracted_facts={"service.port": "9443"},
+            captured_at_ms=105,
+        )
+        assert ev1.is_fresh(110) and ev2.is_fresh(110)
+    
+        report = IndependentClaimVerifier().verify_disjoint(
+            topic_key="service.port",
+            excluded_independence_groups=set(),
+            ledger=ledger,
+            now_ms=110,
+        )
+    
+>       assert report.verified is False, (
+            f"Expected conflicting AUTHORITATIVE_LIVE observations (8080 vs 9443) to fail closed "
+            f"(verified=False per Agent 3 OBS-1..4), but got verified={report.verified}, "
+            f"authoritative_value={report.authoritative_value!r}"
+        )
+E       AssertionError: Expected conflicting AUTHORITATIVE_LIVE observations (8080 vs 9443) to fail closed (verified=False per Agent 3 OBS-1..4), but got verified=True, authoritative_value='9443'
+E       assert True is False
+E        +  where True = CleanRoomVerificationReport(topic_key='service.port', verified=True, authoritative_value='9443', disjoint_evidence_ids...ication resolved service.port='9443' via filesystem:config_replica.json (group=cfg_replica, tier=authoritative_live).").verified
+
+tests/test_agent12_round4_issue61_backlog_probes.py:212: AssertionError
+_ test_x14_human_escalation_dossier_omits_f07b_ordered_multi_resource_bindings _
+
+    @pytest.mark.xfail(
+        strict=True,
+        raises=AssertionError,
+        reason=(
+            "F-COL-14 (Issue #61 / Agent 19 F07b): HumanEscalationDossier omits ordered complete "
+            "(role, kind, canonical_identity) multi-resource bindings and approval digests."
+        ),
+    )
+    def test_x14_human_escalation_dossier_omits_f07b_ordered_multi_resource_bindings() -> None:
+        reg = CapabilityRegistry()
+        reg.register(_TwoRoleMoveFixtureCap())
+        ledger = EvidenceLedger(_KernelEvidenceAuthority())
+    
+        step_a = PlanStep(
+            index=0,
+            intent="Move draft to archive_a",
+            capability="filesystem.move_fixture",
+            action="move",
+            scope="filesystem:write",
+            params={"source": "draft.md", "dest": "archive_a.md"},
+            verification=VerificationPolicy(policy="non_empty", args={}),
+            max_attempts=1,
+        )
+        step_b = PlanStep(
+            index=0,
+            intent="Move draft to archive_b",
+            capability="filesystem.move_fixture",
+            action="move",
+            scope="filesystem:write",
+            params={"source": "draft.md", "dest": "archive_b.md"},
+            verification=VerificationPolicy(policy="non_empty", args={}),
+            max_attempts=1,
+        )
+        res = ConflictResolver(contested_mutation_margin=0.12).resolve(
+            goal_description="Archive draft.md",
+            candidates=[
+                CandidateBundle(
+                    PlanProposal("pa", "s", "ag1", "m1", (step_a,), "move to archive_a.md", 0.85),
+                    CritiqueVerdict("pa", "c1", True, (), False),
+                ),
+                CandidateBundle(
+                    PlanProposal("pb", "s", "ag2", "m2", (step_b,), "move to archive_b.md", 0.84),
+                    CritiqueVerdict("pb", "c1", True, (), False),
+                ),
+            ],
+            registry=reg,
+            ledger=ledger,
+        )
+        assert res.status == ResolutionStatus.ESCALATE_HUMAN_APPROVAL
+        assert res.escalation_dossier is not None
+    
+        dossier_items = res.escalation_dossier.competing_proposals
+        assert len(dossier_items) == 2
+        has_bound_resource_roles = all(
+            "bound_resources" in item or "resource_roles" in item
+            for item in dossier_items
+        )
+    
+>       assert has_bound_resource_roles, (
+            "HumanEscalationDossier competing_proposals lack F07b ordered complete "
+            f"(role, kind, canonical_identity) resource bindings; keys={sorted(dossier_items[0].keys())}"
+        )
+E       AssertionError: HumanEscalationDossier competing_proposals lack F07b ordered complete (role, kind, canonical_identity) resource bindings; keys=['answer_summary', 'cited_evidence_ids', 'cited_memory_ids', 'confidence', 'model_family', 'optional_step_indices', 'parent_envelope_ids', 'proposal_id', 'proposer_id', 'steps', 'subtask_id']
+E       assert False
+
+tests/test_agent12_round4_issue61_backlog_probes.py:277: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent12_round4_issue61_backlog_probes.py::test_x12_blank_schema_keys_and_error_shaped_observations_fail_open
+FAILED tests/test_agent12_round4_issue61_backlog_probes.py::test_x13_conflicting_authoritative_live_observations_certified_verified_instead_of_fail_closed
+FAILED tests/test_agent12_round4_issue61_backlog_probes.py::test_x14_human_escalation_dossier_omits_f07b_ordered_multi_resource_bindings
+========================= 3 failed, 1 passed in 0.08s ==========================
+
+=== 4. ALL 7 AGENT 12 SUITES COMBINED (120 TESTS) ===
+.xxx..........xxxxxxxxxxx...........x...............xx.xx..x............ [ 60%]
+....xxx....xxxxxxxxxxxxxx....xxxxxx.............                         [100%]

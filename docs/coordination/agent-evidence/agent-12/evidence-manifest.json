@@ -1,0 +1,45 @@
+{
+  "agent": "Agent 12 — Collaboration subsystem independent review",
+  "branch": "arena/6e25153b-arion",
+  "branch_note": "Arena session branch name is fixed to arena/6e25153b-arion (cannot create or switch to agent-12/*).",
+  "base_main_merge_base_sha": "8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7",
+  "origin_main_sha_inspected": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "coordination_branch_sha_inspected": "a4e3fa4b8a6de86d5f56903e54281d2ca54950eb",
+  "tested_collaboration_source_sha": "0a4c9b42e16c496305424dbbc8a4417201f1d808",
+  "agent3_semantic_reference_sha": "f10fda73f2b99812beb7847f8ba3ff577a4b96c6",
+  "production_arion_diff_lines": 0,
+  "github_actions_ci_runs": 0,
+  "environment": {
+    "os": "Linux 6.1.158",
+    "python": "3.11.2",
+    "pytest": "9.2.0",
+    "execution_mode": "local_offline_deterministic_sandbox"
+  },
+  "commands_executed": [
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_collaboration_review_probes.py -v",
+      "exit_code": 0,
+      "summary": "10 passed, 11 xfailed (strict=True, raises=AssertionError)"
+    },
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_collaboration_review_probes.py --runxfail -v",
+      "exit_code": 1,
+      "summary": "11 failed, 10 passed (all 11 X01..X11 fail strictly on terminal desired-invariant AssertionError)"
+    },
+    {
+      "command": ".venv/bin/pytest tests/test_agent12_round4_collaboration_review_probes.py tests/test_agent12_round3_adversarial_collaboration.py tests/test_round2_2_canonical_alignment_and_false_success.py tests/test_round2_1_canonical_outcome_truth.py tests/test_false_success_memory_reliability_e2e.py tests/test_multi_agent_collaboration.py -q",
+      "exit_code": 0,
+      "summary": "76 passed, 40 xfailed, 0 failed"
+    },
+    {
+      "command": ".venv/bin/pytest -q",
+      "exit_code": 0,
+      "summary": "2129 passed, 2 skipped, 40 xfailed, 0 failed (214.4s)"
+    }
+  ],
+  "verdict": {
+    "canonical_reliability_candidate": "DEFER (exclude arion/collaboration/** from Agent 6 build; 0 files touched)",
+    "isolated_branch_package": "RETAIN on arena/6e25153b-arion pending post-reliability remediation of F-COL-01..F-COL-08 and C-AUD-01..C-AUD-05",
+    "competing_local_outcome_shim": "REJECT arion/collaboration/canonical_contracts.py once Agent 6 lands canonical arion/state/outcomes.py and arion/memory/promotion.py"
+  }
+}

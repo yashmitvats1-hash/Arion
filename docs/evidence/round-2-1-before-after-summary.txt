@@ -1,0 +1,19 @@
+======================================================================================================================
+ARION ROUND 2.1 — 12-SCENARIO EMPIRICAL BEFORE (main@8e490eff) vs. AFTER (CANONICAL OUTCOME CONTRACT) MATRIX
+======================================================================================================================
+ID   | Scenario                                               | Defect@main | AFTER Goal | AFTER Prefer / Supersede
+----------------------------------------------------------------------------------------------------------------------
+S01  | All required steps skipped                             | True        | blocked    | prefer=[]
+S02  | Some required steps skipped                            | True        | blocked    | prefer=['.']
+S03  | Optional step skipped while all required work succeeds | True        | completed  | prefer=['primary.txt']
+S04  | Authorization denied                                   | True        | blocked    | prefer=[]
+S05  | Capability execution fails                             | True        | active     | prefer=[]
+S06  | HTTP response has valid shape but unsuccessful status  | True        | active     | prefer=[]
+S07  | Verification is unverifiable                           | True        | blocked    | prefer=[]
+S08  | Task interrupted before execution                      | True        | active     | prefer=[]
+S09  | Mutation becomes in-doubt after a crash                | True        | blocked    | prefer=[]
+S10  | Repeated attempts produce conflicting observations     | True        | active     | prefer=[] volatile=['volatile.txt']
+S11  | False guidance already exists in memory                | True        | active     | prefer=[] quarantine=['ghost_poison.txt']
+S12  | Later successful execution genuinely validates previou | True        | completed  | prefer=['report.txt'] supersede=['report.txt']
+======================================================================================================================
+Total scenarios reproduced as confirmed defects/gaps on main@8e490eff: 12/12

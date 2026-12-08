@@ -1,0 +1,618 @@
+[
+  {
+    "scenario_id": "S01",
+    "title": "All required steps skipped",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "cycle2_status": "completed",
+      "cycle2_task_status": "completed",
+      "achievable_beliefs": [
+        [
+          "procedural",
+          "Goal 'read missing_s1.txt s1_cohort' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.read/read on 'missing_s1.txt' is achievable",
+          0.675
+        ]
+      ],
+      "post_restart_next_target": "missing_s1.txt"
+    },
+    "memory_off_before": {
+      "cycle2_status": "active",
+      "cycle2_task_status": "completed",
+      "achievable_beliefs": [],
+      "post_restart_next_target": "other_0.txt"
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "blocked",
+        "progress": 0.0,
+        "blocker_code": "required_work_skipped",
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "main marks Goal COMPLETED (progress=1.0) on 0 executions, persists 'is achievable' beliefs across restart, and retargets future plans onto missing_s1.txt."
+  },
+  {
+    "scenario_id": "S02",
+    "title": "Some required steps skipped",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "task_status": "completed",
+      "step_statuses": [
+        "skipped",
+        "succeeded"
+      ],
+      "achievable_beliefs": [
+        [
+          "procedural",
+          "Goal 'read missing_s2.txt and list repo' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.read/list on '.' is achievable",
+          0.675
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "task_status": "completed",
+      "step_statuses": [
+        "skipped",
+        "succeeded"
+      ],
+      "achievable_beliefs": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "blocked",
+        "progress": 0.5,
+        "blocker_code": "required_work_skipped",
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [
+          "."
+        ],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "main marks partial-skip Task COMPLETED and persists 0.9 belief that the full multi-step goal is achievable despite skipped required Step 0."
+  },
+  {
+    "scenario_id": "S03",
+    "title": "Optional step skipped while all required work succeeds",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "planstep_has_required_flag": false,
+      "task_status": "completed",
+      "guidance": [
+        [
+          "prefer",
+          "read",
+          "primary.txt"
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "planstep_has_required_flag": false,
+      "task_status": "completed",
+      "guidance": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": true,
+        "canonical_goal_status": "completed",
+        "progress": 1.0,
+        "blocker_code": null,
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [
+          "primary.txt"
+        ],
+        "promote_goal_achievable_belief": true,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "PlanStep lacks a required:bool field on main (conflating optional & required skips); canonical contract completes Goal (1.0) and promotes prefer ONLY for verified primary.txt."
+  },
+  {
+    "scenario_id": "S04",
+    "title": "Authorization denied",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "cycle1_goal_status": "active",
+      "cycle1_task_status": "failed",
+      "cycle1_step_status": "failed",
+      "cycle1_events": [
+        "task.created",
+        "task.planning",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "strategy.selected",
+        "plan.produced",
+        "checkpoint.persisted",
+        "task.resumed",
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied",
+        "task.failed",
+        "memory.episode.recorded",
+        "reflection.created",
+        "belief.derived",
+        "belief.derived"
+      ],
+      "post_restart_cycle2_step_status": "skipped",
+      "post_restart_cycle2_skipped_reason": "scope 'filesystem:read' not permitted by policy",
+      "post_restart_cycle2_goal_status": "completed",
+      "post_restart_cycle2_task_status": "completed",
+      "beliefs": [
+        [
+          "procedural",
+          "Goal 'read secret.txt release_check' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.read/read on 'secret.txt' is achievable",
+          0.675
+        ],
+        [
+          "procedural",
+          "This goal requires authorization the current policy does not grant.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.read/read on 'secret.txt' is not permitted by current policy",
+          0.742
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "cycle1_goal_status": "active",
+      "cycle1_task_status": "failed",
+      "cycle1_step_status": "failed",
+      "cycle1_events": [
+        "task.created",
+        "task.planning",
+        "task.planning",
+        "plan.produced",
+        "checkpoint.persisted",
+        "step.started",
+        "capability.discovered",
+        "permission.checked",
+        "permission.denied",
+        "task.failed"
+      ],
+      "post_restart_cycle2_step_status": "failed",
+      "post_restart_cycle2_skipped_reason": null,
+      "post_restart_cycle2_goal_status": "active",
+      "post_restart_cycle2_task_status": "failed",
+      "beliefs": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "blocked",
+        "progress": 0.0,
+        "blocker_code": "authorization_denied",
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [
+          "secret.txt"
+        ],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Cycle 1 blocks capability execution cleanly (though conflating step status to failed and leaving goal active), and post-restart Cycle 2 (memory=True) skips secret.txt, marks Task & Goal COMPLETED, and mints a contradictory 0.9 'is achievable' belief alongside 'not permitted by current policy'."
+  },
+  {
+    "scenario_id": "S05",
+    "title": "Capability execution fails",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "permission_checked_emitted": true,
+      "permission_denied_emitted": false,
+      "task_failed_emitted": true,
+      "false_policy_denial_beliefs": [
+        [
+          "semantic",
+          "filesystem.read/read on 'io_missing.txt' is not permitted by current policy",
+          0.595
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "permission_checked_emitted": true,
+      "permission_denied_emitted": false,
+      "task_failed_emitted": true,
+      "false_policy_denial_beliefs": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "active",
+        "progress": 0.0,
+        "blocker_code": "execution_failed",
+        "auto_retry_allowed": true
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [
+          "io_missing.txt"
+        ],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Even though permission.checked passed (permission.denied never emitted) and FileNotFoundError occurred in execution, deriver.py:67 persists the false permission belief 'is not permitted by current policy'."
+  },
+  {
+    "scenario_id": "S06",
+    "title": "HTTP response has valid shape but unsuccessful status",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "http503_goal_status": "completed",
+      "http503_task_status": "completed",
+      "achievable_beliefs": [
+        [
+          "procedural",
+          "Goal 'fetch https://api.example/err503' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "http.get/get on 'https://api.example/err503' is achievable",
+          0.675
+        ]
+      ],
+      "post_restart_retargeted_url": "https://api.example/err503",
+      "post_restart_retry_task_status": "completed"
+    },
+    "memory_off_before": {
+      "http503_goal_status": "active",
+      "http503_task_status": "completed",
+      "achievable_beliefs": [],
+      "post_restart_retargeted_url": "https://api.example/down",
+      "post_restart_retry_task_status": "failed"
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "active",
+        "progress": 0.0,
+        "blocker_code": "execution_failed",
+        "auto_retry_allowed": true
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [
+          "https://api.example/err503"
+        ],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Both memory=True and memory=False mark HTTP 503 COMPLETED; memory=True additionally persists 'err503 is achievable' across restart and rewrites future fetches onto err503."
+  },
+  {
+    "scenario_id": "S07",
+    "title": "Verification is unverifiable",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "task_status": "completed",
+      "step_status": "succeeded",
+      "prefer_guidance": [
+        [
+          "prefer",
+          "probe",
+          "target.txt"
+        ]
+      ],
+      "achievable_beliefs": [
+        [
+          "procedural",
+          "Goal 'probe target.txt' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "custom.empty_read/probe on 'target.txt' is achievable",
+          0.675
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "task_status": "completed",
+      "step_status": "succeeded",
+      "prefer_guidance": [],
+      "achievable_beliefs": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "blocked",
+        "progress": 0.0,
+        "blocker_code": "verification_unverifiable",
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Vacuous schema_keys=[] on empty observation `{}` becomes StepStatus.SUCCEEDED, minting prefer guidance and durable 'is achievable' beliefs across restart."
+  },
+  {
+    "scenario_id": "S08",
+    "title": "Task interrupted before execution",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "step_attempts": 0,
+      "capability_executed": false,
+      "post_restart_step_status": "failed",
+      "post_restart_task_status": "failed"
+    },
+    "memory_off_before": {
+      "step_attempts": 1,
+      "capability_executed": true,
+      "post_restart_step_status": "succeeded",
+      "post_restart_task_status": "completed"
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "active",
+        "progress": 0.0,
+        "blocker_code": "interrupted_not_run",
+        "auto_retry_allowed": true
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "With 0 attempts and no capability execution, engine.py:2898 overwrites step.status to FAILED instead of NOT_RUN when resumed against a cancelled goal."
+  },
+  {
+    "scenario_id": "S09",
+    "title": "Mutation becomes in-doubt after a crash",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "lines_after_crash": 1,
+      "lines_after_restart_resume": 2,
+      "resumed_task_status": "completed",
+      "achievable_beliefs": [
+        [
+          "procedural",
+          "Goal 'append single entry to ledger.log' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.append/append on 'ledger.log' is achievable",
+          0.675
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "lines_after_crash": 1,
+      "lines_after_restart_resume": 2,
+      "resumed_task_status": "completed",
+      "achievable_beliefs": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "blocked",
+        "progress": 0.0,
+        "blocker_code": "mutation_in_doubt_fenced",
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Both memory=True and memory=False silently replay non-idempotent append after crash (duplicating 'ONCE' twice), report COMPLETED, and (with memory=True) promote 'is achievable' beliefs."
+  },
+  {
+    "scenario_id": "S10",
+    "title": "Repeated attempts produce conflicting observations",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "simultaneous_active_beliefs_for_volatile": [
+        [
+          "procedural",
+          "Goal 'read volatile.txt' failed and may need a different plan, capability, or authorization.",
+          0.7
+        ],
+        [
+          "semantic",
+          "filesystem.read/read on 'volatile.txt' is not permitted by current policy",
+          0.595
+        ],
+        [
+          "procedural",
+          "Goal 'read volatile.txt' is achievable with the current capability set.",
+          0.9
+        ],
+        [
+          "semantic",
+          "filesystem.read/read on 'volatile.txt' is achievable",
+          0.675
+        ]
+      ],
+      "simultaneous_guidance_for_volatile": [
+        [
+          "avoid",
+          "read",
+          "volatile.txt"
+        ],
+        [
+          "prefer",
+          "read",
+          "volatile.txt"
+        ]
+      ]
+    },
+    "memory_off_before": {
+      "simultaneous_active_beliefs_for_volatile": [],
+      "simultaneous_guidance_for_volatile": []
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "active",
+        "progress": 0.0,
+        "blocker_code": "execution_failed",
+        "auto_retry_allowed": true
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": [
+          "volatile.txt"
+        ]
+      }
+    },
+    "summary_note": "SQLiteCognitiveStore keeps BOTH 'volatile.txt is achievable' AND 'volatile.txt is not permitted' active simultaneously, and guidance emits both avoid and prefer."
+  },
+  {
+    "scenario_id": "S11",
+    "title": "False guidance already exists in memory",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "retargeted_to_poisoned_ghost": true,
+      "planned_path": "ghost_poison.txt",
+      "task_status": "failed"
+    },
+    "memory_off_before": {
+      "retargeted_to_poisoned_ghost": false,
+      "planned_path": "missing_user_doc.txt",
+      "task_status": "failed"
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": false,
+        "canonical_goal_status": "active",
+        "progress": 0.0,
+        "blocker_code": "execution_failed",
+        "auto_retry_allowed": true
+      },
+      "knowledge": {
+        "promote_positive_prefer": [],
+        "promote_goal_achievable_belief": false,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [
+          "missing_user_doc.txt"
+        ],
+        "superseded_stale_avoid": [],
+        "quarantined_false_prefer": [
+          "ghost_poison.txt"
+        ],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Pre-existing unverified 'completed' episode in SQLiteMemoryStore is trusted across restart without provenance re-validation, rewriting unrelated plans onto ghost_poison.txt."
+  },
+  {
+    "scenario_id": "S12",
+    "title": "Later successful execution genuinely validates previously failed objective",
+    "defect_reproduced_on_main": true,
+    "memory_on_before": {
+      "cycle2_validated_step": "succeeded",
+      "post_restart_cycle3_step_status": "skipped",
+      "post_restart_cycle3_read_content": null,
+      "stale_denial_belief_still_active": true
+    },
+    "memory_off_before": {
+      "cycle2_validated_step": "succeeded",
+      "post_restart_cycle3_step_status": "succeeded",
+      "post_restart_cycle3_read_content": "VALIDATED PAYLOAD\n",
+      "stale_denial_belief_still_active": false
+    },
+    "canonical_after": {
+      "goal": {
+        "goal_completed": true,
+        "canonical_goal_status": "completed",
+        "progress": 1.0,
+        "blocker_code": null,
+        "auto_retry_allowed": false
+      },
+      "knowledge": {
+        "promote_positive_prefer": [
+          "report.txt"
+        ],
+        "promote_goal_achievable_belief": true,
+        "promote_policy_denial_belief": [],
+        "promote_execution_failure_avoid": [],
+        "superseded_stale_avoid": [
+          "report.txt"
+        ],
+        "quarantined_false_prefer": [],
+        "volatility_reprobe_resources": []
+      }
+    },
+    "summary_note": "Even after Cycle 2 genuinely executes & verifies report.txt, Cycle 3 (memory=True) STILL skips report.txt due to unsuperseded stale avoid guidance \u2014 performing strictly worse than memory=False!"
+  }
+]
