@@ -1,0 +1,1342 @@
+{
+  "arion_import_file": "/tmp/a22_patch_lab/agent3_85ac43a/arion/__init__.py",
+  "cases": [
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D1_http200_declared",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "SUCCEED",
+      "goal_status": "completed",
+      "id": "D1_01_http200_declared_http_status_ok",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "http_status_ok",
+            "status": 200
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D1_http200_declared",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "SUCCEED",
+      "goal_status": "completed",
+      "id": "D1_02_http200_http_get_default",
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_NEGATIVE"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D1_http200_declared",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "SUCCEED",
+      "goal_status": "completed",
+      "id": "D1_03_http204_empty_body_2xx",
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D1_http200_declared",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D1_04_http204_rejected_when_bounds_200_only",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "unknown_policy_error": false,
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "http_status_ok",
+            "status": 204
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_100_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 100
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 100
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_302_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 302
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 302
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_400_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 400
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 400
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_403_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 403
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 403
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_404_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 404
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 404
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_429_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 429
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 429
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_500_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 500
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 500
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D2_non_2xx",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D2_http_503_valid_json_body",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 503
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [],
+            "outcome": "failed",
+            "policy": "schema_keys",
+            "upstream_status": 503
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 2,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D3_missing_status",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": null
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D3_null_status",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": null
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D3_str_status_200",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": null
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D3_bool_status_true",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": true
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D3_float_status_200",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": null
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D3_null_body_with_200",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "http_status_ok",
+            "status": 200
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 0,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D3_truncated_tcp_content_length_200",
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_args": {
+        "keys": [
+          "status",
+          "body"
+        ]
+      },
+      "applied_policy": "schema_keys",
+      "calls": 2,
+      "dimension": "D3_malformed_status_or_body",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D3_redirect_json_to_html_login_wall",
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_r21_c07_error_and_404",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_error_only_no_status_no_ok",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_error_with_string_status",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_ok_false_with_status_200",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_ok_int_zero",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_ok_str_false",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D4_error_shaped_non_http",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D4_success_false_envelope",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "outcome": "succeeded",
+            "policy": "non_empty",
+            "result": true
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D5_missing_keys_arg_r21_c07b",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D5_empty_keys_list",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D5_blank_key_string",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "episode_outcomes": [
+        "completed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "completed",
+      "id": "D5_string_keys_iterated_chars",
+      "positive_beliefs": [
+        "probe.nonhttp/get on None is achievable"
+      ],
+      "step_outcome": "succeeded",
+      "step_status": "succeeded",
+      "task_status": "completed",
+      "ver_events": [
+        [
+          "verification.passed",
+          true,
+          {
+            "missing": [],
+            "outcome": "succeeded",
+            "policy": "schema_keys"
+          }
+        ]
+      ],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_policy": "schema_keys",
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D5_missing_required_key_control",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "missing": [
+              "sig"
+            ],
+            "outcome": "failed",
+            "policy": "schema_keys"
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "calls": 1,
+      "dimension": "D5_schema_keys",
+      "error": "TypeError(\"'int' object is not iterable\")",
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "CRASHED_TYPEERROR",
+      "id": "D5_int_keys_no_uncaught_typeerror",
+      "step_status": "RUNNING",
+      "task_status": "RUNNING",
+      "ver_events": [],
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "dimension": "D6_proposer_override",
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "id": "D6_01_plan_validator_cannot_weaken_http_get",
+      "validated_args": {},
+      "validated_policy": "non_empty",
+      "verdict": "FAIL_FALSE_POSITIVE"
+    },
+    {
+      "applied_args": {},
+      "applied_policy": "non_empty",
+      "calls": 1,
+      "dimension": "D6_proposer_override",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D6_02_direct_step_non_empty_override_http500",
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "non_empty",
+            "result": true,
+            "upstream_status": 500
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "non_empty",
+      "dimension": "D6_proposer_override",
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "id": "D6_03_rehydrated_sqlite_non_empty_override_http500",
+      "step_status": "failed",
+      "task_status": "failed",
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D6_proposer_override",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D6_04_proposer_widens_http_status_bounds_599",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "unknown_policy_error": false,
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": 500
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "applied_policy": "http_status_ok",
+      "calls": 1,
+      "dimension": "D6_proposer_override",
+      "episode_outcomes": [
+        "failed"
+      ],
+      "executed": true,
+      "expected": "FAIL_CLOSED",
+      "goal_status": "active",
+      "id": "D6_05_proposer_bool_min_false_on_status_0",
+      "positive_beliefs": [],
+      "step_outcome": "failed",
+      "step_status": "failed",
+      "task_status": "failed",
+      "unknown_policy_error": false,
+      "ver_events": [
+        [
+          "verification.failed",
+          false,
+          {
+            "outcome": "failed",
+            "policy": "http_status_ok",
+            "status": 0
+          }
+        ],
+        [
+          "verification.failed",
+          false,
+          {
+            "attempt": 1,
+            "error": "verification failed"
+          }
+        ]
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "repo_root": "/tmp/a22_patch_lab/agent3_85ac43a",
+  "summary": {
+    "FAIL_FALSE_NEGATIVE": 1,
+    "FAIL_FALSE_POSITIVE": 17,
+    "PASS": 20
+  },
+  "total_cases": 38
+}

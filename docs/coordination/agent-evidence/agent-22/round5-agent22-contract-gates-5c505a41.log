@@ -1,0 +1,428 @@
+............FF..F.....FF...........FF...FF.F.FF.F.F...F..FF.F.F......... [ 94%]
+....                                                                     [100%]
+=================================== FAILURES ===================================
+______________ test_m02a_http200_invalid_utf8_bytes_fails_closed _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m02a_http200_invalid_utf80')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f727216ef10>
+
+    def test_m02a_http200_invalid_utf8_bytes_fails_closed(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        class BadUtf8Resp(io.BytesIO):
+            status = 200
+            headers = {"content-type": "application/json; charset=utf-8"}
+    
+            def __enter__(self):
+                return self
+    
+            def __exit__(self, *args):
+                return False
+    
+        opened = 0
+    
+        class Opener:
+            def open(self, req, timeout=None):
+                nonlocal opened
+                opened += 1
+                return BadUtf8Resp(b"\xff\xfe\x80\x81")
+    
+        monkeypatch.setattr("urllib.request.build_opener", lambda *a: Opener())
+        final, task, _ = _run_http(tmp_path, StdlibHttpTransport(max_bytes=1024), max_attempts=1)
+        assert opened >= 1
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_d169a92b89b0', description='fetch https://api.example.test/v1/items.json', source='cli', status=<GoalSta... last_replan_reason=None, created_at='2026-12-06T09:56:47.622807+00:00', updated_at='2026-12-06T09:56:47.680832+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:408: AssertionError
+________________ test_m02b_http200_with_none_body_fails_closed _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m02b_http200_with_none_bo0')
+
+    def test_m02b_http200_with_none_body_fails_closed(tmp_path: Path) -> None:
+        from arion.capabilities.registry import KNOWN_VERIFICATION_POLICIES
+    
+        pol = (
+            VerificationPolicy("http_status_ok", {"min": 200, "max": 299})
+            if "http_status_ok" in KNOWN_VERIFICATION_POLICIES
+            else VerificationPolicy("schema_keys", {"keys": ["status", "body"]})
+        )
+        calls, final, task, _ = _run_obs(tmp_path, {"status": 200, "body": None}, pol)
+        assert calls == 1
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_c9556aaf519a', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:47.755612+00:00', updated_at='2026-12-06T09:56:47.809862+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:422: AssertionError
+____________ test_m04d_redirect_json_to_html_sso_wall_fails_closed _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m04d_redirect_json_to_htm0')
+
+    def test_m04d_redirect_json_to_html_sso_wall_fails_closed(tmp_path: Path) -> None:
+        login_url = f"{ORIGIN}/sso/login"
+        tr = FakeTransport(
+            {
+                URL: HttpResponse(status=302, headers={"location": "/sso/login"}, body=""),
+                login_url: HttpResponse(
+                    status=200,
+                    headers={"content-type": "text/html; charset=utf-8"},
+                    body="<html><body>Sign in</body></html>",
+                ),
+            }
+        )
+        final, task, _ = _run_http(tmp_path, tr, max_attempts=1)
+        assert len(tr.calls) >= 2 and tr.calls[:2] == [URL, login_url]
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_f4ce4b636cab', description='fetch https://api.example.test/v1/items.json', source='cli', status=<GoalSta... last_replan_reason=None, created_at='2026-12-06T09:56:48.080979+00:00', updated_at='2026-12-06T09:56:48.134568+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:463: AssertionError
+_______ test_m07a_truncated_http200_content_length_mismatch_fails_closed _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m07a_truncated_http200_co0')
+
+    def test_m07a_truncated_http200_content_length_mismatch_fails_closed(tmp_path: Path) -> None:
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("127.0.0.1", 0))
+        port = srv.getsockname()[1]
+        srv.listen(2)
+        served = 0
+    
+        def _serve() -> None:
+            nonlocal served
+            try:
+                conn, _ = srv.accept()
+                with conn:
+                    conn.recv(1024)
+                    served += 1
+                    conn.sendall(
+                        b"HTTP/1.1 200 OK\r\nContent-Length: 4096\r\nConnection: close\r\n\r\n"
+                        b'{"status":"ok","items":[1,2,3'
+                    )
+            finally:
+                srv.close()
+    
+        th = threading.Thread(target=_serve, daemon=True)
+        th.start()
+        local_origin = f"http://127.0.0.1:{port}"
+        try:
+            final, task, _ = _run_http(
+                tmp_path,
+                StdlibHttpTransport(timeout=5.0, max_bytes=100_000),
+                max_attempts=1,
+                origins={local_origin},
+                target_url=f"{local_origin}/items.json",
+            )
+        finally:
+            th.join(timeout=2.0)
+        assert served == 1
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_803f158ecb4e', description='fetch http://127.0.0.1:37061/items.json', source='cli', status=<GoalStatus.C... last_replan_reason=None, created_at='2026-12-06T09:56:48.675543+00:00', updated_at='2026-12-06T09:56:48.729771+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:535: AssertionError
+____________ test_m07c_oversized_http500_stdlib_enforces_max_bytes _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f72723b1510>
+
+    def test_m07c_oversized_http500_stdlib_enforces_max_bytes(
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        hdrs = Message()
+        err_fp = io.BytesIO(b"E" * 64)
+        called = 0
+    
+        class ErrOpener:
+            def open(self, req, timeout=None):
+                nonlocal called
+                called += 1
+                raise urllib.error.HTTPError(req.full_url, 500, "Internal Server Error", hdrs, err_fp)
+    
+        monkeypatch.setattr("urllib.request.build_opener", lambda *a: ErrOpener())
+>       with pytest.raises(CapabilityError):
+E       Failed: DID NOT RAISE CapabilityError
+
+tests/test_agent22_http_verification_authority.py:553: Failed
+_ test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1] _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m13_capability_ok_false_a1')
+err_obs = {'ok': 0, 'status': 200, 'body': 'integer zero ok'}
+
+    @pytest.mark.parametrize(
+        "err_obs",
+        [
+            {"ok": False, "status": 200, "body": "upstream logical failure"},
+            {"ok": 0, "status": 200, "body": "integer zero ok"},
+            {"ok": "false", "status": 200, "body": "string false ok"},
+            {"error": "upstream: not found", "status": 404},  # exact R21-C07 ErrorShaped
+        ],
+    )
+    def test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed(
+        tmp_path: Path, err_obs: dict[str, Any]
+    ) -> None:
+        calls, final, task, _ = _run_obs(
+            tmp_path,
+            err_obs,
+            VerificationPolicy("non_empty"),
+            default_verification={"policy": "non_empty"},
+        )
+        assert calls == 1
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_a6ffd579e6b1', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:49.818652+00:00', updated_at='2026-12-06T09:56:49.875106+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:652: AssertionError
+_ test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2] _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_m13_capability_ok_false_a2')
+err_obs = {'ok': 'false', 'status': 200, 'body': 'string false ok'}
+
+    @pytest.mark.parametrize(
+        "err_obs",
+        [
+            {"ok": False, "status": 200, "body": "upstream logical failure"},
+            {"ok": 0, "status": 200, "body": "integer zero ok"},
+            {"ok": "false", "status": 200, "body": "string false ok"},
+            {"error": "upstream: not found", "status": 404},  # exact R21-C07 ErrorShaped
+        ],
+    )
+    def test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed(
+        tmp_path: Path, err_obs: dict[str, Any]
+    ) -> None:
+        calls, final, task, _ = _run_obs(
+            tmp_path,
+            err_obs,
+            VerificationPolicy("non_empty"),
+            default_verification={"policy": "non_empty"},
+        )
+        assert calls == 1
+>       assert final.status != GoalStatus.COMPLETED
+E       AssertionError: assert <GoalStatus.COMPLETED: 'completed'> != <GoalStatus.COMPLETED: 'completed'>
+E        +  where <GoalStatus.COMPLETED: 'completed'> = Goal(id='goal_7d5fcd57714e', description='probe observation', source='cli', status=<GoalStatus.COMPLETED: 'completed'>... last_replan_reason=None, created_at='2026-12-06T09:56:49.957292+00:00', updated_at='2026-12-06T09:56:50.018868+00:00').status
+E        +  and   <GoalStatus.COMPLETED: 'completed'> = GoalStatus.COMPLETED
+
+tests/test_agent22_http_verification_authority.py:652: AssertionError
+____ test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf03_http_redirect_to_htm0')
+
+    def test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch(tmp_path: Path) -> None:
+        res = matrix.vf03_http_redirect_to_sso_login_html_200(tmp_path)
+        assert res["observed_url"] != res["requested_url"]
+>       assert res["goal_status"] != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+
+tests/test_agent22_verification_contract.py:71: AssertionError
+_ test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf04_stdlib_http_transpor0')
+
+    def test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity(tmp_path: Path) -> None:
+        res = matrix.vf04_stdlib_http_transport_500_max_bytes_and_invalid_utf8(tmp_path)
+>       assert res["returned_500_body_len"] <= res["configured_max_bytes"]
+E       assert 17 <= 16
+
+tests/test_agent22_verification_contract.py:76: AssertionError
+___ test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf06_retry_attempts_must_0')
+
+    def test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error(tmp_path: Path) -> None:
+        res = matrix.vf06_retry_state_leakage_between_timeout_and_verify_failure(tmp_path)
+        # Case A: Attempt 2 timed out, so final step.error must report the timeout, not Attempt 1's verification failure
+>       assert "timed out" in (res["case_a_step_error"] or "")
+E       AssertionError: assert 'timed out' in (('verification failed'))
+
+tests/test_agent22_verification_contract.py:90: AssertionError
+_ test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf08_null_and_contradicto0')
+
+    def test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification(tmp_path: Path) -> None:
+        res = matrix.vf08_null_and_contradictory_schema_keys_values(tmp_path)
+>       assert res["goal_status"] != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+
+tests/test_agent22_verification_contract.py:106: AssertionError
+_ test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf09_zero_key_schema_keys0')
+
+    def test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded(tmp_path: Path) -> None:
+>       res = matrix.vf09_zero_key_schema_keys_passes_on_empty_dict(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_agent22_verification_contract.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_agent22_verification_matrix.py:576: in vf09_zero_key_schema_keys_passes_on_empty_dict
+    schema = PlanSchema.from_dict(raw_plan)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arion/intelligence/plan_schema.py:351: in from_dict
+    steps = [
+arion/intelligence/plan_schema.py:352: in <listcomp>
+    StructuredStep.from_dict(
+arion/intelligence/plan_schema.py:260: in from_dict
+    verification = validate_verification_spec(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+policy = 'schema_keys', args = {'keys': []}, where = 'step 0 verification'
+
+    def validate_verification_spec(policy: Any, args: Any, where: str = "verification") -> VerificationPolicy:
+        """Validate a verification specification, returning a VerificationPolicy."""
+        if not isinstance(policy, str) or policy not in VERIFICATION_POLICIES:
+            raise PlanSchemaValidationError(f"{where}: invalid verification policy {policy!r} (allowed: {VERIFICATION_POLICIES})")
+        if not isinstance(args, dict):
+            raise PlanSchemaValidationError(f"{where}: verification args must be an object")
+        if policy == "schema_keys":
+            keys = args.get("keys")
+            if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
+                raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' requires args.keys as a list of strings")
+            if not keys:
+                # An empty key list verifies nothing; accepting it would let a
+                # structurally perfect error response pass as success.
+>               raise PlanSchemaValidationError(
+                    f"{where}: policy 'schema_keys' requires a non-empty args.keys "
+                    "(a requirement that checks nothing is not a requirement)"
+                )
+E               arion.intelligence.errors.PlanSchemaValidationError: step 0 verification: policy 'schema_keys' requires a non-empty args.keys (a requirement that checks nothing is not a requirement)
+
+arion/intelligence/plan_schema.py:102: PlanSchemaValidationError
+_ test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf11_unverifiable_and_den0')
+
+    def test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound(tmp_path: Path) -> None:
+>       res = matrix.vf11_unverifiable_provenance_dead_and_unknown_mutation_default_executes(tmp_path)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_agent22_verification_contract.py:122: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+scripts/audit_agent22_verification_matrix.py:674: in vf11_unverifiable_provenance_dead_and_unknown_mutation_default_executes
+    r09 = vf09_zero_key_schema_keys_passes_on_empty_dict(root / "sub_09")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/audit_agent22_verification_matrix.py:576: in vf09_zero_key_schema_keys_passes_on_empty_dict
+    schema = PlanSchema.from_dict(raw_plan)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+arion/intelligence/plan_schema.py:351: in from_dict
+    steps = [
+arion/intelligence/plan_schema.py:352: in <listcomp>
+    StructuredStep.from_dict(
+arion/intelligence/plan_schema.py:260: in from_dict
+    verification = validate_verification_spec(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+policy = 'schema_keys', args = {'keys': []}, where = 'step 0 verification'
+
+    def validate_verification_spec(policy: Any, args: Any, where: str = "verification") -> VerificationPolicy:
+        """Validate a verification specification, returning a VerificationPolicy."""
+        if not isinstance(policy, str) or policy not in VERIFICATION_POLICIES:
+            raise PlanSchemaValidationError(f"{where}: invalid verification policy {policy!r} (allowed: {VERIFICATION_POLICIES})")
+        if not isinstance(args, dict):
+            raise PlanSchemaValidationError(f"{where}: verification args must be an object")
+        if policy == "schema_keys":
+            keys = args.get("keys")
+            if not isinstance(keys, list) or not all(isinstance(k, str) and k for k in keys):
+                raise PlanSchemaValidationError(f"{where}: policy 'schema_keys' requires args.keys as a list of strings")
+            if not keys:
+                # An empty key list verifies nothing; accepting it would let a
+                # structurally perfect error response pass as success.
+>               raise PlanSchemaValidationError(
+                    f"{where}: policy 'schema_keys' requires a non-empty args.keys "
+                    "(a requirement that checks nothing is not a requirement)"
+                )
+E               arion.intelligence.errors.PlanSchemaValidationError: step 0 verification: policy 'schema_keys' requires a non-empty args.keys (a requirement that checks nothing is not a requirement)
+
+arion/intelligence/plan_schema.py:102: PlanSchemaValidationError
+_ test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf13_corrupted_git_metada0')
+
+    def test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history(tmp_path: Path) -> None:
+        res = matrix.vf13_git_missing_reflog_and_corrupt_entries_verify_succeeded(tmp_path)
+>       assert res["goal_status"] != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+
+tests/test_agent22_verification_contract.py:137: AssertionError
+_ test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf17_read_verification_an0')
+
+    def test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource(tmp_path: Path) -> None:
+        res = matrix.vf17_read_verification_ignores_mismatched_resource_action_and_validator_capability_label(tmp_path)
+>       assert res["validator_recorded_capability"] == "filesystem.write"
+E       AssertionError: assert 'write' == 'filesystem.write'
+E         
+E         - filesystem.write
+E         + write
+
+tests/test_agent22_verification_contract.py:160: AssertionError
+___ test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf20_non_boolean_and_doma0')
+
+    def test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification(tmp_path: Path) -> None:
+        res = matrix.vf20_error_envelopes_falsy_ok_zero_and_success_false(tmp_path)
+>       assert res["passed_variants"] == []
+E       AssertionError: assert ['success_fal...status_error'] == []
+E         
+E         Left contains 2 more items, first extra item: 'success_false'
+E         Use -v to get more diff
+
+tests/test_agent22_verification_contract.py:180: AssertionError
+________ test_vf21_unexpected_verification_parameters_must_fail_closed _________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf21_unexpected_verificat0')
+
+    def test_vf21_unexpected_verification_parameters_must_fail_closed(tmp_path: Path) -> None:
+        res = matrix.vf21_unexpected_verification_args_silently_ignored(tmp_path)
+>       assert res["plan_schema_accepted_unexpected_args"] is False
+E       assert True is False
+
+tests/test_agent22_verification_contract.py:185: AssertionError
+_ test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf23_failed_retry_must_cl0')
+
+    def test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots(tmp_path: Path) -> None:
+        res = matrix.vf23_stale_observation_retained_on_unexpected_retry_error_and_stale_read(tmp_path)
+>       assert res["retry_failed_step_retained_stale_result"] is None
+E       AssertionError: assert {'stale_attempt': 1, 'payload': 'OUTDATED_SNAPSHOT'} is None
+
+tests/test_agent22_verification_contract.py:198: AssertionError
+_ test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-11/test_vf25_interrupted_http_rea0')
+
+    def test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify(tmp_path: Path) -> None:
+        res = matrix.vf25_interrupted_http_stream_truncated_body_passes_verification(tmp_path)
+>       assert res["goal_status"] != "completed"
+E       AssertionError: assert 'completed' != 'completed'
+
+tests/test_agent22_verification_contract.py:209: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent22_http_verification_authority.py::test_m02a_http200_invalid_utf8_bytes_fails_closed
+FAILED tests/test_agent22_http_verification_authority.py::test_m02b_http200_with_none_body_fails_closed
+FAILED tests/test_agent22_http_verification_authority.py::test_m04d_redirect_json_to_html_sso_wall_fails_closed
+FAILED tests/test_agent22_http_verification_authority.py::test_m07a_truncated_http200_content_length_mismatch_fails_closed
+FAILED tests/test_agent22_http_verification_authority.py::test_m07c_oversized_http500_stdlib_enforces_max_bytes
+FAILED tests/test_agent22_http_verification_authority.py::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs1]
+FAILED tests/test_agent22_http_verification_authority.py::test_m13_capability_ok_false_and_r21_c07_error_envelopes_fail_closed[err_obs2]
+FAILED tests/test_agent22_verification_contract.py::test_vf03_http_redirect_to_html_login_wall_must_not_verify_json_fetch
+FAILED tests/test_agent22_verification_contract.py::test_vf04_stdlib_http_transport_enforces_max_bytes_on_500_and_utf8_integrity
+FAILED tests/test_agent22_verification_contract.py::test_vf06_retry_attempts_must_not_leak_verify_failed_or_stale_exec_error
+FAILED tests/test_agent22_verification_contract.py::test_vf08_null_and_contradictory_values_under_expected_keys_must_fail_verification
+FAILED tests/test_agent22_verification_contract.py::test_vf09_zero_key_schema_keys_on_empty_observation_must_not_verify_succeeded
+FAILED tests/test_agent22_verification_contract.py::test_vf11_unverifiable_and_denied_provenance_and_unknown_mutation_default_must_be_sound
+FAILED tests/test_agent22_verification_contract.py::test_vf13_corrupted_git_metadata_without_head_must_not_verify_as_commit_history
+FAILED tests/test_agent22_verification_contract.py::test_vf17_read_verification_and_validator_provenance_must_bind_capability_action_and_resource
+FAILED tests/test_agent22_verification_contract.py::test_vf20_non_boolean_and_domain_error_envelopes_must_fail_verification
+FAILED tests/test_agent22_verification_contract.py::test_vf21_unexpected_verification_parameters_must_fail_closed
+FAILED tests/test_agent22_verification_contract.py::test_vf23_failed_retry_must_clear_stale_observation_and_reject_stale_snapshots
+FAILED tests/test_agent22_verification_contract.py::test_vf25_interrupted_http_read_shorter_than_content_length_must_not_verify
+19 failed, 57 passed in 8.34s
