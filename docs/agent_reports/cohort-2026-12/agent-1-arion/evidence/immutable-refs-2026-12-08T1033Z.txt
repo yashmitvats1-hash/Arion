@@ -1,0 +1,7 @@
+# refs captured 2026-12-08T10:33:38Z
+# main / coordination / candidate (immutable marked)
+main	77dad38ed05e4992a471f86c205a626e96ab81a0
+coordination/30-agent-work-orders-2026-12-05	f32afa2071c35321d62768f81c99d7ce01073d94
+candidate/reliability-2026-12-05	5c505a413de867d485a53ad8d66da5bd097cb9c2
+---IMPORTANT: candidate is IMMUTABLE (never move/amend/force-push)---
+---IMPORTANT: main and coordination are not agent-writable---

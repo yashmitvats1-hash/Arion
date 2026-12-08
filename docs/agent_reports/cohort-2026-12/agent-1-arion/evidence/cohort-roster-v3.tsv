@@ -1,0 +1,12 @@
+# Task1 cohort roster, captured 2026-12-08T10:33Z
+seat	pr	head_branch	head_sha	report_path	inspected_source_sha	evidence_type	status
+1	90	arena/9c4cc929-arion	8400576	docs/agent_reports/cohort-2026-12/agent-1-arion/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	LOCAL+SOURCE	submitted
+2	87	arena/d94763fc-arion	0eb71ff2	docs/agent_reports/cohort-2026-12/agent-2-arion/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	SOURCE (+AST)	no tests run
+3	82	arena/8c77ac1d-arion	ab1e006a	docs/agent_reports/cohort-2026-12/agent-3-arion/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	SOURCE	no tests run
+4	83	arena/1e116782-arion	d4614280	docs/agent_reports/cohort-2026-12/agent-4-1e116782/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	SOURCE	no tests run
+5	86	arena/c352386c-arion	68904a37	docs/agent_reports/cohort-2026-12/agent-5-arion-session/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	SOURCE	no tests run
+6	91	arena/2c36b931-arion	24f953a3	docs/agent_reports/cohort-2026-12/agent-6-2c36b931/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	LOCAL+SOURCE	526 collected/513 passed
+7	84	arena/1e534a2c-arion	e5744ada	docs/agent_reports/cohort-2026-12/agent-7-arena-1e534a2c/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	SOURCE	no tests run (no pytest)
+8	89	arena/c873c902-arion	9f1e6d97	docs/agent_reports/cohort-2026-12/agent-8-c873c902/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	LOCAL+SOURCE	150 collected/138 passed
+9	85	arena/66fdf109-arion	016ec0c9	docs/agent_reports/cohort-2026-12/agent-9-arena-66fdf109/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	LOCAL CLI+SOURCE	local CLI traces
+10	88	arena/160af830-arion	9fc48b54	docs/agent_reports/cohort-2026-12/agent-10-redteam/onboarding.md	77dad38ed05e4992a471f86c205a626e96ab81a0	LOCAL+SOURCE	probes + suite

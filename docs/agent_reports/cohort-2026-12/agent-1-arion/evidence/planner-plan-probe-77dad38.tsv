@@ -1,0 +1,13 @@
+# A1 planner probe, LOCAL, 2026-12-08, source SHA 77dad38
+# command: DeterministicPlanner.plan(goal_description=..., task_id='t1', registry=<bootstrap registry>)
+# NOTE: plan level only; no end-to-end execution was performed
+goal	plan_steps	reachable_actions
+rename README.md to A.md	filesystem.read/read	1
+count the lines in README.md	filesystem.read/read	1
+search the repository for README.md	filesystem.read/read	1
+write a file	ValueError (not decomposable)	0
+append to notes	ValueError (not decomposable)	0
+summarize this repository	filesystem.read/list,filesystem.read/read	2
+summarize the git history	git.log/log,git.log/branches	2
+fetch https://example.com	http.get/get	1
+# summary: 8 registered actions, 5 reachable from the deterministic planner

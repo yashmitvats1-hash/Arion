@@ -1,0 +1,18 @@
+metric	agent1_v3	agent2_pr87	coordinator_rule	note
+arion_py_files	72	72	72 (issue #80)	agree
+arion_loc	28619	28035	not given	A1=wc -l / A2=non-blank-non-init rule
+arion_loc_excl_init	28101	-	-	reproducible variant
+arion_loc_nonblank_noncomment	24250	-	-	reproducible variant
+classes_toplevel	176	175	not given	A1 incl. 2 nested; A2 likely grep ^class
+classes_any_depth	178	-	-	-
+top_level_functions	163	163	not given	agree
+functions_incl_methods	904	-	-	-
+test_files	184	not stated	184 (issue #80)	agree with issue
+test_loc	53870	not stated	not given	-
+def_test_any_indent	1857	not stated	not given	-
+def_test_toplevel	1838	not stated	not given	-
+collected_nodes	2077	not stated	87/116 gate nodes (manifest)	use 2077 (pytest is authoritative)
+adr_files	63	63	63	agree
+scripts_py	26	not stated	26	agree
+docs_markdown_files	83	not stated	not given	docs/**/*.md
+docs_markdown_lines	18946	not stated	not given	-
