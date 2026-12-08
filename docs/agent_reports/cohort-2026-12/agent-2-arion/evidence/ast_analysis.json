@@ -1,0 +1,581 @@
+{
+  "inspected_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "package_metrics": {
+    "root": {
+      "files": 3,
+      "lines": 356,
+      "classes_count": 1,
+      "functions_count": 7
+    },
+    "capabilities": {
+      "files": 9,
+      "lines": 1533,
+      "classes_count": 20,
+      "functions_count": 9
+    },
+    "cognition": {
+      "files": 9,
+      "lines": 3761,
+      "classes_count": 19,
+      "functions_count": 15
+    },
+    "intelligence": {
+      "files": 10,
+      "lines": 2136,
+      "classes_count": 20,
+      "functions_count": 18
+    },
+    "interfaces": {
+      "files": 5,
+      "lines": 2667,
+      "classes_count": 9,
+      "functions_count": 20
+    },
+    "memory": {
+      "files": 11,
+      "lines": 2625,
+      "classes_count": 17,
+      "functions_count": 30
+    },
+    "notifications": {
+      "files": 8,
+      "lines": 1685,
+      "classes_count": 17,
+      "functions_count": 26
+    },
+    "observability": {
+      "files": 3,
+      "lines": 684,
+      "classes_count": 11,
+      "functions_count": 5
+    },
+    "orchestration": {
+      "files": 5,
+      "lines": 6451,
+      "classes_count": 21,
+      "functions_count": 6
+    },
+    "runtime": {
+      "files": 2,
+      "lines": 235,
+      "classes_count": 8,
+      "functions_count": 0
+    },
+    "state": {
+      "files": 7,
+      "lines": 6486,
+      "classes_count": 33,
+      "functions_count": 27
+    }
+  },
+  "inline_imports": {
+    "arion/cognition/goals.py": [
+      {
+        "line": 1120,
+        "func": "_emit",
+        "from": "arion.observability.events"
+      }
+    ],
+    "arion/cognition/state.py": [
+      {
+        "line": 93,
+        "func": "refresh_from_memory",
+        "from": "arion.memory.guidance"
+      },
+      {
+        "line": 118,
+        "func": "_consolidation_beliefs",
+        "from": "arion.state.models"
+      },
+      {
+        "line": 161,
+        "func": "retrieve",
+        "from": "arion.cognition.models"
+      }
+    ],
+    "arion/cognition/store.py": [
+      {
+        "line": 224,
+        "func": "supersede_belief",
+        "from": "arion.state.models"
+      },
+      {
+        "line": 1053,
+        "func": "snapshot",
+        "from": "arion.cognition.models"
+      }
+    ],
+    "arion/cognition/world_state.py": [
+      {
+        "line": 137,
+        "func": "_emit",
+        "from": "arion.observability.events"
+      }
+    ],
+    "arion/intelligence/model_planner.py": [
+      {
+        "line": 182,
+        "func": "plan",
+        "from": "arion.memory.guidance"
+      },
+      {
+        "line": 237,
+        "func": "required_capabilities",
+        "from": "arion.intelligence.planner"
+      }
+    ],
+    "arion/intelligence/planner.py": [
+      {
+        "line": 164,
+        "func": "plan",
+        "from": "arion.memory.guidance"
+      }
+    ],
+    "arion/interfaces/cli.py": [
+      {
+        "line": 447,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 512,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 525,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 545,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 560,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 576,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 653,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 736,
+        "func": "_scheduler_command",
+        "from": "arion.state.scheduler_work"
+      },
+      {
+        "line": 1151,
+        "func": "_approvals_command",
+        "from": "arion.orchestration.authz"
+      },
+      {
+        "line": 1308,
+        "func": "_goals_command",
+        "from": "arion.state.models"
+      },
+      {
+        "line": 1327,
+        "func": "_goals_command",
+        "from": "arion.orchestration.authz"
+      },
+      {
+        "line": 1477,
+        "func": "_cognition_command",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 1517,
+        "func": "_cognition_command",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 1601,
+        "func": "_memory_command",
+        "from": "arion.memory.models"
+      },
+      {
+        "line": 1629,
+        "func": "_memory_command",
+        "from": "arion.memory.retrieval"
+      },
+      {
+        "line": 1662,
+        "func": "_memory_command",
+        "from": "arion.memory.consolidation"
+      },
+      {
+        "line": 1677,
+        "func": "_memory_command",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 1728,
+        "func": "_api_command",
+        "from": "arion.interfaces.approval_api"
+      },
+      {
+        "line": 1729,
+        "func": "_api_command",
+        "from": "arion.interfaces.api_authz"
+      },
+      {
+        "line": 1744,
+        "func": "_api_command",
+        "from": "arion.interfaces.api_authz"
+      },
+      {
+        "line": 1745,
+        "func": "_api_command",
+        "from": "arion.interfaces.webhook_api"
+      },
+      {
+        "line": 1746,
+        "func": "_api_command",
+        "from": "arion.notifications.config"
+      }
+    ],
+    "arion/memory/guidance.py": [
+      {
+        "line": 450,
+        "func": "apply_guidance_to_steps",
+        "from": "arion.state.models"
+      },
+      {
+        "line": 420,
+        "func": "apply_guidance_to_steps",
+        "from": "arion.state.models"
+      }
+    ],
+    "arion/orchestration/engine.py": [
+      {
+        "line": 238,
+        "func": "__init__",
+        "from": "arion.orchestration.scheduler"
+      },
+      {
+        "line": 711,
+        "func": "_acquire_goal_run_lease",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 895,
+        "func": "_lock_canonical",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 954,
+        "func": "_acquire_mutation_lock",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1324,
+        "func": "_revalidate_before_mutation",
+        "from": "arion.orchestration.authz"
+      },
+      {
+        "line": 1372,
+        "func": "_build_authz_request",
+        "from": "arion.orchestration.resource_set"
+      },
+      {
+        "line": 1473,
+        "func": "reclaim_lock",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 2749,
+        "func": "_plan_for_goal",
+        "from": "arion.cognition.strategy"
+      },
+      {
+        "line": 4708,
+        "func": "_extract_resource",
+        "from": "arion.orchestration.resource_set"
+      },
+      {
+        "line": 4745,
+        "func": "_execute_with_retries",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 4840,
+        "func": "_execute_attempts",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 5160,
+        "func": "_build_planning_context",
+        "from": "arion.memory.models"
+      },
+      {
+        "line": 5161,
+        "func": "_build_planning_context",
+        "from": "arion.memory.retrieval"
+      },
+      {
+        "line": 5315,
+        "func": "_record_memory",
+        "from": "arion.memory.lifecycle"
+      },
+      {
+        "line": 5316,
+        "func": "_record_memory",
+        "from": "arion.memory.reflector"
+      },
+      {
+        "line": 5467,
+        "func": "learn_from_terminal_tasks",
+        "from": "arion.state.models"
+      },
+      {
+        "line": 5524,
+        "func": "_derive_beliefs",
+        "from": "arion.memory.guidance"
+      },
+      {
+        "line": 5564,
+        "func": "_consolidate",
+        "from": "arion.memory.consolidation"
+      }
+    ],
+    "arion/state/store.py": [
+      {
+        "line": 63,
+        "func": "_audit_event",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 5121,
+        "func": "_approval_from_row",
+        "from": "arion.state.approvals"
+      },
+      {
+        "line": 5148,
+        "func": "_wh_sub_from_row",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 5160,
+        "func": "_wh_secret_from_row",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 5191,
+        "func": "_wh_delivery_from_row",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 5227,
+        "func": "_recovery_from_row",
+        "from": "arion.state.recovery"
+      },
+      {
+        "line": 5241,
+        "func": "_lock_from_row",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 5257,
+        "func": "_waiter_from_row",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1038,
+        "func": "list_events",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 1060,
+        "func": "create_request",
+        "from": "arion.state.approvals"
+      },
+      {
+        "line": 1109,
+        "func": "update_request",
+        "from": "arion.state.approvals"
+      },
+      {
+        "line": 1151,
+        "func": "transition_request",
+        "from": "arion.state.approvals"
+      },
+      {
+        "line": 1194,
+        "func": "commit_approval_decision",
+        "from": "arion.state.approvals"
+      },
+      {
+        "line": 1309,
+        "func": "create_recovery",
+        "from": "arion.state.recovery"
+      },
+      {
+        "line": 1350,
+        "func": "commit_recovery_requirement",
+        "from": "arion.state.recovery"
+      },
+      {
+        "line": 1452,
+        "func": "update_recovery",
+        "from": "arion.state.recovery"
+      },
+      {
+        "line": 1482,
+        "func": "transition_recovery",
+        "from": "arion.state.recovery"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1638,
+        "func": "renew",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1698,
+        "func": "release",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1816,
+        "func": "enqueue_waiter",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1922,
+        "func": "dequeue_waiter",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 1936,
+        "func": "cancel_waiter_for_task",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 2011,
+        "func": "release_and_select_next",
+        "from": "arion.state.locks"
+      },
+      {
+        "line": 3182,
+        "func": "_sech_insert_in_tx",
+        "from": "arion.observability.events"
+      },
+      {
+        "line": 4469,
+        "func": "create_webhook_subscription",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4591,
+        "func": "delete_webhook_subscription",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4637,
+        "func": "rotate_webhook_secret",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4779,
+        "func": "claim_next_webhook_delivery",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4830,
+        "func": "finalize_webhook_delivery",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4864,
+        "func": "reschedule_webhook_delivery",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4890,
+        "func": "reclaim_stale_webhook_deliveries",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4970,
+        "func": "manual_retry_webhook_delivery",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 4998,
+        "func": "prune_webhook_deliveries",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 5032,
+        "func": "count_retry_capable_deliveries_for_secret",
+        "from": "arion.notifications.models"
+      },
+      {
+        "line": 5057,
+        "func": "retire_webhook_secret_versions",
+        "from": "arion.notifications.models"
+      }
+    ]
+  },
+  "tables_by_store": {
+    "SQLiteStorage": [
+      "goals",
+      "tasks",
+      "checkpoints",
+      "audit_events",
+      "approval_requests",
+      "mutation_recoveries",
+      "mutation_locks",
+      "mutation_lock_waiters",
+      "scheduler_work",
+      "scheduler_config",
+      "scheduler_instances",
+      "scheduler_goal_weights",
+      "scheduler_goal_state",
+      "scheduler_goal_reservations",
+      "scheduler_goal_ceilings",
+      "scheduler_events",
+      "webhook_subscriptions",
+      "webhook_secret_versions",
+      "webhook_deliveries",
+      "webhook_sequence"
+    ],
+    "SQLiteCognitiveStore": [
+      "beliefs",
+      "preferences",
+      "environment_facts",
+      "goal_plans",
+      "strategy_outcomes"
+    ],
+    "SQLiteMemoryStore": [
+      "episodic_memories",
+      "reflections",
+      "consolidations"
+    ]
+  },
+  "god_objects": {
+    "ArionEngine": {
+      "file": "arion/orchestration/engine.py",
+      "loc": 5600,
+      "method_count": 117
+    },
+    "SQLiteStorage": {
+      "file": "arion/state/store.py",
+      "loc": 5297,
+      "method_count": 142
+    }
+  }
+}
