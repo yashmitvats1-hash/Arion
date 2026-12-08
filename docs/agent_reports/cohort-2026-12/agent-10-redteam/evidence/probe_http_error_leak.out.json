@@ -1,0 +1,148 @@
+[
+  {
+    "case": "L1-transport-oserror",
+    "goal_task_status": "failed",
+    "hit_samples": {
+      "audit_events.detail": "d: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\"}",
+      "checkpoints.snapshot": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\"}, \"verificatio",
+      "episodic_memories.failures": "d: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\", \"category\": \"",
+      "goal_plans.plan_summary": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\"}, \"verificatio",
+      "scheduler_events.detail": "d: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\"}",
+      "scheduler_events.reason": "d: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1",
+      "scheduler_work.error": "d: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1",
+      "tasks.snapshot": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1\"}, \"verificatio"
+    },
+    "marker_sink_hits": {
+      "RTFRAGMENTVALUE1": [
+        "tasks.snapshot",
+        "checkpoints.snapshot",
+        "audit_events.detail",
+        "audit_events.detail",
+        "audit_events.detail",
+        "scheduler_work.error",
+        "scheduler_events.reason",
+        "scheduler_events.detail",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary"
+      ],
+      "RTNONCEQUERYVALUE1": [
+        "tasks.snapshot",
+        "checkpoints.snapshot",
+        "audit_events.detail",
+        "audit_events.detail",
+        "audit_events.detail",
+        "scheduler_work.error",
+        "scheduler_events.reason",
+        "scheduler_events.detail",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary"
+      ]
+    },
+    "markers_persisted": [
+      "RTFRAGMENTVALUE1",
+      "RTNONCEQUERYVALUE1"
+    ],
+    "observation": null,
+    "step_error": "http get failed: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1",
+    "step_status": "failed",
+    "task_error": "http get failed: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1",
+    "transport_calls": [
+      "https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE1&page=2#RTFRAGMENTVALUE1"
+    ]
+  },
+  {
+    "case": "L2-redirect-escape",
+    "goal_task_status": "failed",
+    "hit_samples": {
+      "audit_events.detail": "rror\": \"redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all",
+      "episodic_memories.failures": "rror\": \"redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all",
+      "reflections.what_failed": "ure(s): redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (",
+      "scheduler_events.detail": "ason\": \"redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all",
+      "scheduler_events.reason": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all",
+      "scheduler_work.error": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all",
+      "tasks.snapshot": "rror\": \"redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://all"
+    },
+    "marker_sink_hits": {
+      "RTFRAGMENTVALUE2": [
+        "tasks.snapshot",
+        "audit_events.detail",
+        "audit_events.detail",
+        "audit_events.detail",
+        "scheduler_work.error",
+        "scheduler_events.reason",
+        "scheduler_events.detail",
+        "episodic_memories.failures",
+        "reflections.what_failed"
+      ],
+      "RTNONCEQUERYVALUE2": [
+        "tasks.snapshot",
+        "audit_events.detail",
+        "audit_events.detail",
+        "audit_events.detail",
+        "scheduler_work.error",
+        "scheduler_events.reason",
+        "scheduler_events.detail",
+        "episodic_memories.failures",
+        "reflections.what_failed"
+      ]
+    },
+    "markers_persisted": [
+      "RTFRAGMENTVALUE2",
+      "RTNONCEQUERYVALUE2"
+    ],
+    "observation": null,
+    "step_error": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://allowed.example.invalid')",
+    "step_status": "failed",
+    "task_error": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTNONCEQUERYVALUE2#RTFRAGMENTVALUE2' (initial 'https://allowed.example.invalid')",
+    "transport_calls": [
+      "https://allowed.example.invalid/start"
+    ]
+  },
+  {
+    "case": "L3-control-200",
+    "goal_task_status": "completed",
+    "hit_samples": {
+      "checkpoints.snapshot": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE3#RTFRAGMENTVALUE3\"}, \"verification\": {\"p",
+      "goal_plans.plan_summary": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE3#RTFRAGMENTVALUE3\"}, \"verification\": {\"p",
+      "tasks.snapshot": "et\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE3#RTFRAGMENTVALUE3\"}, \"verification\": {\"p"
+    },
+    "marker_sink_hits": {
+      "RTFRAGMENTVALUE3": [
+        "tasks.snapshot",
+        "checkpoints.snapshot",
+        "checkpoints.snapshot",
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary"
+      ],
+      "RTNONCEQUERYVALUE3": [
+        "tasks.snapshot",
+        "checkpoints.snapshot",
+        "checkpoints.snapshot",
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary"
+      ]
+    },
+    "markers_persisted": [
+      "RTFRAGMENTVALUE3",
+      "RTNONCEQUERYVALUE3"
+    ],
+    "observation": {
+      "action": "get",
+      "body": "payload",
+      "capability": "http.get",
+      "headers": {
+        "content-type": "text/plain"
+      },
+      "status": 200,
+      "url": "https://allowed.example.invalid/data?[query omitted]#[fragment omitted]",
+      "url_fingerprint": "9fbb1f96b5f8ecd1ffa7f3cf979d50234f34ae43086d72fedea7083c310d2b6a",
+      "url_redacted": true
+    },
+    "step_error": null,
+    "step_status": "succeeded",
+    "task_error": null,
+    "transport_calls": [
+      "https://allowed.example.invalid/data?receipt=RTNONCEQUERYVALUE3#RTFRAGMENTVALUE3"
+    ]
+  }
+]

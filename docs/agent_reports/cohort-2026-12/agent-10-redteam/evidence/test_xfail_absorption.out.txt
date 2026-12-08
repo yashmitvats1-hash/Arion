@@ -1,0 +1,7 @@
+xxF                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ test_fixed_defect_is_reported _________________________
+[XPASS(strict)] Issue #18 confirmed baseline defect
+=========================== short test summary info ============================
+XFAIL docs/agent_reports/cohort-2026-12/agent-10-redteam/evidence/test_xfail_absorption.py::test_shipped_gate_can_still_report_the_defect - Issue #18 confirmed baseline defect
+XFAIL docs/agent_reports/cohort-2026-12/agent-10-redteam/evidence/test_xfail_absorption.py::test_broken_probe_is_absorbed_as_an_expected_failure - Issue #18 confirmed baseline defect

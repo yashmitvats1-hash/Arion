@@ -1,0 +1,20 @@
+# Evidence: release/CI status of main = 77dad38ed05e4992a471f86c205a626e96ab81a0
+# Fetched with the GitHub API (gh api) on 2026-12-08. Read-only.
+
+repos/yashmitvats1-hash/Arion/commits/77dad38.../check-runs   -> total_count: 0
+repos/yashmitvats1-hash/Arion/commits/77dad38.../status       -> state: pending, statuses: 0
+repos/yashmitvats1-hash/Arion/actions/runs                    -> total_count: 0
+
+Tree facts on the same SHA (git ls-tree / ls):
+  .github/                                       -> ABSENT (no workflows exist at all)
+  tests/test_ci_reproducibility_contract.py      -> ABSENT
+  docs/adr/ADR-064*, ADR-070*, ADR-071*, ADR-072* -> ABSENT (63 ADR files present)
+  gate manifest file                             -> ABSENT (no file matches "manifest" in docs/)
+
+Refs (git ls-remote --heads origin), verified present and NOT modified by me:
+  refs/heads/main                                = 77dad38ed05e4992a471f86c205a626e96ab81a0
+  refs/heads/candidate/reliability-2026-12-05    = 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  refs/heads/coordination/30-agent-work-orders-2026-12-05 = f32afa2071c35321d62768f81c99d7ce01073d94
+
+Structural counts on 77dad38:
+  arion/**.py 72 | tests/**.py 184 | docs/adr 63 | scripts 26

@@ -1,0 +1,54 @@
+[
+  {
+    "case": "ActionSpec_dataclass_defaults",
+    "idempotent_default": true,
+    "note": "registry.py ActionSpec: retry_safe=True, idempotent=True by default",
+    "retry_safe_default": true,
+    "reversible_default": true,
+    "side_effects_omitted_default": "read_only"
+  },
+  {
+    "arm": "A-omitted",
+    "declared_idempotent_kwarg": null,
+    "declared_retry_safe_kwarg": null,
+    "durable_recovery_records": 0,
+    "external_invocations": 2,
+    "spec_idempotent_effective": true,
+    "spec_retry_safe_effective": true,
+    "step_attempts": 2,
+    "step_status": "succeeded",
+    "task_error": null,
+    "task_status": "completed"
+  },
+  {
+    "arm": "B-declared-unsafe",
+    "declared_idempotent_kwarg": false,
+    "declared_retry_safe_kwarg": false,
+    "durable_recovery_records": 1,
+    "external_invocations": 1,
+    "spec_idempotent_effective": false,
+    "spec_retry_safe_effective": false,
+    "step_attempts": 1,
+    "step_status": "failed",
+    "task_error": "mutation failed: synthetic transport failure after dispatch; recovery required",
+    "task_status": "failed"
+  },
+  {
+    "arm": "C-declared-safe",
+    "declared_idempotent_kwarg": true,
+    "declared_retry_safe_kwarg": true,
+    "durable_recovery_records": 0,
+    "external_invocations": 2,
+    "spec_idempotent_effective": true,
+    "spec_retry_safe_effective": true,
+    "step_attempts": 2,
+    "step_status": "succeeded",
+    "task_error": null,
+    "task_status": "completed"
+  },
+  {
+    "finding": "omitted-retry-safety",
+    "omitted_differs_from_declared_unsafe": true,
+    "omitted_equals_declared_safe": true
+  }
+]

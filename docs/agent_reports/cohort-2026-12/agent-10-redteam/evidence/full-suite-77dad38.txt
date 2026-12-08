@@ -1,0 +1,30 @@
+# Full local suite on main = 77dad38ed05e4992a471f86c205a626e96ab81a0
+# Container, Linux x86_64, Python 3.11.2, pytest 9.2.0 (installed outside the tree).
+# NO ARION_* environment variables, no network, no provider credentials.
+# THIS IS LOCAL EXECUTION, NOT GITHUB ACTIONS CI (main has no .github/ at all).
+
+COMMAND
+  PYTHONPATH=. python -m pytest -p no:cacheprovider -q --junit-xml=/tmp/junit-main.xml
+
+RESULT (run 1 and run 2, identical shape)
+  collected : 2077
+  passed    : 2063
+  failed    : 0
+  errors    : 0
+  skipped   : 2
+  xfailed   : 12   (strict xfail; JunitXML counts these inside "skipped" = 14)
+  xpassed   : 0
+  exit code : 0
+  duration  : 202.20 s (run 2)
+
+SKIPS (both runs)
+  tests/smoke/test_live_provider.py:265  ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set
+  tests/test_capabilities.py:53          "symlinks not supported on this platform"  <-- false skip, see F-10.1
+
+XFAILS (both runs) - these are OPEN DEFECTS, not passes
+  tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01..F12]
+  scripts/audit_issue18_repro.py reproduces all 12 -> evidence/issue18_repro_on_77dad38.out.jsonl
+
+REPEATABILITY: 2/2 local runs green. The documented timing flake
+  tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+  did NOT reproduce in either run. Two runs cannot close a 1-in-3 flake: INCONCLUSIVE.
