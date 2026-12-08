@@ -1,0 +1,522 @@
+AGENT 18 — redirect/path red-team evidence
+source tree : /tmp/a18-frozen (git worktree, detached)
+source SHA  : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+python      : Python 3.11.2
+pytest      : pytest 9.2.0
+uname       : Linux 6.1.158+ x86_64
+markers     : synthetic (A18_*); no real credential is used or printed
+============================================================
+COMMAND 1: repro script
+PYTHONPATH=/tmp/a18-frozen python docs/coordination/agent-evidence/agent-18/agent18_redirect_leak_repro.py --expect-source /tmp/a18-frozen
+------------------------------------------------------------
+import attested: arion.__file__ = /tmp/a18-frozen/arion/__init__.py
+http.py   = /tmp/a18-frozen/arion/capabilities/http.py
+engine.py = /tmp/a18-frozen/arion/orchestration/engine.py
+python    = 3.11.2
+markers are synthetic; marker values are never printed
+
+{
+  "arion_file": "/tmp/a18-frozen/arion/__init__.py",
+  "python": "3.11.2",
+  "http_cases": [
+    {
+      "case": "s07a",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 149,
+      "transport_calls": [
+        "https://a.example.invalid/r",
+        "https://a.example.invalid/r"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "file:s07a.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s07b",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 169,
+      "transport_calls": [
+        "https://a.example.invalid/r",
+        "https://a.example.invalid/r"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "query_name",
+          "query_value"
+        ],
+        "file:s07b.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s08",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 103,
+      "transport_calls": [
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT",
+        "https://a.example.invalid/loop?a18s08key=A18_S08_QSECRET#A18_S08_FRAGMENT"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "file:s08.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:checkpoints.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:goal_plans.plan_summary": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s12",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 67,
+      "transport_calls": [
+        "https://a.example.invalid/r",
+        "https://a.example.invalid/r"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "file:s12.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s10",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 86,
+      "transport_calls": [
+        "https://a.example.invalid/nope?a18s10key=A18_S10_QSECRET#A18_S10_FRAGMENT",
+        "https://a.example.invalid/nope?a18s10key=A18_S10_QSECRET#A18_S10_FRAGMENT"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "file:s10.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:checkpoints.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:goal_plans.plan_summary": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s11",
+      "goal_status": "active",
+      "task_status": "failed",
+      "task_error_has_raw_markers": true,
+      "task_error_len": 118,
+      "transport_calls": [
+        "https://a.example.invalid/x?a18s11key=A18_S11_QSECRET#A18_S11_FRAGMENT",
+        "https://a.example.invalid/x?a18s11key=A18_S11_QSECRET#A18_S11_FRAGMENT"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {
+        "sqlite:audit_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_work.error": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.reason": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:scheduler_events.detail": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:episodic_memories.failures": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:reflections.what_failed": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "file:s11.jsonl": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "diagnostic_sink_count": 7,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:checkpoints.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:goal_plans.plan_summary": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "case": "s09",
+      "goal_status": "completed",
+      "task_status": "completed",
+      "task_error_has_raw_markers": false,
+      "task_error_len": 0,
+      "transport_calls": [
+        "https://a.example.invalid/ok?a18s09key=A18_S09_QSECRET#A18_S09_FRAGMENT"
+      ],
+      "offpolicy_fetched": false,
+      "diagnostic_sinks": {},
+      "diagnostic_sink_count": 0,
+      "goal_echo_sinks": {
+        "sqlite:tasks.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:checkpoints.snapshot": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ],
+        "sqlite:goal_plans.plan_summary": [
+          "fragment",
+          "query_name",
+          "query_value"
+        ]
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "path_cases": [
+    {
+      "case": "p01",
+      "expectation": "reject",
+      "raised": true,
+      "type": "CapabilityError",
+      "message": "refusing to write Git metadata (path component '.git'); repository metadata is read-only for general filesystem writes",
+      "verdict": "PASS"
+    },
+    {
+      "case": "p02",
+      "expectation": "reject",
+      "raised": true,
+      "type": "CapabilityError",
+      "message": "refusing to write Git metadata (path component '.git'); repository metadata is read-only for general filesystem writes",
+      "verdict": "PASS"
+    },
+    {
+      "case": "p03",
+      "expectation": "reject",
+      "raised": true,
+      "type": "CapabilityError",
+      "message": "path escapes sandbox: 'a18_escape_link.txt'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "p04",
+      "expectation": "reject",
+      "raised": true,
+      "type": "CapabilityError",
+      "message": "not a file: 'a18_fifo'",
+      "verdict": "PASS"
+    },
+    {
+      "case": "p01c",
+      "expectation": "allow",
+      "raised": false,
+      "result": {
+        "written": true,
+        "path": "benign.txt",
+        "canonical_path": "/tmp/tmpc0g7k967/fs/sandbox/benign.txt",
+        "size": 2
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "p02c",
+      "expectation": "allow",
+      "raised": false,
+      "result": {
+        "appended": true,
+        "path": "plain.txt",
+        "canonical_path": "/tmp/tmpc0g7k967/fs/sandbox/plain.txt",
+        "prior_size": 5,
+        "appended_bytes": 1,
+        "size": 6
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "p03c",
+      "expectation": "allow",
+      "raised": false,
+      "result": {
+        "action": "read",
+        "capability": "filesystem.read",
+        "path": "plain.txt",
+        "size": 6,
+        "truncated": false,
+        "content": "PLAIN+"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "case": "p01_effect_check",
+      "expectation": "unmodified",
+      "git_config": "[core]\n",
+      "verdict": "PASS"
+    }
+  ]
+}
+
+SUMMARY: FAIL=6 (['s07a', 's07b', 's08', 's12', 's10', 's11'])
+exit=1

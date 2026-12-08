@@ -1,0 +1,23 @@
+AGENT 18 — proposed regression module against frozen candidate
+source SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+env        : python 3.11.2 / pytest 9.2.0 / Linux x86_64 / venv /home/user/Arion/.venv-agent18
+note       : module copied INTO the worktree for the run; tests/conftest.py inserts its own repo root at sys.path[0],
+             so an ARION_EXPECT_SOURCE guard attests the imported tree (an earlier run from outside the worktree
+             silently imported a different tree — recorded as a harness hazard, not as evidence).
+command    : ARION_EXPECT_SOURCE=/tmp/a18-frozen PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/a18-frozen \
+             python -m pytest -q -p no:cacheprovider tests/independent/agent-18 -rA
+============================================================
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s09_control_on_policy_success_keeps_url_out_of_diagnostics
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s09_control_goal_completes
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_git_metadata_append_refused
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_git_metadata_write_refused
+PASSED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_symlink_escape_blocked_with_fresh_target
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07a_capability_containment_escape_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s07b_policy_boundary_rejection_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s08_redirect_limit_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s12_malformed_redirect_target_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s10_transport_capability_error_is_scrubbed
+FAILED tests/independent/agent-18/test_agent18_redirect_secret_persistence.py::test_a18_s11_transport_exception_message_is_scrubbed
+
+VERDICT: 6 FAIL (defect reproduced) / 5 PASS (3 controls + 2 path-containment regressions).
+The module is a PROPOSAL for Agent 6/Agent 1 review; it is not wired into any gate.

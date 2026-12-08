@@ -1,0 +1,27 @@
+AGENT 18 — Round 6 HTTP gate on Agent 6's unfrozen prototype 3fd5c037
+source SHA : 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+tree       : 813a9e1f620de9e78c55a0372a5b44d15a02f577
+parent     : ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+note       : ancestor check: NOT a descendant
+env        : CPython 3.11.2 / pytest 9.2.0 / Linux x86_64 / local venv (not CI)
+command    : PYTHONPATH=/tmp/a18-proto python agent18_r6_http_gate.py --expect-source /tmp/a18-proto
+============================================================
+import attested: arion.__file__ = /tmp/a18-proto/arion/__init__.py
+http.py = /tmp/a18-proto/arion/capabilities/http.py
+python  = 3.11.2
+markers are synthetic; only key NAMES are ever printed
+
+s07a  PASS goal=active    task=failed    dirty_sinks=[]
+s07b  PASS goal=active    task=failed    dirty_sinks=[]
+s08   PASS goal=active    task=failed    dirty_sinks=[]
+s12   PASS goal=active    task=failed    dirty_sinks=[]
+s13   PASS goal=active    task=failed    dirty_sinks=[]
+s14   PASS goal=active    task=failed    dirty_sinks=[]
+s15   PASS goal=active    task=failed    dirty_sinks=[]
+s10   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s11   PASS goal=active    task=failed    dirty_sinks=[]
+s16   FAIL goal=active    task=failed    dirty_sinks=['audit_events', 'episodic_memories', 'jsonl', 'reflections', 'scheduler_events', 'scheduler_work', 'tasks']
+s09   PASS goal=completed task=completed dirty_sinks=[]
+
+SUMMARY: 9 PASS / 2 FAIL ['s10', 's16']
+exit=1

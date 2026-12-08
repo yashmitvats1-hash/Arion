@@ -1,0 +1,43 @@
+AGENT 18 — source excerpt at the frozen SHA (raise sites + engine catch site)
+source SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+============================================================
+6:  allowlist, no credentials, no malformed URLs) - fail closed when no 'url'
+119:            raise CapabilityError(f"http get failed: {exc}") from exc
+169:    `allows(url)` is False for: malformed URLs, embedded credentials,
+244:                raise CapabilityError(f"http get failed: {exc}") from exc
+251:                        f"redirect escaped allowed origin: {target!r} (initial {initial_origin!r})"
+259:                        "redirect target rejected by the policy url boundary: "
+266:            raise CapabilityError(f"too many redirects (>{_MAX_REDIRECTS}) for {url!r}")
+299:            raise CapabilityError(f"malformed URL: {url!r}")
+--- engine CapabilityError boundary ---
+5669-
+5670-            try:
+5671-                lock, waited = self._acquire_mutation_lock(
+5672-                    task, step, spec, goal_run_claim=goal_run_claim
+5673-                )
+5674-            except MutationLockTimeoutError as exc:
+5675-                # Durable task state must stay bounded even when a resource
+5676-                # identifier inside the mixed-trust error is caller-controlled.
+5677:                step.error = sanitize_error_text(exc, max_length=500)
+5678-                return  # capability NEVER executes; no recovery record
+5679-            except MutationLockError as exc:
+5680-                # waiting disabled: immediate, durable contention failure
+5681-                # (ADR-021 semantics preserved)
+5682-                step.status = StepStatus.NOT_RUN
+5683-                step.error = sanitize_error_text(
+--
+5885-                            "outcome": "in_doubt"},
+5886-                )
+5887-                self._record_recovery_required(task, step, spec, step.error)
+5888-                return
+5889-            except CapabilityError as exc:
+5890-                # Capability messages combine system templates with resource,
+5891-                # OS, or transport text. Keep useful diagnostics, but redact
+5892-                # credential conventions and bound them before any durable use.
+5893:                exec_error = sanitize_error_text(exc, max_length=500)
+5894-                step.result = None
+5895-                if mutating:
+5896-                    self._emit("mutation.failed", task_id=task.id, step_id=_step_id(step),
+5897-                               success=False, detail={"error": exec_error, "attempt": step.attempts})
+5898-                # retry only if the action is metadata-marked retry-safe
+5899-                if step.attempts >= step.max_attempts or not spec.retry_safe:

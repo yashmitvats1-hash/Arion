@@ -1,0 +1,15 @@
+AGENT 18 — shipped redirect suite on the same tree (suite-gap evidence)
+source SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+command    : PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/tmp/a18-frozen python -m pytest -q -p no:cacheprovider tests/test_f08_redirect_policy_boundary.py
+============================================================
+..............                                                           [100%]
+14 passed in 0.72s
+
+The shipped suite asserts hop containment (14/14 pass) but asserts nothing about
+query-name / query-value / fragment scrubbing in errors, audit, scheduler, memory or reflections.
+
+RELATED: shipped symlink test false-skip (F19-10) observed in this sandbox
+command    : pytest -q -rs tests/test_capabilities.py -k symlink
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform

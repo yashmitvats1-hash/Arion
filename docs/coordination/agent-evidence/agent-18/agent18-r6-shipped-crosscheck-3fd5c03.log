@@ -1,0 +1,17 @@
+AGENT 18 — shipped-suite cross-check on Agent 6 prototype 3fd5c03 (suite-gap evidence)
+source SHA : 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+env        : CPython 3.11.2 / pytest 9.2.0 / local (not CI)
+cmd 1      : pytest -o addopts='' -q tests/test_round5_http_error_redaction.py tests/test_f08_redirect_policy_boundary.py
+cmd 2      : pytest -o addopts='' -q tests -k approval
+============================================================
+.....................                                                    [100%]
+21 passed in 0.66s
+--- approval-named subset (this is NOT Fresh-03's 171-node shipped set; counts are not interchangeable) ---
+..................                                                       [100%]
+162 passed, 2657 deselected in 26.66s
+
+Both shipped groups are green while Agent 18's s10 and s16 fail on the same tree:
+  tests/test_round5_http_error_redaction.py  7 nodes  PASS
+  tests/test_f08_redirect_policy_boundary.py 14 nodes PASS
+  approval-named subset                     162 nodes PASS
+  tests/independent/agent-18                15 nodes  2 FAIL (s10, s16)
