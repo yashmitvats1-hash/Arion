@@ -1,0 +1,128 @@
+=== Fresh-10 lineage inventory (corrected, deepened history) ===
+main=77dad38ed05e4992a471f86c205a626e96ab81a0
+
+main 77dad38ed05e4992a471f86c205a626e96ab81a0
+  tree=386db08da5b612c44089e5772030783464f86ba9
+  parents=[8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 1bbad351f6fd9f37d996a05351457eb374ac3365]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	0
+  subject=Merge pull request #21 from yashmitvats1-hash/arena/82c68d7f-arion
+
+coordination a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+  tree=f4c73946e02bb26bb28a435e8c21b78d28129cc5
+  parents=[621d3e6eb074811f612563b715a684a7233fbea5]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	2
+  subject=docs(coordination): require direct GitHub agent submissions
+
+PR30_pinned 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+  tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+  parents=[3309d2cc4eb3da5e045891b411a125542179762c]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	50
+  subject=Agent 1 (2026-12-05): canonical branch plan, conflict/ADR register, port sequence (coordinator docs only)
+
+PR30_old 3309d2cc4eb3da5e045891b411a125542179762c
+  tree=8ceab15f01fc39c1e3184af5830d14c446735d48
+  parents=[0b00b323a61fd9b60dd497566b11b2f56b3c4ca6]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	49
+  subject=Round 3: six coordination gates, harness fixes, status package (tests and docs only)
+
+PR31_pinned 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+  tree=3bf5dfc12e7a04073aa6fa649e6fec58c49bed03
+  parents=[5c01e942de45184927fafc04e91ca5872edc281f]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	10
+  subject=docs(coordination): publish Agent 6 response on GitHub (HEAD, targets, results, blockers)
+
+PR31_head 55c9f768afa31696134d4c76a9c83fdce5cc943a
+  tree=679a60d8b6ff9cc2fb1ae377d823d900d530f4bf
+  parents=[37effda998dafe1c071fee012e0aa2773c8e4dd1]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	16
+  subject=docs(agent-06): candidate validation round 2 — G04 reproduced+fixed, F10 false green removed
+
+PR31_mid 0464924eb1425f5621c9afae4c63a1375aec3abe
+  tree=58c628de748160994bd5ada038be98b473c0d3b1
+  parents=[9ad860fa1b02ddf68c517257c70806ffd1d8d8e7]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	14
+  subject=candidate base: PR #30 rebased onto main (canonical reliability candidate)
+
+PR62_head 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  tree=5410763bd0b46dab426bc28cceed0862cefd1d25
+  parents=[2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	61
+  subject=Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+
+PR63_head 15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+  tree=f0da028cf6c80df7e1f9551c6fbfef66a49efd00
+  parents=[1f01ca3939ddd74ed281d4677c6dc731c8e48090]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	53
+  subject=Agent 1 (Issue #61): addendum update 10:26Z - PR #31 branch head moved to 55c9f76; merge-base with main is still 8e490eff, so P1/P4 still fail
+
+PR54_head 3f4c711377d9baafd85168ccdae8bb055b924346
+  tree=54a724c9e5cefb09c07073f3a7453c33d3816b6b
+  parents=[95bc87f5306503b8d23c8308b84f242378b72202]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	2
+  subject=Agent 6: Round 4 release-blocker fixes (GOAL-4/9, F07b, OBS-1, HTTP/schema, P24, 0 skips)
+
+PR54_pinned 95bc87f5306503b8d23c8308b84f242378b72202
+  tree=970a635623c5aa943150426c020c496b525d27db
+  parents=[8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7]
+  merge-base(main)=8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7 ahead/behind(main...sha)=3	1
+  subject=Agent 6: canonical reliability port, optional-failure compatibility, and poisoned-memory quarantine (Issue #45)
+
+candidate_base d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  tree=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+  parents=[0069d6f37eee9737096180ed53ed8e41e674a401]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	48
+  subject=Agent 1 (2026-12-05): canonical branch plan, conflict/ADR register, port sequence (coordinator docs only)
+
+candidate_tested c850715082d3618c7617669718ac785f4dec2401
+  tree=4551aad4e73cf8b0d2bde22666c7010e74f8989c
+  parents=[e11dd19c8378a68ff4293fb74c4b3106f8cc586b]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	50
+  subject=Add Agent 6 report, evidence and dated corrections
+
+candidate_f10 83f42cec3f76dac966d966529ddc598dd2990fe1
+  tree=8b5514f8009359e57b30b0f1f8fcae7358b98c33
+  parents=[e0905fdc2b150a281cc38bd8b23dd1671e330061]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	53
+  subject=F10 child-import attestation: fail closed on a foreign tree or an import failure
+
+candidate_tip 8ba63203e23cff5d7526536d614249ae5067d75b
+  tree=4b8663f44cf2f53bcf1ba1f8acf2c74b15ba4345
+  parents=[e035663741eb2c155450ca40636cc1238c4a1392]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	55
+  subject=Agent 6 report: F10 child-import attestation (F-R4-06..08) and dated corrections
+
+candidate_e0905 e0905fdc2b150a281cc38bd8b23dd1671e330061
+  tree=e2f04c5e0b76b13a15c87ff8787db8fc62b96dae
+  parents=[0a533a10b33fde38e85c7cf992fadbfe64f510dd]
+  merge-base(main)=77dad38ed05e4992a471f86c205a626e96ab81a0 ahead/behind(main...sha)=0	52
+  subject=Agent 6 report: Round 4 addendum (Issue #61)
+
+=== Key equality checks ===
+candidate_base tree == PR30_pinned tree: 22121b00ed3ad173716c789ac7ab2dfbba47abb5 vs 22121b00ed3ad173716c789ac7ab2dfbba47abb5 -> EQUAL
+PR31_head tree == PR30_pinned tree (PR63 claim: PR31 head is PR30 tree + docs): 679a60d8b6ff9cc2fb1ae377d823d900d530f4bf vs 22121b00ed3ad173716c789ac7ab2dfbba47abb5 -> DIFFER
+PR31_mid tree == PR30_pinned tree: 58c628de748160994bd5ada038be98b473c0d3b1 vs 22121b00ed3ad173716c789ac7ab2dfbba47abb5 -> DIFFER
+candidate_e0905 tree == PR62 merge tree claim e2f04c5e: e2f04c5e0b76b13a15c87ff8787db8fc62b96dae vs e2f04c5e0b76b13a15c87ff8787db8fc62b96dae -> EQUAL
+PR62_head second parent == candidate_tip: 8ba63203e23cff5d7526536d614249ae5067d75b vs 8ba63203e23cff5d7526536d614249ae5067d75b -> EQUAL
+
+=== Candidate chain arion/tests subtrees ===
+d03f4b02d8dc arion=906776843295cac07afa3b498dbe8af851086911 tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+c850715082d3 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954
+e0905fdc2b15 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=0beec2e541e033db6f017fdeac4df0209ce34954
+83f42cec3f76 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+8ba63203e23c arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+5c505a413de8 arion=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tests=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+
+=== Diff stats (candidate_tip 8ba6320 vs references) ===
+candidate_tip vs PR30_pinned: 68 files changed, 590 insertions(+), 8643 deletions(-) (68 files in arion/+tests/)
+candidate_tip vs PR31_pinned: 140 files changed, 8678 insertions(+), 23452 deletions(-) (140 files in arion/+tests/)
+candidate_tip vs PR54_pinned: 77 files changed, 4023 insertions(+), 8480 deletions(-) (77 files in arion/+tests/)
+candidate_tip vs PR54_head: 85 files changed, 5334 insertions(+), 8569 deletions(-) (85 files in arion/+tests/)
+candidate_tip vs main: 105 files changed, 461 insertions(+), 23441 deletions(-) (105 files in arion/+tests/)
+
+=== Six areas: candidate vs PR30 vs PR31 (blob equality) ===
+arion/state/models.py: cand=5110bc5d9575 PR30=3527cb8d6dae PR31=73e853e2dfc9 PR54=522467fab924 main=a7866a9c2577 -> candidate follows NEITHER (Agent 6 port / new)
+arion/capabilities/write.py: cand=272913c9e480 PR30=02af27f4c728 PR31=25b9f72e57c7 PR54=02af27f4c728 main=25b9f72e57c7 -> candidate follows NEITHER (Agent 6 port / new)
+arion/capabilities/append.py: cand=019cfa37312a PR30=37b42490e9f1 PR31=98b8cfe80840 PR54=37b42490e9f1 main=98b8cfe80840 -> candidate follows NEITHER (Agent 6 port / new)
+arion/capabilities/http.py: cand=0845090736a8 PR30=3ce251872a10 PR31=18f15e41b85c PR54=3ce251872a10 main=6702f7c194a3 -> candidate follows NEITHER (Agent 6 port / new)
+arion/memory/reflector.py: cand=e519ea4d7dd0 PR30=8f7664ff52be PR31=6ff32a6c2c90 PR54=4d8de6b68052 main=880c14d5620c -> candidate follows NEITHER (Agent 6 port / new)
+arion/observability/events.py: cand=b62321073d25 PR30=b7040118946b PR31=d560bceaf03e PR54=f2587c161abd main=749dc7509d2f -> candidate follows NEITHER (Agent 6 port / new)

@@ -1,0 +1,56 @@
+Fresh-10 canonical pin: six semantic-conflict blob identity
+pin=5c505a413de867d485a53ad8d66da5bd097cb9c2
+
+arion/state/models.py
+  canonical_pin: 5110bc5d95757af752ce027821e19a72cd72c243
+  candidate_tip: 5110bc5d95757af752ce027821e19a72cd72c243
+  PR30_pinned: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  PR31_pinned: 73e853e2dfc97841f09fb2f9aa12f188e208540d
+  PR54_pinned: 522467fab9246d06e26b63802193f272fc5e5f7a
+  main: a7866a9c25774fc36edb036ad66c10954f1318c8
+  canonical equality: candidate_tip
+
+arion/capabilities/write.py
+  canonical_pin: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  candidate_tip: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  PR30_pinned: 02af27f4c7283fb5b02820a4992669e0341293a8
+  PR31_pinned: 25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  PR54_pinned: 02af27f4c7283fb5b02820a4992669e0341293a8
+  main: 25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  canonical equality: candidate_tip
+
+arion/capabilities/append.py
+  canonical_pin: 019cfa37312a333643874f5ab50ef00748845b06
+  candidate_tip: 019cfa37312a333643874f5ab50ef00748845b06
+  PR30_pinned: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  PR31_pinned: 98b8cfe80840590171904c138d422a19acb92e4b
+  PR54_pinned: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  main: 98b8cfe80840590171904c138d422a19acb92e4b
+  canonical equality: candidate_tip
+
+arion/capabilities/http.py
+  canonical_pin: 0845090736a89cd862e452c6a7eec1bf39f22529
+  candidate_tip: 0845090736a89cd862e452c6a7eec1bf39f22529
+  PR30_pinned: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  PR31_pinned: 18f15e41b85c6bc954c66a673c081f239e21c2ec
+  PR54_pinned: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  main: 6702f7c194a30252d0dc60a3189b2a4c31acce9e
+  canonical equality: candidate_tip
+
+arion/memory/reflector.py
+  canonical_pin: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  candidate_tip: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  PR30_pinned: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  PR31_pinned: 6ff32a6c2c90928da2931de6f4bd9c308d54c50d
+  PR54_pinned: 4d8de6b6805260b2c4310a9cb9b980129164ab4e
+  main: 880c14d5620c287b3b18423c673169dc49161e0f
+  canonical equality: candidate_tip
+
+arion/observability/events.py
+  canonical_pin: b62321073d25c240873a7f4e30314357644fd2c7
+  candidate_tip: b62321073d25c240873a7f4e30314357644fd2c7
+  PR30_pinned: b7040118946b29036da46e2413ffd2f538061d1f
+  PR31_pinned: d560bceaf03e392113462ed2469f29af9e09dc62
+  PR54_pinned: f2587c161abd6b2bed158c4bd9e953261426ffd3
+  main: 749dc7509d2f514c1fb9d6369b8b968caa7b6355
+  canonical equality: candidate_tip

@@ -1,0 +1,129 @@
+Six semantic-conflict areas — full blob SHAs per ref (Fresh-10 shadow audit, 2026-12-06)
+
+main 77dad38ed05e4992a471f86c205a626e96ab81a0
+  arion/state/models.py: a7866a9c25774fc36edb036ad66c10954f1318c8
+  arion/capabilities/write.py: 25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  arion/capabilities/append.py: 98b8cfe80840590171904c138d422a19acb92e4b
+  arion/capabilities/http.py: 6702f7c194a30252d0dc60a3189b2a4c31acce9e
+  arion/memory/reflector.py: 880c14d5620c287b3b18423c673169dc49161e0f
+  arion/observability/events.py: 749dc7509d2f514c1fb9d6369b8b968caa7b6355
+
+coordination a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+  arion/state/models.py: a7866a9c25774fc36edb036ad66c10954f1318c8
+  arion/capabilities/write.py: 25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  arion/capabilities/append.py: 98b8cfe80840590171904c138d422a19acb92e4b
+  arion/capabilities/http.py: 6702f7c194a30252d0dc60a3189b2a4c31acce9e
+  arion/memory/reflector.py: 880c14d5620c287b3b18423c673169dc49161e0f
+  arion/observability/events.py: 749dc7509d2f514c1fb9d6369b8b968caa7b6355
+
+PR30_pinned 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+PR30_old 3309d2cc4eb3da5e045891b411a125542179762c
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+PR31_pinned 4346f1fa5223dbbed5c26e135fb01a17b38148c4
+  arion/state/models.py: 73e853e2dfc97841f09fb2f9aa12f188e208540d
+  arion/capabilities/write.py: 25b9f72e57c7d9713dd488bb4acd5a078daeef8e
+  arion/capabilities/append.py: 98b8cfe80840590171904c138d422a19acb92e4b
+  arion/capabilities/http.py: 18f15e41b85c6bc954c66a673c081f239e21c2ec
+  arion/memory/reflector.py: 6ff32a6c2c90928da2931de6f4bd9c308d54c50d
+  arion/observability/events.py: d560bceaf03e392113462ed2469f29af9e09dc62
+
+PR31_head 55c9f768afa31696134d4c76a9c83fdce5cc943a
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+PR31_mid 0464924eb1425f5621c9afae4c63a1375aec3abe
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+PR62_head 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  arion/state/models.py: 5110bc5d95757af752ce027821e19a72cd72c243
+  arion/capabilities/write.py: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  arion/capabilities/append.py: 019cfa37312a333643874f5ab50ef00748845b06
+  arion/capabilities/http.py: 0845090736a89cd862e452c6a7eec1bf39f22529
+  arion/memory/reflector.py: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  arion/observability/events.py: b62321073d25c240873a7f4e30314357644fd2c7
+
+PR63_head 15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+PR54_head 3f4c711377d9baafd85168ccdae8bb055b924346
+  arion/state/models.py: 522467fab9246d06e26b63802193f272fc5e5f7a
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: c044b2e0afbfd068e694b884d6980308c98ebd66
+  arion/memory/reflector.py: 4d8de6b6805260b2c4310a9cb9b980129164ab4e
+  arion/observability/events.py: 132d35ef81faec07ce19e8bfd3d8d30789903d95
+
+PR54_pinned 95bc87f5306503b8d23c8308b84f242378b72202
+  arion/state/models.py: 522467fab9246d06e26b63802193f272fc5e5f7a
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 4d8de6b6805260b2c4310a9cb9b980129164ab4e
+  arion/observability/events.py: f2587c161abd6b2bed158c4bd9e953261426ffd3
+
+candidate_base d03f4b02d8dc68efe589f5f86d23d4f84091a235
+  arion/state/models.py: 3527cb8d6daefd6771195dcd78e40d07d5a89b3d
+  arion/capabilities/write.py: 02af27f4c7283fb5b02820a4992669e0341293a8
+  arion/capabilities/append.py: 37b42490e9f1bd57e3771abca417bf000dc642a8
+  arion/capabilities/http.py: 3ce251872a10cb62393c7883c4147fd7754c4df2
+  arion/memory/reflector.py: 8f7664ff52bebf2d394aa9010cad93375ba0847c
+  arion/observability/events.py: b7040118946b29036da46e2413ffd2f538061d1f
+
+candidate_tested c850715082d3618c7617669718ac785f4dec2401
+  arion/state/models.py: 5110bc5d95757af752ce027821e19a72cd72c243
+  arion/capabilities/write.py: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  arion/capabilities/append.py: 019cfa37312a333643874f5ab50ef00748845b06
+  arion/capabilities/http.py: 0845090736a89cd862e452c6a7eec1bf39f22529
+  arion/memory/reflector.py: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  arion/observability/events.py: b62321073d25c240873a7f4e30314357644fd2c7
+
+candidate_f10 83f42cec3f76dac966d966529ddc598dd2990fe1
+  arion/state/models.py: 5110bc5d95757af752ce027821e19a72cd72c243
+  arion/capabilities/write.py: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  arion/capabilities/append.py: 019cfa37312a333643874f5ab50ef00748845b06
+  arion/capabilities/http.py: 0845090736a89cd862e452c6a7eec1bf39f22529
+  arion/memory/reflector.py: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  arion/observability/events.py: b62321073d25c240873a7f4e30314357644fd2c7
+
+candidate_tip 8ba63203e23cff5d7526536d614249ae5067d75b
+  arion/state/models.py: 5110bc5d95757af752ce027821e19a72cd72c243
+  arion/capabilities/write.py: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  arion/capabilities/append.py: 019cfa37312a333643874f5ab50ef00748845b06
+  arion/capabilities/http.py: 0845090736a89cd862e452c6a7eec1bf39f22529
+  arion/memory/reflector.py: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  arion/observability/events.py: b62321073d25c240873a7f4e30314357644fd2c7
+
+candidate_e0905 e0905fdc2b150a281cc38bd8b23dd1671e330061
+  arion/state/models.py: 5110bc5d95757af752ce027821e19a72cd72c243
+  arion/capabilities/write.py: 272913c9e4806cef2ae4f2130cfef4423d87c3a3
+  arion/capabilities/append.py: 019cfa37312a333643874f5ab50ef00748845b06
+  arion/capabilities/http.py: 0845090736a89cd862e452c6a7eec1bf39f22529
+  arion/memory/reflector.py: e519ea4d7dd01d8f33a68b279365fe06f75bd015
+  arion/observability/events.py: b62321073d25c240873a7f4e30314357644fd2c7
