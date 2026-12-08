@@ -1,0 +1,54 @@
+Agent-4 round 2.1 gate-test matrix (exact commands + results)
+
+== 1. BASELINE (main@8e490ef + agent4 branch@6e56856), new outcome-truth file ==
+$ .venv/bin/python -m pytest tests/test_agent4_outcome_truth_regression.py -v -p no:cacheprovider
+6 passed, 8 xfailed in 1.16s   (6 positive controls green; 8 desired-invariant gates red-by-design)
+
+== 2. BASELINE, R-01 round-1 file (unchanged) ==
+$ .venv/bin/python -m pytest tests/test_agent4_false_success_memory_regression.py -v -p no:cacheprovider
+5 passed, 3 xfailed in 0.06s
+
+== 3. BASELINE, full suite (with both new/updated agent-4 test files) ==
+$ .venv/bin/python -m pytest --tb=short -p no:cacheprovider
+2064 passed, 2 skipped, 11 xfailed in 213.34s (0:03:33)  exit 0
+  (baseline before this round: 2058 passed, 2 skipped, 3 xfailed; delta = +6 controls +8 gates, +0 failures)
+
+== 4. PR #30 head 5c77a23 (code 30f0dee), my 22 agent-4 tests copied in, --runxfail ==
+$ .venv/bin/python -m pytest tests/test_agent4_outcome_truth_regression.py tests/test_agent4_false_success_memory_regression.py --runxfail -p no:cacheprovider -v
+7 failed, 15 passed in 1.20s
+  FAILED (desired invariants NOT yet met on PR #30):
+    test_gate_all_required_skipped_task_must_not_be_completed        (task-level: PR #30 blocks the GOAL, task stays COMPLETED)
+    test_gate_partial_required_skip_must_not_count_as_completion     (same task-level split)
+    test_gate_execution_failure_must_not_derive_permission_belief    (conflation - PR #30 open item 7)
+    test_gate_contradictory_observations_must_not_coexist_as_active  (contradiction - PR #30 open item 6)
+    test_gate_verified_success_must_clear_stale_avoid                (stale avoid - PR #30 open item 6)
+    test_gate_belief_without_evidence_provenance_must_not_persist    (baseless provenance)
+    test_unverifiable_steps_are_recorded_faithfully_in_the_episode   (R-01 CONTROL; semantic drift: PR #30 now records outcome=failed for unverified 'completed' tasks - an improvement; control needs a one-line rebaseline when the fix merges, documented not silently changed)
+
+== 5. PR #30 head, same 22 tests, NORMAL mode (strict-xfail behavior) ==
+$ .venv/bin/python -m pytest tests/test_agent4_outcome_truth_regression.py tests/test_agent4_false_success_memory_regression.py -p no:cacheprovider -v
+6 failed, 10 passed, 6 xfailed in 1.36s
+  5 of the 6 'failed' are XPASS(strict) - the fix WORKS and the gate retires itself:
+    [XPASS(strict)] test_gate_all_skipped_run_must_not_generate_success_knowledge   FIXED
+    [XPASS(strict)] test_gate_http_500_valid_shape_must_not_succeed                 FIXED
+    [XPASS(strict)] test_gate_unverified_success_must_not_produce_prefer_guidance   FIXED (R-01)
+    [XPASS(strict)] test_gate_unverified_success_must_not_produce_achievable_beliefs FIXED (R-01)
+    [XPASS(strict)] test_gate_skipped_resource_must_not_be_presented_as_prior_success FIXED (R-01)
+  1 genuine failure = the R-01 control semantic drift above.
+  6 xfailed = the still-open invariants listed under item 4 (minus the control).
+  NOTE: these two files were copied into /tmp/pr30/tests ONLY for this verification run
+  and removed afterwards; the clean PR #30 tree contains no agent-4 test files.
+
+== 6. security boundary diff (main@8e490ef -> PR #30 head) ==
+$ git diff 8e490ef FETCH_HEAD --stat -- arion/orchestration/authz.py arion/state/approvals.py
+(empty - byte-identical; authorization system intact)
+$ git diff 8e490ef FETCH_HEAD --stat -- arion/memory/ arion/cognition/deriver.py arion/intelligence/planner.py arion/orchestration/engine.py arion/cognition/progress.py
+ arion/cognition/deriver.py    |   8 +
+ arion/cognition/progress.py   |  83 +++++-
+ arion/intelligence/planner.py | 187 +++++++++++-
+ arion/memory/guidance.py      |  58 +++-
+ arion/memory/lifecycle.py     |  66 ++++-
+ arion/memory/models.py        |   6 +
+ arion/memory/reflector.py     |  36 ++-
+ arion/orchestration/engine.py | 643 +++++++++++++++++++++++++++++++++++++++++-
+ 8 files changed, 1049 insertions(+), 38 deletions(-)

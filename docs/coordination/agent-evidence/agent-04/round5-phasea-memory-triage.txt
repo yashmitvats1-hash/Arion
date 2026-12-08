@@ -1,0 +1,19 @@
+=== Agent 4 — Issue #78 Phase A: frozen-SHA memory triage evidence ===
+Frozen ref: candidate/reliability-2026-12-05 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Compare: 77dad38...5c505a4 = ahead 61 / behind 0 (GitHub API authoritative)
+arion subtree: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+Date: 2026-12-06; per-tree venv; arion.__file__ asserted; local, NOT GitHub Actions
+
+--- Fresh-08 suite (19 tests) on frozen SHA ---
+14 failed, 5 passed in 1.59s
+  => matches Fresh-08 PR #71 report exactly: 14 failed (F08-MEM-01..14), 5 passed (F08-CTRL-01..05)
+
+--- Agent 4 own gates on frozen SHA ---
+3 failed, 6 passed, 6 xfailed in 0.24s
+  => M01-M03 XPASS(fixed); M04/M05/M06/M07/P01/P02 xfail(OPEN)
+6 failed, 9 passed in 0.22s
+
+--- Spot-check F08-MEM-04 (persist_belief empty provenance) ---
+persist_belief(provenance={}): created=True, stored=True  => DEFECT CONFIRMED
+--- Spot-check F08-MEM-06 (_revalidate fail-open) ---
+arion/cognition/state.py:52-55 except Exception: return beliefs => DEFECT CONFIRMED (contradicts docstring 'never admitted')

@@ -1,0 +1,17 @@
+=== Agent 4 round-4 canonical-SHA probe evidence ===
+Canonical SHA: 97d94d2cc78ebcb517dabb91442d4a4e9627dd5b (PR #30 rebased onto main 77dad38, Agent 1 designation)
+arion subtree: 906776843295cac07afa3b498dbe8af851086911 (identical to 3309d2c)
+Date: 2026-12-05
+
+--- tests/test_agent4_round3_memory_corruption.py ---
+4 passed, 7 xfailed in 0.18s
+--- tests/test_agent4_round4_canonical_memory_probes.py ---
+2 passed, 2 xfailed in 0.09s
+--- tests/test_agent4_round22_outcome_semantics.py ---
+2 failed, 2 passed, 4 xfailed in 0.72s
+--- tests/test_agent4_outcome_truth_regression.py ---
+2 failed, 6 passed, 6 xfailed in 0.88s
+--- tests/test_agent4_false_success_memory_regression.py ---
+4 failed, 4 passed in 0.04s
+--- combined --runxfail (gates must FAIL) ---
+9 failed, 6 passed in 0.27s
