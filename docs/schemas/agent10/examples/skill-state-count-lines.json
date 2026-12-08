@@ -1,0 +1,29 @@
+{
+  "schema": "arion.skill-state/1",
+  "skill_id": "text.count_lines",
+  "version": "0.1.0",
+  "status": "probationary",
+  "confidence": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "verified_successes": 0,
+    "verified_failures": 0,
+    "unverifiable": 0,
+    "half_life_days": 30,
+    "last_outcome_at": "2026-12-03T00:00:00Z"
+  },
+  "circuit_breaker": {
+    "state": "closed",
+    "consecutive_failures": 0,
+    "window": 20
+  },
+  "usage": {
+    "invocations": 0,
+    "last_used_at": "2026-12-03T00:00:00Z",
+    "pinned_tool_versions": {
+      "filesystem.read": "1.0.0",
+      "text.stats": "1.0.0"
+    }
+  },
+  "updated_at": "2026-12-03T00:00:00Z"
+}

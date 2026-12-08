@@ -1,0 +1,33 @@
+# Agent 10 round 5 - own runs
+
+$ AGENT3_MODEL_DIR=/tmp/a3r5/... python3 docs/coordination/agent-evidence/agent-10/round5/build_round5_table.py docs/coordination/agent-evidence/agent-10/round5
+rows=44 resolved=36 unresolved=6 fail=2
+rev3 sha256=8eb1a4045d2805dae834a58bbf280c4fba73eb0eba2a1e55331acef0334e4425
+table_exit=1
+
+$ AGENT3_MODEL_DIR=... /tmp/arion-venv/bin/python -m pytest docs/coordination/agent-evidence/agent-10/round5/test_agent10_round5_contract.py -q
+=========================== short test summary info ============================
+FAILED docs/coordination/agent-evidence/agent-10/round5/test_agent10_round5_contract.py::test_agent10_r5_row[test_agent10_r5_V03_optional_work]
+FAILED docs/coordination/agent-evidence/agent-10/round5/test_agent10_round5_contract.py::test_agent10_r5_row[test_agent10_r5_V04_verification_authority]
+2 failed, 40 passed, 6 xfailed in 0.07s
+pytest_exit=1
+
+$ PYTHONPATH=/tmp/cand5c /tmp/arion-venv/bin/python docs/coordination/agent-evidence/agent-10/round5/probe_declaration_semantics.py
+D1     required=True                                        -> {'required': True}
+D2     required=False                                       -> {'required': False}
+D3     optional=True                                        -> {'required': False}
+D5     required=True + optional=True                        -> {'required': False}
+D7     required='true' (string)                             -> {'required': True}
+D8     required=1 (int)                                     -> {'required': True}
+D9     optional='false' (string)                            -> {'required': False}
+D10    optional=1 (int)                                     -> {'required': False}
+D6     legacy row with neither field                        -> {'required': True}
+D11    required=False survives to_dict/from_dict            -> {'required': False}
+D12    optional='false' through from_dict                   -> {'required': False}
+D13    required=1 through from_dict                         -> {'required': True}
+D14    required=True + optional=True through from_dict      -> {'required': False}
+C14a   required success + REQUIRED failure (negative contro -> {'achievement': 'partial', 'achieved': False}
+C14b   required success + optional failure, spelled optiona -> {'achievement': 'achieved', 'achieved': True}
+C14c   required success + optional failure, spelled require -> {'achievement': 'achieved', 'achieved': True}
+C14d   required success + failure, spelled optional='false' -> {'achievement': 'achieved', 'achieved': True}
+probe_decl_exit=0

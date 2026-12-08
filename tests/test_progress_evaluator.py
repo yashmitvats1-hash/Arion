@@ -18,9 +18,12 @@ def _task(status="completed", steps=None):
 
 
 def _step(index, status="succeeded"):
+    # A recorded success only counts as progress when an attempt stands behind
+    # it (canonical completion predicate), so seeded successes carry one.
     return PlanStep(index=index, intent=f"s{index}", capability="filesystem.read",
                     action="read", scope="filesystem:read", params={"path": "README.md"},
-                    status=StepStatus(status))
+                    status=StepStatus(status),
+                    attempts=1 if status == "succeeded" else 0)
 
 
 def _plan(step_count=2):

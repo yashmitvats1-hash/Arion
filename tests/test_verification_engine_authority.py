@@ -231,7 +231,8 @@ def test_mutation_with_no_usable_policy_is_refused_before_executing(tmp_path, sa
     engine.run_goal(gid)
     task = gm.task_history(gid)[-1]
 
-    assert task.steps[0].status == StepStatus.FAILED
+    # refused BEFORE dispatch: NOT_RUN, never an execution failure
+    assert task.steps[0].status == StepStatus.NOT_RUN
     assert task.status == TaskStatus.FAILED
     kinds = _events(storage, task.id)
     assert "verification.refused" in kinds

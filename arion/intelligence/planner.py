@@ -134,12 +134,17 @@ class DeterministicPlanner:
                     ),
                 ]
             else:
-                # Fallback: attempt a direct read of a path mentioned in the goal (e.g. a file name).
+                # Fallback: attempt a direct read of a path mentioned in the goal
+                # (e.g. a file name). ONLY for goals whose intent is to read: a
+                # read cannot satisfy "rename source.txt to target.txt", and
+                # completing such a goal after a successful read would report an
+                # outcome that never happened. Fail closed on anything else.
                 m = re.search(r"(\S+\.\w+)", goal_description)
-                if not m:
+                if not m or not self._is_read_intent(text):
                     raise ValueError(
                         f"goal not decomposable by DeterministicPlanner: {goal_description!r} "
-                        "(extend planner templates or use a model-backed planner)"
+                        "(the read fallback only decomposes read-style goals; extend planner "
+                        "templates or use a model-backed planner)"
                     )
                 steps = [
                     PlanStep(
@@ -168,11 +173,51 @@ class DeterministicPlanner:
                 context.guidance,
                 resource_param_resolver=lambda cap, act: registry_resource_param(registry, cap, act),
                 action_meta_resolver=lambda cap, act: registry.action_spec(cap, act),
+                # The goal text decides which targets are explicitly requested
+                # and therefore never substitutable.
+                goal_description=goal_description,
             )
             self.last_transformation = transformation
             steps = transformation.transformed
         self.last_source = "deterministic"  # ADR-057 D3 source marker (reaffirmed)
         return steps
+
+    # Intents a READ can honestly satisfy. Anything else (rename, move,
+    # delete, write, append, transform, ...) needs a capability-backed template;
+    # the deterministic planner refuses it instead of planning a read that
+    # would "complete" the goal without doing the work.
+    _READ_INTENTS = (
+        "read", "show", "display", "view", "open", "print", "cat", "inspect",
+        "check", "find", "search", "list", "summarize", "summarise", "explore",
+        "look", "get", "fetch", "describe", "review", "analyze", "analyse",
+        "examine", "tell", "scan", "grep", "browse", "count",
+    )
+    # A read intent only counts in a position where it reads as the request:
+    # the first word, a question word, or right after a request leader. This
+    # keeps nouns out ("write report.txt", "copy notes.txt to list.txt").
+    _INTENT_LEADERS = (
+        "please", "kindly", "and", "then", "also", "first", "just", "simply",
+        "can", "could", "would", "will", "should", "must", "you",
+    )
+    _INTENT_QUESTIONS = ("what", "which", "who", "where", "how")
+    _INFINITIVE_LEADERS = ("want", "need", "like", "have", "try", "wish", "going", "attempt")
+
+    @classmethod
+    def _is_read_intent(cls, text: str) -> bool:
+        words = re.findall(r"[a-z]+", text.lower())
+        if not words:
+            return False
+        if words[0] in cls._READ_INTENTS or words[0] in cls._INTENT_QUESTIONS:
+            return True
+        for index, word in enumerate(words):
+            if word not in cls._READ_INTENTS:
+                continue
+            if index >= 1 and words[index - 1] in cls._INTENT_LEADERS:
+                return True
+            if (index >= 2 and words[index - 1] == "to"
+                    and words[index - 2] in cls._INFINITIVE_LEADERS):
+                return True
+        return False
 
     @staticmethod
     def _is_git_goal(text: str) -> bool:

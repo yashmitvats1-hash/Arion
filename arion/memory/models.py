@@ -20,7 +20,7 @@ from typing import Any
 from arion.state.models import new_id, utcnow
 
 # Outcome vocabulary for episodes.
-EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered")
+EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered", "in_doubt")
 # Learning lifecycle states (ADR-013 addendum): recorded -> reflected ->
 # consolidated. "recorded" is the retryable state (a crash mid-learning
 # leaves the episode recorded; the catch-up pass resumes from there).
@@ -33,7 +33,7 @@ class Episode:
 
     episode_id: str
     goal: str
-    outcome: str  # completed | failed | denied | recovered
+    outcome: str  # completed | failed | denied | recovered | in_doubt
     task_id: str | None = None
     goal_id: str | None = None
     plan_summary: list[dict[str, Any]] = field(default_factory=list)  # steps: intent/capability/action/status/params_keys
@@ -161,11 +161,135 @@ class Reflection:
         )
 
 
+# --------------------------------------------------------------------------- #
+# Per-step durable facts of an episode (canonical promotion predicate inputs)
+# --------------------------------------------------------------------------- #
+
+# Verification policies whose only evidence is the EXECUTOR'S OWN report.
+# They can complete a step (the capability ran and reported the outcome) but
+# they are not independent evidence that the intended outcome occurred, so
+# they never establish a step for knowledge promotion (Round 2.2 K-b).
+SELF_REPORT_POLICIES = frozenset({"write_verified", "append_verified"})
+
+
+def _as_index(value: Any, default: int) -> int | None:
+    if isinstance(value, int) and not isinstance(value, bool):
+        return value
+    return default
+
+
+def step_facts(episode: "Episode") -> dict[int, dict[str, Any]]:
+    """Per-step durable facts of an episode, keyed by step index.
+
+    ``status`` and ``required`` come from the plan summary, ``attempts`` from
+    the action list and ``policy`` from the verification summary. Every field
+    fails closed: a step with no recorded attempts was not attempted, a step
+    with no declared policy was not verified, and a step whose requiredness is
+    unknown is REQUIRED.
+    """
+    verification = episode.verification or {}
+    policies = verification.get("policies")
+    policies = policies if isinstance(policies, dict) else {}
+    required_map = verification.get("required")
+    required_map = required_map if isinstance(required_map, dict) else {}
+    attempts: dict[int, Any] = {}
+    for position, action in enumerate(episode.actions or []):
+        if not isinstance(action, dict):
+            continue
+        index = _as_index(action.get("index"), position)
+        if index is not None:
+            attempts[index] = action.get("attempts", 0)
+    facts: dict[int, dict[str, Any]] = {}
+    for position, item in enumerate(episode.plan_summary or []):
+        if not isinstance(item, dict):
+            continue
+        index = _as_index(item.get("index"), position)
+        if index is None:
+            continue
+        required = required_map.get(str(index), item.get("required", True))
+        facts[index] = {
+            "status": item.get("status"),
+            "attempts": attempts.get(index, 0),
+            "policy": policies.get(str(index)),
+            "required": required is not False,
+        }
+    return facts
+
+
+def _attempted(fact: dict[str, Any]) -> bool:
+    try:
+        return int(fact.get("attempts") or 0) >= 1
+    except (TypeError, ValueError):
+        return False
+
+
+def verified_success_steps(episode: "Episode") -> set[int]:
+    """Steps whose success is ESTABLISHED, not merely recorded.
+
+    A step counts only when it is recorded succeeded, at least one attempt was
+    actually dispatched, a verification policy was DECLARED for it, the episode
+    does not file it as unverifiable, and the evidence is not the executor's
+    own report alone.
+    """
+    verification = episode.verification or {}
+    passed = {i for i in (verification.get("passed") or []) if _as_index(i, -1) is not None}
+    unverifiable = {
+        i for i in (verification.get("unverifiable") or []) if _as_index(i, -1) is not None
+    }
+    established: set[int] = set()
+    for index, fact in step_facts(episode).items():
+        if index not in passed or index in unverifiable:
+            continue
+        if fact.get("status") != "succeeded" or not _attempted(fact):
+            continue
+        policy = fact.get("policy")
+        if not isinstance(policy, str) or not policy:
+            continue
+        if policy in SELF_REPORT_POLICIES:
+            # The executor's report of its own mutation is not evidence: the
+            # step counts only when an independent read-back confirmed it.
+            readback = verification.get("readback") or {}
+            if not isinstance(readback, dict) or readback.get(str(index)) is not True:
+                continue
+        established.add(index)
+    return established
+
+
+def unmet_required_steps(episode: "Episode") -> list[int]:
+    """Required steps whose success is not established (any other outcome)."""
+    established = verified_success_steps(episode)
+    return [
+        index for index, fact in sorted(step_facts(episode).items())
+        if fact.get("required") and index not in established
+    ]
+
+
+def attempted_failure_steps(episode: "Episode") -> dict[int, dict[str, Any]]:
+    """Failure entries whose step was actually dispatched (attempts >= 1).
+
+    Work that never ran proves nothing about its target: a missing capability,
+    a refused evidence policy, a lock wait or a planning error is not an
+    execution failure and must not become negative knowledge.
+    """
+    facts = step_facts(episode)
+    attempted: dict[int, dict[str, Any]] = {}
+    for failure in episode.failures or []:
+        if not isinstance(failure, dict):
+            continue
+        index = failure.get("step")
+        if not isinstance(index, int) or isinstance(index, bool):
+            continue
+        fact = facts.get(index)
+        if fact is not None and _attempted(fact):
+            attempted[index] = failure
+    return attempted
+
+
 @dataclass
 class EpisodeFilter:
     """Structured filters for deterministic retrieval."""
 
-    outcome: str | None = None            # completed | failed | denied | recovered
+    outcome: str | None = None            # completed | failed | denied | recovered | in_doubt
     capability: str | None = None         # capability name appearing in tags
     failure_category: str | None = None   # e.g. provider_unavailable, schema_validation, ...
     tag: str | None = None                # arbitrary tag

@@ -161,12 +161,18 @@ def build_engine(
         world_monitor = None
         strategy_selector = None
         goal_manager = None
-        if cognition and memory_store is not None:
+        # The goal lifecycle (GoalManager, progress evaluation, strategy
+        # selection, world state) is NOT a memory feature: with episodic memory
+        # disabled the goal completion predicate must still be evaluated. Only
+        # the CognitiveState facade, which derives beliefs FROM episodes,
+        # needs a memory store.
+        if cognition:
             cognitive_store = lifecycle.register(
                 "cognition.store", SQLiteCognitiveStore(db_path)
             )
             belief_deriver = DeterministicBeliefDeriver()
-            cognition_facade = CognitiveState(memory_store, cognitive_store, belief_deriver)
+            if memory_store is not None:
+                cognition_facade = CognitiveState(memory_store, cognitive_store, belief_deriver)
             # World State (ADR-015): observe the current system state through the
             # monitor so future changes are DETECTED (versioned + events).
             world_monitor = WorldStateMonitor(cognitive_store, sink=events)

@@ -32,7 +32,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from arion.state.models import Goal, GoalStatus, StepStatus, TaskStatus
+from arion.state.models import (
+    Goal, GoalStatus, StepStatus, TaskStatus, step_earned_success,
+)
 
 
 @dataclass
@@ -176,6 +178,10 @@ class DeterministicProgressEvaluator:
         latest_version = None
         authoritative_tasks = list(tasks)
         expected_indices: set[int] = set()
+        # Round 2.2: which expected steps the plan declares REQUIRED. Fail
+        # closed - only an explicit boolean false marks a step optional, so a
+        # legacy plan version that predates the field has no optional steps.
+        required_flags: dict[int, bool] = {}
         if latest_plan is not None:
             try:
                 plan_summary = list(latest_plan.get("plan_summary") or [])
@@ -210,6 +216,10 @@ class DeterministicProgressEvaluator:
                     expected_indices.add(index)
                 else:
                     expected_indices.add(position)
+                required_flags[index if isinstance(index, int) and not isinstance(index, bool)
+                               else position] = (
+                    item.get("required", True) is not False if isinstance(item, dict) else True
+                )
             evidence["plan_versions"] = plan_steps
             evidence["latest_plan_version"] = latest_version
             evidence["latest_plan_tasks"] = len(authoritative_tasks)
@@ -254,7 +264,7 @@ class DeterministicProgressEvaluator:
         skipped_steps = 0
         for task in tasks:
             for step in getattr(task, "steps", []):
-                if step.status == StepStatus.SUCCEEDED:
+                if step_earned_success(step):
                     succeeded_steps += 1
                 elif step.status == StepStatus.SKIPPED:
                     skipped_steps += 1
@@ -265,19 +275,28 @@ class DeterministicProgressEvaluator:
         latest_skipped: set[int] = set()
         for task in authoritative_tasks:
             for step in getattr(task, "steps", []):
-                if step.status == StepStatus.SUCCEEDED:
+                # A recorded success with no attempt behind it, or one whose
+                # observations contradict each other, is not progress.
+                if step_earned_success(step):
                     latest_succeeded.add(step.index)
                 elif step.status == StepStatus.SKIPPED:
                     latest_skipped.add(step.index)
         handled_indices = latest_succeeded | latest_skipped
+        required_indices = {i for i in expected_indices if required_flags.get(i, True)}
+        optional_indices = expected_indices - required_indices
+        evidence["latest_required_steps"] = len(required_indices)
+        evidence["latest_optional_steps"] = len(optional_indices)
         evidence["latest_succeeded_steps"] = len(latest_succeeded)
         evidence["latest_skipped_steps"] = len(latest_skipped)
         evidence["latest_handled_steps"] = len(handled_indices)
 
         progress = 0.0
         if latest_plan is not None:
-            if plan_steps:
-                progress = min(1.0, len(latest_succeeded) / plan_steps)
+            # Progress measures REQUIRED work only (optional steps are
+            # excluded: a skipped optional step is not progress).
+            if required_indices:
+                progress = min(
+                    1.0, len(required_indices & latest_succeeded) / len(required_indices))
         else:
             total_steps = max(succeeded_steps + evidence["failed"], 1)
             progress = min(1.0, succeeded_steps / total_steps)
@@ -383,12 +402,18 @@ class DeterministicProgressEvaluator:
         ]
         evidence["latest_plan_failed"] = len(latest_failed)
 
-        # Rule 8: every distinct expected step of the LATEST version is handled
-        # by its authoritative task set, with no unresolved latest failure.
+        # Rule 8 (canonical goal-completion predicate, Round 2.2): the plan
+        # declares required work, every REQUIRED expected step of the LATEST
+        # version SUCCEEDED in its authoritative task set, every OPTIONAL
+        # expected step was succeeded or explicitly skipped, and there is no
+        # unresolved latest failure. "Handled" (succeeded OR skipped) is not
+        # success: a skipped required step can never complete a goal.
         complete_indices = (
             plan_steps > 0
             and len(expected_indices) == plan_steps
-            and expected_indices.issubset(handled_indices)
+            and bool(required_indices)
+            and required_indices.issubset(latest_succeeded)
+            and optional_indices.issubset(handled_indices)
         )
         if complete_indices and not latest_failed:
             return ProgressResult(

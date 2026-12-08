@@ -242,7 +242,8 @@ def test_pending_creation_failure_fails_closed_without_orphan_wait(
     task = engine.execute_goal("approval persistence fails")
 
     assert task.status is TaskStatus.FAILED
-    assert task.steps[0].status.value == "failed"
+    # never dispatched: the canonical outcome is NOT_RUN, not an execution failure
+    assert task.steps[0].status.value == "not_run"
     assert "approval persistence failed" in (task.error or "")
     assert storage.list_requests() == []
     assert capability.calls == 0

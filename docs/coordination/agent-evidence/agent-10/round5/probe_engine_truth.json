@@ -1,0 +1,199 @@
+{
+  "attestation": {
+    "arion_file": "/tmp/cand5c/arion/__init__.py",
+    "python": "3.11.2"
+  },
+  "probe": "engine truth: goal terminality + optional spelling",
+  "scenario_a_goal_terminality": {
+    "calls": [
+      {
+        "blockers": [],
+        "call": 1,
+        "goal_status": "active",
+        "tasks": [
+          {
+            "id": "task_93d3bee13fbd",
+            "plan_version": 1,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blockers": [],
+        "call": 2,
+        "goal_status": "active",
+        "tasks": [
+          {
+            "id": "task_93d3bee13fbd",
+            "plan_version": 1,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          },
+          {
+            "id": "task_599b56da3d60",
+            "plan_version": 2,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "blockers": [],
+        "call": 3,
+        "goal_status": "active",
+        "tasks": [
+          {
+            "id": "task_93d3bee13fbd",
+            "plan_version": 1,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          },
+          {
+            "id": "task_599b56da3d60",
+            "plan_version": 2,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          },
+          {
+            "id": "task_1bd659d0de02",
+            "plan_version": 3,
+            "status": "failed",
+            "steps": [
+              {
+                "index": 0,
+                "outcome": "succeeded",
+                "status": "succeeded"
+              },
+              {
+                "index": 1,
+                "outcome": "failed",
+                "status": "failed"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "distinct_failed_tasks": [
+      "task_1bd659d0de02",
+      "task_599b56da3d60",
+      "task_93d3bee13fbd"
+    ],
+    "goal_id": "goal_a19ca3700cf3",
+    "plan_versions": [
+      1,
+      2,
+      3
+    ],
+    "task_count": 3
+  },
+  "scenario_b_optional_spelling": {
+    "optional_true": {
+      "error": null,
+      "steps": [
+        {
+          "index": 0,
+          "outcome": "succeeded",
+          "status": "succeeded"
+        },
+        {
+          "index": 1,
+          "outcome": "failed",
+          "status": "failed"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "required_false": {
+      "error": null,
+      "steps": [
+        {
+          "index": 0,
+          "outcome": "succeeded",
+          "status": "succeeded"
+        },
+        {
+          "index": 1,
+          "outcome": "failed",
+          "status": "failed"
+        }
+      ],
+      "task_status": "failed"
+    }
+  },
+  "scenario_c_all_optional_steps": {
+    "error": null,
+    "persisted_steps": 2,
+    "planned_steps": 2,
+    "steps": [
+      {
+        "index": 0,
+        "outcome": "succeeded",
+        "status": "succeeded"
+      },
+      {
+        "index": 1,
+        "outcome": "failed",
+        "status": "failed"
+      }
+    ],
+    "task_status": "failed"
+  },
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2"
+}

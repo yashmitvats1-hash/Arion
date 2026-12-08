@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/skill-manifest.schema.json",
+  "title": "Arion skill manifest (arion.skill/1)",
+  "description": "A skill is a named, versioned, reusable composition of tool actions and pure assertions, with typed inputs, evidence-based postconditions and an authority envelope that is a SUBSET of the union of its tools' envelopes. A skill adds no authority and executes no code of its own: every effectful step is an ordinary tool action that the engine authorizes, locks, approves and verifies exactly as if the planner had proposed it directly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "title",
+    "description",
+    "status",
+    "provenance",
+    "inputs",
+    "outputs",
+    "requires",
+    "envelope",
+    "steps",
+    "failure_policy",
+    "taint_policy",
+    "compatibility",
+    "qualification"
+  ],
+  "properties": {
+    "schema": { "const": "arion.skill/1" },
+    "id": { "$ref": "common.schema.json#/$defs/skill_id" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "candidate",
+        "qualified",
+        "probationary",
+        "active",
+        "deprecated",
+        "suspended",
+        "revoked",
+        "incompatible"
+      ],
+      "description": "Only 'probationary' and 'active' skills are selectable by a planner. 'probationary' additionally requires per-invocation approval until the confidence threshold is met."
+    },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "inputs": { "$ref": "common.schema.json#/$defs/param_schema" },
+    "outputs": { "$ref": "common.schema.json#/$defs/param_schema" },
+    "requires": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tool", "version", "actions"],
+        "properties": {
+          "tool": { "$ref": "common.schema.json#/$defs/tool_id" },
+          "version": { "$ref": "common.schema.json#/$defs/version_range" },
+          "actions": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/identifier" },
+            "minItems": 1,
+            "uniqueItems": true,
+            "maxItems": 16
+          }
+        }
+      },
+      "description": "Every tool action the skill can reach, including fallback actions. Registration resolves each range to the concrete versions present in the registry and refuses an unresolvable range."
+    },
+    "envelope": { "$ref": "common.schema.json#/$defs/envelope" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "$ref": "#/$defs/step" }
+    },
+    "failure_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default", "max_fallback_depth", "circuit_breaker"],
+      "properties": {
+        "default": { "$ref": "common.schema.json#/$defs/error_response" },
+        "max_fallback_depth": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "circuit_breaker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["consecutive_failures", "window"],
+          "properties": {
+            "consecutive_failures": { "type": "integer", "minimum": 1, "maximum": 10 },
+            "window": { "type": "integer", "minimum": 1, "maximum": 1000 }
+          }
+        }
+      }
+    },
+    "taint_policy": {
+      "type": "string",
+      "enum": ["forbid", "approve"],
+      "description": "'forbid' (default): an observation-derived value may never be bound to a resource role, a security-relevant parameter or a parameter declared taint=forbidden. 'approve': such a binding is permitted only when the resolved values are shown in a per-invocation approval."
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arion", "skill_schema", "plan_schema"],
+      "properties": {
+        "arion": { "$ref": "common.schema.json#/$defs/version_range" },
+        "skill_schema": { "const": "arion.skill/1" },
+        "plan_schema": { "const": "1.0" }
+      }
+    },
+    "qualification": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["report_id", "report_digest", "qualified_at", "tool_digests"],
+      "properties": {
+        "report_id": { "type": "string", "maxLength": 64 },
+        "report_digest": { "$ref": "common.schema.json#/$defs/digest" },
+        "qualified_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+        "tool_digests": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/tool_id" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/digest" },
+          "maxProperties": 16,
+          "description": "Source digest of every tool version the sandbox exercised. A change to any of these invalidates the report."
+        }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_-]*$", "maxLength": 32 },
+      "uniqueItems": true,
+      "maxItems": 16
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "description", "depends_on"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/identifier" },
+        "kind": { "type": "string", "enum": ["tool", "assert", "branch", "return"] },
+        "description": { "type": "string", "minLength": 3, "maxLength": 300 },
+        "depends_on": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/identifier" },
+          "uniqueItems": true,
+          "maxItems": 32
+        },
+        "tool": { "$ref": "common.schema.json#/$defs/tool_id" },
+        "action": { "$ref": "common.schema.json#/$defs/identifier" },
+        "tool_version": { "$ref": "common.schema.json#/$defs/version_range" },
+        "with": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/identifier" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/binding" },
+          "maxProperties": 32
+        },
+        "verification": { "$ref": "common.schema.json#/$defs/verification_spec" },
+        "timeout_ms": { "type": "integer", "minimum": 1, "maximum": 600000 },
+        "retry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["max_attempts", "backoff_ms"],
+          "properties": {
+            "max_attempts": { "type": "integer", "minimum": 1, "maximum": 5 },
+            "backoff_ms": { "type": "integer", "minimum": 0, "maximum": 60000 }
+          }
+        },
+        "approval": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "reason": { "type": "string", "maxLength": 300 }
+          },
+          "description": "A skill may DEMAND approval for a step the policy would otherwise allow; it can never waive an approval the policy requires."
+        },
+        "on_error": { "$ref": "common.schema.json#/$defs/on_error_map" },
+        "assertions": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/predicate" },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["when", "goto"],
+            "properties": {
+              "when": { "$ref": "common.schema.json#/$defs/predicate" },
+              "goto": { "$ref": "common.schema.json#/$defs/identifier" }
+            }
+          }
+        },
+        "default_goto": { "$ref": "common.schema.json#/$defs/identifier" },
+        "returns": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/identifier" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/binding" },
+          "maxProperties": 32
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "tool" } }, "required": ["kind"] },
+          "then": {
+            "required": ["tool", "action", "tool_version", "with", "verification"],
+            "properties": {
+              "assertions": false,
+              "cases": false,
+              "default_goto": false,
+              "returns": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "assert" } }, "required": ["kind"] },
+          "then": {
+            "required": ["assertions"],
+            "properties": {
+              "tool": false,
+              "action": false,
+              "tool_version": false,
+              "with": false,
+              "verification": false,
+              "cases": false,
+              "default_goto": false,
+              "returns": false,
+              "approval": false,
+              "retry": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "branch" } }, "required": ["kind"] },
+          "then": {
+            "required": ["cases"],
+            "properties": {
+              "tool": false,
+              "action": false,
+              "tool_version": false,
+              "with": false,
+              "verification": false,
+              "assertions": false,
+              "returns": false,
+              "approval": false,
+              "retry": false
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "return" } }, "required": ["kind"] },
+          "then": {
+            "required": ["returns"],
+            "properties": {
+              "tool": false,
+              "action": false,
+              "tool_version": false,
+              "with": false,
+              "verification": false,
+              "assertions": false,
+              "cases": false,
+              "default_goto": false,
+              "approval": false,
+              "retry": false
+            }
+          }
+        }
+      ]
+    }
+  }
+}

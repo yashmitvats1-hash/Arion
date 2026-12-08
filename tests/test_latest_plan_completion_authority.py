@@ -20,6 +20,8 @@ def _step(index: int, *, status: StepStatus = StepStatus.PENDING) -> PlanStep:
         verification=VerificationPolicy("non_empty"),
         max_attempts=1,
         status=status,
+        # A recorded success only counts when an attempt stands behind it.
+        attempts=1 if status is StepStatus.SUCCEEDED else 0,
         result=result,
     )
 

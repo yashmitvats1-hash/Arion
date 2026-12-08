@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/workflow-manifest.schema.json",
+  "title": "Arion workflow manifest (arion.workflow/1)",
+  "description": "A workflow is a goal-level, durable arrangement of skills across phases, with human checkpoints and explicit completion evidence. It is a TEMPLATE: instantiating it creates an ordinary Arion Goal whose plan versions are produced phase by phase, so every existing goal/task/plan/approval/recovery guarantee applies unchanged. A workflow adds no authority beyond the skills it names.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "version",
+    "title",
+    "description",
+    "status",
+    "provenance",
+    "trigger",
+    "inputs",
+    "phases",
+    "envelope",
+    "completion",
+    "durability",
+    "compatibility"
+  ],
+  "properties": {
+    "schema": { "const": "arion.workflow/1" },
+    "id": { "$ref": "common.schema.json#/$defs/skill_id" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 10, "maxLength": 1000 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "qualified", "active", "deprecated", "revoked"]
+    },
+    "provenance": { "$ref": "common.schema.json#/$defs/provenance" },
+    "trigger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "const": "manual",
+          "$comment": "Scheduled and event triggers are deliberately not expressible in v1. A trigger must never become a source of authority: an unattended trigger that fires a workflow whose skills were approved for one manual run is exactly the autonomy the M7 audit gated behind outcome verification. Adding 'schedule' or 'event' requires its own ADR.",
+          "description": "Only manual instantiation is permitted in v1."
+        }
+      }
+    },
+    "inputs": { "$ref": "common.schema.json#/$defs/param_schema" },
+    "phases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "skill", "skill_version", "with", "depends_on", "on_failure"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/identifier" },
+          "description": { "type": "string", "maxLength": 300 },
+          "skill": { "$ref": "common.schema.json#/$defs/skill_id" },
+          "skill_version": { "$ref": "common.schema.json#/$defs/version_range" },
+          "with": {
+            "type": "object",
+            "propertyNames": { "$ref": "common.schema.json#/$defs/identifier" },
+            "additionalProperties": { "$ref": "common.schema.json#/$defs/binding" },
+            "maxProperties": 32,
+            "description": "Phase inputs may bind only to 'input.*' and 'steps.<phase>.result.*' of an EARLIER phase. A phase may not bind to a later phase."
+          },
+          "depends_on": {
+            "type": "array",
+            "items": { "$ref": "common.schema.json#/$defs/identifier" },
+            "uniqueItems": true,
+            "maxItems": 16
+          },
+          "approval": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["required"],
+            "properties": {
+              "required": { "type": "boolean" },
+              "reason": { "type": "string", "maxLength": 300 }
+            },
+            "description": "A human checkpoint between phases. Can demand approval; can never waive one."
+          },
+          "on_failure": { "$ref": "common.schema.json#/$defs/error_response" }
+        }
+      }
+    },
+    "envelope": { "$ref": "common.schema.json#/$defs/envelope" },
+    "completion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["require_all_phases", "evidence"],
+      "properties": {
+        "require_all_phases": { "type": "boolean" },
+        "evidence": {
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/predicate" },
+          "minItems": 1,
+          "maxItems": 16,
+          "description": "Evidence predicates over phase results. A workflow is COMPLETED only when every predicate holds on the recorded observations; a predicate that cannot be evaluated is UNVERIFIABLE, which is not success."
+        }
+      }
+    },
+    "durability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkpoint", "resume", "max_wall_clock_ms"],
+      "properties": {
+        "checkpoint": { "type": "string", "enum": ["per_phase", "per_step"] },
+        "resume": { "const": true },
+        "max_wall_clock_ms": { "type": "integer", "minimum": 1000, "maximum": 86400000 }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["arion", "workflow_schema"],
+      "properties": {
+        "arion": { "$ref": "common.schema.json#/$defs/version_range" },
+        "workflow_schema": { "const": "arion.workflow/1" }
+      }
+    }
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "schema": "arion.learned-procedure/1",
+  "id": "text.count_lines",
+  "status": "promoted",
+  "derived_from": {
+    "episode_ids": ["ep_00000001", "ep_00000002", "ep_00000003", "ep_00000004"],
+    "reflection_ids": ["ref_00000001"],
+    "goal_contexts": [
+      "count the lines in README.md",
+      "how many lines are in docs/architecture.md",
+      "count lines in pyproject.toml",
+      "line count for arion/bootstrap.py"
+    ],
+    "window": "last_200_episodes"
+  },
+  "hypothesis": "Goals that ask for a line count of a named file are always satisfied by reading the file and counting lines in memory; no other tool action was ever used and no mutation was ever needed.",
+  "occurrences": {
+    "verified_successes": 4,
+    "verified_failures": 0,
+    "unverifiable": 1
+  },
+  "draft_skill": {
+    "schema": "arion.skill/1",
+    "id": "text.count_lines",
+    "version": "0.1.0",
+    "title": "Count the lines of a text file",
+    "description": "Reads one text file inside the sandbox and returns its line, word, byte and character counts. Read-only: it never writes, never leaves the sandbox root and never fetches anything. It cannot count a binary file or a file larger than 1 MB, and it does not summarise content.",
+    "status": "candidate",
+    "provenance": {
+      "source": "learned",
+      "author": "procedure-miner",
+      "created_at": "2026-12-03T00:00:00Z",
+      "episode_ids": ["ep_00000001", "ep_00000002", "ep_00000003", "ep_00000004"],
+      "reflection_ids": ["ref_00000001"],
+      "approval_id": null
+    },
+    "inputs": {
+      "path": { "type": "string", "required": true, "format": "path", "maxLength": 1024 }
+    },
+    "outputs": {
+      "lines": { "type": "integer", "required": true },
+      "words": { "type": "integer", "required": true },
+      "bytes": { "type": "integer", "required": true },
+      "chars": { "type": "integer", "required": true }
+    },
+    "requires": [
+      { "tool": "filesystem.read", "version": ">=1.0.0,<2.0.0", "actions": ["read"] },
+      { "tool": "text.stats", "version": ">=1.0.0,<2.0.0", "actions": ["lines"] }
+    ],
+    "envelope": {
+      "scopes": ["filesystem:read", "transform:local"],
+      "resource_kinds": ["filesystem:path"],
+      "max_risk": "low",
+      "side_effects": "read_only",
+      "mutating": false
+    },
+    "steps": [
+      {
+        "id": "read",
+        "kind": "tool",
+        "description": "Read the file the caller named.",
+        "depends_on": [],
+        "tool": "filesystem.read",
+        "action": "read",
+        "tool_version": ">=1.0.0,<2.0.0",
+        "with": { "path": { "$ref": "input.path" } },
+        "verification": { "policy": "schema_keys", "args": { "keys": ["content"] } },
+        "timeout_ms": 5000,
+        "retry": { "max_attempts": 2, "backoff_ms": 0 },
+        "on_error": {
+          "transient": { "response": "retry" },
+          "not_found": { "response": "abort" },
+          "boundary_violation": { "response": "abort" },
+          "resource_exhausted": { "response": "abort" }
+        }
+      },
+      {
+        "id": "count",
+        "kind": "tool",
+        "description": "Count lines in the content that was read. The content is observation-derived (tainted) and is bound only to a non-security-relevant parameter of a pure tool.",
+        "depends_on": ["read"],
+        "tool": "text.stats",
+        "action": "lines",
+        "tool_version": ">=1.0.0,<2.0.0",
+        "with": { "content": { "$ref": "steps.read.result.content" } },
+        "verification": { "policy": "schema_keys", "args": { "keys": ["lines", "words", "bytes", "chars"] } },
+        "timeout_ms": 1000
+      },
+      {
+        "id": "check",
+        "kind": "assert",
+        "description": "A count is present and non-negative. Pure: reads prior observations only, performs no I/O.",
+        "depends_on": ["count"],
+        "assertions": [
+          { "path": "steps.count.result.lines", "op": "gte", "value": 0 },
+          { "path": "steps.count.result.bytes", "op": "gte", "value": 0 }
+        ]
+      },
+      {
+        "id": "done",
+        "kind": "return",
+        "description": "Bind the skill outputs.",
+        "depends_on": ["check"],
+        "returns": {
+          "lines": { "$ref": "steps.count.result.lines" },
+          "words": { "$ref": "steps.count.result.words" },
+          "bytes": { "$ref": "steps.count.result.bytes" },
+          "chars": { "$ref": "steps.count.result.chars" }
+        }
+      }
+    ],
+    "failure_policy": {
+      "default": { "response": "abort" },
+      "max_fallback_depth": 0,
+      "circuit_breaker": { "consecutive_failures": 3, "window": 20 }
+    },
+    "taint_policy": "forbid",
+    "compatibility": {
+      "arion": ">=0.1.0,<0.2.0",
+      "skill_schema": "arion.skill/1",
+      "plan_schema": "1.0"
+    },
+    "qualification": null,
+    "tags": ["text", "read-only", "count"]
+  },
+  "evaluation_plan": {
+    "benchmarks": ["B11", "B12", "B13", "B14", "B15"],
+    "required_cases": ["happy", "boundary", "taint", "fault", "limit", "determinism"],
+    "fixtures": ["text_file", "empty_file", "unicode_file", "oversize_file", "symlink_escape", "missing_file"]
+  },
+  "quarantine": {
+    "status": "quarantined",
+    "reason": "Derived from experience; untrusted until sandbox qualification and operator promotion.",
+    "released_at": "2026-12-03T00:00:00Z"
+  },
+  "promotion": {
+    "status": "approved",
+    "approved_by": "operator:alice",
+    "approval_id": "apr_00000001",
+    "promoted_at": "2026-12-03T00:00:00Z",
+    "promoted_skill_id": "text.count_lines",
+    "promoted_version": "0.1.0"
+  },
+  "created_at": "2026-12-03T00:00:00Z"
+}

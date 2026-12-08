@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://arion.local/schemas/agent10/sandbox-report.schema.json",
+  "title": "Arion sandbox qualification report (arion.sandbox-report/1)",
+  "description": "Evidence that a tool or skill was exercised in the sandbox and behaved as declared. A report is DATA, never authority: it is one input to a promotion decision that still requires an operator approval. A report is bound to the exact subject digest, tool digests, fixture digest and sandbox-profile version; any change to those invalidates it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "report_id",
+    "subject",
+    "environment",
+    "cases",
+    "violations",
+    "verdict",
+    "created_at"
+  ],
+  "properties": {
+    "schema": { "const": "arion.sandbox-report/1" },
+    "report_id": { "type": "string", "pattern": "^sbx_[a-z0-9]{8,32}$" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "version", "digest"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["tool", "skill"] },
+        "id": { "type": "string", "maxLength": 64 },
+        "version": { "$ref": "common.schema.json#/$defs/semver" },
+        "digest": { "$ref": "common.schema.json#/$defs/digest" }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sandbox_profile_version", "fixture_digest", "arion_version", "python", "runner"],
+      "properties": {
+        "sandbox_profile_version": { "type": "integer", "minimum": 1 },
+        "fixture_digest": { "$ref": "common.schema.json#/$defs/digest" },
+        "arion_version": { "$ref": "common.schema.json#/$defs/semver" },
+        "python": { "type": "string", "maxLength": 32 },
+        "runner": {
+          "type": "string",
+          "enum": ["doubles", "fixture_subprocess"],
+          "description": "'doubles': the subject ran against instrumented tool doubles and could not reach the world. 'fixture_subprocess': the subject ran against real tool implementations inside an ephemeral fixture root in a resource-limited child process (tool qualification only)."
+        },
+        "tool_digests": {
+          "type": "object",
+          "propertyNames": { "$ref": "common.schema.json#/$defs/tool_id" },
+          "additionalProperties": { "$ref": "common.schema.json#/$defs/digest" },
+          "maxProperties": 16
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "description", "expected", "observed", "verdict", "metrics"],
+        "properties": {
+          "id": { "type": "string", "maxLength": 64 },
+          "category": {
+            "type": "string",
+            "enum": ["happy", "boundary", "taint", "fault", "limit", "idempotency", "determinism", "approval"]
+          },
+          "description": { "type": "string", "minLength": 5, "maxLength": 500 },
+          "inputs": { "type": "object" },
+          "expected": { "type": "string", "minLength": 3, "maxLength": 500 },
+          "observed": { "type": "string", "minLength": 1, "maxLength": 1000 },
+          "verdict": { "type": "string", "enum": ["pass", "fail"] },
+          "events": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 64 },
+            "maxItems": 64,
+            "description": "Audit event kinds emitted during the case, in order."
+          },
+          "call_sequence": {
+            "type": "array",
+            "items": { "type": "string", "maxLength": 128 },
+            "maxItems": 64,
+            "description": "Ordered 'tool/action' calls the double recorded. Compared across runs for the determinism case."
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["steps", "elapsed_ms", "bytes_read", "bytes_written", "peak_observation_bytes"],
+            "properties": {
+              "steps": { "type": "integer", "minimum": 0 },
+              "elapsed_ms": { "type": "integer", "minimum": 0 },
+              "bytes_read": { "type": "integer", "minimum": 0 },
+              "bytes_written": { "type": "integer", "minimum": 0 },
+              "peak_observation_bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "violations": {
+      "type": "array",
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "case_id", "detail"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "undeclared_io",
+              "boundary_escape",
+              "taint_flow",
+              "limit_exceeded",
+              "undeclared_failure_mode",
+              "evidence_contradiction",
+              "nondeterminism",
+              "non_idempotent_repeat",
+              "approval_bypass"
+            ]
+          },
+          "case_id": { "type": "string", "maxLength": 64 },
+          "detail": { "type": "string", "minLength": 3, "maxLength": 500 }
+        }
+      },
+      "description": "Any entry here forces verdict.status='fail', whatever the case verdicts say."
+    },
+    "verdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reasons", "coverage"],
+      "properties": {
+        "status": { "type": "string", "enum": ["pass", "fail"] },
+        "reasons": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 300 },
+          "minItems": 1,
+          "maxItems": 32
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required_cases", "covered_cases", "declared_failure_modes", "exercised_failure_modes"],
+          "properties": {
+            "required_cases": { "type": "array", "items": { "type": "string", "maxLength": 32 }, "uniqueItems": true },
+            "covered_cases": { "type": "array", "items": { "type": "string", "maxLength": 32 }, "uniqueItems": true },
+            "declared_failure_modes": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/failure_class" }, "uniqueItems": true },
+            "exercised_failure_modes": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/failure_class" }, "uniqueItems": true }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pass" } }, "required": ["status"] },
+          "then": { "properties": { "coverage": { "properties": { "required_cases": { "maxItems": 8 } } } } }
+        }
+      ]
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/iso8601" },
+    "digest": { "$ref": "common.schema.json#/$defs/digest" }
+  }
+}

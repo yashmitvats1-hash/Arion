@@ -1,0 +1,16 @@
+# Agent 3 self-check, re-executed by Agent 10 (round 4)
+# subject: contract_model.py sha256=55acc7295a4949cc7047df42876843d90ac9d862217217eb04a892ad7b2b853a
+# source: e8aefe4af5189c13c68242447e12accab02fde33 (PR #60; unchanged at head 85ac43aa51b0c7ebdb06c231f6455580b858a141)
+
+$ /tmp/arion-venv/bin/python -m pytest test_contract_model.py -q -p no:cacheprovider -o addopts=""
+...........................                                              [100%]
+27 passed in 0.02s
+pytest_exit=0
+
+$ python3 contract_model.py /tmp/a3r4/out
+rows: decision=112 step=11 bounded=12 postcondition=6 correction=9
+model_exit=0
+
+# regenerated decision table vs committed table
+decision_table.md: identical
+decision_table.json: identical

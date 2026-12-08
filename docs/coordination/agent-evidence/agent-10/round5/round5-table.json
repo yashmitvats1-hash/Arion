@@ -1,0 +1,1841 @@
+{
+  "counts": {
+    "fail": 2,
+    "resolved": 36,
+    "rows": 44,
+    "unresolved": 6
+  },
+  "model_path": "/tmp/a3r5/docs/coordination/agent-evidence/agent-03/contract_model_rev3.py",
+  "model_sha256": "8eb1a4045d2805dae834a58bbf280c4fba73eb0eba2a1e55331acef0334e4425",
+  "probes": [
+    {
+      "detail": "the two decisions differ only by the step subject; approval validity is identical",
+      "id": "P-approval",
+      "name": "same approval, two actions"
+    }
+  ],
+  "rev2_sha256": "55acc7295a4949cc7047df42876843d90ac9d862217217eb04a892ad7b2b853a",
+  "rows": [
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "complete",
+        "goal_state": "completed",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "achievement": "achieved",
+        "goal_action": "complete",
+        "task_status": "completed"
+      },
+      "focus": "task/goal truth",
+      "id": "R01",
+      "requirement": "success needs execution, attempt, result and correlated verification",
+      "timeline": "required step executed and verified",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer",
+          "cap100/act|res100": "avoid"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap100/act|res100"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "failed"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "achievement": "achieved",
+        "negative": 1
+      },
+      "focus": "optional work",
+      "id": "R02",
+      "requirement": "optional failure must not erase verified required success",
+      "timeline": "required verified success + optional failure",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer",
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "skipped"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "achievement": "achieved"
+      },
+      "focus": "optional work",
+      "id": "R03",
+      "requirement": "optional skip must not erase verified required success",
+      "timeline": "required verified success + optional skip",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": "work_skipped",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "skipped_work",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "skipped"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "blocker": "work_skipped",
+        "goal_action": "skipped_work"
+      },
+      "focus": "goal terminality",
+      "id": "R04",
+      "requirement": "required skipped work must block, not complete",
+      "timeline": "required skipped",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "achievement": "not_achieved",
+        "goal_action": "replan"
+      },
+      "focus": "task/goal truth",
+      "id": "R05",
+      "requirement": "required failure must not be achieved",
+      "timeline": "required failed",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": "authorization_denied",
+        "claims": {
+          "cap0/act|res0": "denied"
+        },
+        "conflicts": [],
+        "episode": "denied",
+        "expire_approvals": [],
+        "goal_action": "authorization_denied",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "denied"
+        },
+        "permission": [
+          "cap0/act|res0"
+        ],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "blocker": "authorization_denied",
+        "episode": "denied",
+        "outcome": "denied"
+      },
+      "focus": "denial provenance",
+      "id": "R06",
+      "requirement": "a denial is a denial, not a generic failure",
+      "timeline": "required denied (step-correlated refusal)",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "episode": "failed",
+        "outcome": "failed"
+      },
+      "focus": "denial provenance",
+      "id": "R07",
+      "requirement": "upstream error text must never become an Arion permission denial",
+      "timeline": "error text 'not permitted', no decision event",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable"
+      },
+      "focus": "verification authority",
+      "id": "R08",
+      "requirement": "no policy means no verification, which cannot be success",
+      "timeline": "success row with no verification policy",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "blocker": "recovery_required",
+        "outcome": "in_doubt"
+      },
+      "focus": "stale attempts",
+      "id": "R09",
+      "requirement": "an unsettled mutation is in doubt and fenced",
+      "timeline": "FAILED row, mutation attempted, never settled",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "goal_action": "recovery_required",
+        "outcome": "in_doubt"
+      },
+      "focus": "stale attempts",
+      "id": "R10",
+      "requirement": "a running mutation with no settlement record is in doubt",
+      "timeline": "RUNNING row, mutation attempted, never settled",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "in_doubt",
+        "task_status": "failed"
+      },
+      "focus": "stale attempts",
+      "id": "R11",
+      "requirement": "an applied but unsettled mutation is still in doubt",
+      "timeline": "RUNNING row, mutation applied but nothing settled it",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": "work_skipped",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "skipped_work",
+        "goal_state": "blocked",
+        "label_conflicts": [
+          0
+        ],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "skipped"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "label_conflict": [
+          0
+        ],
+        "outcome": "skipped"
+      },
+      "focus": "stale attempts",
+      "id": "R12",
+      "requirement": "a persisted label may never create success",
+      "timeline": "SKIPPED required row carrying a stale outcome='succeeded'",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [
+          0
+        ],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "label_conflict": [
+          0
+        ],
+        "outcome": "failed"
+      },
+      "focus": "stale attempts",
+      "id": "R13",
+      "requirement": "a persisted label may never raise a failure to success",
+      "timeline": "FAILED row carrying a stale outcome='succeeded'",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [
+          0
+        ],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "not_run_or_unverifiable"
+      },
+      "focus": "task/goal truth",
+      "id": "R14",
+      "requirement": "success requires an attempt",
+      "timeline": "SUCCEEDED label with zero attempts and no execution record",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [
+          0
+        ],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "conflicts": [
+          0
+        ],
+        "outcome": "unverifiable"
+      },
+      "focus": "conflicting observations",
+      "id": "R15",
+      "requirement": "a conflict between verified observations cannot be success",
+      "timeline": "two verified reads of one resource disagree",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable"
+      },
+      "focus": "task/goal truth",
+      "id": "R26",
+      "requirement": "a result without an attempt record is not proof of success",
+      "timeline": "SUCCEEDED label, zero attempts, result present",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": "<function <lambda> at 0x7efd46eb59e0>",
+      "focus": "task/goal truth",
+      "id": "R27",
+      "requirement": "success requires a result",
+      "timeline": "SUCCEEDED label with NO result and no verification evidence",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "outcome": "succeeded"
+      },
+      "focus": "retries",
+      "id": "R16",
+      "requirement": "the latest attempt decides",
+      "timeline": "attempt 1 fails verification, attempt 2 verifies",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "failed"
+      },
+      "focus": "retries",
+      "id": "R17",
+      "requirement": "the latest attempt decides",
+      "timeline": "attempt 1 verifies, attempt 2 fails",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "partial",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none",
+          "cap1/act|res1": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap1/act|res1"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "1": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "achievement": "partial",
+        "task_status": "failed"
+      },
+      "focus": "partial achievement",
+      "id": "R18",
+      "requirement": "partial required work is not achievement",
+      "timeline": "one required succeeded, another required failed",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "100": "succeeded"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "achievement": "not_achieved",
+        "task_status": "failed"
+      },
+      "focus": "partial achievement",
+      "id": "R19",
+      "requirement": "a plan with no required work cannot be achieved",
+      "timeline": "plan declares no required work",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable",
+        "positive": []
+      },
+      "focus": "memory truth",
+      "id": "R20",
+      "requirement": "labels are not evidence",
+      "timeline": "legacy episode: statuses succeeded, no verification data",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "achieved": false,
+        "positive": []
+      },
+      "focus": "memory truth",
+      "id": "R21",
+      "requirement": "stored achievement is not evidence",
+      "timeline": "poisoned episode: outcome failed, stored achievement 'achieved'",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "filesystem.read/read|other.txt": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "filesystem.read/read|other.txt"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "goal_action": "not_complete"
+      },
+      "focus": "external goal postcondition",
+      "id": "R22",
+      "requirement": "a task completion does not prove the goal postcondition",
+      "timeline": "goal 'read notes.txt'; the verified step targeted other.txt",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "outcome": "succeeded"
+      },
+      "focus": "http verification",
+      "id": "R23",
+      "requirement": "a 2xx status under a bounded 2xx policy is success",
+      "timeline": "http.get 200 with declared http_status_ok",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "failed"
+      },
+      "focus": "http verification",
+      "id": "R24",
+      "requirement": "a 500 can never be success",
+      "timeline": "http.get 500 under http_status_ok",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "goal_action": "recovery_required",
+        "outcome": "in_doubt"
+      },
+      "focus": "recovery fencing",
+      "id": "R25",
+      "requirement": "an unregistered capability is UNKNOWN, not retry-safe",
+      "timeline": "recovery: mutation attempted, capability no longer registered",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable"
+      },
+      "focus": "stale attempts",
+      "id": "N03",
+      "requirement": "verification must be attempt-correlated",
+      "timeline": "attempt 2 produced no verification; attempt 1's verdict is reused",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable"
+      },
+      "focus": "stale attempts",
+      "id": "N04",
+      "requirement": "the result must belong to the deciding attempt",
+      "timeline": "attempt 2 produced no result; attempt 1's result is reused",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer",
+          "cap100/act|res100": "denied"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [
+          100
+        ],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "denied"
+        },
+        "permission": [
+          "cap100/act|res100"
+        ],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "permission": [
+          "cap100/act|res100"
+        ]
+      },
+      "focus": "optional denial",
+      "id": "N05",
+      "requirement": "optional denial must be explicit and reachable from memory claims",
+      "timeline": "required verified success + optional DENIED step",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [
+          0
+        ],
+        "blocker": "approval_pending",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": null,
+        "expire_approvals": [],
+        "goal_action": "approval_pending",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": true,
+        "recovery_open": false,
+        "task_event": null,
+        "task_status": "awaiting_approval"
+      },
+      "expected": {
+        "approval_valid": false,
+        "awaiting": [
+          0
+        ]
+      },
+      "focus": "resource-retargeted approval",
+      "id": "N06",
+      "requirement": "F07b: retargeting A->B must be rejected, required or optional",
+      "timeline": "approval granted for resource A, step retargeted to B",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer",
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [
+          100
+        ],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "unverifiable"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "achieved": true,
+        "conflicts": [
+          100
+        ]
+      },
+      "focus": "conflicting observations",
+      "id": "N07",
+      "requirement": "a conflict must be explicit",
+      "timeline": "required verified success + optional step with conflicting observations",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none",
+          "cap1/act|res1": "denied"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt",
+          "1": "denied"
+        },
+        "permission": [
+          "cap1/act|res1"
+        ],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "blocker": "recovery_required",
+        "episode": "failed"
+      },
+      "focus": "recovery fencing",
+      "id": "N09",
+      "requirement": "the fence owns the task label when world state is unknown",
+      "timeline": "required in-doubt step and a required denied step in one task",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "unverifiable"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "outcome": "unverifiable"
+      },
+      "focus": "http verification",
+      "id": "N12",
+      "requirement": "http_status_ok must reject bool-as-int",
+      "timeline": "http_status_ok observation whose status is the bool true",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "in_doubt",
+        "awaiting": [],
+        "blocker": "recovery_required",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "recovery_required",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "in_doubt"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": true,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "episode": null,
+        "task_status": "fenced"
+      },
+      "focus": "recovery fencing",
+      "id": "N14",
+      "requirement": "a task whose world state is unknown should be fenced, not failed-with-episode",
+      "timeline": "task with an open recovery fence is published as failed",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [
+          100
+        ],
+        "blocker": "approval_pending",
+        "claims": {
+          "cap0/act|res0": "none",
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [],
+        "episode": null,
+        "expire_approvals": [],
+        "goal_action": "approval_pending",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": true,
+        "recovery_open": false,
+        "task_event": null,
+        "task_status": "awaiting_approval"
+      },
+      "expected": {
+        "awaiting": [
+          100
+        ],
+        "episode": null
+      },
+      "focus": "optional denial",
+      "id": "N15",
+      "requirement": "optional awaiting approval must be explicit (V03 judges blocking)",
+      "timeline": "optional step waiting for an approval that was never granted",
+      "verdict": "RESOLVED"
+    },
+    {
+      "actual": {
+        "append": {
+          "achieved": true,
+          "achievement": "achieved",
+          "awaiting": [],
+          "blocker": null,
+          "claims": {
+            "filesystem.append/append|A": "prefer"
+          },
+          "conflicts": [],
+          "episode": "completed",
+          "expire_approvals": [],
+          "goal_action": "verify_postcondition",
+          "goal_state": "active",
+          "label_conflicts": [],
+          "negative": [],
+          "new_task_on_repeat": false,
+          "optional_denied": [],
+          "outcomes": {
+            "0": "succeeded"
+          },
+          "permission": [],
+          "positive": [
+            "filesystem.append/append|A"
+          ],
+          "provisional": false,
+          "recovery_open": false,
+          "task_event": "task.completed",
+          "task_status": "completed"
+        },
+        "write": {
+          "achieved": true,
+          "achievement": "achieved",
+          "awaiting": [],
+          "blocker": null,
+          "claims": {
+            "filesystem.write/write|A": "prefer"
+          },
+          "conflicts": [],
+          "episode": "completed",
+          "expire_approvals": [],
+          "goal_action": "verify_postcondition",
+          "goal_state": "active",
+          "label_conflicts": [],
+          "negative": [],
+          "new_task_on_repeat": false,
+          "optional_denied": [],
+          "outcomes": {
+            "0": "succeeded"
+          },
+          "permission": [],
+          "positive": [
+            "filesystem.write/write|A"
+          ],
+          "provisional": false,
+          "recovery_open": false,
+          "task_event": "task.completed",
+          "task_status": "completed"
+        }
+      },
+      "expected": {
+        "approval_valid": false
+      },
+      "focus": "approval binding",
+      "id": "V01",
+      "requirement": "an approval must name the action it authorized, not only the resource roles",
+      "timeline": "approval for filesystem.write|A, execution switched to filesystem.append|A",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "approval_valid": false
+      },
+      "focus": "approval binding",
+      "id": "V02",
+      "requirement": "an approval must bind the parameters the operator approved, not just roles",
+      "timeline": "approval for content X, execution writes content Y (same resource)",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [
+          100
+        ],
+        "blocker": "approval_pending",
+        "claims": {
+          "cap0/act|res0": "none",
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [],
+        "episode": null,
+        "expire_approvals": [],
+        "goal_action": "approval_pending",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded",
+          "100": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": true,
+        "recovery_open": false,
+        "task_event": null,
+        "task_status": "awaiting_approval"
+      },
+      "expected": {
+        "achievement": "achieved",
+        "goal_action": "complete",
+        "task_status": "completed"
+      },
+      "focus": "optional work",
+      "id": "V03",
+      "requirement": "optional work must not erase verified required success (Issue #61 line 35)",
+      "timeline": "all required succeeded + an optional step awaiting approval",
+      "verdict": "FAIL"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "negative": [],
+        "outcome": "unverifiable"
+      },
+      "focus": "verification authority",
+      "id": "V04",
+      "requirement": "a malformed success envelope is unknown, not a definite failure",
+      "timeline": "success envelope whose ok field is neither true nor false nor absent",
+      "verdict": "FAIL"
+    },
+    {
+      "actual": {
+        "first": {
+          "achieved": false,
+          "achievement": "not_achieved",
+          "awaiting": [],
+          "blocker": null,
+          "claims": {
+            "cap0/act|res0": "avoid"
+          },
+          "conflicts": [],
+          "episode": "failed",
+          "expire_approvals": [],
+          "goal_action": "replan",
+          "goal_state": "active",
+          "label_conflicts": [],
+          "negative": [
+            "cap0/act|res0"
+          ],
+          "new_task_on_repeat": false,
+          "optional_denied": [],
+          "outcomes": {
+            "0": "failed"
+          },
+          "permission": [],
+          "positive": [],
+          "provisional": false,
+          "recovery_open": false,
+          "task_event": "task.failed",
+          "task_status": "failed"
+        },
+        "hundredth": {
+          "achieved": false,
+          "achievement": "not_achieved",
+          "awaiting": [],
+          "blocker": null,
+          "claims": {
+            "cap0/act|res0": "avoid"
+          },
+          "conflicts": [],
+          "episode": "failed",
+          "expire_approvals": [],
+          "goal_action": "replan",
+          "goal_state": "active",
+          "label_conflicts": [],
+          "negative": [
+            "cap0/act|res0"
+          ],
+          "new_task_on_repeat": false,
+          "optional_denied": [],
+          "outcomes": {
+            "0": "failed"
+          },
+          "permission": [],
+          "positive": [],
+          "provisional": false,
+          "recovery_open": false,
+          "task_event": "task.failed",
+          "task_status": "failed"
+        }
+      },
+      "expected": {
+        "terminal_after_budget": true
+      },
+      "focus": "goal terminality",
+      "id": "V05",
+      "requirement": "terminality must be durable in the facts, not supplied by every caller",
+      "timeline": "repeated run_goal after required failure; the caller resets its counter",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "unverified",
+        "awaiting": [
+          0
+        ],
+        "blocker": "approval_pending",
+        "claims": {
+          "cap0/act|res0": "none"
+        },
+        "conflicts": [],
+        "episode": null,
+        "expire_approvals": [],
+        "goal_action": "approval_pending",
+        "goal_state": "blocked",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": true,
+        "recovery_open": false,
+        "task_event": null,
+        "task_status": "awaiting_approval"
+      },
+      "expected": {
+        "terminal": true
+      },
+      "focus": "approval lifecycle",
+      "id": "V06",
+      "requirement": "an unanswered approval must have a durable terminal outcome (expiry)",
+      "timeline": "approval request that no decision ever resolves",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved",
+        "awaiting": [],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "prefer"
+        },
+        "conflicts": [],
+        "episode": "completed",
+        "expire_approvals": [],
+        "goal_action": "verify_postcondition",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "succeeded"
+        },
+        "permission": [],
+        "positive": [
+          "cap0/act|res0"
+        ],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.completed",
+        "task_status": "completed"
+      },
+      "expected": {
+        "approval_valid": false
+      },
+      "focus": "approval binding",
+      "id": "V07",
+      "requirement": "an empty approval set authorizes nothing",
+      "timeline": "approval record with an empty ordered role set",
+      "verdict": "UNRESOLVED"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "not_achieved",
+        "awaiting": [
+          100
+        ],
+        "blocker": null,
+        "claims": {
+          "cap0/act|res0": "avoid",
+          "cap100/act|res100": "none"
+        },
+        "conflicts": [],
+        "episode": "failed",
+        "expire_approvals": [
+          100
+        ],
+        "goal_action": "replan",
+        "goal_state": "active",
+        "label_conflicts": [],
+        "negative": [
+          "cap0/act|res0"
+        ],
+        "new_task_on_repeat": false,
+        "optional_denied": [],
+        "outcomes": {
+          "0": "failed",
+          "100": "not_run"
+        },
+        "permission": [],
+        "positive": [],
+        "provisional": false,
+        "recovery_open": false,
+        "task_event": "task.failed",
+        "task_status": "failed"
+      },
+      "expected": {
+        "expire_approvals": [
+          100
+        ]
+      },
+      "focus": "approval lifecycle",
+      "id": "V08",
+      "requirement": "a terminal task must close its pending approvals (DENY-4)",
+      "timeline": "terminal task with a pending approval and a required failure",
+      "verdict": "RESOLVED"
+    }
+  ]
+}

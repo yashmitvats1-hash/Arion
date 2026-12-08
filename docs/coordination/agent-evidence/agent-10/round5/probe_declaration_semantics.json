@@ -1,0 +1,218 @@
+{
+  "attestation": {
+    "arion_file": "/tmp/cand5c/arion/__init__.py",
+    "python": "3.11.2"
+  },
+  "probe": "declaration semantics (Fresh-04 C1/C2/D5)",
+  "rows": [
+    {
+      "actual": {
+        "required": true
+      },
+      "claim": "required=True",
+      "error": null,
+      "expectation": {
+        "fresh04": "PASS",
+        "required": true
+      },
+      "id": "D1"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "required=False",
+      "error": null,
+      "expectation": {
+        "fresh04": "PASS",
+        "required": false
+      },
+      "id": "D2"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "optional=True",
+      "error": null,
+      "expectation": {
+        "fresh04": "PASS",
+        "required": false
+      },
+      "id": "D3"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "required=True + optional=True",
+      "error": null,
+      "expectation": {
+        "fresh04": "INCONCLUSIVE (resolves optional)",
+        "required": "reject or required"
+      },
+      "id": "D5"
+    },
+    {
+      "actual": {
+        "required": true
+      },
+      "claim": "required='true' (string)",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL",
+        "required": true
+      },
+      "id": "D7"
+    },
+    {
+      "actual": {
+        "required": true
+      },
+      "claim": "required=1 (int)",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL",
+        "required": true
+      },
+      "id": "D8"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "optional='false' (string)",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL (inverted)",
+        "required": true
+      },
+      "id": "D9"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "optional=1 (int)",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL",
+        "required": true
+      },
+      "id": "D10"
+    },
+    {
+      "actual": {
+        "required": true
+      },
+      "claim": "legacy row with neither field",
+      "error": null,
+      "expectation": {
+        "fresh04": "PASS",
+        "required": true
+      },
+      "id": "D6"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "required=False survives to_dict/from_dict",
+      "error": null,
+      "expectation": {
+        "fresh04": "PASS",
+        "required": false
+      },
+      "id": "D11"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "optional='false' through from_dict",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL",
+        "required": true
+      },
+      "id": "D12"
+    },
+    {
+      "actual": {
+        "required": true
+      },
+      "claim": "required=1 through from_dict",
+      "error": null,
+      "expectation": {
+        "fresh04": "FAIL",
+        "required": true
+      },
+      "id": "D13"
+    },
+    {
+      "actual": {
+        "required": false
+      },
+      "claim": "required=True + optional=True through from_dict",
+      "error": null,
+      "expectation": {
+        "fresh04": "INCONCLUSIVE",
+        "required": "reject or required"
+      },
+      "id": "D14"
+    },
+    {
+      "actual": {
+        "achieved": false,
+        "achievement": "partial"
+      },
+      "claim": "required success + REQUIRED failure (negative control)",
+      "error": null,
+      "expectation": {
+        "achievement": "partial",
+        "fresh04": "n/a"
+      },
+      "id": "C14a"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved"
+      },
+      "claim": "required success + optional failure, spelled optional=True",
+      "error": null,
+      "expectation": {
+        "achievement": "achieved",
+        "fresh04": "PASS"
+      },
+      "id": "C14b"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved"
+      },
+      "claim": "required success + optional failure, spelled required=False",
+      "error": null,
+      "expectation": {
+        "achievement": "achieved",
+        "fresh04": "FAIL (over-blocks)"
+      },
+      "id": "C14c"
+    },
+    {
+      "actual": {
+        "achieved": true,
+        "achievement": "achieved"
+      },
+      "claim": "required success + failure, spelled optional='false'",
+      "error": null,
+      "expectation": {
+        "achievement": "partial (the string must not demote required work)",
+        "fresh04": "FAIL (semantic inversion: treated optional)"
+      },
+      "id": "C14d"
+    }
+  ],
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2"
+}

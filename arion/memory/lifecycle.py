@@ -24,7 +24,7 @@ _DENY_MARKERS = ("not permitted", "outside boundary", "no resource boundary", "a
 
 
 def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> str:
-    """completed | failed | denied | recovered
+    """completed | failed | denied | recovered | in_doubt
 
     'recovered' requires a genuine mid-execution resume: a task.resumed event
     whose checkpoint had begun executing steps (mid_execution=True). A
@@ -32,6 +32,10 @@ def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> s
     interruption - resuming from it is a plain completed run, so successful
     tasks still yield 'completed' episodes (and prefer guidance).
     """
+    # An attempt whose outcome is unknown is neither a success nor a failure:
+    # the episode says so instead of borrowing a label it cannot support.
+    if any(s.status == StepStatus.IN_DOUBT for s in task.steps):
+        return "in_doubt"
     denials = [e for e in (events or []) if e.kind in ("permission.denied", "approval.denied")]
     if denials and task.status == TaskStatus.FAILED:
         return "denied"
@@ -45,7 +49,8 @@ def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> s
 
 
 def _importance_for(outcome: str) -> float:
-    return {"completed": 0.5, "recovered": 0.6, "denied": 0.65, "failed": 0.7}.get(outcome, 0.5)
+    return {"completed": 0.5, "recovered": 0.6, "denied": 0.65, "failed": 0.7,
+            "in_doubt": 0.85}.get(outcome, 0.5)
 
 
 def build_episode_from_task(
@@ -70,12 +75,14 @@ def build_episode_from_task(
             "capability": s.capability,
             "action": s.action,
             "status": s.status.value,
+            "required": getattr(s, "required", True) is not False,
             "params_keys": sorted(s.params.keys()),  # keys only - never values
         }
         for s in task.steps
     ]
     actions = [
-        {"capability": s.capability, "action": s.action, "status": s.status.value, "attempts": s.attempts}
+        {"index": s.index, "capability": s.capability, "action": s.action,
+         "status": s.status.value, "attempts": s.attempts}
         for s in task.steps
     ]
     resources: list[dict[str, Any]] = []
@@ -105,19 +112,56 @@ def build_episode_from_task(
     # dangerous - a capability returned successfully and nothing established
     # that the intended outcome occurred - so that "executed" can never again
     # be silently equated with "achieved".
+    denied_steps = {
+        index for index in (_step_index_from_event(e) for e in events)
+        if index is not None
+    }
+    def _unverifiable(s: PlanStep) -> bool:
+        return s.status == StepStatus.SUCCEEDED and (
+            s.verification is None or not s.verification.policy
+            or getattr(s, "conflicted", False) is True
+        )
+
     verification = {
-        "passed": [s.index for s in task.steps if s.status == StepStatus.SUCCEEDED],
+        # `passed` lists only steps whose success is not contradicted; a
+        # SUCCEEDED step with no declared evidence or with conflicting
+        # observations is filed under `unverifiable` alone.
+        "passed": [
+            s.index for s in task.steps
+            if s.status == StepStatus.SUCCEEDED and not _unverifiable(s)
+        ],
         "failed": [s.index for s in task.steps if s.status == StepStatus.FAILED],
+        # Round 2.2: every outcome a step can reach is classified, so an
+        # episode never leaves work in an unnamed bucket.
+        "skipped": [s.index for s in task.steps if s.status == StepStatus.SKIPPED],
+        "in_doubt": [s.index for s in task.steps if s.status == StepStatus.IN_DOUBT],
+        "not_run": [
+            s.index for s in task.steps
+            if s.status in (StepStatus.NOT_RUN, StepStatus.PENDING, StepStatus.RUNNING)
+        ],
+        "denied": sorted(i for i in denied_steps if i in {s.index for s in task.steps}),
+        "required": {
+            str(s.index): getattr(s, "required", True) is not False for s in task.steps
+        },
         "policies": {
             str(s.index): (s.verification.policy if s.verification else None)
             for s in task.steps
         },
-        "unverifiable": [
-            s.index
-            for s in task.steps
-            if s.status == StepStatus.SUCCEEDED
-            and (s.verification is None or not s.verification.policy)
+        "unverifiable": [s.index for s in task.steps if _unverifiable(s)],
+        "conflicted": [
+            s.index for s in task.steps if getattr(s, "conflicted", False) is True
         ],
+        # Steps whose mutation was confirmed by an INDEPENDENT read-back
+        # observer (not the executor's own report).
+        "readback": {
+            str(s.index): True
+            for s in task.steps
+            if any(
+                isinstance(g, dict) and g.get("kind") == "verification_readback"
+                and g.get("ok") is True
+                for g in (s.guidance or [])
+            )
+        },
     }
 
     failures: list[dict[str, Any]] = []
@@ -189,11 +233,26 @@ def build_episode_from_task(
     )
 
 
+def _step_index_from_event(event: AuditEvent) -> int | None:
+    step_id = getattr(event, "step_id", None)
+    if isinstance(step_id, str) and step_id.startswith("step_"):
+        try:
+            return int(step_id[5:])
+        except ValueError:
+            return None
+    return None
+
+
 def _category_for(step: PlanStep | None, task: Task, events: list[AuditEvent]) -> str:
     """Best-effort typed category from audit events (provider/schema/capability/execution)."""
+    if any(s.status == StepStatus.IN_DOUBT for s in task.steps):
+        return "in_doubt"
     error_events = [e for e in events if e.kind == "error" and e.detail.get("category")]
     if error_events:
         return str(error_events[-1].detail["category"])
     if task.error and task.error.startswith("planning failed"):
         return "planning"
+    if task.error and task.error.startswith("required work did not succeed"):
+        # Nothing failed in execution - required work was simply never done.
+        return "unexecuted_required_work"
     return "execution"

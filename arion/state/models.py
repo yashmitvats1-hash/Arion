@@ -80,8 +80,74 @@ class StepStatus(str, Enum):
     PENDING = "pending"
     RUNNING = "running"
     SUCCEEDED = "succeeded"
-    FAILED = "failed"
+    FAILED = "failed"    # an attempt was dispatched and did not succeed
     SKIPPED = "skipped"  # deliberately not executed (e.g. memory-driven guidance)
+    NOT_RUN = "not_run"  # never dispatched (terminal goal, missing capability,
+                         # unusable evidence policy, lock wait, scheduler failure)
+    IN_DOUBT = "in_doubt"  # dispatched, but no terminal outcome was ever
+                           # recorded: the effect is unknown and the attempt
+                           # must never be repeated or reported as an outcome
+
+
+def completion_shortfall(task: Any) -> tuple[str, list[dict[str, Any]]] | None:
+    """THE canonical task-completion predicate (Round 2.2).
+
+    A task may reach COMPLETED only when
+
+      * the plan declares at least one REQUIRED step (no vacuous success), and
+      * every required step is SUCCEEDED with at least one dispatched attempt
+        behind that success.
+
+    Optional steps may end in any state; they never satisfy the predicate and
+    never block it. A required step that was SKIPPED, never run, denied,
+    failed or left unverified is unsatisfied work - it can never be reported
+    as completed, whatever the task did with its other steps.
+
+    Returns None when the predicate holds, otherwise ``(reason, unsatisfied)``
+    where ``unsatisfied`` lists ``{index, status, reason}`` per required step
+    that did not succeed.
+    """
+    steps = list(getattr(task, "steps", []) or [])
+    required = [s for s in steps if getattr(s, "required", True) is not False]
+    if not required:
+        return ("plan declares no required work", [])
+    unmet = [s for s in required if not step_earned_success(s)]
+    if unmet:
+        return (
+            "required work did not succeed",
+            [
+                {
+                    "index": s.index,
+                    "status": s.status.value,
+                    "attempted": _attempt_count(s) > 0,
+                    "reason": (s.skipped_reason or s.error or "")[:200],
+                }
+                for s in unmet
+            ],
+        )
+    return None
+
+
+def _attempt_count(step: Any) -> int:
+    try:
+        return int(getattr(step, "attempts", 0) or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def step_earned_success(step: Any) -> bool:
+    """True when a step's SUCCEEDED status is backed by a dispatched attempt.
+
+    A stored or forged row can carry SUCCEEDED with no attempt behind it; that
+    is not work that was executed and must never satisfy required work. A
+    SUCCEEDED step whose retained observations contradict each other is not an
+    established result either.
+    """
+    return (
+        step.status == StepStatus.SUCCEEDED
+        and _attempt_count(step) > 0
+        and getattr(step, "conflicted", False) is not True
+    )
 
 
 @dataclass
@@ -117,6 +183,22 @@ class PlanStep:
     # is honoured. Deliberately NOT serialized by `to_dict` - it is a property
     # of one rehydration, not of the plan, so no schema change is implied.
     verification_absent: bool = False
+    # Round 2.2 canonical outcome contract: whether the goal REQUIRES this
+    # step. Fail-closed default - a plan that never declared optionality has
+    # no optional steps, so a skipped step can never be mistaken for
+    # completed required work. Appended last so positional construction of
+    # the pre-existing fields is unchanged.
+    required: bool = True
+    # Round 2.2 (C1/C3): every attempt that returned an observation is
+    # retained - attempt number, the observation itself and whether it passed
+    # verification. Only the LAST observation may not survive as the step's
+    # result, because two attempts that disagree prove nothing.
+    attempt_results: list[dict[str, Any]] = field(default_factory=list)
+    # True when the retained observations contradict each other (across this
+    # step's attempts, or across steps that observed the same target). The
+    # step's result is then NOT established: it never satisfies required work
+    # and is filed as unverifiable.
+    conflicted: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         d = {
@@ -132,6 +214,7 @@ class PlanStep:
             "max_attempts": self.max_attempts,
             "result": self.result,
             "error": self.error,
+            "required": self.required,
         }
         if self.depends_on:
             d["depends_on"] = self.depends_on
@@ -139,6 +222,10 @@ class PlanStep:
             d["guidance"] = self.guidance
         if self.skipped_reason:
             d["skipped_reason"] = self.skipped_reason
+        if self.attempt_results:
+            d["attempt_results"] = self.attempt_results
+        if self.conflicted:
+            d["conflicted"] = True
         return d
 
     @classmethod
@@ -166,6 +253,11 @@ class PlanStep:
             depends_on=list(d.get("depends_on", []) or []),
             guidance=list(d.get("guidance", []) or []),
             skipped_reason=d.get("skipped_reason"),
+            # Fail closed: only an explicit boolean false marks a step
+            # optional. A missing, null or non-boolean value is REQUIRED.
+            required=d.get("required", True) is not False,
+            attempt_results=list(d.get("attempt_results", []) or []),
+            conflicted=d.get("conflicted") is True,
         )
 
 

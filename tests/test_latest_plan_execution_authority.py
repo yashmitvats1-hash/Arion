@@ -114,7 +114,7 @@ def test_direct_superseded_task_resume_fails_without_effect(
     result = engine.run_task(old_task.id)
 
     assert result.status is TaskStatus.FAILED
-    assert result.steps[0].status is StepStatus.FAILED
+    assert result.steps[0].status is StepStatus.NOT_RUN   # never dispatched
     assert "superseded" in (result.error or "")
     assert capability.calls == 0
     assert not effects.exists()

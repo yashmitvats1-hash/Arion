@@ -294,12 +294,21 @@ def test_retained_latest_snapshot_does_not_replay_completed_mutations(
     )
     resumed = resumed_engine.run_task(task.id)
 
-    assert resumed.status is TaskStatus.COMPLETED
-    assert resumed_capability.calls == list(range(crash_index, count))
+    # The crashed attempt was a NON-IDEMPOTENT mutation whose outcome was never
+    # recorded: it may already have applied. It is neither replayed nor
+    # reported as any known outcome - it is fenced as in doubt until recovery.
+    assert resumed.status is TaskStatus.FAILED
+    assert resumed_capability.calls == []
     assert log_path.read_text(encoding="utf-8").splitlines() == [
-        str(index) for index in range(count)
+        str(index) for index in range(crash_index)
     ]
+    assert [step.status for step in resumed.steps[:crash_index]] == [
+        StepStatus.SUCCEEDED
+    ] * crash_index
+    assert resumed.steps[crash_index].status is StepStatus.IN_DOUBT
     assert len(resumed_storage.list_checkpoints(task.id)) == DEFAULT_CHECKPOINT_RETENTION
-    assert resumed_engine.recovery_store.list_recoveries() == []
+    recoveries = resumed_engine.recovery_store.list_recoveries()
+    assert [record.step_index for record in recoveries] == [crash_index]
+    assert [record.status.value for record in recoveries] == ["required"]
     resumed_engine.shutdown()
     resumed_storage.close()
