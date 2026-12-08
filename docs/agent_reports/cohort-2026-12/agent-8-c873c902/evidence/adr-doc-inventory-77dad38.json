@@ -1,0 +1,549 @@
+{
+  "inspected_main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "frozen_candidate_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "frozen_candidate_tree": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+  "coordination_base_sha": "f32afa2071c35321d62768f81c99d7ce01073d94",
+  "counts": {
+    "arion_py_files": 72,
+    "tests_py_files": 184,
+    "adr_files_main": 63,
+    "scripts_py_files": 26,
+    "cli_subcommand_paths": 78,
+    "registered_capabilities": 6,
+    "registered_actions": 8
+  },
+  "adr_not_referenced_in_architecture_md": [
+    2,
+    3,
+    7,
+    8,
+    57,
+    58,
+    59,
+    63
+  ],
+  "controls": {
+    "positive_control_bootstrap_catalog": {
+      "capabilities": [
+        "filesystem.append",
+        "filesystem.read",
+        "filesystem.search",
+        "filesystem.write",
+        "git.log",
+        "http.get"
+      ],
+      "action_count": 8,
+      "matches_adr_062_d3": true
+    },
+    "negative_control_adr_063_d8_unimplemented": {
+      "role_in_security_relevant_params_accepted_on_main": true,
+      "matches_adr_063_proposed_status": true
+    }
+  },
+  "adr_inventory": [
+    {
+      "adr_number": 57,
+      "filename": "057-model-backed-intelligence-path.md",
+      "naming_convention": "bare_numeric_prefix",
+      "lines": 672,
+      "title": "ADR-057 \u2014 Model-Backed Intelligence Path",
+      "status_header": "- **Status:** Approved (2026-08-29) \u2014 M1 (Provider Configuration + Bounded"
+    },
+    {
+      "adr_number": 58,
+      "filename": "058-m6a-authenticated-approval-api.md",
+      "naming_convention": "bare_numeric_prefix",
+      "lines": 36,
+      "title": "ADR-058 \u2014 Authenticated Human-in-the-Loop Approval API (M6-A)",
+      "status_header": "- **Status:** Approved (M6-A)"
+    },
+    {
+      "adr_number": 59,
+      "filename": "059-m6b-durable-webhook-notifications.md",
+      "naming_convention": "bare_numeric_prefix",
+      "lines": 284,
+      "title": "ADR-059: M6-B \u2014 Durable Webhook Notifications",
+      "status_header": "- **Status:** Accepted (Revision 3), implemented in M6-B"
+    },
+    {
+      "adr_number": 60,
+      "filename": "060-m7-verified-outcome-execution.md",
+      "naming_convention": "bare_numeric_prefix",
+      "lines": 543,
+      "title": "ADR-060 \u2014 M7: Verified Outcome Execution",
+      "status_header": "- **Status:** M7-A implemented (uncommitted). **M7-B deliberately not"
+    },
+    {
+      "adr_number": 1,
+      "filename": "ADR-001-architectural-boundaries.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 42,
+      "title": "ADR-001 \u2014 Architectural boundaries",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 2,
+      "filename": "ADR-002-python-runtime.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 32,
+      "title": "ADR-002 \u2014 Python runtime",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 3,
+      "filename": "ADR-003-sqlite-persistence-abstraction.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 34,
+      "title": "ADR-003 \u2014 SQLite persistence abstraction",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 4,
+      "filename": "ADR-004-explicit-orchestration-state-machine.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 42,
+      "title": "ADR-004 \u2014 Explicit orchestration state machine",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 5,
+      "filename": "ADR-005-modelrouter-provider-abstraction.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 31,
+      "title": "ADR-005 \u2014 ModelRouter / provider abstraction",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 6,
+      "filename": "ADR-006-capability-and-permission-model.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 34,
+      "title": "ADR-006 \u2014 Capability and permission model",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 7,
+      "filename": "ADR-007-auditability-and-observability.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 32,
+      "title": "ADR-007 \u2014 Auditability and observability",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 8,
+      "filename": "ADR-008-deterministic-llm-independent-testing.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 30,
+      "title": "ADR-008 \u2014 Deterministic LLM-independent testing",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 9,
+      "filename": "ADR-009-resource-aware-authorization.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 123,
+      "title": "ADR-009 \u2014 Resource-aware authorization",
+      "status_header": "- **Status:** Approved (2026-08-09) \u2014 required follow-up to commit `0c0f020`;"
+    },
+    {
+      "adr_number": 10,
+      "filename": "ADR-010-execution-semantics.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 52,
+      "title": "ADR-010 \u2014 Execution semantics (at-least-once, retry safety)",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 11,
+      "filename": "ADR-011-structured-intelligence-boundary.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 141,
+      "title": "ADR-011 \u2014 Structured intelligence boundary",
+      "status_header": "- **Status:** Approved (2026-08-09)"
+    },
+    {
+      "adr_number": 12,
+      "filename": "ADR-012-memory-architecture.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 132,
+      "title": "ADR-012 \u2014 Episodic Memory + Reflection + Context",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09); was initially drafted as"
+    },
+    {
+      "adr_number": 13,
+      "filename": "ADR-013-memory-to-learning.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 328,
+      "title": "ADR-013 \u2014 From Memory to Learning",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 14,
+      "filename": "ADR-014-cognitive-state-world-model.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 417,
+      "title": "ADR-014 \u2014 Cognitive State / World Model v1",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 15,
+      "filename": "ADR-015-world-state-and-long-horizon-goals.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 379,
+      "title": "ADR-015 \u2014 World State, Strategy Selection, Long-Horizon Goals",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 16,
+      "filename": "ADR-016-durable-goal-management.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 854,
+      "title": "ADR-016 \u2014 Durable Goal Management and Long-Horizon Execution",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 17,
+      "filename": "ADR-017-approval-and-blocked-goals.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 159,
+      "title": "ADR-017 \u2014 Approval-Gated Goals, BLOCKED Semantics, Second Capability",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 18,
+      "filename": "ADR-018-approval-queue-and-url-boundary.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 142,
+      "title": "ADR-018 \u2014 Persistent Approval Queue + Generalized Resource Boundaries",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 19,
+      "filename": "ADR-019-write-capability-and-approval-expiry.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 138,
+      "title": "ADR-019 \u2014 First Write Capability, Non-Retry-Safe Execution, Approval Expiry",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 20,
+      "filename": "ADR-020-append-and-mutation-recovery.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 134,
+      "title": "ADR-020 \u2014 filesystem.append + Mutation Recovery Fencing",
+      "status_header": "- **Status:** Approved & implemented (2026-08-09)"
+    },
+    {
+      "adr_number": 21,
+      "filename": "ADR-021-cross-process-advisory-mutation-locks.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 182,
+      "title": "ADR-021 \u2014 Cross-Process Advisory Mutation Locks",
+      "status_header": "- **Status:** Approved & implemented (2026-08-10)"
+    },
+    {
+      "adr_number": 22,
+      "filename": "ADR-022-bounded-lock-contention-waiting.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 130,
+      "title": "ADR-022 \u2014 Bounded Lock-Contention Waiting/Backoff",
+      "status_header": "- **Status:** Approved & implemented (2026-08-10)"
+    },
+    {
+      "adr_number": 23,
+      "filename": "ADR-023-lock-waiter-fairness.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 145,
+      "title": "ADR-023 \u2014 Fair, Durable Mutation-Lock Wait Queues",
+      "status_header": "- **Status:** Approved & implemented (2026-08-10)"
+    },
+    {
+      "adr_number": 24,
+      "filename": "ADR-024-in-process-concurrency.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 195,
+      "title": "ADR-024 \u2014 Bounded In-Process Concurrency via the Durable Lock + FIFO Queue",
+      "status_header": "- **Status:** Approved & implemented (2026-08-10)"
+    },
+    {
+      "adr_number": 25,
+      "filename": "ADR-025-cross-goal-concurrency.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 211,
+      "title": "ADR-025 \u2014 Cross-Goal Durable Concurrency",
+      "status_header": "- **Status:** Approved & implemented (2026-08-16)"
+    },
+    {
+      "adr_number": 26,
+      "filename": "ADR-026-cross-process-scheduler.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 223,
+      "title": "ADR-026 \u2014 Cross-Process Shared Scheduler with Lease-Based Worker Ownership",
+      "status_header": "- **Status:** Approved & implemented (2026-08-16)"
+    },
+    {
+      "adr_number": 27,
+      "filename": "ADR-027-weighted-goal-shares.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 240,
+      "title": "ADR-027 \u2014 Durable Per-Goal Capacity Shares + Weighted Fair Scheduling",
+      "status_header": "- **Status:** Approved & implemented (2026-08-16)"
+    },
+    {
+      "adr_number": 28,
+      "filename": "ADR-028-scheduler-observability.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 167,
+      "title": "ADR-028 \u2014 Scheduler Observability / Telemetry",
+      "status_header": "- **Status:** Approved & implemented (2026-08-16)"
+    },
+    {
+      "adr_number": 29,
+      "filename": "ADR-029-per-goal-capacity-reservation.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 296,
+      "title": "ADR-029: Per-Goal Weighted Capacity Reservation",
+      "status_header": "Status: Approved & implemented (tests-first, on top of ADR-028 `8b87982`)"
+    },
+    {
+      "adr_number": 30,
+      "filename": "ADR-030-reservation-aware-capacity-planning.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 265,
+      "title": "ADR-030: Reservation-Aware Capacity Planning & Scheduler Status",
+      "status_header": "Status: Approved & implemented (tests-first, on top of ADR-029 `504d252`)"
+    },
+    {
+      "adr_number": 31,
+      "filename": "ADR-031-per-goal-concurrency-ceiling.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 253,
+      "title": "ADR-031: Per-Goal Reservation Ceilings / Maximum Concurrent Capacity",
+      "status_header": "Status: Approved & implemented (tests-first, on top of ADR-030 `534f7d6`)"
+    },
+    {
+      "adr_number": 32,
+      "filename": "ADR-032-runtime-lifecycle-consolidation.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 166,
+      "title": "ADR-032 \u2014 Runtime Lifecycle Ownership Consolidation",
+      "status_header": "- **Status:** Approved and implemented (2026-08-19)"
+    },
+    {
+      "adr_number": 33,
+      "filename": "ADR-033-event-contract-consolidation.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 184,
+      "title": "ADR-033 \u2014 Event Contract Consolidation",
+      "status_header": "- **Status:** Approved and implemented (2026-08-19)"
+    },
+    {
+      "adr_number": 34,
+      "filename": "ADR-034-sensitive-error-boundary.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 177,
+      "title": "ADR-034 \u2014 Sensitive Error and External Diagnostic Boundary",
+      "status_header": "- **Status:** Approved and implemented (2026-08-19)"
+    },
+    {
+      "adr_number": 35,
+      "filename": "ADR-035-capability-observation-retention.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 171,
+      "title": "ADR-035 \u2014 Capability Observation and Durable Retention Boundary",
+      "status_header": "- **Status:** Approved and implemented (2026-08-21)"
+    },
+    {
+      "adr_number": 36,
+      "filename": "ADR-036-bounded-full-checkpoint-retention.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 160,
+      "title": "ADR-036 \u2014 Bounded Full-Checkpoint Retention",
+      "status_header": "- **Status:** Approved and implemented (2026-08-21)"
+    },
+    {
+      "adr_number": 37,
+      "filename": "ADR-037-resource-presentation-boundary.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 165,
+      "title": "ADR-037 \u2014 Execution Resource vs Persistent Presentation Boundary",
+      "status_header": "- **Status:** Approved and implemented (2026-08-21)"
+    },
+    {
+      "adr_number": 38,
+      "filename": "ADR-038-atomic-approval-decisions.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 172,
+      "title": "ADR-038 \u2014 Atomic Durable Approval Decisions",
+      "status_header": "- **Status:** Approved and implemented (2026-08-21)"
+    },
+    {
+      "adr_number": 39,
+      "filename": "ADR-039-mutation-lock-lease-ownership.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 184,
+      "title": "ADR-039 \u2014 Mutation Lock Lease Ownership and Waiter Adoption",
+      "status_header": "- **Status:** Approved and implemented (2026-08-21)"
+    },
+    {
+      "adr_number": 40,
+      "filename": "ADR-040-task-lifecycle-revision-fencing.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 224,
+      "title": "ADR-040 \u2014 Task Revision Fencing and Terminal Execution Guards",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 41,
+      "filename": "ADR-041-persistence-crash-consistency.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 231,
+      "title": "ADR-041 \u2014 Persistence Crash-Consistency Boundaries",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 42,
+      "filename": "ADR-042-atomic-scheduler-lease-transitions.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 172,
+      "title": "ADR-042 \u2014 Atomic Scheduler Lease Transitions",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 43,
+      "filename": "ADR-043-atomic-recovery-acknowledgement.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 169,
+      "title": "ADR-043 \u2014 Atomic Recovery Acknowledgement",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 44,
+      "filename": "ADR-044-approval-compatibility-fencing.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 166,
+      "title": "ADR-044 \u2014 Approval Compatibility Write Fencing",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 45,
+      "filename": "ADR-045-per-goal-run-lease.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 162,
+      "title": "ADR-045 \u2014 Per-Goal Run Lease",
+      "status_header": "- **Status:** Approved and implemented (2026-08-22)"
+    },
+    {
+      "adr_number": 46,
+      "filename": "ADR-046-task-resume-goal-ownership.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 145,
+      "title": "ADR-046 \u2014 Task Resume Goal Ownership",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 47,
+      "filename": "ADR-047-paused-goal-execution-boundary.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 160,
+      "title": "ADR-047 \u2014 Paused Goal Execution Boundary",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 48,
+      "filename": "ADR-048-latest-plan-completion-authority.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 156,
+      "title": "ADR-048 \u2014 Latest-Plan Completion Authority",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 49,
+      "filename": "ADR-049-latest-plan-execution-authority.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 155,
+      "title": "ADR-049 \u2014 Latest-Plan Execution Authority",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 50,
+      "filename": "ADR-050-plan-task-publication-ordering.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 155,
+      "title": "ADR-050 \u2014 Plan/Task Publication Ordering",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 51,
+      "filename": "ADR-051-exact-plan-task-claim.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 174,
+      "title": "ADR-051 \u2014 Exact Plan Task Claim",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 52,
+      "filename": "ADR-052-goal-run-lease-ownership-fencing.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 195,
+      "title": "ADR-052 \u2014 Goal-Run Lease Ownership Fencing",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 53,
+      "filename": "ADR-053-latest-plan-coordination-authority.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 204,
+      "title": "ADR-053 \u2014 Latest-Plan Coordination Authority",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 54,
+      "filename": "ADR-054-plan-version-fenced-goal-completion.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 189,
+      "title": "ADR-054 \u2014 Plan-Version-Fenced Goal Completion",
+      "status_header": "- **Status:** Approved and implemented (2026-08-23)"
+    },
+    {
+      "adr_number": 55,
+      "filename": "ADR-055-plan-version-fenced-goal-failure.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 138,
+      "title": "ADR-055 \u2014 Plan-Version-Fenced Goal Failure",
+      "status_header": "- **Status:** Approved and implemented (2026-08-24)"
+    },
+    {
+      "adr_number": 56,
+      "filename": "ADR-056-atomic-terminal-transition-lineage-fence.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 242,
+      "title": "ADR-056 \u2014 Atomic Terminal-Transition Lineage Fence",
+      "status_header": "- **Status:** Approved and implemented (2026-08-26)"
+    },
+    {
+      "adr_number": 61,
+      "filename": "ADR-061-resource-role-declaration-boundary-check.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 89,
+      "title": "ADR-061 \u2014 Resource-role declaration and boundary check (M8 C1\u2013C4)",
+      "status_header": "- **Status:** Approved \u2014 implemented in M8 C1 (`0221eb4`) \u2192 C2 (`c72d5b2`) \u2192 C3 (`b00ecc7`) \u2192 C4 (`bf4ea05`); merged to `main` via PR #13 (`64a7332`, 2026-09-06)."
+    },
+    {
+      "adr_number": 62,
+      "filename": "ADR-062-capability-declaration-contract.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 440,
+      "title": "ADR-062 \u2014 Capability declaration contract enforced at registration (M9-B.2)",
+      "status_header": "- **Status:** Approved \u2014 implemented in M9-B.2 on `arena/01a09aaa-arion`."
+    },
+    {
+      "adr_number": 63,
+      "filename": "ADR-063-approval-and-lock-identity-projections.md",
+      "naming_convention": "standard_ADR_prefix",
+      "lines": 548,
+      "title": "ADR-063 \u2014 Approval identity and lock identity are different projections of one declaration (M9-B.3 L1/A1)",
+      "status_header": "- **Status:** **Proposed \u2014 awaiting review. Nothing in this ADR is implemented.** No source, test or schema change accompanies it. L1, A1, V1, R1, V2, C1 and T1 all remain unimplemented; P0 (`7d8f167`) is landed."
+    }
+  ]
+}
