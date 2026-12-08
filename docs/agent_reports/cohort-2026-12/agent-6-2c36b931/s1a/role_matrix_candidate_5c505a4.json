@@ -1,0 +1,1031 @@
+{
+  "cases": [
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "baseline_2role_clean",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "d8bfbb439e98f741d0393d49fc755c0860da6f215d9dfe168ba234f48f7fafbc",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "audit.txt"
+        ],
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_add_3roles_clean",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "9a1423784bdd0f498ca43dd439b7600e9ffc0ca3afc428334f1e7c3c88beee4c",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "log": "audit.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "audit.txt",
+          "kind": "filesystem:path",
+          "role": "log",
+          "value": "audit.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "log",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "../escape.txt"
+        ],
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_add_3roles_escape_on_3rd",
+      "expectation": "reject: log outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "2e7fb6fe65251946ea4c6450199a9b0d49aaa5242955f0b5b6afdc12eeaf542f",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "log": "../escape.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '../escape.txt' outside boundary for kind 'filesystem:path' for role 'log'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "../escape.txt",
+          "kind": "filesystem:path",
+          "role": "log",
+          "value": "../escape.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "log",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_missing",
+      "expectation": "reject: dst missing",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "570bbf07b34a9c8d4a4686c8d2415e88d956453abceb87daf7650fbe464da78a",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires parameter 'dst' (missing from params)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_empty_string",
+      "expectation": "reject: dst unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "3d865cb2579a176e0b760e49c2a3b567bc984fd029399266d714b0f72daa0785",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_none",
+      "expectation": "reject: dst unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "c8bbda6533293c1f2a074e15eaf90a2c0ad118241574763dd463b06c6fc25fb2",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": null,
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: parameter 'dst' must be of type 'string' (got NoneType)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ]
+      ],
+      "case": "primary_empty_src",
+      "expectation": "reject: src unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "8da072f49b18a06befb00aedb32ab3b08834d822d4896884adb2f423068b8011",
+        "resource": "",
+        "resource_fingerprint": "75fb7ec3edddb8df5d84b9a1484a65fc83f442e052892ff100f8e323612a15a0",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        null
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": ""
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'src'"
+      ],
+      "resolved": [
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": null
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "src"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires resource parameter 'src' (a non-empty string)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_reorder_values_swapped",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "27638811b996a79597601638fa7c7d95f39d6750f3468ef227a91f00e06fd5ae",
+        "resource": "benign.txt",
+        "resource_fingerprint": "fce289c241edf17cc725271bf836153befc78501dda32ecaf4a25787bc853981",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "benign.txt"
+      ],
+      "params": {
+        "dst": "safe.txt",
+        "src": "benign.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "safe.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "critical_config.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_changes_to_critical",
+      "expectation": "admit (differs)",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "efa0ff36ee6e94d1db4eac41293e7d548e1bc22f80e64725696bf0b468db76fc",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "critical_config.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "critical_config.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "critical_config.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "../escape.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_escapes_boundary",
+      "expectation": "reject: dst outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "ed050d0bd5459237e9db4f2ca1fa16d7fbea06dcb9543eb745052fa7d2c60cff",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "../escape.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '../escape.txt' outside boundary for kind 'filesystem:path' for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "../escape.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "../escape.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "/etc/shadow"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_absolute_escape",
+      "expectation": "reject: dst outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "7022a5e9a97c8cd39ca206066fbd3e0e3eaf4d9fb2a4a0c04eacdf5e9b9b516c",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "/etc/shadow",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '/etc/shadow' outside boundary for kind 'filesystem:path' for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "/etc/shadow",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "/etc/shadow"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_reorder_declaration_dst_first",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "d8bfbb439e98f741d0393d49fc755c0860da6f215d9dfe168ba234f48f7fafbc",
+        "resource": "benign.txt",
+        "resource_fingerprint": "fce289c241edf17cc725271bf836153befc78501dda32ecaf4a25787bc853981",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "benign.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "src",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "duplicate_roles_same_value",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "570bbf07b34a9c8d4a4686c8d2415e88d956453abceb87daf7650fbe464da78a",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires parameter 'dst' (missing from params)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_non_string_int",
+      "expectation": "reject",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "a487fe67f30fa49fb4db125d933e89922c7a6e10463c074db126761c4b28660f",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": 12345,
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: parameter 'dst' must be of type 'string' (got int)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe2.txt"
+        ]
+      ],
+      "case": "dst_internal_dotdot",
+      "expectation": "admit (resolves inside)",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "6b78fae859697b9cc2bdaa17b9f4d84d79d62bae141640c7e30c9a40599d10c9",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "sub/../safe2.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "safe2.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "sub/../safe2.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    }
+  ],
+  "source": {
+    "arion_file": "/tmp/arion-cand/arion/__init__.py",
+    "tree": "/tmp/arion-cand"
+  }
+}

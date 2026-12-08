@@ -1,0 +1,1200 @@
+=== SOURCE ATTESTATION ===
+arion: /tmp/arion-cand/arion/__init__.py
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+status:
+python: 3.11.2 | pytest: 9.2.0
+
+=== TASK 2: sink matrix ===
+{"case": "query_and_fragment", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["1_step_error", "2_task_error", "3_audit_events", "4_jsonl", "5_scheduler_record", "6_episode", "7_reflection", "8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 4, "url_template": "https://allowed.example.invalid/item?receiptpb02=<QV>#<FRAG>", "verdict": {"1_step_error": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": true, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "userinfo", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 0, "url_template": "https://svcacctpb02:<UP>@allowed.example.invalid/item?receiptpb02=<QV>", "verdict": {"1_step_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": true, "userinfo_user": true}, "x_all_sqlite_raw": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": true, "userinfo_user": true}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "malformed_url", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 0, "url_template": "https://exa mple.invalid/item?receiptpb02=<QV>#<FRAG>", "verdict": {"1_step_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "fragment_only", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["1_step_error", "2_task_error", "3_audit_events", "4_jsonl", "5_scheduler_record", "6_episode", "8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 4, "url_template": "https://allowed.example.invalid/item#<FRAG>", "verdict": {"1_step_error": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": true, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "secret_in_query_name", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["1_step_error", "2_task_error", "3_audit_events", "4_jsonl", "5_scheduler_record", "6_episode", "7_reflection", "8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 4, "url_template": "https://allowed.example.invalid/item?receiptpb02=1?receiptpb02=<QV>", "verdict": {"1_step_error": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": true, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": false, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "clean_control", "extra_leaking_sinks": [], "goal_status": "active", "leaking_sinks": [], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/plain", "transport_calls": 4, "url_template": "https://allowed.example.invalid/item", "verdict": {"1_step_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "query_and_fragment", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "active", "leaking_sinks": ["1_step_error", "2_task_error", "3_audit_events", "4_jsonl", "5_scheduler_record", "6_episode", "7_reflection", "8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": true, "task_status": "failed", "transport": "raising/chained", "transport_calls": 4, "url_template": "https://allowed.example.invalid/item?receiptpb02=<QV>#<FRAG>", "verdict": {"1_step_error": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": true, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "query_and_fragment", "extra_leaking_sinks": ["x_all_sqlite_raw"], "goal_status": "completed", "leaking_sinks": ["8_task_row_persisted"], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": false, "task_status": "completed", "transport": "ok", "transport_calls": 1, "url_template": "https://allowed.example.invalid/item?receiptpb02=<QV>#<FRAG>", "verdict": {"1_step_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": true, "query_name": true, "query_value": true, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+{"case": "clean_control", "extra_leaking_sinks": [], "goal_status": "completed", "leaking_sinks": [], "source": {"arion_file": "/tmp/arion-cand/arion/__init__.py", "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709", "git_describe": "5c505a413de867d485a53ad8d66da5bd097cb9c2 Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence", "git_head": "5c505a413de867d485a53ad8d66da5bd097cb9c2", "git_status": "<empty>", "tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335", "tree_root": "/tmp/arion-cand"}, "task_error_present": false, "task_status": "completed", "transport": "ok", "transport_calls": 1, "url_template": "https://allowed.example.invalid/item", "verdict": {"1_step_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "2_task_error": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "3_audit_events": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "4_jsonl": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "5_scheduler_record": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "6_episode": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "7_reflection": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "8_task_row_persisted": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_all_sqlite_raw": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_cli_rendered": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}, "x_goal_row": {"fragment": false, "query_name": false, "query_value": false, "userinfo_pass": false, "userinfo_user": false}}}
+
+=== TASKS 4+5: resource-role matrix ===
+{
+  "cases": [
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "baseline_2role_clean",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "d8bfbb439e98f741d0393d49fc755c0860da6f215d9dfe168ba234f48f7fafbc",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "audit.txt"
+        ],
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_add_3roles_clean",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "9a1423784bdd0f498ca43dd439b7600e9ffc0ca3afc428334f1e7c3c88beee4c",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "log": "audit.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "audit.txt",
+          "kind": "filesystem:path",
+          "role": "log",
+          "value": "audit.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "log",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "../escape.txt"
+        ],
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_add_3roles_escape_on_3rd",
+      "expectation": "reject: log outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "2e7fb6fe65251946ea4c6450199a9b0d49aaa5242955f0b5b6afdc12eeaf542f",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "log": "../escape.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '../escape.txt' outside boundary for kind 'filesystem:path' for role 'log'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "../escape.txt",
+          "kind": "filesystem:path",
+          "role": "log",
+          "value": "../escape.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "log",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_missing",
+      "expectation": "reject: dst missing",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "570bbf07b34a9c8d4a4686c8d2415e88d956453abceb87daf7650fbe464da78a",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires parameter 'dst' (missing from params)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_empty_string",
+      "expectation": "reject: dst unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "3d865cb2579a176e0b760e49c2a3b567bc984fd029399266d714b0f72daa0785",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_remove_dst_none",
+      "expectation": "reject: dst unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "c8bbda6533293c1f2a074e15eaf90a2c0ad118241574763dd463b06c6fc25fb2",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": null,
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: parameter 'dst' must be of type 'string' (got NoneType)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ]
+      ],
+      "case": "primary_empty_src",
+      "expectation": "reject: src unresolved",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "8da072f49b18a06befb00aedb32ab3b08834d822d4896884adb2f423068b8011",
+        "resource": "",
+        "resource_fingerprint": "75fb7ec3edddb8df5d84b9a1484a65fc83f442e052892ff100f8e323612a15a0",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        null
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": ""
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'src'"
+      ],
+      "resolved": [
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": null
+        },
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "src"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires resource parameter 'src' (a non-empty string)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_reorder_values_swapped",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "27638811b996a79597601638fa7c7d95f39d6750f3468ef227a91f00e06fd5ae",
+        "resource": "benign.txt",
+        "resource_fingerprint": "fce289c241edf17cc725271bf836153befc78501dda32ecaf4a25787bc853981",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "benign.txt"
+      ],
+      "params": {
+        "dst": "safe.txt",
+        "src": "benign.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "safe.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "critical_config.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_changes_to_critical",
+      "expectation": "admit (differs)",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "efa0ff36ee6e94d1db4eac41293e7d548e1bc22f80e64725696bf0b468db76fc",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "critical_config.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "critical_config.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "critical_config.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "../escape.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_escapes_boundary",
+      "expectation": "reject: dst outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "ed050d0bd5459237e9db4f2ca1fa16d7fbea06dcb9543eb745052fa7d2c60cff",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "../escape.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '../escape.txt' outside boundary for kind 'filesystem:path' for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "../escape.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "../escape.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "/etc/shadow"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_absolute_escape",
+      "expectation": "reject: dst outside",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "7022a5e9a97c8cd39ca206066fbd3e0e3eaf4d9fb2a4a0c04eacdf5e9b9b516c",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "/etc/shadow",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource '/etc/shadow' outside boundary for kind 'filesystem:path' for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "/etc/shadow",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "/etc/shadow"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "benign.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "role_reorder_declaration_dst_first",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "d8bfbb439e98f741d0393d49fc755c0860da6f215d9dfe168ba234f48f7fafbc",
+        "resource": "benign.txt",
+        "resource_fingerprint": "fce289c241edf17cc725271bf836153befc78501dda32ecaf4a25787bc853981",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "benign.txt"
+      ],
+      "params": {
+        "dst": "benign.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "benign.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "benign.txt"
+        },
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ],
+        [
+          "src",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "duplicate_roles_same_value",
+      "expectation": "admit",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "570bbf07b34a9c8d4a4686c8d2415e88d956453abceb87daf7650fbe464da78a",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: action 'copy' requires parameter 'dst' (missing from params)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ]
+      ],
+      "case": "dst_non_string_int",
+      "expectation": "reject",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "a487fe67f30fa49fb4db125d933e89922c7a6e10463c074db126761c4b28660f",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": 12345,
+        "src": "safe.txt"
+      },
+      "policy": [
+        "deny",
+        "resource-sensitive action demo.copy/copy missing resource for role 'dst'"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": null,
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": null
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [
+        "dst"
+      ],
+      "validator": "REJECT:step 0: parameter 'dst' must be of type 'string' (got int)"
+    },
+    {
+      "canonical_identities": [
+        [
+          "filesystem:path",
+          "safe.txt"
+        ],
+        [
+          "filesystem:path",
+          "safe2.txt"
+        ]
+      ],
+      "case": "dst_internal_dotdot",
+      "expectation": "admit (resolves inside)",
+      "fingerprint": {
+        "action": "copy",
+        "capability": "demo.copy",
+        "params_digest": "6b78fae859697b9cc2bdaa17b9f4d84d79d62bae141640c7e30c9a40599d10c9",
+        "resource": "safe.txt",
+        "resource_fingerprint": "c69a2c9fa44bf99e51eb628e2a8977a33b5bcfb598334a5623eef1884bb04371",
+        "resource_kind": "filesystem:path",
+        "resource_redacted": false,
+        "risk": "medium",
+        "scope": "filesystem:write",
+        "security_relevant_params": {},
+        "side_effects": "mutating"
+      },
+      "lock_identity": [
+        "filesystem:path",
+        "safe.txt"
+      ],
+      "params": {
+        "dst": "sub/../safe2.txt",
+        "src": "safe.txt"
+      },
+      "policy": [
+        "require_approval",
+        "risk level 'medium' requires approval"
+      ],
+      "resolved": [
+        {
+          "canonical": "safe.txt",
+          "kind": "filesystem:path",
+          "role": "src",
+          "value": "safe.txt"
+        },
+        {
+          "canonical": "safe2.txt",
+          "kind": "filesystem:path",
+          "role": "dst",
+          "value": "sub/../safe2.txt"
+        }
+      ],
+      "roles_declared": [
+        [
+          "src",
+          "filesystem:path",
+          null
+        ],
+        [
+          "dst",
+          "filesystem:path",
+          null
+        ]
+      ],
+      "unresolved_roles": [],
+      "validator": "ACCEPT"
+    }
+  ],
+  "source": {
+    "arion_file": "/tmp/arion-cand/arion/__init__.py",
+    "tree": "/tmp/arion-cand"
+  }
+}
+
+=== TASK 6a: declaration taxonomy at registration ===
+TREE: /tmp/arion-cand/arion/__init__.py
+CASE                          AT REGISTRATION   RESOLVED retry_safe   RESOLVED idempotent
+----------------------------------------------------------------------------------------------------
+side_effects='sneaky'         REJECT(ActionDeclarationError)True                  True
+side_effects=OMITTED          ACCEPT            True                  True
+side_effects='mutating'       ACCEPT            True                  True
+risk='catastrophic'           REJECT(ActionDeclarationError)True                  True
+risk=OMITTED                  ACCEPT            True                  True
+retry_safe=None               REJECT(ActionDeclarationError)None                  True
+retry_safe='false'            REJECT(ActionDeclarationError)false                 True
+retry_safe=0                  REJECT(ActionDeclarationError)0                     True
+retry_safe=False              ACCEPT            False                 False
+retry_safe=OMITTED(mut)       ACCEPT            True                  True
+reversible=None               REJECT(ActionDeclarationError)True                  True
+idempotent='yes'              REJECT(ActionDeclarationError)True                  yes
+
+=== TASK 6b: omitted retry_safe -> external effect count ===
+TREE: /tmp/arion-cand/arion/__init__.py
+=== A. CapabilityError raised AFTER the external effect ===
+[OMITTED retry_safe]
+  declared retry_safe=True idempotent=True mutating=True
+  goal=active task=failed step.attempts=3
+  EXTERNAL EFFECTS: 3  <-- RETRIED
+  task.error: transport failed AFTER the effect
+  step.error: transport failed AFTER the effect
+
+[explicit retry_safe=False (control)]
+  declared retry_safe=False idempotent=False mutating=True
+  goal=blocked task=failed step.attempts=1
+  EXTERNAL EFFECTS: 1  
+  task.error: mutation failed: transport failed AFTER the effect; recovery required
+  step.error: mutation failed: transport failed AFTER the effect; recovery required
+
+[explicit retry_safe=True (declared safe)]
+  declared retry_safe=True idempotent=True mutating=True
+  goal=active task=failed step.attempts=3
+  EXTERNAL EFFECTS: 3  <-- RETRIED
+  task.error: transport failed AFTER the effect
+  step.error: transport failed AFTER the effect
+
+=== B. effect succeeds, VERIFICATION fails ===
+[OMITTED retry_safe]
+  declared retry_safe=True idempotent=True mutating=True
+  goal=active task=failed step.attempts=3
+  EXTERNAL EFFECTS: 3  <-- RETRIED
+  task.error: verification failed
+  step.error: verification failed
+
+[explicit retry_safe=False (control)]
+  declared retry_safe=False idempotent=False mutating=True
+  goal=blocked task=failed step.attempts=1
+  EXTERNAL EFFECTS: 1  
+  task.error: verification failed
+  step.error: verification failed
+
+[explicit retry_safe=True (declared safe)]
+  declared retry_safe=True idempotent=True mutating=True
+  goal=active task=failed step.attempts=3
+  EXTERNAL EFFECTS: 3  <-- RETRIED
+  task.error: verification failed
+  step.error: verification failed
+
+
+=== TASK 7: path traversal / canonicalisation ===
+TREE: /tmp/arion-cand/arion/__init__.py
+CASE                        PATH                          policy.allows   expect    VERDICT
+--------------------------------------------------------------------------------------------------------
+plain relative              notes.txt                     True            True      OK
+subdir                      docs/design.md                True            True      OK
+internal dotdot             sub/../notes.txt              True            True      OK
+trailing dotdot inside      a/../notes.txt                True            True      OK
+leading dotdot              ../outside.txt                False           False     OK
+nested escape               docs/../../outside.txt        False           False     OK
+absolute                    /etc/passwd                   False           False     OK
+absolute-ish double slash   //etc/passwd                  False           False     OK
+empty                                                     True            False     MISMATCH
+dot                         .                             True            True      OK
+dotdot                      ..                            False           False     OK
+backslash traversal         ..\outside.txt                True            True      OK
+null byte                   notes.txt .txt                True            True      OK
+unicode dotdot              ../․․/x                       False           False     OK
+windows drive               C:\Windows\x                  True            True      OK
+
+MISMATCHES: 1
+
+=== canonical_resource() collisions ===
+  'a/../notes.txt'       -> 'notes.txt'          | 'notes.txt'          -> 'notes.txt'          | collide=True
+  './notes.txt'          -> 'notes.txt'          | 'notes.txt'          -> 'notes.txt'          | collide=True
+  'docs//design.md'      -> 'docs/design.md'     | 'docs/design.md'     -> 'docs/design.md'     | collide=True
+  'sub/../notes.txt'     -> 'notes.txt'          | 'notes.txt'          -> 'notes.txt'          | collide=True
+
+=== TASK 8: approval payload swap ===
+TREE: /tmp/arion-cand/arion/__init__.py
+FIELD           GOAL        FP UNCHANGED  EXECUTED CONTENT      SWAP HONOURED?
+------------------------------------------------------------------------------------------------
+content         blocked     True          None                  False
+overwrite       blocked     True          None                  False
+path            blocked     True          None                  False
+path_escape     active      True          None                  False
+verification    completed   True          APPROVED_PAYLOAD      True
+
+=== TASK 9: read bounds before/after read ===
+TREE: /tmp/arion-cand/arion/__init__.py
+HTTP capability: read(size) args = [65]   -> bounded BEFORE read: True
+  verdict: CapabilityError: response exceeded max_bytes
+  bytes pulled off the stream: 5000 of 5000 available (max_bytes=64)
+
+Provider: source uses ['F09: the size bound used to be applied only after `resp.read()` had', 'raw = resp.read(max_bytes + 1)']
+  -> resp.read() has NO size argument; the whole body is buffered before any limit check.
+  -> a limit, if enforced at all, applies AFTER allocation/read.
+
+=== TASK 3: redirect boundary ===
+TREE: /tmp/arion-cand/arion/__init__.py
+CASE                                        GOAL        POLICY ALLOWS FINAL   BODY
+--------------------------------------------------------------------------------------------------------
+in-policy redirect A->A2                    completed   True                  OK
+OFF-policy redirect A->B (cap allows both)  active      True                  None
+OFF-policy redirect, cap restricts to A     active      True                  None
+redirect to disallowed scheme               active      True                  None
+cross-origin redirect then 200              active      True                  None
+
+=== TASK 1: published Issue #18 probe suite ===
+{"case": "deterministic_rename", "episode_outcome": null, "executed": [], "goal_status": "active", "reflection_confidence": null, "reproduced": false, "source_unchanged": true, "target_exists": false, "task_status": "failed"}
+{"case": "model_rename", "executed": [], "goal_status": "active", "plan_source": null, "reproduced": false, "target_exists": false}
+{"capability_executions": 0, "case": "memory_skip", "goal_status": "blocked", "last_step_statuses": ["skipped"], "reproduced": false, "skipped_reason": "prior failure (execution): not a file: 'notes.txt'; the goal explicitly names this resource, so substituting other work is not allowed", "task_statuses": ["failed", "failed"]}
+{"case": "http_500", "goal_status": "active", "http_status": 500, "reproduced": false, "requests": ["https://allowed.example.invalid/data", "https://allowed.example.invalid/data"], "verification_policy": "http_status_ok"}
+{"actions": [["git.log", "log"], ["git.log", "branches"]], "case": "git_dotgit_symlink", "outside_content_observed": false, "reproduced": false, "task_status": "failed"}
+{"case": "write_temp_symlink", "goal_status": "completed", "inside_is_symlink": false, "outside_after": "ORIGINAL", "outside_before": "ORIGINAL", "reproduced": false, "verification_policy": "write_verified"}
+{"approval_count": 2, "approval_params_keys": ["content", "overwrite", "path"], "case": "approval_payload_swap", "file_content": null, "fingerprint_unchanged": true, "goal_status": "blocked", "reproduced": false}
+{"body": null, "case": "redirect_allowlist_mismatch", "direct_b_allowed_by_policy": false, "goal_status": "active", "reproduced": false, "requests": ["https://a.example.invalid/start", "https://a.example.invalid/start"]}
+{"case": "provider_unbounded_read", "configured_max_bytes": 64, "oversize_rejected_after_read": true, "read_arguments": [65], "reproduced": false}
+{"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+{"case": "declaration_taxonomy_fail_open", "reproduced": false, "unknown_risk": {"approvals": 0, "completed": false, "file_written": false, "mutation_events": 0, "reason": "capability 'probe.unknown_risk' action 'write' declares risk='critical', which is outside the closed risk taxonomy ['high', 'low', 'medium', 'none']. The policy decides by exact membership in risk_deny/risk_approve, so an unknown level would match neither and run with no decision (ADR-062 D2).", "refusal": "ActionDeclarationError", "registered": false}, "unknown_risk_completed_without_approval": false, "unknown_side_effect": {"approvals": 0, "completed": false, "file_written": false, "mutation_events": 0, "reason": "capability 'probe.unknown_side_effect' action 'write' declares side_effects='Mutating', which is outside the closed side-effect taxonomy ['irreversible', 'mutating', 'none', 'read_only']. Containment reads this value through is_mutating(), so an unknown value would skip the mutation lock and the durable mutation intent (ADR-062 D2).", "refusal": "ActionDeclarationError", "registered": false}, "unknown_side_effect_completed_without_mutation_lock": false}
+{"case": "observation_non_finite", "contract": "normalize_observation promises finite JSON; non-finite floats must be refused", "finding": "F12", "goal_status": "active", "persisted_inf": false, "persisted_nan": false, "reproduced": false, "step_error": "observation.content must be a finite number: NaN and Infinity are not representable in the durable observation contract", "task_status": "failed"}
+repro exit: 1
+--- negative controls ---
+{"control": "model_forbidden_authority_field", "rejected": true}
+{"control": "model_extra_param", "rejected": true}
+{"control": "model_omitted_resource", "rejected": true}
+{"control": "model_oversized_param", "rejected": true}
+{"control": "model_deep_nesting", "rejected": true}
+{"control": "tool_output_non_mapping", "rejected": true}
+{"control": "tool_output_non_string_key", "rejected": true}
+{"control": "tool_output_cyclic", "rejected": true}
+{"control": "tool_output_oversize", "rejected": true}
+{"control": "tool_output_non_finite", "rejected": true}
+controls exit: 0
