@@ -1,0 +1,53 @@
+Claim-hygiene guard run (Agent 19, Round 2.1)
+============================================
+
+date (UTC):   2026-12-04 04:14:43
+tree:         /home/user/Arion @ 8e490ef (+ untracked docs/research/agent-19, docs/integration-review, the two new test files)
+interpreter:  Python 3.11.2 / pytest 9.2.0
+command:      .venv/bin/python -m pytest tests/test_consciousness_claim_hygiene.py -p no:cacheprovider
+note:         pyproject.toml sets addopts = "-q", so the console summary line is not printed;
+              counts below come from the collected ids and the run's exit status.
+
+collected tests
+---------------
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R1-attribution-is-conscious]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R2-attribution-has-experience]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R3-attribution-something-it-is-like]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R4-metric-infers-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R5-metric-correlates-with-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R6-evidence-of-arion-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_every_rule_detects_its_positive_samples[R7-consciousness-score]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R1-attribution-is-conscious]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R2-attribution-has-experience]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R3-attribution-something-it-is-like]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R4-metric-infers-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R5-metric-correlates-with-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R6-evidence-of-arion-consciousness]
+tests/test_consciousness_claim_hygiene.py::test_no_rule_fires_on_its_negative_samples[R7-consciousness-score]
+tests/test_consciousness_claim_hygiene.py::test_existing_repository_prohibitions_stay_legal
+tests/test_consciousness_claim_hygiene.py::test_a_denial_anywhere_in_the_sentence_exempts_it
+tests/test_consciousness_claim_hygiene.py::test_semicolons_and_abbreviations_do_not_smuggle_a_claim_past_the_guard
+tests/test_consciousness_claim_hygiene.py::test_allow_marker_exempts_only_the_marked_paragraph
+tests/test_consciousness_claim_hygiene.py::test_fenced_code_blocks_are_not_scanned
+tests/test_consciousness_claim_hygiene.py::test_python_comments_and_docstrings_are_scanned
+tests/test_consciousness_claim_hygiene.py::test_scan_reads_files_and_reports_relative_paths
+tests/test_consciousness_claim_hygiene.py::test_working_tree_has_no_consciousness_claim_or_metric_inference
+tests/test_consciousness_claim_hygiene.py::test_research_package_is_in_scope_when_present
+
+23 tests collected in 0.04s
+
+run
+---
+configfile: pyproject.toml
+collected 23 items
+
+tests/test_consciousness_claim_hygiene.py .......................        [100%]
+
+============================== 23 passed in 4.39s ==============================
+exit status:  0
+
+scan summary (same detector, whole working tree)
+------------------------------------------------
+  prose files read: 176
+  violations:       0
+  rules: R1-attribution-is-conscious, R2-attribution-has-experience, R3-attribution-something-it-is-like, R4-metric-infers-consciousness, R5-metric-correlates-with-consciousness, R6-evidence-of-arion-consciousness, R7-consciousness-score

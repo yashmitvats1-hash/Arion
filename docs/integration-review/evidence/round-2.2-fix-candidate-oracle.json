@@ -1,0 +1,156 @@
+{
+ "what": "tests/test_false_success_invariant.py (35 tests, all strict xfail) on the first production fix candidate",
+ "tree": "git archive 0ba6b8e -> /tmp/r22b/tree-r21fix-0ba6b8e, oracle copied in unchanged",
+ "branch": "arena/37d122c8-arion @ 0ba6b8e (2026-12-04 05:25 UTC)",
+ "command": "PYTHONPATH=<tree> .venv/bin/python -m pytest tests/test_false_success_invariant.py -q -p no:cacheprovider -o addopts= --junitxml=...",
+ "counts": {
+  "pass": 12,
+  "xfail": 7,
+  "xpass_strict": 16,
+  "fail": 0,
+  "error": 0
+ },
+ "note": "xpass_strict = a gate written as an expected failure against main that the candidate already satisfies; the suite exits 1 on this tree until the markers are removed",
+ "per_test": {
+  "test_absent_verification_survives_the_storage_round_trip": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_case03_optional_skip_does_not_block_completion": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-3: PlanStep has no required/optional marker, so an explicitly optional step cannot be expressed and every skip is treated as a required skip"
+  },
+  "test_case05_failure_then_replan_never_yields_success": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-5/15: after an execution failure the replan skips the step, and the all-skipped task is COMPLETED with a 'completed' episode and 'achievable' knowledge"
+  },
+  "test_case06_http_500_with_valid_body_is_not_success": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-6: http.get's shape-only schema_keys default accepts an HTTP 500 with a well-formed body, so the step SUCCEEDS, the task COMPLETES and 'achievable' knowledge is minted"
+  },
+  "test_case07_unverifiable_outcome_is_not_success_or_knowledge": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_case08_interruption_before_required_step_is_not_a_failure": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_case09_crash_during_mutation_is_in_doubt_never_replayed": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_case10_later_failure_supersedes_earlier_success": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_case11_poisoned_legacy_success_is_not_reused_for_planning": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-11: a legacy 'completed' episode whose only step was skipped (the shape pre-fix engines wrote) still yields prefer guidance for the never-executed resource at retrieval time"
+  },
+  "test_case12_later_success_updates_evidence_without_erasing_failures": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-12: a later verified success does not supersede the earlier failure's avoid guidance, so the stale negative claim stays active beside the fresh positive one"
+  },
+  "test_case13_completion_does_not_depend_on_memory": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-13: an all-skipped task is COMPLETED with memory enabled and with memory disabled - the completion predicate is the same wrong one in both modes"
+  },
+  "test_case13_verified_success_completes_with_memory_disabled": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-14: catch-up learning after a restart re-derives a 'completed' episode, prefer guidance and 'achievable' beliefs from a terminal all-skipped task row"
+  },
+  "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] CASE-15: in the goal loop an execution failure is replanned into a skip, the all-skipped task completes, and the goal reaches COMPLETED at 1.0 with a 'succeeded' strategy row"
+  },
+  "test_denied_work_never_becomes_success_or_knowledge": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_execution_failure_does_not_become_a_permission_belief": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GUARANTEE: DeterministicBeliefDeriver turns EVERY 'avoid' guidance entry into 'X is not permitted by current policy', including ordinary execution failures with no authorization decision"
+  },
+  "test_failed_work_never_becomes_success_or_knowledge": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_mutation_without_verification_policy_is_refused_before_execution": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_partially_skipped_plan_does_not_complete_the_goal": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-3: a partially skipped plan completes the goal at progress 1.0"
+  },
+  "test_partially_skipped_plan_prefers_only_executed_resources": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_policy_denial_does_produce_a_permission_belief": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": {
+   "status": "xfail",
+   "xfail_reason_on_main": ""
+  },
+  "test_registry_default_outranks_a_shape_only_plan_policy": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_resolver_fails_closed_for_a_mutation_with_no_policy": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_skipped_work_does_not_complete_the_goal": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'"
+  },
+  "test_skipped_work_does_not_complete_the_task": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-1: an all-skipped plan reaches task COMPLETED"
+  },
+  "test_skipped_work_does_not_yield_a_completed_episode": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-2: a skipped run yields a 'completed' episode"
+  },
+  "test_skipped_work_does_not_yield_achievable_knowledge": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson"
+  },
+  "test_skipped_work_does_not_yield_prefer_guidance": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource"
+  },
+  "test_skipped_work_is_not_retained_or_reused_after_restart": {
+   "status": "xpass",
+   "xfail_reason_on_main": "[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context"
+  },
+  "test_unconfirmed_mutation_never_becomes_success": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_unknown_verification_policy_fails_closed": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_verification_failure_never_becomes_success": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  },
+  "test_verified_success_is_recorded_as_success": {
+   "status": "pass",
+   "xfail_reason_on_main": ""
+  }
+ }
+}

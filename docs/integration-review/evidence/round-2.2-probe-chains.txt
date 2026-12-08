@@ -1,0 +1,45 @@
+A. failure -> replan (read missing.txt twice)
+  [cycle1] task=failed steps=[('failed', None)]
+        episode=failed verification={'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('avoid', 'missing.txt', 'filesystem.read', 'read')]
+  [cycle2] task=completed steps=[('skipped', "prior failure (execution): not a file: 'missing.txt'")]
+        episode=completed verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('avoid', 'missing.txt', 'filesystem.read', 'read'), ('prefer', 'missing.txt', 'filesystem.read', 'read')]
+        beliefs: [(0.9, 'procedural', "Goal 'read missing.txt' is achievable with the current capability set."), (0.675, 'semantic', "filesystem.read/read on 'missing.txt' is achievable"), (0.7, 'procedural', "Goal 'read missing.txt' failed and may need a different plan, capability, or authorization."), (0.595, 'semantic', "filesystem.read/read on 'missing.txt' is not permitted by current policy")]
+B. success -> failure (notes.txt read, deleted, read again)
+  [run1] task=completed steps=[('succeeded', None)]
+        episode=completed verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('prefer', 'notes.txt', 'filesystem.read', 'read')]
+  [run2] task=failed steps=[('failed', None)]
+        episode=failed verification={'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('avoid', 'notes.txt', 'filesystem.read', 'read'), ('prefer', 'notes.txt', 'filesystem.read', 'read')]
+        beliefs: [(0.7, 'procedural', "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization."), (0.595, 'semantic', "filesystem.read/read on 'notes.txt' is not permitted by current policy"), (0.9, 'procedural', "Goal 'read notes.txt' is achievable with the current capability set."), (0.675, 'semantic', "filesystem.read/read on 'notes.txt' is achievable")]
+        episodes: [('failed', []), ('completed', [0])]
+C. failure -> success -> third run (missing.txt created after the failure)
+  [run1] task=failed steps=[('failed', None)]
+        episode=failed verification={'passed': [], 'failed': [0], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+  [run2] task=completed steps=[('skipped', "prior failure (execution): not a file: 'missing.txt'")]
+        episode=completed verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('avoid', 'missing.txt', 'filesystem.read', 'read'), ('prefer', 'missing.txt', 'filesystem.read', 'read')]
+        beliefs: [(0.9, 'procedural', "Goal 'read missing.txt' is achievable with the current capability set."), (0.675, 'semantic', "filesystem.read/read on 'missing.txt' is achievable"), (0.7, 'procedural', "Goal 'read missing.txt' failed and may need a different plan, capability, or authorization."), (0.595, 'semantic', "filesystem.read/read on 'missing.txt' is not permitted by current policy")]
+  [run3] task=completed steps=[('skipped', "prior failure (execution): not a file: 'missing.txt'")]
+        episode=completed verification={'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('avoid', 'missing.txt', 'filesystem.read', 'read'), ('prefer', 'missing.txt', 'filesystem.read', 'read')]
+        episodes: [('completed', []), ('completed', []), ('failed', [])]
+D. HTTP 500 with a syntactically valid JSON body
+  [http500] task=completed steps=[('succeeded', None)]
+        episode=completed verification={'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+        goal=active strategy_rows=[]
+        guidance: [('prefer', 'https://allowed.example.com/data.json', 'http.get', 'get')]
+        beliefs: [(0.9, 'procedural', "Goal 'fetch https://allowed.example.com/data.json' is achievable with the current capability set."), (0.675, 'semantic', "http.get/get on 'https://allowed.example.com/data.json' is achievable")]
+E. memory disabled: hand-built all-skipped plan
+  memory=True: task=completed steps=['skipped'] engine.memory=<arion.memory.store.SQLiteMemoryStore object at 0x7feafad048d0> goal_manager=<arion.cognition.goals.GoalManager object at 0x7feafad04b50> cognition=<arion.cognition.state.CognitiveState object at 0x7feafad07850>
+        episode: completed {'passed': [], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+  memory=False: task=completed steps=['skipped'] engine.memory=None goal_manager=None cognition=None

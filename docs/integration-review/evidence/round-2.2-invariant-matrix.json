@@ -1,0 +1,729 @@
+{
+ "meta": {
+  "round": "2.2",
+  "agent": 19,
+  "generated_utc": "2026-12-04",
+  "baseline": "main@77dad38",
+  "production_code_identical_to": "8e490ef",
+  "note": "Scratch trees under /tmp were created with `git archive <sha> | tar -x`; the invariant file was copied in and never committed to those branches."
+ },
+ "trees": {
+  "main-77dad38": "77dad38",
+  "pr30-113b788": "113b788",
+  "pr29-865a55c": "865a55c",
+  "r21-79d2a67": "79d2a67",
+  "pr27-563f7f4": "563f7f4"
+ },
+ "results": {
+  "main-77dad38": {
+   "test_verified_success_is_recorded_as_success": [
+    "pass",
+    ""
+   ],
+   "test_denied_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_failed_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_verification_failure_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_unknown_verification_policy_fails_closed": [
+    "pass",
+    ""
+   ],
+   "test_unconfirmed_mutation_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_resolver_fails_closed_for_a_mutation_with_no_policy": [
+    "pass",
+    ""
+   ],
+   "test_registry_default_outranks_a_shape_only_plan_policy": [
+    "pass",
+    ""
+   ],
+   "test_absent_verification_survives_the_storage_round_trip": [
+    "xfail",
+    ""
+   ],
+   "test_mutation_without_verification_policy_is_refused_before_execution": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_task": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_a_completed_episode": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_prefer_guidance": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_achievable_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_is_not_retained_or_reused_after_restart": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_prefers_only_executed_resources": [
+    "pass",
+    ""
+   ],
+   "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": [
+    "xfail",
+    ""
+   ],
+   "test_case03_optional_skip_does_not_block_completion": [
+    "xfail",
+    ""
+   ],
+   "test_case05_failure_then_replan_never_yields_success": [
+    "xfail",
+    ""
+   ],
+   "test_case06_http_500_with_valid_body_is_not_success": [
+    "xfail",
+    ""
+   ],
+   "test_case07_unverifiable_outcome_is_not_success_or_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_case08_interruption_before_required_step_is_not_a_failure": [
+    "pass",
+    ""
+   ],
+   "test_case09_crash_during_mutation_is_in_doubt_never_replayed": [
+    "xfail",
+    ""
+   ],
+   "test_case10_later_failure_supersedes_earlier_success": [
+    "xfail",
+    ""
+   ],
+   "test_case11_poisoned_legacy_success_is_not_reused_for_planning": [
+    "xfail",
+    ""
+   ],
+   "test_case12_later_success_updates_evidence_without_erasing_failures": [
+    "xfail",
+    ""
+   ],
+   "test_case13_completion_does_not_depend_on_memory": [
+    "xfail",
+    ""
+   ],
+   "test_case13_verified_success_completes_with_memory_disabled": [
+    "pass",
+    ""
+   ],
+   "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": [
+    "xfail",
+    ""
+   ],
+   "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_execution_failure_does_not_become_a_permission_belief": [
+    "xfail",
+    ""
+   ],
+   "test_policy_denial_does_produce_a_permission_belief": [
+    "pass",
+    ""
+   ]
+  },
+  "pr30-113b788": {
+   "test_verified_success_is_recorded_as_success": [
+    "pass",
+    ""
+   ],
+   "test_denied_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_failed_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_verification_failure_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_unknown_verification_policy_fails_closed": [
+    "pass",
+    ""
+   ],
+   "test_unconfirmed_mutation_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_resolver_fails_closed_for_a_mutation_with_no_policy": [
+    "pass",
+    ""
+   ],
+   "test_registry_default_outranks_a_shape_only_plan_policy": [
+    "pass",
+    ""
+   ],
+   "test_absent_verification_survives_the_storage_round_trip": [
+    "xfail",
+    ""
+   ],
+   "test_mutation_without_verification_policy_is_refused_before_execution": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_task": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_a_completed_episode": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields a 'completed' episode"
+   ],
+   "test_skipped_work_does_not_yield_prefer_guidance": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource"
+   ],
+   "test_skipped_work_does_not_yield_achievable_knowledge": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson"
+   ],
+   "test_skipped_work_is_not_retained_or_reused_after_restart": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context"
+   ],
+   "test_skipped_work_does_not_complete_the_goal": [
+    "xpass",
+    "[XPASS(strict)] GAP-3: a goal whose latest plan has skipped steps is COMPLETED at progress 1.0 and that plan is recorded as a strategy 'succeeded'"
+   ],
+   "test_partially_skipped_plan_does_not_complete_the_goal": [
+    "xpass",
+    "[XPASS(strict)] GAP-3: a partially skipped plan completes the goal at progress 1.0"
+   ],
+   "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": [
+    "xpass",
+    "[XPASS(strict)] GAP-2 (partial): when no SUCCEEDED step declares a resource, prefer falls back to the first DECLARED resource - the SKIPPED step's"
+   ],
+   "test_partially_skipped_plan_prefers_only_executed_resources": [
+    "pass",
+    ""
+   ],
+   "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": [
+    "xfail",
+    ""
+   ],
+   "test_case03_optional_skip_does_not_block_completion": [
+    "xfail",
+    ""
+   ],
+   "test_case05_failure_then_replan_never_yields_success": [
+    "xfail",
+    ""
+   ],
+   "test_case06_http_500_with_valid_body_is_not_success": [
+    "xpass",
+    "[XPASS(strict)] CASE-6: http.get's shape-only schema_keys default accepts an HTTP 500 with a well-formed body, so the step SUCCEEDS, the task COMPLETES and 'ach"
+   ],
+   "test_case07_unverifiable_outcome_is_not_success_or_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_case08_interruption_before_required_step_is_not_a_failure": [
+    "pass",
+    ""
+   ],
+   "test_case09_crash_during_mutation_is_in_doubt_never_replayed": [
+    "xpass",
+    "[XPASS(strict)] CASE-9: a process that dies mid-mutation leaves no in-doubt record; after the scheduler lease expires the resume REPLAYS the non-idempotent muta"
+   ],
+   "test_case10_later_failure_supersedes_earlier_success": [
+    "xfail",
+    ""
+   ],
+   "test_case11_poisoned_legacy_success_is_not_reused_for_planning": [
+    "xfail",
+    ""
+   ],
+   "test_case12_later_success_updates_evidence_without_erasing_failures": [
+    "xfail",
+    ""
+   ],
+   "test_case13_completion_does_not_depend_on_memory": [
+    "xfail",
+    ""
+   ],
+   "test_case13_verified_success_completes_with_memory_disabled": [
+    "pass",
+    ""
+   ],
+   "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": [
+    "xpass",
+    "[XPASS(strict)] CASE-14: catch-up learning after a restart re-derives a 'completed' episode, prefer guidance and 'achievable' beliefs from a terminal all-skippe"
+   ],
+   "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": [
+    "xpass",
+    "[XPASS(strict)] CASE-15: in the goal loop an execution failure is replanned into a skip, the all-skipped task completes, and the goal reaches COMPLETED at 1.0 w"
+   ],
+   "test_execution_failure_does_not_become_a_permission_belief": [
+    "xfail",
+    ""
+   ],
+   "test_policy_denial_does_produce_a_permission_belief": [
+    "pass",
+    ""
+   ]
+  },
+  "pr29-865a55c": {
+   "test_verified_success_is_recorded_as_success": [
+    "pass",
+    ""
+   ],
+   "test_denied_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_failed_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_verification_failure_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_unknown_verification_policy_fails_closed": [
+    "pass",
+    ""
+   ],
+   "test_unconfirmed_mutation_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_resolver_fails_closed_for_a_mutation_with_no_policy": [
+    "pass",
+    ""
+   ],
+   "test_registry_default_outranks_a_shape_only_plan_policy": [
+    "pass",
+    ""
+   ],
+   "test_absent_verification_survives_the_storage_round_trip": [
+    "xfail",
+    ""
+   ],
+   "test_mutation_without_verification_policy_is_refused_before_execution": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_task": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_a_completed_episode": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_prefer_guidance": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource"
+   ],
+   "test_skipped_work_does_not_yield_achievable_knowledge": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson"
+   ],
+   "test_skipped_work_is_not_retained_or_reused_after_restart": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context"
+   ],
+   "test_skipped_work_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_prefers_only_executed_resources": [
+    "pass",
+    ""
+   ],
+   "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": [
+    "xfail",
+    ""
+   ],
+   "test_case03_optional_skip_does_not_block_completion": [
+    "xfail",
+    ""
+   ],
+   "test_case05_failure_then_replan_never_yields_success": [
+    "xfail",
+    ""
+   ],
+   "test_case06_http_500_with_valid_body_is_not_success": [
+    "xfail",
+    ""
+   ],
+   "test_case07_unverifiable_outcome_is_not_success_or_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_case08_interruption_before_required_step_is_not_a_failure": [
+    "pass",
+    ""
+   ],
+   "test_case09_crash_during_mutation_is_in_doubt_never_replayed": [
+    "xfail",
+    ""
+   ],
+   "test_case10_later_failure_supersedes_earlier_success": [
+    "xfail",
+    ""
+   ],
+   "test_case11_poisoned_legacy_success_is_not_reused_for_planning": [
+    "xpass",
+    "[XPASS(strict)] CASE-11: a legacy 'completed' episode whose only step was skipped (the shape pre-fix engines wrote) still yields prefer guidance for the never-e"
+   ],
+   "test_case12_later_success_updates_evidence_without_erasing_failures": [
+    "xfail",
+    ""
+   ],
+   "test_case13_completion_does_not_depend_on_memory": [
+    "xfail",
+    ""
+   ],
+   "test_case13_verified_success_completes_with_memory_disabled": [
+    "pass",
+    ""
+   ],
+   "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": [
+    "xfail",
+    ""
+   ],
+   "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_execution_failure_does_not_become_a_permission_belief": [
+    "xfail",
+    ""
+   ],
+   "test_policy_denial_does_produce_a_permission_belief": [
+    "pass",
+    ""
+   ]
+  },
+  "r21-79d2a67": {
+   "test_verified_success_is_recorded_as_success": [
+    "pass",
+    ""
+   ],
+   "test_denied_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_failed_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_verification_failure_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_unknown_verification_policy_fails_closed": [
+    "pass",
+    ""
+   ],
+   "test_unconfirmed_mutation_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_resolver_fails_closed_for_a_mutation_with_no_policy": [
+    "pass",
+    ""
+   ],
+   "test_registry_default_outranks_a_shape_only_plan_policy": [
+    "pass",
+    ""
+   ],
+   "test_absent_verification_survives_the_storage_round_trip": [
+    "xfail",
+    ""
+   ],
+   "test_mutation_without_verification_policy_is_refused_before_execution": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_task": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_a_completed_episode": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_prefer_guidance": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields prefer guidance for a never-executed resource"
+   ],
+   "test_skipped_work_does_not_yield_achievable_knowledge": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: a skipped run yields 'achievable' beliefs and an 'achievable' lesson"
+   ],
+   "test_skipped_work_is_not_retained_or_reused_after_restart": [
+    "xpass",
+    "[XPASS(strict)] GAP-2: the false knowledge survives a restart and reaches the next planning context"
+   ],
+   "test_skipped_work_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_prefers_only_executed_resources": [
+    "pass",
+    ""
+   ],
+   "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": [
+    "xfail",
+    ""
+   ],
+   "test_case03_optional_skip_does_not_block_completion": [
+    "xfail",
+    ""
+   ],
+   "test_case05_failure_then_replan_never_yields_success": [
+    "xfail",
+    ""
+   ],
+   "test_case06_http_500_with_valid_body_is_not_success": [
+    "xfail",
+    ""
+   ],
+   "test_case07_unverifiable_outcome_is_not_success_or_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_case08_interruption_before_required_step_is_not_a_failure": [
+    "pass",
+    ""
+   ],
+   "test_case09_crash_during_mutation_is_in_doubt_never_replayed": [
+    "xfail",
+    ""
+   ],
+   "test_case10_later_failure_supersedes_earlier_success": [
+    "xfail",
+    ""
+   ],
+   "test_case11_poisoned_legacy_success_is_not_reused_for_planning": [
+    "xpass",
+    "[XPASS(strict)] CASE-11: a legacy 'completed' episode whose only step was skipped (the shape pre-fix engines wrote) still yields prefer guidance for the never-e"
+   ],
+   "test_case12_later_success_updates_evidence_without_erasing_failures": [
+    "xfail",
+    ""
+   ],
+   "test_case13_completion_does_not_depend_on_memory": [
+    "xfail",
+    ""
+   ],
+   "test_case13_verified_success_completes_with_memory_disabled": [
+    "pass",
+    ""
+   ],
+   "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": [
+    "xfail",
+    ""
+   ],
+   "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_execution_failure_does_not_become_a_permission_belief": [
+    "xfail",
+    ""
+   ],
+   "test_policy_denial_does_produce_a_permission_belief": [
+    "pass",
+    ""
+   ]
+  },
+  "pr27-563f7f4": {
+   "test_verified_success_is_recorded_as_success": [
+    "pass",
+    ""
+   ],
+   "test_denied_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_failed_work_never_becomes_success_or_knowledge": [
+    "pass",
+    ""
+   ],
+   "test_verification_failure_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_unknown_verification_policy_fails_closed": [
+    "pass",
+    ""
+   ],
+   "test_unconfirmed_mutation_never_becomes_success": [
+    "pass",
+    ""
+   ],
+   "test_resolver_fails_closed_for_a_mutation_with_no_policy": [
+    "pass",
+    ""
+   ],
+   "test_registry_default_outranks_a_shape_only_plan_policy": [
+    "pass",
+    ""
+   ],
+   "test_absent_verification_survives_the_storage_round_trip": [
+    "xfail",
+    ""
+   ],
+   "test_mutation_without_verification_policy_is_refused_before_execution": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_task": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_a_completed_episode": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_prefer_guidance": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_yield_achievable_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_is_not_retained_or_reused_after_restart": [
+    "xfail",
+    ""
+   ],
+   "test_skipped_work_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource": [
+    "xfail",
+    ""
+   ],
+   "test_partially_skipped_plan_prefers_only_executed_resources": [
+    "pass",
+    ""
+   ],
+   "test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable": [
+    "xfail",
+    ""
+   ],
+   "test_case03_optional_skip_does_not_block_completion": [
+    "xfail",
+    ""
+   ],
+   "test_case05_failure_then_replan_never_yields_success": [
+    "xfail",
+    ""
+   ],
+   "test_case06_http_500_with_valid_body_is_not_success": [
+    "xfail",
+    ""
+   ],
+   "test_case07_unverifiable_outcome_is_not_success_or_knowledge": [
+    "xfail",
+    ""
+   ],
+   "test_case08_interruption_before_required_step_is_not_a_failure": [
+    "pass",
+    ""
+   ],
+   "test_case09_crash_during_mutation_is_in_doubt_never_replayed": [
+    "xpass",
+    "[XPASS(strict)] CASE-9: a process that dies mid-mutation leaves no in-doubt record; after the scheduler lease expires the resume REPLAYS the non-idempotent muta"
+   ],
+   "test_case10_later_failure_supersedes_earlier_success": [
+    "xfail",
+    ""
+   ],
+   "test_case11_poisoned_legacy_success_is_not_reused_for_planning": [
+    "xfail",
+    ""
+   ],
+   "test_case12_later_success_updates_evidence_without_erasing_failures": [
+    "xfail",
+    ""
+   ],
+   "test_case13_completion_does_not_depend_on_memory": [
+    "xfail",
+    ""
+   ],
+   "test_case13_verified_success_completes_with_memory_disabled": [
+    "pass",
+    ""
+   ],
+   "test_case14_catch_up_learning_after_restart_does_not_restore_false_success": [
+    "xfail",
+    ""
+   ],
+   "test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal": [
+    "xfail",
+    ""
+   ],
+   "test_execution_failure_does_not_become_a_permission_belief": [
+    "xfail",
+    ""
+   ],
+   "test_policy_denial_does_produce_a_permission_belief": [
+    "pass",
+    ""
+   ]
+  }
+ }
+}

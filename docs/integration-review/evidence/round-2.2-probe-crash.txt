@@ -1,0 +1,18 @@
+F. seeded poisoned legacy episode (pre-fix shape: completed, all steps skipped, no verification keys)
+   record_episode -> Episode(episode_id='ep_legacy_poison', goal='read README.md', outcome='completed', task_id=None, goal_id=None, plan_summary=[{'index': 0, 'intent': 'read', 'capability': 'filesystem.read', 'action': 'read', 'status': 'skipped', 'params': {'path': 'README.md'}}], actions=[{'capability': 'filesystem.read', 'action': 'read', 'status': 'skipped', 'attempts': 0}], resources=[{'capability': 'filesystem.read', 'action': 'read', 'resource': 'README.md', 'status': 'skipped'}], verification={}, failures=[], authorization={}, recovery={}, tags=['filesystem.read', 'completed'], importance=0.5, reflection_id=None, lifecycle='recorded', created_at='2026-12-04T05:25:58.916533+00:00', updated_at='2026-12-04T05:25:58.916544+00:00')
+   guidance: [('prefer', 'README.md', None)]
+   guidance (inspect): [('prefer', 'README.md', None)]
+G. real process crash mid-mutation, then restart + resume
+   child returncode: 7 | stdout:  | stderr tail: 
+   log lines after crash: 1
+   durable before resume: task= created steps= [('pending', 0)]
+   after resume: task= completed steps= [('succeeded', 1)] | capability calls: 1 | log lines: 2
+   episode: completed {'passed': [0], 'failed': [], 'policies': {'0': 'schema_keys'}, 'unverifiable': []}
+   guidance: [('prefer', None, None)]
+   beliefs: [(0.9, "Goal 'append a line' is achievable with the current capability set."), (0.675, 'test.crash_append/append on None is achievable')]
+H. interruption (BaseException) during step 0, required step 1 never dispatched
+   run_task raised: KeyboardInterrupt simulated interruption before the required step
+   durable after interruption: task= created steps= [('pending', 0, None), ('pending', 0, None)]
+   after resume: task= completed steps= [('succeeded', 1), ('succeeded', 1)]
+   episode: completed {'passed': [0, 1], 'failed': [], 'policies': {'0': 'schema_keys', '1': 'schema_keys'}, 'unverifiable': []}
+   guidance: [('prefer', 'notes.txt', None)]

@@ -1,0 +1,59 @@
+# tests/test_false_success_invariant.py on main@77dad38 (this branch, production code identical to 8e490ef)
+# command: .venv/bin/python -m pytest tests/test_false_success_invariant.py -q -p no:cacheprovider -o addopts= -rxX
+........xxxxxxxxxx.xxxxx.xxxxx.xxx.                                      [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_false_success_invariant.py::test_absent_verification_survives_the_storage_round_trip
+XFAIL tests/test_false_success_invariant.py::test_mutation_without_verification_policy_is_refused_before_execution
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_task
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_a_completed_episode
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_prefer_guidance
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_achievable_knowledge
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_is_not_retained_or_reused_after_restart
+XFAIL tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_goal
+XFAIL tests/test_false_success_invariant.py::test_partially_skipped_plan_does_not_complete_the_goal
+XFAIL tests/test_false_success_invariant.py::test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource
+XFAIL tests/test_false_success_invariant.py::test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable
+XFAIL tests/test_false_success_invariant.py::test_case03_optional_skip_does_not_block_completion
+XFAIL tests/test_false_success_invariant.py::test_case05_failure_then_replan_never_yields_success
+XFAIL tests/test_false_success_invariant.py::test_case06_http_500_with_valid_body_is_not_success
+XFAIL tests/test_false_success_invariant.py::test_case07_unverifiable_outcome_is_not_success_or_knowledge
+XFAIL tests/test_false_success_invariant.py::test_case09_crash_during_mutation_is_in_doubt_never_replayed
+XFAIL tests/test_false_success_invariant.py::test_case10_later_failure_supersedes_earlier_success
+XFAIL tests/test_false_success_invariant.py::test_case11_poisoned_legacy_success_is_not_reused_for_planning
+XFAIL tests/test_false_success_invariant.py::test_case12_later_success_updates_evidence_without_erasing_failures
+XFAIL tests/test_false_success_invariant.py::test_case13_completion_does_not_depend_on_memory
+XFAIL tests/test_false_success_invariant.py::test_case14_catch_up_learning_after_restart_does_not_restore_false_success
+XFAIL tests/test_false_success_invariant.py::test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal
+XFAIL tests/test_false_success_invariant.py::test_execution_failure_does_not_become_a_permission_belief
+12 passed, 23 xfailed in 4.62s
+
+# the same file with --runxfail: first failing assertion of every strict-xfail test
+# command: .venv/bin/python -m pytest tests/test_false_success_invariant.py -q -p no:cacheprovider -o addopts= --runxfail
+E       AssertionError: assert False is True
+E       AssertionError: prefer guidance for never-executed resource 'README.md': [MemoryGuidance(guidance_id='guide_6283a45d5c49', category='prefer', capability='filesystem.read', action='re
+E       assert not [MemoryGuidance(guidance_id='guide_6283a45d5c49', category='prefer', capability='filesystem.read', action='read', reso...omparable goals.', episode_id='ep_f5f8349aa716', r
+E       AssertionError: prefer guidance for never-executed resource 'README.md': [MemoryGuidance(guidance_id='guide_3b6793fd1bd8', category='prefer', capability='filesystem.read', action='re
+E       assert not [MemoryGuidance(guidance_id='guide_3b6793fd1bd8', category='prefer', capability='filesystem.read', action='read', reso...omparable goals.', episode_id='ep_2585f43a1d36', r
+FAILED tests/test_false_success_invariant.py::test_absent_verification_survives_the_storage_round_trip
+FAILED tests/test_false_success_invariant.py::test_mutation_without_verification_policy_is_refused_before_execution
+FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_task
+FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_a_completed_episode
+FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_prefer_guidance
+FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_yield_achievable_knowledge
+FAILED tests/test_false_success_invariant.py::test_skipped_work_is_not_retained_or_reused_after_restart
+FAILED tests/test_false_success_invariant.py::test_skipped_work_does_not_complete_the_goal
+FAILED tests/test_false_success_invariant.py::test_partially_skipped_plan_does_not_complete_the_goal
+FAILED tests/test_false_success_invariant.py::test_partial_skip_prefers_nothing_when_only_the_skipped_step_declares_a_resource
+FAILED tests/test_false_success_invariant.py::test_read_only_step_without_its_own_policy_is_recorded_as_unverifiable
+FAILED tests/test_false_success_invariant.py::test_case03_optional_skip_does_not_block_completion
+FAILED tests/test_false_success_invariant.py::test_case05_failure_then_replan_never_yields_success
+FAILED tests/test_false_success_invariant.py::test_case06_http_500_with_valid_body_is_not_success
+FAILED tests/test_false_success_invariant.py::test_case07_unverifiable_outcome_is_not_success_or_knowledge
+FAILED tests/test_false_success_invariant.py::test_case09_crash_during_mutation_is_in_doubt_never_replayed
+FAILED tests/test_false_success_invariant.py::test_case10_later_failure_supersedes_earlier_success
+FAILED tests/test_false_success_invariant.py::test_case11_poisoned_legacy_success_is_not_reused_for_planning
+FAILED tests/test_false_success_invariant.py::test_case12_later_success_updates_evidence_without_erasing_failures
+FAILED tests/test_false_success_invariant.py::test_case13_completion_does_not_depend_on_memory
+FAILED tests/test_false_success_invariant.py::test_case14_catch_up_learning_after_restart_does_not_restore_false_success
+FAILED tests/test_false_success_invariant.py::test_case15_goal_loop_failure_then_skip_does_not_complete_the_goal
+FAILED tests/test_false_success_invariant.py::test_execution_failure_does_not_become_a_permission_belief

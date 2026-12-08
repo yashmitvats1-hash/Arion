@@ -1,0 +1,350 @@
+# Completion and knowledge-promotion call paths on main@77dad38 (Agent 19, Round 2.2)
+# Line numbers refer to arion/ at 77dad38; production code is identical to 8e490ef.
+# Generated with grep/sed on the working tree; no file was modified.
+
+## A. Every site that ASSIGNS TaskStatus.COMPLETED
+arion/orchestration/engine.py:3003:                task.status = TaskStatus.COMPLETED
+arion/orchestration/engine.py:3653:        task.status = TaskStatus.COMPLETED
+
+## B. Every site that READS TaskStatus.COMPLETED (terminal checks, counters, catch-up learning, store queries)
+arion/memory/lifecycle.py:40:    if mid_execution and task.status == TaskStatus.COMPLETED:
+arion/memory/lifecycle.py:42:    if task.status == TaskStatus.COMPLETED:
+arion/cognition/goals.py:796:            "completed": sum(1 for t in tasks if t.status == TaskStatus.COMPLETED),
+arion/cognition/goals.py:798:            "pending": sum(1 for t in tasks if t.status not in (TaskStatus.COMPLETED, TaskStatus.FAILED)),
+arion/cognition/goals.py:816:                if t.status not in (TaskStatus.COMPLETED, TaskStatus.FAILED):
+arion/cognition/goals.py:821:                TaskStatus.COMPLETED, TaskStatus.FAILED):
+arion/cognition/progress.py:163:            if st == TaskStatus.COMPLETED.value:
+arion/cognition/progress.py:232:            if (st not in (TaskStatus.COMPLETED.value, TaskStatus.FAILED.value)
+arion/cognition/progress.py:349:                if task.status not in (TaskStatus.COMPLETED, TaskStatus.FAILED)
+arion/orchestration/engine.py:876:                TaskStatus.COMPLETED, TaskStatus.FAILED,
+arion/orchestration/engine.py:2882:        if (task.status not in (TaskStatus.COMPLETED, TaskStatus.FAILED)
+arion/orchestration/engine.py:3075:                        TaskStatus.COMPLETED, TaskStatus.FAILED,
+arion/orchestration/engine.py:3116:        if task.status in (TaskStatus.COMPLETED, TaskStatus.FAILED):
+arion/orchestration/engine.py:3780:                                TaskStatus.COMPLETED, TaskStatus.FAILED):
+arion/orchestration/engine.py:3849:                        TaskStatus.COMPLETED, TaskStatus.FAILED):
+arion/orchestration/engine.py:5470:                    if t.status in (TaskStatus.COMPLETED, TaskStatus.FAILED)]
+arion/state/store.py:1400:                     TaskStatus.COMPLETED.value, TaskStatus.FAILED.value),
+arion/state/store.py:1586:                     TaskStatus.COMPLETED.value, TaskStatus.FAILED.value),
+arion/state/store.py:1894:             TaskStatus.COMPLETED.value, TaskStatus.FAILED.value),
+arion/state/store.py:2046:                 now, TaskStatus.COMPLETED.value, TaskStatus.FAILED.value),
+
+## C. Goal completion: DeterministicProgressEvaluator rule 8 and its inputs (arion/cognition/progress.py)
+--- 263-275 (handled = succeeded | skipped; progress counts only succeeded) ---
+
+        latest_succeeded: set[int] = set()
+        latest_skipped: set[int] = set()
+        for task in authoritative_tasks:
+            for step in getattr(task, "steps", []):
+                if step.status == StepStatus.SUCCEEDED:
+                    latest_succeeded.add(step.index)
+                elif step.status == StepStatus.SKIPPED:
+                    latest_skipped.add(step.index)
+        handled_indices = latest_succeeded | latest_skipped
+        evidence["latest_succeeded_steps"] = len(latest_succeeded)
+        evidence["latest_skipped_steps"] = len(latest_skipped)
+        evidence["latest_handled_steps"] = len(handled_indices)
+--- 386-398 (rule 8) ---
+        # Rule 8: every distinct expected step of the LATEST version is handled
+        # by its authoritative task set, with no unresolved latest failure.
+        complete_indices = (
+            plan_steps > 0
+            and len(expected_indices) == plan_steps
+            and expected_indices.issubset(handled_indices)
+        )
+        if complete_indices and not latest_failed:
+            return ProgressResult(
+                goal_id=goal.id, progress=1.0, status=GoalStatus.COMPLETED.value,
+                blockers=[], next_action="complete",
+                evidence={**evidence, "reason": "all_work_complete"},
+            )
+
+## D. Strategy-outcome rows: writers and readers
+arion/cognition/goals.py:325:                    self._record_strategy_outcome(
+arion/cognition/goals.py:333:                        self._record_strategy_outcome(
+arion/cognition/goals.py:675:        # repair_strategy_outcomes (the plan lineage is already durable).
+arion/cognition/goals.py:677:            self._record_strategy_outcome(
+arion/cognition/goals.py:903:        outcome_history = self.strategy_outcomes(limit=50)
+arion/cognition/goals.py:1027:    def _record_strategy_outcome(self, goal_id: str, plan_version: int,
+arion/cognition/goals.py:1061:    def strategy_outcomes(self, goal_id: str | None = None,
+arion/cognition/goals.py:1067:        return self.cognitive_store.list_strategy_outcomes(goal_id=goal_id,
+arion/cognition/goals.py:1070:    def repair_strategy_outcomes(self) -> int:
+arion/cognition/goals.py:1098:                    if self._record_strategy_outcome(
+arion/cognition/goals.py:1103:                    if self._record_strategy_outcome(
+arion/cognition/goals.py:1108:                    if self._record_strategy_outcome(
+arion/interfaces/cli.py:1202:        outcomes = gm.strategy_outcomes(args.goal_id, limit=1000)
+arion/interfaces/cli.py:1206:        summary["strategy_outcomes"] = outcome_counts
+arion/interfaces/cli.py:1460:        rows = store.list_strategy_outcomes(goal_id=args.goal, limit=args.limit)
+arion/orchestration/engine.py:4002:                        outcome_history = self.goal_manager.strategy_outcomes(limit=50)
+arion/orchestration/engine.py:5253:            # strategy_outcomes, bounded) feeds the post-rule preference
+arion/orchestration/engine.py:5267:                            outcome_history = self.goal_manager.strategy_outcomes(limit=50)
+--- goals.py 314-336: a COMPLETED goal transition writes outcome='succeeded' (two paths) ---
+            # strategy outcome correctly records the version that was authoritative
+            # at transition time, not any newer version committed in the interim.
+            if to_state in (GoalStatus.COMPLETED.value, GoalStatus.FAILED.value):
+                if validated_plan_version is not None:
+                    # ADR-056 path: use the authoritative plan version from the
+                    # atomic commit.  Read strategy from cognitive store for the
+                    # outcome record (informational, best-effort, idempotent).
+                    latest = self.latest_plan(goal_id)
+                    strategy = (latest.get("strategy", "") if latest else "") or ""
+                    outcome_str = ("succeeded" if to_state == GoalStatus.COMPLETED.value
+                                   else "failed")
+                    self._record_strategy_outcome(
+                        goal_id, validated_plan_version, strategy, outcome_str, reason)
+                else:
+                    # Original path: re-read latest_plan post-commit.
+                    latest = self.latest_plan(goal_id)
+                    if latest is not None:
+                        outcome_str = ("succeeded" if to_state == GoalStatus.COMPLETED.value
+                                       else "failed")
+                        self._record_strategy_outcome(
+                            goal_id, latest["plan_version"],
+                            latest.get("strategy", ""), outcome_str, reason)
+            return goal
+--- goals.py 1070-1082: repair_strategy_outcomes backfills 'succeeded' for the latest plan of any COMPLETED goal ---
+    def repair_strategy_outcomes(self) -> int:
+        """Backfill MISSING strategy-outcome rows from AUTHORITATIVE state.
+
+        Sources of truth: goals.status (terminal) + goal_plans (version
+        order). For every plan version with a HIGHER version number the row
+        is `superseded` (reason = the higher version's reason); the LATEST
+        version of a COMPLETED goal is `succeeded`; of a FAILED goal is
+        `failed`. Active/paused/blocked/cancelled latest versions and goals
+        without plans get NO row. Existing rows are NEVER overwritten.
+        Idempotent; deterministic; informational only.
+        """
+        if self.cognitive_store is None:
+            return 0
+
+## E. Episode outcome: derivation and its only two consumers
+arion/memory/guidance.py:243:    if episode.outcome == "completed":
+arion/memory/lifecycle.py:43:        return "completed"
+arion/memory/lifecycle.py:48:    return {"completed": 0.5, "recovered": 0.6, "denied": 0.65, "failed": 0.7}.get(outcome, 0.5)
+arion/memory/models.py:23:EPISODE_OUTCOMES = ("completed", "failed", "denied", "recovered")
+arion/memory/reflector.py:67:        if episode.outcome == "completed":
+arion/cognition/goals.py:796:            "completed": sum(1 for t in tasks if t.status == TaskStatus.COMPLETED),
+arion/cognition/progress.py:151:            "completed": 0, "failed": 0, "skipped": 0, "pending": 0,
+arion/cognition/progress.py:164:                evidence["completed"] += 1
+arion/interfaces/cli.py:459:            "completed": counts["completed"],
+arion/orchestration/scheduler.py:50:    COMPLETED = "completed"
+arion/state/scheduler_work.py:49:    COMPLETED = "completed"    # worker finished successfully
+--- memory/lifecycle.py 26-45 ---
+def episode_outcome_for(task: Task, events: list[AuditEvent] | None = None) -> str:
+    """completed | failed | denied | recovered
+
+    'recovered' requires a genuine mid-execution resume: a task.resumed event
+    whose checkpoint had begun executing steps (mid_execution=True). A
+    plan-only checkpoint (the normal start-of-run boundary) is NOT an
+    interruption - resuming from it is a plain completed run, so successful
+    tasks still yield 'completed' episodes (and prefer guidance).
+    """
+    denials = [e for e in (events or []) if e.kind in ("permission.denied", "approval.denied")]
+    if denials and task.status == TaskStatus.FAILED:
+        return "denied"
+    resumed = [e for e in (events or []) if e.kind == "task.resumed"]
+    mid_execution = any(bool(e.detail.get("mid_execution")) for e in resumed)
+    if mid_execution and task.status == TaskStatus.COMPLETED:
+        return "recovered"
+    if task.status == TaskStatus.COMPLETED:
+        return "completed"
+    return "failed"
+
+--- memory/reflector.py 67-71 ---
+        if episode.outcome == "completed":
+            why = "All planned steps succeeded and passed verification."
+            lesson = f"Goal {goal!r} is achievable with the current capability set."
+            recommendation = "Reuse a similar plan for comparable goals."
+            confidence = "high" if not failed else "medium"
+--- memory/guidance.py 243-256 ---
+    if episode.outcome == "completed":
+        # prefer the first SUCCEEDED step's resource (skip 'list .' noise)
+        entry = _first_successful_resource(episode)
+        resource = entry.get("resource") if entry else _first_resource(episode)
+        cap = entry.get("capability") if entry else cap
+        act = entry.get("action") if entry else act
+        informational = _informational_for_redacted_resource(
+            episode, entry, cap, act, "prior success on redacted resource", base
+        )
+        if informational is not None:
+            return informational
+        return MemoryGuidance(
+            guidance_id=new_id("guide"),
+            category="prefer",
+
+## F. Episode verification buckets: written in lifecycle.py, read by NO production code
+(no matches above = no production reader)
+
+## G. Belief derivation: every 'avoid' becomes a permission belief, every 'prefer' an achievability belief
+                statement = f"{g.capability}/{g.action} on {g.resource!r} is not permitted by current policy"
+                beliefs.append(Belief(
+                    belief_id=new_id("belief"), category="semantic", statement=statement,
+                    confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
+                ))
+            elif g.category == "prefer":
+                statement = f"{g.capability}/{g.action} on {g.resource!r} is achievable"
+                beliefs.append(Belief(
+                    belief_id=new_id("belief"), category="semantic", statement=statement,
+                    confidence=conf, importance=g.importance, provenance=prov, source="deterministic",
+                ))
+        # procedural beliefs from reflections (bounded statements)
+        for ref in reflections:
+
+## H. Engine entry points that reach the two task-completion sites
+1682:    def execute_goal(self, description: str, source: str = "cli") -> Task:
+1691:    def run_goal(self, goal_id: str, max_replans: int = 5) -> Goal:
+1709:    def _run_goal_owned(
+2812:    def run_task(self, task_id: str) -> Task:
+2827:    def _run_task_owned(self, task_id: str, goal_run_claim=None) -> Task:
+3122:    def run_tasks(self, task_ids: list[str]) -> dict[str, Task]:
+3162:    def _run_tasks_owned(
+3638:    def _complete_task_shared(
+3662:    def run_goals(self, goal_ids: list[str], max_replans: int = 5) -> dict[str, Goal]:
+3690:    def _run_goals_owned(
+4106:    def _step_deps_terminal(self, task: Task, step: PlanStep) -> bool:
+5294:    def _record_memory(self, task: Task) -> None:
+5453:    def learn_from_terminal_tasks(self, limit: int = 200) -> int:
+5502:    def _derive_beliefs(self, episode, reflection) -> None:
+--- engine.py 2994-3010 (_run_task_owned: 'every step handled -> terminal COMPLETED') ---
+            pending = [i for i, st in enumerate(task.steps) if st.status == StepStatus.PENDING]
+            if not pending:
+                if self._observe_goal_pause(task):
+                    return self.storage.load_task(task.id) or task
+                if not self._goal_run_allows_task(
+                        task, goal_run_claim, "task completion"):
+                    return self.storage.load_task(task.id) or task
+                # every step handled -> terminal COMPLETED (existing semantics)
+                skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
+                task.status = TaskStatus.COMPLETED
+                task.completed_at = utcnow()
+                self.storage.save_task(task)
+                self._checkpoint(task, reason="task completed")
+                self._emit("task.completed", task_id=task.id,
+                           detail={"steps": len(task.steps), "skipped_steps": skipped})
+                self._record_memory(task)
+                self._cancel_waiters_for_task(task)
+--- engine.py 3638-3660 (_complete_task_shared, used by run_tasks) ---
+    def _complete_task_shared(
+        self, task: Task, goal_run_claim=None
+    ) -> None:
+        """Terminal COMPLETED handling shared by the multi-task driver."""
+        if not self._goal_run_allows_task(
+                task, goal_run_claim, "shared task completion"):
+            return
+        if self._fail_task_for_terminal_goal(
+                task, phase="shared completion"):
+            return
+        if self._observe_goal_pause(task):
+            return
+        if self._fence_task_on_open_recovery(task):
+            return
+        skipped = sum(1 for st in task.steps if st.status == StepStatus.SKIPPED)
+        task.status = TaskStatus.COMPLETED
+        task.completed_at = utcnow()
+        self.storage.save_task(task)
+        self._checkpoint(task, reason="task completed")
+        self._emit("task.completed", task_id=task.id,
+                   detail={"steps": len(task.steps), "skipped_steps": skipped})
+        self._record_memory(task)
+        self._cancel_waiters_for_task(task)
+--- engine.py 4106-4116 (a SKIPPED prerequisite satisfies dependencies) ---
+    def _step_deps_terminal(self, task: Task, step: PlanStep) -> bool:
+        """ADR-024 readiness: a step may be dispatched only when every
+        prerequisite is terminal-success or explicitly SKIPPED (existing
+        semantics). Dependencies are authoritative - the scheduler never
+        bypasses them."""
+        for ref in (step.depends_on or []):
+            if 0 <= ref < len(task.steps):
+                st = task.steps[ref].status
+                if st not in (StepStatus.SUCCEEDED, StepStatus.SKIPPED):
+                    return False
+        return True
+--- engine.py 4845-4852 (step.status = RUNNING is in-memory; the durable row stays PENDING until terminal) ---
+            if not self._goal_run_allows_task(
+                    task, goal_run_claim, "capability invocation"):
+                return
+            step.attempts += 1
+            step.status = StepStatus.RUNNING
+            if mutating:
+                self._emit("mutation.attempted", task_id=task.id, step_id=_step_id(step), detail={
+                    "capability": getattr(capability, "name", step.capability),
+
+## I. Callers of the two recovery/learning entry points (whole repository)
+./arion/cognition/goals.py:675:        # repair_strategy_outcomes (the plan lineage is already durable).
+./scripts/demo_adr013_learning_loop.py:334:    engine.learn_from_terminal_tasks()
+./scripts/demo_adr015_strategy_learning.py:396:    written = gm3.repair_strategy_outcomes()
+./scripts/demo_adr015_strategy_learning.py:403:    check(gm3.repair_strategy_outcomes() == 0,
+./scripts/demo_adr015_strategy_learning.py:414:    check(gm3.repair_strategy_outcomes() == 0
+./scripts/demo_adr015_strategy_learning.py:442:    check(gm.repair_strategy_outcomes() == 0
+./scripts/demo_adr015_strategy_learning.py:533:    gm.repair_strategy_outcomes()                  # runs over the forged state
+./scripts/demo_adr016_plan_management.py:398:    written = gm4.repair_strategy_outcomes()
+./scripts/demo_adr016_plan_management.py:404:    check(gm4.repair_strategy_outcomes() == 0
+./scripts/demo_adr016_plan_management.py:437:    check(gm2.repair_strategy_outcomes() == 0,
+./scripts/demo_adr016_plan_management.py:446:    check(gm2.repair_strategy_outcomes() == 1,
+./tests/test_belief_invariant.py:533:    """learn_from_terminal_tasks re-derives beliefs for terminal tasks; the
+./tests/test_belief_invariant.py:545:        first = engine.learn_from_terminal_tasks(limit=10)
+./tests/test_belief_invariant.py:546:        second = engine.learn_from_terminal_tasks(limit=10)
+./tests/test_learning_lifecycle.py:9:- learn_from_terminal_tasks is idempotent across repeated runs;
+./tests/test_learning_lifecycle.py:109:    recovered by learn_from_terminal_tasks after restart - exactly once."""
+./tests/test_learning_lifecycle.py:121:    n = engine_b.learn_from_terminal_tasks()
+./tests/test_learning_lifecycle.py:126:    assert engine_b.learn_from_terminal_tasks() == 0
+./tests/test_learning_lifecycle.py:149:    assert engine.learn_from_terminal_tasks() == 0
+./tests/test_learning_lifecycle.py:245:    """learn_from_terminal_tasks emits one bounded memory.learning.catchup
+./tests/test_learning_lifecycle.py:252:    assert engine_b.learn_from_terminal_tasks() == 1
+./tests/test_learning_restart.py:87:        n = engine.learn_from_terminal_tasks()
+./tests/test_learning_restart.py:90:        n = engine.learn_from_terminal_tasks()
+./tests/test_model_reflection_wiring.py:362:    learned = engine2.learn_from_terminal_tasks(limit=100)
+./tests/test_plan_hardening.py:268:    written = gm2.repair_strategy_outcomes()
+./tests/test_plan_hardening.py:275:    assert gm2.repair_strategy_outcomes() == 0    # idempotent
+./tests/test_plan_hardening.py:292:    assert gm2.repair_strategy_outcomes() == 0   # nothing missing
+./tests/test_plan_hardening.py:343:    assert gm.repair_strategy_outcomes() == 0    # nothing to resurrect
+./tests/test_plan_hardening.py:353:    assert gm.repair_strategy_outcomes() == 1
+./tests/test_plan_invariant.py:27:  healed by ``repair_strategy_outcomes`` without corrupting lineage;
+./tests/test_plan_invariant.py:436:    repair_strategy_outcomes reconstructs the missing outcome and is
+./tests/test_plan_invariant.py:455:    written = gm.repair_strategy_outcomes()
+./tests/test_plan_invariant.py:462:    assert gm.repair_strategy_outcomes() == 0  # idempotent
+./tests/test_reflection_invariant.py:20:- repeated _record_memory / learn_from_terminal_tasks stay idempotent.
+./tests/test_reflection_invariant.py:121:    assert engine.learn_from_terminal_tasks() == 0
+./tests/test_reflection_invariant.py:122:    assert engine.learn_from_terminal_tasks() == 0
+./tests/test_reflection_invariant.py:183:    recorded = engine.learn_from_terminal_tasks()
+./tests/test_strategy_outcome_crossprocess.py:103:        written = gm.repair_strategy_outcomes()
+./tests/test_strategy_outcome_final.py:261:    assert gm2.repair_strategy_outcomes() == 0     # pruned v1 NOT resurrected
+./tests/test_strategy_outcome_final.py:291:    assert gm2.repair_strategy_outcomes() == 1     # v2 reconstructed
+./tests/test_strategy_outcome_final.py:326:    written = gm2.repair_strategy_outcomes()
+./tests/test_strategy_outcome_final.py:360:    assert gm2.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcome_final.py:639:    assert gm2.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcome_final.py:644:    assert gm2.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_final.py:700:    written = gm2.repair_strategy_outcomes()
+./tests/test_strategy_outcome_final.py:745:    gm2.repair_strategy_outcomes()
+./tests/test_strategy_outcome_final.py:774:    assert gm2.repair_strategy_outcomes() == 0     # nothing missing
+./tests/test_strategy_outcome_final.py:933:    assert gm.repair_strategy_outcomes() == 2
+./tests/test_strategy_outcome_final.py:949:    assert gm.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_final.py:993:    assert gm.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcome_final.py:994:    assert gm.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_observability.py:195:    written = gm2.repair_strategy_outcomes()
+./tests/test_strategy_outcome_observability.py:200:    assert gm2.repair_strategy_outcomes() == 0      # idempotent: no events
+./tests/test_strategy_outcome_observability.py:404:    gm.repair_strategy_outcomes()                 # repair ignores telemetry
+./tests/test_strategy_outcome_restart.py:253:    written = gm.repair_strategy_outcomes()
+./tests/test_strategy_outcome_restart.py:275:    assert gm.repair_strategy_outcomes() == 2
+./tests/test_strategy_outcome_restart.py:276:    assert gm.repair_strategy_outcomes() == 0          # idempotent
+./tests/test_strategy_outcome_restart.py:295:    written = gm.repair_strategy_outcomes()
+./tests/test_strategy_outcome_restart.py:303:    assert gm.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_restart.py:317:    assert gm.repair_strategy_outcomes() == 1  # only the valid strategy row
+./tests/test_strategy_outcome_restart.py:333:    assert gm.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_restart.py:344:    assert gm.repair_strategy_outcomes() == 2
+./tests/test_strategy_outcome_restart.py:360:    assert gm.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcome_restart.py:369:    assert gm2.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcome_restart.py:390:    assert gm.repair_strategy_outcomes() == 1      # only v2 backfilled
+./tests/test_strategy_outcome_restart.py:476:    assert gm2.repair_strategy_outcomes() == 0   # nothing resurrected
+./tests/test_strategy_outcome_restart.py:508:    assert gm2.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcome_restart.py:556:    gm.repair_strategy_outcomes()          # repair runs over forged state
+./tests/test_strategy_outcome_restart.py:613:    gm.repair_strategy_outcomes()
+./tests/test_strategy_outcomes.py:18:- repair_strategy_outcomes() backfills MISSING rows ONLY from authoritative
+./tests/test_strategy_outcomes.py:396:    written = gm2.repair_strategy_outcomes()
+./tests/test_strategy_outcomes.py:437:    assert gm2.repair_strategy_outcomes() == 0      # nothing missing
+./tests/test_strategy_outcomes.py:447:    assert gm2.repair_strategy_outcomes() == 1
+./tests/test_strategy_outcomes.py:450:    assert gm2.repair_strategy_outcomes() == 0      # idempotent
+./tests/test_strategy_outcomes.py:458:    assert gm.repair_strategy_outcomes() == 0
+./tests/test_strategy_outcomes.py:533:    gm.repair_strategy_outcomes()
+./tests/test_strategy_outcomes.py:573:    gm.repair_strategy_outcomes()
+./tests/test_false_success_invariant.py:1272:    no episode. ``learn_from_terminal_tasks`` (ADR-013 catch-up) runs on the
+./tests/test_false_success_invariant.py:1289:        engine.learn_from_terminal_tasks()

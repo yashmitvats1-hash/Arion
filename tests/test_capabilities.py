@@ -44,13 +44,34 @@ def test_escape_via_dotdot_blocked(sandbox):
 
 
 def test_escape_via_symlink_blocked(sandbox, tmp_path):
+    """A symlink pointing outside the sandbox must not be readable.
+
+    The ``sandbox`` fixture already creates ``escape.txt`` as a symlink to
+    ``tmp_path/outside.txt``. This test previously tried to create that same
+    path again, which raises ``FileExistsError``; the bare ``except OSError``
+    then reported it as "symlinks not supported on this platform" and the
+    test skipped on EVERY run - so the assertion below never executed.
+
+    Now: reuse the fixture's symlink when present, create one only when the
+    fixture could not, and skip ONLY when the platform genuinely refuses
+    symlink creation. Any other failure is an error, not a skip.
+    """
     outside = tmp_path / "outside.txt"
     outside.write_text("secret", encoding="utf-8")
     link = sandbox / "escape.txt"
-    try:
-        link.symlink_to(outside)
-    except OSError:
-        pytest.skip("symlinks not supported on this platform")
+
+    if not link.is_symlink():
+        if link.exists():
+            link.unlink()
+        try:
+            link.symlink_to(outside)
+        except OSError as exc:  # genuine platform limitation, and only that
+            pytest.skip(f"this platform cannot create symlinks: {exc}")
+
+    # Precondition: without a real escaping symlink the test asserts nothing.
+    assert link.is_symlink(), f"precondition failed: {link} is not a symlink"
+    assert link.resolve() == outside.resolve()
+
     cap = FilesystemReadCapability(sandbox)
     with pytest.raises(CapabilityError):
         cap.execute("read", {"path": "escape.txt"})

@@ -1,0 +1,35 @@
+Claim-hygiene guard run (Agent 19, Round 3 — 16 rules)
+======================================================
+
+date (UTC):   2026-12-04 (run during the Round 3 audit)
+tree:         /home/user/Arion @ 3b7fb57 + Round 3 working-tree changes
+interpreter:  Python 3.11.2 / pytest 9.2.0
+command:      .venv/bin/python -m pytest tests/test_consciousness_claim_hygiene.py -q -p no:cacheprovider
+note:         pyproject.toml sets addopts = "-q"; the counts below were confirmed
+              with --collect-only and the run's exit status.
+
+collected tests: 45
+  R1..R7  positive-sample tests          7
+  R1..R7  negative-sample tests          7
+  R8..R16 positive-sample tests          9
+  R8..R16 negative-sample tests          9
+  structural tests                      10
+  Round 3 semantics tests                3
+                                        ---
+                                        45
+
+run
+---
+tests/test_consciousness_claim_hygiene.py ..................................... [100%]
+
+exit status: 0
+
+scan summary (same detector, whole working tree)
+------------------------------------------------
+After the six `claim-hygiene: allow` markers added in Round 3 (all on rows whose
+"wording to avoid" cell quotes the prohibited sentence), the working-tree scan
+reports 0 violations in 196 prose files. Before the markers it reported 6, all in
+Agent 19's own research package, all in quotation or negation-list contexts.
+
+See r3-guard-run.txt for the verbatim console output and r3-ref-scan.json for
+the per-ref scan.
