@@ -1,0 +1,2983 @@
+{
+  "arion/__init__.py": {
+    "lines": 9,
+    "doc": "Arion - autonomous personal computing system.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/bootstrap.py": {
+    "lines": 236,
+    "doc": "Bootstrap: wiring of layers (composition root).",
+    "classes": [],
+    "functions": [
+      {
+        "name": "build_engine",
+        "line": 55,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/resource_identifiers.py": {
+    "lines": 111,
+    "doc": "Execution-independent resource presentation (ADR-037).",
+    "classes": [
+      {
+        "name": "ResourcePresentation",
+        "line": 56,
+        "methods_count": 1,
+        "public_methods": [
+          "metadata"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_one_line",
+        "line": 17,
+        "is_public": false
+      },
+      {
+        "name": "_bound",
+        "line": 21,
+        "is_public": false
+      },
+      {
+        "name": "_fingerprint",
+        "line": 29,
+        "is_public": false
+      },
+      {
+        "name": "_url_display",
+        "line": 34,
+        "is_public": false
+      },
+      {
+        "name": "present_resource",
+        "line": 72,
+        "is_public": true
+      },
+      {
+        "name": "present_resource_reason",
+        "line": 99,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/capabilities/__init__.py": {
+    "lines": 25,
+    "doc": "Capability layer public surface.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/capabilities/append.py": {
+    "lines": 126,
+    "doc": "The second write-like capability: filesystem.append (ADR-020).",
+    "classes": [
+      {
+        "name": "FilesystemAppendCapability",
+        "line": 30,
+        "methods_count": 4,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/capabilities/filesystem.py": {
+    "lines": 133,
+    "doc": "Constrained, read-only filesystem capability.",
+    "classes": [
+      {
+        "name": "FilesystemReadCapability",
+        "line": 24,
+        "methods_count": 5,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "is_within_sandbox",
+        "line": 126,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/capabilities/git.py": {
+    "lines": 188,
+    "doc": "Read-only git repository history inspection (ADR-017).",
+    "classes": [
+      {
+        "name": "GitLogCapability",
+        "line": 30,
+        "methods_count": 7,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/capabilities/http.py": {
+    "lines": 288,
+    "doc": "Read-only HTTP GET capability + URL resource boundary (ADR-018, Phase C).",
+    "classes": [
+      {
+        "name": "HttpResponse",
+        "line": 71,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "HttpTransport",
+        "line": 77,
+        "methods_count": 1,
+        "public_methods": [
+          "get"
+        ]
+      },
+      {
+        "name": "StdlibHttpTransport",
+        "line": 84,
+        "methods_count": 2,
+        "public_methods": [
+          "get"
+        ]
+      },
+      {
+        "name": "FakeTransport",
+        "line": 118,
+        "methods_count": 2,
+        "public_methods": [
+          "get"
+        ]
+      },
+      {
+        "name": "UrlBoundary",
+        "line": 162,
+        "methods_count": 2,
+        "public_methods": [
+          "allows"
+        ]
+      },
+      {
+        "name": "HttpGetCapability",
+        "line": 190,
+        "methods_count": 4,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_bounded_header_value",
+        "line": 40,
+        "is_public": false
+      },
+      {
+        "name": "_retained_response_headers",
+        "line": 49,
+        "is_public": false
+      },
+      {
+        "name": "_origin_of",
+        "line": 140,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/capabilities/observations.py": {
+    "lines": 81,
+    "doc": "Durable capability-observation contract (ADR-035).",
+    "classes": [
+      {
+        "name": "ObservationContractError",
+        "line": 22,
+        "methods_count": 0,
+        "public_methods": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "_validate_mapping_keys",
+        "line": 26,
+        "is_public": false
+      },
+      {
+        "name": "normalize_observation",
+        "line": 39,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/capabilities/registry.py": {
+    "lines": 471,
+    "doc": "Capability layer: capabilities, permissions and the registry.",
+    "classes": [
+      {
+        "name": "CapabilityError",
+        "line": 21,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "CapabilityDeclarationError",
+        "line": 25,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ResourceRole",
+        "line": 40,
+        "methods_count": 2,
+        "public_methods": [
+          "param",
+          "to_dict"
+        ]
+      },
+      {
+        "name": "ResourceDeclarationError",
+        "line": 61,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ActionSpec",
+        "line": 70,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "Capability",
+        "line": 217,
+        "methods_count": 1,
+        "public_methods": [
+          "execute"
+        ]
+      },
+      {
+        "name": "CapabilityRegistry",
+        "line": 330,
+        "methods_count": 7,
+        "public_methods": [
+          "register",
+          "get",
+          "has",
+          "list",
+          "action_spec",
+          "capabilities_summary"
+        ]
+      },
+      {
+        "name": "VerificationResolutionError",
+        "line": 401,
+        "methods_count": 0,
+        "public_methods": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "validate_capability_declaration",
+        "line": 229,
+        "is_public": true
+      },
+      {
+        "name": "is_mutating",
+        "line": 396,
+        "is_public": true
+      },
+      {
+        "name": "resolve_verification_policy",
+        "line": 405,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/capabilities/search.py": {
+    "lines": 95,
+    "doc": "M9-B.1: Structured filesystem search \u2014 bounded, read-only path/filename.",
+    "classes": [
+      {
+        "name": "FilesystemSearchCapability",
+        "line": 24,
+        "methods_count": 3,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/capabilities/write.py": {
+    "lines": 126,
+    "doc": "The single mutating filesystem capability (ADR-019).",
+    "classes": [
+      {
+        "name": "FilesystemWriteCapability",
+        "line": 30,
+        "methods_count": 4,
+        "public_methods": [
+          "execute"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/cognition/__init__.py": {
+    "lines": 53,
+    "doc": "Cognitive State / World Model v1 (ADR-014) + World/Goals spine (ADR-015).",
+    "classes": [],
+    "functions": []
+  },
+  "arion/cognition/deriver.py": {
+    "lines": 113,
+    "doc": "Deterministic belief derivation (ADR-014).",
+    "classes": [
+      {
+        "name": "BeliefDeriver",
+        "line": 31,
+        "methods_count": 1,
+        "public_methods": [
+          "derive"
+        ]
+      },
+      {
+        "name": "DeterministicBeliefDeriver",
+        "line": 50,
+        "methods_count": 1,
+        "public_methods": [
+          "derive"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_provenance_for",
+        "line": 37,
+        "is_public": false
+      },
+      {
+        "name": "_confidence",
+        "line": 45,
+        "is_public": false
+      },
+      {
+        "name": "_dedupe",
+        "line": 97,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/cognition/goals.py": {
+    "lines": 1124,
+    "doc": "Durable goal management and long-horizon execution (ADR-016).",
+    "classes": [
+      {
+        "name": "GoalPlanLineageError",
+        "line": 51,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "GoalManager",
+        "line": 62,
+        "methods_count": 37,
+        "public_methods": [
+          "create_goal",
+          "get_goal",
+          "list_goals",
+          "set_replan_reason",
+          "transition",
+          "pause",
+          "resume",
+          "cancel",
+          "fail_goal",
+          "complete_goal",
+          "set_blocked",
+          "clear_blocker",
+          "clear_blockers",
+          "recheck_blockers",
+          "next_plan_version",
+          "plan_history",
+          "latest_plan",
+          "record_plan_version",
+          "readopt_plan",
+          "task_history",
+          "progress",
+          "pending_task",
+          "evaluate",
+          "strategy_for",
+          "summarize",
+          "peek_evaluate",
+          "diff_plans",
+          "strategy_outcomes",
+          "repair_strategy_outcomes"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/cognition/models.py": {
+    "lines": 236,
+    "doc": "Cognitive State / World Model v1 - domain models (ADR-014).",
+    "classes": [
+      {
+        "name": "Belief",
+        "line": 44,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "Preference",
+        "line": 118,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "EnvironmentFact",
+        "line": 171,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "CognitiveSnapshot",
+        "line": 222,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_validate_provenance",
+        "line": 32,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/cognition/progress.py": {
+    "lines": 413,
+    "doc": "Deterministic progress evaluation (ADR-016).",
+    "classes": [
+      {
+        "name": "ProgressResult",
+        "line": 39,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "ProgressEvaluator",
+        "line": 60,
+        "methods_count": 1,
+        "public_methods": [
+          "evaluate"
+        ]
+      },
+      {
+        "name": "DeterministicProgressEvaluator",
+        "line": 80,
+        "methods_count": 2,
+        "public_methods": [
+          "evaluate"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "canonical_exact_task",
+        "line": 65,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/cognition/state.py": {
+    "lines": 172,
+    "doc": "Cognitive State facade (ADR-014).",
+    "classes": [
+      {
+        "name": "CognitiveState",
+        "line": 26,
+        "methods_count": 7,
+        "public_methods": [
+          "derive_and_store",
+          "persist_belief",
+          "refresh_from_memory",
+          "snapshot",
+          "retrieve"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/cognition/store.py": {
+    "lines": 1100,
+    "doc": "Cognitive State storage (ADR-014).",
+    "classes": [
+      {
+        "name": "GoalPlanClaimResult",
+        "line": 29,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "BeliefPersistResult",
+        "line": 46,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SQLiteCognitiveStore",
+        "line": 152,
+        "methods_count": 27,
+        "public_methods": [
+          "record_belief",
+          "supersede_belief",
+          "persist_belief",
+          "get_belief",
+          "list_beliefs",
+          "count_beliefs",
+          "record_preference",
+          "get_preference",
+          "list_preferences",
+          "record_environment_fact",
+          "get_environment_fact",
+          "list_environment_facts",
+          "record_goal_plan",
+          "claim_goal_plan",
+          "list_goal_plans",
+          "latest_goal_plan",
+          "record_strategy_outcome",
+          "get_strategy_outcome",
+          "list_strategy_outcomes",
+          "count_strategy_outcomes",
+          "prune_superseded_beliefs",
+          "prune_goal_plans",
+          "snapshot",
+          "close"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_threadsafe",
+        "line": 140,
+        "is_public": false
+      },
+      {
+        "name": "_strategy_outcome_from_row",
+        "line": 1072,
+        "is_public": false
+      },
+      {
+        "name": "_goal_plan_from_row",
+        "line": 1076,
+        "is_public": false
+      },
+      {
+        "name": "_belief_from_row",
+        "line": 1085,
+        "is_public": false
+      },
+      {
+        "name": "_pref_from_row",
+        "line": 1091,
+        "is_public": false
+      },
+      {
+        "name": "_fact_from_row",
+        "line": 1097,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/cognition/strategy.py": {
+    "lines": 401,
+    "doc": "Strategy selection (ADR-015).",
+    "classes": [
+      {
+        "name": "Strategy",
+        "line": 124,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "StrategySelector",
+        "line": 207,
+        "methods_count": 2,
+        "public_methods": [
+          "select"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_looks_like_capability_token",
+        "line": 71,
+        "is_public": false
+      },
+      {
+        "name": "_goal_context_similar",
+        "line": 90,
+        "is_public": false
+      },
+      {
+        "name": "_validate_outcome_row",
+        "line": 145,
+        "is_public": false
+      },
+      {
+        "name": "_goal_related",
+        "line": 397,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/cognition/world_state.py": {
+    "lines": 149,
+    "doc": "World State / change detection (ADR-015).",
+    "classes": [
+      {
+        "name": "WorldStateChange",
+        "line": 30,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "WorldStateMonitor",
+        "line": 51,
+        "methods_count": 6,
+        "public_methods": [
+          "observe",
+          "current_state",
+          "changed_since",
+          "stale_facts"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/intelligence/__init__.py": {
+    "lines": 66,
+    "doc": "Intelligence layer public surface.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/intelligence/config.py": {
+    "lines": 227,
+    "doc": "Model-backing configuration surface (ADR-057 D1, D8; M1/M2).",
+    "classes": [
+      {
+        "name": "ModelProviderConfig",
+        "line": 57,
+        "methods_count": 3,
+        "public_methods": [
+          "enabled"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "load_model_config",
+        "line": 144,
+        "is_public": true
+      },
+      {
+        "name": "_env_float",
+        "line": 171,
+        "is_public": false
+      },
+      {
+        "name": "_env_int",
+        "line": 183,
+        "is_public": false
+      },
+      {
+        "name": "_env_positive_int",
+        "line": 195,
+        "is_public": false
+      },
+      {
+        "name": "_env_bool",
+        "line": 216,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/intelligence/errors.py": {
+    "lines": 99,
+    "doc": "Typed planning errors (ADR-011, amended; ADR-057 M1).",
+    "classes": [
+      {
+        "name": "PlanningError",
+        "line": 32,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "PlanValidationError",
+        "line": 38,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "PlanSchemaValidationError",
+        "line": 44,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "PlanCapabilityValidationError",
+        "line": 50,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ModelPlanError",
+        "line": 57,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ProviderUnavailableError",
+        "line": 63,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ProviderRateLimitError",
+        "line": 69,
+        "methods_count": 1,
+        "public_methods": []
+      },
+      {
+        "name": "ProviderAuthenticationError",
+        "line": 84,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ProviderConfigurationError",
+        "line": 90,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "MalformedProviderResponseError",
+        "line": 96,
+        "methods_count": 0,
+        "public_methods": []
+      }
+    ],
+    "functions": []
+  },
+  "arion/intelligence/model_planner.py": {
+    "lines": 250,
+    "doc": "RealModelPlanner: structured planning through a ModelRouter (ADR-011,",
+    "classes": [
+      {
+        "name": "RealModelPlanner",
+        "line": 87,
+        "methods_count": 5,
+        "public_methods": [
+          "plan",
+          "required_capabilities"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/intelligence/plan_schema.py": {
+    "lines": 356,
+    "doc": "Versioned, strict schema for model-produced plans (ADR-011).",
+    "classes": [
+      {
+        "name": "StructuredStep",
+        "line": 155,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "PlanSchema",
+        "line": 280,
+        "methods_count": 4,
+        "public_methods": [
+          "to_dict",
+          "to_json",
+          "from_dict",
+          "from_json"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "validate_verification_spec",
+        "line": 84,
+        "is_public": true
+      },
+      {
+        "name": "json_depth",
+        "line": 97,
+        "is_public": true
+      },
+      {
+        "name": "json_text_depth",
+        "line": 119,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/intelligence/plan_validator.py": {
+    "lines": 229,
+    "doc": "PlanValidator: the validation boundary between intelligence and orchestration (ADR-011).",
+    "classes": [
+      {
+        "name": "PlanValidator",
+        "line": 101,
+        "methods_count": 5,
+        "public_methods": [
+          "validate"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_type_ok",
+        "line": 43,
+        "is_public": false
+      },
+      {
+        "name": "topo_sort_steps",
+        "line": 59,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/intelligence/planner.py": {
+    "lines": 224,
+    "doc": "Intelligence layer: planning behind a protocol.",
+    "classes": [
+      {
+        "name": "Planner",
+        "line": 19,
+        "methods_count": 2,
+        "public_methods": [
+          "plan",
+          "required_capabilities"
+        ]
+      },
+      {
+        "name": "DeterministicPlanner",
+        "line": 46,
+        "methods_count": 6,
+        "public_methods": [
+          "plan",
+          "required_capabilities"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_extract_url",
+        "line": 206,
+        "is_public": false
+      },
+      {
+        "name": "planner_requirements",
+        "line": 212,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/intelligence/router.py": {
+    "lines": 101,
+    "doc": "Intelligence layer: ModelRouter abstraction (ADR-005, ADR-011).",
+    "classes": [
+      {
+        "name": "ModelRouter",
+        "line": 23,
+        "methods_count": 2,
+        "public_methods": [
+          "generate",
+          "plan_structured"
+        ]
+      },
+      {
+        "name": "DeterministicRouter",
+        "line": 39,
+        "methods_count": 4,
+        "public_methods": [
+          "generate",
+          "planner",
+          "plan_structured"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/intelligence/providers/__init__.py": {
+    "lines": 77,
+    "doc": "Provider adapters behind the ModelRouter abstraction (ADR-005, ADR-011,",
+    "classes": [],
+    "functions": [
+      {
+        "name": "build_router",
+        "line": 42,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/intelligence/providers/openai_compat.py": {
+    "lines": 507,
+    "doc": "OpenAI-compatible provider adapter (ADR-005, ADR-011).",
+    "classes": [
+      {
+        "name": "OpenAICompatModelRouter",
+        "line": 154,
+        "methods_count": 8,
+        "public_methods": [
+          "generate",
+          "plan_structured"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_is_finite_number",
+        "line": 74,
+        "is_public": false
+      },
+      {
+        "name": "_parse_retry_after",
+        "line": 81,
+        "is_public": false
+      },
+      {
+        "name": "_default_transport",
+        "line": 97,
+        "is_public": false
+      },
+      {
+        "name": "_make_timeout_transport",
+        "line": 114,
+        "is_public": false
+      },
+      {
+        "name": "_latency",
+        "line": 506,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/interfaces/__init__.py": {
+    "lines": 1,
+    "doc": "Interface layer: adapters between humans/services and the engine.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/interfaces/api_authz.py": {
+    "lines": 188,
+    "doc": "Centralized HTTP API authorization (ADR-059 D13).",
+    "classes": [
+      {
+        "name": "APIConfigError",
+        "line": 40,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "Privilege",
+        "line": 44,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "AuthContext",
+        "line": 60,
+        "methods_count": 1,
+        "public_methods": [
+          "has"
+        ]
+      },
+      {
+        "name": "TokenRegistry",
+        "line": 95,
+        "methods_count": 4,
+        "public_methods": [
+          "from_env",
+          "has_admin_credentials",
+          "authenticate"
+        ]
+      },
+      {
+        "name": "AuthDecision",
+        "line": 155,
+        "methods_count": 1,
+        "public_methods": [
+          "ok"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_parse_token_map",
+        "line": 70,
+        "is_public": false
+      },
+      {
+        "name": "authorize",
+        "line": 167,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/interfaces/approval_api.py": {
+    "lines": 227,
+    "doc": "",
+    "classes": [
+      {
+        "name": "ApprovalAPIHandler",
+        "line": 60,
+        "methods_count": 7,
+        "public_methods": [
+          "log_message",
+          "do_GET",
+          "do_POST"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "load_api_tokens",
+        "line": 41,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/interfaces/cli.py": {
+    "lines": 1784,
+    "doc": "Interface layer: CLI as the first interface (ADR: CLI first).",
+    "classes": [],
+    "functions": [
+      {
+        "name": "_print_task",
+        "line": 18,
+        "is_public": false
+      },
+      {
+        "name": "build_parser",
+        "line": 36,
+        "is_public": true
+      },
+      {
+        "name": "main",
+        "line": 333,
+        "is_public": true
+      },
+      {
+        "name": "_dispatch_command",
+        "line": 360,
+        "is_public": false
+      },
+      {
+        "name": "_scheduler_command",
+        "line": 422,
+        "is_public": false
+      },
+      {
+        "name": "_scheduler_watch_follow",
+        "line": 857,
+        "is_public": false
+      },
+      {
+        "name": "_locks_command",
+        "line": 893,
+        "is_public": false
+      },
+      {
+        "name": "_recovery_command",
+        "line": 1034,
+        "is_public": false
+      },
+      {
+        "name": "_approvals_command",
+        "line": 1101,
+        "is_public": false
+      },
+      {
+        "name": "_goals_command",
+        "line": 1170,
+        "is_public": false
+      },
+      {
+        "name": "_cognition_command",
+        "line": 1353,
+        "is_public": false
+      },
+      {
+        "name": "_memory_command",
+        "line": 1558,
+        "is_public": false
+      },
+      {
+        "name": "_api_command",
+        "line": 1725,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/interfaces/webhook_api.py": {
+    "lines": 467,
+    "doc": "Webhook administration HTTP surface (ADR-059 D15).",
+    "classes": [
+      {
+        "name": "WebhookAPIError",
+        "line": 47,
+        "methods_count": 1,
+        "public_methods": []
+      },
+      {
+        "name": "WebhookAPI",
+        "line": 93,
+        "methods_count": 13,
+        "public_methods": [
+          "handle"
+        ]
+      },
+      {
+        "name": "WebhookAPIHandlerMixin",
+        "line": 411,
+        "methods_count": 5,
+        "public_methods": [
+          "do_GET",
+          "do_POST",
+          "do_PATCH",
+          "do_DELETE"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_segments",
+        "line": 56,
+        "is_public": false
+      },
+      {
+        "name": "_generate_secret",
+        "line": 60,
+        "is_public": false
+      },
+      {
+        "name": "_parse_pagination",
+        "line": 64,
+        "is_public": false
+      },
+      {
+        "name": "_parse_status",
+        "line": 79,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/memory/__init__.py": {
+    "lines": 65,
+    "doc": "Memory layer: persistent cognitive memory (ADR-012) + learning loop.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/memory/consolidation.py": {
+    "lines": 166,
+    "doc": "Deterministic memory consolidation (learning milestone).",
+    "classes": [
+      {
+        "name": "MemoryConsolidator",
+        "line": 98,
+        "methods_count": 2,
+        "public_methods": [
+          "consolidate"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_tokens",
+        "line": 32,
+        "is_public": false
+      },
+      {
+        "name": "_similar_goal",
+        "line": 36,
+        "is_public": false
+      },
+      {
+        "name": "_failure_category",
+        "line": 44,
+        "is_public": false
+      },
+      {
+        "name": "_episode_key",
+        "line": 53,
+        "is_public": false
+      },
+      {
+        "name": "decayed_importance",
+        "line": 58,
+        "is_public": true
+      },
+      {
+        "name": "find_consolidation_candidates",
+        "line": 76,
+        "is_public": true
+      },
+      {
+        "name": "_merge_lessons",
+        "line": 156,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/memory/guidance.py": {
+    "lines": 468,
+    "doc": "Memory-driven planning guidance (learning milestone, hardened).",
+    "classes": [
+      {
+        "name": "MemoryGuidance",
+        "line": 53,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "PlanTransformation",
+        "line": 87,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "DeterministicMemoryGuidance",
+        "line": 267,
+        "methods_count": 1,
+        "public_methods": [
+          "build"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "registry_resource_param",
+        "line": 100,
+        "is_public": true
+      },
+      {
+        "name": "_entry_for_resource",
+        "line": 113,
+        "is_public": false
+      },
+      {
+        "name": "_entry_for_step",
+        "line": 120,
+        "is_public": false
+      },
+      {
+        "name": "_informational_for_redacted_resource",
+        "line": 127,
+        "is_public": false
+      },
+      {
+        "name": "_first_successful_resource",
+        "line": 150,
+        "is_public": false
+      },
+      {
+        "name": "_first_resource",
+        "line": 157,
+        "is_public": false
+      },
+      {
+        "name": "_denied_resource",
+        "line": 165,
+        "is_public": false
+      },
+      {
+        "name": "_capability_action",
+        "line": 172,
+        "is_public": false
+      },
+      {
+        "name": "build_guidance_for_episode",
+        "line": 181,
+        "is_public": true
+      },
+      {
+        "name": "apply_guidance_to_steps",
+        "line": 303,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/memory/interface.py": {
+    "lines": 75,
+    "doc": "Memory interface (ADR-012).",
+    "classes": [
+      {
+        "name": "MemoryStore",
+        "line": 19,
+        "methods_count": 14,
+        "public_methods": [
+          "record_episode",
+          "get_episode",
+          "get_episode_by_task",
+          "set_episode_lifecycle",
+          "search_episodes",
+          "list_recent",
+          "record_reflection",
+          "get_reflection",
+          "list_recent_reflections",
+          "link_reflection",
+          "record_consolidation",
+          "list_consolidations",
+          "prune",
+          "close"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/memory/lifecycle.py": {
+    "lines": 199,
+    "doc": "Lifecycle integration: build structured episodes from finished tasks.",
+    "classes": [],
+    "functions": [
+      {
+        "name": "episode_outcome_for",
+        "line": 26,
+        "is_public": true
+      },
+      {
+        "name": "_importance_for",
+        "line": 47,
+        "is_public": false
+      },
+      {
+        "name": "build_episode_from_task",
+        "line": 51,
+        "is_public": true
+      },
+      {
+        "name": "_category_for",
+        "line": 192,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/memory/model_reflector.py": {
+    "lines": 114,
+    "doc": "ModelReflector: model-backed reflection behind the Reflector seam (ADR-012).",
+    "classes": [
+      {
+        "name": "ModelReflector",
+        "line": 55,
+        "methods_count": 4,
+        "public_methods": [
+          "reflect"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/memory/models.py": {
+    "lines": 368,
+    "doc": "Memory domain models: Episodes, Reflections, filters, and the bounded",
+    "classes": [
+      {
+        "name": "Episode",
+        "line": 31,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "Reflection",
+        "line": 112,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "EpisodeFilter",
+        "line": 165,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ContextBudget",
+        "line": 177,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "PlanningContext",
+        "line": 192,
+        "methods_count": 3,
+        "public_methods": [
+          "digest",
+          "all_tags"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/memory/reflection_schema.py": {
+    "lines": 127,
+    "doc": "Strict reflection schema + validation (ADR-012, learning milestone).",
+    "classes": [
+      {
+        "name": "ReflectionValidationError",
+        "line": 55,
+        "methods_count": 0,
+        "public_methods": []
+      }
+    ],
+    "functions": [
+      {
+        "name": "validate_reflection_dict",
+        "line": 59,
+        "is_public": true
+      },
+      {
+        "name": "reflection_from_json",
+        "line": 122,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/memory/reflector.py": {
+    "lines": 105,
+    "doc": "Reflection abstraction (ADR-012).",
+    "classes": [
+      {
+        "name": "Reflector",
+        "line": 22,
+        "methods_count": 1,
+        "public_methods": [
+          "reflect"
+        ]
+      },
+      {
+        "name": "DeterministicReflector",
+        "line": 35,
+        "methods_count": 2,
+        "public_methods": [
+          "reflect"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/memory/retrieval.py": {
+    "lines": 150,
+    "doc": "Deterministic memory retrieval + bounded context construction (ADR-012).",
+    "classes": [
+      {
+        "name": "MemoryRetriever",
+        "line": 34,
+        "methods_count": 2,
+        "public_methods": [
+          "retrieve"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_tokens",
+        "line": 30,
+        "is_public": false
+      },
+      {
+        "name": "build_planning_context",
+        "line": 100,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/memory/store.py": {
+    "lines": 788,
+    "doc": "SQLite-backed memory store (ADR-012).",
+    "classes": [
+      {
+        "name": "ConsolidationRecord",
+        "line": 89,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "SQLiteMemoryStore",
+        "line": 137,
+        "methods_count": 17,
+        "public_methods": [
+          "record_episode",
+          "get_episode",
+          "get_episode_by_task",
+          "set_episode_lifecycle",
+          "search_episodes",
+          "list_recent",
+          "record_reflection",
+          "get_reflection",
+          "list_recent_reflections",
+          "count_reflections",
+          "link_reflection",
+          "record_consolidation",
+          "list_consolidations",
+          "prune",
+          "close"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "canonical_source_key",
+        "line": 77,
+        "is_public": true
+      },
+      {
+        "name": "_threadsafe",
+        "line": 125,
+        "is_public": false
+      },
+      {
+        "name": "_episode_from_row",
+        "line": 760,
+        "is_public": false
+      },
+      {
+        "name": "_reflection_from_row",
+        "line": 773,
+        "is_public": false
+      },
+      {
+        "name": "_consolidation_from_row",
+        "line": 778,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/notifications/__init__.py": {
+    "lines": 84,
+    "doc": "Durable webhook notifications and event delivery (ADR-059, M6-B).",
+    "classes": [],
+    "functions": []
+  },
+  "arion/notifications/config.py": {
+    "lines": 231,
+    "doc": "Webhook configuration surface (ADR-059 D14).",
+    "classes": [
+      {
+        "name": "WebhookConfigError",
+        "line": 48,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "WebhookConfig",
+        "line": 103,
+        "methods_count": 1,
+        "public_methods": [
+          "backoff_for_attempt"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_get",
+        "line": 52,
+        "is_public": false
+      },
+      {
+        "name": "_bool",
+        "line": 56,
+        "is_public": false
+      },
+      {
+        "name": "_positive_float",
+        "line": 69,
+        "is_public": false
+      },
+      {
+        "name": "_positive_int",
+        "line": 87,
+        "is_public": false
+      },
+      {
+        "name": "load_webhook_config",
+        "line": 142,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/notifications/eligibility.py": {
+    "lines": 119,
+    "doc": "Webhook event eligibility allowlist (ADR-059 D4).",
+    "classes": [],
+    "functions": [
+      {
+        "name": "is_reserved_kind",
+        "line": 70,
+        "is_public": true
+      },
+      {
+        "name": "is_eligible_kind",
+        "line": 75,
+        "is_public": true
+      },
+      {
+        "name": "validate_event_kinds",
+        "line": 82,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/notifications/models.py": {
+    "lines": 309,
+    "doc": "Durable webhook models: subscriptions, secret versions, deliveries.",
+    "classes": [
+      {
+        "name": "WebhookStateError",
+        "line": 22,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "WebhookConfigurationError",
+        "line": 26,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "DeliveryStatus",
+        "line": 35,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SecretVersionStatus",
+        "line": 92,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "WebhookSubscription",
+        "line": 129,
+        "methods_count": 3,
+        "public_methods": [
+          "to_dict",
+          "from_dict",
+          "public_dict"
+        ]
+      },
+      {
+        "name": "WebhookSecretVersion",
+        "line": 181,
+        "methods_count": 3,
+        "public_methods": [
+          "material_present",
+          "public_dict"
+        ]
+      },
+      {
+        "name": "WebhookDelivery",
+        "line": 227,
+        "methods_count": 3,
+        "public_methods": [
+          "is_terminal",
+          "has_retry_capability",
+          "public_dict"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "legal_delivery_transition",
+        "line": 88,
+        "is_public": true
+      },
+      {
+        "name": "iso_plus",
+        "line": 100,
+        "is_public": true
+      },
+      {
+        "name": "iso_plus_days",
+        "line": 108,
+        "is_public": true
+      },
+      {
+        "name": "iso_leq",
+        "line": 112,
+        "is_public": true
+      },
+      {
+        "name": "new_subscription_id",
+        "line": 304,
+        "is_public": true
+      },
+      {
+        "name": "new_delivery_id",
+        "line": 308,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/notifications/outbox.py": {
+    "lines": 117,
+    "doc": "Outbox capture sink (ADR-059 D2/D3).",
+    "classes": [
+      {
+        "name": "WebhookOutboxSink",
+        "line": 34,
+        "methods_count": 3,
+        "public_methods": [
+          "handle",
+          "close"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/notifications/payload.py": {
+    "lines": 142,
+    "doc": "Versioned external webhook payload envelope (ADR-059 D5).",
+    "classes": [],
+    "functions": [
+      {
+        "name": "project_detail",
+        "line": 77,
+        "is_public": true
+      },
+      {
+        "name": "build_envelope",
+        "line": 95,
+        "is_public": true
+      },
+      {
+        "name": "serialize_envelope",
+        "line": 129,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/notifications/transport.py": {
+    "lines": 429,
+    "doc": "Dedicated outbound webhook HTTP transport (ADR-059 D12).",
+    "classes": [
+      {
+        "name": "WebhookTransportError",
+        "line": 50,
+        "methods_count": 1,
+        "public_methods": []
+      },
+      {
+        "name": "WebhookResponse",
+        "line": 59,
+        "methods_count": 1,
+        "public_methods": [
+          "ok"
+        ]
+      },
+      {
+        "name": "WebhookTransport",
+        "line": 71,
+        "methods_count": 1,
+        "public_methods": [
+          "post"
+        ]
+      },
+      {
+        "name": "_NoRedirect",
+        "line": 202,
+        "methods_count": 1,
+        "public_methods": [
+          "redirect_request"
+        ]
+      },
+      {
+        "name": "StdlibWebhookTransport",
+        "line": 278,
+        "methods_count": 2,
+        "public_methods": [
+          "post"
+        ]
+      },
+      {
+        "name": "FakeWebhookTransport",
+        "line": 393,
+        "methods_count": 2,
+        "public_methods": [
+          "post"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "compute_signature",
+        "line": 84,
+        "is_public": true
+      },
+      {
+        "name": "build_headers",
+        "line": 90,
+        "is_public": true
+      },
+      {
+        "name": "origin_of",
+        "line": 115,
+        "is_public": true
+      },
+      {
+        "name": "_is_forbidden_address",
+        "line": 127,
+        "is_public": false
+      },
+      {
+        "name": "validate_webhook_url",
+        "line": 142,
+        "is_public": true
+      },
+      {
+        "name": "screen_destination",
+        "line": 179,
+        "is_public": true
+      },
+      {
+        "name": "_socket_of",
+        "line": 216,
+        "is_public": false
+      },
+      {
+        "name": "_read_bounded",
+        "line": 235,
+        "is_public": false
+      },
+      {
+        "name": "_snippet",
+        "line": 385,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/notifications/worker.py": {
+    "lines": 254,
+    "doc": "Durable webhook delivery worker (ADR-059 D9/D10).",
+    "classes": [
+      {
+        "name": "WebhookDeliveryWorker",
+        "line": 46,
+        "methods_count": 11,
+        "public_methods": [
+          "worker_id",
+          "start",
+          "shutdown",
+          "health",
+          "run_once"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/observability/__init__.py": {
+    "lines": 39,
+    "doc": "Observability layer public surface.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/observability/error_boundary.py": {
+    "lines": 173,
+    "doc": "Sensitive error minimization at observability trust boundaries (ADR-034).",
+    "classes": [
+      {
+        "name": "ErrorSource",
+        "line": 17,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ErrorSummary",
+        "line": 100,
+        "methods_count": 1,
+        "public_methods": [
+          "to_event_detail"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_bound",
+        "line": 59,
+        "is_public": false
+      },
+      {
+        "name": "sanitize_error_text",
+        "line": 69,
+        "is_public": true
+      },
+      {
+        "name": "classify_error_source",
+        "line": 117,
+        "is_public": true
+      },
+      {
+        "name": "summarize_error",
+        "line": 133,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/observability/events.py": {
+    "lines": 472,
+    "doc": "Observability layer: structured audit events and sinks.",
+    "classes": [
+      {
+        "name": "EventContractError",
+        "line": 139,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "EventDetails",
+        "line": 144,
+        "methods_count": 1,
+        "public_methods": [
+          "to_event_detail"
+        ]
+      },
+      {
+        "name": "AuthorizationEventDetails",
+        "line": 208,
+        "methods_count": 3,
+        "public_methods": [
+          "from_mapping",
+          "to_event_detail"
+        ]
+      },
+      {
+        "name": "AuditEvent",
+        "line": 331,
+        "methods_count": 4,
+        "public_methods": [
+          "to_dict",
+          "from_dict",
+          "from_row"
+        ]
+      },
+      {
+        "name": "EventSink",
+        "line": 386,
+        "methods_count": 1,
+        "public_methods": [
+          "emit"
+        ]
+      },
+      {
+        "name": "SinkFailure",
+        "line": 391,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "_SinkBinding",
+        "line": 402,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "EventLogger",
+        "line": 407,
+        "methods_count": 4,
+        "public_methods": [
+          "last_failures",
+          "add_sink",
+          "emit"
+        ]
+      },
+      {
+        "name": "JsonlFileSink",
+        "line": 463,
+        "methods_count": 2,
+        "public_methods": [
+          "emit"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "normalize_event_detail",
+        "line": 154,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/orchestration/__init__.py": {
+    "lines": 37,
+    "doc": "Orchestration layer public surface.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/orchestration/authz.py": {
+    "lines": 389,
+    "doc": "Resource-aware authorization layer (ADR-009, hardened).",
+    "classes": [
+      {
+        "name": "Actor",
+        "line": 45,
+        "methods_count": 5,
+        "public_methods": [
+          "user",
+          "agent",
+          "id",
+          "chain",
+          "delegated"
+        ]
+      },
+      {
+        "name": "PolicyOutcome",
+        "line": 91,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "AuthorizationRequest",
+        "line": 98,
+        "methods_count": 1,
+        "public_methods": [
+          "agent"
+        ]
+      },
+      {
+        "name": "PolicyDecision",
+        "line": 131,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "PermissionPolicy",
+        "line": 152,
+        "methods_count": 1,
+        "public_methods": [
+          "decide"
+        ]
+      },
+      {
+        "name": "ResourceBoundary",
+        "line": 163,
+        "methods_count": 1,
+        "public_methods": [
+          "allows"
+        ]
+      },
+      {
+        "name": "RelativePathBoundary",
+        "line": 174,
+        "methods_count": 1,
+        "public_methods": [
+          "allows"
+        ]
+      },
+      {
+        "name": "PathPrefixBoundary",
+        "line": 191,
+        "methods_count": 2,
+        "public_methods": [
+          "allows"
+        ]
+      },
+      {
+        "name": "ApprovalOutcome",
+        "line": 215,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ApprovalHandler",
+        "line": 221,
+        "methods_count": 1,
+        "public_methods": [
+          "request"
+        ]
+      },
+      {
+        "name": "PendingApprovalHandler",
+        "line": 231,
+        "methods_count": 1,
+        "public_methods": [
+          "request"
+        ]
+      },
+      {
+        "name": "AutoApproveHandler",
+        "line": 238,
+        "methods_count": 1,
+        "public_methods": [
+          "request"
+        ]
+      },
+      {
+        "name": "AutoDenyHandler",
+        "line": 245,
+        "methods_count": 1,
+        "public_methods": [
+          "request"
+        ]
+      },
+      {
+        "name": "ResourcePolicy",
+        "line": 257,
+        "methods_count": 4,
+        "public_methods": [
+          "decide"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/orchestration/engine.py": {
+    "lines": 5600,
+    "doc": "Orchestration layer: the agent loop engine.",
+    "classes": [
+      {
+        "name": "_GoalRunLease",
+        "line": 115,
+        "methods_count": 2,
+        "public_methods": []
+      },
+      {
+        "name": "ArionEngine",
+        "line": 138,
+        "methods_count": 117,
+        "public_methods": [
+          "acknowledge_recovery",
+          "reclaim_stale_locks",
+          "reclaim_lock",
+          "shutdown",
+          "close",
+          "health",
+          "expire_stale_approvals",
+          "submit_goal",
+          "create_task",
+          "execute_goal",
+          "run_goal",
+          "resolve_approval",
+          "resolve_approval_request",
+          "run_task",
+          "run_tasks",
+          "run_goals",
+          "learn_from_terminal_tasks"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_iso_plus",
+        "line": 101,
+        "is_public": false
+      },
+      {
+        "name": "_step_id",
+        "line": 5599,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/orchestration/resource_set.py": {
+    "lines": 119,
+    "doc": "Derived resource views for multi-resource actions (ADR-061 D1/D2, M8 C2).",
+    "classes": [
+      {
+        "name": "ResolvedResource",
+        "line": 34,
+        "methods_count": 2,
+        "public_methods": [
+          "resolved",
+          "identity"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "resolve_resources",
+        "line": 60,
+        "is_public": true
+      },
+      {
+        "name": "canonical_identities",
+        "line": 88,
+        "is_public": true
+      },
+      {
+        "name": "unresolved_roles",
+        "line": 104,
+        "is_public": true
+      },
+      {
+        "name": "primary_resource",
+        "line": 113,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/orchestration/scheduler.py": {
+    "lines": 306,
+    "doc": "Bounded in-process step scheduler (ADR-024).",
+    "classes": [
+      {
+        "name": "WorkStatus",
+        "line": 47,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SchedulerError",
+        "line": 55,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "WorkItem",
+        "line": 60,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "StepScheduler",
+        "line": 97,
+        "methods_count": 13,
+        "public_methods": [
+          "enqueue",
+          "cancel",
+          "cancel_all",
+          "run_until_done",
+          "shutdown",
+          "ready_count",
+          "running_count",
+          "workers_count",
+          "snapshot"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/runtime/__init__.py": {
+    "lines": 21,
+    "doc": "Runtime contracts shared by Arion's composition and orchestration layers.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/runtime/lifecycle.py": {
+    "lines": 214,
+    "doc": "Typed runtime lifecycle and owned-resource cleanup (ADR-032).",
+    "classes": [
+      {
+        "name": "LifecycleError",
+        "line": 19,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "LifecycleState",
+        "line": 23,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "HealthStatus",
+        "line": 33,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ComponentHealth",
+        "line": 43,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "HealthReport",
+        "line": 59,
+        "methods_count": 1,
+        "public_methods": [
+          "to_dict"
+        ]
+      },
+      {
+        "name": "Lifecycle",
+        "line": 75,
+        "methods_count": 2,
+        "public_methods": [
+          "shutdown",
+          "health"
+        ]
+      },
+      {
+        "name": "_OwnedResource",
+        "line": 88,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ResourceLifecycle",
+        "line": 94,
+        "methods_count": 5,
+        "public_methods": [
+          "state",
+          "register",
+          "health",
+          "shutdown"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/state/__init__.py": {
+    "lines": 41,
+    "doc": "State layer public surface.",
+    "classes": [],
+    "functions": []
+  },
+  "arion/state/approvals.py": {
+    "lines": 122,
+    "doc": "Durable approval queue (ADR-018, Phase A).",
+    "classes": [
+      {
+        "name": "ApprovalStatus",
+        "line": 27,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ApprovalError",
+        "line": 34,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "ApprovalRequest",
+        "line": 39,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "ApprovalStore",
+        "line": 98,
+        "methods_count": 8,
+        "public_methods": [
+          "create_request",
+          "get_request",
+          "list_requests",
+          "update_request",
+          "transition_request",
+          "commit_approval_decision",
+          "reconcile_approval_task",
+          "latest_request_for_step"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/state/locks.py": {
+    "lines": 235,
+    "doc": "Durable cross-process advisory mutation locks (ADR-021).",
+    "classes": [
+      {
+        "name": "MutationLockStatus",
+        "line": 46,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "MutationLockError",
+        "line": 51,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "MutationLockTimeoutError",
+        "line": 55,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "LockWaiterStatus",
+        "line": 64,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "LockWaiter",
+        "line": 79,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "MutationLock",
+        "line": 129,
+        "methods_count": 3,
+        "public_methods": [
+          "status",
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "MutationLockStore",
+        "line": 194,
+        "methods_count": 15,
+        "public_methods": [
+          "acquire",
+          "renew",
+          "release",
+          "release_and_select_next",
+          "get",
+          "list",
+          "reclaim_expired",
+          "enqueue_waiter",
+          "get_waiter",
+          "peek_waiter",
+          "update_waiter",
+          "dequeue_waiter",
+          "cancel_waiter_for_task",
+          "reclaim_stale_waiters",
+          "list_waiters"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "canonical_resource",
+        "line": 167,
+        "is_public": true
+      },
+      {
+        "name": "_parse_iso",
+        "line": 183,
+        "is_public": false
+      },
+      {
+        "name": "_add_seconds",
+        "line": 190,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/state/models.py": {
+    "lines": 369,
+    "doc": "Domain models: goals, tasks, plans, steps, checkpoints.",
+    "classes": [
+      {
+        "name": "TaskStatus",
+        "line": 25,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "TaskStateError",
+        "line": 75,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "StepStatus",
+        "line": 79,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "VerificationPolicy",
+        "line": 88,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "PlanStep",
+        "line": 96,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "Task",
+        "line": 173,
+        "methods_count": 3,
+        "public_methods": [
+          "active_step",
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "GoalStatus",
+        "line": 237,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "GoalStateError",
+        "line": 266,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "Goal",
+        "line": 271,
+        "methods_count": 4,
+        "public_methods": [
+          "status_value",
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "Checkpoint",
+        "line": 334,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "utcnow",
+        "line": 17,
+        "is_public": true
+      },
+      {
+        "name": "new_id",
+        "line": 21,
+        "is_public": true
+      }
+    ]
+  },
+  "arion/state/recovery.py": {
+    "lines": 107,
+    "doc": "Durable mutation recovery registry (ADR-020).",
+    "classes": [
+      {
+        "name": "RecoveryStatus",
+        "line": 33,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "RecoveryError",
+        "line": 38,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "MutationRecovery",
+        "line": 43,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "RecoveryStore",
+        "line": 87,
+        "methods_count": 6,
+        "public_methods": [
+          "create_recovery",
+          "commit_recovery_requirement",
+          "get_recovery",
+          "list_recoveries",
+          "update_recovery",
+          "transition_recovery"
+        ]
+      }
+    ],
+    "functions": []
+  },
+  "arion/state/scheduler_work.py": {
+    "lines": 315,
+    "doc": "Durable scheduler/work registry (ADR-025, Phase A).",
+    "classes": [
+      {
+        "name": "SchedulerWorkStatus",
+        "line": 44,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SchedulerStateError",
+        "line": 79,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SchedulerRegistryError",
+        "line": 83,
+        "methods_count": 0,
+        "public_methods": []
+      },
+      {
+        "name": "SchedulerWork",
+        "line": 88,
+        "methods_count": 2,
+        "public_methods": [
+          "to_dict",
+          "from_dict"
+        ]
+      },
+      {
+        "name": "SchedulerRegistry",
+        "line": 151,
+        "methods_count": 24,
+        "public_methods": [
+          "create",
+          "mark_running",
+          "mark_terminal",
+          "get_work",
+          "list_work",
+          "reclaim_work",
+          "reclaim_stale",
+          "abandon_foreign_queued",
+          "register_scheduler",
+          "heartbeat_scheduler",
+          "unregister_scheduler",
+          "scheduler_registration_live",
+          "set_scheduler_global_max",
+          "get_scheduler_global_max",
+          "claim",
+          "claim_next",
+          "heartbeat",
+          "release_and_claim_next",
+          "set_goal_weight",
+          "get_goal_weight",
+          "get_goal_weight_config",
+          "list_goal_weights",
+          "remove_goal_weight",
+          "set_goal_weight_enabled"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "legal_transition",
+        "line": 75,
+        "is_public": true
+      },
+      {
+        "name": "new_work_id",
+        "line": 147,
+        "is_public": true
+      },
+      {
+        "name": "_iso_plus",
+        "line": 310,
+        "is_public": false
+      }
+    ]
+  },
+  "arion/state/store.py": {
+    "lines": 5297,
+    "doc": "State layer: persistence behind a Storage protocol.",
+    "classes": [
+      {
+        "name": "Storage",
+        "line": 316,
+        "methods_count": 16,
+        "public_methods": [
+          "save_goal",
+          "cas_goal",
+          "cas_goal_fields",
+          "cas_goal_terminal_fenced",
+          "load_goal",
+          "list_goals",
+          "save_task",
+          "claim_task_for_plan",
+          "load_task",
+          "list_tasks",
+          "save_checkpoint",
+          "latest_checkpoint",
+          "list_checkpoints",
+          "append_event",
+          "list_events",
+          "close"
+        ]
+      },
+      {
+        "name": "CheckpointRetentionStore",
+        "line": 347,
+        "methods_count": 1,
+        "public_methods": [
+          "prune_checkpoints"
+        ]
+      },
+      {
+        "name": "SQLiteStorage",
+        "line": 357,
+        "methods_count": 142,
+        "public_methods": [
+          "save_goal",
+          "cas_goal",
+          "cas_goal_fields",
+          "cas_goal_terminal_fenced",
+          "load_goal",
+          "list_goals",
+          "save_task",
+          "claim_task_for_plan",
+          "load_task",
+          "list_tasks",
+          "save_checkpoint",
+          "latest_checkpoint",
+          "list_checkpoints",
+          "prune_checkpoints",
+          "append_event",
+          "list_events",
+          "emit",
+          "create_request",
+          "get_request",
+          "list_requests",
+          "update_request",
+          "transition_request",
+          "commit_approval_decision",
+          "reconcile_approval_task",
+          "latest_request_for_step",
+          "create_recovery",
+          "commit_recovery_requirement",
+          "get_recovery",
+          "list_recoveries",
+          "update_recovery",
+          "transition_recovery",
+          "acquire",
+          "renew",
+          "release",
+          "get",
+          "list",
+          "reclaim_expired",
+          "enqueue_waiter",
+          "get_waiter",
+          "peek_waiter",
+          "update_waiter",
+          "dequeue_waiter",
+          "cancel_waiter_for_task",
+          "reclaim_stale_waiters",
+          "list_waiters",
+          "release_and_select_next",
+          "close",
+          "create",
+          "mark_running",
+          "mark_terminal",
+          "get_work",
+          "list_work",
+          "reclaim_work",
+          "reclaim_stale",
+          "abandon_foreign_queued",
+          "register_scheduler",
+          "heartbeat_scheduler",
+          "unregister_scheduler",
+          "scheduler_registration_live",
+          "set_scheduler_global_max",
+          "get_scheduler_global_max",
+          "claim",
+          "claim_next",
+          "heartbeat",
+          "release_and_claim_next",
+          "append_scheduler_event",
+          "recent_scheduler_events",
+          "scheduler_events",
+          "scheduler_event_count",
+          "oldest_scheduler_event",
+          "scheduler_status",
+          "capacity_snapshot",
+          "explain_goal_eligibility",
+          "reservation_feasibility",
+          "simulate_reservation_change",
+          "simulate_ceiling_change",
+          "simulate_goal_policy",
+          "reservation_check",
+          "simulate_reservation_config",
+          "prune_scheduler_events",
+          "set_goal_weight",
+          "get_goal_weight",
+          "get_goal_weight_config",
+          "list_goal_weights",
+          "remove_goal_weight",
+          "set_goal_weight_enabled",
+          "set_goal_reservation",
+          "get_goal_reservation",
+          "get_goal_reservation_config",
+          "list_goal_reservations",
+          "remove_goal_reservation",
+          "set_goal_reservation_enabled",
+          "set_goal_ceiling",
+          "get_goal_ceiling",
+          "get_goal_ceiling_config",
+          "list_goal_ceilings",
+          "remove_goal_ceiling",
+          "set_goal_ceiling_enabled",
+          "create_webhook_subscription",
+          "get_webhook_subscription",
+          "list_webhook_subscriptions",
+          "update_webhook_subscription",
+          "delete_webhook_subscription",
+          "rotate_webhook_secret",
+          "get_webhook_secret_version",
+          "list_webhook_secret_versions",
+          "enqueue_webhook_deliveries",
+          "claim_next_webhook_delivery",
+          "finalize_webhook_delivery",
+          "reschedule_webhook_delivery",
+          "reclaim_stale_webhook_deliveries",
+          "get_webhook_delivery",
+          "list_webhook_deliveries",
+          "manual_retry_webhook_delivery",
+          "prune_webhook_deliveries",
+          "count_retry_capable_deliveries_for_secret",
+          "retire_webhook_secret_versions"
+        ]
+      }
+    ],
+    "functions": [
+      {
+        "name": "_threadsafe",
+        "line": 17,
+        "is_public": false
+      },
+      {
+        "name": "_audit_event",
+        "line": 60,
+        "is_public": false
+      },
+      {
+        "name": "_row_to_dict",
+        "line": 5102,
+        "is_public": false
+      },
+      {
+        "name": "_approval_row",
+        "line": 5108,
+        "is_public": false
+      },
+      {
+        "name": "_approval_from_row",
+        "line": 5120,
+        "is_public": false
+      },
+      {
+        "name": "_wh_sub_row",
+        "line": 5136,
+        "is_public": false
+      },
+      {
+        "name": "_wh_sub_from_row",
+        "line": 5147,
+        "is_public": false
+      },
+      {
+        "name": "_wh_secret_from_row",
+        "line": 5159,
+        "is_public": false
+      },
+      {
+        "name": "_wh_delivery_row",
+        "line": 5177,
+        "is_public": false
+      },
+      {
+        "name": "_wh_delivery_from_row",
+        "line": 5190,
+        "is_public": false
+      },
+      {
+        "name": "_recovery_row",
+        "line": 5217,
+        "is_public": false
+      },
+      {
+        "name": "_recovery_from_row",
+        "line": 5226,
+        "is_public": false
+      },
+      {
+        "name": "_lock_row",
+        "line": 5233,
+        "is_public": false
+      },
+      {
+        "name": "_lock_from_row",
+        "line": 5240,
+        "is_public": false
+      },
+      {
+        "name": "_waiter_row",
+        "line": 5247,
+        "is_public": false
+      },
+      {
+        "name": "_waiter_from_row",
+        "line": 5256,
+        "is_public": false
+      },
+      {
+        "name": "_goal_from_row",
+        "line": 5263,
+        "is_public": false
+      },
+      {
+        "name": "_iso_plus",
+        "line": 5285,
+        "is_public": false
+      },
+      {
+        "name": "_sys_work_from_row",
+        "line": 5295,
+        "is_public": false
+      }
+    ]
+  }
+}
