@@ -1,0 +1,17 @@
+{
+  "mode": "editable",
+  "tree": "/tmp/cand",
+  "python": "/tmp/cand-venv/bin/python",
+  "python_version": "3.11.2",
+  "pytest_version": "pytest 9.2.0",
+  "cwd": "/tmp/cand",
+  "pythonpath": "unset",
+  "pip_arion": [
+    "arion      0.1.0   /tmp/cand"
+  ],
+  "parent_arion_file": "/tmp/cand/arion/__init__.py",
+  "child_arion_file": "/tmp/cand/arion/__init__.py",
+  "child_import_ok": true,
+  "verdict": "OK",
+  "failures": []
+}

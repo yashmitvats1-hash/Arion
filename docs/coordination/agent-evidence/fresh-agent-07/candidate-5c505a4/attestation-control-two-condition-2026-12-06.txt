@@ -1,0 +1,23 @@
+# Fresh-07 — two-condition control on the failing candidate test — 2026-12-06T06:16:53Z
+# tree: isolated export of 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# node: tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+
+## CONDITION 1 — editable install present (`pip install -e . --no-deps`)
+$ python -m pytest <node> -o addopts="" -q -p no:cacheprovider
+=========================== short test summary info ============================
+FAILED tests/test_f10_child_import_attestation.py::test_f10_standalone_script_that_cannot_import_fails_loudly
+1 failed in 0.67s
+
+pytest exit = 1
+
+## CONDITION 2 — same tree, same command, `pip uninstall arion` first
+.                                                                        [100%]
+1 passed in 0.06s
+
+pytest exit = 0
+
+## Conclusion
+The control asserts that a standalone run 'cannot import the candidate'. That premise is
+environmental: with any installation on sys.path the script imports arion, prints a verdict, and the
+assertion fails. The control therefore fails in the normal installed mode and passes only when nothing
+is installed.

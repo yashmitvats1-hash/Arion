@@ -1,0 +1,4 @@
+REFUSED — environment precondition failed: child_import, parent_child_same_copy
+  child_import: {"ok": false, "label": "child-as-gate", "sys_executable": "/tmp/fresh07-matrix/venv-none/bin/python", "cwd": "/tmp/fresh07-matrix/tree-main", "sys_path0": "/tmp/fresh07-matrix/tree-main/scripts", "returncode": 1, "arion_file": "", "stderr": "Traceback (most recent call last):\n  File \"/tmp/fresh07-childprobe-19e08c55/probe_child_import.py\", line 3, in <module>\n    import arion\nModuleNotFoundEr
+  parent_child_same_copy: {"ok": false, "parent": "/tmp/fresh07-matrix/tree-main/arion/__init__.py", "child": "", "detail": "a gate whose parent and child execute different copies cannot produce one coherent verdict for this tree"}
+No tests were run. Fix sys.path/install so that BOTH the parent and a gate-style child import the tree under test, then re-run.

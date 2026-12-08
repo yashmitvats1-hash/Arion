@@ -1,0 +1,19 @@
+Fresh-07 — Round 5 (Issue #78, Phase A) — publication record
+generated: 2026-12-06T10:08:42Z
+
+report commit (contains the report and all round-5 evidence):
+  ac012c2437fbd7717be77c67c70c5c797658d7da
+  docs(fresh-07): round 5 Phase A — environment dependence reproduced at 5c505a4;
+  runner-environment contract + checker with controls
+
+This file was added in the immediately following commit, because a file cannot
+contain the hash of the commit that contains it. Read the report at that commit:
+
+  docs/coordination/agent-reports/fresh-agent-07-round5-environment-contract-2026-12-06.md
+
+source SHA under test (frozen, not modified): 5c505a413de867d485a53ad8d66da5bd097cb9c2
+main at time of work:                          77dad38ed05e4992a471f86c205a626e96ab81a0
+PR base head:                                  a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+
+No production code, test, fixture, gate, workflow, ADR or other agent's file was
+edited. Local evidence only — not CI (0 check-runs at the frozen SHA).

@@ -1,0 +1,567 @@
+{
+  "generated_at_utc": "2026-12-06T05:11:52Z",
+  "harness": "fresh-agent-07/hermetic/run_environment_matrix.py",
+  "repo": "/home/user/Arion",
+  "base_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "foreign_sha": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+  "evidence_level": "LOCAL SANDBOX \u2014 not GitHub Actions, not a canonical candidate SHA",
+  "python": "3.11.2",
+  "platform": "linux",
+  "trees": {
+    "tree-main": {
+      "sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+      "dest": "/tmp/fresh07-matrix/tree-main",
+      "files": 388
+    },
+    "tree-foreign-same-sha": {
+      "sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+      "dest": "/tmp/fresh07-matrix/tree-foreign-same-sha",
+      "files": 388
+    },
+    "tree-pr30": {
+      "sha": "97d94d2cc78ebcb517dabb91442d4a4e9627dd5b",
+      "dest": "/tmp/fresh07-matrix/tree-pr30",
+      "files": 481
+    },
+    "tree-mutated": {
+      "sha": "77dad38ed05e4992a471f86c205a626e96ab81a0+sentinel",
+      "dest": "/tmp/fresh07-matrix/tree-mutated"
+    }
+  },
+  "cases": [
+    {
+      "id": "C1",
+      "label": "editable install, no PYTHONPATH: reference positive control",
+      "install": "editable",
+      "pythonpath": "unset",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.83,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.46s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C2",
+      "label": "no install, no PYTHONPATH (child has no sys.path entry)",
+      "install": "none",
+      "pythonpath": "unset",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "failed": 1
+      },
+      "exit_code": 1,
+      "seconds": 0.56,
+      "tail": [
+        "=================================== FAILURES ===================================",
+        "[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "[XPASS(strict)] Issue #18 confirmed baseline defec",
+        "1 failed in 0.18s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "IMPORT-FAILED",
+          "raw": "<IMPORT-FAILED: ModuleNotFoundError(\"No module named 'arion'\")>",
+          "sentinel": ""
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C3",
+      "label": "no install, PYTHONPATH=tree (same green as C1 without any install)",
+      "install": "none",
+      "pythonpath": "tree-main",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.88,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.50s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C4",
+      "label": "no install, PYTHONPATH=foreign same-SHA copy (sentinel)",
+      "install": "none",
+      "pythonpath": "foreign-same-sha",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.8,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.44s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "foreign-same-sha",
+          "raw": "/tmp/fresh07-matrix/tree-foreign-same-sha/arion/__init__.py",
+          "sentinel": "fresh07-foreign-same-sha"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C5",
+      "label": "editable install, PYTHONPATH=foreign same-SHA copy (shadowing wins)",
+      "install": "editable",
+      "pythonpath": "foreign-same-sha",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.83,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.46s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "foreign-same-sha",
+          "raw": "/tmp/fresh07-matrix/tree-foreign-same-sha/arion/__init__.py",
+          "sentinel": "fresh07-foreign-same-sha"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C6",
+      "label": "wheel (non-editable) install, cwd outside the tree",
+      "install": "wheel",
+      "pythonpath": "unset",
+      "cwd": "/tmp (outside tree)",
+      "target": "/tmp/fresh07-matrix/tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-wheel/bin/python -m pytest /tmp/fresh07-matrix/tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.61,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.33s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "site-packages",
+          "raw": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "site-packages",
+          "raw": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C7",
+      "label": "wheel install, tree mutated AFTER install (parent/child split)",
+      "install": "wheel",
+      "pythonpath": "unset",
+      "cwd": "mutated tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-wheel/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.7,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.34s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "mutated-tree",
+          "raw": "/tmp/fresh07-matrix/tree-mutated/arion/__init__.py",
+          "sentinel": "fresh07-mutated-tree-after-install"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-mutated/scripts/audit_issue18_repro.py",
+          "arion": "site-packages",
+          "raw": "/tmp/fresh07-matrix/venv-wheel/lib/python3.11/site-packages/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C8",
+      "label": "editable install, cwd outside the tree",
+      "install": "editable",
+      "pythonpath": "unset",
+      "cwd": "/tmp (outside tree)",
+      "target": "/tmp/fresh07-matrix/tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest /tmp/fresh07-matrix/tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "xfailed": 1
+      },
+      "exit_code": 0,
+      "seconds": 0.81,
+      "tail": [
+        "x                                                                        [100%]",
+        "=========================== short test summary info ============================",
+        "XFAIL tree-main/tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 xfailed in 0.46s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "C9",
+      "label": "no install, PYTHONPATH=PR #30 tree (different code at a different SHA)",
+      "install": "none",
+      "pythonpath": "tree-pr30",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append]",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "failed": 1
+      },
+      "exit_code": 1,
+      "seconds": 0.79,
+      "tail": [
+        "=================================== FAILURES ===================================",
+        "[XPASS(strict)] Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "[XPASS(strict)] Issue #18 confirmed baseline defec",
+        "1 failed in 0.43s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-pr30",
+          "raw": "/tmp/fresh07-matrix/tree-pr30/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "F1",
+      "label": "gate FILE, editable install",
+      "install": "editable",
+      "pythonpath": "unset",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "passed": 10,
+        "xfailed": 12
+      },
+      "exit_code": 0,
+      "seconds": 2.09,
+      "tail": [
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "10 passed, 12 xfailed in 1.71s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "F2",
+      "label": "gate FILE, no install, no PYTHONPATH",
+      "install": "none",
+      "pythonpath": "unset",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "failed": 1,
+        "passed": 10,
+        "xfailed": 11
+      },
+      "exit_code": 1,
+      "seconds": 1.93,
+      "tail": [
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F09-provider-read-bound] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "1 failed, 10 passed, 11 xfailed in 1.57s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "IMPORT-FAILED",
+          "raw": "<IMPORT-FAILED: ModuleNotFoundError(\"No module named 'arion'\")>",
+          "sentinel": ""
+        }
+      ],
+      "attest_all_count": 2
+    },
+    {
+      "id": "F3",
+      "label": "gate FILE, no install, PYTHONPATH=tree",
+      "install": "none",
+      "pythonpath": "tree-main",
+      "cwd": "tree",
+      "target": "tests/test_issue18_audit_regressions.py",
+      "command": "/tmp/fresh07-matrix/venv-none/bin/python -m pytest tests/test_issue18_audit_regressions.py -o addopts= -q -p no:cacheprovider -p fresh07_probe_plugin --tb=line -rxX",
+      "summary": {
+        "passed": 10,
+        "xfailed": 12
+      },
+      "exit_code": 0,
+      "seconds": 2.15,
+      "tail": [
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR",
+        "10 passed, 12 xfailed in 1.77s"
+      ],
+      "attest_parent": [
+        {
+          "argv0": "pytest-plugin",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_child": [
+        {
+          "argv0": "/tmp/fresh07-matrix/tree-main/scripts/audit_issue18_repro.py",
+          "arion": "tree-main",
+          "raw": "/tmp/fresh07-matrix/tree-main/arion/__init__.py",
+          "sentinel": "<absent>"
+        }
+      ],
+      "attest_all_count": 2
+    }
+  ],
+  "count_flag_probe": [
+    {
+      "variant": "default addopts (-q from pyproject) + no extra flag",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py --tb=no -rxX -p no:cacheprovider",
+      "exit_code": 0,
+      "counts_line_present": true,
+      "parsed": {
+        "passed": 10,
+        "xfailed": 12
+      },
+      "last_line": [
+        "10 passed, 12 xfailed in 1.80s"
+      ]
+    },
+    {
+      "variant": "extra -q on top of addopts -q  => -qq",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py --tb=no -rxX -q -p no:cacheprovider",
+      "exit_code": 0,
+      "counts_line_present": false,
+      "parsed": {},
+      "last_line": [
+        "XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR"
+      ]
+    },
+    {
+      "variant": "addopts cleared (-o addopts=) + no -q",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py --tb=no -rxX -o addopts= -p no:cacheprovider",
+      "exit_code": 0,
+      "counts_line_present": true,
+      "parsed": {
+        "passed": 10,
+        "xfailed": 12
+      },
+      "last_line": [
+        "======================== 10 passed, 12 xfailed in 1.80s ========================"
+      ]
+    },
+    {
+      "variant": "addopts cleared + single -q",
+      "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_issue18_audit_regressions.py --tb=no -rxX -o addopts= -q -p no:cacheprovider",
+      "exit_code": 0,
+      "counts_line_present": true,
+      "parsed": {
+        "passed": 10,
+        "xfailed": 12
+      },
+      "last_line": [
+        "10 passed, 12 xfailed in 1.82s"
+      ]
+    }
+  ],
+  "notes": [
+    "Every case runs the tree extracted from an exact SHA; the source repo is never modified.",
+    "Attestation is produced INSIDE each process: the child by sitecustomize.py on PYTHONPATH, the parent (pytest) by a -p plugin loaded after sys.path setup.",
+    "Hook timing caveat: sitecustomize runs before `-m` prepends the cwd, so its '-m' row is not a faithful parent reading; parent rows therefore come only from the -p plugin.",
+    "A same-SHA foreign copy carries an inert sentinel, so identical test outcomes do not imply the same code was executed; the sentinel column is the discriminator.",
+    "Nothing here is a candidate result: no canonical candidate ref exists at run time."
+  ],
+  "installs": [
+    {
+      "mode": "none",
+      "venv": "/tmp/fresh07-matrix/venv-none"
+    },
+    {
+      "mode": "editable",
+      "exit_code": 0,
+      "stderr_tail": ""
+    },
+    {
+      "mode": "wheel",
+      "exit_code": 0,
+      "stderr_tail": ""
+    }
+  ],
+  "symlink_probe": {
+    "command": "/tmp/fresh07-matrix/venv-editable/bin/python -m pytest tests/test_capabilities.py -rs -o addopts= -q -p no:cacheprovider --tb=line",
+    "exit_code": 0,
+    "summary": {
+      "passed": 9,
+      "skipped": 1
+    },
+    "skip_lines": [
+      "SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform"
+    ]
+  },
+  "posix_symlink_supported": true
+}

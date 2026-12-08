@@ -1,0 +1,37 @@
+# F10 standalone-import mechanism @ 5c505a41 — 2026-12-06T10:07:41Z — LOCAL
+# python: Python 3.11.2 ; cwd for children: /tmp/outside (analogue of pytest tmp_path)
+
+## A. install editable
+arion      0.1.0   /tmp/cand
+
+## B. premise of tests/test_f10_child_import_attestation.py:80-89 — 'a standalone script cannot import the candidate'
+$ env -u PYTHONPATH /tmp/cand-venv/bin/python att.py
+child_arion= /tmp/cand/arion/__init__.py
+exit=0
+
+## C. same child, isolated interpreter (-I -S: no env vars, no user site, no script dir, no site-packages)
+$ env -u PYTHONPATH /tmp/cand-venv/bin/python -I -S att.py
+    ^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'arion'
+exit=1
+
+## D. the audit script under test, identical invocation to the test body (lines 83-87), NON-isolated
+$ env -u PYTHONPATH /tmp/cand-venv/bin/python /tmp/cand/scripts/audit_issue18_repro.py --case crash_append_duplicate
+exit=1
+--- stdout/stderr (tail) ---
+{"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+assert 'reproduced' not in out.stdout -> WOULD FAIL (string present)
+
+## E. same script, isolated interpreter (test-only one-flag remedy, NOT applied to the test)
+$ env -u PYTHONPATH /tmp/cand-venv/bin/python -I -S /tmp/cand/scripts/audit_issue18_repro.py --case crash_append_duplicate
+exit=1
+--- stdout/stderr (tail) ---
+Traceback (most recent call last):
+  File "/tmp/cand/scripts/audit_issue18_repro.py", line 29, in <module>
+    from arion.bootstrap import build_engine
+ModuleNotFoundError: No module named 'arion'
+assert out.returncode != 0 -> 
+assert 'reproduced' not in out.stdout -> WOULD PASS (string absent)
+
+## F. restore: uninstall
+arion_pip_count=0

@@ -1,0 +1,17 @@
+{
+  "mode": "wheel",
+  "tree": "/tmp/cand",
+  "python": "/tmp/wheel-venv/bin/python",
+  "python_version": "3.11.2",
+  "pytest_version": "pytest 9.2.0",
+  "cwd": "/tmp/cand",
+  "pythonpath": "unset",
+  "pip_arion": [
+    "arion      0.1.0"
+  ],
+  "parent_arion_file": "/tmp/cand/arion/__init__.py",
+  "child_arion_file": "/tmp/wheel-venv/lib/python3.11/site-packages/arion/__init__.py",
+  "child_import_ok": true,
+  "verdict": "OK",
+  "failures": []
+}

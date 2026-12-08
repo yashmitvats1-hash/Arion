@@ -1,0 +1,21 @@
+# Fresh-07 environment (generated 2026-12-06T04:38:22Z)
+$ uname -a
+Linux e2b.local 6.1.158+ #1 SMP PREEMPT_DYNAMIC Mon May 11 18:48:24 UTC 2026 x86_64 GNU/Linux
+
+$ python3 -V
+Python 3.11.2
+
+$ .venv/bin/python -V
+Python 3.11.2
+
+$ .venv/bin/python -c 'import pytest;print(pytest.__version__)'
+9.2.0
+
+$ git --version
+git version 2.39.5
+
+$ nproc
+2
+
+# Note: .venv created locally for this read-only onboarding (gitignored, not committed).
+# Install state for the counted suite run: pip install -e . --no-deps (editable).

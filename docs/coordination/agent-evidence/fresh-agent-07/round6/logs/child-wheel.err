@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/tmp/cand/scripts/audit_issue18_repro.py", line 629, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/tmp/cand/scripts/audit_issue18_repro.py", line 621, in main
+    result = CASES[name](root)
+             ^^^^^^^^^^^^^^^^^
+  File "/tmp/cand/scripts/audit_issue18_repro.py", line 431, in crash_append_duplicate
+    _attest_child_tree(root, child)
+  File "/tmp/cand/scripts/audit_issue18_repro.py", line 98, in _attest_child_tree
+    raise RuntimeError(
+RuntimeError: crash child imported another tree: {"child_returncode": 86, "child_stdout": "", "child_stderr": "", "parent_tree": "/tmp/wheel-venv/lib/python3.11/site-packages/arion/__init__.py", "child_tree": "/tmp/cand/arion/__init__.py", "harness_tree": "/tmp/cand/arion/__init__.py"}

@@ -1,0 +1,1 @@
+{"after_crash": "BASEA", "after_restart": "BASEA", "append_attempts_total": 1, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "blocked", "recovery_records": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}

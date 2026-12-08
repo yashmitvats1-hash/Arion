@@ -1,0 +1,4 @@
+PASS  capability denies symlink escape                    CapabilityError: path escapes sandbox: 'escape.txt'
+PASS  legitimate in-sandbox read still works              {'action': 'read', 'capability': 'filesystem.read', 'path': 'notes.txt', 'size':
+PASS  second symlink_to raises OSError                    FileExistsError: [Errno 17] File exists: '/tmp/fresh07-symlink-qi_lnzwz/outside.txt' -> '/tmp/fresh07-symlink-qi_lnzwz/repo/escape.txt' -> test skips with 'symlinks not supported on this platform'
+PASS  platform supports symlinks (skip message is false)  link.is_symlink()=True

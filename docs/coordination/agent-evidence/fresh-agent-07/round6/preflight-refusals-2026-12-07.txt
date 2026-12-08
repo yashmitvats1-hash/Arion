@@ -1,0 +1,50 @@
+# Fresh-07 preflight refusals — 2026-12-07T08:21:19Z — LOCAL, source 5c505a41
+# Each block asserts the tool REFUSES an environment that is not the declared mode.
+
+## R1: claim clean while an editable install is present (expect REFUSED)
+
+REFUSED: environment is not the declared mode `clean`
+    "mode clean but arion is installed: ['arion      0.1.0   /tmp/cand']",
+    "mode clean but a child outside the tree imported /tmp/cand/arion/__init__.py"
+  ]
+}
+rc=1
+
+## R2: claim editable while nothing is installed (expect REFUSED)
+
+REFUSED: environment is not the declared mode `editable`
+    "mode editable but pip shows nothing (editable flag not detected)",
+    "mode editable but a child outside the tree imported ModuleNotFoundError/cannot import"
+  ]
+}
+rc=1
+
+## R3: claim foreign-pythonpath without supplying one (expect REFUSED)
+
+REFUSED: environment is not the declared mode `foreign-pythonpath`
+  "failures": [
+    "mode foreign-pythonpath without --pythonpath"
+  ]
+}
+rc=1
+
+## R4: claim wheel while the checkout shadows site-packages (expect REFUSED under the stricter older rule) / or OK
+  "child_import_ok": true,
+  "verdict": "OK",
+  "failures": []
+}
+
+OK: environment verified as declared mode `wheel`
+rc=0
+
+## R5: claim clean on the wheel venv (expect REFUSED: arion installed)
+
+REFUSED: environment is not the declared mode `clean`
+    "mode clean but arion is installed: ['arion      0.1.0']",
+    "mode clean but a child outside the tree imported /tmp/wheel-venv/lib/python3.11/site-packages/arion/__init__.py"
+  ]
+}
+rc=1
+
+## restore: both venvs uninstalled
+cand_venv_arion=0 wheel_venv_arion=0

@@ -1,0 +1,58 @@
+{
+  "label": "unpatched-clean",
+  "evidence_class": "local",
+  "mode": "focused",
+  "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "report_sha": "7b0d0f1537f6ad21d828269e169815cfdd5bba30",
+  "environment": {
+    "install": "none",
+    "pythonpath": "unset",
+    "cwd": "/tmp/cand",
+    "sys_path0": "/tmp/cand",
+    "python_version": "3.11.2",
+    "pytest_version": "9.2.0"
+  },
+  "invocation": "env -u PYTHONPATH /tmp/cand-venv/bin/python -m pytest -o addopts=\"\" -q -p no:cacheprovider -rA --junitxml=run.xml tests/test_f10_child_import_attestation.py tests/test_cli_scheduler_watch.py tests/test_lock_fairness_subprocess.py tests/test_capabilities.py::test_escape_via_symlink_blocked tests/test_issue18_audit_regressions.py",
+  "counts": {
+    "failed": 0,
+    "passed": 37,
+    "skipped": 2,
+    "xfailed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "deselected": 0,
+    "warnings": 0,
+    "collected": 39
+  },
+  "summary_line": "37 passed, 2 skipped in 14.13s",
+  "exit_code": 0,
+  "arion_file": "/tmp/cand/arion/__init__.py",
+  "child_attestation": true,
+  "failed_nodes": [],
+  "skipped_nodes": [
+    "tests/test_capabilities.py::test_escape_via_symlink_blocked",
+    "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]"
+  ],
+  "xfailed_nodes": [],
+  "node_id_source": "junit",
+  "counts_source": "junit-totals",
+  "junit_totals": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 2
+  },
+  "counts_conflicts": [],
+  "log_summary_counts": {
+    "failed": 0,
+    "passed": 37,
+    "skipped": 2,
+    "xfailed": 0,
+    "xpassed": 0,
+    "errors": 0,
+    "deselected": 0,
+    "warnings": 0
+  },
+  "log": "r6-unpatched-clean.log",
+  "junit": "r6-unpatched-clean.xml"
+}

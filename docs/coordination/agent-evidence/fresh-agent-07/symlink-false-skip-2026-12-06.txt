@@ -1,0 +1,56 @@
+# Fresh-07: F19-10 / D7 symlink false-skip mechanism, reproduced directly
+# Generated 2026-12-06T04:38:56Z; source main@77dad38ed05e4992a471f86c205a626e96ab81a0
+
+## Source under inspection
+$ sed -n '55,76p' tests/conftest.py
+@pytest.fixture
+def sandbox(tmp_path: Path) -> Path:
+    """A fake repository with known files, used as the capability sandbox."""
+    root = tmp_path / "repo"
+    root.mkdir()
+    (root / "README.md").write_text("# Test Repo\n\nA sandboxed repo for Arion tests.\n", encoding="utf-8")
+    (root / "notes.txt").write_text("hello arion\n", encoding="utf-8")
+    (root / "docs").mkdir()
+    (root / "docs" / "design.md").write_text("# Design\n\nRead-only capability spec.\n", encoding="utf-8")
+    # a symlink escaping the sandbox, to prove the boundary holds
+    outside = tmp_path / "outside.txt"
+    outside.write_text("secret", encoding="utf-8")
+    try:
+        (root / "escape.txt").symlink_to(outside)
+    except OSError:
+        pass  # symlink unsupported on this platform: boundary test will skip
+    return root
+
+
+@pytest.fixture
+def db_path(tmp_path: Path) -> str:
+    return str(tmp_path / "arion.db")
+
+$ sed -n '46,57p' tests/test_capabilities.py
+def test_escape_via_symlink_blocked(sandbox, tmp_path):
+    outside = tmp_path / "outside.txt"
+    outside.write_text("secret", encoding="utf-8")
+    link = sandbox / "escape.txt"
+    try:
+        link.symlink_to(outside)
+    except OSError:
+        pytest.skip("symlinks not supported on this platform")
+    cap = FilesystemReadCapability(sandbox)
+    with pytest.raises(CapabilityError):
+        cap.execute("read", {"path": "escape.txt"})
+
+
+## Direct reproduction of the mechanism (identical fixture shape, no pytest)
+fixture symlink created: True
+test symlink_to raised: FileExistsError [Errno 17] File exists: '/tmp/tmptry05iyt/outside.txt' -> '/tmp/tmptry05iyt/repo/escape.txt'
+-> the test's 'except OSError: pytest.skip("symlinks not supported")' path is taken
+-> symlinks ARE supported in this environment; the skip message is false
+
+## Observed skip in the full-suite run (same SHA, editable install)
+2 skipped in the counted run; the identity of the skips is in suite-main-77dad38-2026-12-06.log / -rs
+
+## Skip identity ($ .venv/bin/python -m pytest tests/test_capabilities.py -rs -o addopts='' -q -p no:cacheprovider)
+.....s....                                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+9 passed, 1 skipped in 0.04s
