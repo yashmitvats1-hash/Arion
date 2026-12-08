@@ -1,0 +1,27 @@
+== date ==
+2026-12-06T04:28:13Z
+== environment ==
+Python 3.11.2
+git version 2.39.5
+gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+== main (live remote ref) ==
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+== coordination branch (live remote ref) ==
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+== candidate/reliability branch check ==
+candidate-check-exit=0
+== open PR heads (live) ==
+30	OPEN	false	arena/851b650e-arion	15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+31	OPEN	true	arena/37d122c8-arion	55c9f768afa31696134d4c76a9c83fdce5cc943a
+54	OPEN	true	arena/493ae8e6-arion	3f4c711377d9baafd85168ccdae8bb055b924346
+60	OPEN	false	arena/b359d664-arion	8f1879fba37b85b909993ef9e2c86afc38d10ffd
+62	OPEN	true	arena/59278080-arion	5c505a413de867d485a53ad8d66da5bd097cb9c2
+63	OPEN	true	arena/851b650e-arion	15a3dd0f2ea6c25288635bbdee08b47f3f089f09
+== GitHub Actions runs ==
+0
+run-list-exit=0
+== .github/workflows on main ==
+{"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}gh: Not Found (HTTP 404)
+== report branch ==
+arena/d0367177-arion
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb

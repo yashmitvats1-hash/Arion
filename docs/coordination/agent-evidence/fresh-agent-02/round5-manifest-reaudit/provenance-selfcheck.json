@@ -1,0 +1,72 @@
+[
+  {
+    "check": "source_sha_declared",
+    "status": "PASS",
+    "detail": "5 40-hex SHA(s): ['5c505a413de867d485a53ad8d66da5bd097cb9c2', 'd635a517c8ec38233027859b257fa7b59c26a0f7']"
+  },
+  {
+    "check": "report_sha_declared",
+    "status": "PASS",
+    "detail": "report commit SHA present"
+  },
+  {
+    "check": "files_inspected",
+    "status": "PASS",
+    "detail": "files-inspected section found"
+  },
+  {
+    "check": "commands_recorded",
+    "status": "PASS",
+    "detail": "shell/pytest command recorded"
+  },
+  {
+    "check": "environment_runtime",
+    "status": "PASS",
+    "detail": "interpreter/pytest version recorded"
+  },
+  {
+    "check": "exit_code_recorded",
+    "status": "PASS",
+    "detail": "exit code recorded"
+  },
+  {
+    "check": "counts_declared",
+    "status": "PASS",
+    "detail": "declared counts: {'passed': 2794, 'failed': 0, 'skipped': 3, 'xfailed': 0}"
+  },
+  {
+    "check": "exact_node_ids",
+    "status": "PASS",
+    "detail": "4 distinct node ID(s)"
+  },
+  {
+    "check": "positive_negative_controls",
+    "status": "PASS",
+    "detail": "both control kinds named"
+  },
+  {
+    "check": "verdict_vocabulary",
+    "status": "PASS",
+    "detail": "PASS/FAIL/INCONCLUSIVE/NOT RUN present"
+  },
+  {
+    "check": "permission_errors_recorded",
+    "status": "PASS",
+    "detail": "no permission error claimed (n/a)"
+  },
+  {
+    "check": "counts_match_junit",
+    "status": "PASS",
+    "detail": "junit={'total': 2797, 'passed': 2794, 'failed': 0, 'errors': 0, 'skipped': 3, 'xfailed': 0}"
+  },
+  {
+    "check": "node_ids_present_in_junit",
+    "status": "INCONCLUSIVE",
+    "detail": "2 node ID(s) not found in JUnit: ['tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion', 'tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked']"
+  },
+  {
+    "check": "manifest_readable",
+    "status": "PASS",
+    "detail": "59 gates"
+  }
+]
