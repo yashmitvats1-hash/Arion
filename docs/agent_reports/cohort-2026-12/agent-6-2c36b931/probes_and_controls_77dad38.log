@@ -1,0 +1,25 @@
+=== scripts/audit_issue18_repro.py (Agent 6 domain cases on arion tree 86d8375181a48b37d31b2167cd1058ca0ef905b8 / main@77dad38ed05e4992a471f86c205a626e96ab81a0) ===
+{"case": "http_500", "goal_status": "completed", "http_status": 500, "reproduced": true, "requests": ["https://allowed.example.invalid/data"], "verification_policy": "schema_keys"}
+{"actions": [["git.log", "log"], ["git.log", "branches"]], "case": "git_dotgit_symlink", "outside_content_observed": true, "reproduced": true, "task_status": "completed"}
+{"case": "write_temp_symlink", "goal_status": "completed", "inside_is_symlink": true, "outside_after": "AGENT_PAYLOAD", "outside_before": "ORIGINAL", "reproduced": true, "verification_policy": "write_verified"}
+{"approval_count": 1, "approval_params_keys": ["content", "overwrite", "path"], "case": "approval_payload_swap", "file_content": "SUBSTITUTED_PAYLOAD", "fingerprint_unchanged": true, "goal_status": "completed", "reproduced": true}
+{"body": "OFF_POLICY_BODY", "case": "redirect_allowlist_mismatch", "direct_b_allowed_by_policy": false, "goal_status": "completed", "reproduced": true, "requests": ["https://a.example.invalid/start", "https://b.example.invalid/data"]}
+{"case": "provider_unbounded_read", "configured_max_bytes": 64, "oversize_rejected_after_read": true, "read_arguments": [null], "reproduced": true}
+{"after_crash": "BASEA", "after_restart": "BASEAA", "append_attempts_total": 2, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "completed", "recovery_records": 0, "reproduced": true, "resumed_task_status": "completed", "task_status": "completed"}
+{"case": "declaration_taxonomy_fail_open", "reproduced": true, "unknown_risk_completed_without_approval": true, "unknown_side_effect_completed_without_mutation_lock": true}
+{"case": "observation_non_finite", "contract": "normalize_observation promises finite JSON but json.dumps allows NaN/Infinity", "finding": "F12", "goal_status": "completed", "persisted_inf": true, "persisted_nan": true, "reproduced": true, "task_status": "completed"}
+=== scripts/audit_issue18_controls.py ===
+{"control": "model_forbidden_authority_field", "rejected": true}
+{"control": "model_extra_param", "rejected": true}
+{"control": "model_omitted_resource", "rejected": true}
+{"control": "model_oversized_param", "rejected": true}
+{"control": "model_deep_nesting", "rejected": true}
+{"control": "tool_output_non_mapping", "rejected": true}
+{"control": "tool_output_non_string_key", "rejected": true}
+{"control": "tool_output_cyclic", "rejected": true}
+{"control": "tool_output_oversize", "rejected": true}
+=== HTTP error-path secret leak vs 200 OK positive control ===
+{"goal_status": "active", "probe": "http_transport_error_url_leak_neutral_goal", "sinks": {"audit_events": {"frag_leaked": true, "query_leaked": true}, "episode": {"frag_leaked": true, "query_leaked": true}, "jsonl": {"frag_leaked": true, "query_leaked": true}, "reflection": {"frag_leaked": false, "query_leaked": true}, "step_error": {"frag_leaked": true, "query_leaked": true}, "task_error": {"frag_leaked": true, "query_leaked": true}}}
+{"goal_status": "completed", "leaks_in_sinks": {"audit_events": false, "episode": false, "jsonl": false, "step_result_url": false}, "probe": "http_200_positive_control_neutral_goal", "result_url": "https://allowed.example.invalid/item?[query omitted]#[fragment omitted]"}
+=== Multi-role capability validation / fingerprint / lock probe ===
+{"fp_resource_keys": ["resource", "resource_fingerprint", "resource_kind", "resource_redacted"], "lock_canonical_binds_only_primary": ["filesystem:path", "safe.txt"], "negative_concurrent_secondary_destination_lock_acquired_without_conflict": true, "negative_fingerprint_identical_after_secondary_role_swap_on_main": true, "negative_plan_validator_accepts_empty_secondary_role": true, "positive_authz_denies_secondary_escape": true, "positive_plan_validator_rejects_empty_primary_role": true, "probe": "multi_role_binding_gap"}

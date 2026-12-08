@@ -1,0 +1,59 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+collected 526 items
+
+tests/test_capabilities.py .....s....                                    [  1%]
+tests/test_capability_declaration_contract.py .......................... [  6%]
+..............                                                           [  9%]
+tests/test_capability_boundary_transit.py ...............                [ 12%]
+tests/test_bootstrap_registry_invariant.py ........                      [ 13%]
+tests/test_authz.py ....................                                 [ 17%]
+tests/test_authz_resource_set.py ...............                         [ 20%]
+tests/test_boundary_every_resource.py ...................                [ 24%]
+tests/test_resource_declaration.py ...............                       [ 26%]
+tests/test_resource_views.py ................                            [ 30%]
+tests/test_resource_presentation.py .......                              [ 31%]
+tests/test_url_boundary.py ................                              [ 34%]
+tests/test_http_engine_path.py ....                                      [ 35%]
+tests/test_write_capability.py ..........                                [ 37%]
+tests/test_write_authorization.py ..............                         [ 39%]
+tests/test_write_execution.py ......                                     [ 40%]
+tests/test_append_capability.py ...........                              [ 42%]
+tests/test_append_authorization.py ..............                        [ 45%]
+tests/test_append_execution.py .....                                     [ 46%]
+tests/test_gitlog_capability.py ........                                 [ 48%]
+tests/test_search.py ........                                            [ 49%]
+tests/test_observation_retention.py ........                             [ 51%]
+tests/test_sensitive_error_boundary.py .........                         [ 52%]
+tests/test_approval.py ....                                              [ 53%]
+tests/test_approval_queue.py ............                                [ 55%]
+tests/test_approval_expiry.py ........                                   [ 57%]
+tests/test_atomic_approval.py ...........                                [ 59%]
+tests/test_approval_compatibility_fencing.py ........                    [ 61%]
+tests/test_fingerprint_hardening.py ...                                  [ 61%]
+tests/test_approval_api.py ..........                                    [ 63%]
+tests/test_api_authz_unification.py ..........................           [ 68%]
+tests/test_webhook_api.py .............................................. [ 77%]
+.                                                                        [ 77%]
+tests/test_webhook_transport.py ..........................               [ 82%]
+tests/test_webhook_notifications.py .................................... [ 89%]
+...................................                                      [ 95%]
+tests/test_issue18_audit_regressions.py xxxxxxxxxxxx..........           [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F02-model-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F03-memory-skip] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F04-http-500] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F05-git-dotgit-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F06-write-temp-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F07-approval-payload] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F08-redirect-boundary] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F09-provider-read-bound] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+================= 513 passed, 1 skipped, 12 xfailed in 42.23s ==================

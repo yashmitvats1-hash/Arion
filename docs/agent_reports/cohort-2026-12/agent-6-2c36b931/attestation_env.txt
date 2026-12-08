@@ -1,0 +1,14 @@
+arion.__file__: /home/user/Arion/arion/__init__.py
+python_version: 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+pytest_version: 9.2.0
+platform: Linux-6.1.158+-x86_64-with-glibc2.36
+sqlite_version: 3.40.1
+HEAD: f32afa2071c35321d62768f81c99d7ce01073d94
+main: 77dad38ed05e4992a471f86c205a626e96ab81a0
+origin/coordination/30-agent-work-orders-2026-12-05: f32afa2071c35321d62768f81c99d7ce01073d94
+origin/candidate/reliability-2026-12-05: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+HEAD:arion: 86d8375181a48b37d31b2167cd1058ca0ef905b8
+main:arion: 86d8375181a48b37d31b2167cd1058ca0ef905b8
+HEAD:tests: 7b1603ffe91514204f8b2a3c15d95dc562fc8416
+main:tests: 7b1603ffe91514204f8b2a3c15d95dc562fc8416
+candidate^{tree}: 5410763bd0b46dab426bc28cceed0862cefd1d25
