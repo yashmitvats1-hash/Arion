@@ -1,0 +1,86 @@
+.FFFFF.....                                                              [100%]
+=================================== FAILURES ===================================
+_ test_successful_append_is_not_replayed_after_later_execution_failure_and_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_successful_append_is_not_0')
+
+    def test_successful_append_is_not_replayed_after_later_execution_failure_and_restart(tmp_path):
+        result = _run_replan_case(tmp_path / "execution", "execution")
+        assert result["cycle1"]["steps"][0]["status"] == "succeeded", result
+        assert result["cycle1"]["steps"][1]["status"] == "failed", result
+        assert result["task_count"] == 2, result
+        assert result["external_followup_exists"] is True, result
+        assert result["cycle2_goal_status"] == "completed", result
+>       assert result["cycle2_external_marker_lines"] == 1, result
+E       AssertionError: {'case': 'R5-execution', 'goal_id': 'goal_eb0d741a5d1c', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'fa...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_round5_multicycle_replay.py:37: AssertionError
+_ test_successful_append_is_not_replayed_after_later_verification_failure_and_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_successful_append_is_not_1')
+
+    def test_successful_append_is_not_replayed_after_later_verification_failure_and_restart(tmp_path):
+        result = _run_replan_case(tmp_path / "verification", "verify")
+        assert result["cycle1"]["steps"][0]["status"] == "succeeded", result
+        assert result["cycle1"]["steps"][1]["status"] == "failed", result
+        assert result["task_count"] == 2, result
+        assert result["external_followup_exists"] is True, result
+        assert result["cycle2_goal_status"] == "completed", result
+>       assert result["cycle2_external_marker_lines"] == 1, result
+E       AssertionError: {'case': 'R5-verify', 'goal_id': 'goal_fa6f01c17ae5', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'faile...tus': 'succeeded', ...}, {'index': 1, 'action': 'read', 'resource': 'r5-followup.txt', 'status': 'failed', ...}]}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_round5_multicycle_replay.py:47: AssertionError
+_ test_successful_append_is_not_replayed_after_later_policy_denial_and_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_successful_append_is_not_2')
+
+    def test_successful_append_is_not_replayed_after_later_policy_denial_and_restart(tmp_path):
+        result = _run_replan_case(tmp_path / "denial", "deny")
+        assert result["cycle1"]["steps"][0]["status"] == "succeeded", result
+        assert result["cycle1"]["steps"][1]["status"] == "failed", result
+        assert result["task_count"] == 2, result
+        assert result["cycle2_goal_status"] == "completed", result
+>       assert result["cycle2_external_marker_lines"] == 1, result
+E       AssertionError: {'case': 'R5-deny', 'goal_id': 'goal_e786ac82eea9', 'cycle1_goal_status': 'active', 'cycle1': {'task_status': 'failed'...s': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'failed', ...}]}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_round5_multicycle_replay.py:56: AssertionError
+_ test_successful_append_is_not_replayed_after_later_approval_denial_and_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_successful_append_is_not_3')
+
+    def test_successful_append_is_not_replayed_after_later_approval_denial_and_restart(tmp_path):
+        result = _run_replan_case(tmp_path / "approval-denied", "approval_denied")
+        assert result["cycle1_goal_status"] == "blocked", result
+        assert result["cycle1"]["steps"][0]["status"] == "succeeded", result
+        assert result["post_decision_task_status"] == "failed", result
+        assert result["approval_status_after_decision"] == ["denied"], result
+        assert result["task_count"] == 2, result
+        assert result["cycle2_goal_status"] == "completed", result
+>       assert result["cycle2_external_marker_lines"] == 1, result
+E       AssertionError: {'case': 'R5-approval_denied', 'goal_id': 'goal_d2f605620990', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_statu...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_round5_multicycle_replay.py:67: AssertionError
+_ test_successful_append_is_not_replayed_after_later_approval_expiry_and_restart _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-2/test_successful_append_is_not_4')
+
+    def test_successful_append_is_not_replayed_after_later_approval_expiry_and_restart(tmp_path):
+        result = _run_replan_case(tmp_path / "approval-expired", "approval_expired")
+        assert result["cycle1_goal_status"] == "blocked", result
+        assert result["cycle1"]["steps"][0]["status"] == "succeeded", result
+        assert result["expired_approval_ids"], result
+        assert result["post_decision_task_status"] == "failed", result
+        assert result["approval_status_after_decision"] == ["expired"], result
+        assert result["task_count"] == 2, result
+        assert result["cycle2_goal_status"] == "completed", result
+>       assert result["cycle2_external_marker_lines"] == 1, result
+E       AssertionError: {'case': 'R5-approval_expired', 'goal_id': 'goal_d1bedb5e81cd', 'cycle1_goal_status': 'blocked', 'cycle1': {'task_stat...': 'succeeded', ...}, {'index': 1, 'action': 'append', 'resource': 'r5-followup.log', 'status': 'pending', ...}]}, ...}
+E       assert 2 == 1
+
+tests/test_agent25_round5_multicycle_replay.py:80: AssertionError
+5 failed, 6 passed in 2.20s
+pytest_exit_code=1

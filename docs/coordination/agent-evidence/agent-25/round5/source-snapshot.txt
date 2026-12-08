@@ -1,0 +1,25 @@
+Agent 25 Round 5 candidate source attestation
+
+Frozen ref: refs/heads/candidate/reliability-2026-12-05
+Fetched ref: refs/remotes/origin/candidate/reliability-2026-12-05
+Candidate commit: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Commit parents: 2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+Commit subject: Merge candidate lineage: F10 child-import attestation (83f42ce) and evidence
+Root tree: 5410763bd0b46dab426bc28cceed0862cefd1d25
+arion/ tree: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests/ tree: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+
+GitHub compare API, verified during this run:
+- main@77dad38ed05e4992a471f86c205a626e96ab81a0...candidate/reliability-2026-12-05: ahead 61, behind 0.
+- work-order base d03f4b02d8dc68efe589f5f86d23d4f84091a235...candidate/reliability-2026-12-05: ahead 13, behind 0.
+- Commit status API: state pending, 0 statuses.
+- Check-runs API: 0 check runs.
+- PR #62 remains open at the same tested head; its check rollup is empty.
+
+Important local-repository caveat: this checkout has a shallow/grafted main ref. Local `git rev-list` reported 159 commits from its incomplete local graph, so that local count is not used as the candidate/main comparison. The GitHub compare API gives the canonical 61/0 count above.
+
+Isolated source protocol:
+- `git archive refs/remotes/origin/candidate/reliability-2026-12-05 | tar -x -C /tmp/arion-r5-export`
+- The archive has no `.git`; runner and uniquely owned tests were copied outside the checkout to `/tmp/arion-r5-runner`.
+- Pytest control attested `arion.__file__` beneath `ARION_EXPECT_ROOT=/tmp/arion-r5-export` and required `ARION_EXPECT_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2`.
+- This is local isolated-export evidence only. It is not a GitHub Actions run.

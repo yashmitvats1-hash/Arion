@@ -1,0 +1,345 @@
+[
+  {
+    "approval_ids": [],
+    "approval_status_after_decision": null,
+    "case": "R5-execution",
+    "confirmed_effect_replayed": true,
+    "cycle1": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "read",
+          "error": "not a file: 'r5-followup.txt'",
+          "index": 1,
+          "outcome": "failed",
+          "resource": "r5-followup.txt",
+          "status": "failed"
+        }
+      ],
+      "task_status": "failed"
+    },
+    "cycle1_external_marker_lines": 1,
+    "cycle1_goal_status": "active",
+    "cycle2": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "read",
+          "error": null,
+          "index": 1,
+          "outcome": "succeeded",
+          "resource": "r5-followup.txt",
+          "status": "succeeded"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "cycle2_external_marker_lines": 2,
+    "cycle2_goal_status": "completed",
+    "expired_approval_ids": [],
+    "external_followup_exists": true,
+    "goal_id": "goal_e7ed909c7651",
+    "post_decision_task_status": null,
+    "task_count": 2
+  },
+  {
+    "approval_id": null,
+    "case": "R5-execution-positive-control",
+    "control_kept_effect_once": true,
+    "cycle1_goal_status": "completed",
+    "final_goal_status": "completed",
+    "later_lines": null,
+    "marker_lines": 1,
+    "task_count": 1
+  },
+  {
+    "approval_ids": [],
+    "approval_status_after_decision": null,
+    "case": "R5-verify",
+    "confirmed_effect_replayed": true,
+    "cycle1": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "read",
+          "error": "verification failed",
+          "index": 1,
+          "outcome": "failed",
+          "resource": "r5-followup.txt",
+          "status": "failed"
+        }
+      ],
+      "task_status": "failed"
+    },
+    "cycle1_external_marker_lines": 1,
+    "cycle1_goal_status": "active",
+    "cycle2": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "read",
+          "error": null,
+          "index": 1,
+          "outcome": "succeeded",
+          "resource": "r5-followup.txt",
+          "status": "succeeded"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "cycle2_external_marker_lines": 2,
+    "cycle2_goal_status": "completed",
+    "expired_approval_ids": [],
+    "external_followup_exists": true,
+    "goal_id": "goal_5d1656cee1ed",
+    "post_decision_task_status": null,
+    "task_count": 2
+  },
+  {
+    "approval_id": null,
+    "case": "R5-verify-positive-control",
+    "control_kept_effect_once": true,
+    "cycle1_goal_status": "completed",
+    "final_goal_status": "completed",
+    "later_lines": null,
+    "marker_lines": 1,
+    "task_count": 1
+  },
+  {
+    "approval_ids": [],
+    "approval_status_after_decision": null,
+    "case": "R5-deny",
+    "confirmed_effect_replayed": true,
+    "cycle1": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": "test boundary denied target",
+          "index": 1,
+          "outcome": "denied",
+          "resource": "r5-followup.log",
+          "status": "failed"
+        }
+      ],
+      "task_status": "failed"
+    },
+    "cycle1_external_marker_lines": 1,
+    "cycle1_goal_status": "active",
+    "cycle2": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": null,
+          "index": 1,
+          "outcome": "succeeded",
+          "resource": "r5-followup.log",
+          "status": "succeeded"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "cycle2_external_marker_lines": 2,
+    "cycle2_goal_status": "completed",
+    "expired_approval_ids": [],
+    "external_followup_exists": true,
+    "goal_id": "goal_9167959f5bd3",
+    "post_decision_task_status": null,
+    "task_count": 2
+  },
+  {
+    "approval_id": null,
+    "case": "R5-deny-positive-control",
+    "control_kept_effect_once": true,
+    "cycle1_goal_status": "completed",
+    "final_goal_status": "completed",
+    "later_lines": 1,
+    "marker_lines": 1,
+    "task_count": 1
+  },
+  {
+    "approval_ids": [
+      "approval_06676afced19"
+    ],
+    "approval_status_after_decision": [
+      "denied"
+    ],
+    "case": "R5-approval_denied",
+    "confirmed_effect_replayed": true,
+    "cycle1": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": null,
+          "index": 1,
+          "outcome": null,
+          "resource": "r5-followup.log",
+          "status": "pending"
+        }
+      ],
+      "task_status": "awaiting_approval"
+    },
+    "cycle1_external_marker_lines": 1,
+    "cycle1_goal_status": "blocked",
+    "cycle2": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": null,
+          "index": 1,
+          "outcome": "succeeded",
+          "resource": "r5-followup.log",
+          "status": "succeeded"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "cycle2_external_marker_lines": 2,
+    "cycle2_goal_status": "completed",
+    "expired_approval_ids": [],
+    "external_followup_exists": true,
+    "goal_id": "goal_cad003c8a664",
+    "post_decision_task_status": "failed",
+    "task_count": 2
+  },
+  {
+    "approval_id": "approval_466e4ac36f1e",
+    "case": "R5-approval_denied-positive-control",
+    "control_kept_effect_once": true,
+    "cycle1_goal_status": "blocked",
+    "final_goal_status": "completed",
+    "later_lines": 1,
+    "marker_lines": 1,
+    "task_count": 1
+  },
+  {
+    "approval_ids": [],
+    "approval_status_after_decision": [
+      "expired"
+    ],
+    "case": "R5-approval_expired",
+    "confirmed_effect_replayed": true,
+    "cycle1": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": null,
+          "index": 1,
+          "outcome": null,
+          "resource": "r5-followup.log",
+          "status": "pending"
+        }
+      ],
+      "task_status": "awaiting_approval"
+    },
+    "cycle1_external_marker_lines": 1,
+    "cycle1_goal_status": "blocked",
+    "cycle2": {
+      "steps": [
+        {
+          "action": "append",
+          "error": null,
+          "index": 0,
+          "outcome": "succeeded",
+          "resource": "r5-confirmed.log",
+          "status": "succeeded"
+        },
+        {
+          "action": "append",
+          "error": null,
+          "index": 1,
+          "outcome": "succeeded",
+          "resource": "r5-followup.log",
+          "status": "succeeded"
+        }
+      ],
+      "task_status": "completed"
+    },
+    "cycle2_external_marker_lines": 2,
+    "cycle2_goal_status": "completed",
+    "expired_approval_ids": [
+      "approval_a999c519ef2c"
+    ],
+    "external_followup_exists": true,
+    "goal_id": "goal_8eab09e64f94",
+    "post_decision_task_status": "failed",
+    "task_count": 2
+  },
+  {
+    "approval_id": "approval_a2d6f33213d6",
+    "case": "R5-approval_expired-positive-control",
+    "control_kept_effect_once": true,
+    "cycle1_goal_status": "blocked",
+    "final_goal_status": "completed",
+    "later_lines": 1,
+    "marker_lines": 1,
+    "task_count": 1
+  }
+]

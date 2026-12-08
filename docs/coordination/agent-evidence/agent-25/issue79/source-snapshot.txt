@@ -1,0 +1,26 @@
+Issue #79 Agent 25 baseline source/ref snapshot
+
+Frozen validation ref: refs/heads/candidate/reliability-2026-12-05
+Verified remote SHA: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Root tree: 5410763bd0b46dab426bc28cceed0862cefd1d25
+arion/ tree: ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests/ tree: bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+
+GitHub API compare:
+- main@77dad38ed05e4992a471f86c205a626e96ab81a0...candidate/reliability-2026-12-05: 61 ahead / 0 behind.
+- d03f4b02d8dc68efe589f5f86d23d4f84091a235...candidate/reliability-2026-12-05: 13 ahead / 0 behind.
+- Baseline commit status API: pending, 0 statuses; check-runs API: 0.
+- `git ls-remote origin refs/heads/candidate/reliability-2026-12-05` returned the exact pinned SHA above. Search of candidate/remediation/reliability remote refs returned no new remediation ref; the only candidate ref found was this frozen baseline.
+
+Relevant live PR state inspected:
+- PR #62 open/draft, current head `81c013cc6d18ae88edec17097fba107dc55cf2d2`, base `a4e3fa4b8a6de86d5f56903e54281d2ca54950eb`. Current PR head parent is `958511d37117dbfac5761b2165d9e03073e31ac6`; that retry-patch commit's parent is frozen baseline `5c505a413de867d485a53ad8d66da5bd097cb9c2`. PR #62 has no check rollup. This PR head has not been designated the canonical immutable remediation SHA by Agent 1, so it is not treated as an accepted test target.
+- Agent 6 HTTP redaction prototype `3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf` has parent `ba3308ec8330b32e11da87ba2dfa44f3bbd49424`; Issue #79 identifies it as unfrozen prototype and it is outside this Agent 25 replay matrix.
+- PR #63 open; latest observed head `87a985e353e7c7d1a3859d760ab79b5b9f93c782`. No verified remediation-ref announcement was found in Issue #79 comments at inspection.
+
+Isolation:
+- Created `/tmp/arion-issue79-baseline` detached at exactly `5c505a413de867d485a53ad8d66da5bd097cb9c2`.
+- Exported the candidate with `git archive` to `/tmp/issue79-export` (no `.git`).
+- Copied only the Agent 25 test harness and unique test module into `/tmp/issue79-runner`; no repository `conftest.py` was loaded.
+- Parent pytest and all 29 probe worker subprocesses asserted their imported `arion.__file__` resolves inside `/tmp/issue79-export`, and that `ARION_EXPECT_SHA` was explicitly `5c505a413de867d485a53ad8d66da5bd097cb9c2`.
+
+No GitHub Actions run or CI result is claimed.
