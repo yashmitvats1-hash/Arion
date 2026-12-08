@@ -1,0 +1,177 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/arion-r6-a11r5-5c5-sjze8iel
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_01_control_shipped_catalog_provenance_and_resource_exclusion PASSED [ 10%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_02b_control_explicit_retry_false_blocks_verification_retry PASSED [ 20%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_02a_defect_omitted_retry_safe_retries_on_verification_failure FAILED [ 30%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_03b_control_explicit_retry_false_max_attempts_1_fences_goal PASSED [ 40%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_03a_defect_omitted_retry_safe_max_attempts_1_skips_recovery_and_replans FAILED [ 50%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_04b_control_explicit_mutating_is_classified_mutating PASSED [ 60%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_04a_defect_omitted_side_effects_treated_as_non_mutating_read_only FAILED [ 70%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_05b_control_fingerprint_binds_risk_and_side_effects PASSED [ 80%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_05a_defect_fingerprint_and_to_dict_drop_idempotent_reversible_and_provenance FAILED [ 90%]
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_06_control_adr064_idempotent_mutation_and_r3_g06_registration PASSED [100%]
+
+=================================== FAILURES ===================================
+__ test_a11_r5_02a_defect_omitted_retry_safe_retries_on_verification_failure ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-33/test_a11_r5_02a_defect_omitted0')
+
+    def test_a11_r5_02a_defect_omitted_retry_safe_retries_on_verification_failure(tmp_path):
+        """DEFECT (`engine.py:5964`): even if `engine.py:5899` were patched, omitting
+        `retry_safe` on a mutating action still retries on verification failure and
+        duplicates the disk mutation (`notes.txt == 'hello world world'`)."""
+        spec = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="high",
+            side_effects="mutating",
+            reversible=False,
+            idempotent=False,
+            # retry_safe intentionally OMITTED (UNDECLARED / UNKNOWN)
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        cap = _VerificationFailAppend(tmp_path / "sandbox", spec)
+        engine, gm, storage, sb = _build_append_harness(tmp_path, cap, max_attempts=2)
+        try:
+            gid = engine.submit_goal("append notes").id
+            engine.run_goal(gid)
+            task = gm.task_history(gid)[-1]
+            recoveries = list(engine.recovery_store.list_recoveries())
+>           assert cap.calls == 1, (
+                f"verification-failure path retried mutating append {cap.calls}x; "
+                f"notes.txt={(sb / 'notes.txt').read_text(encoding='utf-8')!r}"
+            )
+E           AssertionError: verification-failure path retried mutating append 2x; notes.txt='hello world world'
+E           assert 2 == 1
+E            +  where 2 = <test_agent11_round5_retry_declaration_audit._VerificationFailAppend object at 0x7fdb9e32c890>.calls
+
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py:228: AssertionError
+_ test_a11_r5_03a_defect_omitted_retry_safe_max_attempts_1_skips_recovery_and_replans _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-33/test_a11_r5_03a_defect_omitted0')
+
+    def test_a11_r5_03a_defect_omitted_retry_safe_max_attempts_1_skips_recovery_and_replans(tmp_path):
+        """DEFECT (`engine.py:5782, 6005, 6034`): even with `max_attempts=1` (where
+        `engine.py:5899` never retries), omitting `retry_safe` on a mutating action
+        skips `IN_DOUBT` / `mutation.requires_recovery` fencing (`recoveries == 0`,
+        `outcome == 'failed'`), so `run_goal` replans and duplicates the mutation!"""
+        spec = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="high",
+            side_effects="mutating",
+            reversible=False,
+            idempotent=False,
+            # retry_safe intentionally OMITTED (UNDECLARED / UNKNOWN)
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        cap = _RaisingAppend(tmp_path / "sandbox", spec)
+        engine, gm, storage, sb = _build_append_harness(tmp_path, cap, max_attempts=1)
+        try:
+            gid = engine.submit_goal("append notes").id
+            engine.run_goal(gid)
+            first_task = gm.task_history(gid)[0]
+            recoveries = list(engine.recovery_store.list_recoveries())
+>           assert first_task.steps[0].outcome == "in_doubt", (
+                f"expected in_doubt fence on failed mutating action with unknown retry_safe; "
+                f"got outcome={first_task.steps[0].outcome!r}, calls={cap.calls}, "
+                f"notes.txt={(sb / 'notes.txt').read_text(encoding='utf-8')!r}"
+            )
+E           AssertionError: expected in_doubt fence on failed mutating action with unknown retry_safe; got outcome='failed', calls=1, notes.txt='hello world'
+E           assert 'failed' == 'in_doubt'
+E             
+E             - in_doubt
+E             + failed
+
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py:315: AssertionError
+_ test_a11_r5_04a_defect_omitted_side_effects_treated_as_non_mutating_read_only _
+
+    def test_a11_r5_04a_defect_omitted_side_effects_treated_as_non_mutating_read_only():
+        """DEFECT (`registry.py:209-210, 567`): omitting `side_effects` leaves
+        `side_effects_declared=False` (UNKNOWN), yet resolves `spec.side_effects='read_only'`
+        so `is_mutating(spec)` returns False (skipping mutation locks, F10 journals,
+        V-AUTH-3 `trusted_verification`, and recovery fencing)."""
+        spec = ActionSpec(name="mystery", description="undeclared effects", required_scope="s:run")
+        assert spec.side_effects_declared is False
+        # Issue #61 / #78: undeclared side_effects is UNKNOWN, not safe/read-only.
+        assert is_mutating(spec) is True or getattr(spec, "replay_declared", False) is False
+>       assert spec.side_effects != "read_only", (
+            "omitted side_effects silently resolved to 'read_only', bypassing is_mutating() "
+            "containment, mutation locks, and V-AUTH-3 verification authority"
+        )
+E       AssertionError: omitted side_effects silently resolved to 'read_only', bypassing is_mutating() containment, mutation locks, and V-AUTH-3 verification authority
+E       assert 'read_only' != 'read_only'
+E        +  where 'read_only' = ActionSpec(name='mystery', description='undeclared effects', required_scope='s:run', params={}, risk='low', side_effects='read_only', reversible=True, idempotent=True, retry_safe=True, resource_kind=None, resource_param=None, param_schema=None, default_verification=None, security_relevant_params=[], resources=[], trusted_verification=()).side_effects
+
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py:354: AssertionError
+_ test_a11_r5_05a_defect_fingerprint_and_to_dict_drop_idempotent_reversible_and_provenance _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-33/test_a11_r5_05a_defect_fingerp0')
+
+    def test_a11_r5_05a_defect_fingerprint_and_to_dict_drop_idempotent_reversible_and_provenance(tmp_path):
+        """DEFECT (`engine.py:5564`, `registry.py:293`, `authz.py:112`):
+        1. `_authz_fingerprint` ignores `idempotent`, `retry_safe`, and `reversible`.
+        2. `ActionSpec.to_dict()` omits `*_declared` / `replay_declared` and lacks
+           `reversible_declared`."""
+        engine = build_engine(tmp_path / "t.db", tmp_path, model_config=OFFLINE)
+        try:
+            req_true = AuthorizationRequest(
+                actor=Actor.user("u"),
+                task_id="t",
+                step_index=0,
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "README.md"},
+                resource="README.md",
+                resource_kind=FS,
+                risk="low",
+                side_effects="read_only",
+                idempotent=True,
+                retry_safe=True,
+            )
+            req_false = AuthorizationRequest(
+                actor=Actor.user("u"),
+                task_id="t",
+                step_index=0,
+                capability="filesystem.read",
+                action="read",
+                scope="filesystem:read",
+                params={"path": "README.md"},
+                resource="README.md",
+                resource_kind=FS,
+                risk="low",
+                side_effects="read_only",
+                idempotent=False,
+                retry_safe=False,
+            )
+>           assert engine._authz_fingerprint(req_true) != engine._authz_fingerprint(req_false), (
+                "approval fingerprint unchanged across (idempotent=True, retry_safe=True) -> "
+                "(idempotent=False, retry_safe=False)"
+            )
+E           AssertionError: approval fingerprint unchanged across (idempotent=True, retry_safe=True) -> (idempotent=False, retry_safe=False)
+E           assert {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...} != {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...}
+E            +  where {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...} = _authz_fingerprint(AuthorizationRequest(actor=Actor(kind='user', name='u', hierarchy=()), task_id='t', step_index=0, capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'README.md'}, resource='README.md', resource_kind='filesystem:path', risk='low', side_effects='read_only', idempotent=True, retry_safe=True, resources=[]))
+E            +    where _authz_fingerprint = <arion.orchestration.engine.ArionEngine object at 0x7fdb9e8f2a90>._authz_fingerprint
+E            +  and   {'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', ...} = _authz_fingerprint(AuthorizationRequest(actor=Actor(kind='user', name='u', hierarchy=()), task_id='t', step_index=0, capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'README.md'}, resource='README.md', resource_kind='filesystem:path', risk='low', side_effects='read_only', idempotent=False, retry_safe=False, resources=[]))
+E            +    where _authz_fingerprint = <arion.orchestration.engine.ArionEngine object at 0x7fdb9e8f2a90>._authz_fingerprint
+
+tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py:442: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_02a_defect_omitted_retry_safe_retries_on_verification_failure
+FAILED tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_03a_defect_omitted_retry_safe_max_attempts_1_skips_recovery_and_replans
+FAILED tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_04a_defect_omitted_side_effects_treated_as_non_mutating_read_only
+FAILED tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py::test_a11_r5_05a_defect_fingerprint_and_to_dict_drop_idempotent_reversible_and_provenance
+========================= 4 failed, 6 passed in 0.64s ==========================

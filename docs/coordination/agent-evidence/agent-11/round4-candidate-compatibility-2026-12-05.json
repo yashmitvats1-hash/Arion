@@ -1,0 +1,260 @@
+{
+  "round": "Round 4 (Issue #61)",
+  "candidate_lineage_verified": {
+    "step1_canonical_base_sha": "d03f4b02d8dc68efe589f5f86d23d4f84091a235",
+    "step1_arion_tree": "906776843295cac07afa3b498dbe8af851086911",
+    "candidate_tested_source_sha": "c850715082d3618c7617669718ac785f4dec2401",
+    "candidate_f10_attestation_sha": "83f42cec3f76dac966d966529ddc598dd2990fe1",
+    "candidate_pr62_head_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "candidate_arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+    "candidate_tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335",
+    "c850715_83f42ce_5c505a4_arion_tree_identical": true
+  },
+  "exclusion_and_overlay_matrix": [
+    {
+      "label": "step1_canonical_base_d03f4b0",
+      "target_sha": "d03f4b02d8dc68efe589f5f86d23d4f84091a235",
+      "target_arion_tree": "906776843295cac07afa3b498dbe8af851086911",
+      "target_tests_tree": "6108f81647cbaa8aee0e4e7901d03a2510893056",
+      "arion_resource_files_in_target": 0,
+      "pure_manifest_path_overlap": [],
+      "child_import_attestation_verified": true,
+      "has_step_outcome": false,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.42s =============================="
+    },
+    {
+      "label": "candidate_port_c850715",
+      "target_sha": "c850715082d3618c7617669718ac785f4dec2401",
+      "target_arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+      "target_tests_tree": "0beec2e541e033db6f017fdeac4df0209ce34954",
+      "arion_resource_files_in_target": 0,
+      "pure_manifest_path_overlap": [],
+      "child_import_attestation_verified": true,
+      "has_step_outcome": true,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.43s =============================="
+    },
+    {
+      "label": "candidate_latest_pr62_5c505a4",
+      "target_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "target_arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+      "target_tests_tree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335",
+      "arion_resource_files_in_target": 0,
+      "pure_manifest_path_overlap": [],
+      "child_import_attestation_verified": true,
+      "has_step_outcome": true,
+      "pytest_returncode": 0,
+      "pytest_summary": "============================= 172 passed in 0.44s =============================="
+    }
+  ],
+  "isolated_resource_governor_retry_unknown_audit": {
+    "resource_source_sha": "fd3af58206869c1648d871aaacb11a41eef462af",
+    "resource_subtree_sha": "c677dea132e3f0180a9fe16822999f6c346c16ca",
+    "RetryGovernor_omitted_retry_safe": {
+      "allowed": true,
+      "reason": "allowed",
+      "attempts_used": 1
+    },
+    "ResourceGovernor_allow_retry_omitted_retry_safe": {
+      "allowed": true,
+      "reason": "allowed"
+    },
+    "ResourceGovernor_allow_retry_explicit_false_control": {
+      "allowed": false,
+      "reason": "not_retry_safe"
+    },
+    "non_bool_unknown_inputs": {
+      "None": "ValueError: retry_safe must be a bool",
+      "str_unknown": "ValueError: retry_safe must be a bool",
+      "object_sentinel": "ValueError: retry_safe must be a bool"
+    },
+    "degradation_level_actions": {
+      "0": {},
+      "1": {
+        "concurrency_scale": 0.5,
+        "model_tier_cap": "small"
+      },
+      "2": {
+        "concurrency_scale": 0.25,
+        "model_tier_cap": "local",
+        "reflection_enabled": false,
+        "planning_cache_preferred": true,
+        "defer_optional_goals": false
+      },
+      "3": {
+        "concurrency_scale": 0.25,
+        "model_tier_cap": null,
+        "reflection_enabled": false,
+        "planning_cache_preferred": true,
+        "defer_optional_goals": true
+      },
+      "4": {
+        "new_admissions": false,
+        "drain_inflight": true,
+        "notify_operator": true
+      }
+    }
+  },
+  "candidate_pr62_retry_unknown_audit": {
+    "candidate_arion_init": "/tmp/arion-r4-retry-unknown-7smdl2m5/arion/__init__.py",
+    "R4_RG_U1_all_undeclared_in_process_retry": {
+      "spec_flags": {
+        "side_effects": "read_only",
+        "side_effects_declared": false,
+        "idempotent": true,
+        "idempotent_declared": false,
+        "retry_safe": true,
+        "retry_safe_declared": false,
+        "reversible": true,
+        "has_reversible_declared_attr": false,
+        "replay_declared": false
+      },
+      "to_dict_keys_and_semantics": {
+        "side_effects": "read_only",
+        "idempotent": true,
+        "retry_safe": true,
+        "reversible": true
+      },
+      "to_dict_exposes_declared_flags": false,
+      "invocations_count": 2,
+      "step_attempts": 2,
+      "step_status": "failed",
+      "step_outcome": "failed",
+      "task_status": "failed",
+      "retrying_events": 1,
+      "mutation_attempted_events": 0,
+      "mutation_requires_recovery_events": 0,
+      "open_recoveries_count": 0
+    },
+    "R4_RG_U1_positive_control_explicit_read_retry_true": {
+      "spec_flags": {
+        "side_effects": "read_only",
+        "side_effects_declared": true,
+        "idempotent": true,
+        "idempotent_declared": true,
+        "retry_safe": true,
+        "retry_safe_declared": true,
+        "reversible": true,
+        "has_reversible_declared_attr": false,
+        "replay_declared": true
+      },
+      "to_dict_keys_and_semantics": {
+        "side_effects": "read_only",
+        "idempotent": true,
+        "retry_safe": true,
+        "reversible": true
+      },
+      "to_dict_exposes_declared_flags": false,
+      "invocations_count": 2,
+      "step_attempts": 2,
+      "step_status": "failed",
+      "step_outcome": "failed",
+      "task_status": "failed",
+      "retrying_events": 1,
+      "mutation_attempted_events": 0,
+      "mutation_requires_recovery_events": 0,
+      "open_recoveries_count": 0
+    },
+    "R4_RG_U2_mutating_with_undeclared_retry_safe": {
+      "spec_flags": {
+        "side_effects": "mutating",
+        "side_effects_declared": true,
+        "idempotent": true,
+        "idempotent_declared": false,
+        "retry_safe": true,
+        "retry_safe_declared": false,
+        "reversible": true,
+        "has_reversible_declared_attr": false,
+        "replay_declared": false
+      },
+      "to_dict_keys_and_semantics": {
+        "side_effects": "mutating",
+        "idempotent": true,
+        "retry_safe": true,
+        "reversible": true
+      },
+      "to_dict_exposes_declared_flags": false,
+      "invocations_count": 2,
+      "step_attempts": 2,
+      "step_status": "failed",
+      "step_outcome": "failed",
+      "task_status": "failed",
+      "retrying_events": 1,
+      "mutation_attempted_events": 2,
+      "mutation_requires_recovery_events": 0,
+      "open_recoveries_count": 0
+    },
+    "R4_RG_U2_positive_control_explicit_retry_false": {
+      "spec_flags": {
+        "side_effects": "mutating",
+        "side_effects_declared": true,
+        "idempotent": false,
+        "idempotent_declared": true,
+        "retry_safe": false,
+        "retry_safe_declared": true,
+        "reversible": true,
+        "has_reversible_declared_attr": false,
+        "replay_declared": false
+      },
+      "to_dict_keys_and_semantics": {
+        "side_effects": "mutating",
+        "idempotent": false,
+        "retry_safe": false,
+        "reversible": true
+      },
+      "to_dict_exposes_declared_flags": false,
+      "invocations_count": 1,
+      "step_attempts": 1,
+      "step_status": "failed",
+      "step_outcome": "in_doubt",
+      "task_status": "failed",
+      "retrying_events": 0,
+      "mutation_attempted_events": 1,
+      "mutation_requires_recovery_events": 1,
+      "open_recoveries_count": 0
+    },
+    "R4_RG_U4_clean_candidate_a19_violations": [],
+    "R4_RG_U4_a19_excluded_packages": [
+      "initiative",
+      "identity",
+      "maintenance",
+      "collaboration",
+      "self_improve",
+      "self_improvement",
+      "governor",
+      "resource_governor"
+    ],
+    "R4_RG_U4_overlay_detection_check": {
+      "overlaid_arion_resource_violations_default_checker": [],
+      "overlaid_arion_resource_violations_when_resource_added": [
+        "excluded package present: arion/resource/ (11 module(s): __init__.py, budget.py, cache.py, degradation.py...)",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.budget",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.pricing",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.model_policy",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.governor",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.degradation",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.estimator",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.scheduling",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.limits",
+        "import of excluded subsystem: arion/resource/__init__.py imports arion.resource.cache",
+        "import of excluded subsystem: arion/resource/budget.py imports arion.resource.errors",
+        "import of excluded subsystem: arion/resource/estimator.py imports arion.resource.pricing",
+        "import of excluded subsystem: arion/resource/estimator.py imports arion.resource.errors",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.budget",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.pricing",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.model_policy",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.degradation",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.estimator",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.errors",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.cache",
+        "import of excluded subsystem: arion/resource/governor.py imports arion.resource.limits",
+        "import of excluded subsystem: arion/resource/limits.py imports arion.resource.errors",
+        "import of excluded subsystem: arion/resource/model_policy.py imports arion.resource.degradation",
+        "import of excluded subsystem: arion/resource/model_policy.py imports arion.resource.estimator",
+        "import of excluded subsystem: arion/resource/model_policy.py imports arion.resource.errors",
+        "import of excluded subsystem: arion/resource/scheduling.py imports arion.resource.errors"
+      ]
+    }
+  }
+}
