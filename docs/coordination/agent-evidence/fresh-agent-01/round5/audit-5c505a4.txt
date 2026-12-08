@@ -1,0 +1,109 @@
+manifest provenance audit (read-only)
+manifest        : docs/coordination/agent-evidence/fresh-agent-01/round5/gate-manifest-snapshot-d635a517.json
+rows            : 59
+expect-pin      : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+collected input : docs/coordination/agent-evidence/fresh-agent-01/round5/collected-5c505a4.txt
+skips input     : docs/coordination/agent-evidence/fresh-agent-01/round5/skips-5c505a4.txt
+
+verdict counts (a row may carry several):
+  ABSENT_AT_PIN          16
+  CLAIMED_PRESENT_BUT_ABSENT 2
+  NODE_MISSING           3
+  NODE_OUTSIDE_TESTPATHS 4
+  PENDING                17
+  OK (no finding)        40
+
+manifest-level findings:
+  - CANONICAL_HEAD_STALE: pr62_canonical_candidate_measured=8959ba233e3599e70ecf3f85a27967a2dc8a36ce != frozen pin 5c505a413de867d485a53ad8d66da5bd097cb9c2
+  - REF_ABBREVIATED (4): pr58_agent19=cdfd4985, pr57_agent22=7fdb1b95, pr59_agent29=85f2eda4, pr52_agent30=caf85af9
+  - NO_EXECUTION_FIELDS: no row or manifest field can hold command / exit code / environment / accounting / run id, so no row can carry its own evidence
+  - NO_GENERATED_FROM_SHA: the manifest does not state the tree it was generated against
+  - FORBIDDEN_SKIP_OBSERVED: tests/test_capabilities.py::test_escape_via_symlink_blocked matches ['tests.test_capabilities::test_escape_via_symlink_blocked']
+  - FORBIDDEN_SKIP_OBSERVED: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET] matches ['*[NOTSET]*']
+
+static presence at 5c505a413de867d485a53ad8d66da5bd097cb9c2 (status x tree state):
+  pending_authoring_by_agent19       NO-NODE      1
+  pending_port_from_pr57             FILE-ABSENT  6
+  pending_port_from_pr58             FILE-ABSENT  4
+  pending_port_from_pr59             FILE-ABSENT  4
+  pending_pytest_wrapper_from_pr52   NO-NODE      2
+  present_on_pr38                    FILE-ABSENT  2
+  present_on_pr62                    DEF-PRESENT  40
+  ! A27-AUTONOMY-EXCL            present_on_pr38                  FILE-ABSENT  CLAIMED-PRESENT-BUT-ABSENT
+  ! A27-SYMLINK-ACTIVE           present_on_pr38                  FILE-ABSENT  CLAIMED-PRESENT-BUT-ABSENT
+  ! A19-AUTONOMY-PKG             pending_port_from_pr58           FILE-ABSENT  declared pending
+  ! A19-AUTONOMY-IMP             pending_port_from_pr58           FILE-ABSENT  declared pending
+  ! A19-AUTONOMY-PLANTED-PKG     pending_port_from_pr58           FILE-ABSENT  declared pending
+  ! A19-AUTONOMY-PLANTED-IMP     pending_port_from_pr58           FILE-ABSENT  declared pending
+  ! A22-M01B-HTTP200             pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A22-M08A-MISSING-STATUS      pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A22-M09-UNKNOWN-POLICY       pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A22-M11B-SCHEMA-NON-LIST     pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A22-M12A-NO-OVERRIDE         pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A22-M12B-NO-WIDEN-5XX        pending_port_from_pr57           FILE-ABSENT  declared pending
+  ! A29-SG-F10-CRASH-PIN         pending_port_from_pr59           FILE-ABSENT  declared pending
+  ! A29-SG-F10-CHILD-ATTEST      pending_port_from_pr59           FILE-ABSENT  declared pending
+  ! A29-SG-REGISTERED            pending_port_from_pr59           FILE-ABSENT  declared pending
+  ! A29-SG-ISSUE18-ERRORS        pending_port_from_pr59           FILE-ABSENT  declared pending
+
+rows:
+  gate_id                      status                           node       verdict
+  F01                          present_on_pr62                  collected  OK
+  F02                          present_on_pr62                  collected  OK
+  F03                          present_on_pr62                  collected  OK
+  F04                          present_on_pr62                  collected  OK
+  F05                          present_on_pr62                  collected  OK
+  F06                          present_on_pr62                  collected  OK
+  F07                          present_on_pr62                  collected  OK
+  F08                          present_on_pr62                  collected  OK
+  F09                          present_on_pr62                  collected  OK
+  F10                          present_on_pr62                  collected  OK
+  F11                          present_on_pr62                  collected  OK
+  F12                          present_on_pr62                  collected  OK
+  R3-G01                       present_on_pr62                  collected  OK
+  R3-G02                       present_on_pr62                  collected  OK
+  R3-G03                       present_on_pr62                  collected  OK
+  R3-G04                       present_on_pr62                  collected  OK
+  R3-G05                       present_on_pr62                  collected  OK
+  R3-G06                       present_on_pr62                  collected  OK
+  R21-C01-mem-on               present_on_pr62                  collected  OK
+  R21-C01-restart              present_on_pr62                  collected  OK
+  R21-C02-mem-on               present_on_pr62                  collected  OK
+  R21-C03                      present_on_pr62                  collected  OK
+  R21-C04-mem-auth             present_on_pr62                  collected  OK
+  R21-C05-perm-belief          present_on_pr62                  collected  OK
+  R21-C06-http-200             present_on_pr62                  collected  OK
+  R21-C07-no-policy            present_on_pr62                  collected  OK
+  R21-C07-mem-on               present_on_pr62                  collected  OK
+  R21-C07-empty-policy         present_on_pr62                  collected  OK
+  R21-C07-mem-off              present_on_pr62                  collected  OK
+  R21-C08-mem-on               present_on_pr62                  collected  OK
+  R21-C09-mem-on               present_on_pr62                  collected  OK
+  R21-C10-conflict             present_on_pr62                  collected  OK
+  R21-C11-legacy-episode       present_on_pr62                  collected  OK
+  R21-C11-poisoned-belief      present_on_pr62                  collected  OK
+  R21-C12-correct-avoid        present_on_pr62                  collected  OK
+  R22-C08-run_task             present_on_pr62                  collected  OK
+  R22-C08-run_tasks            present_on_pr62                  collected  OK
+  R22-C09-second-restart-on    present_on_pr62                  collected  OK
+  R22-C11-poisoned-prefer      present_on_pr62                  collected  OK
+  R22-C14-restart-skip         present_on_pr62                  collected  OK
+  A27-AUTONOMY-EXCL            present_on_pr38                  absent     ABSENT_AT_PIN;CLAIMED_PRESENT_BUT_ABSENT
+  A27-SYMLINK-ACTIVE           present_on_pr38                  absent     ABSENT_AT_PIN;CLAIMED_PRESENT_BUT_ABSENT
+  A19-AUTONOMY-PKG             pending_port_from_pr58           absent     NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A19-AUTONOMY-IMP             pending_port_from_pr58           absent     NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A19-AUTONOMY-PLANTED-PKG     pending_port_from_pr58           absent     NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A19-AUTONOMY-PLANTED-IMP     pending_port_from_pr58           absent     NODE_OUTSIDE_TESTPATHS;PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A19-F07B-RESOURCE-APPROVAL   pending_authoring_by_agent19     missing    NODE_MISSING;PENDING
+  A22-M01B-HTTP200             pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A22-M08A-MISSING-STATUS      pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A22-M09-UNKNOWN-POLICY       pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A22-M11B-SCHEMA-NON-LIST     pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A22-M12A-NO-OVERRIDE         pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A22-M12B-NO-WIDEN-5XX        pending_port_from_pr57           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A29-SG-F10-CRASH-PIN         pending_port_from_pr59           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A29-SG-F10-CHILD-ATTEST      pending_port_from_pr59           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A29-SG-REGISTERED            pending_port_from_pr59           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A29-SG-ISSUE18-ERRORS        pending_port_from_pr59           absent     PENDING;ABSENT_AT_PIN;ABSENT_AS_DECLARED_PENDING
+  A30-GOAL-ACCEPTANCE          pending_pytest_wrapper_from_pr52 missing    NODE_MISSING;PENDING
+  A30-ISSUE45-PROBES           pending_pytest_wrapper_from_pr52 missing    NODE_MISSING;PENDING

@@ -1,0 +1,1291 @@
+{
+  "tree_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "collected": 2797,
+  "gate_files": [
+    "tests/test_issue18_audit_regressions.py",
+    "tests/test_round3_coordination_gates.py",
+    "tests/test_round21_outcome_truth.py",
+    "tests/test_round22_false_success_loop.py"
+  ],
+  "rows": [
+    {
+      "gate_id": "F01",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F02",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F03",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F04",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F05",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F06",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F07",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F08",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F09",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F10",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F11",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "F12",
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+      "collected_at_sha": true,
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G01",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "135",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G02",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "165",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G03",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "221",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G04",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "265",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G05",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "299",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R3-G06",
+      "node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "collected_at_sha": true,
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "436",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C01-mem-on",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "265",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C01-restart",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "284",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C02-mem-on",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "326",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C03",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "381",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C04-mem-auth",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "490",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C05-perm-belief",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "555",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C06-http-200",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "628",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C07-no-policy",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "647",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C07-mem-on",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "688",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C07-empty-policy",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "708",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C07-mem-off",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "732",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C08-mem-on",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "750",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C09-mem-on",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "867",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C10-conflict",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "941",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C11-legacy-episode",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1028",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C11-poisoned-belief",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1044",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R21-C12-correct-avoid",
+      "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+      "collected_at_sha": true,
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1094",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R22-C08-run_task",
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+      "collected_at_sha": true,
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "644",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R22-C08-run_tasks",
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+      "collected_at_sha": true,
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "644",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R22-C09-second-restart-on",
+      "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+      "collected_at_sha": true,
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "700",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R22-C11-poisoned-prefer",
+      "node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+      "collected_at_sha": true,
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "796",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "R22-C14-restart-skip",
+      "node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+      "collected_at_sha": true,
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "838",
+      "state": "OK",
+      "status": "present_on_pr62"
+    },
+    {
+      "gate_id": "A27-AUTONOMY-EXCL",
+      "node_id": "tests/test_ci_reproducibility_contract.py::test_autonomy_excluded_subsystems_absent_from_arion",
+      "collected_at_sha": false,
+      "file": "tests/test_ci_reproducibility_contract.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "present_on_pr38"
+    },
+    {
+      "gate_id": "A27-SYMLINK-ACTIVE",
+      "node_id": "tests/test_ci_reproducibility_contract.py::test_filesystem_read_symlink_escape_actively_blocked",
+      "collected_at_sha": false,
+      "file": "tests/test_ci_reproducibility_contract.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "present_on_pr38"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PKG",
+      "node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_excluded_package_or_module_in_arion",
+      "collected_at_sha": false,
+      "file": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr58"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-IMP",
+      "node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_no_module_imports_excluded_subsystem",
+      "collected_at_sha": false,
+      "file": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr58"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-PKG",
+      "node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_package",
+      "collected_at_sha": false,
+      "file": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr58"
+    },
+    {
+      "gate_id": "A19-AUTONOMY-PLANTED-IMP",
+      "node_id": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py::test_checker_detects_a_planted_import",
+      "collected_at_sha": false,
+      "file": "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr58"
+    },
+    {
+      "gate_id": "A19-F07B-RESOURCE-APPROVAL",
+      "node_id": null,
+      "collected_at_sha": false,
+      "file": null,
+      "def_line": "",
+      "state": "NO-NODE",
+      "status": "pending_authoring_by_agent19"
+    },
+    {
+      "gate_id": "A22-M01B-HTTP200",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m01b_http200_under_explicit_http_status_ok_succeeds",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A22-M08A-MISSING-STATUS",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m08a_missing_status_key_fails_closed_under_schema_keys",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A22-M09-UNKNOWN-POLICY",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m09_unknown_policy_fails_closed_and_emits_verification_failed",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A22-M11B-SCHEMA-NON-LIST",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m11b_malformed_schema_keys_non_list_fails_closed",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A22-M12A-NO-OVERRIDE",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m12a_proposer_cannot_override_http_transport_authority",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A22-M12B-NO-WIDEN-5XX",
+      "node_id": "tests/test_agent22_http_verification_authority.py::test_m12b_proposer_cannot_widen_http_status_ok_bounds_to_5xx",
+      "collected_at_sha": false,
+      "file": "tests/test_agent22_http_verification_authority.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr57"
+    },
+    {
+      "gate_id": "A29-SG-F10-CRASH-PIN",
+      "node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_probe_pins_its_crash_point",
+      "collected_at_sha": false,
+      "file": "tests/harness/test_subprocess_gate_integrity.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr59"
+    },
+    {
+      "gate_id": "A29-SG-F10-CHILD-ATTEST",
+      "node_id": "tests/harness/test_subprocess_gate_integrity.py::test_f10_child_attests_the_tree_it_imported",
+      "collected_at_sha": false,
+      "file": "tests/harness/test_subprocess_gate_integrity.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr59"
+    },
+    {
+      "gate_id": "A29-SG-REGISTERED",
+      "node_id": "tests/harness/test_subprocess_gate_integrity.py::test_every_subprocess_gate_is_registered",
+      "collected_at_sha": false,
+      "file": "tests/harness/test_subprocess_gate_integrity.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr59"
+    },
+    {
+      "gate_id": "A29-SG-ISSUE18-ERRORS",
+      "node_id": "tests/harness/test_harness_integrity.py::test_issue18_gate_reports_probe_errors_explicitly",
+      "collected_at_sha": false,
+      "file": "tests/harness/test_harness_integrity.py",
+      "def_line": "",
+      "state": "FILE-ABSENT",
+      "status": "pending_port_from_pr59"
+    },
+    {
+      "gate_id": "A30-GOAL-ACCEPTANCE",
+      "node_id": null,
+      "collected_at_sha": false,
+      "file": null,
+      "def_line": "",
+      "state": "NO-NODE",
+      "status": "pending_pytest_wrapper_from_pr52"
+    },
+    {
+      "gate_id": "A30-ISSUE45-PROBES",
+      "node_id": null,
+      "collected_at_sha": false,
+      "file": null,
+      "def_line": "",
+      "state": "NO-NODE",
+      "status": "pending_pytest_wrapper_from_pr52"
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F05-git-dotgit-symlink]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F05"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F06-write-temp-symlink]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F06"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F10-crash-append]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F10"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F01-deterministic-rename]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F01"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F02-model-rename]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F02"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F03-memory-skip]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F03"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F04-http-500]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F04"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F07-approval-payload]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F07"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F08-redirect-boundary]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F08"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F09-provider-read-bound]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F09"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F11-declaration-taxonomy]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F11"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_fixed_invariant[F12-finite-observation]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "80",
+      "state": "OK",
+      "named_by": [
+        "F12"
+      ]
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "89",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "96",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+      "file": "tests/test_issue18_audit_regressions.py",
+      "def_line": "117",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_on",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "265",
+      "state": "OK",
+      "named_by": [
+        "R21-C01-mem-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_survives_restart",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "284",
+      "state": "OK",
+      "named_by": [
+        "R21-C01-restart"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "303",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "326",
+      "state": "OK",
+      "named_by": [
+        "R21-C02-mem-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "326",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "381",
+      "state": "OK",
+      "named_by": [
+        "R21-C03"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "461",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "461",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c04_denied_memory_cannot_authorize_a_later_attempt",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "490",
+      "state": "OK",
+      "named_by": [
+        "R21-C04-mem-auth"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "530",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "530",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c05_permission_belief_requires_an_authorization_decision",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "555",
+      "state": "OK",
+      "named_by": [
+        "R21-C05-perm-belief"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "608",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "608",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c06_success_status_is_still_success",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "628",
+      "state": "OK",
+      "named_by": [
+        "R21-C06-http-200"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_engine_never_succeeds_without_a_verification_policy",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "647",
+      "state": "OK",
+      "named_by": [
+        "R21-C07-no-policy"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_on",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "688",
+      "state": "OK",
+      "named_by": [
+        "R21-C07-mem-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_a_policy_that_checks_nothing_is_not_verified_success",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "708",
+      "state": "OK",
+      "named_by": [
+        "R21-C07-empty-policy"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c07_structural_verification_is_not_verified_success_memory_off",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "732",
+      "state": "OK",
+      "named_by": [
+        "R21-C07-mem-off"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "750",
+      "state": "OK",
+      "named_by": [
+        "R21-C08-mem-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "750",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "867",
+      "state": "OK",
+      "named_by": [
+        "R21-C09-mem-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "867",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c10_last_attempt_decides_and_the_conflict_is_auditable",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "941",
+      "state": "OK",
+      "named_by": [
+        "R21-C10-conflict"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "965",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "965",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1028",
+      "state": "OK",
+      "named_by": [
+        "R21-C11-legacy-episode"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1044",
+      "state": "OK",
+      "named_by": [
+        "R21-C11-poisoned-belief"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1073",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1094",
+      "state": "OK",
+      "named_by": [
+        "R21-C12-correct-avoid"
+      ]
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1119",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "file": "tests/test_round21_outcome_truth.py",
+      "def_line": "1148",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "212",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "212",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "256",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "256",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "286",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "286",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "318",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "318",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "365",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "365",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "399",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "466",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "632",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_task]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "644",
+      "state": "OK",
+      "named_by": [
+        "R22-C08-run_task"
+      ]
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_in_flight_step_is_not_success[run_tasks]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "644",
+      "state": "OK",
+      "named_by": [
+        "R22-C08-run_tasks"
+      ]
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[True]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "700",
+      "state": "OK",
+      "named_by": [
+        "R22-C09-second-restart-on"
+      ]
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "700",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "755",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "769",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c11_poisoned_prefer_cannot_complete_unexecuted_work",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "796",
+      "state": "OK",
+      "named_by": [
+        "R22-C11-poisoned-prefer"
+      ]
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "825",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_c14_restart_after_a_skip_stays_blocked",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "838",
+      "state": "OK",
+      "named_by": [
+        "R22-C14-restart-skip"
+      ]
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "868",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "file": "tests/test_round22_false_success_loop.py",
+      "def_line": "887",
+      "state": "OK",
+      "named_by": []
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "135",
+      "state": "OK",
+      "named_by": [
+        "R3-G01"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g02_not_run_step_yields_no_capability_claim",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "165",
+      "state": "OK",
+      "named_by": [
+        "R3-G02"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g03_error_text_is_not_authorization_evidence",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "221",
+      "state": "OK",
+      "named_by": [
+        "R3-G03"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "265",
+      "state": "OK",
+      "named_by": [
+        "R3-G04"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g05_episode_denial_provenance_requires_a_denial_event",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "299",
+      "state": "OK",
+      "named_by": [
+        "R3-G05"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_g06_interrupted_step_is_not_replayed_without_an_explicit_retry_declaration",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "436",
+      "state": "OK",
+      "named_by": [
+        "R3-G06"
+      ]
+    },
+    {
+      "node_id": "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test",
+      "file": "tests/test_round3_coordination_gates.py",
+      "def_line": "496",
+      "state": "OK",
+      "named_by": []
+    }
+  ],
+  "unnamed": [
+    "tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]",
+    "tests/test_issue18_audit_regressions.py::test_audit_control_default_policy_still_denies_writes",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_deep_nesting]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_extra_param]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_forbidden_authority_field]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_omitted_resource]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[model_oversized_param]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_cyclic]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_finite]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_mapping]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_non_string_key]",
+    "tests/test_issue18_audit_regressions.py::test_hostile_boundary_negative_control[tool_output_oversize]",
+    "tests/test_round21_outcome_truth.py::test_c01_all_required_steps_skipped_memory_off",
+    "tests/test_round21_outcome_truth.py::test_c02_some_required_steps_skipped_blocks[False]",
+    "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[True]",
+    "tests/test_round21_outcome_truth.py::test_c04_authorization_denied_is_not_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[True]",
+    "tests/test_round21_outcome_truth.py::test_c05_capability_failure_is_not_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[True]",
+    "tests/test_round21_outcome_truth.py::test_c06_error_status_is_not_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c08_interrupted_before_execution_is_not_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c09_in_doubt_mutation_is_never_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[True]",
+    "tests/test_round21_outcome_truth.py::test_c10_conflicting_failed_attempts_never_become_success[False]",
+    "tests/test_round21_outcome_truth.py::test_c12_later_genuine_success_is_recorded_as_positive_knowledge",
+    "tests/test_round21_outcome_truth.py::test_c12_without_memory_the_corrected_world_completes",
+    "tests/test_round21_outcome_truth.py::test_every_registered_gate_has_a_strict_xfail_test",
+    "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[True]",
+    "tests/test_round22_false_success_loop.py::test_c04_denial_then_replanning_never_completes[False]",
+    "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[True]",
+    "tests/test_round22_false_success_loop.py::test_c05_failure_then_replanning_skips_and_blocks[False]",
+    "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[True]",
+    "tests/test_round22_false_success_loop.py::test_c15_multi_cycle_failure_skip_never_completes[False]",
+    "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[True]",
+    "tests/test_round22_false_success_loop.py::test_c06_http_500_valid_body_proposer_policy_is_overridden[False]",
+    "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[True]",
+    "tests/test_round22_false_success_loop.py::test_c07_unknown_verification_policy_fails_closed[False]",
+    "tests/test_round22_false_success_loop.py::test_c07_plan_schema_refuses_an_unknown_policy",
+    "tests/test_round22_false_success_loop.py::test_c08_sequential_crash_before_a_required_step_resumes_and_executes",
+    "tests/test_round22_false_success_loop.py::test_c08_concurrent_crash_leaves_a_required_step_non_terminal",
+    "tests/test_round22_false_success_loop.py::test_c09_in_doubt_second_restart_stays_fenced[False]",
+    "tests/test_round22_false_success_loop.py::test_c10_conflicting_terminal_outcomes_are_both_retained",
+    "tests/test_round22_false_success_loop.py::test_c12_later_success_does_not_erase_the_historical_failure",
+    "tests/test_round22_false_success_loop.py::test_c13_memory_disabled_records_no_knowledge",
+    "tests/test_round22_false_success_loop.py::test_every_required_case_has_a_permanent_test",
+    "tests/test_round22_false_success_loop.py::test_every_registered_gate_has_a_strict_xfail_test",
+    "tests/test_round3_coordination_gates.py::test_every_registered_gate_has_a_strict_xfail_test"
+  ],
+  "shared_nodes": {},
+  "files_absent": [
+    "docs/coordination/agent-evidence/agent-19/test_agent19_autonomy_exclusion.py",
+    "tests/harness/test_harness_integrity.py",
+    "tests/harness/test_subprocess_gate_integrity.py",
+    "tests/test_agent22_http_verification_authority.py",
+    "tests/test_ci_reproducibility_contract.py"
+  ]
+}

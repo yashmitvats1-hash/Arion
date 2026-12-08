@@ -1,0 +1,77 @@
+
+========== 0. context ==========
+utc=2026-12-06T06:29:09Z
+repo_head=77dad38ed05e4992a471f86c205a626e96ab81a0 branch=arena/e7152d99-arion
+git=git version 2.39.5
+
+========== 1. the ref ==========
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+expected pin: 5c505a413de867d485a53ad8d66da5bd097cb9c2
+
+========== 2. ancestry invariants (counting-convention independent) ==========
+merge-base(main, pin)        = 77dad38ed05e4992a471f86c205a626e96ab81a0
+main tip                     = 77dad38ed05e4992a471f86c205a626e96ab81a0
+is canonical base an ancestor of the pin? yes
+is the pin an ancestor of main (i.e. already merged)? no
+
+========== 3. commit counts: every convention, side by side ==========
+git rev-list --count --left-right main...pin   0	159
+rev-list --first-parent main..pin              38
+rev-list --ancestry-path main..pin             59
+rev-list --no-merges main..pin                 144
+rev-list --first-parent --no-merges main..pin  25
+rev-list --first-parent base..pin              38
+rev-list --ancestry-path base..pin             11
+rev-list --no-merges base..pin                 96
+commits touching arion/ or tests/ between base and pin = 2
+commits between base and lineage tip (all modes agree)   = 7
+
+========== 4. what GitHub's compare endpoint reports for the same pairs ==========
+compare main...candidate/reliability-2026-12-05                  ahead_by=61 behind_by=0
+compare d03f4b02d8dc68efe589f5f86d23d4f84091a235...candidate/reliability-2026-12-05 ahead_by=13 behind_by=0
+compare main...8ba63203e23cff5d7526536d614249ae5067d75b          ahead_by=55 behind_by=0
+
+========== 5. tree identity ==========
+arion              pin=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 tip=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 measured=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+tests              pin=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 tip=bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335 measured=0beec2e541e033db6f017fdeac4df0209ce34954
+docs/coordination  pin=72be84eb5f9608aa26e8eeeef00690382fffeed9 tip=ffd32fa52940596191ca3e407f946036c0c94bc4 measured=0f4cd1c413835f58f976949d20bc95f6064e1cd2
+diff pin vs lineage tip (name-status):     A	docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md
+files differing pin vs lineage tip: 1
+
+========== 6. CI status for the pin (API) ==========
+check-runs total_count = 0
+commit statuses total_count = 0
+.github/ entries in the pin's tree = 0
+workflows in the repo = 0
+
+========== 7. harness state inside the pin (read from the tree, not run) ==========
+F10 child-import attestation file present: 1
+75:UNFIXED_GATES = [
+76-]
+
+========== 8. independent execution of the pin (optional; needs CAND_PY) ==========
+interpreter=/tmp/venv_cand/bin/python (Python 3.11.2)
+arion installed in that interpreter (checked from /tmp)? no (import must come from PYTHONPATH)
+attested arion.__file__ = /tmp/tmp.bIHmqVCtly/arion/__init__.py
+--- collect-only ---
+
+2797 tests collected in 5.20s
+--- full suite (complete log kept beside this transcript) ---
+exit=0  log=/home/user/Arion/docs/coordination/agent-evidence/fresh-agent-01/canonical-pin/suite-5c505a4.log
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+.............................................................            [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:87: got empty parameter set for (probe, finding, invariant)
+2794 passed, 3 skipped in 238.99s (0:03:58)
+
+========== 9. repository state after the probes ==========
+tracked changes outside docs/coordination: 0

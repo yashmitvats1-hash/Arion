@@ -1,0 +1,63 @@
+
+===== 1. SOURCE SNAPSHOT =====
+utc=2026-12-06T04:34:51Z
+branch=arena/e7152d99-arion
+head=77dad38ed05e4992a471f86c205a626e96ab81a0
+head_short=77dad38
+head_subject=Merge pull request #21 from yashmitvats1-hash/arena/82c68d7f-arion
+tracked_dirty_entries=1
+origin_main=77dad38ed05e4992a471f86c205a626e96ab81a0
+workflows_in_tree=0
+
+===== 2. ENVIRONMENT =====
+python=Python 3.11.2
+pytest=pytest 9.2.0
+git=git version 2.39.5
+cpus=2
+arion_import=/home/user/Arion/arion/__init__.py
+arion_editable_install=0.1.0
+PYTHONPATH=<unset>
+
+===== 3. LOCAL COMMANDS THE REPORT REFERENCES (not CI) =====
+note: pyproject already sets addopts='-q'; addopts is cleared below so the
+      final pytest tally line is actually printed (-q -q hides it).
+cmd: .venv/bin/python -m pytest -p no:cacheprovider -o addopts='' -q -rxX tests
+
+===== 4. PROBE A - audit repro script (issue #18 defect reproduction harness) =====
+exit=0
+cases_total=12
+reproduced_true=12
+reproduced_false=0
+F10_line:
+{"after_crash": "BASEA", "after_restart": "BASEAA", "append_attempts_total": 2, "case": "crash_append_duplicate", "child_returncode": 86, "goal_status": "completed", "recovery_records": 0, "reproduced": true, "resumed_task_status": "completed", "task_status": "completed"}
+
+===== 5. PROBE B - control script =====
+exit=0
+control_lines=9
+      9 "rejected": true
+
+===== 6. PROBE C - child-import attestation is absent, and a foreign tree shadows the real one =====
+attestation_hits_in_scripts_and_tests=0
+child_imported=/tmp/tmp.HAktCkrr2W/arion/__init__.py
+marker=foreign-tree
+note: the real arion resolves only because of the editable install; nothing
+      in the audit harness records or compares the imported tree.
+
+===== 7. PROBE D - false skip of the symlink containment security test =====
+cmd: .venv/bin/python -m pytest -o addopts='' -q -rs tests/test_capabilities.py::test_escape_via_symlink_blocked
+s                                                                        [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+1 skipped in 0.24s
+control: symlinks are supported in this environment ->
+symlink_created=True points_to=/tmp/tmp.VZjVyjWJXM/outside.txt
+second_symlink_same_path=FileExistsError: [Errno 17] File exists: '/tmp/tmp.VZjVyjWJXM/outside.txt' -> '/tmp/tmp.VZjVyjWJXM/escape.txt'
+conclusion: tests/conftest.py 'sandbox' fixture already creates <sandbox>/escape.txt;
+            the test's own symlink_to() raises FileExistsError and is reported as
+            'symlinks not supported on this platform'. The security assertion never runs.
+
+===== 8. OPTIONAL - full local suite =====
+skipped (pass --full to run; ~3.5 min)
+
+===== 9. REPOSITORY STATE AFTER PROBES =====
+tracked_dirty_entries=0

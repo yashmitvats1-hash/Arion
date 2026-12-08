@@ -1,0 +1,16 @@
+{
+  "description": "Published coordination artifacts audited in place from git objects. Nothing is copied into this branch: each entry names the commit that carries the document.",
+  "documents": [
+    {"agent": "Fresh-01 (self-audit)", "commit": "52cb105d65d0973154856180ad384cde0b83f4be", "path": "docs/coordination/agent-reports/fresh-agent-01-onboarding.md"},
+    {"agent": "Agent 6", "commit": "8ba63203e23cff5d7526536d614249ae5067d75b", "path": "docs/coordination/agent-reports/agent-06-reliability-candidate.md"},
+    {"agent": "Agent 2", "commit": "b2b3b63616e858cbdfbd2cb4e73b426eceb5b4f2", "path": "docs/coordination/agent-reports/agent-02-round5-release-gate-traceability.md"},
+    {"agent": "Agent 21", "commit": "a110737e0c72307d488584d4b5d1a0d7ceb83e2c", "path": "docs/coordination/agent-reports/agent-21-terminal-state-validation-round4.md"},
+    {"agent": "Agent 24", "commit": "99d7a35ed2bb340e8a5367dbb60069c75229bf1e", "path": "docs/coordination/agent-reports/agent-24-round4-canonical-candidate-validation.md"},
+    {"agent": "Agent 22", "commit": "86024b098bfc56343e56d115140481aea3657aa1", "path": "docs/coordination/agent-reports/agent-22-round4-http-verification-patch-and-candidate-validation.md"},
+    {"agent": "Agent 27", "commit": "d635a517c8ec38233027859b257fa7b59c26a0f7", "path": "docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md"},
+    {"agent": "Agent 19", "commit": "fbf115d370623fc09ac2c46aca1e717d31836528", "path": "docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.md"},
+    {"agent": "Agent 29", "commit": "16a0095597e82d124e0eb44505342269396c5737", "path": "docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md"},
+    {"agent": "Agent 3", "commit": "8f1879fba37b85b909993ef9e2c86afc38d10ffd", "path": "docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2026-12-05.md"},
+    {"agent": "Agent 28", "commit": "517c1388ab450baa5bf4eece3d750bfe83b32a6c", "path": "docs/coordination/agent-reports/agent-28-independent-release-judge-2026-12-05.md"}
+  ]
+}

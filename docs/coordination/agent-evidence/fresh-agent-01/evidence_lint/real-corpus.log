@@ -1,0 +1,61 @@
+# Fresh-01 evidence_lint — real corpus, three pin scopes
+utc=2026-12-06T05:12:04Z
+python=Python 3.11.2
+corpus=evidence_lint/corpus/real-corpus.json (11 published documents read from git objects)
+
+===== pin-scope=block =====
+claims=364 PASS=6 WARN=311 FAIL=47 INFO=0
+
+document                                                                  PASS  WARN  FAIL  INFO
+docs/coordination/agent-reports/agent-02-round5-release-gate-traceabilit     1    62    10     0
+docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2     0    19     6     0
+docs/coordination/agent-reports/agent-06-reliability-candidate.md            0    39     3     0
+docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.m     0    15     0     0
+docs/coordination/agent-reports/agent-21-terminal-state-validation-round     0    33    13     0
+docs/coordination/agent-reports/agent-22-round4-http-verification-patch-     4     6     1     0
+docs/coordination/agent-reports/agent-24-round4-canonical-candidate-vali     0    72     3     0
+docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md        1    14     7     0
+docs/coordination/agent-reports/agent-28-independent-release-judge-2026-     0    15     0     0
+docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md     0    12     3     0
+docs/coordination/agent-reports/fresh-agent-01-onboarding.md                 0    24     1     0
+
+codes: {"E001": 349, "E002": 23, "E003": 9, "E004": 1, "E006": 109, "E007": 33, "E008": 11, "E009": 18, "E010": 19, "E011": 45, "E012": 19}
+EXIT=2
+
+===== pin-scope=section =====
+claims=364 PASS=12 WARN=312 FAIL=40 INFO=0
+
+document                                                                  PASS  WARN  FAIL  INFO
+docs/coordination/agent-reports/agent-02-round5-release-gate-traceabilit     3    61     9     0
+docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2     0    19     6     0
+docs/coordination/agent-reports/agent-06-reliability-candidate.md            0    40     2     0
+docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.m     0    15     0     0
+docs/coordination/agent-reports/agent-21-terminal-state-validation-round     1    34    11     0
+docs/coordination/agent-reports/agent-22-round4-http-verification-patch-     7     3     1     0
+docs/coordination/agent-reports/agent-24-round4-canonical-candidate-vali     0    72     3     0
+docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md        1    17     4     0
+docs/coordination/agent-reports/agent-28-independent-release-judge-2026-     0    15     0     0
+docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md     0    12     3     0
+docs/coordination/agent-reports/fresh-agent-01-onboarding.md                 0    24     1     0
+
+codes: {"E001": 323, "E002": 19, "E003": 26, "E004": 1, "E006": 109, "E007": 33, "E008": 11, "E009": 18, "E010": 19, "E011": 45, "E012": 19}
+EXIT=2
+
+===== pin-scope=document =====
+claims=364 PASS=12 WARN=330 FAIL=22 INFO=0
+
+document                                                                  PASS  WARN  FAIL  INFO
+docs/coordination/agent-reports/agent-02-round5-release-gate-traceabilit     3    61     9     0
+docs/coordination/agent-reports/agent-03-issue61-addendum-truth-tables-2     0    25     0     0
+docs/coordination/agent-reports/agent-06-reliability-candidate.md            0    42     0     0
+docs/coordination/agent-reports/agent-19-round5-f07b-and-stop-controls.m     0    15     0     0
+docs/coordination/agent-reports/agent-21-terminal-state-validation-round     1    37     8     0
+docs/coordination/agent-reports/agent-22-round4-http-verification-patch-     7     3     1     0
+docs/coordination/agent-reports/agent-24-round4-canonical-candidate-vali     0    74     1     0
+docs/coordination/agent-reports/agent-27-round4-strict-ci-manifest.md        1    19     2     0
+docs/coordination/agent-reports/agent-28-independent-release-judge-2026-     0    15     0     0
+docs/coordination/agent-reports/agent-29-round4-f10-child-attestation.md     0    15     0     0
+docs/coordination/agent-reports/fresh-agent-01-onboarding.md                 0    24     1     0
+
+codes: {"E001": 15, "E002": 3, "E003": 41, "E004": 1, "E006": 109, "E007": 33, "E008": 11, "E009": 18, "E010": 19, "E011": 45, "E012": 19, "E014": 308}
+EXIT=2

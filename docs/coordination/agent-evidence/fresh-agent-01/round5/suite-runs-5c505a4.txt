@@ -1,0 +1,63 @@
+Fresh-01 / Round 5 — full-suite samples at the frozen SHA
+=========================================================
+Frozen SHA        : 5c505a413de867d485a53ad8d66da5bd097cb9c2
+Worktree          : /tmp/c5 (git worktree, detached, HEAD = frozen SHA)
+Interpreter       : /tmp/v5 (fresh venv; `arion` NOT installed)
+Attestation       : python 3.11.2 | pytest 9.2.0 | arion /tmp/c5/arion/__init__.py
+                    (probed from /tmp with PYTHONPATH=/tmp/c5, so the import cannot
+                     come from a stale editable install or from cwd sys.path[0])
+Host              : 2 vCPU, git 2.39.5, 2026-12-06, UTC
+
+Why these runs exist
+--------------------
+Round 4 established 5 clean full-suite runs and 1 unexplained failure in 6 at this
+SHA. Round 5 re-samples it, and closes one defect in my own Round 4 method: those
+runs passed `-o addopts=""`, which suppresses the pin's configured
+`addopts = "-q --strict-markers --strict-config"`. Run 4 below is executed with the
+manifest's own options to show whether that suppression mattered.
+
+Runs
+----
+R5-1  cd /tmp/c5 && env -u PYTHONPATH PYTHONPATH=/tmp/c5 \
+        /tmp/v5/bin/python -m pytest -o addopts="" -q -rxX -p no:cacheprovider
+      2794 passed, 3 skipped in 247.17s   exit 0
+
+R5-2  same command
+      2794 passed, 3 skipped in 240.93s   exit 0
+
+R5-3  same command
+      2794 passed, 3 skipped in 237.68s   exit 0
+
+R5-4  cd /tmp/c5 && env -u PYTHONPATH PYTHONPATH=/tmp/c5 \
+        /tmp/v5/bin/python -m pytest -rsxX -p no:cacheprovider
+      (NO -o override: the pin's own addopts apply, incl. --strict-markers
+       and --strict-config)
+      2794 passed, 3 skipped in 233.77s   exit 0
+
+Logs: /tmp/round5/run-{1,2,3}.log, /tmp/round5/run-4-configured-addopts.log.
+Retained in full; nothing is summarised with `tail` (Round 4's one truncated
+failure log is exactly why).
+
+Skips, by node id and reason (R5-4, the run that reports them)
+--------------------------------------------------------------
+SKIPPED tests/smoke/test_live_provider.py:265  ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set
+SKIPPED tests/test_capabilities.py:53          symlinks not supported on this platform   <-- FALSE (fixture collision)
+SKIPPED tests/test_issue18_audit_regressions.py:87  got empty parameter set              <-- harness artefact (UNFIXED_GATES == [])
+
+Counts: 2797 collected = 2794 passed + 3 skipped + 0 failed + 0 xfailed + 0 xpassed.
+
+What run 4 changes
+------------------
+Nothing, empirically: same tally, same skip set, same exit code with the pin's
+strict options active. The suppression was provably immaterial *on this tree*,
+because the pin's tests use only parametrize (109), skipif (3) and xfail (1) with
+`smoke` the only registered custom marker. The rule survives the finding: an
+invocation must still declare which configured options it dropped.
+
+Cumulative picture at this SHA (Round 4 + Round 5)
+--------------------------------------------------
+10 full-suite executions: 9 clean (236-247 s), 1 unexplained failure.
+The failure read `where None = Task(..., status=RUNNING).lock_wait`; the best-match
+node is tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate,
+which did not reproduce in 25 isolated runs or in 17 whole-file runs. Status:
+INCONCLUSIVE. Not a confirmed defect; not a discharged flake; not a stability proof.

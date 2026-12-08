@@ -1,0 +1,24 @@
+collected nodes at 5c505a413de867d485a53ad8d66da5bd097cb9c2: 2797
+files that construct symlinks: 14
+collected nodes in those files: 162
+  11  tests/test_append_capability.py
+  10  tests/test_capabilities.py
+  11  tests/test_generic_git_metadata_boundary.py
+  19  tests/test_git_metadata_aliases.py
+  12  tests/test_git_metadata_containment.py
+   5  tests/test_git_metadata_read_substitution.py
+  16  tests/test_path_component_substitution.py
+  13  tests/test_read_list_descriptor_containment.py
+  15  tests/test_root_anchoring.py
+   8  tests/test_search.py
+  18  tests/test_staging_publish_interposition.py
+  10  tests/test_write_capability.py
+   2  tests/test_write_result_semantics.py
+  12  tests/test_write_tempfile_safety.py
+
+skips observed at the pin (from run 4, configured addopts):
+  tests/smoke/test_live_provider.py::test_live_provider_full_path
+  tests/test_capabilities.py::test_escape_via_symlink_blocked
+  tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+
+of those, the only symlink case: tests/test_capabilities.py::test_escape_via_symlink_blocked

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yashmitvats1-hash/Arion/docs/coordination/agent-evidence/fresh-agent-01/evidence_lint/provenance_claim.schema.json",
+  "title": "Arion evidence claim (Fresh-01, Issue #77)",
+  "description": "One unit of evidence in a report or PR body: a statement a reviewer must be able to tie to one immutable source tree. Produced by evidence_lint.py; consumed by reviewers and by CI gate shapers (Agent 27) without editing their manifests.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claim_id", "doc", "line_start", "line_end", "kind", "text_digest", "pins", "pin_strength", "verdict", "codes"],
+  "properties": {
+    "claim_id": {"type": "string", "pattern": "^[a-z0-9-]+:[0-9]+$", "description": "doc slug + first line number"},
+    "doc": {"type": "string", "description": "Repository path of the audited document"},
+    "doc_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "description": "Commit the document was read from (git object), never a working-copy path"},
+    "line_start": {"type": "integer", "minimum": 1},
+    "line_end": {"type": "integer", "minimum": 1},
+    "kind": {
+      "enum": ["suite-run", "case-run", "gate-result", "artifact", "ci-run", "static-fact"],
+      "description": "suite-run = whole-suite counts; case-run = a script/probe outcome; gate-result = a named release gate; ci-run = a CI claim; artifact = a cited file; static-fact = a code or documentation observation"
+    },
+    "release_critical": {"type": "boolean", "description": "True when the claim is about a named release gate or exit criterion (strict rules apply)"},
+    "text_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$", "description": "sha256 of the normalised claim text, so a reviewer can prove which words were judged"},
+    "pins": {
+      "type": "array",
+      "description": "Source SHAs named in or inherited by the claim. Empty means the claim is unpinned.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sha", "origin", "resolves_to_commit"],
+        "properties": {
+          "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "origin": {"enum": ["explicit", "inherited"]},
+          "resolves_to_commit": {"type": "boolean"},
+          "reachable_from_doc_commit": {"type": "boolean"}
+        }
+      }
+    },
+    "pin_strength": {"enum": ["explicit", "inherited", "none"]},
+    "command": {"type": ["string", "null"]},
+    "environment": {"type": ["string", "null"]},
+    "exit_code": {"type": ["integer", "null"]},
+    "counts": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "passed": {"type": ["integer", "null"]},
+        "failed": {"type": ["integer", "null"]},
+        "skipped": {"type": ["integer", "null"]},
+        "xfailed": {"type": ["integer", "null"]}
+      }
+    },
+    "node_ids": {"type": "array", "items": {"type": "string"}, "description": "pytest node IDs of the form path::test[param]"},
+    "ci_evidence": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "run_id": {"type": ["string", "null"]},
+        "run_url": {"type": ["string", "null"]}
+      }
+    },
+    "artifact_paths": {"type": "array", "items": {"type": "string"}},
+    "codes": {
+      "type": "array",
+      "description": "Rule codes raised. E0xx = evidence defect; N0xx = informational/suppressed.",
+      "items": {"type": "string"}
+    },
+    "verdict": {"enum": ["PASS", "WARN", "FAIL", "INFO"]},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  }
+}

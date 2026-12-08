@@ -1,0 +1,49 @@
+# self-audit: the linter applied to the report that documents it
+mode=working-copy (--file), so the document is not yet a committed object; treat as illustrative, not provenance-grade
+utc=2026-12-06T05:13:07Z
+PASS L11    static-fact  pin=section   -
+WARN L27    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L43    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L50    case-run     pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L51    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L52    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L53    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L59    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L61    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L69    gate-result  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L75    ci-run       pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L76    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L78    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L79    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L81    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L83    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L89    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L90    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L91    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L92    case-run     pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L94    static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L98    static-fact  pin=document-ambiguous E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+WARN L106   static-fact  pin=document-ambiguous E006,E014
+          note: ambiguous document pin: the document names several SHAs, so this claim cannot be tied to one tree without its own pin
+EXIT=0
