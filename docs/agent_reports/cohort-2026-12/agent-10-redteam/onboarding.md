@@ -318,6 +318,10 @@ evidence, and any cohort summary that cites a green suite without this sentence 
 *Confidence: high.*
 
 **F-10.6 — Partial adoption risk in the proposed retry patch (PR #62 head `877ead85…`).**
+*Correction (S1-A, `s1a-red-team-report.md` §8 / N-09): the `UNDECLARED` sentinel,
+`*_declared` flags, bool validation and the crash journal are already present in the frozen
+candidate `5c505a4`; crediting them to PR #62 double-counts frozen-baseline work. What PR #62
+adds is `is_declared_retry_safe()` plus the centralized `retry_ok`.*
 *Status: INCONCLUSIVE.* I verified the improvement: `registry.py` at that ref uses an `UNDECLARED`
 sentinel with `retry_safe_declared`/`idempotent_declared`, and `is_declared_retry_safe()` requires
 both to be explicitly `True`; `engine.py` centralizes the decision as
