@@ -1,0 +1,16 @@
+skip          preplan=True  inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['skipped'] task_count=1
+                           inv2 returned=blocked   durable_goal=blocked  blockers=['work_skipped'] task_count=1
+skip          preplan=False inv1 returned=blocked   durable_goal=blocked  blockers=['work_skipped'] task=failed    steps=['skipped'] task_count=1
+                           inv2 returned=blocked   durable_goal=blocked  blockers=['work_skipped'] task_count=1
+failure       preplan=True  inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2
+failure       preplan=False inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2
+denial        preplan=True  inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2
+denial        preplan=False inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2
+unverifiable  preplan=True  inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2
+unverifiable  preplan=False inv1 returned=active    durable_goal=active   blockers=[] task=failed    steps=['failed'] task_count=1
+                           inv2 returned=active    durable_goal=active   blockers=[] task_count=2

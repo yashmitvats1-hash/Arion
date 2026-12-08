@@ -1,0 +1,84 @@
+F.F                                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_g01_skipped_required_step_is_not_a_completed_task ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-19/test_g01_skipped_required_step0')
+
+    @pytest.mark.xfail(strict=True, reason="R3-G01-skipped-required-step-is-not-a-completed-task")
+    def test_g01_skipped_required_step_is_not_a_completed_task(tmp_path):
+        """The milestone rule is "a skipped required operation cannot become a
+        successful task or goal". The knowledge layer is already protected on
+        PR #30 (episode `failed`, no positive guidance or belief) and the goal is
+        blocked, but the durable TASK row is still `completed` and a
+        `task.completed` event is still emitted, because the engine reads "no
+        PENDING step" as "every step handled".
+    
+        Memory is disabled and the plan carries the skip itself, so the result
+        does not depend on any guidance behaviour.
+        """
+        planner = FixedPlanner([_skipped(_read_step())], {"filesystem.read"})
+        engine, _ = _engine(tmp_path, memory=False, planner=planner)
+        try:
+            goal = engine.submit_goal("read notes.txt")
+            engine.run_goal(goal.id)
+            task = engine.goal_manager.task_history(goal.id)[-1]
+            assert [s.status for s in task.steps] == [StepStatus.SKIPPED]
+>           assert task.status != TaskStatus.COMPLETED, (
+                "a task whose only required step was skipped is durably COMPLETED")
+E               AssertionError: a task whose only required step was skipped is durably COMPLETED
+E               assert <TaskStatus.COMPLETED: 'completed'> != <TaskStatus.COMPLETED: 'completed'>
+E                +  where <TaskStatus.COMPLETED: 'completed'> = Task(id='task_dc15203db828', goal_id='goal_ed22d9f0f368', description='read notes.txt', status=<TaskStatus.COMPLETED: ...02:47:27.007874+00:00', updated_at='2026-12-05T02:47:27.019792+00:00', completed_at='2026-12-05T02:47:27.019766+00:00').status
+E                +  and   <TaskStatus.COMPLETED: 'completed'> = TaskStatus.COMPLETED
+
+tests/test_round3_coordination_gates.py:143: AssertionError
+______ test_c03_optional_step_skipped_does_not_block_and_teaches_nothing _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-19/test_c03_optional_step_skipped0')
+
+    @pytest.mark.xfail(strict=True, reason="R21-C03-optional-step")
+    def test_c03_optional_step_skipped_does_not_block_and_teaches_nothing(tmp_path):
+        """Contract: a step the planner EXPLICITLY declares optional may be
+        skipped without blocking the goal, and the skipped optional resource
+        never becomes positive knowledge.
+    
+        The assertions are semantic: no episode schema, no wording and no guidance
+        field name is required, so the gate is evaluable on every candidate tree.
+        """
+        required = _read_step(0, path="present.txt")
+>       optional = _declare_optional(PlanStep(
+            index=1, intent="read optional", capability="filesystem.read", action="read",
+            scope="filesystem:read", params={"path": "absent.txt"},
+            verification=VerificationPolicy("schema_keys", {"keys": ["content"]}),
+        ))
+
+tests/test_round21_outcome_truth.py:374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+step = PlanStep(index=1, intent='read optional', capability='filesystem.read', action='read', scope='filesystem:read', params...0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, verification_absent=False)
+
+    def _declare_optional(step: PlanStep) -> PlanStep:
+        """Declare `step` optional through whichever optionality field this tree's
+        `PlanStep` provides.
+    
+        A model that provides neither `optional` nor `required` cannot express the
+        contract at all. That is reported as an assertion, so the gate fails on the
+        CONTRACT and never on the harness: an earlier revision of this gate passed
+        `optional=` to the constructor, which raised `TypeError` on every tree and
+        made the strict xfail pass for the wrong reason (a false green).
+        """
+        names = {f.name for f in dataclasses.fields(PlanStep)}
+        if "optional" in names:
+            step.optional = True
+        elif "required" in names:
+            step.required = False
+        else:
+>           raise AssertionError(
+                "PlanStep cannot express an optional step (no `optional` and no "
+                "`required` field), so a planner cannot declare one")
+E           AssertionError: PlanStep cannot express an optional step (no `optional` and no `required` field), so a planner cannot declare one
+
+tests/test_round21_outcome_truth.py:358: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task
+FAILED tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+2 failed, 1 passed in 0.24s

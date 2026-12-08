@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/agent21-retry
+configfile: pyproject.toml
+collecting ... collected 17 items
+
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs0-False] PASSED [  5%]
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs1-False] PASSED [ 11%]
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs2-False] PASSED [ 17%]
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs3-False] PASSED [ 23%]
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs4-False] PASSED [ 29%]
+tests/test_round5_retry_declaration_gates.py::test_is_declared_retry_safe_requires_both_explicit_declarations[kwargs5-True] PASSED [ 35%]
+tests/test_round5_retry_declaration_gates.py::test_undeclared_mutation_is_journaled_before_dispatch PASSED [ 41%]
+tests/test_round5_retry_declaration_gates.py::test_undeclared_mutation_failure_is_not_retried_and_is_fenced PASSED [ 47%]
+tests/test_round5_retry_declaration_gates.py::test_retry_safe_true_without_idempotent_is_not_retried PASSED [ 52%]
+tests/test_round5_retry_declaration_gates.py::test_declared_non_retry_safe_mutation_is_not_retried PASSED [ 58%]
+tests/test_round5_retry_declaration_gates.py::test_declared_retry_safe_idempotent_mutation_is_still_retried PASSED [ 64%]
+tests/test_round5_retry_declaration_gates.py::test_non_mutating_action_with_undeclared_retry_safe_is_still_retried PASSED [ 70%]
+tests/test_round5_retry_declaration_gates.py::test_non_mutating_action_declared_not_retry_safe_is_not_retried PASSED [ 76%]
+tests/test_round5_retry_declaration_gates.py::test_hard_crash_after_undeclared_mutation_is_fenced_not_replayed PASSED [ 82%]
+tests/test_round5_retry_declaration_gates.py::test_authz_fingerprint_changes_with_each_retry_declaration PASSED [ 88%]
+tests/test_round5_retry_declaration_gates.py::test_stored_approval_does_not_survive_a_retry_declaration_change PASSED [ 94%]
+tests/test_round5_retry_declaration_gates.py::test_action_spec_to_dict_reports_declaration_provenance PASSED [100%]
+
+============================== 17 passed in 1.19s ==============================

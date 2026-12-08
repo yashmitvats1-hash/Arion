@@ -1,0 +1,307 @@
+# Agent 21 — round 6 (issue #79) command manifest
+# Generated 2026-12-07 in the Arena sandbox. Every path is absolute. Every count
+# in the report comes from one of the commands below; nothing is quoted from
+# another agent's report.
+#
+# Measured SHAs (never a branch name):
+#   frozen baseline  5c505a413de867d485a53ad8d66da5bd097cb9c2  -> /tmp/agent21-pin
+#   retry patch      958511d37117dbfac5761b2165d9e03073e31ac6  -> /tmp/agent21-retry
+#   PR #62 head      81c013cc6d18ae88edec17097fba107dc55cf2d2  -> /tmp/agent21-a6head
+#   HTTP prototype   3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf  -> /tmp/agent21-http
+#   read-tree base   ba3308ec83                                -> /tmp/agent21-rbase
+#
+# Host: Linux 6.1.158+ x86_64, 2 CPUs, 3939 MB RAM.
+# Interpreter: /home/user/Arion/.venv (CPython 3.11.2, pytest 9.2.0, sqlite 3.40.1,
+#   editable install of arion 0.1.0 resolving to /home/user/Arion - i.e. a DIFFERENT
+#   tree, which is why every run pins PYTHONPATH and asserts an inventory digest).
+# CI: none. check_runs = 0 and combined status pending on every SHA below; the
+#   repository has 0 workflows and 0 Actions runs. NOTHING here is CI evidence.
+
+### 0. environment
+$ cd /home/user/Arion && git fetch origin arena/b8381118-arion && git reset --hard FETCH_HEAD
+  -> HEAD b88cf4f (round-5 publication tail)
+$ python3 -m venv /home/user/Arion/.venv
+$ /home/user/Arion/.venv/bin/pip install --upgrade pip
+$ /home/user/Arion/.venv/bin/pip install -e /home/user/Arion pytest
+  -> python 3.11.2 / pytest 9.2.0 / sqlite 3.40.1 / arion /home/user/Arion/arion/__init__.py
+$ nproc ; free -m    -> 2 ; 3939 MB total
+
+### 1. pristine extractions (codeload tarballs, never a working copy)
+$ mkdir -p /tmp/agent21-{pin,retry,a6head,http,rbase}
+$ curl -sSL https://codeload.github.com/yashmitvats1-hash/Arion/tar.gz/<sha> \
+    | tar -xz -C /tmp/agent21-<name> --strip-components=1
+  pin    5c505a413de867d485a53ad8d66da5bd097cb9c2   586 files
+  retry  958511d37117dbfac5761b2165d9e03073e31ac6   587 files
+  a6head 81c013cc6d18ae88edec17097fba107dc55cf2d2   598 files
+  http   3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf   611 files
+  rbase  ba3308ec83                                 (for the ancestry check only)
+
+### 2. inventory digests (the SHA-declaration contract)
+$ python3 /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-pin   arion tests
+  arion files= 78 inventory_md5=a5c8328f5b6b90ef678eb0b46266edb9   <- equals the round-5 value
+  tests files=221 inventory_md5=5fe792baf5175bb2d22f743897de8847   <- equals the round-5 value
+$ python3 /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-retry arion
+  arion files= 78 inventory_md5=8e602d3a5b3dcfbb4041c7cca1d559cc
+$ python3 /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-http  arion
+  arion files= 78 inventory_md5=2501d419a32fc6fb200acc854ded279c
+Re-verified AFTER the suites wrote .pyc files into the trees: all three digests
+unchanged (the digest excludes __pycache__), recorded in ancestry-verification.txt §6.
+
+### 3. ancestry verification (issue #79 §0: a read-tree copy is not proof of ancestry)
+$ gh api repos/yashmitvats1-hash/Arion/compare/5c505a413de867d485a53ad8d66da5bd097cb9c2...<sha>
+  958511d371  status=ahead     ahead=1  behind=0   merge_base=5c505a413d  files=3
+  81c013cc6d  status=ahead     ahead=2  behind=0   merge_base=5c505a413d  files=15
+  ba3308ec83  status=diverged  ahead=17 behind=64  merge_base=8e490eff8f  files=300
+  3fd5c037fd  status=diverged  ahead=18 behind=64  merge_base=8e490eff8f  files=300
+$ gh api repos/yashmitvats1-hash/Arion/commits/<sha>  (parent chains, commit trees, subtrees)
+$ git ls-remote --heads origin candidate/reliability-2026-12-05
+  -> 5c505a413de867d485a53ad8d66da5bd097cb9c2   (the frozen ref was NOT moved)
+  full output: ancestry-verification.txt (§1-§6, 91 lines)
+
+### 4. probe modules copied byte-identical from the committed report branch
+$ cp /home/user/Arion/tests/test_agent21_30_terminal_state_proposal.py       /tmp/agent21-probe/terminal-state-probe-64.py
+$ cp /home/user/Arion/tests/test_agent21_61_candidate_terminality_checks.py  /tmp/agent21-probe/r4-candidate-checks-36.py
+$ cp /home/user/Arion/tests/test_agent21_78_candidate_terminality_checks.py  /tmp/agent21-probe/r5-candidate-checks.py
+$ cp /home/user/Arion/tests/test_agent21_79_outcome_truth_table.py           /tmp/agent21-probe/r6-outcome-truth-table.py
+$ md5sum /tmp/agent21-probe/*.py
+  f1ee3371f28c90b4b3085f662aaab67c  terminal-state-probe-64.py   <- equals the round-5 value
+  70971ec7a5e0313a189c2d7b18037f91  r4-candidate-checks-36.py    <- equals the round-5 value
+  5f1bd814dfed1d787b26e955da78a295  r5-candidate-checks.py       <- equals the round-5 value
+  bdf2ad856c83f541857ca4823658543a  r6-outcome-truth-table.py    (NEW this round, 132 items)
+  2d149ba45874fac789320b8db7937576  probe_round5_goal_terminality.py (Agent 6's, from 3fd5c037)
+The round-6 module is executed from /tmp/agent21-probe, which has NO conftest.py:
+every tree's tests/conftest.py:15 inserts its own tree into sys.path[0].
+
+### 5. round-5 module re-run at BOTH SHAs (cross-suite compatibility, issue #79 §4)
+cwd=/tmp/agent21-probe
+$ env PYTHONPATH=/tmp/agent21-pin AGENT21_EXPECT_ARION=/tmp/agent21-pin/arion/ \
+      AGENT21_PIN_TREE=/tmp/agent21-pin \
+      AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py \
+      AGENT21_R4=/tmp/agent21-probe/r4-candidate-checks-36.py \
+      AGENT21_REPO_TESTS=/home/user/Arion/tests \
+    /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -ra -p no:cacheprovider \
+      r5-candidate-checks.py
+  -> 39 failed, 68 passed, 1 skipped in 13.57s ; EXIT=1     (round-5 determinism control:
+     reproduces round 5's 39/68/1 exactly on a fresh sandbox and a fresh venv)
+$ ... same, with --deselect 'r5-candidate-checks.py::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported'
+  -> 39 failed, 67 passed, 1 skipped, 1 deselected in 12.73s ; EXIT=1
+     output=r5-module-108-at-frozen-5c505a41.log  failing nodes=r5-failing-nodes-frozen-5c505a41.txt
+$ ... same against /tmp/agent21-retry (AGENT21_EXPECT_ARION=/tmp/agent21-retry/arion/)
+  -> 39 failed, 67 passed, 1 skipped, 1 deselected in 13.95s ; EXIT=1
+     output=r5-module-108-at-retry-958511d3.log   failing nodes=r5-failing-nodes-retry-958511d3.txt
+$ diff r5-failing-nodes-frozen-5c505a41.txt r5-failing-nodes-retry-958511d3.txt
+  -> EMPTY: the 39 failing node sets are IDENTICAL at both SHAs
+$ ... the deselected guard alone against /tmp/agent21-retry
+  -> 1 failed (by design: the arion/ bytes differ from the pin) ; reported separately,
+     never folded into a count
+
+### 6. round-6 frozen truth-table module (NEW this round; 132 items)
+cwd=/tmp/agent21-probe
+$ env PYTHONPATH=/tmp/agent21-pin \
+      AGENT21_EXPECT_ARION=/tmp/agent21-pin/arion/ \
+      AGENT21_R6_SHA=5c505a413de867d485a53ad8d66da5bd097cb9c2 \
+      AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py \
+      AGENT21_R4=/tmp/agent21-probe/r4-candidate-checks-36.py \
+      AGENT21_R5=/tmp/agent21-probe/r5-candidate-checks.py \
+      AGENT21_R6_DUMP=<this dir>/r6-observations-frozen-5c505a41.json \
+    /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -ra -p no:cacheprovider \
+      r6-outcome-truth-table.py
+  -> 48 failed, 84 passed, 0 skipped in 12.77s ; EXIT=1
+     output=r6-truth-table-frozen-5c505a41.log
+$ ... -v -ra (per-node verdicts)   -> 48 failed, 84 passed in 13.00s
+     output=r6-truth-table-frozen-5c505a41-verbose.log   failing nodes=r6-failing-nodes-frozen-5c505a41.txt
+$ ... same against /tmp/agent21-retry with AGENT21_R6_SHA=958511d37117dbfac5761b2165d9e03073e31ac6
+  -> 48 failed, 84 passed, 0 skipped in 12.64s ; EXIT=1
+     output=r6-truth-table-retry-958511d3.log
+     dump=r6-observations-retry-958511d3.json
+$ ... -v -ra                        -> 48 failed, 84 passed in 13.04s
+     output=r6-truth-table-retry-958511d3-verbose.log  failing nodes=r6-failing-nodes-retry-958511d3.txt
+$ diff r6-failing-nodes-frozen-5c505a41.txt r6-failing-nodes-retry-958511d3.txt
+  -> EMPTY: the 48 failing node sets are IDENTICAL at both SHAs
+$ ... --collect-only -q             -> 132 tests collected
+$ ... without AGENT21_EXPECT_ARION  -> every check skips (the shared suite is never polluted)
+$ ... without AGENT21_R6_SHA        -> A1 fails: the module refuses an undeclared measurement
+
+### 7. Agent 6's own probe and gates, re-run independently
+$ env PYTHONPATH=/tmp/agent21-pin AGENT21_EXPECT_ARION=/tmp/agent21-pin/arion/ \
+    /home/user/Arion/.venv/bin/python /tmp/agent21-probe/probe_round5_goal_terminality.py --calls 5
+  -> EXIT=0 ; RESULT: tasks_created=2 terminal_goal=True unbounded_task_growth=False
+     goal_active_at_end=False defect=False
+     output=a6-goal-terminality-at-frozen-5c505a41.json (+ .result for the stderr line)
+     This reproduces Agent 6's published evidence at 3fd5c037 EXACTLY, cell for cell,
+     including call 0 = {returned active, durable active, blockers [], tasks 1,
+     task_statuses [failed], step_statuses [[failed]]}.
+$ ... same against /tmp/agent21-retry
+  -> EXIT=0, identical output   (a6-goal-terminality-at-retry-958511d3.json)
+$ cd /tmp/agent21-retry && env PYTHONPATH=/tmp/agent21-retry \
+    /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -v -p no:cacheprovider \
+      tests/test_round5_retry_declaration_gates.py
+  -> 17 passed in 1.19s ; EXIT=0   (Agent 6's reported 17/17 independently CONFIRMED)
+     output=agent6-retry-gates-at-958511d3-verbose.log
+     node IDs=agent6-retry-gate-node-ids.txt (17)
+     note: the first run used the shipped addopts, whose -q cancels -v and suppresses
+     the node IDs; re-run with -o addopts='' to capture them.
+
+### 8. diagnostics behind the two NEW findings
+$ PYTHONPATH=/tmp/agent21-<tree> /home/user/Arion/.venv/bin/python \
+    /tmp/agent21-probe/agent21_diag_predicate_divergence.py /tmp/agent21-<tree>
+  -> 14 task rows x (models predicate, outcomes predicate, evaluate_completion verdict,
+     engine._task_completion verdict).  output=predicate-divergence-{frozen-5c505a41,retry-958511d3}.txt
+     Both trees identical. Source of report §2.2's divergence table.
+$ PYTHONPATH=/tmp/agent21-<tree> /home/user/Arion/.venv/bin/python \
+    /tmp/agent21-probe/agent21_diag_p0_all_optional.py /tmp/agent21-<tree>
+  -> 5 declaration spellings x a 1-step plan whose step SUCCEEDS, end to end through
+     build_engine + submit_goal + run_goal.  output=p0-all-optional-{frozen-5c505a41,retry-958511d3}.json
+     This is N6: required_false / both_false report goal=completed, task=completed,
+     task.completed + verification.passed + memory.episode.recorded + belief.derived
+     + reflection.created.  optional_true / conflict report task=failed, goal=active,
+     0 steps persisted, no task.completed.  Source of report §6.1's table.
+$ PYTHONPATH=/tmp/agent21-pin /home/user/Arion/.venv/bin/python \
+    /tmp/agent21-probe/agent21_diag_p0_refusal_series.py /tmp/agent21-pin
+  -> 2-step all-optional plan x 6 bounded invocations, both spellings.
+     output=p0-refusal-series-frozen-5c505a41.json
+     required_false: goal completed from invocation 1 (the false success), stable.
+     optional_true : goal active x6, blockers [] x6, task_count 1,2,3,4,5,6, every task
+                     row persisting 0 of 2 planned steps.  Source of report §6.1/U11.
+
+### 9. full suite at 958511d371 (issue #79 §1.2 "not yet full-suite evidence", §1.8 "repeated
+###    same-SHA validation, not a single green run")
+cwd=/tmp/agent21-retry ; each run ALONE on the host (no other pytest process concurrent,
+because the round-5 flake is load-dependent); shipped addopts from pyproject.toml
+(-q --strict-markers --strict-config) plus -rf.
+$ env PYTHONPATH=/tmp/agent21-retry /home/user/Arion/.venv/bin/python -m pytest \
+    -p no:cacheprovider -rf
+  run 1 -> 2811 passed, 3 skipped in 244.56s ; EXIT=0   output=suite-retry-958511d3-run1-shipped-config.log
+  run 2 -> 2811 passed, 3 skipped in 242.39s ; EXIT=0   output=suite-retry-958511d3-run2-shipped-config.log
+$ ... -o addopts='' -q --collect-only     -> 2814 tests collected (= 2811 + 3, nothing deselected)
+     output=suite-retry-958511d3-collect-count.log
+$ ... -o addopts='' -rs tests/smoke/test_live_provider.py tests/test_capabilities.py \
+      tests/test_issue18_audit_regressions.py
+  -> 36 passed, 3 skipped ; the three skip node IDs, measured:
+     tests/smoke/test_live_provider.py:265              (legitimate: no live provider configured)
+     tests/test_capabilities.py:53                      (D7 FALSE SKIP: "symlinks not supported
+                                                         on this platform" - conftest.py:68
+                                                         pre-creates escape.txt so the test's own
+                                                         symlink_to raises FileExistsError)
+     tests/test_issue18_audit_regressions.py:87         (empty parameter set, [NOTSET])
+     output=suite-retry-958511d3-skip-ids.log
+     All three are IDENTICAL to the pin's (round 5 §2). The retry patch fixes none of them.
+The round-5 flake node tests/test_concurrency_model.py::test_crash_mid_flight_restart_
+resumes_without_duplicate did NOT fail in either run. 2 green runs at one SHA cannot
+distinguish "fixed" from "not triggered" against a 1-in-3 base rate measured at the pin
+(round 5: 1 failed of 3 runs). No fix is claimed and no counts are pooled across SHAs.
+
+### 10. NOT run this round, and why
+- The frozen truth table against 3fd5c037: NOT a descendant of the baseline (diverged,
+  behind 64, merge_base 8e490eff8f). Its production delta against the pin is one file
+  (arion/capabilities/http.py), outside this lane. A number quoted for that tree would be
+  a number for a tree that is also 64 commits behind, so none is quoted.
+- Any full-suite or gate run at 81c013cc: its arion/ and tests/ are byte-identical to
+  958511d371 (verified by extraction diff), so the 958511d371 numbers apply unchanged;
+  re-running would only burn host time and could perturb the flake statistics.
+- Replay family (issue #79 §2 P0), HTTP redaction (P0), memory provenance (P1),
+  harness/manifest/CI (P1), durability (P2): other agents' lanes. No verdict asserted.
+- GitHub Actions: none exists on any SHA measured. No local run is called CI.
+
+================================================================================
+### 11. ADDENDUM (2026-12-07, ~08:45-09:00Z) - Agent 6's round-6 increments
+================================================================================
+PR #62's head moved during the round: 81c013cc6d18 -> 877ead85928b5052dd1e68ac9b9118391da6dbcb
+(08:43:14Z). Agent 6 also published a P0 replay increment at eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+(08:14:39Z, production) with its report at 411f5ba950 (08:19:35Z). Issue #79 §4 requires
+validators to re-run their owned tests against the same working SHA while it is being
+assembled, so both were measured. Two new trees were extracted:
+
+  codeload 877ead85928b5052dd1e68ac9b9118391da6dbcb -> /tmp/agent21-a6r6
+  codeload eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c -> /tmp/agent21-a6p0
+
+Ancestry, trees, extraction diffs and inventory digests: ancestry-verification-addendum.txt.
+Short form: 547bdaccbf / 877ead8592 are TRUE descendants (compare -> ahead 3, behind 0,
+merge_base 5c505a413d; parent chain 877ead85 <- 547bdacc <- 81c013cc <- 958511d371 <- pin).
+eebcb07bcc is NOT (diverged, ahead 20, behind 64, merge_base 8e490eff8f, parent d0fc3f33c8
+whose arion subtree 3e0fd098 is the 3fd5c037 HTTP prototype's).
+
+#### 11.1 Declaration of the two new SHAs to the module's guard
+  /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-a6r6
+    -> arion files=78 inventory_md5=f246c164fe1dfee7b42e26e344e6d605
+  /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_r6_inventory.py /tmp/agent21-a6p0
+    -> arion files=78 inventory_md5=7afc01066b74a14d54c0ac617710124a
+Both were accepted by test_r6_the_declared_sha_matches_the_imported_tree (A1) via
+AGENT21_R6_SHA + AGENT21_R6_INVENTORY_MD5 + AGENT21_R6_FILE_COUNT, with NO module edit.
+This is the first live exercise of the SHA-declaration contract added in this round: an
+undeclared SHA is refused, a legitimately-different tree is accepted once declared.
+
+#### 11.2 Round-6 truth table (132 items) at both SHAs
+Runner (kept as runner-run-r6.sh, md5-verified module bdf2ad856c83f541857ca4823658543a):
+  PYTHONPATH=<tree> AGENT21_EXPECT_ARION=<tree>/arion/ AGENT21_R6_SHA=<sha> \
+  AGENT21_R6_INVENTORY_MD5=<md5> AGENT21_R6_FILE_COUNT=78 \
+  AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py \
+  AGENT21_R4=/tmp/agent21-probe/r4-candidate-checks-36.py \
+  AGENT21_R5=/tmp/agent21-probe/r5-candidate-checks.py \
+  cd /tmp/agent21-probe && python -m pytest r6-outcome-truth-table.py -o addopts='' -p no:cacheprovider -q -rf
+
+  control  958511d371 (/tmp/agent21-retry)  -> 48 failed, 84 passed, exit 1, 12.29s
+           877ead8592 (/tmp/agent21-a6r6)   -> 48 failed, 84 passed, exit 1, 12.40s
+           eebcb07bcc (/tmp/agent21-a6p0)   -> 48 failed, 84 passed, exit 1, 12.79s
+Failing node IDs: r6-failing-nodes-a6r6-877ead85.txt, r6-failing-nodes-a6p0-eebcb07.txt.
+All three pairwise diffs empty; both also match the committed 48-node baselines for the pin
+and for 958511d371 once the literal "FAILED " prefix is normalised away (the committed files
+retain the prefix, the new ones do not).
+
+TRAP recorded for reproducibility: the module loads its three scenario-builder siblings BY
+PATH (AGENT21_PROBE / AGENT21_R4 / AGENT21_R5, defaulting to same-named siblings in its own
+directory). Without those three variables in a directory that lacks the siblings, pytest dies
+with "1 error during collection - FileNotFoundError: test_agent21_30_terminal_state_proposal.py".
+That is a COLLECTION ERROR, not a result, and must never be read as one. The three probe copies
+were md5-verified byte-identical to the committed files before use:
+  f1ee3371f28c90b4b3085f662aaab67c  tests/test_agent21_30_terminal_state_proposal.py
+  70971ec7a5e0313a189c2d7b18037f91  tests/test_agent21_61_candidate_terminality_checks.py
+  5f1bd814dfed1d787b26e955da78a295  tests/test_agent21_78_candidate_terminality_checks.py
+
+#### 11.3 Round-5 module (108 items) at 877ead85 - cross-round regression
+  ... AGENT21_EXPECT_ARION=/tmp/agent21-a6r6/arion/ python -m pytest r5-candidate-checks.py \
+      -o addopts='' -p no:cacheprovider -q -rf \
+      --deselect 'r5-candidate-checks.py::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported'
+    -> 39 failed, 67 passed, 1 skipped, 1 deselected, exit 1, 12.32s
+  same command at /tmp/agent21-retry -> 39 failed; the two 39-node sets are IDENTICAL
+  (r5-failing-nodes-a6r6-877ead85.txt vs r5-failing-nodes-retry-958511d3-normalised.txt).
+  The deselected fingerprint guard, run alone at 877ead85: 1 failed, 107 deselected - it fails
+  BY DESIGN because that tree's arion/ legitimately differs from the pin. Reported separately,
+  never counted among the 39.
+
+#### 11.4 Agent 6's own gates at 877ead85 (their tree, their conftest)
+  cd /tmp/agent21-a6r6 && PYTHONPATH=/tmp/agent21-a6r6 python -m pytest \
+      tests/test_round5_retry_declaration_gates.py -o addopts='' -p no:cacheprovider -q
+    -> 17 passed, exit 0, 1.19s
+  cd /tmp/agent21-a6r6 && PYTHONPATH=/tmp/agent21-a6r6 python -m pytest \
+      tests/test_round6_http_error_url_scrub.py -o addopts='' -p no:cacheprovider -q
+    -> 33 passed, exit 0, 1.23s
+  both together -> 50 passed, exit 0, 2.26s. Their claim independently confirmed.
+
+#### 11.5 Full suite at 877ead85 (shipped addopts + -rf, each run alone on the host)
+  suite-a6r6-877ead85-runs.log        run 1: 2844 passed, 3 skipped, exit 0, 239.29s
+                                      run 2: 2844 passed, 3 skipped, exit 0, 239.43s
+  suite-a6r6-877ead85-skip-ids.log    collect-only 2847; the 3 skip node IDs identical to the
+                                      958511d371 baseline and to the pin's
+  +33 passed versus 958511d371's 2811 = exactly the new HTTP scrub module. 0 failures either way.
+
+#### 11.6 Why the split did not move - p1-surface-unchanged.txt
+  arion/state/models.py, arion/state/outcomes.py, arion/cognition/progress.py,
+  arion/memory/guidance.py and arion/memory/lifecycle.py are byte-identical to the pin at BOTH
+  new SHAs, and the extracted bodies of engine._task_completion (md5 26546582c1) and
+  engine._block_on_skipped_work (md5 344d7cfb27) are identical at the pin, 958511d371,
+  877ead85 and eebcb07. (engine.py and capabilities/registry.py do differ at 877ead85 - that is
+  the retry patch plus the HTTP work; at eebcb07 engine.py differs by 2 additive hunks,
+  +104/-0, at lines 5193 and 5247.) The identical 48/84 split therefore follows from the code
+  rather than from a lucky run.
+
+#### 11.7 Refinement of §10's refusal to measure a non-descendant
+§10 declined to quote any number for 3fd5c037 on the grounds that a non-descendant tree is also
+64 commits behind, so its numbers would not describe the baseline plus one patch. For eebcb07 the
+extraction diff disproves that premise for the code under test: arion/ differs from the pin in
+exactly 5 files, tests/ in exactly 3 NEW files, and tests/conftest.py is byte-identical to the
+pin's - the 64-commit divergence lives entirely in docs/ and scripts/, which the truth table does
+not read. eebcb07 was therefore measured, and every number for it is labelled NON-CANONICAL and
+patch-proposal-only: it is not a candidate, it cannot become one without a true descendant, and
+no count for it is pooled with any other SHA. The same reasoning does NOT retroactively license
+3fd5c037, which was not measured.

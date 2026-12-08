@@ -1,0 +1,272 @@
+.FFF.FFF.F...........F.......F.F..F.                                     [100%]
+=================================== FAILURES ===================================
+________ test_r4_first_call_terminality_for_required_unsuccess[failure] ________
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_first_call_terminality0')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_first_call_terminality_for_required_unsuccess(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, first, series = _series(
+            tmp_path, outcome, 1)
+        call = series[0]
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(steps={first['step_statuses']} attempts={first['step_attempts']}) the "
+            f"durable goal state is {call['durable_goal_status']!r} with blockers "
+            f"{call['goal_blockers']}; expected one of "
+            f"{sorted(P.DURABLE_NON_SUCCESS)}. A durable non-success state must not "
+            f"wait for the replan budget.")
+E       AssertionError: failure: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r4-candidate-checks-36.py:217: AssertionError
+________ test_r4_first_call_terminality_for_required_unsuccess[denial] _________
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_first_call_terminality1')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_first_call_terminality_for_required_unsuccess(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, first, series = _series(
+            tmp_path, outcome, 1)
+        call = series[0]
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(steps={first['step_statuses']} attempts={first['step_attempts']}) the "
+            f"durable goal state is {call['durable_goal_status']!r} with blockers "
+            f"{call['goal_blockers']}; expected one of "
+            f"{sorted(P.DURABLE_NON_SUCCESS)}. A durable non-success state must not "
+            f"wait for the replan budget.")
+E       AssertionError: denial: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[0]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r4-candidate-checks-36.py:217: AssertionError
+_____ test_r4_first_call_terminality_for_required_unsuccess[unverifiable] ______
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_first_call_terminality2')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_first_call_terminality_for_required_unsuccess(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, first, series = _series(
+            tmp_path, outcome, 1)
+        call = series[0]
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(steps={first['step_statuses']} attempts={first['step_attempts']}) the "
+            f"durable goal state is {call['durable_goal_status']!r} with blockers "
+            f"{call['goal_blockers']}; expected one of "
+            f"{sorted(P.DURABLE_NON_SUCCESS)}. A durable non-success state must not "
+            f"wait for the replan budget.")
+E       AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (steps=['failed'] attempts=[2]) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']. A durable non-success state must not wait for the replan budget.
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r4-candidate-checks-36.py:217: AssertionError
+__________ test_r4_repeated_run_goal_never_mints_a_new_task[failure] ___________
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_repeated_run_goal_neve0')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, _first, series = _series(
+            tmp_path, outcome, REPETITIONS)
+        counts = [c["task_count"] for c in series]
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: {REPETITIONS} restart-separated run_goal calls over required "
+            f"work that can never succeed produced task_count={counts} — a fresh task "
+            f"row per invocation. Required work known unsuccessful on the first "
+            f"evaluation must not be re-minted; the replan budget is a backstop only.")
+E       AssertionError: failure: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E       assert 5 == 1
+E        +  where 5 = len({2, 3, 4, 5, 6})
+E        +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+
+r4-candidate-checks-36.py:241: AssertionError
+___________ test_r4_repeated_run_goal_never_mints_a_new_task[denial] ___________
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_repeated_run_goal_neve1')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, _first, series = _series(
+            tmp_path, outcome, REPETITIONS)
+        counts = [c["task_count"] for c in series]
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: {REPETITIONS} restart-separated run_goal calls over required "
+            f"work that can never succeed produced task_count={counts} — a fresh task "
+            f"row per invocation. Required work known unsuccessful on the first "
+            f"evaluation must not be re-minted; the replan budget is a backstop only.")
+E       AssertionError: denial: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E       assert 5 == 1
+E        +  where 5 = len({2, 3, 4, 5, 6})
+E        +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+
+r4-candidate-checks-36.py:241: AssertionError
+________ test_r4_repeated_run_goal_never_mints_a_new_task[unverifiable] ________
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_repeated_run_goal_neve2')
+
+    @pytest.mark.parametrize("outcome", TERMINALITY_OUTCOMES)
+    def test_r4_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, _first, series = _series(
+            tmp_path, outcome, REPETITIONS)
+        counts = [c["task_count"] for c in series]
+>       assert len(set(counts)) == 1, (
+            f"{outcome}: {REPETITIONS} restart-separated run_goal calls over required "
+            f"work that can never succeed produced task_count={counts} — a fresh task "
+            f"row per invocation. Required work known unsuccessful on the first "
+            f"evaluation must not be re-minted; the replan budget is a backstop only.")
+E       AssertionError: unverifiable: 5 restart-separated run_goal calls over required work that can never succeed produced task_count=[2, 3, 4, 5, 6] — a fresh task row per invocation. Required work known unsuccessful on the first evaluation must not be re-minted; the replan budget is a backstop only.
+E       assert 5 == 1
+E        +  where 5 = len({2, 3, 4, 5, 6})
+E        +    where {2, 3, 4, 5, 6} = set([2, 3, 4, 5, 6])
+
+r4-candidate-checks-36.py:241: AssertionError
+____ test_r4_step_correlated_denial_reaches_a_durable_authorization_blocker ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_step_correlated_denial0')
+
+    def test_r4_step_correlated_denial_reaches_a_durable_authorization_blocker(tmp_path):
+        _db, _sandbox, _goal_id, _task_id, _steps, first, series = _series(
+            tmp_path, "denial", 1)
+        blockers = [str(b or "").lower() for b in series[0]["goal_blockers"]]
+>       assert any(any(cue in b for cue in DENIAL_BLOCKER_CUES) for b in blockers), (
+            f"a live, step-correlated authorization denial produced durable goal "
+            f"blockers {series[0]['goal_blockers']} and goal status "
+            f"{series[0]['durable_goal_status']!r}; the denial must be visible at goal "
+            f"level as an authorization/approval blocker, not folded into a generic "
+            f"failure. task={first['task_status']} steps={first['step_statuses']} "
+            f"attempts={first['step_attempts']} episodes={first['episode_outcomes']}")
+E       AssertionError: a live, step-correlated authorization denial produced durable goal blockers [] and goal status 'active'; the denial must be visible at goal level as an authorization/approval blocker, not folded into a generic failure. task=failed steps=['failed'] attempts=[0] episodes=['denied']
+E       assert False
+E        +  where False = any(<generator object test_r4_step_correlated_denial_reaches_a_durable_authorization_blocker.<locals>.<genexpr> at 0x7fba2dbc10e0>)
+
+r4-candidate-checks-36.py:262: AssertionError
+________ test_r4_required_predicates_agree_for_one_plan[required_false] ________
+
+spelling = 'required_false'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_required_predicates_ag0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r4_required_predicates_agree_for_one_plan(spelling, tmp_path):
+        steps = _mixed_steps(spelling, "optional_failure")
+        db, sandbox, goal_id, task_id = _scenario_with(tmp_path, steps)
+        with P._reopen(db, sandbox, steps) as engine:
+            task = engine.storage.load_task(task_id)
+            views = _required_predicates(task)
+        answers = {k: v for k, v in views["predicates"].items() if isinstance(v, list)}
+        assert answers, (
+            f"{spelling}: this tree exposes no function that decides which steps are "
+            f"required (raw flags: {views['raw_flags']})")
+        distinct = {tuple(v) for v in answers.values()}
+>       assert len(distinct) == 1, (
+            f"{spelling}: the functions that decide REQUIRED work disagree about the "
+            f"same persisted task: {answers}. Raw step flags: {views['raw_flags']}. "
+            f"One plan cannot be two different plans — the engine completes a task "
+            f"with one predicate while another module reports a different required "
+            f"set, so the task row, the completion verdict and any reviewer reading "
+            f"the plan cannot all be right.")
+E       AssertionError: required_false: the functions that decide REQUIRED work disagree about the same persisted task: {'arion.state.models.task_required_steps': [0, 1], 'arion.state.outcomes.step_is_required': [0], 'arion.state.outcomes.evaluate_completion.required': [0]}. Raw step flags: {'flag required==True': [0], 'flag optional==False': [0, 1]}. One plan cannot be two different plans — the engine completes a task with one predicate while another module reports a different required set, so the task row, the completion verdict and any reviewer reading the plan cannot all be right.
+E       assert 2 == 1
+E        +  where 2 = len({(0,), (0, 1)})
+
+r4-candidate-checks-36.py:380: AssertionError
+_ test_r4_optional_unsuccess_never_erases_verified_required_success[optional_failure-required_false] _
+
+spelling = 'required_false', case = 'optional_failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_optional_unsuccess_nev0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    def test_r4_optional_unsuccess_never_erases_verified_required_success(
+            spelling, case, tmp_path):
+        steps = _mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = _scenario_with(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        row = P._durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_statuses"][0] == "succeeded", (spelling, case, row)
+        assert row["step_statuses"][1] in {"failed", "skipped"}, (spelling, case, row)
+>       assert row["task_status"] == "completed", (
+            f"{spelling}/{case}: the required step executed and passed verification "
+            f"(steps={row['step_statuses']} attempts={row['step_attempts']}), so an "
+            f"unsuccessful OPTIONAL step must not erase it — task row is "
+            f"{row['task_status']!r}, goal {row['goal_status']!r}, episodes "
+            f"{row['episode_outcomes']}")
+E       AssertionError: required_false/optional_failure: the required step executed and passed verification (steps=['succeeded', 'failed'] attempts=[1, 2]), so an unsuccessful OPTIONAL step must not erase it — task row is 'failed', goal 'active', episodes ['failed']
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r4-candidate-checks-36.py:445: AssertionError
+_ test_r4_optional_unsuccess_never_erases_verified_required_success[optional_skip-required_false] _
+
+spelling = 'required_false', case = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-3/test_r4_optional_unsuccess_nev2')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    def test_r4_optional_unsuccess_never_erases_verified_required_success(
+            spelling, case, tmp_path):
+        steps = _mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = _scenario_with(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        row = P._durable(db, sandbox, goal_id, task_id, steps)
+    
+        assert row["step_statuses"][0] == "succeeded", (spelling, case, row)
+        assert row["step_statuses"][1] in {"failed", "skipped"}, (spelling, case, row)
+>       assert row["task_status"] == "completed", (
+            f"{spelling}/{case}: the required step executed and passed verification "
+            f"(steps={row['step_statuses']} attempts={row['step_attempts']}), so an "
+            f"unsuccessful OPTIONAL step must not erase it — task row is "
+            f"{row['task_status']!r}, goal {row['goal_status']!r}, episodes "
+            f"{row['episode_outcomes']}")
+E       AssertionError: required_false/optional_skip: the required step executed and passed verification (steps=['succeeded', 'skipped'] attempts=[1, 0]), so an unsuccessful OPTIONAL step must not erase it — task row is 'failed', goal 'active', episodes ['failed']
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r4-candidate-checks-36.py:445: AssertionError
+______________ test_r4_non_boolean_optionality_flag_fails_closed _______________
+
+    def test_r4_non_boolean_optionality_flag_fails_closed():
+        """A foreign writer's junk must not declare required work optional.
+    
+        `required: "no"` and `optional: "yes"` are not declarations, they are corrupt
+        or hostile input. Issue #61 treats undeclared retry-safety as UNKNOWN and
+        never implicitly safe; the same fail-closed reading applies here, because an
+        accidentally-optional step silently disappears from the completion predicate.
+        """
+        fields = _optionality_fields()
+        if not fields:
+            pytest.skip("this tree's PlanStep has no optionality flag to corrupt")
+        base = {"index": 0, "intent": "i", "capability": "filesystem.read",
+                "action": "read", "scope": "filesystem:read", "params": {"path": P.PRESENT},
+                "status": StepStatus.SUCCEEDED.value, "attempts": 1}
+        if "required" in fields:
+            step = PlanStep.from_dict({**base, "required": "no"})
+            assert bool(getattr(step, "required", True)) is True, (
+                f"a non-boolean `required` value was honoured as 'not required': "
+                f"required={getattr(step, 'required', None)!r}")
+        if "optional" in fields:
+            step = PlanStep.from_dict({**base, "optional": "yes"})
+>           assert bool(getattr(step, "optional", False)) is False, (
+                f"a non-boolean `optional` value was coerced to True, silently "
+                f"removing the step from the required set: optional={step.optional!r}")
+E           AssertionError: a non-boolean `optional` value was coerced to True, silently removing the step from the required set: optional=True
+E           assert True is False
+E            +  where True = bool(True)
+E            +    where True = getattr(PlanStep(index=0, intent='i', capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'a... depends_on=[], guidance=[], skipped_reason=None, optional=True, verification_absent=True, required=True, outcome=None), 'optional', False)
+
+r4-candidate-checks-36.py:515: AssertionError
+11 failed, 25 passed in 5.18s
+r4-candidate-checks-36 EXIT=1

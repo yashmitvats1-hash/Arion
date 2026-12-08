@@ -1,0 +1,67 @@
+# Agent 21 — Round 5 pin verification for the frozen validation SHA
+# Generated 2026-12-06T09:57:11Z in the Agent 21 sandbox. Every line below is a command
+# actually executed; nothing is copied from another agent's report.
+
+## 1. the ref and its head (two independent endpoints)
+$ git ls-remote --heads origin candidate/reliability-2026-12-05
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+$ gh api repos/yashmitvats1-hash/Arion/branches/candidate%2Freliability-2026-12-05 --jq '.commit.sha'
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+
+## 2. fetch the pin into this sandbox and verify ancestry
+$ git rev-parse FETCH_HEAD
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+$ git rev-parse FETCH_HEAD^{tree} / :arion / :tests / :scripts
+5410763bd0b46dab426bc28cceed0862cefd1d25
+ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335
+4d762df6ae3962243160d09f873dfe27d8a3ca35
+$ git merge-base --is-ancestor <sha> FETCH_HEAD  (0 = is an ancestor)
+  77dad38ed0 -> exit 0
+  d03f4b02d8 -> exit 0
+  e0905fdc2b -> exit 0
+  97d94d2cc7 -> NOT TESTED LOCALLY (exit 128: "Not a valid commit name"). PR #30's head object is
+  not in this sandbox's object database, so no ancestry claim is made for it here. The equivalent
+  fact was established through the API in round 4 and re-established in section 3 below: the frozen
+  pin's arion/ tree is ad5e617d and its canonical base d03f4b02 (an ancestor, exit 0 above) has the
+  SAME tree object as PR #30 97d94d2c, namely 22121b00ed3ad173716c789ac7ab2dfbba47abb5.
+$ git rev-list --count 77dad38e..FETCH_HEAD            (all commits)
+159
+$ git rev-list --count --first-parent 77dad38e..FETCH_HEAD
+38
+$ git rev-list --count FETCH_HEAD..77dad38e            (behind main)
+0
+  NOTE: issue #78 states 61 ahead / 0 behind. 'gh api compare main...pin' reports ahead_by=61,
+  while 'git rev-list --count' over all parents reports the number above and --first-parent a
+  smaller one. Counts are method-dependent (Fresh-04 flagged the same discrepancy); the
+  material fact for my lane is behind=0 and the tree hashes below.
+
+## 3. production delta since the round-4 candidate I measured (e0905fdc)
+$ git diff --stat e0905fdc..FETCH_HEAD -- arion/
+  (empty above = no production code changed)
+$ git diff --name-status e0905fdc..FETCH_HEAD
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_2026-12-05.txt
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_controls.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_focused.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_full.log
+A	docs/coordination/agent-evidence/agent-06/attestation_83f42ce_repro_all.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_gate.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_probe.log
+A	docs/coordination/agent-evidence/agent-06/prefix_f10_controls_on_d03f4b0.log
+A	docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md
+M	docs/coordination/agent-reports/agent-06-reliability-candidate.md
+M	pyproject.toml
+M	scripts/audit_issue18_repro.py
+A	tests/test_f10_child_import_attestation.py
+M	tests/test_f10_crash_recovery_verification.py
+M	tests/test_issue18_audit_regressions.py
+
+## 4. CI truth
+$ gh api repos/yashmitvats1-hash/Arion/commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/check-runs --jq '.total_count'
+0
+$ gh api repos/yashmitvats1-hash/Arion/commits/5c505a413de867d485a53ad8d66da5bd097cb9c2/status --jq '.state'
+pending
+$ gh api repos/yashmitvats1-hash/Arion/actions/workflows --jq '.total_count'
+0
+$ gh api repos/yashmitvats1-hash/Arion/actions/runs --jq '.total_count'
+0

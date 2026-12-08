@@ -1,0 +1,24 @@
+=== /tmp/agent21-pr54
+  run1 module: 17 passed in 4.14s
+  run2 module: 17 passed in 4.26s
+  run3 module: 17 passed in 4.27s
+  run4 module: 17 passed in 4.22s
+  run5 module: 17 passed in 4.15s
+=== /tmp/agent21-pr31b
+  run1 module: 17 passed in 4.06s
+  run2 module: 17 passed in 4.17s
+  run3 module: 17 passed in 4.10s
+  run4 module: 17 passed in 4.15s
+  run5 module: 17 passed in 4.04s
+=== /tmp/agent21-pr30b
+  run1 module: 17 passed in 4.07s
+  run2 module: 17 passed in 4.09s
+  run3 module: 17 passed in 4.03s
+  run4 module: 17 passed in 4.22s
+  run5 module: 17 passed in 4.22s
+=== /home/user/Arion
+  run1 module: 17 passed in 3.98s
+  run2 module: 17 passed in 3.95s
+  run3 module: 17 passed in 3.98s
+  run4 module: 17 passed in 3.97s
+  run5 module: 17 passed in 4.02s

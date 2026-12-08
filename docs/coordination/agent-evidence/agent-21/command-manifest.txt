@@ -1,0 +1,89 @@
+### G01/G04/C03 via pinned runner on PR #30 head
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr30 --gate-source /tmp/agent21-pr30 --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+exit=0 output=gate-matrix-pr30.json bytes=2429
+
+### G01/G04/C03 via pinned runner on main baseline copy
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-main-gates --gate-source /tmp/agent21-main-gates --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+exit=0 output=gate-matrix-main.json bytes=3114
+
+### G01/G04/C03 via pinned runner on PR #31 head (gates transplanted)
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr31 --gate-source /tmp/agent21-pr30 --gates test_g01_skipped_required_step_is_not_a_completed_task test_g04_skipped_required_work_reaches_a_terminal_goal_state test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+exit=0 output=gate-matrix-pr31.json bytes=1629
+
+### C08/C09 crash+in-doubt gates on PR #30 head
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr30 --gate-source /tmp/agent21-pr30 --gates test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-pr30-crash.json bytes=2294
+
+### C08/C09 crash+in-doubt gates on PR #31 head (transplanted tree)
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-pr31-gates --gate-source /tmp/agent21-pr31-gates --gates test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True test_c09_in_doubt_second_restart_stays_fenced:memory=False
+exit=0 output=gate-matrix-pr31-crash.json bytes=1424
+
+### C08/C09 crash+in-doubt gates on main baseline copy
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_cross_tree_gates.py --pin /tmp/agent21-main-gates --gate-source /tmp/agent21-main-gates --gates test_c08_concurrent_crash_leaves_a_required_step_non_terminal test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_task test_c08_concurrent_crash_in_flight_step_is_not_success:entry=run_tasks test_c09_in_doubt_second_restart_stays_fenced:memory=True
+exit=0 output=gate-matrix-main-crash.json bytes=2627
+
+### G01/G04/C03 through pytest --runxfail inside PR #30 tree
+cwd=/tmp/agent21-pr30
+$ env PYTHONPATH=/tmp/agent21-pr30 /home/user/Arion/.venv/bin/python -m pytest -o addopts= --runxfail -q -rf tests/test_round3_coordination_gates.py::test_g01_skipped_required_step_is_not_a_completed_task tests/test_round3_coordination_gates.py::test_g04_skipped_required_work_reaches_a_terminal_goal_state tests/test_round21_outcome_truth.py::test_c03_optional_step_skipped_does_not_block_and_teaches_nothing
+exit=1 output=pytest-gates-pr30-runxfail.log bytes=5202
+
+### Agent 21 probe suite pinned to PR #30 head
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr30 AGENT21_EXPECT_ARION=/tmp/agent21-pr30/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-pr30.log bytes=4541
+
+### Agent 21 probe suite pinned to PR #31 head
+cwd=/tmp
+$ env PYTHONPATH=/tmp/agent21-pr31 AGENT21_EXPECT_ARION=/tmp/agent21-pr31/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-pr31.log bytes=2844
+
+### Agent 21 probe suite pinned to main baseline
+cwd=/tmp
+$ env PYTHONPATH=/home/user/Arion AGENT21_EXPECT_ARION=/home/user/Arion/arion/ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -rf --tb=line -p no:cacheprovider /tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py
+exit=1 output=probe-pytest-main.log bytes=6568
+
+### Agent 21 probe suite unpinned in working tree (shared-suite safety)
+cwd=/home/user/Arion
+$ /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider tests/test_agent21_30_terminal_state_proposal.py
+exit=0 output=probe-pytest-unpinned.log bytes=100
+
+### Repeated run_goal series, all unsuccessful outcomes, PR #30
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr30 9
+exit=0 output=series-pr30.json bytes=13023
+
+### Repeated run_goal series, all unsuccessful outcomes, PR #31
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_terminal_state_series.py /tmp/agent21-pr31 9
+exit=0 output=series-pr31.json bytes=13258
+
+### Required-skip repeat diagnostic, PR #30
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-pr30 --calls 4
+exit=0 output=repeat-pr30.json bytes=3024
+
+### Required-skip repeat diagnostic, PR #31
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-pr31 --calls 4
+exit=0 output=repeat-pr31.json bytes=4167
+
+### Default-planner + memory flow detail, PR #30
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-pr30
+exit=0 output=default-flow-pr30.json bytes=3471
+
+### Default-planner + memory flow detail, PR #31
+cwd=/tmp
+$ /home/user/Arion/.venv/bin/python /home/user/Arion/scripts/agent21_default_flow_detail.py /tmp/agent21-pr31
+exit=0 output=default-flow-pr31.json bytes=3816
+
+### PR #30 head full test suite, ordinary run (no --runxfail)
+cwd=/tmp/agent21-pr30
+$ env PYTHONPATH=/tmp/agent21-pr30 timeout 1500 /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider
+exit=0 output=suite-pr30.log bytes=3096
+
+### PR #31 head full test suite, ordinary run (no --runxfail)
+cwd=/tmp/agent21-pr31
+$ env PYTHONPATH=/tmp/agent21-pr31 timeout 1500 /home/user/Arion/.venv/bin/python -m pytest -o addopts= -q -p no:cacheprovider
+exit=0 output=suite-pr31.log bytes=2615
+

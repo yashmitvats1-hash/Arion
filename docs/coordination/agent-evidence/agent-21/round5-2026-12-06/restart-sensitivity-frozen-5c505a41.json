@@ -1,0 +1,174 @@
+{
+ "skip": {
+  "same_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ]
+   },
+   "invocation2_returned": "blocked",
+   "durable_after_2": {
+    "goal_status": "blocked",
+    "goal_blockers": [
+     "work_skipped"
+    ],
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ]
+   }
+  },
+  "restarted_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ]
+   },
+   "invocation2_returned": "blocked",
+   "durable_after_2": {
+    "goal_status": "blocked",
+    "goal_blockers": [
+     "work_skipped"
+    ],
+    "task_status": "failed",
+    "step_statuses": [
+     "skipped"
+    ]
+   }
+  }
+ },
+ "failure": {
+  "same_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  },
+  "restarted_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  }
+ },
+ "denial": {
+  "same_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  },
+  "restarted_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  }
+ },
+ "unverifiable": {
+  "same_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  },
+  "restarted_engine": {
+   "invocation1_returned": "active",
+   "durable_after_1": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   },
+   "invocation2_returned": "active",
+   "durable_after_2": {
+    "goal_status": "active",
+    "goal_blockers": [],
+    "task_status": "failed",
+    "step_statuses": [
+     "failed"
+    ]
+   }
+  }
+ }
+}

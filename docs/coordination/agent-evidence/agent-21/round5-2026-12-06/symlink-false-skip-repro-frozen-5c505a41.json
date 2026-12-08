@@ -1,0 +1,24 @@
+{
+ "platform_symlink_support": {
+  "supported": true,
+  "readlink": "/tmp/agent21-symlink-znchxv05/outside.txt",
+  "islink": true
+ },
+ "trees": {
+  "/tmp/agent21-frozen": {
+   "fixture": {
+    "found": true,
+    "precreates_escape_txt": true,
+    "swallows_oserror": true
+   },
+   "mechanism": {
+    "fixture_created_link": true,
+    "test_symlink_call": "FileExistsError: [Errno 17] File exists: '/tmp/agent21-skipmech-v7cifswg/outside.txt' -> '/tmp/agent21-skipmech-v7cifswg/repo/escape.txt'",
+    "is_oserror_subclass": true,
+    "skips": true,
+    "skip_reason_that_would_be_reported": "symlinks not supported on this platform"
+   },
+   "verdict": "FALSE-SKIP: the platform supports symlinks, the test skips because the fixture already created the link path"
+  }
+ }
+}

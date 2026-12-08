@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/agent21-retry
+configfile: pyproject.toml
+collected 17 items
+
+tests/test_round5_retry_declaration_gates.py .................           [100%]
+
+============================== 17 passed in 1.19s ==============================

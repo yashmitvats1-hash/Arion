@@ -1,0 +1,1531 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/agent21-probe
+collecting ... collected 108 items
+
+r5-candidate-checks.py::test_r5_tree_fingerprint_the_frozen_pin_was_really_imported PASSED [  0%]
+r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[failure] FAILED [  1%]
+r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[denial] FAILED [  2%]
+r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[unverifiable] FAILED [  3%]
+r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[skip] FAILED [  4%]
+r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[failure] FAILED [  5%]
+r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[denial] FAILED [  6%]
+r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[unverifiable] FAILED [  7%]
+r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[skip] PASSED [  8%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[success] PASSED [  9%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[failure] PASSED [ 10%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[skip] PASSED [ 11%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[denial] PASSED [ 12%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[unverifiable] PASSED [ 12%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[optional_failure] PASSED [ 13%]
+r5-candidate-checks.py::test_r5_task_row_preserves_every_planned_step[optional_skip] PASSED [ 14%]
+r5-candidate-checks.py::test_r5_no_success_signal_without_verified_required_work[failure] PASSED [ 15%]
+r5-candidate-checks.py::test_r5_no_success_signal_without_verified_required_work[denial] PASSED [ 16%]
+r5-candidate-checks.py::test_r5_no_success_signal_without_verified_required_work[unverifiable] PASSED [ 17%]
+r5-candidate-checks.py::test_r5_no_success_signal_without_verified_required_work[skip] PASSED [ 18%]
+r5-candidate-checks.py::test_r5_denial_blocks_the_goal_on_the_observing_call FAILED [ 19%]
+r5-candidate-checks.py::test_r5_denial_blocker_eventually_appears_and_then_stays FAILED [ 20%]
+r5-candidate-checks.py::test_r5_skip_blocks_the_goal_on_the_observing_call FAILED [ 21%]
+r5-candidate-checks.py::test_r5_skip_converges_to_a_durable_blocker_and_stays PASSED [ 22%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[success] PASSED [ 23%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[failure] FAILED [ 24%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[skip] FAILED [ 25%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[denial] FAILED [ 25%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[unverifiable] FAILED [ 26%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_failure] FAILED [ 27%]
+r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_skip] FAILED [ 28%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[success] PASSED [ 29%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[failure] PASSED [ 30%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[skip] PASSED [ 31%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[denial] PASSED [ 32%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[unverifiable] PASSED [ 33%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_failure] PASSED [ 34%]
+r5-candidate-checks.py::test_r5_an_active_goal_always_carries_a_blocker_or_a_next_action[optional_skip] PASSED [ 35%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[success] PASSED [ 36%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[failure] FAILED [ 37%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[skip] FAILED [ 37%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[denial] FAILED [ 38%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[unverifiable] FAILED [ 39%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_failure] FAILED [ 40%]
+r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_skip] FAILED [ 41%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[success] PASSED [ 42%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[failure] PASSED [ 43%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[skip] PASSED [ 44%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[denial] PASSED [ 45%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[unverifiable] PASSED [ 46%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[optional_failure] PASSED [ 47%]
+r5-candidate-checks.py::test_r5_terminal_state_is_stable_across_a_restart[optional_skip] PASSED [ 48%]
+r5-candidate-checks.py::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[failure] PASSED [ 49%]
+r5-candidate-checks.py::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[denial] PASSED [ 50%]
+r5-candidate-checks.py::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[unverifiable] PASSED [ 50%]
+r5-candidate-checks.py::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[skip] FAILED [ 51%]
+r5-candidate-checks.py::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[failure] PASSED [ 52%]
+r5-candidate-checks.py::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[denial] PASSED [ 53%]
+r5-candidate-checks.py::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[unverifiable] PASSED [ 54%]
+r5-candidate-checks.py::test_r5_plain_run_goal_records_the_blocker_on_the_first_call[skip] PASSED [ 55%]
+r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[failure] FAILED [ 56%]
+r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[denial] FAILED [ 57%]
+r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[unverifiable] FAILED [ 58%]
+r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[skip] FAILED [ 59%]
+r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_failure] FAILED [ 60%]
+r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_skip] FAILED [ 61%]
+r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_failure] PASSED [ 62%]
+r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[optional_true-optional_skip] PASSED [ 62%]
+r5-candidate-checks.py::test_r5_required_predicates_agree_for_one_plan[required_false] FAILED [ 63%]
+r5-candidate-checks.py::test_r5_required_predicates_agree_for_one_plan[optional_true] PASSED [ 64%]
+r5-candidate-checks.py::test_r5_persisted_flags_match_the_declaration[required_false] PASSED [ 65%]
+r5-candidate-checks.py::test_r5_persisted_flags_match_the_declaration[optional_true] PASSED [ 66%]
+r5-candidate-checks.py::test_r5_all_optional_plan_is_never_reported_completed[required_false] PASSED [ 67%]
+r5-candidate-checks.py::test_r5_all_optional_plan_is_never_reported_completed[optional_true] PASSED [ 68%]
+r5-candidate-checks.py::test_r5_all_optional_plan_preserves_its_planned_steps[required_false] PASSED [ 69%]
+r5-candidate-checks.py::test_r5_all_optional_plan_preserves_its_planned_steps[optional_true] FAILED [ 70%]
+r5-candidate-checks.py::test_r5_required_unverified_with_optional_success_still_fails[required_false] PASSED [ 71%]
+r5-candidate-checks.py::test_r5_required_unverified_with_optional_success_still_fails[optional_true] PASSED [ 72%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[false] FAILED [ 73%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[no] FAILED [ 74%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[0] FAILED [ 75%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[1] FAILED [ 75%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[yes] FAILED [ 76%]
+r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[] PASSED [ 77%]
+r5-candidate-checks.py::test_r5_legacy_step_without_optionality_flags_rehydrates_as_required PASSED [ 78%]
+r5-candidate-checks.py::test_r5_conflicting_optionality_record_is_inconclusive SKIPPED [ 79%]
+r5-candidate-checks.py::test_r5_optionality_survives_a_persistence_round_trip[required_false] PASSED [ 80%]
+r5-candidate-checks.py::test_r5_optionality_survives_a_persistence_round_trip[optional_true] PASSED [ 81%]
+r5-candidate-checks.py::test_r5_stores_agree_on_the_terminal_state[success] PASSED [ 82%]
+r5-candidate-checks.py::test_r5_stores_agree_on_the_terminal_state[failure] PASSED [ 83%]
+r5-candidate-checks.py::test_r5_stores_agree_on_the_terminal_state[skip] PASSED [ 84%]
+r5-candidate-checks.py::test_r5_stores_agree_on_the_terminal_state[denial] PASSED [ 85%]
+r5-candidate-checks.py::test_r5_stores_agree_on_the_terminal_state[optional_failure] PASSED [ 86%]
+r5-candidate-checks.py::test_r5_one_invocation_records_at_most_one_episode_per_task[failure] PASSED [ 87%]
+r5-candidate-checks.py::test_r5_one_invocation_records_at_most_one_episode_per_task[denial] PASSED [ 87%]
+r5-candidate-checks.py::test_r5_one_invocation_records_at_most_one_episode_per_task[unverifiable] PASSED [ 88%]
+r5-candidate-checks.py::test_r5_one_invocation_records_at_most_one_episode_per_task[skip] PASSED [ 89%]
+r5-candidate-checks.py::test_r5_pending_approval_never_executes_the_step PASSED [ 90%]
+r5-candidate-checks.py::test_r5_cancellation_is_terminal_and_stable_across_restarts PASSED [ 91%]
+r5-candidate-checks.py::test_r5_cancelled_goal_leaves_no_live_pending_approval FAILED [ 92%]
+r5-candidate-checks.py::test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval FAILED [ 93%]
+r5-candidate-checks.py::test_r5_approval_expiry_works_when_a_ttl_is_configured PASSED [ 94%]
+r5-candidate-checks.py::test_r5_a_terminal_goal_closure_is_distinguishable_from_an_operator_denial PASSED [ 95%]
+r5-candidate-checks.py::test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness FAILED [ 96%]
+r5-candidate-checks.py::test_r5_symlink_containment_positive_control_with_a_fresh_target_name PASSED [ 97%]
+r5-candidate-checks.py::test_r5_issue18_gate_coverage_is_complete_when_the_strict_xfail_list_is_empty PASSED [ 98%]
+r5-candidate-checks.py::test_r5_child_import_attestation_is_wired_into_the_crash_probe PASSED [ 99%]
+r5-candidate-checks.py::test_r5_agent21_probe_modules_are_inert_in_the_shared_suite PASSED [100%]
+
+=================================== FAILURES ===================================
+______ test_r5_required_unsuccess_is_terminal_on_the_first_call[failure] _______
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_required_unsuccess_is_0')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_required_unsuccess_is_terminal_on_the_first_call(outcome, tmp_path):
+        """B1 (D1 / F04-C4): one invocation over required work that can never
+        succeed must land in a durable non-success state - the replan budget is a
+        backstop, not the only terminality mechanism."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        # _goal_view performs exactly ONE run_goal, so this measures the FIRST call
+        with _reopen(db, sandbox, steps) as engine:
+            call = R4._goal_view(engine, goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B1_first_call_terminality", outcome=outcome, call=call, durable=durable)
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(step_statuses={durable['step_statuses']}) the durable goal state is "
+            f"{call['durable_goal_status']!r} with blockers {call['goal_blockers']}; "
+            f"expected one of {sorted(P.DURABLE_NON_SUCCESS)}")
+E       AssertionError: failure: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r5-candidate-checks.py:303: AssertionError
+_______ test_r5_required_unsuccess_is_terminal_on_the_first_call[denial] _______
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_required_unsuccess_is_1')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_required_unsuccess_is_terminal_on_the_first_call(outcome, tmp_path):
+        """B1 (D1 / F04-C4): one invocation over required work that can never
+        succeed must land in a durable non-success state - the replan budget is a
+        backstop, not the only terminality mechanism."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        # _goal_view performs exactly ONE run_goal, so this measures the FIRST call
+        with _reopen(db, sandbox, steps) as engine:
+            call = R4._goal_view(engine, goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B1_first_call_terminality", outcome=outcome, call=call, durable=durable)
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(step_statuses={durable['step_statuses']}) the durable goal state is "
+            f"{call['durable_goal_status']!r} with blockers {call['goal_blockers']}; "
+            f"expected one of {sorted(P.DURABLE_NON_SUCCESS)}")
+E       AssertionError: denial: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r5-candidate-checks.py:303: AssertionError
+____ test_r5_required_unsuccess_is_terminal_on_the_first_call[unverifiable] ____
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_required_unsuccess_is_2')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_required_unsuccess_is_terminal_on_the_first_call(outcome, tmp_path):
+        """B1 (D1 / F04-C4): one invocation over required work that can never
+        succeed must land in a durable non-success state - the replan budget is a
+        backstop, not the only terminality mechanism."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        # _goal_view performs exactly ONE run_goal, so this measures the FIRST call
+        with _reopen(db, sandbox, steps) as engine:
+            call = R4._goal_view(engine, goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B1_first_call_terminality", outcome=outcome, call=call, durable=durable)
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(step_statuses={durable['step_statuses']}) the durable goal state is "
+            f"{call['durable_goal_status']!r} with blockers {call['goal_blockers']}; "
+            f"expected one of {sorted(P.DURABLE_NON_SUCCESS)}")
+E       AssertionError: unverifiable: after ONE run_goal over required work that can never succeed (step_statuses=['failed']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r5-candidate-checks.py:303: AssertionError
+________ test_r5_required_unsuccess_is_terminal_on_the_first_call[skip] ________
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_required_unsuccess_is_3')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_required_unsuccess_is_terminal_on_the_first_call(outcome, tmp_path):
+        """B1 (D1 / F04-C4): one invocation over required work that can never
+        succeed must land in a durable non-success state - the replan budget is a
+        backstop, not the only terminality mechanism."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        # _goal_view performs exactly ONE run_goal, so this measures the FIRST call
+        with _reopen(db, sandbox, steps) as engine:
+            call = R4._goal_view(engine, goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B1_first_call_terminality", outcome=outcome, call=call, durable=durable)
+>       assert call["durable_goal_status"] in P.DURABLE_NON_SUCCESS, (
+            f"{outcome}: after ONE run_goal over required work that can never succeed "
+            f"(step_statuses={durable['step_statuses']}) the durable goal state is "
+            f"{call['durable_goal_status']!r} with blockers {call['goal_blockers']}; "
+            f"expected one of {sorted(P.DURABLE_NON_SUCCESS)}")
+E       AssertionError: skip: after ONE run_goal over required work that can never succeed (step_statuses=['skipped']) the durable goal state is 'active' with blockers []; expected one of ['blocked', 'cancelled', 'failed']
+E       assert 'active' in {'blocked', 'cancelled', 'failed'}
+E        +  where {'blocked', 'cancelled', 'failed'} = P.DURABLE_NON_SUCCESS
+
+r5-candidate-checks.py:303: AssertionError
+__________ test_r5_repeated_run_goal_never_mints_a_new_task[failure] ___________
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_repeated_run_goal_neve0')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        """B2 (D1 / F04-C4): after the first terminal decision, `calls` further
+        restart-separated run_goal invocations must not add task rows, change the
+        task status, or change the goal's blocker set."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        views = _drive_steps(db, sandbox, goal_id, steps, calls=SERIES_CALLS)
+        counts = [v["task_count"] for v in views]
+        statuses = [tuple(v["task_statuses"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        goal_states = [v["durable_goal_status"] for v in views]
+        _record("B2_repeated_calls", outcome=outcome, calls=SERIES_CALLS,
+                invocation_accounting="P._drive is invocation 1; the series entries are "
+                                      "invocations 2..%d" % (SERIES_CALLS + 1),
+                task_counts=counts, task_statuses=statuses, blockers=blockers,
+                goal_states=goal_states, next_actions=[v["next_action"] for v in views])
+>       assert counts == [counts[0]] * SERIES_CALLS, (
+            f"{outcome}: repeated run_goal minted new tasks: task_count {counts} over "
+            f"{SERIES_CALLS} restart-separated invocations. A terminal decision must be "
+            f"idempotent; growth means every caller re-litigates finished work.")
+E       AssertionError: failure: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+E       assert [2, 3, 4, 5, 6] == [2, 2, 2, 2, 2]
+E         
+E         At index 1 diff: 3 != 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               2,
+E         -     2,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:333: AssertionError
+___________ test_r5_repeated_run_goal_never_mints_a_new_task[denial] ___________
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_repeated_run_goal_neve1')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        """B2 (D1 / F04-C4): after the first terminal decision, `calls` further
+        restart-separated run_goal invocations must not add task rows, change the
+        task status, or change the goal's blocker set."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        views = _drive_steps(db, sandbox, goal_id, steps, calls=SERIES_CALLS)
+        counts = [v["task_count"] for v in views]
+        statuses = [tuple(v["task_statuses"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        goal_states = [v["durable_goal_status"] for v in views]
+        _record("B2_repeated_calls", outcome=outcome, calls=SERIES_CALLS,
+                invocation_accounting="P._drive is invocation 1; the series entries are "
+                                      "invocations 2..%d" % (SERIES_CALLS + 1),
+                task_counts=counts, task_statuses=statuses, blockers=blockers,
+                goal_states=goal_states, next_actions=[v["next_action"] for v in views])
+>       assert counts == [counts[0]] * SERIES_CALLS, (
+            f"{outcome}: repeated run_goal minted new tasks: task_count {counts} over "
+            f"{SERIES_CALLS} restart-separated invocations. A terminal decision must be "
+            f"idempotent; growth means every caller re-litigates finished work.")
+E       AssertionError: denial: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+E       assert [2, 3, 4, 5, 6] == [2, 2, 2, 2, 2]
+E         
+E         At index 1 diff: 3 != 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               2,
+E         -     2,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:333: AssertionError
+________ test_r5_repeated_run_goal_never_mints_a_new_task[unverifiable] ________
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_repeated_run_goal_neve2')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_repeated_run_goal_never_mints_a_new_task(outcome, tmp_path):
+        """B2 (D1 / F04-C4): after the first terminal decision, `calls` further
+        restart-separated run_goal invocations must not add task rows, change the
+        task status, or change the goal's blocker set."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        views = _drive_steps(db, sandbox, goal_id, steps, calls=SERIES_CALLS)
+        counts = [v["task_count"] for v in views]
+        statuses = [tuple(v["task_statuses"]) for v in views]
+        blockers = [tuple(v["goal_blockers"]) for v in views]
+        goal_states = [v["durable_goal_status"] for v in views]
+        _record("B2_repeated_calls", outcome=outcome, calls=SERIES_CALLS,
+                invocation_accounting="P._drive is invocation 1; the series entries are "
+                                      "invocations 2..%d" % (SERIES_CALLS + 1),
+                task_counts=counts, task_statuses=statuses, blockers=blockers,
+                goal_states=goal_states, next_actions=[v["next_action"] for v in views])
+>       assert counts == [counts[0]] * SERIES_CALLS, (
+            f"{outcome}: repeated run_goal minted new tasks: task_count {counts} over "
+            f"{SERIES_CALLS} restart-separated invocations. A terminal decision must be "
+            f"idempotent; growth means every caller re-litigates finished work.")
+E       AssertionError: unverifiable: repeated run_goal minted new tasks: task_count [2, 3, 4, 5, 6] over 5 restart-separated invocations. A terminal decision must be idempotent; growth means every caller re-litigates finished work.
+E       assert [2, 3, 4, 5, 6] == [2, 2, 2, 2, 2]
+E         
+E         At index 1 diff: 3 != 2
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               2,
+E         -     2,...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:333: AssertionError
+_____________ test_r5_denial_blocks_the_goal_on_the_observing_call _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_denial_blocks_the_goal0')
+
+    def test_r5_denial_blocks_the_goal_on_the_observing_call(tmp_path):
+        """B5a (D2): the invocation that observes a step-correlated authorization
+        denial must leave a durable goal-level blocker an operator can act on - not
+        only episode provenance, and not only after a later invocation."""
+        steps = _steps_for("denial")
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # invocation 1
+            engine.run_goal(goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B5a_denial_blocker_call1", invocation=1, durable=durable)
+        joined = " ".join(str(b).lower() for b in durable["goal_blockers"])
+>       assert durable["goal_blockers"], (
+            f"denial: after the invocation that observed the refusal the goal carries no "
+            f"blocker at all (state {durable['goal_status']!r}, task "
+            f"{durable['task_status']!r}, steps {durable['step_statuses']}): an operator "
+            f"reading the goal row cannot tell that authorization was refused")
+E       AssertionError: denial: after the invocation that observed the refusal the goal carries no blocker at all (state 'active', task 'failed', steps ['failed']): an operator reading the goal row cannot tell that authorization was refused
+E       assert []
+
+r5-candidate-checks.py:395: AssertionError
+___________ test_r5_denial_blocker_eventually_appears_and_then_stays ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_denial_blocker_eventua0')
+
+    def test_r5_denial_blocker_eventually_appears_and_then_stays(tmp_path):
+        """B5b (bounded convergence control for B5a): over CONVERGENCE_CALLS
+        restart-separated invocations a denial-cued blocker must appear at some point
+        and, once present, never disappear."""
+        steps = _steps_for("denial")
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        states = []
+        for index in range(1, CONVERGENCE_CALLS + 1):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+            states.append((index, _durable_steps(db, sandbox, goal_id, task_id, steps)))
+        cued = [(i, s["goal_blockers"]) for i, s in states
+                if any(cue in " ".join(str(b).lower() for b in s["goal_blockers"])
+                       for cue in DENIAL_CUES)]
+        _record("B5b_denial_blocker_convergence", calls=CONVERGENCE_CALLS,
+                goal_states=[s["goal_status"] for _, s in states],
+                blockers=[s["goal_blockers"] for _, s in states],
+                denial_cued=cued)
+>       assert cued, (
+            f"denial: no invocation in {CONVERGENCE_CALLS} restart-separated calls ever "
+            f"recorded a denial-cued goal blocker (blockers per call: "
+            f"{[s['goal_blockers'] for _, s in states]}, goal states "
+            f"{[s['goal_status'] for _, s in states]}). The refusal is durable only in "
+            f"episode provenance, so the goal row never tells an operator why work stopped.")
+E       AssertionError: denial: no invocation in 3 restart-separated calls ever recorded a denial-cued goal blocker (blockers per call: [[], [], []], goal states ['active', 'active', 'active']). The refusal is durable only in episode provenance, so the goal row never tells an operator why work stopped.
+E       assert []
+
+r5-candidate-checks.py:423: AssertionError
+______________ test_r5_skip_blocks_the_goal_on_the_observing_call ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_skip_blocks_the_goal_o0')
+
+    def test_r5_skip_blocks_the_goal_on_the_observing_call(tmp_path):
+        """B6a: required work that arrives already SKIPPED must block the goal on the
+        invocation that observed it.
+    
+        CORRECTION TO A PUBLISHED ROUND-4 CLAIM: round 4 reported this case as
+        correct-and-durable "on call 1". It is not. `scripts/agent21_terminal_state_series.py`
+        drives `run_goal` once and then numbers its series from 1, and its
+        `after_drive` snapshot is built AFTER the series loop, so the round-4 evidence
+        labelled the SECOND invocation "call 1" and labelled the state after N
+        invocations "after_drive". Measured with correct accounting at the frozen pin,
+        invocation 1 leaves the goal `active` with zero blockers; the `work_skipped`
+        blocker only appears on invocation 2 (see B6b).
+        """
+        steps = _steps_for("skip")
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # invocation 1
+            engine.run_goal(goal_id)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("B6a_skip_blocker_call1", invocation=1, durable=durable)
+        joined = " ".join(str(b).lower() for b in durable["goal_blockers"])
+>       assert durable["goal_blockers"], (
+            f"skip: after the invocation that observed unexecuted required work the goal "
+            f"is {durable['goal_status']!r} with NO blocker (task "
+            f"{durable['task_status']!r}, steps {durable['step_statuses']}): the durable "
+            f"record does not yet say that required work was not executed")
+E       AssertionError: skip: after the invocation that observed unexecuted required work the goal is 'active' with NO blocker (task 'failed', steps ['skipped']): the durable record does not yet say that required work was not executed
+E       assert []
+
+r5-candidate-checks.py:454: AssertionError
+_ test_r5_the_second_invocation_does_not_change_the_terminal_decision[failure] _
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_1')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+        assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+>       assert first["task_count"] == second["task_count"] == 1, (
+            f"{outcome}: invocation 2 added task rows ({first['task_count']} -> "
+            f"{second['task_count']}, statuses {second['task_statuses']}): a terminal "
+            f"decision is being re-litigated on every call")
+E       AssertionError: failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+E       assert 1 == 2
+
+r5-candidate-checks.py:515: AssertionError
+__ test_r5_the_second_invocation_does_not_change_the_terminal_decision[skip] ___
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_2')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+>       assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+E       AssertionError: skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+E       assert {'task_status...blockers': []} == {'task_status...ork_skipped']}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'goal_status': 'active'} != {'goal_status': 'blocked'}
+E         {'goal_blockers': []} != {'goal_blockers': ['work_skipped']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:512: AssertionError
+_ test_r5_the_second_invocation_does_not_change_the_terminal_decision[denial] __
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_3')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+        assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+>       assert first["task_count"] == second["task_count"] == 1, (
+            f"{outcome}: invocation 2 added task rows ({first['task_count']} -> "
+            f"{second['task_count']}, statuses {second['task_statuses']}): a terminal "
+            f"decision is being re-litigated on every call")
+E       AssertionError: denial: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+E       assert 1 == 2
+
+r5-candidate-checks.py:515: AssertionError
+_ test_r5_the_second_invocation_does_not_change_the_terminal_decision[unverifiable] _
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_4')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+        assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+>       assert first["task_count"] == second["task_count"] == 1, (
+            f"{outcome}: invocation 2 added task rows ({first['task_count']} -> "
+            f"{second['task_count']}, statuses {second['task_statuses']}): a terminal "
+            f"decision is being re-litigated on every call")
+E       AssertionError: unverifiable: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+E       assert 1 == 2
+
+r5-candidate-checks.py:515: AssertionError
+_ test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_failure] _
+
+outcome = 'optional_failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_5')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+        assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+>       assert first["task_count"] == second["task_count"] == 1, (
+            f"{outcome}: invocation 2 added task rows ({first['task_count']} -> "
+            f"{second['task_count']}, statuses {second['task_statuses']}): a terminal "
+            f"decision is being re-litigated on every call")
+E       AssertionError: optional_failure: invocation 2 added task rows (1 -> 2, statuses ['failed', 'failed']): a terminal decision is being re-litigated on every call
+E       assert 1 == 2
+
+r5-candidate-checks.py:515: AssertionError
+_ test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_skip] _
+
+outcome = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_second_invocation_6')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_the_second_invocation_does_not_change_the_terminal_decision(outcome, tmp_path):
+        """B7 (corrected invocation accounting): the decision recorded by invocation 1
+        must be the decision invocation 2 reports. A second call that changes the goal
+        state, or adds a task row, means the first decision was not durable."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        reads = []
+        for index in (1, 2):
+            with _reopen(db, sandbox, steps) as engine:
+                engine.run_goal(goal_id)
+                tasks = engine.goal_manager.task_history(goal_id)
+            durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+            reads.append({"invocation": index, "task_count": len(tasks),
+                          "task_statuses": [t.status.value for t in tasks], **durable})
+        _record("B7_invocation_accounting", outcome=outcome, reads=reads)
+        first, second = reads
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+>       assert {k: first[k] for k in keys} == {k: second[k] for k in keys}, (
+            f"{outcome}: invocation 2 changed the durable decision made by invocation 1: "
+            f"{ {k: (first[k], second[k]) for k in keys if first[k] != second[k]} }")
+E       AssertionError: optional_skip: invocation 2 changed the durable decision made by invocation 1: {'goal_status': ('active', 'blocked'), 'goal_blockers': ([], ['work_skipped'])}
+E       assert {'task_status...blockers': []} == {'task_status...ork_skipped']}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'goal_status': 'active'} != {'goal_status': 'blocked'}
+E         {'goal_blockers': []} != {'goal_blockers': ['work_skipped']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:512: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[failure] _
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t1')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[skip] __
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t2')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[denial] _
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t3')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: denial: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[unverifiable] _
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t4')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: unverifiable: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_failure] _
+
+outcome = 'optional_failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t5')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: optional_failure: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='replan', reason='task_failed'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+_ test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_skip] _
+
+outcome = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_an_active_goal_whose_t6')
+
+    @pytest.mark.parametrize("outcome", ALL_OUTCOMES)
+    def test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker(outcome, tmp_path):
+        """B8b (Fresh-12 operator-state case 1, strong form): `active` + every task
+        already terminal + zero blockers is a dead end dressed as progress. A
+        `next_action` of `replan` does not make it actionable when the plan can never
+        succeed, so the goal row must carry a blocker that names the reason."""
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            view = R4._goal_view(engine, goal_id)
+        _record("B8b_active_with_terminal_tasks", outcome=outcome, view=view)
+        if view["durable_goal_status"] != "active":
+            return
+        terminal = {"failed", "completed", "cancelled"}
+        assert view["task_statuses"] and all(s in terminal for s in view["task_statuses"]), (
+            f"{outcome}: not every task is terminal ({view['task_statuses']}), so `active` "
+            f"may legitimately mean 'work in progress'")
+>       assert view["goal_blockers"], (
+            f"{outcome}: the goal is durably `active`, every task is terminal "
+            f"({view['task_statuses']}) and the goal carries ZERO blockers "
+            f"(next_action={view['next_action']!r}, reason={view['reason']!r}). An "
+            f"operator reading the goal row sees work in progress with nothing to act on.")
+E       AssertionError: optional_skip: the goal is durably `active`, every task is terminal (['failed']) and the goal carries ZERO blockers (next_action='skipped_work', reason='work_skipped'). An operator reading the goal row sees work in progress with nothing to act on.
+E       assert []
+
+r5-candidate-checks.py:555: AssertionError
+__ test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[skip] __
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_durable_terminal_s3')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path(outcome, tmp_path):
+        """B10: the same plan and the same outcome must produce the same durable
+        terminal state on invocation 1 whether the task row was planned by an earlier
+        call (`engine._plan_for_goal`, the resume/pre-planned path every Agent 21
+        probe uses) or planned inside `run_goal` itself (the operator/CLI path).
+    
+        MEASURED AT THE FROZEN PIN: for `skip` the two entry paths disagree - the
+        pre-planned path leaves the goal `active` with zero blockers after invocation
+        1 and only records `work_skipped` on invocation 2, while the plain `run_goal`
+        path records `blocked ['work_skipped']` on invocation 1. This is also why the
+        round-4 repeat harness (which does not pre-plan) and the round-4/5 probe
+        modules (which do) reported different first-call states for the same scenario.
+        """
+        steps = _steps_for(outcome)
+        description = _description_for(steps)
+    
+        pre_db, pre_sandbox, pre_goal, pre_task = _scenario_steps(tmp_path / "pre", steps)
+        with _reopen(pre_db, pre_sandbox, steps) as engine:
+            engine.run_goal(pre_goal)
+        pre_state = _durable_steps(pre_db, pre_sandbox, pre_goal, pre_task, steps)
+    
+        plain_db, plain_sandbox, plain_goal = _goal_only(tmp_path / "plain", steps, description)
+        with _reopen(plain_db, plain_sandbox, steps) as engine:
+            engine.run_goal(plain_goal)
+        plain_task = _first_task_id(plain_db, plain_sandbox, steps, plain_goal)
+        plain_state = _durable_steps(plain_db, plain_sandbox, plain_goal, plain_task, steps)
+    
+        _record("B10_entry_path_sensitivity", outcome=outcome,
+                pre_planned=pre_state, plain_run_goal=plain_state)
+        keys = ("task_status", "step_statuses", "goal_status", "goal_blockers")
+>       assert {k: pre_state[k] for k in keys} == {k: plain_state[k] for k in keys}, (
+            f"{outcome}: invocation 1 recorded a DIFFERENT durable terminal state "
+            f"depending on the entry path - pre-planned task "
+            f"{ {k: pre_state[k] for k in keys} } vs plain run_goal "
+            f"{ {k: plain_state[k] for k in keys} }. A restarted or resumed caller and a "
+            f"first-time caller must not leave different durable records for the same "
+            f"plan and outcome.")
+E       AssertionError: skip: invocation 1 recorded a DIFFERENT durable terminal state depending on the entry path - pre-planned task {'task_status': 'failed', 'step_statuses': ['skipped'], 'goal_status': 'active', 'goal_blockers': []} vs plain run_goal {'task_status': 'failed', 'step_statuses': ['skipped'], 'goal_status': 'blocked', 'goal_blockers': ['work_skipped']}. A restarted or resumed caller and a first-time caller must not leave different durable records for the same plan and outcome.
+E       assert {'task_status...blockers': []} == {'task_status...ork_skipped']}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'goal_status': 'active'} != {'goal_status': 'blocked'}
+E         {'goal_blockers': []} != {'goal_blockers': ['work_skipped']}
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+r5-candidate-checks.py:638: AssertionError
+_ test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[failure] _
+
+outcome = 'failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_persisted_progress0')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes(outcome, tmp_path):
+        """B12 (Fresh-12 F12-02, cross-checked at data level in my lane): the persisted
+        progress snapshot (`GoalManager.summarize()` -> `goal.progress_metadata`) must
+        describe the same work the store actually holds. A creation-time snapshot
+        rendered after the task has terminally failed is a stale record presented as
+        current state.
+    
+        Read order matters and is the operator's: `summarize()` first (it does not
+        write), then `evaluate()` (which persists fresh metadata).
+        """
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            engine.run_goal(goal_id)
+        with _reopen(db, sandbox, steps) as engine:
+            summary = engine.goal_manager.summarize(goal_id)
+            snapshot = dict(summary.get("progress") or {})
+            tasks = engine.goal_manager.task_history(goal_id)
+            live_status = [t.status.value for t in tasks]
+            result, _goal = engine.goal_manager.evaluate(goal_id)
+            live = result.to_dict()
+        _record("B12_persisted_snapshot_vs_rows", outcome=outcome,
+                snapshot=snapshot, summarize_tasks=summary.get("tasks"),
+                durable_task_count=len(tasks), durable_task_statuses=live_status,
+                live_evaluation=live)
+        assert snapshot, (
+            f"{outcome}: no progress snapshot was persisted at all, so any operator "
+            f"surface reading `progress_metadata` renders nothing: {summary}")
+        snapshot_tasks = (snapshot.get("evidence") or {}).get("tasks")
+        assert snapshot_tasks == len(tasks), (
+            f"{outcome}: the persisted progress snapshot describes {snapshot_tasks} "
+            f"task(s) while the store holds {len(tasks)} ({live_status}): "
+            f"`summarize()` renders a creation-time snapshot as current state "
+            f"(snapshot next_action={snapshot.get('next_action')!r}, "
+            f"status={snapshot.get('status')!r}; live evaluation says "
+            f"next_action={live.get('next_action')!r}, status={live.get('status')!r})")
+        terminal = {"failed", "completed", "cancelled"}
+        if live_status and all(s in terminal for s in live_status):
+>           assert snapshot.get("next_action") != "continue", (
+                f"{outcome}: every task is terminal ({live_status}) but the persisted "
+                f"snapshot still says next_action={snapshot.get('next_action')!r}")
+E           AssertionError: failure: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+E           assert 'continue' != 'continue'
+E            +  where 'continue' = <built-in method get of dict object at 0x7fef9a901ec0>('next_action')
+E            +    where <built-in method get of dict object at 0x7fef9a901ec0> = {'goal_id': 'goal_2ed4862e0382', 'progress': 0.0, 'status': 'active', 'blockers': [], ...}.get
+
+r5-candidate-checks.py:706: AssertionError
+_ test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[denial] _
+
+outcome = 'denial'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_persisted_progress1')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes(outcome, tmp_path):
+        """B12 (Fresh-12 F12-02, cross-checked at data level in my lane): the persisted
+        progress snapshot (`GoalManager.summarize()` -> `goal.progress_metadata`) must
+        describe the same work the store actually holds. A creation-time snapshot
+        rendered after the task has terminally failed is a stale record presented as
+        current state.
+    
+        Read order matters and is the operator's: `summarize()` first (it does not
+        write), then `evaluate()` (which persists fresh metadata).
+        """
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            engine.run_goal(goal_id)
+        with _reopen(db, sandbox, steps) as engine:
+            summary = engine.goal_manager.summarize(goal_id)
+            snapshot = dict(summary.get("progress") or {})
+            tasks = engine.goal_manager.task_history(goal_id)
+            live_status = [t.status.value for t in tasks]
+            result, _goal = engine.goal_manager.evaluate(goal_id)
+            live = result.to_dict()
+        _record("B12_persisted_snapshot_vs_rows", outcome=outcome,
+                snapshot=snapshot, summarize_tasks=summary.get("tasks"),
+                durable_task_count=len(tasks), durable_task_statuses=live_status,
+                live_evaluation=live)
+        assert snapshot, (
+            f"{outcome}: no progress snapshot was persisted at all, so any operator "
+            f"surface reading `progress_metadata` renders nothing: {summary}")
+        snapshot_tasks = (snapshot.get("evidence") or {}).get("tasks")
+        assert snapshot_tasks == len(tasks), (
+            f"{outcome}: the persisted progress snapshot describes {snapshot_tasks} "
+            f"task(s) while the store holds {len(tasks)} ({live_status}): "
+            f"`summarize()` renders a creation-time snapshot as current state "
+            f"(snapshot next_action={snapshot.get('next_action')!r}, "
+            f"status={snapshot.get('status')!r}; live evaluation says "
+            f"next_action={live.get('next_action')!r}, status={live.get('status')!r})")
+        terminal = {"failed", "completed", "cancelled"}
+        if live_status and all(s in terminal for s in live_status):
+>           assert snapshot.get("next_action") != "continue", (
+                f"{outcome}: every task is terminal ({live_status}) but the persisted "
+                f"snapshot still says next_action={snapshot.get('next_action')!r}")
+E           AssertionError: denial: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+E           assert 'continue' != 'continue'
+E            +  where 'continue' = <built-in method get of dict object at 0x7fef9c2f9900>('next_action')
+E            +    where <built-in method get of dict object at 0x7fef9c2f9900> = {'goal_id': 'goal_82840b0b50a2', 'progress': 0.0, 'status': 'active', 'blockers': [], ...}.get
+
+r5-candidate-checks.py:706: AssertionError
+_ test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[unverifiable] _
+
+outcome = 'unverifiable'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_persisted_progress2')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes(outcome, tmp_path):
+        """B12 (Fresh-12 F12-02, cross-checked at data level in my lane): the persisted
+        progress snapshot (`GoalManager.summarize()` -> `goal.progress_metadata`) must
+        describe the same work the store actually holds. A creation-time snapshot
+        rendered after the task has terminally failed is a stale record presented as
+        current state.
+    
+        Read order matters and is the operator's: `summarize()` first (it does not
+        write), then `evaluate()` (which persists fresh metadata).
+        """
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            engine.run_goal(goal_id)
+        with _reopen(db, sandbox, steps) as engine:
+            summary = engine.goal_manager.summarize(goal_id)
+            snapshot = dict(summary.get("progress") or {})
+            tasks = engine.goal_manager.task_history(goal_id)
+            live_status = [t.status.value for t in tasks]
+            result, _goal = engine.goal_manager.evaluate(goal_id)
+            live = result.to_dict()
+        _record("B12_persisted_snapshot_vs_rows", outcome=outcome,
+                snapshot=snapshot, summarize_tasks=summary.get("tasks"),
+                durable_task_count=len(tasks), durable_task_statuses=live_status,
+                live_evaluation=live)
+        assert snapshot, (
+            f"{outcome}: no progress snapshot was persisted at all, so any operator "
+            f"surface reading `progress_metadata` renders nothing: {summary}")
+        snapshot_tasks = (snapshot.get("evidence") or {}).get("tasks")
+        assert snapshot_tasks == len(tasks), (
+            f"{outcome}: the persisted progress snapshot describes {snapshot_tasks} "
+            f"task(s) while the store holds {len(tasks)} ({live_status}): "
+            f"`summarize()` renders a creation-time snapshot as current state "
+            f"(snapshot next_action={snapshot.get('next_action')!r}, "
+            f"status={snapshot.get('status')!r}; live evaluation says "
+            f"next_action={live.get('next_action')!r}, status={live.get('status')!r})")
+        terminal = {"failed", "completed", "cancelled"}
+        if live_status and all(s in terminal for s in live_status):
+>           assert snapshot.get("next_action") != "continue", (
+                f"{outcome}: every task is terminal ({live_status}) but the persisted "
+                f"snapshot still says next_action={snapshot.get('next_action')!r}")
+E           AssertionError: unverifiable: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+E           assert 'continue' != 'continue'
+E            +  where 'continue' = <built-in method get of dict object at 0x7fef9c3bbf40>('next_action')
+E            +    where <built-in method get of dict object at 0x7fef9c3bbf40> = {'goal_id': 'goal_af3b9346c5b4', 'progress': 0.0, 'status': 'active', 'blockers': [], ...}.get
+
+r5-candidate-checks.py:706: AssertionError
+_ test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[skip] _
+
+outcome = 'skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_the_persisted_progress3')
+
+    @pytest.mark.parametrize("outcome", REQUIRED_UNSUCCESS)
+    def test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes(outcome, tmp_path):
+        """B12 (Fresh-12 F12-02, cross-checked at data level in my lane): the persisted
+        progress snapshot (`GoalManager.summarize()` -> `goal.progress_metadata`) must
+        describe the same work the store actually holds. A creation-time snapshot
+        rendered after the task has terminally failed is a stale record presented as
+        current state.
+    
+        Read order matters and is the operator's: `summarize()` first (it does not
+        write), then `evaluate()` (which persists fresh metadata).
+        """
+        steps = _steps_for(outcome)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:      # exactly one run_goal
+            engine.run_goal(goal_id)
+        with _reopen(db, sandbox, steps) as engine:
+            summary = engine.goal_manager.summarize(goal_id)
+            snapshot = dict(summary.get("progress") or {})
+            tasks = engine.goal_manager.task_history(goal_id)
+            live_status = [t.status.value for t in tasks]
+            result, _goal = engine.goal_manager.evaluate(goal_id)
+            live = result.to_dict()
+        _record("B12_persisted_snapshot_vs_rows", outcome=outcome,
+                snapshot=snapshot, summarize_tasks=summary.get("tasks"),
+                durable_task_count=len(tasks), durable_task_statuses=live_status,
+                live_evaluation=live)
+        assert snapshot, (
+            f"{outcome}: no progress snapshot was persisted at all, so any operator "
+            f"surface reading `progress_metadata` renders nothing: {summary}")
+        snapshot_tasks = (snapshot.get("evidence") or {}).get("tasks")
+        assert snapshot_tasks == len(tasks), (
+            f"{outcome}: the persisted progress snapshot describes {snapshot_tasks} "
+            f"task(s) while the store holds {len(tasks)} ({live_status}): "
+            f"`summarize()` renders a creation-time snapshot as current state "
+            f"(snapshot next_action={snapshot.get('next_action')!r}, "
+            f"status={snapshot.get('status')!r}; live evaluation says "
+            f"next_action={live.get('next_action')!r}, status={live.get('status')!r})")
+        terminal = {"failed", "completed", "cancelled"}
+        if live_status and all(s in terminal for s in live_status):
+>           assert snapshot.get("next_action") != "continue", (
+                f"{outcome}: every task is terminal ({live_status}) but the persisted "
+                f"snapshot still says next_action={snapshot.get('next_action')!r}")
+E           AssertionError: skip: every task is terminal (['failed']) but the persisted snapshot still says next_action='continue'
+E           assert 'continue' != 'continue'
+E            +  where 'continue' = <built-in method get of dict object at 0x7fef9c3cbe40>('next_action')
+E            +    where <built-in method get of dict object at 0x7fef9c3cbe40> = {'goal_id': 'goal_dcc484796a11', 'progress': 0.0, 'status': 'active', 'blockers': [], ...}.get
+
+r5-candidate-checks.py:706: AssertionError
+_ test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_failure] _
+
+spelling = 'required_false', case = 'optional_failure'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_optional_unsuccess_nev0')
+
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r5_optional_unsuccess_never_erases_verified_required_success(spelling, case, tmp_path):
+        """C1 (D5 / F04-C2): a declared-optional step that fails or is skipped must
+        not fail the task, must not block the goal, and must not erase the verified
+        required success next to it - under EITHER spelling of 'not required'."""
+        steps = _mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("C1_optional_does_not_erase_required", spelling=spelling, case=case,
+                durable=durable)
+>       assert durable["task_status"] == TaskStatus.COMPLETED.value, (
+            f"{spelling}/{case}: step 0 was executed and verified, step 1 was declared "
+            f"not required, yet the task row is {durable['task_status']!r} with steps "
+            f"{durable['step_statuses']}: verified required success was erased by an "
+            f"optional step's outcome")
+E       AssertionError: required_false/optional_failure: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'failed']: verified required success was erased by an optional step's outcome
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r5-candidate-checks.py:728: AssertionError
+_ test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_skip] _
+
+spelling = 'required_false', case = 'optional_skip'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_optional_unsuccess_nev1')
+
+    @pytest.mark.parametrize("case", OPTIONAL_CASES)
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r5_optional_unsuccess_never_erases_verified_required_success(spelling, case, tmp_path):
+        """C1 (D5 / F04-C2): a declared-optional step that fails or is skipped must
+        not fail the task, must not block the goal, and must not erase the verified
+        required success next to it - under EITHER spelling of 'not required'."""
+        steps = _mixed_steps(spelling, case)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("C1_optional_does_not_erase_required", spelling=spelling, case=case,
+                durable=durable)
+>       assert durable["task_status"] == TaskStatus.COMPLETED.value, (
+            f"{spelling}/{case}: step 0 was executed and verified, step 1 was declared "
+            f"not required, yet the task row is {durable['task_status']!r} with steps "
+            f"{durable['step_statuses']}: verified required success was erased by an "
+            f"optional step's outcome")
+E       AssertionError: required_false/optional_skip: step 0 was executed and verified, step 1 was declared not required, yet the task row is 'failed' with steps ['succeeded', 'skipped']: verified required success was erased by an optional step's outcome
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+r5-candidate-checks.py:728: AssertionError
+________ test_r5_required_predicates_agree_for_one_plan[required_false] ________
+
+spelling = 'required_false'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_required_predicates_ag0')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r5_required_predicates_agree_for_one_plan(spelling, tmp_path):
+        """C2 (D5): every function on this tree that answers 'which steps are
+        REQUIRED?' must give the same answer for the same persisted task. Two
+        disagreeing predicates mean the engine and the outcome evaluator enforce
+        different contracts on the same record."""
+        steps = _mixed_steps(spelling, "optional_failure")
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:
+            task = engine.storage.load_task(task_id)
+            report = R4._required_predicates(task)
+        _record("C2_predicate_agreement", spelling=spelling, **report)
+        values = {name: value for name, value in report["predicates"].items()
+                  if not name.endswith("evaluate_completion.required")}
+        assert len(values) >= 2, (
+            f"only {sorted(values)} answers 'which steps are required?' on this tree; "
+            f"the dual-predicate check needs both models.task_required_steps and "
+            f"outcomes.step_is_required")
+        distinct = {tuple(v) for v in values.values() if isinstance(v, list)}
+>       assert len(distinct) == 1, (
+            f"{spelling}: the required-set predicates disagree for ONE persisted task: "
+            f"{values}. The engine completes tasks with one set and the outcome "
+            f"evaluator reasons with the other.")
+E       AssertionError: required_false: the required-set predicates disagree for ONE persisted task: {'arion.state.models.task_required_steps': [0, 1], 'arion.state.outcomes.step_is_required': [0]}. The engine completes tasks with one set and the outcome evaluator reasons with the other.
+E       assert 2 == 1
+E        +  where 2 = len({(0,), (0, 1)})
+
+r5-candidate-checks.py:759: AssertionError
+_____ test_r5_all_optional_plan_preserves_its_planned_steps[optional_true] _____
+
+spelling = 'optional_true'
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_all_optional_plan_pres1')
+
+    @pytest.mark.parametrize("spelling", SPELLINGS)
+    def test_r5_all_optional_plan_preserves_its_planned_steps(spelling, tmp_path):
+        """C4b (F04-C3 / I4b): refusing an all-optional plan must still record what
+        was planned. Fresh-04 measured a task row carrying 0 of 2 planned steps."""
+        steps = _all_optional_steps(spelling)
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        P._drive(db, sandbox, goal_id, task_id, "run_goal", steps)
+        durable = _durable_steps(db, sandbox, goal_id, task_id, steps)
+        _record("C4b_all_optional_steps_preserved", spelling=spelling, planned=len(steps),
+                persisted=durable["step_count"], durable=durable)
+>       assert durable["step_count"] == len(steps), (
+            f"{spelling}: the all-optional plan had {len(steps)} steps but the persisted "
+            f"task row carries {durable['step_count']} ({durable['step_resources']}) with "
+            f"status {durable['task_status']!r}: the refusal destroyed the plan it "
+            f"refused, so the record cannot show what was declined")
+E       AssertionError: optional_true: the all-optional plan had 2 steps but the persisted task row carries 0 ([]) with status 'failed': the refusal destroyed the plan it refused, so the record cannot show what was declined
+E       assert 0 == 2
+E        +  where 2 = len([PlanStep(index=0, intent='read agent21-present.txt', capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'agent21-present.txt'}, verification=VerificationPolicy(policy='schema_keys', args={'keys': ['content']}), status=<StepStatus.PENDING: 'pending'>, attempts=0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, optional=True, verification_absent=False, required=True, outcome=None), PlanStep(index=1, intent='read agent21-absent.txt', capability='filesystem.read', action='read', scope='filesystem:read', params={'path': 'agent21-absent.txt'}, verification=VerificationPolicy(policy='schema_keys', args={'keys': ['content']}), status=<StepStatus.PENDING: 'pending'>, attempts=0, max_attempts=2, result=None, error=None, depends_on=[], guidance=[], skipped_reason=None, optional=True, verification_absent=False, required=True, outcome=None)])
+
+r5-candidate-checks.py:814: AssertionError
+_______ test_r5_non_boolean_optionality_declaration_fails_closed[false] ________
+
+flag = 'false'
+
+    @pytest.mark.parametrize("flag", JUNK_FLAGS)
+    def test_r5_non_boolean_optionality_declaration_fails_closed(flag):
+        """C6 (D6 / F04-C1): a malformed optionality declaration must never demote
+        required work. `bool("false")` is True, so an untyped coercion turns the
+        string 'false' into 'this step is optional' - a semantic inversion driven by
+        data, exactly what fail-closed parsing exists to prevent."""
+        payload = {"index": 0, "intent": "read x", "capability": "filesystem.read",
+                   "action": "read", "scope": "filesystem:read", "params": {"path": "x"},
+                   "verification": {"kind": "schema_keys", "spec": {"keys": ["content"]}},
+                   "optional": flag}
+        try:
+            step = PlanStep.from_dict(dict(payload))
+        except Exception as exc:  # refusing a malformed declaration IS fail-closed
+            _record("C6_junk_optional_declaration", flag=repr(flag), refused=type(exc).__name__)
+            return
+        demoted = bool(getattr(step, "optional", False)) or \
+            getattr(step, "required", True) is False
+        _record("C6_junk_optional_declaration", flag=repr(flag), refused=None,
+                optional=getattr(step, "optional", None),
+                required=getattr(step, "required", None), demoted=demoted)
+>       assert not demoted, (
+            f"PlanStep.from_dict(optional={flag!r}) produced optional="
+            f"{getattr(step, 'optional', None)!r}, required="
+            f"{getattr(step, 'required', None)!r}: a malformed declaration silently "
+            f"demoted required work. `required` is type-checked in the same "
+            f"constructor, so the asymmetry is not a missing feature but an "
+            f"inconsistent one.")
+E       AssertionError: PlanStep.from_dict(optional='false') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+E       assert not True
+
+r5-candidate-checks.py:858: AssertionError
+_________ test_r5_non_boolean_optionality_declaration_fails_closed[no] _________
+
+flag = 'no'
+
+    @pytest.mark.parametrize("flag", JUNK_FLAGS)
+    def test_r5_non_boolean_optionality_declaration_fails_closed(flag):
+        """C6 (D6 / F04-C1): a malformed optionality declaration must never demote
+        required work. `bool("false")` is True, so an untyped coercion turns the
+        string 'false' into 'this step is optional' - a semantic inversion driven by
+        data, exactly what fail-closed parsing exists to prevent."""
+        payload = {"index": 0, "intent": "read x", "capability": "filesystem.read",
+                   "action": "read", "scope": "filesystem:read", "params": {"path": "x"},
+                   "verification": {"kind": "schema_keys", "spec": {"keys": ["content"]}},
+                   "optional": flag}
+        try:
+            step = PlanStep.from_dict(dict(payload))
+        except Exception as exc:  # refusing a malformed declaration IS fail-closed
+            _record("C6_junk_optional_declaration", flag=repr(flag), refused=type(exc).__name__)
+            return
+        demoted = bool(getattr(step, "optional", False)) or \
+            getattr(step, "required", True) is False
+        _record("C6_junk_optional_declaration", flag=repr(flag), refused=None,
+                optional=getattr(step, "optional", None),
+                required=getattr(step, "required", None), demoted=demoted)
+>       assert not demoted, (
+            f"PlanStep.from_dict(optional={flag!r}) produced optional="
+            f"{getattr(step, 'optional', None)!r}, required="
+            f"{getattr(step, 'required', None)!r}: a malformed declaration silently "
+            f"demoted required work. `required` is type-checked in the same "
+            f"constructor, so the asymmetry is not a missing feature but an "
+            f"inconsistent one.")
+E       AssertionError: PlanStep.from_dict(optional='no') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+E       assert not True
+
+r5-candidate-checks.py:858: AssertionError
+_________ test_r5_non_boolean_optionality_declaration_fails_closed[0] __________
+
+flag = '0'
+
+    @pytest.mark.parametrize("flag", JUNK_FLAGS)
+    def test_r5_non_boolean_optionality_declaration_fails_closed(flag):
+        """C6 (D6 / F04-C1): a malformed optionality declaration must never demote
+        required work. `bool("false")` is True, so an untyped coercion turns the
+        string 'false' into 'this step is optional' - a semantic inversion driven by
+        data, exactly what fail-closed parsing exists to prevent."""
+        payload = {"index": 0, "intent": "read x", "capability": "filesystem.read",
+                   "action": "read", "scope": "filesystem:read", "params": {"path": "x"},
+                   "verification": {"kind": "schema_keys", "spec": {"keys": ["content"]}},
+                   "optional": flag}
+        try:
+            step = PlanStep.from_dict(dict(payload))
+        except Exception as exc:  # refusing a malformed declaration IS fail-closed
+            _record("C6_junk_optional_declaration", flag=repr(flag), refused=type(exc).__name__)
+            return
+        demoted = bool(getattr(step, "optional", False)) or \
+            getattr(step, "required", True) is False
+        _record("C6_junk_optional_declaration", flag=repr(flag), refused=None,
+                optional=getattr(step, "optional", None),
+                required=getattr(step, "required", None), demoted=demoted)
+>       assert not demoted, (
+            f"PlanStep.from_dict(optional={flag!r}) produced optional="
+            f"{getattr(step, 'optional', None)!r}, required="
+            f"{getattr(step, 'required', None)!r}: a malformed declaration silently "
+            f"demoted required work. `required` is type-checked in the same "
+            f"constructor, so the asymmetry is not a missing feature but an "
+            f"inconsistent one.")
+E       AssertionError: PlanStep.from_dict(optional='0') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+E       assert not True
+
+r5-candidate-checks.py:858: AssertionError
+_________ test_r5_non_boolean_optionality_declaration_fails_closed[1] __________
+
+flag = '1'
+
+    @pytest.mark.parametrize("flag", JUNK_FLAGS)
+    def test_r5_non_boolean_optionality_declaration_fails_closed(flag):
+        """C6 (D6 / F04-C1): a malformed optionality declaration must never demote
+        required work. `bool("false")` is True, so an untyped coercion turns the
+        string 'false' into 'this step is optional' - a semantic inversion driven by
+        data, exactly what fail-closed parsing exists to prevent."""
+        payload = {"index": 0, "intent": "read x", "capability": "filesystem.read",
+                   "action": "read", "scope": "filesystem:read", "params": {"path": "x"},
+                   "verification": {"kind": "schema_keys", "spec": {"keys": ["content"]}},
+                   "optional": flag}
+        try:
+            step = PlanStep.from_dict(dict(payload))
+        except Exception as exc:  # refusing a malformed declaration IS fail-closed
+            _record("C6_junk_optional_declaration", flag=repr(flag), refused=type(exc).__name__)
+            return
+        demoted = bool(getattr(step, "optional", False)) or \
+            getattr(step, "required", True) is False
+        _record("C6_junk_optional_declaration", flag=repr(flag), refused=None,
+                optional=getattr(step, "optional", None),
+                required=getattr(step, "required", None), demoted=demoted)
+>       assert not demoted, (
+            f"PlanStep.from_dict(optional={flag!r}) produced optional="
+            f"{getattr(step, 'optional', None)!r}, required="
+            f"{getattr(step, 'required', None)!r}: a malformed declaration silently "
+            f"demoted required work. `required` is type-checked in the same "
+            f"constructor, so the asymmetry is not a missing feature but an "
+            f"inconsistent one.")
+E       AssertionError: PlanStep.from_dict(optional='1') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+E       assert not True
+
+r5-candidate-checks.py:858: AssertionError
+________ test_r5_non_boolean_optionality_declaration_fails_closed[yes] _________
+
+flag = 'yes'
+
+    @pytest.mark.parametrize("flag", JUNK_FLAGS)
+    def test_r5_non_boolean_optionality_declaration_fails_closed(flag):
+        """C6 (D6 / F04-C1): a malformed optionality declaration must never demote
+        required work. `bool("false")` is True, so an untyped coercion turns the
+        string 'false' into 'this step is optional' - a semantic inversion driven by
+        data, exactly what fail-closed parsing exists to prevent."""
+        payload = {"index": 0, "intent": "read x", "capability": "filesystem.read",
+                   "action": "read", "scope": "filesystem:read", "params": {"path": "x"},
+                   "verification": {"kind": "schema_keys", "spec": {"keys": ["content"]}},
+                   "optional": flag}
+        try:
+            step = PlanStep.from_dict(dict(payload))
+        except Exception as exc:  # refusing a malformed declaration IS fail-closed
+            _record("C6_junk_optional_declaration", flag=repr(flag), refused=type(exc).__name__)
+            return
+        demoted = bool(getattr(step, "optional", False)) or \
+            getattr(step, "required", True) is False
+        _record("C6_junk_optional_declaration", flag=repr(flag), refused=None,
+                optional=getattr(step, "optional", None),
+                required=getattr(step, "required", None), demoted=demoted)
+>       assert not demoted, (
+            f"PlanStep.from_dict(optional={flag!r}) produced optional="
+            f"{getattr(step, 'optional', None)!r}, required="
+            f"{getattr(step, 'required', None)!r}: a malformed declaration silently "
+            f"demoted required work. `required` is type-checked in the same "
+            f"constructor, so the asymmetry is not a missing feature but an "
+            f"inconsistent one.")
+E       AssertionError: PlanStep.from_dict(optional='yes') produced optional=True, required=True: a malformed declaration silently demoted required work. `required` is type-checked in the same constructor, so the asymmetry is not a missing feature but an inconsistent one.
+E       assert not True
+
+r5-candidate-checks.py:858: AssertionError
+____________ test_r5_cancelled_goal_leaves_no_live_pending_approval ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_cancelled_goal_leaves_0')
+
+    def test_r5_cancelled_goal_leaves_no_live_pending_approval(tmp_path):
+        """E3 (Fresh-12: 'cancellation leaves approval pending'): once the goal is
+        cancelled, the pending approval must not remain a live, resolvable request -
+        otherwise an operator can approve work whose goal no longer exists."""
+        db, sandbox, goal_id, task_id, steps, policy, pending, view, durable = \
+            _pending_approval(tmp_path)
+        assert pending, "the scenario did not produce a PENDING approval; the check is void"
+        with _reopen(db, sandbox, steps, policy) as engine:
+            engine.goal_manager.cancel(goal_id, "agent21 cancel with approval pending")
+            still = [r for r in engine.approval_store.list_requests(status="pending")]
+            expired = engine.expire_stale_approvals()
+            after_expire = [r for r in engine.approval_store.list_requests(status="pending")]
+        final = _durable_steps(db, sandbox, goal_id, task_id, steps, policy)
+        _record("E3_cancel_with_pending_approval", pending_before=len(pending),
+                pending_after_cancel=len(still), expired_by_call=expired,
+                pending_after_expiry_call=len(after_expire), final=final)
+>       assert not after_expire, (
+            f"the goal is cancelled but {len(after_expire)} approval request(s) are still "
+            f"PENDING and expire_stale_approvals() settled none of them "
+            f"(returned {expired}): an operator can still approve work for a goal that "
+            f"no longer exists")
+E       AssertionError: the goal is cancelled but 1 approval request(s) are still PENDING and expire_stale_approvals() settled none of them (returned []): an operator can still approve work for a goal that no longer exists
+E       assert not [ApprovalRequest(approval_id='approval_ff28890dccb1', task_id='task_85b6ffc556bc', step_index=0, goal_id='goal_cfa4cc6bccae', capability='filesystem.read', action='read', scope='filesystem:read', risk='low', side_effects='read_only', resource_kind='filesystem:path', resource='agent21-present.txt', summary='filesystem.read/read on agent21-present.txt (scope=filesystem:read, risk=low)', status=<ApprovalStatus.PENDING: 'pending'>, requester_actor='agent:system', actor_chain=['agent:system'], params_keys=['path'], fingerprint={'capability': 'filesystem.read', 'action': 'read', 'scope': 'filesystem:read', 'risk': 'low', 'side_effects': 'read_only', 'resource_kind': 'filesystem:path', 'security_relevant_params': {}, 'params_digest': 'e5840c987a7a6917f20b10e4308c6d75929bcd43b5cbc3a273e4a9931872c67d', 'resource': 'agent21-present.txt', 'resource_fingerprint': '0603c2e47e76bdd011b048da53db94bcaf0b13f35550ca665f95e8141441789d', 'resource_redacted': False}, decision_actor=None, decided_at=None, expired_at=None, created_at='2026-12-06T10:31:15.657424+00:00', updated_at='2026-12-06T10:31:15.657430+00:00')]
+
+r5-candidate-checks.py:1084: AssertionError
+____ test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-27/test_r5_production_bootstrap_b0')
+
+    def test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval(tmp_path):
+        """E4 (Fresh-12: 'missing approval TTL in CLI bootstrap'): an engine built by
+        the production composition root must give a PENDING approval a bounded
+        lifetime. `approval_ttl_seconds is None` means `expire_stale_approvals()`
+        returns [] unconditionally and `_approval_request_is_expired()` is always
+        False, so a pending approval is a persisted non-terminal state that can never
+        resolve by itself."""
+        steps = [P._step(0, P.PRESENT)]
+        db, sandbox, goal_id, task_id = _scenario_steps(tmp_path, steps)
+        with _reopen(db, sandbox, steps) as engine:
+            ttl = engine.approval_ttl_seconds
+            has_store = engine.approval_store is not None
+            bootstrap_signature = "approval_ttl_seconds" in \
+                inspect.signature(P.build_engine).parameters
+            engine_signature = "approval_ttl_seconds" in \
+                inspect.signature(type(engine).__init__).parameters
+        _record("E4_bootstrap_approval_ttl", ttl=ttl, approval_store_wired=has_store,
+                build_engine_exposes_ttl=bootstrap_signature,
+                engine_constructor_exposes_ttl=engine_signature)
+        assert has_store, "no approval store is wired, so approvals are not durable at all"
+>       assert ttl is not None, (
+            f"arion.bootstrap.build_engine produced an engine with "
+            f"approval_ttl_seconds={ttl!r}; build_engine does not even accept that "
+            f"parameter (exposes_ttl={bootstrap_signature}) although the engine "
+            f"constructor does (exposes_ttl={engine_signature}). With ttl=None, "
+            f"expire_stale_approvals() returns [] and no PENDING approval ever "
+            f"expires: a persisted non-terminal state with no bounded lifetime.")
+E       AssertionError: arion.bootstrap.build_engine produced an engine with approval_ttl_seconds=None; build_engine does not even accept that parameter (exposes_ttl=False) although the engine constructor does (exposes_ttl=True). With ttl=None, expire_stale_approvals() returns [] and no PENDING approval ever expires: a persisted non-terminal state with no bounded lifetime.
+E       assert None is not None
+
+r5-candidate-checks.py:1111: AssertionError
+_____ test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness ______
+
+    def test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness():
+        """F1 (issue #78 §2 cross-cutting; Agent 21 D7): the shared `sandbox` fixture
+        pre-creates the very symlink target the containment test then tries to
+        create, so the test's own `symlink_to` raises FileExistsError - an OSError
+        subclass - which its `except OSError` handler reports as 'symlinks not
+        supported on this platform'. A path-containment SECURITY test therefore never
+        executes and is counted as a skip.
+    
+        This is a static source check on the pinned tree: it fails while the two
+        names collide and passes once Agent 29 gives the test a fresh target name.
+        """
+        conftest = _pinned("tests/conftest.py").read_text(encoding="utf-8")
+        capabilities = _pinned("tests/test_capabilities.py").read_text(encoding="utf-8")
+        fixture_names = set(re.findall(r'\(root\s*/\s*"([^"]+)"\)\.symlink_to', conftest))
+        test_names = set(re.findall(r'sandbox\s*/\s*"([^"]+)"', capabilities))
+        skips = re.findall(r'except OSError:\s*\n\s*pytest\.skip\("([^"]+)"\)', capabilities)
+        collision = sorted(fixture_names & test_names)
+        _record("F1_symlink_containment_reachable", fixture_targets=sorted(fixture_names),
+                test_targets=sorted(test_names), collision=collision, skip_reasons=skips)
+>       assert not collision, (
+            f"tests/conftest.py's `sandbox` fixture pre-creates {collision} and "
+            f"tests/test_capabilities.py::test_escape_via_symlink_blocked creates the "
+            f"same name, so its `symlink_to` raises FileExistsError (an OSError) and the "
+            f"handler at tests/test_capabilities.py:53 reports {skips!r}. The containment "
+            f"test never runs: the shared suite reports a skip that reads as 'platform "
+            f"limitation' but is a fixture collision. Fix = a fresh target name plus a "
+            f"positive control (Agent 29's lane).")
+E       AssertionError: tests/conftest.py's `sandbox` fixture pre-creates ['escape.txt'] and tests/test_capabilities.py::test_escape_via_symlink_blocked creates the same name, so its `symlink_to` raises FileExistsError (an OSError) and the handler at tests/test_capabilities.py:53 reports ['symlinks not supported on this platform']. The containment test never runs: the shared suite reports a skip that reads as 'platform limitation' but is a fixture collision. Fix = a fresh target name plus a positive control (Agent 29's lane).
+E       assert not ['escape.txt']
+
+r5-candidate-checks.py:1226: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] r5-candidate-checks.py:915: INCONCLUSIVE by ownership: `required=True` + `optional=True` resolves to OPTIONAL on this tree (step_is_required=False, predicates={'arion.state.models.task_required_steps': [], 'arion.state.outcomes.step_is_required': [], 'arion.state.outcomes.evaluate_completion.required': []}). Issue #78 §2 (Fresh-04) defers the semantic ruling to Agent 3, so this lane records the observation and asserts no verdict. Note the structural fact: `optional` defaults False while `required` defaults True, so every `optional=True`-only spelling is a conflicting record.
+FAILED r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[failure]
+FAILED r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[denial]
+FAILED r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[unverifiable]
+FAILED r5-candidate-checks.py::test_r5_required_unsuccess_is_terminal_on_the_first_call[skip]
+FAILED r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[failure]
+FAILED r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[denial]
+FAILED r5-candidate-checks.py::test_r5_repeated_run_goal_never_mints_a_new_task[unverifiable]
+FAILED r5-candidate-checks.py::test_r5_denial_blocks_the_goal_on_the_observing_call
+FAILED r5-candidate-checks.py::test_r5_denial_blocker_eventually_appears_and_then_stays
+FAILED r5-candidate-checks.py::test_r5_skip_blocks_the_goal_on_the_observing_call
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[failure]
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[skip]
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[denial]
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[unverifiable]
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_failure]
+FAILED r5-candidate-checks.py::test_r5_the_second_invocation_does_not_change_the_terminal_decision[optional_skip]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[failure]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[skip]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[denial]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[unverifiable]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_failure]
+FAILED r5-candidate-checks.py::test_r5_an_active_goal_whose_tasks_are_all_terminal_carries_a_blocker[optional_skip]
+FAILED r5-candidate-checks.py::test_r5_the_durable_terminal_state_does_not_depend_on_the_entry_path[skip]
+FAILED r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[failure]
+FAILED r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[denial]
+FAILED r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[unverifiable]
+FAILED r5-candidate-checks.py::test_r5_the_persisted_progress_snapshot_describes_the_rows_it_summarizes[skip]
+FAILED r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_failure]
+FAILED r5-candidate-checks.py::test_r5_optional_unsuccess_never_erases_verified_required_success[required_false-optional_skip]
+FAILED r5-candidate-checks.py::test_r5_required_predicates_agree_for_one_plan[required_false]
+FAILED r5-candidate-checks.py::test_r5_all_optional_plan_preserves_its_planned_steps[optional_true]
+FAILED r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[false]
+FAILED r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[no]
+FAILED r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[0]
+FAILED r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[1]
+FAILED r5-candidate-checks.py::test_r5_non_boolean_optionality_declaration_fails_closed[yes]
+FAILED r5-candidate-checks.py::test_r5_cancelled_goal_leaves_no_live_pending_approval
+FAILED r5-candidate-checks.py::test_r5_production_bootstrap_bounds_the_lifetime_of_a_pending_approval
+FAILED r5-candidate-checks.py::test_r5_symlink_containment_test_is_reachable_in_the_pinned_harness
+================== 39 failed, 68 passed, 1 skipped in 13.49s ===================
+EXIT=1

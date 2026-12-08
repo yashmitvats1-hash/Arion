@@ -1,0 +1,193 @@
+{
+ "tree": "/tmp/agent21-pr31b",
+ "arion": "/tmp/agent21-pr31b/arion/__init__.py",
+ "call1": {
+  "returned": "active",
+  "goal_blockers": [],
+  "task_count": 1,
+  "tasks": [
+   {
+    "id": "task_9ac34a28a8d4",
+    "status": "failed",
+    "plan_version": 1,
+    "steps": [
+     {
+      "index": 0,
+      "status": "failed",
+      "attempts": 2,
+      "capability": "filesystem.read",
+      "skipped_reason": null
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "outcome": "failed",
+    "task_id": "task_9ac34a28a8d4",
+    "verification": {
+     "passed": [],
+     "failed": [
+      0
+     ],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": [],
+     "outcome": "failed",
+     "verification_status": "unverified",
+     "required": [
+      0
+     ],
+     "skipped_required": [],
+     "denied": [],
+     "in_doubt": []
+    }
+   }
+  ]
+ },
+ "call2": {
+  "returned": "blocked",
+  "goal_blockers": [
+   "required_work_not_executed"
+  ],
+  "task_count": 2,
+  "tasks": [
+   {
+    "id": "task_9ac34a28a8d4",
+    "status": "failed",
+    "plan_version": 1,
+    "steps": [
+     {
+      "index": 0,
+      "status": "failed",
+      "attempts": 2,
+      "capability": "filesystem.read",
+      "skipped_reason": null
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "capability.discovered",
+     "capability.executed",
+     "checkpoint.persisted",
+     "error",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "permission.checked",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "reflection.created",
+     "step.retrying",
+     "step.started",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ]
+   },
+   {
+    "id": "task_b5ef853d52db",
+    "status": "failed",
+    "plan_version": 2,
+    "steps": [
+     {
+      "index": 0,
+      "status": "skipped",
+      "attempts": 0,
+      "capability": "filesystem.read",
+      "skipped_reason": "prior failure (execution): not a file: 'agent21-absent.txt'"
+     }
+    ],
+    "events": [
+     "belief.derived",
+     "checkpoint.persisted",
+     "goal.blocked",
+     "goal.replanned",
+     "memory.episode.recorded",
+     "memory.retrieval.completed",
+     "plan.produced",
+     "planning.context.created",
+     "planning.memory.influence",
+     "planning.memory.transformation",
+     "reflection.created",
+     "step.skipped",
+     "strategy.selected",
+     "task.created",
+     "task.failed",
+     "task.planning",
+     "task.resumed"
+    ]
+   }
+  ],
+  "episodes": [
+   {
+    "outcome": "failed",
+    "task_id": "task_b5ef853d52db",
+    "verification": {
+     "passed": [],
+     "failed": [],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": [],
+     "outcome": "skipped",
+     "verification_status": "unverified",
+     "required": [
+      0
+     ],
+     "skipped_required": [
+      0
+     ],
+     "denied": [],
+     "in_doubt": []
+    }
+   },
+   {
+    "outcome": "failed",
+    "task_id": "task_9ac34a28a8d4",
+    "verification": {
+     "passed": [],
+     "failed": [
+      0
+     ],
+     "policies": {
+      "0": "schema_keys"
+     },
+     "unverifiable": [],
+     "outcome": "failed",
+     "verification_status": "unverified",
+     "required": [
+      0
+     ],
+     "skipped_required": [],
+     "denied": [],
+     "in_doubt": []
+    }
+   }
+  ]
+ }
+}

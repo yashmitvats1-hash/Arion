@@ -1,0 +1,61 @@
+Agent 21 round-6 addendum - ancestry of Agent 6's round-6 increments
+measured 2026-12-07 with the GitHub REST API (this sandbox is shallow; local merge-base is not used)
+
+=== SHA / commit metadata ===
+547bdaccbf   tree=547bdaccbf parents=81c013cc6d committer_date=2026-12-07T08:30:38Z
+877ead8592   tree=877ead8592 parents=547bdaccbf committer_date=2026-12-07T08:42:49Z
+eebcb07bcc   tree=eebcb07bcc parents=d0fc3f33c8 committer_date=2026-12-07T08:14:39Z
+d0fc3f33c8   tree=d0fc3f33c8 parents=3fd5c037fd committer_date=2026-12-06T10:04:14Z
+
+=== compare against the frozen baseline 5c505a413de867d485a53ad8d66da5bd097cb9c2 ===
+--- pin...547bdaccbf
+    status=ahead ahead_by=3 behind_by=0 merge_base=5c505a413d files=18
+--- pin...877ead8592
+    status=ahead ahead_by=4 behind_by=0 merge_base=5c505a413d files=30
+--- pin...eebcb07bcc
+    status=diverged ahead_by=20 behind_by=64 merge_base=8e490eff8f files=300
+
+=== subtree object SHAs (git/trees) ===
+5c505a413d   arion=ad5e617d docs=3d72e5f8 scripts=4d762df6 tests=bba9a3b9
+958511d371   arion=c8a503ce docs=3d72e5f8 scripts=4d762df6 tests=c30187e6
+81c013cc6d   arion=c8a503ce docs=fb9988d8 scripts=4d762df6 tests=c30187e6
+547bdaccbf   arion=ced4839f docs=fb9988d8 scripts=4d762df6 tests=b995bd36
+877ead8592   arion=ced4839f docs=1144fd9d scripts=4d762df6 tests=b995bd36
+eebcb07bcc   arion=6e6cfc3d docs=61f1a183 scripts=33841656 tests=4b58010b
+d0fc3f33c8   arion=3e0fd098 docs=739d87b2 scripts=010fa592 tests=8b82ef3d
+
+=== extraction diffs (codeload tarballs, --exclude=__pycache__) ===
+--- 958511d371 -> 877ead85 : arion
+Files /tmp/agent21-retry/arion/capabilities/http.py and /tmp/agent21-a6r6/arion/capabilities/http.py differ
+Files /tmp/agent21-retry/arion/orchestration/engine.py and /tmp/agent21-a6r6/arion/orchestration/engine.py differ
+Files /tmp/agent21-retry/arion/resource_identifiers.py and /tmp/agent21-a6r6/arion/resource_identifiers.py differ
+--- 958511d371 -> 877ead85 : tests
+Only in /tmp/agent21-a6r6/tests: test_round6_http_error_url_scrub.py
+--- 958511d371 -> 877ead85 : scripts
+    (no output above = identical)
+--- pin -> eebcb07 : arion
+Files /tmp/agent21-pin/arion/capabilities/http.py and /tmp/agent21-a6p0/arion/capabilities/http.py differ
+Files /tmp/agent21-pin/arion/observability/error_boundary.py and /tmp/agent21-a6p0/arion/observability/error_boundary.py differ
+Files /tmp/agent21-pin/arion/observability/events.py and /tmp/agent21-a6p0/arion/observability/events.py differ
+Files /tmp/agent21-pin/arion/orchestration/engine.py and /tmp/agent21-a6p0/arion/orchestration/engine.py differ
+Files /tmp/agent21-pin/arion/resource_identifiers.py and /tmp/agent21-a6p0/arion/resource_identifiers.py differ
+--- pin -> eebcb07 : tests
+Only in /tmp/agent21-a6p0/tests: test_r6_effect_receipts.py
+Only in /tmp/agent21-a6p0/tests: test_r6_http_credential_sinks.py
+Only in /tmp/agent21-a6p0/tests: test_round5_http_error_redaction.py
+--- pin -> eebcb07 : tests/conftest.py
+    identical
+
+--- eebcb07 engine.py vs pin: hunk headers and line counts
+@@ -5193,6 +5193,90 @@
+@@ -5247,6 +5331,36 @@
+    added lines: 104
+    removed lines: 0
+
+=== inventory digests (scripts/agent21_r6_inventory.py) ===
+--- 877ead85928b5052dd1e68ac9b9118391da6dbcb
+arion    tree=/tmp/agent21-a6r6  files=  78  inventory_md5=f246c164fe1dfee7b42e26e344e6d605
+         declare with: AGENT21_R6_INVENTORY_MD5=f246c164fe1dfee7b42e26e344e6d605 AGENT21_R6_FILE_COUNT=78   (for AGENT21_R6_SHA=<full sha>)
+--- eebcb07bcc24b9a4c4b9e2d4c7f2f6c9dc1ad31c
+arion    tree=/tmp/agent21-a6p0  files=  78  inventory_md5=7afc01066b74a14d54c0ac617710124a
+         declare with: AGENT21_R6_INVENTORY_MD5=7afc01066b74a14d54c0ac617710124a AGENT21_R6_FILE_COUNT=78   (for AGENT21_R6_SHA=<full sha>)

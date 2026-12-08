@@ -1,0 +1,183 @@
+# Agent 21 — Round 5 (issue #78) command manifest
+#
+# Frozen validation ref : candidate/reliability-2026-12-05
+# Frozen validation SHA : 5c505a413de867d485a53ad8d66da5bd097cb9c2  (also PR #62's head)
+#   commit tree 5410763b   arion ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+#   tests bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335   scripts 4d762df6
+# Local extraction      : /tmp/agent21-frozen   (codeload tarball of that exact SHA)
+# Pristine re-extraction: /tmp/agent21-pristine (used only to compute the arion/ inventory digest)
+# Foreign tree (control): /tmp/agent21-foreign  (main 77dad38ed05e4992a471f86c205a626e96ab81a0)
+#
+# Environment declared once, per issue #78 §2 (never pooled across SHAs/environments):
+#   host sandbox, Linux 6.1.158+ x86_64, 2 CPUs, 3939 MB RAM
+#   CPython 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0], pytest 9.2.0, sqlite 3.40.1
+#   /home/user/Arion/.venv recreated this round: python3 -m venv .venv && pip install -e '.[dev]'
+#   the editable install resolves `arion` to /home/user/Arion (= main's code), so EVERY
+#   measurement below pins PYTHONPATH to the tree under test and is guarded by a
+#   byte-level import fingerprint (check A1 / the probes' tree-fingerprint check).
+#
+# NOTHING below is a GitHub Actions result. `gh api` on the frozen SHA reports
+# check_runs.total_count = 0 and combined status "pending"; the repository has
+# 0 workflows and 0 runs. Local sandbox pytest only (see pin-verification.txt).
+#
+# Format: heading · cwd · exact command · exit code · output file.
+
+### 0. session state
+cwd=/home/user/Arion
+$ git fetch origin arena/b8381118-arion && git reset --hard FETCH_HEAD   -> a110737 (round-4 tip)
+$ python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'             -> exit 0
+$ md5sum tests/test_agent21_30_terminal_state_proposal.py tests/test_agent21_61_candidate_terminality_checks.py
+  f1ee3371f28c90b4b3085f662aaab67c  (64-probe module, unchanged since round 2)
+  70971ec7a5e0313a189c2d7b18037f91  (round-4 36-check module, unchanged since round 4)
+$ cp <those two> /tmp/agent21-probe/{terminal-state-probe-64.py,r4-candidate-checks-36.py}
+
+### 1. pin verification (ref, ancestry, tree hashes, production delta, CI truth)
+cwd=/home/user/Arion  exit=0  output=pin-verification.txt
+$ git ls-remote --heads origin candidate/reliability-2026-12-05
+$ gh api repos/yashmitvats1-hash/Arion/branches/candidate%2Freliability-2026-12-05 --jq '.commit.sha'
+$ git fetch -q origin candidate/reliability-2026-12-05
+$ git rev-parse FETCH_HEAD 'FETCH_HEAD^{tree}' FETCH_HEAD:arion FETCH_HEAD:tests FETCH_HEAD:scripts
+$ git merge-base --is-ancestor {77dad38e,d03f4b02,e0905fdc} FETCH_HEAD      -> exit 0,0,0
+$ git merge-base --is-ancestor 97d94d2c FETCH_HEAD                          -> exit 128 (object not
+  present locally; no ancestry claim made for PR #30's round-4 head in this file)
+$ git rev-list --count 77dad38e..FETCH_HEAD                                 -> 159
+$ git rev-list --count --first-parent 77dad38e..FETCH_HEAD                  -> 38
+$ git rev-list --count FETCH_HEAD..77dad38e                                 -> 0
+$ gh api .../compare/77dad38e...5c505a41 --jq '.ahead_by,.behind_by'        -> 61, 0
+$ git diff --stat e0905fdc..FETCH_HEAD -- arion/                            -> EMPTY
+$ git diff --name-status e0905fdc..FETCH_HEAD                               -> 15 files, 0 under arion/
+$ gh api .../commits/5c505a41.../check-runs --jq '.total_count'             -> 0
+$ gh api .../commits/5c505a41.../status --jq '.state'                       -> pending
+$ gh api .../actions/workflows --jq '.total_count'                          -> 0
+$ gh api .../actions/runs --jq '.total_count'                               -> 0
+
+### 2. tree extraction and byte-identity of the pin
+cwd=/home/user/Arion  exit=0
+$ curl -sSL https://codeload.github.com/yashmitvats1-hash/Arion/tar.gz/5c505a413de867d485a53ad8d66da5bd097cb9c2 \
+    | tar -xz -C /tmp/agent21-frozen --strip-components=1        (78 arion .py, 221 tests .py)
+$ curl -sSL .../tar.gz/5c505a41... | tar -xz -C /tmp/agent21-pristine --strip-components=1
+$ diff -rq --exclude=__pycache__ /tmp/agent21-pristine/arion /tmp/agent21-frozen/arion -> IDENTICAL
+$ python3 -  (md5 inventory over sorted "arion/<rel>:<file-md5>" lines, __pycache__ excluded)
+    files=78  inventory_md5=a5c8328f5b6b90ef678eb0b46266edb9   (embedded in the r5 module as
+    FROZEN_ARION_INVENTORY_MD5 and re-verified at run time by check A1)
+    tests  : files=221 inventory_md5=5fe792baf5175bb2d22f743897de8847
+    scripts: files=26  inventory_md5=0a145631a7f837ba6c13e7fba2e282db
+$ curl -sSL .../tar.gz/77dad38ed05e4992a471f86c205a626e96ab81a0 | tar -xz -C /tmp/agent21-foreign --strip-components=1
+
+### 3. full suite on the frozen pin — THREE runs, two configurations
+cwd=/tmp/agent21-frozen   (all three runs alone: no other pytest/process running concurrently)
+run 1  exit=0  output=suite-frozen-5c505a41-run1-addopts-overridden.log
+$ env PYTHONPATH=/tmp/agent21-frozen /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -rxs \
+    -p no:cacheprovider
+  -> 2794 passed, 3 skipped in 242.61s ; SUITE_EXIT=0
+run 2  exit=1  output=suite-frozen-5c505a41-run2-shipped-config.log
+$ env PYTHONPATH=/tmp/agent21-frozen /home/user/Arion/.venv/bin/python -m pytest -rxs -p no:cacheprovider
+  -> 1 failed, 2793 passed, 3 skipped in 240.72s ; SUITE_EXIT=1
+     FAILED tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+     (assert task.lock_wait is not None ... -> None, tests/test_concurrency_model.py:722)
+  NOTE: an earlier attempt at this configuration added a redundant `-q` on the command line, which
+  combined with the pin's own addopts `-q --strict-markers --strict-config` to suppress pytest's
+  summary count line; that log was discarded and overwritten by run 2. Disclosed, not reused.
+run 3  exit=0  output=suite-frozen-5c505a41-run3-shipped-config.log
+$ env PYTHONPATH=/tmp/agent21-frozen /home/user/Arion/.venv/bin/python -m pytest -rxs -p no:cacheprovider
+  -> 2794 passed, 3 skipped in 241.55s ; SUITE_EXIT=0
+The three skips are identical in all three runs:
+  tests/smoke/test_live_provider.py:265 (no ARION_LLM_* -> legitimate)
+  tests/test_capabilities.py:53         (FALSE SKIP - see §7 and check F1)
+  tests/test_issue18_audit_regressions.py:87 (empty parameter set; node
+      tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET])
+
+### 4. flake isolation for the one node that failed run 2
+cwd=/tmp/agent21-frozen
+$ for i in 1..10: env PYTHONPATH=/tmp/agent21-frozen ... -m pytest -p no:cacheprovider -q \
+    tests/test_concurrency_model.py::test_crash_mid_flight_restart_resumes_without_duplicate
+  -> 10/10 exit 0, 1 passed each             output=flake-repeat-concurrency-node.log
+$ env PYTHONPATH=/tmp/agent21-frozen ... -m pytest -p no:cacheprovider -rxs tests/test_concurrency_model.py
+  -> 17 passed in 4.24s, exit 0              output=concurrency-file-alone-frozen-5c505a41.log
+
+### 5. round-5 check module (NEW this round; 108 items) — the byte-identical copy of
+###    tests/test_agent21_78_candidate_terminality_checks.py (md5 5f1bd814dfed1d787b26e955da78a295)
+###    is executed from /tmp/agent21-probe because every tree's tests/conftest.py:15 inserts its own
+###    tree into sys.path[0] (running it from a checkout would import that checkout's arion).
+cwd=/tmp/agent21-probe   exit=1   outputs=r5checks-frozen-5c505a41-final.log,
+                                  r5-candidate-checks-frozen-5c505a41-verbose.log,
+                                  r5-observations-frozen-5c505a41.json
+$ env PYTHONPATH=/tmp/agent21-frozen \
+      AGENT21_EXPECT_ARION=/tmp/agent21-frozen/arion/ \
+      AGENT21_PIN_TREE=/tmp/agent21-frozen \
+      AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py \
+      AGENT21_R4=/tmp/agent21-probe/r4-candidate-checks-36.py \
+      AGENT21_REPO_TESTS=/home/user/Arion/tests \
+      AGENT21_R5_DUMP=<evidence>/r5-observations-frozen-5c505a41.json \
+    /home/user/Arion/.venv/bin/python -m pytest -o addopts='' -q -ra -p no:cacheprovider r5-candidate-checks.py
+  -> 39 failed, 68 passed, 1 skipped in 13.99s ; EXIT=1
+  (verbose re-run for per-node verdicts: same module, `-v -ra` -> 39 failed, 68 passed, 1 skipped in 13.49s)
+$ ... -m pytest -o addopts='' -q --collect-only -p no:cacheprovider r5-candidate-checks.py -> 108 collected
+
+### 6. round-2/round-4 probe modules re-run BYTE-IDENTICAL on the frozen pin
+cwd=/tmp/agent21-probe   (same env as §5 minus AGENT21_R5_DUMP)
+64-probe module (12 functions / 64 probes, md5 f1ee3371f28c90b4b3085f662aaab67c)
+$ ... -m pytest -o addopts='' -q -rxs -p no:cacheprovider terminal-state-probe-64.py
+  -> 9 failed, 55 passed in 9.17s ; EXIT=1   outputs=terminal-state-probe-64-frozen-5c505a41.log,
+                                                       terminal-state-probe-64-frozen-5c505a41-verbose.log
+round-4 36-check module (md5 70971ec7a5e0313a189c2d7b18037f91)
+$ ... -m pytest -o addopts='' -q -rxs -p no:cacheprovider r4-candidate-checks-36.py
+  -> 11 failed, 25 passed in 5.18s ; EXIT=1  outputs=r4-candidate-checks-36-frozen-5c505a41.log,
+                                                      r4-candidate-checks-36-frozen-5c505a41-verbose.log
+Both are identical to the round-4 results on e0905fdc (9F/55P and 11F/25P/0S), which is expected:
+the two SHAs share the byte-identical arion subtree ad5e617d. Counts are nevertheless reported
+separately per SHA and are NOT pooled.
+
+### 7. pinned-tree gate family (issue-18 F01–F12 + F10 attestation + F10 crash-recovery)
+cwd=/tmp/agent21-frozen  exit=0  outputs=gates-frozen-5c505a41.log, gate-node-ids-frozen-5c505a41.log
+$ env PYTHONPATH=/tmp/agent21-frozen ... -m pytest -v -rxs -p no:cacheprovider \
+    tests/test_issue18_audit_regressions.py tests/test_f10_child_import_attestation.py \
+    tests/test_f10_crash_recovery_verification.py
+  -> 60 passed, 1 skipped in 7.74s ; GATES_EXIT=0   (the `-v` was cancelled by the pin's own
+     addopts `-q`, so the run was repeated with `-vv` to capture per-node verdicts:
+     60 passed, 1 skipped in 8.44s ; GATES_VERBOSE_EXIT=0)
+  the single skip: tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[NOTSET]
+No cross-tree gate TRANSPLANT was performed this round: PR #30's head moved off its round-4 SHA
+(97d94d2c -> 15a3dd0f2e, arion 90677684 = the canonical base's subtree), so there is no gate text
+to transplant onto the pin; the pin's own gates are measured directly instead.
+
+### 8. bounded repeated-call series with CORRECTED invocation accounting
+cwd=/home/user/Arion  exit=0
+$ env AGENT21_PROBE=/tmp/agent21-probe/terminal-state-probe-64.py .venv/bin/python \
+    scripts/agent21_r5_invocation_series.py /tmp/agent21-frozen 9
+  -> output=series-frozen-5c505a41-9calls.json     (outcomes skip,failure,denial,unverifiable)
+$ env AGENT21_PROBE=... .venv/bin/python scripts/agent21_r5_invocation_series.py /tmp/agent21-frozen 5 \
+    optional_failure,optional_skip
+  -> output=series-frozen-5c505a41-optional.json
+The round-4 harness scripts/agent21_terminal_state_series.py is left byte-identical (it is published
+round-4 evidence); its two labelling defects are documented in the report §6 and corrected by the new
+script, which numbers invocations from the FIRST run_goal and snapshots after every invocation.
+
+### 9. other read-only diagnostics on the frozen pin
+cwd=/home/user/Arion  exit=0 each
+$ .venv/bin/python scripts/agent21_symlink_false_skip_repro.py /tmp/agent21-frozen
+  -> symlink-false-skip-repro-frozen-5c505a41.json   verdict FALSE-SKIP
+$ .venv/bin/python scripts/agent21_child_import_sabotage_control.py /tmp/agent21-frozen /tmp/agent21-foreign
+  -> child-import-sabotage-control.json  exit=0  (positive control passed AND sabotage refused)
+$ .venv/bin/python scripts/agent21_default_flow_detail.py /tmp/agent21-frozen
+  -> default-flow-frozen-5c505a41.json
+$ .venv/bin/python scripts/agent21_optional_outcome_dump.py /tmp/agent21-frozen
+  -> optional-dump-frozen-5c505a41.json
+$ .venv/bin/python scripts/agent21_required_skip_repeat.py --pin /tmp/agent21-frozen --calls 6
+  -> repeat-frozen-5c505a41.json     (first attempt passed --memory, which the script does not
+     accept: exit 2, "unrecognized arguments: --memory"; re-run without it, exit 0)
+$ env PYTHONPATH=/tmp/agent21-frozen .venv/bin/python <evidence>/agent21_diag_entry_path.py
+  -> entry-path-sensitivity-frozen-5c505a41.log
+$ env PYTHONPATH=/tmp/agent21-frozen .venv/bin/python <evidence>/agent21_diag_restart_sensitivity.py
+  -> restart-sensitivity-frozen-5c505a41.json
+$ env PYTHONPATH=/tmp/agent21-frozen .venv/bin/python <evidence>/agent21_diag_scenario_variables.py
+  -> scenario-variables-frozen-5c505a41.log
+
+### 10. read-only cross-checks of the Fresh reports (no clone, no checkout of their branches)
+$ gh api repos/yashmitvats1-hash/Arion/pulls/{70,67,72,73,62,63,30,31,54,44}     -> metadata
+$ gh api repos/yashmitvats1-hash/Arion/pulls/70/files ; .../pulls/67/files
+$ gh api repos/yashmitvats1-hash/Arion/contents/docs/coordination/agent-reports/\
+fresh-agent-04-candidate-validation-5c505a4.md?ref=62bcd2eee3 --jq '.content' | base64 -d
+$ gh api .../contents/docs/coordination/agent-reports/fresh-agent-12-operator-state-approval-lifecycle.md\
+?ref=6a82a29314 --jq '.content' | base64 -d  -> /tmp/agent21-fresh12.md
+$ gh api repos/yashmitvats1-hash/Arion/issues/78 -> open, created 2026-12-06T09:45:07Z, 0 comments

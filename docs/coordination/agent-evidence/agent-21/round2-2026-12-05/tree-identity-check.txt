@@ -1,0 +1,38 @@
+# Agent 21 tree-identity check: is PR #30's refreshed head a docs-only delta?
+# Generated 2026-12-05T07:07:50Z with gh api (read-only).
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/3309d2cc4eb3da5e045891b411a125542179762c --jq '.tree[]|select(.path=="arion" or .path=="tests" or .path=="scripts" or .path=="docs")'
+  arion 906776843295cac07afa3b498dbe8af851086911
+  docs cb7de69a296dfa6b395a1c0f48537b0eb0ccfb35
+  scripts 9190c15e729e2262c05316f5348eedec0daa6129
+  tests 6108f81647cbaa8aee0e4e7901d03a2510893056
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/97d94d2cc78ebcb517dabb91442d4a4e9627dd5b --jq '.tree[]|select(.path=="arion" or .path=="tests" or .path=="scripts" or .path=="docs")'
+  arion 906776843295cac07afa3b498dbe8af851086911
+  docs d8693f3c01fcaf7526bd396f73d2b9b9845f5039
+  scripts 9190c15e729e2262c05316f5348eedec0daa6129
+  tests 6108f81647cbaa8aee0e4e7901d03a2510893056
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/baa315b885c34e282ea4e8e450498d5459d59db6 --jq '.tree[]|select(.path=="arion" or .path=="tests" or .path=="scripts" or .path=="docs")'
+  arion 3ac71990399dcc0cb8db3bad9cee05e17752fac9
+  docs 442ce5ecae2c753c948b4083b1819026a1e41124
+  scripts 80ccff6e3aeebc05f4b1e4fd8375a14f7702babd
+  tests a9f2940e3bbbd376a336c3367777af0ec799f387
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/4346f1fa5223dbbed5c26e135fb01a17b38148c4 --jq '.tree[]|select(.path=="arion" or .path=="tests" or .path=="scripts" or .path=="docs")'
+  arion 3806060e4905583d486795f3baddd07c6051a28f
+  docs ff5f7f7cbbd35b9f1f3853c9172abbdcfbb7ee19
+  scripts 1985c4d33c7d860fefcffa80b1769c13f343f8c3
+  tests fdb3153c1f56ec579612fef90371e59b0d931216
+
+$ gh api repos/yashmitvats1-hash/Arion/git/trees/77dad38ed05e4992a471f86c205a626e96ab81a0 --jq '.tree[]|select(.path=="arion" or .path=="tests" or .path=="scripts" or .path=="docs")'
+  arion 86d8375181a48b37d31b2167cd1058ca0ef905b8
+  docs 334294cb7c0d0905d991c5e285f61185b3dc3c04
+  scripts 41387751657e8ee485b07465b6e3890d9f038d06
+  tests 7b1603ffe91514204f8b2a3c15d95dc562fc8416
+
+$ gh api repos/.../compare/3309d2cc...97d94d2cc --jq '{status,ahead_by,files}'
+{"ahead_by":1,"files":["docs/coordination/agent-reports/agent-01-integration-lead-2026-12-05.md","docs/coordination/agent-reports/evidence/agent-01-a3r3-gate-diagnostics-2026-12-05.txt","docs/coordination/agent-reports/evidence/agent-01-audit-asset-deltas-2026-12-05.diff","docs/coordination/agent-reports/evidence/agent-01-branch-dag-2026-12-05.txt","docs/coordination/agent-reports/evidence/agent-01-conflict-matrix-2026-12-05.txt","docs/coordination/agent-reports/evidence/agent-01-f10-false-green-repro-2026-12-05.txt","docs/coordination/agent-reports/evidence/agent-01-generate-dag.py","docs/coordination/agent-reports/evidence/agent-01-pr30-gate-control-2026-12-05.txt","docs/coordination/agent-reports/evidence/agent-01-probe-f10-crash-append.py","docs/coordination/agent-reports/evidence/agent-01-rebase-simulation-2026-12-05.txt"],"status":"ahead"}
+
+$ gh api repos/.../compare/baa315b8...4346f1fa --jq '{status,ahead_by,files}'
+{"ahead_by":3,"files":["arion/memory/lifecycle.py","arion/orchestration/engine.py","arion/state/outcome.py","docs/coordination/agent-reports/agent-06-reliability-implementation.md","docs/coordination/agent-reports/agent-06-response.md","scripts/probe_r3_g03_denial_provenance.py","tests/test_goal_blocked_capability.py","tests/test_outcome_truth_round2_2.py","tests/test_r3_g03_denial_provenance.py","tests/test_r3_g04_goal_terminal_on_refused_work.py","tests/test_redteam_outcome_chains.py","tests/test_write_authorization.py"],"status":"ahead"}

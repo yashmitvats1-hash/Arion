@@ -1,0 +1,37 @@
+{
+  "pinned_tree": "/tmp/agent21-pr31",
+  "gate_source_tree": "/tmp/agent21-pr30",
+  "arion_file": "/tmp/agent21-pr31/arion/__init__.py",
+  "engine_file": "/tmp/agent21-pr31/arion/orchestration/engine.py",
+  "models_file": "/tmp/agent21-pr31/arion/state/models.py",
+  "arion_matches_pin": true,
+  "planstep_optionality_fields": [
+    "required"
+  ],
+  "sys_path_head": [
+    "/tmp/agent21-pr31",
+    "/tmp/agent21-pr30",
+    "/home/user/Arion/scripts",
+    "/usr/lib/python311.zip"
+  ],
+  "gates": [
+    {
+      "gate": "test_g01_skipped_required_step_is_not_a_completed_task",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "PASS"
+    },
+    {
+      "gate": "test_g04_skipped_required_work_reaches_a_terminal_goal_state",
+      "module": "tests.test_round3_coordination_gates",
+      "verdict": "CONTRACT-FAIL",
+      "assertion": "goal with skipped required work is still 'active'",
+      "detail": "goal with skipped required work is still 'active'",
+      "traceback": "  File \"/home/user/Arion/scripts/agent21_cross_tree_gates.py\", line 91, in _run_gate\n    func(case_dir, **kwargs)\n  File \"/tmp/agent21-pr30/tests/test_round3_coordination_gates.py\", line 275, in test_g04_skipped_required_work_reaches_a_terminal_goal_state\n    assert final.status.value in _DURABLE_NON_SUCCESS, (\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: goal with skipped required work is still 'active'\n"
+    },
+    {
+      "gate": "test_c03_optional_step_skipped_does_not_block_and_teaches_nothing",
+      "module": "tests.test_round21_outcome_truth",
+      "verdict": "PASS"
+    }
+  ]
+}

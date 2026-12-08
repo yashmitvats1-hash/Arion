@@ -1,0 +1,25 @@
+.........................FFF....................................         [100%]
+=================================== FAILURES ===================================
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+3 failed, 61 passed in 9.16s

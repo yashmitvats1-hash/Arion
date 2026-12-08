@@ -1,0 +1,32 @@
+........................FFFF.........                                    [100%]
+=================================== FAILURES ===================================
+E   AssertionError: skip: required work was never performed (steps=['skipped'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:299: AssertionError: skip: required work was never performed (steps=['skipped'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:299: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:299: AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:299: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[skip]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+4 failed, 33 passed in 5.68s

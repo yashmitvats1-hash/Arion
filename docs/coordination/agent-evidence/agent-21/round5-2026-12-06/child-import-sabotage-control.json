@@ -1,0 +1,49 @@
+{
+ "pinned_tree": "/tmp/agent21-frozen",
+ "foreign_tree": "/tmp/agent21-foreign",
+ "positive_control": {
+  "parent_pythonpath": "/tmp/agent21-frozen",
+  "exit_code": 0,
+  "record": {
+   "parent_arion": "/tmp/agent21-frozen/arion/__init__.py",
+   "harness_repo": "/tmp/agent21-frozen",
+   "harness_arion": "/tmp/agent21-frozen/arion/__init__.py",
+   "attestation_helper_present": true,
+   "child_env_pins_pythonpath": true,
+   "raised": null,
+   "probe_result": {
+    "reproduced": false,
+    "child_returncode": 86,
+    "after_crash": "BASEA",
+    "after_restart": "BASEA",
+    "goal_status": "blocked",
+    "resumed_task_status": "failed",
+    "task_status": "failed",
+    "append_attempts_total": 1,
+    "recovery_records": 1
+   },
+   "child_attested": "/tmp/agent21-frozen/arion/__init__.py"
+  },
+  "stderr_tail": ""
+ },
+ "sabotage_control": {
+  "parent_pythonpath": "/tmp/agent21-foreign",
+  "exit_code": 0,
+  "record": {
+   "parent_arion": "/tmp/agent21-foreign/arion/__init__.py",
+   "harness_repo": "/tmp/agent21-frozen",
+   "harness_arion": "/tmp/agent21-frozen/arion/__init__.py",
+   "attestation_helper_present": true,
+   "child_env_pins_pythonpath": true,
+   "raised": "RuntimeError: crash child imported another tree: {\"child_returncode\": 1, \"child_stdout\": \"\", \"child_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/agent21-frozen/scripts/audit_issue18_repro.py\\\", line 629, in <module>\\n    raise SystemExit(main())\\n                     ^^^^^^\\n  File \\\"/tmp/agent21-frozen/scripts/audit_issue18_repro.py\\\", line 609, in main\\n    _crash_child(args.workdir)\\n  File \\\"/tmp/agent21-frozen/scripts/audit_issue18_repro.py\\\", line 413, in _crash_child\\n    raise AssertionError(\\\"child should have exited inside capability\\\")\\nAssertionError: child should have exited inside capability\\n\", \"parent_tree\": \"/tmp/agent21-foreign/arion/__init__.py\", \"child_tree\": \"/tmp/agent21-frozen/arion/__init__.py\", \"harness_tree\": \"/tmp/agent21-frozen/arion/__init__.py\"}",
+   "probe_result": null,
+   "child_attested": "/tmp/agent21-frozen/arion/__init__.py"
+  },
+  "stderr_tail": ""
+ },
+ "verdicts": {
+  "positive_control_passed": true,
+  "sabotage_refused_by_the_gate": true
+ },
+ "conclusion": "the F10 child-import attestation bites: a parent importing a foreign tree while the harness pins the child to the tree under test is refused loudly instead of reporting `reproduced: false`"
+}

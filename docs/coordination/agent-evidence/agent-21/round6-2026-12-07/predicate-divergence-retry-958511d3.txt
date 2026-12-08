@@ -1,0 +1,15 @@
+case                                       models.req   outcomes.req evaluate.verdict engine.verdict
+required+success                           [0]          [0]          achieved       achieved        achieved=True/True
+required+failed                            [0]          [0]          not_achieved   required_step_failed  achieved=False/False
+required+skipped                           [0]          [0]          not_achieved   required_step_skipped  achieved=False/False
+required+denied                            [0]          [0]          not_achieved   required_step_denied  achieved=False/False
+required+unverifiable                      [0]          [0]          unverified     required_step_unverifiable  achieved=False/False
+required+in_doubt                          [0]          [0]          in_doubt       mutation_in_doubt  achieved=False/False
+required+not_run                           [0]          [0]          not_achieved   required_step_not_run  achieved=False/False
+required_ok + optional(req=False) failed   [0, 1]       [0]          achieved       required_step_failed  achieved=True/False
+required_ok + optional(opt=True) failed    [0]          [0]          achieved       achieved        achieved=True/True
+required_ok + optional(req=False) skipped  [0, 1]       [0]          achieved       required_step_skipped  achieved=True/False
+all optional (req=False)                   [0]          []           not_achieved   achieved        achieved=False/True
+all optional (opt=True)                    []           []           not_achieved   no_required_work  achieved=False/False
+conflict required+optional                 []           []           not_achieved   no_required_work  achieved=False/False
+CACHED success but in_doubt ledger         [0]          [0]          achieved       achieved        achieved=True/True

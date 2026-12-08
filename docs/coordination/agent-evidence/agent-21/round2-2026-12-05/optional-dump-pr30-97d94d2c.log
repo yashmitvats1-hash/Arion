@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/user/Arion/scripts/agent21_optional_outcome_dump.py", line 37, in <module>
+    db, sandbox, goal_id, task_id, steps = probe._scenario(Path(tmp), outcome)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/tests/test_agent21_30_terminal_state_proposal.py", line 164, in _scenario
+    steps = AGREEMENT_SCENARIOS[outcome]()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/tests/test_agent21_30_terminal_state_proposal.py", line 153, in <lambda>
+    _step(1, ABSENT, required=False)],
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/Arion/tests/test_agent21_30_terminal_state_proposal.py", line 123, in _step
+    raise AssertionError(
+AssertionError: OPTIONALITY-CONTRACT-GAP: this tree's PlanStep has no `required`/`optional` field, so a planner cannot declare an optional step and the optional-failure/optional-skip contract cannot be expressed

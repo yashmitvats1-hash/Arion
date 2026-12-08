@@ -1,0 +1,3095 @@
+{
+  "declared_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+  "observations": [
+    {
+      "check": "A1_declared_sha_fingerprint",
+      "declared_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "imported_from": "/tmp/agent21-retry/arion/__init__.py",
+      "file_count": 78,
+      "inventory_md5": "8e602d3a5b3dcfbb4041c7cca1d559cc",
+      "expected_inventory_md5": "8e602d3a5b3dcfbb4041c7cca1d559cc",
+      "arion_subtree": "c8a503ce",
+      "ancestry": "Agent 6 scoped retry-declaration patch; TRUE descendant of the pin (compare: ahead 1, behind 0, merge_base = the pin)"
+    },
+    {
+      "check": "A2_vocabulary",
+      "step_outcomes": [
+        "denied",
+        "failed",
+        "in_doubt",
+        "not_run",
+        "skipped",
+        "succeeded",
+        "unverifiable"
+      ],
+      "planstep_fields": [
+        "action",
+        "attempts",
+        "capability",
+        "depends_on",
+        "error",
+        "guidance",
+        "index",
+        "intent",
+        "max_attempts",
+        "optional",
+        "outcome",
+        "params",
+        "required",
+        "result",
+        "scope",
+        "skipped_reason",
+        "status",
+        "verification",
+        "verification_absent"
+      ]
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "empty",
+      "fields": {},
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "required_true",
+      "fields": {
+        "required": true
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "required_false",
+      "fields": {
+        "required": false
+      },
+      "canonical": "optional",
+      "step_is_required": false,
+      "task_required_steps": true,
+      "resolved": "optional",
+      "persisted_required": false,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "optional_true",
+      "fields": {
+        "optional": true
+      },
+      "canonical": "optional",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "optional_false",
+      "fields": {
+        "optional": false
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_true_opt_false",
+      "fields": {
+        "required": true,
+        "optional": false
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_false_opt_true",
+      "fields": {
+        "required": false,
+        "optional": true
+      },
+      "canonical": "optional",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": false,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_false_opt_false",
+      "fields": {
+        "required": false,
+        "optional": false
+      },
+      "canonical": "optional",
+      "step_is_required": false,
+      "task_required_steps": true,
+      "resolved": "optional",
+      "persisted_required": false,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "conflict_req_true_opt_true",
+      "fields": {
+        "required": true,
+        "optional": true
+      },
+      "canonical": "OPEN",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_false",
+      "fields": {
+        "optional": "false"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_no",
+      "fields": {
+        "optional": "no"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_zero",
+      "fields": {
+        "optional": "0"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_one",
+      "fields": {
+        "optional": "1"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_yes",
+      "fields": {
+        "optional": "yes"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_true",
+      "fields": {
+        "optional": "true"
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_str_empty",
+      "fields": {
+        "optional": ""
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_none",
+      "fields": {
+        "optional": null
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_int_zero",
+      "fields": {
+        "optional": 0
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_int_one",
+      "fields": {
+        "optional": 1
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_list",
+      "fields": {
+        "optional": [
+          "x"
+        ]
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "opt_dict",
+      "fields": {
+        "optional": {
+          "yes": true
+        }
+      },
+      "canonical": "required",
+      "step_is_required": false,
+      "task_required_steps": false,
+      "resolved": "optional",
+      "persisted_required": true,
+      "persisted_optional": true
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_str_true",
+      "fields": {
+        "required": "true"
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_str_false",
+      "fields": {
+        "required": "false"
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_int_zero",
+      "fields": {
+        "required": 0
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_int_one",
+      "fields": {
+        "required": 1
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T1_declaration_verdict",
+      "record": "req_none",
+      "fields": {
+        "required": null
+      },
+      "canonical": "required",
+      "step_is_required": true,
+      "task_required_steps": true,
+      "resolved": "required",
+      "persisted_required": true,
+      "persisted_optional": false
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "empty",
+      "fields": {},
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "required_true",
+      "fields": {
+        "required": true
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "required_false",
+      "fields": {
+        "required": false
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": false,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "optional_true",
+      "fields": {
+        "optional": true
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "optional_false",
+      "fields": {
+        "optional": false
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_true_opt_false",
+      "fields": {
+        "required": true,
+        "optional": false
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_false_opt_true",
+      "fields": {
+        "required": false,
+        "optional": true
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": false,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_false_opt_false",
+      "fields": {
+        "required": false,
+        "optional": false
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": false,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "conflict_req_true_opt_true",
+      "fields": {
+        "required": true,
+        "optional": true
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_false",
+      "fields": {
+        "optional": "false"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_no",
+      "fields": {
+        "optional": "no"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_zero",
+      "fields": {
+        "optional": "0"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_one",
+      "fields": {
+        "optional": "1"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_yes",
+      "fields": {
+        "optional": "yes"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_true",
+      "fields": {
+        "optional": "true"
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_str_empty",
+      "fields": {
+        "optional": ""
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_none",
+      "fields": {
+        "optional": null
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_int_zero",
+      "fields": {
+        "optional": 0
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_int_one",
+      "fields": {
+        "optional": 1
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_list",
+      "fields": {
+        "optional": [
+          "x"
+        ]
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "opt_dict",
+      "fields": {
+        "optional": {
+          "yes": true
+        }
+      },
+      "constructor": "optional",
+      "from_dict": "optional",
+      "round_trip": "optional",
+      "to_dict": {
+        "required": null,
+        "optional": true
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_str_true",
+      "fields": {
+        "required": "true"
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_str_false",
+      "fields": {
+        "required": "false"
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_int_zero",
+      "fields": {
+        "required": 0
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_int_one",
+      "fields": {
+        "required": 1
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "T2_normalization_entry_points",
+      "record": "req_none",
+      "fields": {
+        "required": null
+      },
+      "constructor": "required",
+      "from_dict": "required",
+      "round_trip": "required",
+      "to_dict": {
+        "required": null,
+        "optional": null
+      }
+    },
+    {
+      "check": "E1_canonical_verdict_callers",
+      "callers": [],
+      "scanned_files": 78
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_success",
+      "canonical_achieved": true,
+      "canonical_achievement": "achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": true,
+      "engine_reason": "achieved",
+      "engine_unachieved": [],
+      "frozen_table_achieved": true
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_failed",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "required_step_failed",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_skipped",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "required_step_skipped",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_denied",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "required_step_denied",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_unverifiable",
+      "canonical_achieved": false,
+      "canonical_achievement": "unverified",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "required_step_unverifiable",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_in_doubt",
+      "canonical_achieved": false,
+      "canonical_achievement": "in_doubt",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "mutation_in_doubt",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "required_not_run",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "required_step_not_run",
+      "engine_unachieved": [
+        0
+      ],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "req_ok_optional_required_false_failed",
+      "canonical_achieved": true,
+      "canonical_achievement": "achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [
+        1
+      ],
+      "engine_achieved": false,
+      "engine_reason": "required_step_failed",
+      "engine_unachieved": [
+        1
+      ],
+      "frozen_table_achieved": true
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "req_ok_optional_true_failed",
+      "canonical_achieved": true,
+      "canonical_achievement": "achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [
+        1
+      ],
+      "engine_achieved": true,
+      "engine_reason": "achieved",
+      "engine_unachieved": [],
+      "frozen_table_achieved": true
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "req_ok_optional_required_false_skipped",
+      "canonical_achieved": true,
+      "canonical_achievement": "achieved",
+      "canonical_required": [
+        0
+      ],
+      "canonical_optional_not_done": [
+        1
+      ],
+      "engine_achieved": false,
+      "engine_reason": "required_step_skipped",
+      "engine_unachieved": [
+        1
+      ],
+      "frozen_table_achieved": true
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "all_optional_required_false_succeeded",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [],
+      "canonical_optional_not_done": [],
+      "engine_achieved": true,
+      "engine_reason": "achieved",
+      "engine_unachieved": [],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "all_optional_true_succeeded",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [],
+      "canonical_optional_not_done": [],
+      "engine_achieved": false,
+      "engine_reason": "no_required_work",
+      "engine_unachieved": [],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E2_predicate_agreement",
+      "case": "conflict_required_true_optional_true_failed",
+      "canonical_achieved": false,
+      "canonical_achievement": "not_achieved",
+      "canonical_required": [],
+      "canonical_optional_not_done": [
+        0
+      ],
+      "engine_achieved": false,
+      "engine_reason": "no_required_work",
+      "engine_unachieved": [],
+      "frozen_table_achieved": false
+    },
+    {
+      "check": "E3E4_cached_labels",
+      "label_succeeded_outcome_failed": false,
+      "label_failed_outcome_succeeded": true,
+      "label_succeeded_outcome_succeeded": true,
+      "step_is_required_of_demoted": true
+    },
+    {
+      "check": "U1_first_invocation",
+      "outcome": "failure",
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "invocation": 1,
+      "first_task_steps": [
+        "failed"
+      ],
+      "first_task_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U1_first_invocation",
+      "outcome": "skip",
+      "returned": "active",
+      "next_action": "skipped_work",
+      "reason": "work_skipped",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "invocation": 1,
+      "first_task_steps": [
+        "skipped"
+      ],
+      "first_task_outcomes": [
+        null
+      ]
+    },
+    {
+      "check": "U1_first_invocation",
+      "outcome": "denial",
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "invocation": 1,
+      "first_task_steps": [
+        "failed"
+      ],
+      "first_task_outcomes": [
+        "denied"
+      ]
+    },
+    {
+      "check": "U1_first_invocation",
+      "outcome": "unverifiable",
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "invocation": 1,
+      "first_task_steps": [
+        "failed"
+      ],
+      "first_task_outcomes": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U1_first_invocation",
+      "outcome": "scope_denial",
+      "returned": "active",
+      "next_action": "replan",
+      "reason": "task_failed",
+      "durable_goal_status": "active",
+      "goal_blockers": [],
+      "task_count": 1,
+      "task_statuses": [
+        "failed"
+      ],
+      "invocation": 1,
+      "first_task_steps": [
+        "failed"
+      ],
+      "first_task_outcomes": [
+        "denied"
+      ]
+    },
+    {
+      "check": "U2_repeated_invocations",
+      "outcome": "failure",
+      "task_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U2_repeated_invocations",
+      "outcome": "skip",
+      "task_counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "goal_statuses": [
+        "active",
+        "blocked",
+        "blocked",
+        "blocked",
+        "blocked"
+      ],
+      "blockers": [
+        [],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ]
+      ]
+    },
+    {
+      "check": "U2_repeated_invocations",
+      "outcome": "denial",
+      "task_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U2_repeated_invocations",
+      "outcome": "unverifiable",
+      "task_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U2_repeated_invocations",
+      "outcome": "scope_denial",
+      "task_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U3_restart",
+      "outcome": "failure",
+      "invocation_1": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "failed"
+        ]
+      },
+      "durable_after_restart": {
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "error",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    },
+    {
+      "check": "U3_restart",
+      "outcome": "skip",
+      "invocation_1": {
+        "returned": "active",
+        "next_action": "skipped_work",
+        "reason": "work_skipped",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "skipped"
+        ],
+        "first_task_outcomes": [
+          null
+        ]
+      },
+      "durable_after_restart": {
+        "task_status": "failed",
+        "step_statuses": [
+          "skipped"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-absent.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.skipped",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    },
+    {
+      "check": "U3_restart",
+      "outcome": "denial",
+      "invocation_1": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "denied"
+        ]
+      },
+      "durable_after_restart": {
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "permission.denied",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.normalized"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    },
+    {
+      "check": "U3_restart",
+      "outcome": "unverifiable",
+      "invocation_1": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "failed"
+        ]
+      },
+      "durable_after_restart": {
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          true
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "capability.executed",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "observation.recorded",
+          "permission.checked",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.retrying",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed",
+          "verification.failed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    },
+    {
+      "check": "U3_restart",
+      "outcome": "scope_denial",
+      "invocation_1": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "denied"
+        ]
+      },
+      "durable_after_restart": {
+        "task_status": "failed",
+        "step_statuses": [
+          "failed"
+        ],
+        "step_count": 1,
+        "step_resources": [
+          "agent21-present.txt"
+        ],
+        "step_results": [
+          false
+        ],
+        "event_kinds": [
+          "belief.derived",
+          "capability.discovered",
+          "checkpoint.persisted",
+          "memory.episode.recorded",
+          "memory.retrieval.completed",
+          "permission.checked",
+          "permission.denied",
+          "plan.produced",
+          "planning.context.created",
+          "planning.memory.influence",
+          "reflection.created",
+          "step.started",
+          "strategy.selected",
+          "task.created",
+          "task.failed",
+          "task.planning",
+          "task.resumed"
+        ],
+        "goal_status": "active",
+        "goal_blockers": []
+      }
+    },
+    {
+      "check": "U4_entry_path",
+      "outcome": "failure",
+      "pre_planned": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "failed"
+        ]
+      },
+      "plain_run_goal": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ]
+      }
+    },
+    {
+      "check": "U4_entry_path",
+      "outcome": "skip",
+      "pre_planned": {
+        "returned": "active",
+        "next_action": "skipped_work",
+        "reason": "work_skipped",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "skipped"
+        ],
+        "first_task_outcomes": [
+          null
+        ]
+      },
+      "plain_run_goal": {
+        "returned": "blocked",
+        "next_action": "resolve_blocker",
+        "reason": "blocked",
+        "durable_goal_status": "blocked",
+        "goal_blockers": [
+          "work_skipped"
+        ],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ]
+      }
+    },
+    {
+      "check": "U4_entry_path",
+      "outcome": "denial",
+      "pre_planned": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "denied"
+        ]
+      },
+      "plain_run_goal": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ]
+      }
+    },
+    {
+      "check": "U4_entry_path",
+      "outcome": "unverifiable",
+      "pre_planned": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "failed"
+        ]
+      },
+      "plain_run_goal": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ]
+      }
+    },
+    {
+      "check": "U4_entry_path",
+      "outcome": "scope_denial",
+      "pre_planned": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "failed"
+        ],
+        "first_task_outcomes": [
+          "denied"
+        ]
+      },
+      "plain_run_goal": {
+        "returned": "active",
+        "next_action": "replan",
+        "reason": "task_failed",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "failed"
+        ]
+      }
+    },
+    {
+      "check": "U5_blocker_classification",
+      "outcome": "failure",
+      "blockers": [],
+      "expected_tokens": [
+        "execution",
+        "step_failed",
+        "failed",
+        "required_work",
+        "unachieved",
+        "verification",
+        "unverified",
+        "unverifiable",
+        "verify"
+      ],
+      "forbidden_tokens": []
+    },
+    {
+      "check": "U5_blocker_classification",
+      "outcome": "skip",
+      "blockers": [
+        "work_skipped",
+        "work_skipped",
+        "work_skipped",
+        "work_skipped"
+      ],
+      "expected_tokens": [
+        "work_skipped",
+        "skipped",
+        "not_executed",
+        "avoided",
+        "required_work"
+      ],
+      "forbidden_tokens": []
+    },
+    {
+      "check": "U5_blocker_classification",
+      "outcome": "denial",
+      "blockers": [],
+      "expected_tokens": [
+        "authorization",
+        "denied",
+        "denial",
+        "permission",
+        "approval",
+        "policy",
+        "scope"
+      ],
+      "forbidden_tokens": [
+        "work_skipped",
+        "skipped",
+        "not_executed",
+        "avoided"
+      ]
+    },
+    {
+      "check": "U5_blocker_classification",
+      "outcome": "unverifiable",
+      "blockers": [],
+      "expected_tokens": [
+        "verification",
+        "unverified",
+        "unverifiable",
+        "verify",
+        "execution",
+        "step_failed",
+        "failed",
+        "required_work",
+        "unachieved"
+      ],
+      "forbidden_tokens": []
+    },
+    {
+      "check": "U5_blocker_classification",
+      "outcome": "scope_denial",
+      "blockers": [],
+      "expected_tokens": [
+        "authorization",
+        "denied",
+        "denial",
+        "permission",
+        "approval",
+        "policy",
+        "scope"
+      ],
+      "forbidden_tokens": [
+        "work_skipped",
+        "skipped",
+        "not_executed",
+        "avoided"
+      ]
+    },
+    {
+      "check": "U6_canonical_outcome_vs_goal_truth",
+      "outcome": "failure",
+      "persisted_step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "persisted_step_outcomes": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "canonical_outcomes": [
+        "failed"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U6_canonical_outcome_vs_goal_truth",
+      "outcome": "skip",
+      "persisted_step_statuses": [
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ],
+        [
+          "skipped"
+        ]
+      ],
+      "persisted_step_outcomes": [
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ],
+        [
+          null
+        ]
+      ],
+      "canonical_outcomes": [],
+      "blockers": [
+        [],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ],
+        [
+          "work_skipped"
+        ]
+      ]
+    },
+    {
+      "check": "U6_canonical_outcome_vs_goal_truth",
+      "outcome": "denial",
+      "persisted_step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "persisted_step_outcomes": [
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ]
+      ],
+      "canonical_outcomes": [
+        "denied"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U6_canonical_outcome_vs_goal_truth",
+      "outcome": "unverifiable",
+      "persisted_step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "persisted_step_outcomes": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "canonical_outcomes": [
+        "failed"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U6_canonical_outcome_vs_goal_truth",
+      "outcome": "scope_denial",
+      "persisted_step_statuses": [
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ],
+        [
+          "failed"
+        ]
+      ],
+      "persisted_step_outcomes": [
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ],
+        [
+          "denied"
+        ]
+      ],
+      "canonical_outcomes": [
+        "denied"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U6b_agent6_probe_construction",
+      "rows": [
+        {
+          "invocation": 1,
+          "returned": "active",
+          "durable": "active",
+          "blockers": [],
+          "tasks": 1,
+          "task_statuses": [
+            "failed"
+          ],
+          "step_statuses": [
+            [
+              "failed"
+            ]
+          ],
+          "step_outcomes": [
+            [
+              "denied"
+            ]
+          ]
+        },
+        {
+          "invocation": 2,
+          "returned": "blocked",
+          "durable": "blocked",
+          "blockers": [
+            "work_skipped"
+          ],
+          "tasks": 2,
+          "task_statuses": [
+            "failed",
+            "failed"
+          ],
+          "step_statuses": [
+            [
+              "failed"
+            ],
+            [
+              "skipped"
+            ]
+          ],
+          "step_outcomes": [
+            [
+              "denied"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "invocation": 3,
+          "returned": "blocked",
+          "durable": "blocked",
+          "blockers": [
+            "work_skipped"
+          ],
+          "tasks": 2,
+          "task_statuses": [
+            "failed",
+            "failed"
+          ],
+          "step_statuses": [
+            [
+              "failed"
+            ],
+            [
+              "skipped"
+            ]
+          ],
+          "step_outcomes": [
+            [
+              "denied"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "invocation": 4,
+          "returned": "blocked",
+          "durable": "blocked",
+          "blockers": [
+            "work_skipped"
+          ],
+          "tasks": 2,
+          "task_statuses": [
+            "failed",
+            "failed"
+          ],
+          "step_statuses": [
+            [
+              "failed"
+            ],
+            [
+              "skipped"
+            ]
+          ],
+          "step_outcomes": [
+            [
+              "denied"
+            ],
+            [
+              null
+            ]
+          ]
+        },
+        {
+          "invocation": 5,
+          "returned": "blocked",
+          "durable": "blocked",
+          "blockers": [
+            "work_skipped"
+          ],
+          "tasks": 2,
+          "task_statuses": [
+            "failed",
+            "failed"
+          ],
+          "step_statuses": [
+            [
+              "failed"
+            ],
+            [
+              "skipped"
+            ]
+          ],
+          "step_outcomes": [
+            [
+              "denied"
+            ],
+            [
+              null
+            ]
+          ]
+        }
+      ],
+      "first_step_status_per_task": [
+        "failed",
+        "failed",
+        "skipped",
+        "failed",
+        "skipped",
+        "failed",
+        "skipped",
+        "failed",
+        "skipped"
+      ]
+    },
+    {
+      "check": "U7_optional_unsuccess",
+      "spelling": "required_false",
+      "case": "optional_failure",
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "U7_optional_unsuccess",
+      "spelling": "optional_true",
+      "case": "optional_failure",
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    },
+    {
+      "check": "U7_optional_unsuccess",
+      "spelling": "required_false",
+      "case": "optional_skip",
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "U7_optional_unsuccess",
+      "spelling": "optional_true",
+      "case": "optional_skip",
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded",
+        "skipped"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.skipped",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    },
+    {
+      "check": "U8_no_over_blocking",
+      "spelling": "required_false",
+      "case": "optional_failure",
+      "series": [
+        [
+          "active",
+          []
+        ],
+        [
+          "active",
+          []
+        ],
+        [
+          "active",
+          []
+        ],
+        [
+          "active",
+          []
+        ],
+        [
+          "active",
+          []
+        ]
+      ]
+    },
+    {
+      "check": "U8_no_over_blocking",
+      "spelling": "optional_true",
+      "case": "optional_failure",
+      "series": [
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ]
+      ]
+    },
+    {
+      "check": "U8_no_over_blocking",
+      "spelling": "required_false",
+      "case": "optional_skip",
+      "series": [
+        [
+          "active",
+          []
+        ],
+        [
+          "blocked",
+          [
+            "work_skipped"
+          ]
+        ],
+        [
+          "blocked",
+          [
+            "work_skipped"
+          ]
+        ],
+        [
+          "blocked",
+          [
+            "work_skipped"
+          ]
+        ],
+        [
+          "blocked",
+          [
+            "work_skipped"
+          ]
+        ]
+      ]
+    },
+    {
+      "check": "U8_no_over_blocking",
+      "spelling": "optional_true",
+      "case": "optional_skip",
+      "series": [
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ],
+        [
+          "completed",
+          []
+        ]
+      ]
+    },
+    {
+      "check": "U9_refused_plan_preservation",
+      "spelling": "required_false",
+      "planned": 2,
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "U9_refused_plan_preservation",
+      "spelling": "optional_true",
+      "planned": 2,
+      "task_status": "failed",
+      "step_statuses": [],
+      "step_count": 0,
+      "step_resources": [],
+      "step_results": [],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "U10_all_optional_success",
+      "spelling": "required_false",
+      "planned": 2,
+      "goal_view": {
+        "returned": "completed",
+        "next_action": "none",
+        "reason": null,
+        "durable_goal_status": "completed",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "completed"
+        ]
+      },
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded",
+        "succeeded"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true,
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": []
+    },
+    {
+      "check": "U10_all_optional_success",
+      "spelling": "optional_true",
+      "planned": 2,
+      "goal_view": {
+        "returned": "active",
+        "next_action": "continue",
+        "reason": "initial_plan",
+        "durable_goal_status": "active",
+        "goal_blockers": [],
+        "task_count": 2,
+        "task_statuses": [
+          "failed",
+          "failed"
+        ]
+      },
+      "task_status": "failed",
+      "step_statuses": [],
+      "step_count": 0,
+      "step_resources": [],
+      "step_results": [],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "U11_refusal_terminality",
+      "spelling": "required_false",
+      "task_counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U11_refusal_terminality",
+      "spelling": "optional_true",
+      "task_counts": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "goal_statuses": [
+        "active",
+        "active",
+        "active",
+        "active",
+        "active"
+      ],
+      "blockers": [
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "check": "U12_progress_snapshot",
+      "outcome": "failure",
+      "snapshot": {
+        "goal_id": "goal_c5ad654b73aa",
+        "progress": 0.0,
+        "status": "active",
+        "blockers": [],
+        "next_action": "replan",
+        "evidence": {
+          "goal_version": 1,
+          "tasks": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "awaiting_approval": 0,
+          "waiting_for_lock": 0,
+          "plan_versions": 1,
+          "world_changes": [],
+          "latest_plan_version": 1,
+          "latest_plan_tasks": 1,
+          "succeeded_steps": 0,
+          "skipped_steps_total": 0,
+          "latest_succeeded_steps": 0,
+          "latest_skipped_steps": 0,
+          "latest_required_steps": 1,
+          "latest_unachieved_steps": [
+            0
+          ],
+          "latest_handled_steps": 0,
+          "latest_skipped_only_steps": 0,
+          "latest_plan_failed": 1,
+          "latest_plan_attempted_failures": 1,
+          "reason": "task_failed"
+        }
+      },
+      "goal_row_status": "active",
+      "task_row_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U12_progress_snapshot",
+      "outcome": "skip",
+      "snapshot": {
+        "goal_id": "goal_1f130f7460f5",
+        "progress": 0.0,
+        "status": "blocked",
+        "blockers": [
+          {
+            "type": "work_skipped",
+            "plan_version": 1,
+            "steps": [
+              {
+                "step_index": 0,
+                "capability": "filesystem.read",
+                "action": "read",
+                "reason": "prior failure (execution): not a file"
+              }
+            ],
+            "detail": "1 required step(s) of plan v1 were skipped (memory guidance) and never succeeded; the goal's work was not performed"
+          }
+        ],
+        "next_action": "skipped_work",
+        "evidence": {
+          "goal_version": 1,
+          "tasks": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 1,
+          "pending": 0,
+          "awaiting_approval": 0,
+          "waiting_for_lock": 0,
+          "plan_versions": 1,
+          "world_changes": [],
+          "latest_plan_version": 1,
+          "latest_plan_tasks": 1,
+          "succeeded_steps": 0,
+          "skipped_steps_total": 1,
+          "latest_succeeded_steps": 0,
+          "latest_skipped_steps": 1,
+          "latest_required_steps": 1,
+          "latest_unachieved_steps": [
+            0
+          ],
+          "latest_handled_steps": 1,
+          "latest_skipped_only_steps": 1,
+          "latest_plan_failed": 1,
+          "latest_plan_attempted_failures": 0,
+          "reason": "work_skipped",
+          "skipped_steps": [
+            {
+              "step_index": 0,
+              "capability": "filesystem.read",
+              "action": "read",
+              "reason": "prior failure (execution): not a file"
+            }
+          ]
+        }
+      },
+      "goal_row_status": "active",
+      "task_row_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U12_progress_snapshot",
+      "outcome": "denial",
+      "snapshot": {
+        "goal_id": "goal_ed6f9342dfac",
+        "progress": 0.0,
+        "status": "active",
+        "blockers": [],
+        "next_action": "replan",
+        "evidence": {
+          "goal_version": 1,
+          "tasks": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "awaiting_approval": 0,
+          "waiting_for_lock": 0,
+          "plan_versions": 1,
+          "world_changes": [],
+          "latest_plan_version": 1,
+          "latest_plan_tasks": 1,
+          "succeeded_steps": 0,
+          "skipped_steps_total": 0,
+          "latest_succeeded_steps": 0,
+          "latest_skipped_steps": 0,
+          "latest_required_steps": 1,
+          "latest_unachieved_steps": [
+            0
+          ],
+          "latest_handled_steps": 0,
+          "latest_skipped_only_steps": 0,
+          "latest_plan_failed": 1,
+          "latest_plan_attempted_failures": 1,
+          "reason": "task_failed"
+        }
+      },
+      "goal_row_status": "active",
+      "task_row_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U12_progress_snapshot",
+      "outcome": "unverifiable",
+      "snapshot": {
+        "goal_id": "goal_8158e7ea90a6",
+        "progress": 0.0,
+        "status": "active",
+        "blockers": [],
+        "next_action": "replan",
+        "evidence": {
+          "goal_version": 1,
+          "tasks": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "awaiting_approval": 0,
+          "waiting_for_lock": 0,
+          "plan_versions": 1,
+          "world_changes": [],
+          "latest_plan_version": 1,
+          "latest_plan_tasks": 1,
+          "succeeded_steps": 0,
+          "skipped_steps_total": 0,
+          "latest_succeeded_steps": 0,
+          "latest_skipped_steps": 0,
+          "latest_required_steps": 1,
+          "latest_unachieved_steps": [
+            0
+          ],
+          "latest_handled_steps": 0,
+          "latest_skipped_only_steps": 0,
+          "latest_plan_failed": 1,
+          "latest_plan_attempted_failures": 1,
+          "reason": "task_failed"
+        }
+      },
+      "goal_row_status": "active",
+      "task_row_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "check": "U12_progress_snapshot",
+      "outcome": "scope_denial",
+      "snapshot": {
+        "goal_id": "goal_63b00f3a2a26",
+        "progress": 0.0,
+        "status": "active",
+        "blockers": [],
+        "next_action": "replan",
+        "evidence": {
+          "goal_version": 1,
+          "tasks": 1,
+          "completed": 0,
+          "failed": 1,
+          "skipped": 0,
+          "pending": 0,
+          "awaiting_approval": 0,
+          "waiting_for_lock": 0,
+          "plan_versions": 1,
+          "world_changes": [],
+          "latest_plan_version": 1,
+          "latest_plan_tasks": 1,
+          "succeeded_steps": 0,
+          "skipped_steps_total": 0,
+          "latest_succeeded_steps": 0,
+          "latest_skipped_steps": 0,
+          "latest_required_steps": 1,
+          "latest_unachieved_steps": [
+            0
+          ],
+          "latest_handled_steps": 0,
+          "latest_skipped_only_steps": 0,
+          "latest_plan_failed": 1,
+          "latest_plan_attempted_failures": 1,
+          "reason": "task_failed"
+        }
+      },
+      "goal_row_status": "active",
+      "task_row_statuses": [
+        "failed"
+      ]
+    },
+    {
+      "check": "V1_verified_required_success",
+      "task_status": "completed",
+      "step_statuses": [
+        "succeeded"
+      ],
+      "step_count": 1,
+      "step_resources": [
+        "agent21-present.txt"
+      ],
+      "step_results": [
+        true
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.started",
+        "strategy.selected",
+        "task.completed",
+        "task.created",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "completed",
+      "goal_blockers": [],
+      "goal_view": {
+        "returned": "completed",
+        "next_action": "none",
+        "reason": null,
+        "durable_goal_status": "completed",
+        "goal_blockers": [],
+        "task_count": 1,
+        "task_statuses": [
+          "completed"
+        ],
+        "invocation": 1,
+        "first_task_steps": [
+          "succeeded"
+        ],
+        "first_task_outcomes": [
+          "succeeded"
+        ]
+      }
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "denial",
+      "planned": 1,
+      "persisted": 1,
+      "resources": [
+        "agent21-present.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "failure",
+      "planned": 1,
+      "persisted": 1,
+      "resources": [
+        "agent21-absent.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "optional_failure",
+      "planned": 2,
+      "persisted": 2,
+      "resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "optional_skip",
+      "planned": 2,
+      "persisted": 2,
+      "resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "skip",
+      "planned": 1,
+      "persisted": 1,
+      "resources": [
+        "agent21-absent.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "success",
+      "planned": 1,
+      "persisted": 1,
+      "resources": [
+        "agent21-present.txt"
+      ]
+    },
+    {
+      "check": "V2_step_preservation",
+      "outcome": "unverifiable",
+      "planned": 1,
+      "persisted": 1,
+      "resources": [
+        "agent21-present.txt"
+      ]
+    },
+    {
+      "check": "V3_legacy_default",
+      "required": true,
+      "optional": false
+    },
+    {
+      "check": "V4_cancellation",
+      "statuses": [
+        "cancelled",
+        "cancelled",
+        "cancelled"
+      ]
+    },
+    {
+      "check": "V5_success_idempotence",
+      "task_counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "statuses": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "check": "V6_all_optional_refusal",
+      "spelling": "required_false",
+      "task_status": "failed",
+      "step_statuses": [
+        "succeeded",
+        "failed"
+      ],
+      "step_count": 2,
+      "step_resources": [
+        "agent21-present.txt",
+        "agent21-absent.txt"
+      ],
+      "step_results": [
+        true,
+        false
+      ],
+      "event_kinds": [
+        "belief.derived",
+        "capability.discovered",
+        "capability.executed",
+        "checkpoint.persisted",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "observation.recorded",
+        "permission.checked",
+        "plan.produced",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "step.retrying",
+        "step.started",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning",
+        "task.resumed",
+        "verification.passed"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    },
+    {
+      "check": "V6_all_optional_refusal",
+      "spelling": "optional_true",
+      "task_status": "failed",
+      "step_statuses": [],
+      "step_count": 0,
+      "step_resources": [],
+      "step_results": [],
+      "event_kinds": [
+        "belief.derived",
+        "error",
+        "memory.episode.recorded",
+        "memory.retrieval.completed",
+        "planning.context.created",
+        "planning.memory.influence",
+        "reflection.created",
+        "strategy.selected",
+        "task.created",
+        "task.failed",
+        "task.planning"
+      ],
+      "goal_status": "active",
+      "goal_blockers": []
+    }
+  ]
+}

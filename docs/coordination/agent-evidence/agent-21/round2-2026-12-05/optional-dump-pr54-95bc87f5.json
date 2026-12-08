@@ -1,0 +1,175 @@
+{
+ "tree": "/tmp/agent21-pr54",
+ "arion": "/tmp/agent21-pr54/arion/__init__.py",
+ "optional_failure/run_goal": {
+  "task_status": "completed",
+  "step_statuses": [
+   "succeeded",
+   "failed"
+  ],
+  "step_attempts": [
+   1,
+   2
+  ],
+  "step_required": [
+   true,
+   false
+  ],
+  "step_errors": [
+   false,
+   true
+  ],
+  "goal_status": "completed",
+  "goal_blockers": [],
+  "episode_outcomes": [
+   "completed"
+  ],
+  "episode_verification": [
+   {
+    "passed": [
+     0
+    ],
+    "failed": [
+     1
+    ],
+    "skipped": [],
+    "skipped_required": [],
+    "non_terminal": [],
+    "policies": {
+     "0": "schema_keys",
+     "1": "schema_keys"
+    },
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "failed"
+    },
+    "unverifiable": []
+   }
+  ],
+  "prefer_guidance": [
+   [
+    "filesystem.read",
+    "read",
+    "agent21-present.txt"
+   ]
+  ],
+  "achievability_beliefs": [
+   "filesystem.read/read on 'agent21-present.txt' is achievable"
+  ],
+  "event_kinds": [
+   "belief.derived",
+   "capability.discovered",
+   "capability.executed",
+   "checkpoint.persisted",
+   "error",
+   "memory.episode.recorded",
+   "memory.retrieval.completed",
+   "observation.recorded",
+   "permission.checked",
+   "plan.produced",
+   "planning.context.created",
+   "planning.memory.influence",
+   "reflection.created",
+   "step.retrying",
+   "step.started",
+   "strategy.selected",
+   "task.completed",
+   "task.created",
+   "task.planning",
+   "task.resumed",
+   "verification.passed"
+  ],
+  "positive_episodes": [
+   "completed"
+  ],
+  "episode_task_ids": [
+   "task_c23221f94c63"
+  ],
+  "task_id": "task_c23221f94c63"
+ },
+ "optional_skip/run_goal": {
+  "task_status": "completed",
+  "step_statuses": [
+   "succeeded",
+   "skipped"
+  ],
+  "step_attempts": [
+   1,
+   0
+  ],
+  "step_required": [
+   true,
+   false
+  ],
+  "step_errors": [
+   false,
+   false
+  ],
+  "goal_status": "completed",
+  "goal_blockers": [],
+  "episode_outcomes": [
+   "completed"
+  ],
+  "episode_verification": [
+   {
+    "passed": [
+     0
+    ],
+    "failed": [],
+    "skipped": [
+     1
+    ],
+    "skipped_required": [],
+    "non_terminal": [],
+    "policies": {
+     "0": "schema_keys",
+     "1": "schema_keys"
+    },
+    "step_outcomes": {
+     "0": "succeeded",
+     "1": "skipped"
+    },
+    "unverifiable": []
+   }
+  ],
+  "prefer_guidance": [
+   [
+    "filesystem.read",
+    "read",
+    "agent21-present.txt"
+   ]
+  ],
+  "achievability_beliefs": [
+   "filesystem.read/read on 'agent21-present.txt' is achievable"
+  ],
+  "event_kinds": [
+   "belief.derived",
+   "capability.discovered",
+   "capability.executed",
+   "checkpoint.persisted",
+   "memory.episode.recorded",
+   "memory.retrieval.completed",
+   "observation.recorded",
+   "permission.checked",
+   "plan.produced",
+   "planning.context.created",
+   "planning.memory.influence",
+   "reflection.created",
+   "step.skipped",
+   "step.started",
+   "strategy.selected",
+   "task.completed",
+   "task.created",
+   "task.planning",
+   "task.resumed",
+   "verification.passed"
+  ],
+  "positive_episodes": [
+   "completed"
+  ],
+  "episode_task_ids": [
+   "task_1b90e245ea33"
+  ],
+  "task_id": "task_1b90e245ea33"
+ }
+}

@@ -1,0 +1,6 @@
+xx.x.                                                                    [100%]
+=========================== short test summary info ============================
+XFAIL tests/test_round21_outcome_truth.py::test_c11_legacy_poisoned_episode_yields_no_positive_guidance - R21-C11-legacy-poisoned-episode
+XFAIL tests/test_round21_outcome_truth.py::test_c11_poisoned_belief_is_not_active_and_cannot_verify_a_strategy - R21-C11-poisoned-belief
+XFAIL tests/test_round21_outcome_truth.py::test_c12_later_success_corrects_the_earlier_avoid - R21-C12-stale-avoid-not-corrected
+2 passed, 3 xfailed in 0.63s

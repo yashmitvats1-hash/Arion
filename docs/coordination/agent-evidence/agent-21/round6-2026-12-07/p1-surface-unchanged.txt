@@ -1,0 +1,25 @@
+Agent 21 round-6 addendum - is the P1 outcome/terminal-state surface touched by Agent 6's round-6 increments?
+Measured by extraction diff against the frozen baseline and by md5 of the extracted method bodies.
+
+=== files the round-6 truth table reads (byte-comparison against the pin) ===
+file                                     at 877ead85    at eebcb07    
+arion/state/models.py                    UNCHANGED      UNCHANGED     
+arion/state/outcomes.py                  UNCHANGED      UNCHANGED     
+arion/cognition/progress.py              UNCHANGED      UNCHANGED     
+arion/memory/guidance.py                 UNCHANGED      UNCHANGED     
+arion/memory/lifecycle.py                UNCHANGED      UNCHANGED     
+arion/orchestration/engine.py            CHANGED        CHANGED       
+arion/capabilities/registry.py           CHANGED        UNCHANGED     
+
+=== md5 of the two engine methods that decide the outcome and the goal block ===
+agent21-pin      _task_completion=26546582c1  _block_on_skipped_work=344d7cfb27
+agent21-retry    _task_completion=26546582c1  _block_on_skipped_work=344d7cfb27
+agent21-a6r6     _task_completion=26546582c1  _block_on_skipped_work=344d7cfb27
+agent21-a6p0     _task_completion=26546582c1  _block_on_skipped_work=344d7cfb27
+
+=== reading ===
+Neither 877ead85 (Agent 6's P0 HTTP/redaction increment on a TRUE descendant) nor eebcb07 (the P0 replay
+increment, NOT a descendant) modifies any file the round-6 truth table reads, and the bodies of both
+_task_completion and _block_on_skipped_work are byte-identical to the frozen baseline. The identical
+48F/84P split therefore follows from the code, not from a lucky run: all 48 P1 cells, including the P0
+N6 false completion, survive both increments.

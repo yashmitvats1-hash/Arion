@@ -1,0 +1,67 @@
+.........................FFF.........FFFFFF.....................         [100%]
+=================================== FAILURES ===================================
+E   AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: failure: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: denial: required work was never performed (steps=['failed'] attempts=[0]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+    assert (False or {'active'} <= {'blocked', '...ed', 'failed'}
+      
+      Extra items in the left set:
+      'active')
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:348: AssertionError: unverifiable: required work was never performed (steps=['failed'] attempts=[2]) yet run_goal returned ['active', 'active', 'active', 'active']
+E   AssertionError: ('optional_failure', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: ('optional_failure', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: ('optional_failure', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_failure', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, True], ...})
+E   AssertionError: ('optional_skip', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_skip', 'run_task', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+E   AssertionError: ('optional_skip', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_skip', 'run_tasks', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+E   AssertionError: ('optional_skip', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+    assert 'failed' == 'completed'
+      
+      - completed
+      + failed
+/tmp/agent21-probe/test_agent21_30_terminal_state_proposal.py:489: AssertionError: ('optional_skip', 'run_goal', {'goal_description': 'read agent21-present.txt and agent21-absent.txt', 'step_required': [True, False], 'step_resources': ['agent21-present.txt', 'agent21-absent.txt'], 'step_errors': [False, False], ...})
+=========================== short test summary info ============================
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[failure]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[denial]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_repeated_run_goal_is_durable_and_does_not_manufacture_tasks[unverifiable]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_task]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_tasks]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_failure-run_goal]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_task]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_tasks]
+FAILED agent21-probe/test_agent21_30_terminal_state_proposal.py::test_optional_unsuccess_does_not_erase_verified_required_success[optional_skip-run_goal]
+9 failed, 55 passed in 9.63s

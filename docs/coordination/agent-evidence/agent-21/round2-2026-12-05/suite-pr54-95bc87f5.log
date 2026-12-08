@@ -1,0 +1,152 @@
+....s................................................................... [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.s...................................................................... [ 10%]
+........................................................................ [ 13%]
+........................................................................ [ 16%]
+...................................................................F.... [ 18%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+.....................................................................s.. [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+................................                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_read_write_interaction_same_resource ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-21/test_read_write_interaction_sa0')
+
+    def test_read_write_interaction_same_resource(tmp_path):
+        """A mutating step on a resource and a read of the SAME resource: the
+        mutation takes the lock; the read has no lock (read-only) but both
+        execute their own authorization. This is coordination - the read may
+        observe pre/post state; correctness is the mutation's (lock-held)."""
+        sb = _sandbox(tmp_path)
+        write_cap = SlowWriteCapability(sb, sleep=0.1)
+        read_cap = SlowReadCapability(sleep=0.1)
+        planner = TwoStepPlanner([
+            ("write a", "filesystem.write", "write", "filesystem:write",
+             {"path": "a.txt", "content": "x", "overwrite": True},
+             VerificationPolicy("write_verified")),
+            ("read a", "filesystem.read", "read", "filesystem:read", {"path": "a.txt"},
+             VerificationPolicy("schema_keys", {"keys": ["content"]})),
+        ])
+        engine, gm, storage, _ = _engine(tmp_path / "g.db", sb, planner,
+                                         read_cap=read_cap, write_cap=write_cap,
+                                         max_concurrency=2, approve_required=False)
+        gid = engine.submit_goal("write then read a").id
+        # approval not required (concurrency-only test)
+>       final = engine.run_goal(gid)
+                ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_concurrency_model.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+arion/orchestration/engine.py:2158: in run_goal
+    return self._run_goal_owned(
+arion/orchestration/engine.py:2383: in _run_goal_owned
+    task = self._run_task_owned(
+arion/orchestration/engine.py:3596: in _run_task_owned
+    self.scheduler.run_until_done()
+arion/orchestration/scheduler.py:210: in run_until_done
+    raise exc
+arion/orchestration/scheduler.py:249: in _worker_loop
+    item.fn()
+arion/orchestration/engine.py:4175: in <lambda>
+    self._run_step_worker(
+arion/orchestration/engine.py:4984: in _run_step_worker
+    self._execute_step(
+arion/orchestration/engine.py:5167: in _execute_step
+    self._execute_with_retries(
+arion/orchestration/engine.py:5617: in _execute_with_retries
+    raise persistence_error
+arion/orchestration/engine.py:5604: in _execute_with_retries
+    self.storage.save_task(task)
+arion/state/store.py:24: in wrapper
+    return method(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <arion.state.store.SQLiteStorage object at 0x7f96665799d0>
+task = Task(id='task_692749e8133b', goal_id='goal_d75e3567ca6c', description='write then read a', status=<TaskStatus.RUNNING:...=None, created_at='2026-12-05T07:18:31.483404+00:00', updated_at='2026-12-05T07:18:31.631713+00:00', completed_at=None)
+
+    @_threadsafe
+    def save_task(self, task: Task) -> None:
+        """Create or revision-CAS one full task snapshot.
+    
+        ``Task.revision`` is the expected durable revision.  A successful
+        existing-row write increments it exactly once.  Stale writers and
+        attempts to move a terminal task back to a non-terminal status fail
+        closed instead of replacing newer state (ADR-040).
+        """
+        if isinstance(task.revision, bool) or not isinstance(task.revision, int):
+            raise TaskStateError("task revision must be a non-negative integer")
+        if task.revision < 0:
+            raise TaskStateError("task revision must be non-negative")
+        expected = task.revision
+        previous_updated_at = task.updated_at
+        try:
+            self._conn.execute("BEGIN IMMEDIATE")
+            row = self._conn.execute(
+                "SELECT status, revision FROM tasks WHERE id=?", (task.id,)
+            ).fetchone()
+            now = utcnow()
+            if row is None:
+                # New domain objects start at revision zero.  A non-zero
+                # revision for an absent id is not proof of prior ownership.
+                if expected != 0:
+                    raise TaskStateError(
+                        f"task {task.id} is missing at expected revision "
+                        f"{expected} (fail closed)"
+                    )
+                task.revision = 1
+                task.updated_at = now
+                self._conn.execute(
+                    "INSERT INTO tasks (id, goal_id, description, status, "
+                    "snapshot, revision, updated_at) VALUES (?,?,?,?,?,?,?)",
+                    (task.id, task.goal_id, task.description,
+                     task.status.value, json.dumps(task.to_dict()),
+                     task.revision, task.updated_at),
+                )
+                self._conn.commit()
+                return
+    
+            durable_status = TaskStatus(row[0])
+            durable_revision = int(row[1])
+            if durable_revision != expected:
+>               raise TaskStateError(
+                    f"stale task revision for {task.id}: expected {expected}, "
+                    f"durable {durable_revision} (fail closed)"
+                )
+E               arion.state.models.TaskStateError: stale task revision for task_692749e8133b: expected 2, durable 3 (fail closed)
+
+arion/state/store.py:836: TaskStateError
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+SKIPPED [1] tests/test_issue18_audit_regressions.py:74: got empty parameter set for (probe, finding, invariant)
+1 failed, 2692 passed, 3 skipped in 224.82s (0:03:44)
