@@ -1,0 +1,18 @@
+=== Agent 4 — Issue #79: remediation-SHA memory revalidation evidence ===
+Remediation working SHA: 81c013cc6d18ae88edec17097fba107dc55cf2d2 (arena/59278080-arion, PR #62)
+Ancestry: 5c505a4 (frozen) IS ancestor of 81c013c (verified merge-base --is-ancestor)
+arion subtree: c8a503ce6be44bc1a4603026fb60a22c73d4a4c0 (frozen was ad5e617d)
+Changes since frozen: arion/capabilities/registry.py +25, arion/orchestration/engine.py +40/-9 (P0 retry patch only)
+Memory modules (arion/memory, arion/cognition) changed since frozen: NONE
+Date: 2026-12-07; per-tree venv; arion.__file__ asserted; local, NOT GitHub Actions
+
+--- Fresh-08 suite (19 tests) on remediation SHA ---
+14 failed, 5 passed in 2.02s
+  => 14 failed (F08-MEM-01..14), 5 passed (F08-CTRL-01..05) — UNCHANGED from frozen 5c505a4
+
+--- Agent 4 own gates on remediation SHA ---
+3 failed, 6 passed, 6 xfailed in 0.27s
+  => M01-M03 XPASS(fixed); M04/M05/M06/M07/P01/P02 xfail(OPEN) — UNCHANGED from frozen
+6 failed, 9 passed in 0.29s
+
+CONCLUSION: P0 retry patch does not touch memory; all P1 memory defects remain open on the remediation working SHA. Agent 6 must implement the P1 memory fixes (per Fresh-08 §5 / Agent 24 MEM-8a..d) after Agent 3 confirms the promotion contract.

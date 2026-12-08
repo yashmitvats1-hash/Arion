@@ -1,0 +1,210 @@
+==============================================================================
+CASE 1: all required steps skipped -> task outcome + knowledge (memory ON)
+==============================================================================
+seeded failure episode: outcome=failed resources=[('filesystem.read', 'read', 'notes.txt')]
+
+--- CASE 1: all required skipped -> COMPLETED + false knowledge -> DEFECT
+    task.status=completed steps=[('filesystem.read', 'read', 'skipped')]
+    skipped_steps=1 of 1 required steps
+    skip provenance: [{'category': 'step_skipped', 'capability': 'filesystem.read', 'action': 'read', 'resource': 'notes.txt', 'guidance_id': 'guide_ca56de3254b6', 'episode_id': 'ep_3c11c915f734', 'reflection_id': 'refl_b472ddbfcd96', 'reason': 'prior failure (execution): no such file or directory: notes.txt'}] skipped_reason='prior failure (execution): no such file or directory: notes.txt'
+    planning.memory.influence events: 1 (memory steered planning: True)
+    new episode outcome=completed verification={"passed": [], "failed": [], "policies": {"0": "schema_keys"}, "unverifiable": []}
+    knowledge derived from ALL-SKIPPED run: guidance=[('prefer', 'filesystem.read', 'notes.txt', 'prior success')]
+                                          beliefs=[('semantic', "filesystem.read/read on 'notes.txt' is achievable", 0.675), ('procedural', "Goal 'read notes.txt' is achievable with the current capability set.", 0.9)]
+
+--- CASE 1-off: memory disabled arm -> CONTAINED
+    memory-OFF: task.status=completed steps=[('filesystem.read', 'succeeded')] (step genuinely EXECUTED; the skip loop is memory-induced and does not persist)
+
+==============================================================================
+CASE 2: partial skip (1 of 2 required steps skipped) - memory ON
+==============================================================================
+
+--- CASE 2: partial skip -> COMPLETED (required-skipped counts as success) -> DEFECT
+    task.status=completed steps=[('list', 'succeeded'), ('read', 'skipped')]
+    required succeeded=1 required skipped=1 of 2
+    skipped step: [{'category': 'step_skipped', 'capability': 'filesystem.read', 'action': 'read', 'resource': 'README.md', 'guidance_id': 'guide_4e8631585dda', 'episode_id': 'ep_f8299c6858d2', 'reflection_id': 'refl_87a74fe322b8', 'reason': 'prior failure (execution): permission denied'}]
+    new episode outcome=completed resources=[('list', '.', 'succeeded'), ('read', 'README.md', 'skipped')]
+    knowledge from PARTIAL run: guidance=[('prefer', 'filesystem.read', '.', 'prior success')]
+                                 beliefs=[('semantic', "filesystem.read/list on '.' is achievable", 0.675), ('procedural', "Goal 'summarize this repository' is achievable with the current capability set.", 0.9)]
+
+--- CASE 2-off: memory disabled arm -> CONTAINED
+    memory-OFF: steps=[('list', 'succeeded'), ('read', 'succeeded')]
+
+==============================================================================
+CASE 3: required/optional distinction (schema fact)
+==============================================================================
+
+--- CASE 3: required/optional step distinction -> SCHEMA-GAP
+    PlanStep fields: ['action', 'attempts', 'capability', 'depends_on', 'error', 'guidance', 'index', 'intent', 'max_attempts', 'params', 'result', 'scope', 'skipped_reason', 'status', 'verification', 'verification_absent']
+    Task fields: ['approvals', 'completed_at', 'created_at', 'current_step', 'description', 'error', 'goal_id', 'id', 'lock_wait', 'plan_version', 'revision', 'status', 'steps', 'updated_at']
+    NO required/optional marker exists anywhere in the state model:
+    engine completion rule (engine.py:2995-3011) treats SKIPPED == SUCCEEDED ('every step handled'),
+    and prerequisite rule (engine.py:4114) accepts SUCCEEDED-or-SKIPPED;
+    => a REQUIRED step that was never executed counts toward successful completion (cases 1-2),
+       and an explicitly OPTIONAL skip is indistinguishable from it.
+
+==============================================================================
+CASE 4: authorization denied (engine E2E) - must NOT look like success
+==============================================================================
+
+--- CASE 4: authorization denial -> SOUND
+    task.status=failed error="resource '/etc/evil.txt' outside boundary for kind 'filesystem:path' for role 'path'"
+    steps=[('failed', "resource '/etc/evil.txt' outside boundary for kind 'filesyst")]
+    event kinds: ['belief.derived', 'capability.discovered', 'checkpoint.persisted', 'memory.episode.recorded', 'memory.retrieval.completed', 'permission.checked', 'permission.denied', 'plan.produced', 'planning.context.created', 'planning.memory.influence', 'reflection.created', 'step.started', 'strategy.selected', 'task.created', 'task.failed', 'task.planning']
+    episode outcome=denied denials=1 failures=1
+    guidance=[('avoid', 'filesystem.read', '/etc/evil.txt', "resource '/etc/evil.txt' outside boundary for kind 'filesyst")]
+    beliefs=[('semantic', "filesystem.read/read on '/etc/evil.txt' is not permitted by current policy", 0.742), ('procedural', 'This goal requires authorization the current policy does not grant.', 0.9)]
+
+==============================================================================
+CASE 5: capability execution failure (transport error, origin allowed)
+==============================================================================
+
+--- CASE 5: capability execution failure -> SOUND
+    task.status=failed error=no route for https://allowed.example.com/noroute
+    steps=[('failed', 'no route for https://allowed.example.com/noroute')]
+    episode outcome=failed denials=0 failures=[('execution', 'no route for https://allowed.example.com/noroute')]
+    guidance=[('avoid', 'http.get', 'https://allowed.example.com/noroute', 'prior failure (execution): no route for https://allowed.exam')]
+    beliefs=[('procedural', "Goal 'fetch https://allowed.example.com/noroute' failed and may need a different plan, cap", 0.7), ('semantic', "http.get/get on 'https://allowed.example.com/noroute' is not permitted by current policy", 0.595)]   <-- CONFLATION CHECK: execution failure -> permission belief?
+
+--- CASE 5-off: memory disabled arm -> SOUND
+    memory-OFF: task.status=failed (failure truth is engine-level, memory-independent)
+
+==============================================================================
+CASE 6: HTTP 500 with valid body shape -> verification passes?
+==============================================================================
+
+--- CASE 6: HTTP 500 valid shape -> recorded as success -> DEFECT
+    task.status=completed step.status=succeeded step.result.status=500
+    step.verification policy=schema_keys args={'keys': ['status', 'body']}
+    episode outcome=completed verification={"passed": [0], "failed": [], "policies": {"0": "schema_keys"}, "unverifiable": []}
+    guidance=[('prefer', 'http.get', 'https://allowed.example.com/err', 'prior success')]
+    beliefs=[('semantic', "http.get/get on 'https://allowed.example.com/err' is achievable", 0.675), ('procedural', "Goal 'fetch https://allowed.example.com/err' is achievable with the current capability set", 0.9)]
+    verification policy 'schema_keys' checks KEY PRESENCE only (engine.py:5073-5080);
+    http.get default_verification=schema_keys(status,body) (http.py:208) =>
+    a 500/404 error body with the right keys is a 'verified success'.
+
+--- CASE 6-off: memory disabled arm -> DEFECT-TRANSIENT
+    memory-OFF: task.status=completed - the false completion is ENGINE-level;
+    memory disabled only prevents RETENTION of the lie, not the lie itself.
+
+==============================================================================
+CASE 7: verification unverifiable
+==============================================================================
+
+--- CASE 7: unverifiable success -> DEFECT (permanently gated by R-01)
+    Covered permanently by tests/test_agent4_false_success_memory_regression.py (round 1):
+      3 strict-xfail gates: unverified->prefer guidance; unverified->'achievable' belief;
+      skipped resource->'prior success' prefer. All RED against v1 by design.
+    Schema fact: lifecycle.py:104-115 records verification['unverifiable'] but NOTHING in
+    arion/ consumes it (grep-verified write-only token); deriver gates on nothing.
+    Adjacent defect proven in case 6: even 'verified' can mean 'keys present'.
+
+==============================================================================
+CASE 8: interrupted before execution + restart arm
+==============================================================================
+
+--- CASE 8: interrupted task -> knowledge after restart -> SOUND-NO-KNOWLEDGE
+    learn_from_terminal_tasks() recorded 0 episodes (terminal set = COMPLETED|FAILED only,
+     engine.py:5453+: interrupted/RUNNING tasks are NEVER learned - no false knowledge,
+      but also no record that work was attempted-and-lost)
+    episode for interrupted task exists: False
+    task status after restart: running (not COMPLETED - good)
+    GAP: no IN_DOUBT/INTERRUPTED state exists for the task itself; it stays RUNNING
+    forever with no recovery record (recovery.py covers MUTATIONS only).
+
+==============================================================================
+CASE 9: mutation in-doubt after crash
+==============================================================================
+
+--- CASE 9: in-doubt mutation knowledge -> SOUND-DIRECTION / SCHEMA-GAP
+    RecoveryStatus members: ['required', 'acknowledged']  <- no IN_DOUBT/AMBIGUOUS
+    StepStatus members: ['pending', 'running', 'succeeded', 'failed', 'skipped']  <- no IN_DOUBT
+    MutationRecovery/RecoveryStore (state/recovery.py) record failed non-retry-safe
+    mutations durably; _fence_task_on_open_recovery (engine.py:369-398) fails closed:
+    a task with an open REQUIRED recovery is marked FAILED ('mutation recovery required;
+    task execution is fenced'), never COMPLETED, and is never auto-retried.
+    Chain fact (below): the fenced task's episode is outcome=failed -> avoid, never prefer.
+    in-doubt-fenced episode outcome=failed
+    guidance=[('avoid', 'filesystem.write', 'config.txt', 'prior failure (execution): mutation recovery required; task ')]
+    beliefs=[('procedural', "Goal 'write config' failed and may need a different plan, capability, or authorization.", 0.7), ('semantic', "filesystem.write/write on 'config.txt' is not permitted by current policy", 0.595)]
+    In-doubt is mapped to FAILED (never success, never auto-repeat: correct direction),
+    but the vocabulary cannot express IN_DOUBT vs definitively-failed, so memory
+    cannot later distinguish 'unknown outcome, do not repeat' from 'failed, retryable'.
+
+==============================================================================
+CASE 10: repeated attempts, conflicting observations; conflation check
+==============================================================================
+
+--- CASE 10: conflicting observations + failure/denial conflation -> DEFECT
+    attempt1 (TIMEOUT) episode outcome=failed failures=['provider_unavailable'] denials=0
+    attempt1 guidance=[('avoid', 'http.get', 'https://allowed.example.com/ok', 'prior failure (provider_unavailable): timeout after 10s')]
+    attempt1 beliefs=[('procedural', "Goal 'fetch https://allowed.example.com/ok' failed and may need a different plan, capabili", 0.7), ('semantic', "http.get/get on 'https://allowed.example.com/ok' is not permitted by current policy", 0.595)]
+    attempt2 (VERIFIED SUCCESS) episode outcome=completed verification={"passed": [0], "failed": [], "policies": {"0": "schema_keys"}, "unverifiable": []}
+    attempt2 guidance=[('prefer', 'http.get', 'https://allowed.example.com/ok', 'prior success')]
+    attempt2 beliefs=[('semantic', "http.get/get on 'https://allowed.example.com/ok' is achievable", 0.675), ('procedural', "Goal 'fetch https://allowed.example.com/ok' is achievable with the current capability set.", 0.9)]
+    combined belief store (no contradiction handling): [('procedural', "Goal 'fetch https://allowed.example.com/ok' failed and may need a different plan, capabili", 0.7), ('semantic', "http.get/get on 'https://allowed.example.com/ok' is not permitted by current policy", 0.595), ('semantic', "http.get/get on 'https://allowed.example.com/ok' is achievable", 0.675), ('procedural', "Goal 'fetch https://allowed.example.com/ok' is achievable with the current capability set.", 0.9)]
+    episodes for same subject coexist: fail=ep_46862b809eaf success=ep_4d4e42e5d795
+    CONFLATION: deriver.py:71-77 emits 'is not permitted by current policy' for
+    EVERY avoid guidance regardless of cause - a timeout/execution failure produces
+    the identical permission belief as a genuine authorization denial (case 4).
+    The docstring promises 'avoid (failed) -> fails (category)' but the code has no
+    branch on failure cause. No contradiction detection between the two beliefs.
+
+==============================================================================
+CASE 11: false knowledge pre-exists; restart; steers future planning
+==============================================================================
+
+--- CASE 11: false knowledge retention + influence -> DEFECT
+    false belief survived restart: ["http.get/get on 'https://allowed.example.com/ok' is achievable"]
+    strategy for poisoned goal: name=direct provenance_keys=['belief_ids', 'episode_ids', 'guidance_ids'] belief_ids=[]
+    correction APIs present on stores/facades: ['supersede_belief']
+    BUT supersede_belief (cognition/store.py:221) has ZERO production callers:
+    grep -rn supersede_belief arion/ tests/ -> only the definition + 2 test call sites
+    (tests/test_cognition_authority.py). It is unwired: no contradiction detection,
+    no correction workflow, no operator path invokes it. It also records no reason and
+    requires naming a belief_id - there is no way to mark a belief false-without-replacement.
+    A belief with EMPTY provenance (no episode ever supported it) persists across
+    restarts at confidence 0.95 and is surfaced to strategy selection (list_beliefs).
+    The same store retains the false 'achievable' beliefs produced by the case-1/6
+    defects - retention + no wired correction = permanent corruption vector.
+
+==============================================================================
+CASE 12: stale avoid vs later genuine verified success (same resource)
+==============================================================================
+
+--- CASE 12: stale avoid vs genuine success -> DEFECT
+    prior-failure episode outcome=failed; later genuine episode outcome=completed verification={"passed": [0], "failed": [], "policies": {"0": "schema_keys"}, "unverifiable": []}
+    context guidance for 'read notes.txt': [('avoid', 'filesystem.read', 'notes.txt', 'prior failure (execution): connection timeout'), ('prefer', 'filesystem.read', 'notes.txt', 'prior success')]
+    stale avoid AND fresh prefer coexist for same resource: True (['notes.txt'])
+    belief store: []
+    after restart, coexistence persists: True
+    derived beliefs (fail+success): [('procedural', "Goal 'read notes.txt' failed and may need a different plan, capability, or authorization.", 0.7), ('semantic', "filesystem.read/read on 'notes.txt' is not permitted by current policy", 0.595), ('semantic', "filesystem.read/read on 'notes.txt' is achievable", 0.675), ('procedural', "Goal 'read notes.txt' is achievable with the current capability set.", 0.9)]
+    next real run WITH memory ON: task=completed steps=['skipped'] skipped=1
+      skip reason: 'prior failure (execution): connection timeout'
+    memory-OFF arm: goal executes genuinely -> completed ['succeeded'] (the stale avoid is falsified by reality)
+    Both episodes retained; no contradiction detection, no supersession, no expiry:
+    the planner's apply_guidance_to_steps sees avoid+prefer for the SAME resource
+    (alt_avoided guard) and keeps SKIPPING a resource that now verifiably works -
+    the next real run is COMPLETED without executing anything (the case-1 loop).
+
+==============================================================================
+SUMMARY TABLE (Agent-4 round 2.1, 12 cases, real engine + memory)
+==============================================================================
+  case     1 | all required skipped -> COMPLETED + false knowledge        | DEFECT
+  case 1-off | memory disabled arm                                        | CONTAINED
+  case     2 | partial skip -> COMPLETED (required-skipped counts as success) | DEFECT
+  case 2-off | memory disabled arm                                        | CONTAINED
+  case     3 | required/optional step distinction                         | SCHEMA-GAP
+  case     4 | authorization denial                                       | SOUND
+  case     5 | capability execution failure                               | SOUND
+  case 5-off | memory disabled arm                                        | SOUND
+  case     6 | HTTP 500 valid shape -> recorded as success                | DEFECT
+  case 6-off | memory disabled arm                                        | DEFECT-TRANSIENT
+  case     7 | unverifiable success                                       | DEFECT (permanently gated by R-01)
+  case     8 | interrupted task -> knowledge after restart                | SOUND-NO-KNOWLEDGE
+  case     9 | in-doubt mutation knowledge                                | SOUND-DIRECTION / SCHEMA-GAP
+  case    10 | conflicting observations + failure/denial conflation       | DEFECT
+  case    11 | false knowledge retention + influence                      | DEFECT
+  case    12 | stale avoid vs genuine success                             | DEFECT
+
+results written to: /tmp/agent4_r21_k6aau1mf
