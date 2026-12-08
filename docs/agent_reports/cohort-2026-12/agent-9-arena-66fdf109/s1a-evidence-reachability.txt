@@ -1,0 +1,73 @@
+source_sha_probe_start=77dad38ed05e4992a471f86c205a626e96ab81a0
+
+---
+capability: filesystem.read
+action: read
+cli_planner: YES (default planner)
+model_planner: ACCEPTED (1 step: filesystem.read/read, scope=filesystem:read, verification=schema_keys)
+engine_status: goal=completed task=completed
+oracle: {}
+
+---
+capability: filesystem.read
+action: list
+cli_planner: YES (default planner)
+model_planner: ACCEPTED (1 step: filesystem.read/list, scope=filesystem:read, verification=non_empty)
+engine_status: goal=completed task=completed
+oracle: {}
+
+---
+capability: filesystem.search
+action: search
+cli_planner: NO (planner never emits)
+model_planner: ACCEPTED (1 step: filesystem.search/search, scope=filesystem:read, verification=non_empty)
+engine_status: goal=completed task=completed
+oracle: {"matching_files_on_disk": ["notes.txt", "sub/nested.txt"]}
+
+---
+capability: filesystem.write
+action: write
+cli_planner: NO (planner never emits + scope denied)
+model_planner: ACCEPTED (1 step: filesystem.write/write, scope=filesystem:write, verification=write_verified)
+engine_status: goal=completed task=completed
+oracle: {"content_len": 5, "path_exists": true, "size": 5}
+
+---
+capability: filesystem.append
+action: append
+cli_planner: NO (planner never emits + scope denied)
+model_planner: ACCEPTED (1 step: filesystem.append/append, scope=filesystem:write, verification=append_verified)
+engine_status: goal=completed task=completed
+oracle: {"content_len": 26, "path_exists": true, "size": 26}
+
+---
+capability: git.log
+action: log
+cli_planner: YES (default planner)
+model_planner: ACCEPTED (1 step: git.log/log, scope=git:read, verification=non_empty)
+engine_status: goal=completed task=completed
+oracle: {"is_git_repo": true}
+
+---
+capability: git.log
+action: branches
+cli_planner: YES (default planner)
+model_planner: ACCEPTED (1 step: git.log/branches, scope=git:read, verification=non_empty)
+engine_status: goal=completed task=completed
+oracle: {"is_git_repo": true}
+
+---
+capability: http.get
+action: get
+cli_planner: NO (denied: no url boundary)
+model_planner: ACCEPTED (1 step: http.get/get, scope=http:get, verification=schema_keys)
+engine_status: goal=active task=failed error=http get failed: <urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>
+oracle: {}
+
+=== approval gate probe (write, risk_approve=high, PendingApprovalHandler) ===
+goal_status: blocked
+task_status: awaiting_approval
+file_created_before_approval: False
+goal_status_after_approval: completed
+file_created_after_approval: True
+file_content: x
