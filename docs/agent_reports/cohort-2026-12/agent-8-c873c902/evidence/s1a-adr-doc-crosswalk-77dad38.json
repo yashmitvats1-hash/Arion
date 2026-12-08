@@ -1,0 +1,2229 @@
+{
+  "schema": "arion.agent8.s1a.evidence.v1",
+  "generated_on": "2026-12-08",
+  "evidence_type": "SOURCE + LOCAL deterministic static/CLI verification (not CI)",
+  "pins": {
+    "main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "candidate_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "candidate_tree": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+    "coordination_sha": "f32afa2071c35321d62768f81c99d7ce01073d94"
+  },
+  "summary_counts": {
+    "adr_files_on_main": 63,
+    "adr_classification_breakdown": {
+      "PARTIALLY-IMPLEMENTED": 19,
+      "ACTIVE-VERIFIED": 36,
+      "SUPERSEDED-OR-AMENDED": 5,
+      "CONTRADICTED-BY-CODE": 2,
+      "PROPOSED-UNIMPLEMENTED": 1
+    },
+    "candidate_and_reserved_adr_entries": 6,
+    "shipped_markdown_files_scanned": 82,
+    "valid_cli_command_paths": 78,
+    "broken_or_non_file_references": 12,
+    "commit_tokens_checked": 45,
+    "unresolved_commit_tokens": {
+      "6d8e477": {
+        "status": "UNRESOLVED_OBJECT",
+        "first_seen": "docs/adr/060-m7-verified-outcome-execution.md"
+      },
+      "7f3fd7f": {
+        "status": "UNRESOLVED_OBJECT",
+        "first_seen": "docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md"
+      },
+      "9909988c45c4603d7543e4eaa3aa427d5e837ef1": {
+        "status": "NON_ANCESTOR_COMMIT",
+        "first_seen": "docs/agent_reports/ARENA_ISSUE_18_AUDIT.md"
+      }
+    }
+  },
+  "validator_self_controls": {
+    "positive_valid_path_control": {
+      "input": "arion/orchestration/engine.py",
+      "in_main_tree": true,
+      "expected": true
+    },
+    "negative_missing_path_control": {
+      "input": "arion/capabilities/move.py",
+      "in_main_tree": false,
+      "expected": false
+    },
+    "positive_valid_cli_control": {
+      "input": [
+        "goals",
+        "rollback"
+      ],
+      "in_cli_parser": true,
+      "expected": true
+    },
+    "negative_invalid_cli_control_1": {
+      "input": [
+        "goal",
+        "rollback"
+      ],
+      "in_cli_parser": false,
+      "expected": false
+    },
+    "negative_invalid_cli_control_2": {
+      "input": [
+        "approvals",
+        "resolve"
+      ],
+      "in_cli_parser": false,
+      "expected": false
+    },
+    "positive_candidate_only_adr_control": {
+      "input": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "in_main_tree": false,
+      "in_candidate_tree": true,
+      "expected_main": false,
+      "expected_candidate": true
+    },
+    "negative_undrafted_adr070_control": {
+      "input": "docs/adr/ADR-070",
+      "in_main_tree": false,
+      "in_candidate_tree": false,
+      "expected_main": false,
+      "expected_candidate": false
+    }
+  },
+  "adr_matrix_main_77dad38": [
+    {
+      "adr_number": "ADR-001",
+      "num": 1,
+      "path": "docs/adr/ADR-001-architectural-boundaries.md",
+      "filename_standard": true,
+      "title": "ADR-001 \u2014 Architectural boundaries",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 42,
+      "packages": [
+        "arion/intelligence",
+        "arion/capabilities",
+        "arion/state",
+        "arion/orchestration",
+        "arion/interfaces",
+        "arion/memory",
+        "arion/cognition",
+        "arion/observability",
+        "arion/notifications",
+        "arion/runtime"
+      ],
+      "adr_cross_references": [
+        "ADR-004",
+        "ADR-005",
+        "ADR-006",
+        "ADR-007"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.bootstrap.build_engine",
+        "arion.orchestration.engine.ArionEngine",
+        "arion.state.store.Storage",
+        "arion.capabilities.registry.Capability"
+      ],
+      "verified_tests": [
+        "tests/test_state_machine.py",
+        "tests/test_bootstrap_registry_invariant.py"
+      ],
+      "evidence_note": "5-layer core exists, but actual tree has 10 packages (adding memory, cognition, observability, notifications, runtime) and bidirectional import cycles (state <-> notifications, state <-> observability) masked by 53 inline imports in store.py (Agent 2 S1-A)."
+    },
+    {
+      "adr_number": "ADR-002",
+      "num": 2,
+      "path": "docs/adr/ADR-002-python-runtime.md",
+      "filename_standard": true,
+      "title": "ADR-002 \u2014 Python runtime",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 32,
+      "packages": [
+        "pyproject.toml",
+        "arion"
+      ],
+      "adr_cross_references": [
+        "ADR-003",
+        "ADR-008"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "pyproject.toml:requires-python>=3.11",
+        "arion.bootstrap.build_engine"
+      ],
+      "verified_tests": [
+        "tests/test_cli.py",
+        "tests/test_persistence.py"
+      ],
+      "evidence_note": "Python >=3.11 stdlib-only runtime (dependencies = []) verified in pyproject.toml and AST import scan."
+    },
+    {
+      "adr_number": "ADR-003",
+      "num": 3,
+      "path": "docs/adr/ADR-003-sqlite-persistence-abstraction.md",
+      "filename_standard": true,
+      "title": "ADR-003 \u2014 SQLite persistence abstraction",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 34,
+      "packages": [
+        "arion/state",
+        "arion/cognition",
+        "arion/memory"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-007"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.state.store.Storage",
+        "arion.state.store.SQLiteStorage",
+        "arion.cognition.store.SQLiteCognitiveStore",
+        "arion.memory.store.SQLiteMemoryStore"
+      ],
+      "verified_tests": [
+        "tests/test_persistence.py",
+        "tests/test_persistence_crash_consistency.py"
+      ],
+      "evidence_note": "SQLite WAL persistence works, but 'nothing outside state/store.py knows SQL exists' is drifted: SQLiteCognitiveStore and SQLiteMemoryStore open 2 additional independent SQLite connections to the same DB file across 28 total tables."
+    },
+    {
+      "adr_number": "ADR-004",
+      "num": 4,
+      "path": "docs/adr/ADR-004-explicit-orchestration-state-machine.md",
+      "filename_standard": true,
+      "title": "ADR-004 \u2014 Explicit orchestration state machine",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 42,
+      "packages": [
+        "arion/orchestration",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-003",
+        "ADR-007"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine.run_task",
+        "arion.state.models.TaskStatus",
+        "arion.state.models.StepStatus"
+      ],
+      "verified_tests": [
+        "tests/test_state_machine.py",
+        "tests/test_verification_authority.py"
+      ],
+      "evidence_note": "Explicit state machine implemented (extended with AWAITING_APPROVAL), LLM never drives transitions; however verification is shape-only so unsupported/unachieved goals reach COMPLETED (F01/F02/F03, Agent 3/9 J3/J4)."
+    },
+    {
+      "adr_number": "ADR-005",
+      "num": 5,
+      "path": "docs/adr/ADR-005-modelrouter-provider-abstraction.md",
+      "filename_standard": true,
+      "title": "ADR-005 \u2014 ModelRouter / provider abstraction",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 31,
+      "packages": [
+        "arion/intelligence"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-008"
+      ],
+      "s1a_classification": "SUPERSEDED-OR-AMENDED",
+      "verified_symbols": [
+        "arion.intelligence.router.ModelRouter",
+        "arion.intelligence.router.DeterministicRouter",
+        "arion.intelligence.planner.Planner"
+      ],
+      "verified_tests": [
+        "tests/test_model_router.py",
+        "tests/test_model_backed_planner.py"
+      ],
+      "evidence_note": "Amended by ADR-011 and ADR-057: ModelRouter protocol exposes generate() and plan_structured() rather than planner() (only DeterministicRouter retains a planner() helper)."
+    },
+    {
+      "adr_number": "ADR-006",
+      "num": 6,
+      "path": "docs/adr/ADR-006-capability-and-permission-model.md",
+      "filename_standard": true,
+      "title": "ADR-006 \u2014 Capability and permission model",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 34,
+      "packages": [
+        "arion/capabilities",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-004",
+        "ADR-007"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.capabilities.registry.Capability",
+        "arion.capabilities.registry.ActionSpec",
+        "arion.capabilities.registry.CapabilityRegistry",
+        "arion.capabilities.filesystem.FilesystemReadCapability"
+      ],
+      "verified_tests": [
+        "tests/test_capabilities.py",
+        "tests/test_capability_declaration_contract.py"
+      ],
+      "evidence_note": "Capability protocol, registry, and policy gate implemented; however symlink containment in git.log/write has F05/F06 escapes on main@77dad38 and test_escape_via_symlink_blocked falsely skips due to FileExistsError (Agent 7/10)."
+    },
+    {
+      "adr_number": "ADR-007",
+      "num": 7,
+      "path": "docs/adr/ADR-007-auditability-and-observability.md",
+      "filename_standard": true,
+      "title": "ADR-007 \u2014 Auditability and observability",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 32,
+      "packages": [
+        "arion/observability",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-004"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.observability.events.EVENT_KINDS",
+        "arion.observability.events.AuditEvent",
+        "arion.observability.events.EventLogger"
+      ],
+      "verified_tests": [
+        "tests/test_audit.py",
+        "tests/test_event_contracts.py"
+      ],
+      "evidence_note": "Canonical EVENT_KINDS, AuditEvent, SQLite required sink + JSONL best-effort mirror implemented and extended by ADR-033."
+    },
+    {
+      "adr_number": "ADR-008",
+      "num": 8,
+      "path": "docs/adr/ADR-008-deterministic-llm-independent-testing.md",
+      "filename_standard": true,
+      "title": "ADR-008 \u2014 Deterministic LLM-independent testing",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 30,
+      "packages": [
+        "arion/intelligence",
+        "tests"
+      ],
+      "adr_cross_references": [
+        "ADR-002",
+        "ADR-005"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.intelligence.planner.DeterministicPlanner",
+        "arion.intelligence.router.DeterministicRouter"
+      ],
+      "verified_tests": [
+        "tests/conftest.py",
+        "tests/test_model_backed_planner.py"
+      ],
+      "evidence_note": "All core orchestration tests run offline with DeterministicPlanner/DeterministicRouter and FakeTransport; live smoke test gated behind marker/env."
+    },
+    {
+      "adr_number": "ADR-009",
+      "num": 9,
+      "path": "docs/adr/ADR-009-resource-aware-authorization.md",
+      "filename_standard": true,
+      "title": "ADR-009 \u2014 Resource-aware authorization",
+      "declared_status": "- **Status:** Approved (2026-08-09) \u2014 required follow-up to commit `0c0f020`;",
+      "declared_date": "2026-08-09",
+      "line_count": 123,
+      "packages": [
+        "arion/orchestration",
+        "arion/capabilities"
+      ],
+      "adr_cross_references": [
+        "ADR-004",
+        "ADR-006",
+        "ADR-007",
+        "ADR-010"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.orchestration.authz.ResourcePolicy",
+        "arion.orchestration.authz.AuthorizationRequest",
+        "arion.orchestration.authz.Actor",
+        "arion.orchestration.authz.RelativePathBoundary"
+      ],
+      "verified_tests": [
+        "tests/test_authz.py",
+        "tests/test_boundary_every_resource.py"
+      ],
+      "evidence_note": "ResourcePolicy, Actor delegation chain, and fail-closed resource-kind boundaries implemented (extended by ADR-061 C4); however HttpGetCapability redirect handling bypasses policy UrlBoundary when capability allowed_origins is None (F08) and unknown risk/side_effects strings fail open (F11)."
+    },
+    {
+      "adr_number": "ADR-010",
+      "num": 10,
+      "path": "docs/adr/ADR-010-execution-semantics.md",
+      "filename_standard": true,
+      "title": "ADR-010 \u2014 Execution semantics (at-least-once, retry safety)",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 52,
+      "packages": [
+        "arion/orchestration",
+        "arion/capabilities"
+      ],
+      "adr_cross_references": [
+        "ADR-004",
+        "ADR-009"
+      ],
+      "s1a_classification": "CONTRADICTED-BY-CODE",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._execute_with_retries",
+        "arion.capabilities.registry.ActionSpec.__post_init__"
+      ],
+      "verified_tests": [
+        "tests/test_semantics.py",
+        "tests/test_issue18_audit_regressions.py"
+      ],
+      "evidence_note": "Contradicted on two axes on main@77dad38: (1) ActionSpec.__post_init__ defaults omitted retry_safe to True even on mutating actions (contradicting 'Retry safety is declared, not assumed', Agent 6/10); (2) hard-crash resume blindly replays in-doubt retry_safe=False append causing duplicate mutation (F10-crash-append; amended by ADR-064 only on candidate@5c505a4)."
+    },
+    {
+      "adr_number": "ADR-011",
+      "num": 11,
+      "path": "docs/adr/ADR-011-structured-intelligence-boundary.md",
+      "filename_standard": true,
+      "title": "ADR-011 \u2014 Structured intelligence boundary",
+      "declared_status": "- **Status:** Approved (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 141,
+      "packages": [
+        "arion/intelligence"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-004",
+        "ADR-005",
+        "ADR-006",
+        "ADR-008",
+        "ADR-010"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.intelligence.plan_schema.PlanSchema",
+        "arion.intelligence.plan_validator.PlanValidator",
+        "arion.intelligence.model_planner.RealModelPlanner",
+        "arion.intelligence.providers.openai_compat.OpenAICompatModelRouter"
+      ],
+      "verified_tests": [
+        "tests/test_plan_schema.py",
+        "tests/test_plan_validator.py",
+        "tests/test_planner_contract.py"
+      ],
+      "evidence_note": "PlanSchema v1.0, forbidden authority keys, PlanValidator, and OpenAICompatModelRouter implemented; hostile boundary controls 1-5 verified rejecting."
+    },
+    {
+      "adr_number": "ADR-012",
+      "num": 12,
+      "path": "docs/adr/ADR-012-memory-architecture.md",
+      "filename_standard": true,
+      "title": "ADR-012 \u2014 Episodic Memory + Reflection + Context",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09); was initially drafted as",
+      "declared_date": "2026-08-09",
+      "line_count": 132,
+      "packages": [
+        "arion/memory"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-003",
+        "ADR-008",
+        "ADR-009",
+        "ADR-011"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.memory.store.SQLiteMemoryStore",
+        "arion.memory.retrieval.MemoryRetriever",
+        "arion.memory.lifecycle.build_episode_from_task",
+        "arion.memory.reflector.DeterministicReflector"
+      ],
+      "verified_tests": [
+        "tests/test_memory.py",
+        "tests/test_memory_context.py",
+        "tests/test_memory_lifecycle.py",
+        "tests/test_memory_security.py"
+      ],
+      "evidence_note": "Episodic memory, reflections, and deterministic retrieval implemented; however build_planning_context appends recent reflections from unrelated episodes into model context (Agent 5 S1-A) and HTTP transport error URLs leak query/fragment secrets into episode.failures and reflections (Agent 6 S1-A)."
+    },
+    {
+      "adr_number": "ADR-013",
+      "num": 13,
+      "path": "docs/adr/ADR-013-memory-to-learning.md",
+      "filename_standard": true,
+      "title": "ADR-013 \u2014 From Memory to Learning",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 328,
+      "packages": [
+        "arion/memory",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-008",
+        "ADR-009",
+        "ADR-011",
+        "ADR-012",
+        "ADR-014",
+        "ADR-025"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.memory.model_reflector.ModelReflector",
+        "arion.memory.guidance.apply_guidance_to_steps",
+        "arion.memory.consolidation.MemoryConsolidator",
+        "arion.orchestration.engine.ArionEngine.learn_from_terminal_tasks"
+      ],
+      "verified_tests": [
+        "tests/test_learning.py",
+        "tests/test_consolidation_invariant.py",
+        "tests/test_reflection_invariant.py",
+        "tests/test_guidance_authority.py"
+      ],
+      "evidence_note": "Learning loop, consolidation UNIQUE source_key, and guidance implemented; however (1) memory_skip allows skipped step to complete unachieved goal (F03), (2) ModelReflector accepts mismatched episode_id, and (3) learn_from_terminal_tasks has 0 production callers and skips dangling reflection_id rows (Agent 5 S1-A)."
+    },
+    {
+      "adr_number": "ADR-014",
+      "num": 14,
+      "path": "docs/adr/ADR-014-cognitive-state-world-model.md",
+      "filename_standard": true,
+      "title": "ADR-014 \u2014 Cognitive State / World Model v1",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 417,
+      "packages": [
+        "arion/cognition",
+        "arion/memory"
+      ],
+      "adr_cross_references": [
+        "ADR-008",
+        "ADR-009",
+        "ADR-012",
+        "ADR-013",
+        "ADR-016",
+        "ADR-025",
+        "ADR-028",
+        "ADR-029"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.cognition.state.CognitiveState",
+        "arion.cognition.store.SQLiteCognitiveStore",
+        "arion.cognition.deriver.DeterministicBeliefDeriver"
+      ],
+      "verified_tests": [
+        "tests/test_cognition.py",
+        "tests/test_belief_invariant.py",
+        "tests/test_cognitive_prune.py",
+        "tests/test_prune_authority.py"
+      ],
+      "evidence_note": "5 cognitive layers, partial UNIQUE active-belief index, and operator-invoked pruning implemented; however persist_belief does not validate referential existence of provenance IDs and false-success tasks mint high-confidence false beliefs (ADR-060 \u00a71.2, Agent 5 S1-A)."
+    },
+    {
+      "adr_number": "ADR-015",
+      "num": 15,
+      "path": "docs/adr/ADR-015-world-state-and-long-horizon-goals.md",
+      "filename_standard": true,
+      "title": "ADR-015 \u2014 World State, Strategy Selection, Long-Horizon Goals",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 379,
+      "packages": [
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-008",
+        "ADR-009",
+        "ADR-013",
+        "ADR-014",
+        "ADR-016",
+        "ADR-020",
+        "ADR-025",
+        "ADR-028",
+        "ADR-029",
+        "ADR-030",
+        "ADR-031"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.cognition.world_state.WorldStateMonitor",
+        "arion.cognition.strategy.StrategySelector",
+        "arion.cognition.store.SQLiteCognitiveStore"
+      ],
+      "verified_tests": [
+        "tests/test_strategy_learning.py",
+        "tests/test_strategy_outcomes.py",
+        "tests/test_strategy_dotted_tokens.py"
+      ],
+      "evidence_note": "WorldStateMonitor versioned facts, StrategySelector deterministic escalation, and strategy_outcomes table implemented and verified."
+    },
+    {
+      "adr_number": "ADR-016",
+      "num": 16,
+      "path": "docs/adr/ADR-016-durable-goal-management.md",
+      "filename_standard": true,
+      "title": "ADR-016 \u2014 Durable Goal Management and Long-Horizon Execution",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 854,
+      "packages": [
+        "arion/cognition",
+        "arion/orchestration",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-014",
+        "ADR-015",
+        "ADR-017",
+        "ADR-024",
+        "ADR-025",
+        "ADR-029",
+        "ADR-030",
+        "ADR-031",
+        "ADR-045",
+        "ADR-047",
+        "ADR-048",
+        "ADR-050"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.cognition.goals.GoalManager",
+        "arion.cognition.progress.DeterministicProgressEvaluator",
+        "arion.state.store.SQLiteStorage.cas_goal"
+      ],
+      "verified_tests": [
+        "tests/test_goal_manager.py",
+        "tests/test_goal_lifecycle.py",
+        "tests/test_goal_transition_invariant.py",
+        "tests/test_plan_cli.py",
+        "tests/test_readopt_plan.py"
+      ],
+      "evidence_note": "GoalManager CAS transitions, plan versioning/diff/rollback, and replanning implemented; however DeterministicProgressEvaluator treats all-steps-SUCCEEDED/SKIPPED as goal completion regardless of skipped required work (F03) or shape-only read fallback (F01/F02)."
+    },
+    {
+      "adr_number": "ADR-017",
+      "num": 17,
+      "path": "docs/adr/ADR-017-approval-and-blocked-goals.md",
+      "filename_standard": true,
+      "title": "ADR-017 \u2014 Approval-Gated Goals, BLOCKED Semantics, Second Capability",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 159,
+      "packages": [
+        "arion/orchestration",
+        "arion/capabilities",
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-009",
+        "ADR-016"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine.resolve_approval",
+        "arion.capabilities.git.GitLogCapability",
+        "arion.cognition.goals.GoalManager.recheck_blockers"
+      ],
+      "verified_tests": [
+        "tests/test_goal_approval.py",
+        "tests/test_goal_blocked_capability.py",
+        "tests/test_gitlog_capability.py"
+      ],
+      "evidence_note": "Blocked-goal approval pause/resume and GitLogCapability implemented; however GitLogCapability._git_dir follows a planted .git symlink outside sandbox_root (F05-git-dotgit-symlink on main@77dad38)."
+    },
+    {
+      "adr_number": "ADR-018",
+      "num": 18,
+      "path": "docs/adr/ADR-018-approval-queue-and-url-boundary.md",
+      "filename_standard": true,
+      "title": "ADR-018 \u2014 Persistent Approval Queue + Generalized Resource Boundaries",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 142,
+      "packages": [
+        "arion/state",
+        "arion/capabilities",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-017"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.state.approvals.ApprovalRequest",
+        "arion.capabilities.http.UrlBoundary",
+        "arion.capabilities.http.HttpGetCapability"
+      ],
+      "verified_tests": [
+        "tests/test_approval_queue.py",
+        "tests/test_cli_approvals.py",
+        "tests/test_url_boundary.py"
+      ],
+      "evidence_note": "Persistent approval queue and CLI implemented; however HttpGetCapability treats HTTP 500 as verified success via schema_keys [status, body] (F04) and redirect containment falls back to initial origin rather than policy UrlBoundary when capability allowed_origins is None (F08)."
+    },
+    {
+      "adr_number": "ADR-019",
+      "num": 19,
+      "path": "docs/adr/ADR-019-write-capability-and-approval-expiry.md",
+      "filename_standard": true,
+      "title": "ADR-019 \u2014 First Write Capability, Non-Retry-Safe Execution, Approval Expiry",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 138,
+      "packages": [
+        "arion/capabilities",
+        "arion/orchestration",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-018"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.capabilities.write.FilesystemWriteCapability",
+        "arion.orchestration.engine.ArionEngine.expire_stale_approvals",
+        "arion.state.approvals.ApprovalStatus"
+      ],
+      "verified_tests": [
+        "tests/test_write_capability.py",
+        "tests/test_write_authorization.py",
+        "tests/test_write_execution.py",
+        "tests/test_approval_expiry.py"
+      ],
+      "evidence_note": "FilesystemWriteCapability and approval expiry implemented; however (1) write temp file follows planted symlink outside sandbox (F06), and (2) Phase D intentionally excludes content from _authz_fingerprint, flagged by Issue #18 as F07-approval-payload swap defect (amended on candidate@5c505a4)."
+    },
+    {
+      "adr_number": "ADR-020",
+      "num": 20,
+      "path": "docs/adr/ADR-020-append-and-mutation-recovery.md",
+      "filename_standard": true,
+      "title": "ADR-020 \u2014 filesystem.append + Mutation Recovery Fencing",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-09)",
+      "declared_date": "2026-08-09",
+      "line_count": 134,
+      "packages": [
+        "arion/capabilities",
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-019",
+        "ADR-043"
+      ],
+      "s1a_classification": "CONTRADICTED-BY-CODE",
+      "verified_symbols": [
+        "arion.capabilities.append.FilesystemAppendCapability",
+        "arion.state.recovery.MutationRecovery",
+        "arion.orchestration.engine.ArionEngine.acknowledge_recovery"
+      ],
+      "verified_tests": [
+        "tests/test_append_capability.py",
+        "tests/test_append_authorization.py",
+        "tests/test_append_execution.py",
+        "tests/test_recovery_fencing.py"
+      ],
+      "evidence_note": "Append capability and post-failure RecoveryStore exist, but ADR-020's core restart guarantee ('each task attempts its mutation at most once') is contradicted on main@77dad38 upon hard crash between append side effect and checkpoint persistence (F10-crash-append duplicates 'A' -> 'BASEAA' with 0 recovery records; amended by ADR-064 on candidate@5c505a4). Also Issue #79 reports completed mutations replay across replan."
+    },
+    {
+      "adr_number": "ADR-021",
+      "num": 21,
+      "path": "docs/adr/ADR-021-cross-process-advisory-mutation-locks.md",
+      "filename_standard": true,
+      "title": "ADR-021 \u2014 Cross-Process Advisory Mutation Locks",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-10)",
+      "declared_date": "2026-08-10",
+      "line_count": 182,
+      "packages": [
+        "arion/state",
+        "arion/orchestration",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-019",
+        "ADR-020",
+        "ADR-045"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.locks.MutationLock",
+        "arion.state.locks.MutationLockStore",
+        "arion.state.locks.canonical_resource"
+      ],
+      "verified_tests": [
+        "tests/test_mutation_lock_store.py",
+        "tests/test_mutation_lock_engine.py",
+        "tests/test_cli_locks.py"
+      ],
+      "evidence_note": "Cross-process SQLite advisory mutation locks (single-resource), canonical path normalization, lease reclamation, and CLI implemented and verified (multi-resource extension deferred to unimplemented ADR-063)."
+    },
+    {
+      "adr_number": "ADR-022",
+      "num": 22,
+      "path": "docs/adr/ADR-022-bounded-lock-contention-waiting.md",
+      "filename_standard": true,
+      "title": "ADR-022 \u2014 Bounded Lock-Contention Waiting/Backoff",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-10)",
+      "declared_date": "2026-08-10",
+      "line_count": 130,
+      "packages": [
+        "arion/orchestration",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-019",
+        "ADR-021"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._acquire_mutation_lock",
+        "arion.state.locks.MutationLockTimeoutError"
+      ],
+      "verified_tests": [
+        "tests/test_lock_waiting.py",
+        "tests/test_lock_waiting_subprocess.py"
+      ],
+      "evidence_note": "Bounded exponential backoff lock waiting, durable Task.lock_wait deadline survival across restart, and post-wait live re-authorization implemented."
+    },
+    {
+      "adr_number": "ADR-023",
+      "num": 23,
+      "path": "docs/adr/ADR-023-lock-waiter-fairness.md",
+      "filename_standard": true,
+      "title": "ADR-023 \u2014 Fair, Durable Mutation-Lock Wait Queues",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-10)",
+      "declared_date": "2026-08-10",
+      "line_count": 145,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-019",
+        "ADR-021",
+        "ADR-022"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.enqueue_waiter",
+        "arion.state.store.SQLiteStorage.release_and_select_next"
+      ],
+      "verified_tests": [
+        "tests/test_lock_fairness.py",
+        "tests/test_lock_fairness_subprocess.py",
+        "tests/test_lock_waiter_queue.py"
+      ],
+      "evidence_note": "Durable FIFO mutation_lock_waiters queue and atomic release_and_select_next handoff implemented (note: test helper _read_json has silent-child deadline gap per Agent 7, not a production defect)."
+    },
+    {
+      "adr_number": "ADR-024",
+      "num": 24,
+      "path": "docs/adr/ADR-024-in-process-concurrency.md",
+      "filename_standard": true,
+      "title": "ADR-024 \u2014 Bounded In-Process Concurrency via the Durable Lock + FIFO Queue",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-10)",
+      "declared_date": "2026-08-10",
+      "line_count": 195,
+      "packages": [
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-019",
+        "ADR-020",
+        "ADR-023"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.scheduler.StepScheduler",
+        "arion.orchestration.engine.ArionEngine"
+      ],
+      "verified_tests": [
+        "tests/test_concurrency_model.py",
+        "tests/test_concurrency_adversarial.py"
+      ],
+      "evidence_note": "Bounded in-process thread StepScheduler implemented and verified (test_crash_mid_flight_restart_resumes_without_duplicate noted as timing-sensitive under load in ADR-060 \u00a79)."
+    },
+    {
+      "adr_number": "ADR-025",
+      "num": 25,
+      "path": "docs/adr/ADR-025-cross-goal-concurrency.md",
+      "filename_standard": true,
+      "title": "ADR-025 \u2014 Cross-Goal Durable Concurrency",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-16)",
+      "declared_date": "2026-08-16",
+      "line_count": 211,
+      "packages": [
+        "arion/state",
+        "arion/orchestration",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-004",
+        "ADR-010",
+        "ADR-016",
+        "ADR-018",
+        "ADR-019",
+        "ADR-021",
+        "ADR-023",
+        "ADR-024"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.scheduler_work.SchedulerWork",
+        "arion.orchestration.engine.ArionEngine.run_goals"
+      ],
+      "verified_tests": [
+        "tests/test_cross_goal_concurrency.py",
+        "tests/test_scheduler_registry.py",
+        "tests/test_cli_scheduler.py"
+      ],
+      "evidence_note": "Cross-goal run_tasks/run_goals sharing bounded StepScheduler and durable scheduler_work table implemented."
+    },
+    {
+      "adr_number": "ADR-026",
+      "num": 26,
+      "path": "docs/adr/ADR-026-cross-process-scheduler.md",
+      "filename_standard": true,
+      "title": "ADR-026 \u2014 Cross-Process Shared Scheduler with Lease-Based Worker Ownership",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-16)",
+      "declared_date": "2026-08-16",
+      "line_count": 223,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-019",
+        "ADR-020",
+        "ADR-024",
+        "ADR-025",
+        "ADR-040",
+        "ADR-042"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.register_scheduler",
+        "arion.state.store.SQLiteStorage.claim",
+        "arion.state.store.SQLiteStorage.release_and_claim_next"
+      ],
+      "verified_tests": [
+        "tests/test_multi_process_scheduler.py",
+        "tests/test_scheduler_leases.py",
+        "tests/test_scheduler_restart.py"
+      ],
+      "evidence_note": "Scheduler registration leases, worker claim/heartbeat/handoff, and global_max_concurrency implemented (amended by ADR-040/042); however crash-recovery clause 'completed mutations never replayed' leaves in-doubt pre-checkpoint crash mutations unprotected on main@77dad38 (F10; amended by ADR-064 on candidate@5c505a4)."
+    },
+    {
+      "adr_number": "ADR-027",
+      "num": 27,
+      "path": "docs/adr/ADR-027-weighted-goal-shares.md",
+      "filename_standard": true,
+      "title": "ADR-027 \u2014 Durable Per-Goal Capacity Shares + Weighted Fair Scheduling",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-16)",
+      "declared_date": "2026-08-16",
+      "line_count": 240,
+      "packages": [
+        "arion/state",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-019",
+        "ADR-024",
+        "ADR-026"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.set_goal_weight",
+        "arion.state.store.SQLiteStorage.claim"
+      ],
+      "verified_tests": [
+        "tests/test_goal_weight_registry.py",
+        "tests/test_weighted_admission.py",
+        "tests/test_weighted_cross_process.py",
+        "tests/test_cli_scheduler_weights.py"
+      ],
+      "evidence_note": "Durable scheduler_goal_weights and deterministic DWRR credit in scheduler_goal_state implemented."
+    },
+    {
+      "adr_number": "ADR-028",
+      "num": 28,
+      "path": "docs/adr/ADR-028-scheduler-observability.md",
+      "filename_standard": true,
+      "title": "ADR-028 \u2014 Scheduler Observability / Telemetry",
+      "declared_status": "- **Status:** Approved & implemented (2026-08-16)",
+      "declared_date": "2026-08-16",
+      "line_count": 167,
+      "packages": [
+        "arion/state",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-024",
+        "ADR-025"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.scheduler_events",
+        "arion.state.store.SQLiteStorage.scheduler_status",
+        "arion.state.store.SQLiteStorage.prune_scheduler_events"
+      ],
+      "verified_tests": [
+        "tests/test_scheduler_events.py",
+        "tests/test_scheduler_status.py",
+        "tests/test_cli_scheduler_watch.py",
+        "tests/test_telemetry_adversarial.py"
+      ],
+      "evidence_note": "Transactional scheduler_events telemetry, scheduler_status read-only snapshot, bounded pruning, and CLI watch implemented (note: test_watch_follow_is_read_only has vacuous child check per Agent 7/10)."
+    },
+    {
+      "adr_number": "ADR-029",
+      "num": 29,
+      "path": "docs/adr/ADR-029-per-goal-capacity-reservation.md",
+      "filename_standard": true,
+      "title": "ADR-029: Per-Goal Weighted Capacity Reservation",
+      "declared_status": "Status: Approved & implemented (tests-first, on top of ADR-028 `8b87982`)",
+      "declared_date": "undated",
+      "line_count": 296,
+      "packages": [
+        "arion/state",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-020",
+        "ADR-024",
+        "ADR-027",
+        "ADR-028"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.set_goal_reservation",
+        "arion.state.store.SQLiteStorage.claim"
+      ],
+      "verified_tests": [
+        "tests/test_goal_reservations.py",
+        "tests/test_reservation_admission.py",
+        "tests/test_reservation_cross_process.py",
+        "tests/test_cli_reservations.py"
+      ],
+      "evidence_note": "Per-goal capacity floor reservations (scheduler_goal_reservations) and oversubscription rejection implemented (header lacks markdown bullet and calendar date)."
+    },
+    {
+      "adr_number": "ADR-030",
+      "num": 30,
+      "path": "docs/adr/ADR-030-reservation-aware-capacity-planning.md",
+      "filename_standard": true,
+      "title": "ADR-030: Reservation-Aware Capacity Planning & Scheduler Status",
+      "declared_status": "Status: Approved & implemented (tests-first, on top of ADR-029 `504d252`)",
+      "declared_date": "undated",
+      "line_count": 265,
+      "packages": [
+        "arion/state",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-025",
+        "ADR-026",
+        "ADR-027",
+        "ADR-028",
+        "ADR-029"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.capacity_snapshot",
+        "arion.state.store.SQLiteStorage.simulate_reservation_change",
+        "arion.state.store.SQLiteStorage.reservation_feasibility"
+      ],
+      "verified_tests": [
+        "tests/test_capacity_snapshot.py",
+        "tests/test_capacity_planning.py",
+        "tests/test_capacity_explanations.py",
+        "tests/test_cli_capacity_planning.py"
+      ],
+      "evidence_note": "Read-only reservation feasibility, dry-run simulation, and eligibility explanations implemented (header uses plain 'Status:' without markdown bullet or date)."
+    },
+    {
+      "adr_number": "ADR-031",
+      "num": 31,
+      "path": "docs/adr/ADR-031-per-goal-concurrency-ceiling.md",
+      "filename_standard": true,
+      "title": "ADR-031: Per-Goal Reservation Ceilings / Maximum Concurrent Capacity",
+      "declared_status": "Status: Approved & implemented (tests-first, on top of ADR-030 `534f7d6`)",
+      "declared_date": "undated",
+      "line_count": 253,
+      "packages": [
+        "arion/state",
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-028",
+        "ADR-029",
+        "ADR-030"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.set_goal_ceiling",
+        "arion.state.store.SQLiteStorage.simulate_ceiling_change"
+      ],
+      "verified_tests": [
+        "tests/test_goal_ceilings.py",
+        "tests/test_ceiling_admission.py",
+        "tests/test_ceiling_cross_process.py",
+        "tests/test_cli_ceilings.py"
+      ],
+      "evidence_note": "Per-goal concurrency ceilings (scheduler_goal_ceilings), R <= C atomic check, and ceiling dry-run implemented (header lacks markdown bullet and date)."
+    },
+    {
+      "adr_number": "ADR-032",
+      "num": 32,
+      "path": "docs/adr/ADR-032-runtime-lifecycle-consolidation.md",
+      "filename_standard": true,
+      "title": "ADR-032 \u2014 Runtime Lifecycle Ownership Consolidation",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-19)",
+      "declared_date": "2026-08-19",
+      "line_count": 166,
+      "packages": [
+        "arion/runtime",
+        "arion/bootstrap",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-031"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.runtime.lifecycle.ResourceLifecycle",
+        "arion.runtime.health.HealthReport",
+        "arion.orchestration.engine.ArionEngine.shutdown",
+        "arion.orchestration.engine.ArionEngine.health"
+      ],
+      "verified_tests": [
+        "tests/test_runtime_lifecycle.py"
+      ],
+      "evidence_note": "ResourceLifecycle reverse-order close, borrowed-store preservation, and engine.health() implemented."
+    },
+    {
+      "adr_number": "ADR-033",
+      "num": 33,
+      "path": "docs/adr/ADR-033-event-contract-consolidation.md",
+      "filename_standard": true,
+      "title": "ADR-033 \u2014 Event Contract Consolidation",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-19)",
+      "declared_date": "2026-08-19",
+      "line_count": 184,
+      "packages": [
+        "arion/observability"
+      ],
+      "adr_cross_references": [
+        "ADR-028"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.observability.events.EventDetails",
+        "arion.observability.events.AuthorizationEventDetails",
+        "arion.observability.events.SinkFailure"
+      ],
+      "verified_tests": [
+        "tests/test_event_contracts.py"
+      ],
+      "evidence_note": "Typed EventDetails adapter, AuthorizationEventDetails v1 (param_keys only), and required vs best-effort SinkFailure isolation implemented."
+    },
+    {
+      "adr_number": "ADR-034",
+      "num": 34,
+      "path": "docs/adr/ADR-034-sensitive-error-boundary.md",
+      "filename_standard": true,
+      "title": "ADR-034 \u2014 Sensitive Error and External Diagnostic Boundary",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-19)",
+      "declared_date": "2026-08-19",
+      "line_count": 177,
+      "packages": [
+        "arion/observability",
+        "arion/capabilities",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-028",
+        "ADR-033"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.observability.error_boundary.sanitize_error_text",
+        "arion.observability.error_boundary.ErrorSource",
+        "arion.capabilities.http.StdlibHttpTransport"
+      ],
+      "verified_tests": [
+        "tests/test_sensitive_error_boundary.py"
+      ],
+      "evidence_note": "Keyword/Bearer/sk-* redaction and provider body stripping implemented, but arbitrary URL query parameters (e.g. ?receipt=..., ?X-Amz-Signature=...) and fragments in StdlibHttpTransport/HttpGetCapability exceptions bypass sanitize_error_text and leak into all 8 durable sinks on both main@77dad38 and candidate@5c505a4 (Agent 6/10)."
+    },
+    {
+      "adr_number": "ADR-035",
+      "num": 35,
+      "path": "docs/adr/ADR-035-capability-observation-retention.md",
+      "filename_standard": true,
+      "title": "ADR-035 \u2014 Capability Observation and Durable Retention Boundary",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-21)",
+      "declared_date": "2026-08-21",
+      "line_count": 171,
+      "packages": [
+        "arion/capabilities"
+      ],
+      "adr_cross_references": [],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.capabilities.observations.normalize_observation",
+        "arion.capabilities.observations.ObservationContractError",
+        "arion.capabilities.http.HttpGetCapability"
+      ],
+      "verified_tests": [
+        "tests/test_observation_retention.py",
+        "tests/test_issue18_audit_regressions.py"
+      ],
+      "evidence_note": "8 MB JSON observation cap and HTTP response header allowlist implemented, but json.dumps(dict(value)) lacks allow_nan=False so NaN/Infinity violate the finite-JSON contract (F12-observation-non-finite on main@77dad38; fixed on candidate@5c505a4)."
+    },
+    {
+      "adr_number": "ADR-036",
+      "num": 36,
+      "path": "docs/adr/ADR-036-bounded-full-checkpoint-retention.md",
+      "filename_standard": true,
+      "title": "ADR-036 \u2014 Bounded Full-Checkpoint Retention",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-21)",
+      "declared_date": "2026-08-21",
+      "line_count": 160,
+      "packages": [
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-040"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.CheckpointRetentionStore",
+        "arion.state.store.SQLiteStorage.save_checkpoint"
+      ],
+      "verified_tests": [
+        "tests/test_checkpoint_retention.py"
+      ],
+      "evidence_note": "Bounded retention of newest 8 full checkpoints per task implemented (superseded in snapshot precedence by ADR-040 revisioned task rows, as noted in ADR-036)."
+    },
+    {
+      "adr_number": "ADR-037",
+      "num": 37,
+      "path": "docs/adr/ADR-037-resource-presentation-boundary.md",
+      "filename_standard": true,
+      "title": "ADR-037 \u2014 Execution Resource vs Persistent Presentation Boundary",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-21)",
+      "declared_date": "2026-08-21",
+      "line_count": 165,
+      "packages": [
+        "arion",
+        "arion/observability",
+        "arion/memory",
+        "arion/state"
+      ],
+      "adr_cross_references": [],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.resource_identifiers.ResourcePresentation",
+        "arion.resource_identifiers.present_resource"
+      ],
+      "verified_tests": [
+        "tests/test_resource_presentation.py"
+      ],
+      "evidence_note": "present_resource strips URL userinfo/query/fragment on normal display paths, but (1) HTTP transport/redirect exception strings bypass it and leak raw URLs into audit/memory/reflection sinks (Agent 6 R1), and (2) cognition/store.py persists full step params in goal_plans.plan_summary (Agent 10 H3)."
+    },
+    {
+      "adr_number": "ADR-038",
+      "num": 38,
+      "path": "docs/adr/ADR-038-atomic-approval-decisions.md",
+      "filename_standard": true,
+      "title": "ADR-038 \u2014 Atomic Durable Approval Decisions",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-21)",
+      "declared_date": "2026-08-21",
+      "line_count": 172,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-044",
+        "ADR-049"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.commit_approval_decision",
+        "arion.orchestration.engine.ArionEngine.resolve_approval_request"
+      ],
+      "verified_tests": [
+        "tests/test_atomic_approval.py"
+      ],
+      "evidence_note": "Conditional single-transaction approval_requests + task status/revision CAS commit implemented (audit event emitted post-commit as documented)."
+    },
+    {
+      "adr_number": "ADR-039",
+      "num": 39,
+      "path": "docs/adr/ADR-039-mutation-lock-lease-ownership.md",
+      "filename_standard": true,
+      "title": "ADR-039 \u2014 Mutation Lock Lease Ownership and Waiter Adoption",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-21)",
+      "declared_date": "2026-08-21",
+      "line_count": 184,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-021",
+        "ADR-037",
+        "ADR-038"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.renew",
+        "arion.orchestration.engine.ArionEngine._start_lock_heartbeat"
+      ],
+      "verified_tests": [
+        "tests/test_mutation_lock_lease_renewal.py"
+      ],
+      "evidence_note": "Single-lock lease renewal, post-execution synchronous renewal fence into recovery, and restart-safe waiter create-or-adopt implemented."
+    },
+    {
+      "adr_number": "ADR-040",
+      "num": 40,
+      "path": "docs/adr/ADR-040-task-lifecycle-revision-fencing.md",
+      "filename_standard": true,
+      "title": "ADR-040 \u2014 Task Revision Fencing and Terminal Execution Guards",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 224,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-041",
+        "ADR-042",
+        "ADR-045",
+        "ADR-046",
+        "ADR-047",
+        "ADR-048",
+        "ADR-049"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.save_task",
+        "arion.state.models.TaskStateError"
+      ],
+      "verified_tests": [
+        "tests/test_task_lifecycle_fencing.py"
+      ],
+      "evidence_note": "Monotonic task revision CAS, terminal task immutability, worker preflight revision check, and sliding worker heartbeat implemented."
+    },
+    {
+      "adr_number": "ADR-041",
+      "num": 41,
+      "path": "docs/adr/ADR-041-persistence-crash-consistency.md",
+      "filename_standard": true,
+      "title": "ADR-041 \u2014 Persistence Crash-Consistency Boundaries",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 231,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-043",
+        "ADR-050"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.commit_recovery_requirement",
+        "arion.state.store.SQLiteStorage._migrate_tasks"
+      ],
+      "verified_tests": [
+        "tests/test_persistence_crash_consistency.py"
+      ],
+      "evidence_note": "Targeted atomic commit_recovery_requirement (recovery + failed task), startup revision-0 -> 1 promotion, and worker task-before-scheduler commit ordering implemented within SQLiteStorage's explicit scope."
+    },
+    {
+      "adr_number": "ADR-042",
+      "num": 42,
+      "path": "docs/adr/ADR-042-atomic-scheduler-lease-transitions.md",
+      "filename_standard": true,
+      "title": "ADR-042 \u2014 Atomic Scheduler Lease Transitions",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 172,
+      "packages": [
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-026",
+        "ADR-040",
+        "ADR-041"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.reclaim_work",
+        "arion.state.store.SQLiteStorage.mark_terminal",
+        "arion.state.store.SQLiteStorage.release_and_claim_next"
+      ],
+      "verified_tests": [
+        "tests/test_atomic_scheduler_reclaim.py"
+      ],
+      "evidence_note": "Atomic lease_expires_at liveness checks inside reclaim_work, mark_terminal, and release_and_claim_next implemented."
+    },
+    {
+      "adr_number": "ADR-043",
+      "num": 43,
+      "path": "docs/adr/ADR-043-atomic-recovery-acknowledgement.md",
+      "filename_standard": true,
+      "title": "ADR-043 \u2014 Atomic Recovery Acknowledgement",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 169,
+      "packages": [
+        "arion/state",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-041"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.transition_recovery",
+        "arion.state.store.SQLiteStorage.update_recovery"
+      ],
+      "verified_tests": [
+        "tests/test_atomic_recovery_acknowledgement.py"
+      ],
+      "evidence_note": "Single-winner REQUIRED -> ACKNOWLEDGED CAS transition and provenance-preserving update_recovery implemented."
+    },
+    {
+      "adr_number": "ADR-044",
+      "num": 44,
+      "path": "docs/adr/ADR-044-approval-compatibility-fencing.md",
+      "filename_standard": true,
+      "title": "ADR-044 \u2014 Approval Compatibility Write Fencing",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 166,
+      "packages": [
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-038"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.update_request",
+        "arion.state.store.SQLiteStorage.transition_request"
+      ],
+      "verified_tests": [
+        "tests/test_approval_compatibility_fencing.py"
+      ],
+      "evidence_note": "Compatibility update_request metadata-only fencing and transition_request refusal of taskless PENDING -> APPROVED implemented."
+    },
+    {
+      "adr_number": "ADR-045",
+      "num": 45,
+      "path": "docs/adr/ADR-045-per-goal-run-lease.md",
+      "filename_standard": true,
+      "title": "ADR-045 \u2014 Per-Goal Run Lease",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-22)",
+      "declared_date": "2026-08-22",
+      "line_count": 162,
+      "packages": [
+        "arion/orchestration",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-046",
+        "ADR-052"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._acquire_goal_run_lease",
+        "arion.state.locks.GOAL_RUN_RESOURCE_KIND"
+      ],
+      "verified_tests": [
+        "tests/test_goal_run_lease.py"
+      ],
+      "evidence_note": "Per-goal renewable arion:goal-run lease in mutation_locks (filtered from public lock surfaces) implemented."
+    },
+    {
+      "adr_number": "ADR-046",
+      "num": 46,
+      "path": "docs/adr/ADR-046-task-resume-goal-ownership.md",
+      "filename_standard": true,
+      "title": "ADR-046 \u2014 Task Resume Goal Ownership",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 145,
+      "packages": [
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-045",
+        "ADR-047"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine.run_task",
+        "arion.orchestration.engine.ArionEngine.run_tasks"
+      ],
+      "verified_tests": [
+        "tests/test_task_resume_goal_lease.py"
+      ],
+      "evidence_note": "Per-goal run lease extended to direct run_task and grouped run_tasks resume entry points."
+    },
+    {
+      "adr_number": "ADR-047",
+      "num": 47,
+      "path": "docs/adr/ADR-047-paused-goal-execution-boundary.md",
+      "filename_standard": true,
+      "title": "ADR-047 \u2014 Paused Goal Execution Boundary",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 160,
+      "packages": [
+        "arion/orchestration",
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-040",
+        "ADR-045"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._goal_is_paused",
+        "arion.cognition.goals.GoalManager"
+      ],
+      "verified_tests": [
+        "tests/test_goal_pause_execution_boundary.py"
+      ],
+      "evidence_note": "Authoritative PAUSED checks at task entry, post-planning, worker preflight, and post-lock-wait boundaries implemented."
+    },
+    {
+      "adr_number": "ADR-048",
+      "num": 48,
+      "path": "docs/adr/ADR-048-latest-plan-completion-authority.md",
+      "filename_standard": true,
+      "title": "ADR-048 \u2014 Latest-Plan Completion Authority",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 156,
+      "packages": [
+        "arion/cognition",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-049"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.cognition.progress.DeterministicProgressEvaluator",
+        "arion.orchestration.engine.ArionEngine._task_implements_latest_plan"
+      ],
+      "verified_tests": [
+        "tests/test_latest_plan_completion_authority.py"
+      ],
+      "evidence_note": "Latest-plan exact task.plan_version completion scoping implemented."
+    },
+    {
+      "adr_number": "ADR-049",
+      "num": 49,
+      "path": "docs/adr/ADR-049-latest-plan-execution-authority.md",
+      "filename_standard": true,
+      "title": "ADR-049 \u2014 Latest-Plan Execution Authority",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 155,
+      "packages": [
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-048",
+        "ADR-050"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._fence_task_for_superseded_plan",
+        "arion.orchestration.engine.ArionEngine._task_matches_latest_plan"
+      ],
+      "verified_tests": [
+        "tests/test_latest_plan_execution_authority.py"
+      ],
+      "evidence_note": "Superseded-plan execution and approval-resolution fencing implemented."
+    },
+    {
+      "adr_number": "ADR-050",
+      "num": 50,
+      "path": "docs/adr/ADR-050-plan-task-publication-ordering.md",
+      "filename_standard": true,
+      "title": "ADR-050 \u2014 Plan/Task Publication Ordering",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 155,
+      "packages": [
+        "arion/orchestration",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-048",
+        "ADR-049",
+        "ADR-051"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.claim_or_publish_plan_task",
+        "arion.orchestration.engine.ArionEngine._plan"
+      ],
+      "verified_tests": [
+        "tests/test_plan_publication_ordering.py"
+      ],
+      "evidence_note": "Immutable goal_plans claim precedes PLANNED task publication."
+    },
+    {
+      "adr_number": "ADR-051",
+      "num": 51,
+      "path": "docs/adr/ADR-051-exact-plan-task-claim.md",
+      "filename_standard": true,
+      "title": "ADR-051 \u2014 Exact Plan Task Claim",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 174,
+      "packages": [
+        "arion/state",
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-049",
+        "ADR-050",
+        "ADR-052"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.claim_or_publish_plan_task",
+        "arion.cognition.progress.canonical_exact_task"
+      ],
+      "verified_tests": [
+        "tests/test_exact_plan_task_claim.py"
+      ],
+      "evidence_note": "Atomic create-or-adopt canonical task per (goal_id, plan_version) implemented."
+    },
+    {
+      "adr_number": "ADR-052",
+      "num": 52,
+      "path": "docs/adr/ADR-052-goal-run-lease-ownership-fencing.md",
+      "filename_standard": true,
+      "title": "ADR-052 \u2014 Goal-Run Lease Ownership Fencing",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 195,
+      "packages": [
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-045",
+        "ADR-049",
+        "ADR-050",
+        "ADR-051"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._goal_run_lease_current",
+        "arion.orchestration.engine.ArionEngine._renew_goal_run_lease"
+      ],
+      "verified_tests": [
+        "tests/test_goal_run_ownership_fencing.py"
+      ],
+      "evidence_note": "Synchronous goal-run lease ownership revalidation at publication, admission, preflight, dispatch, and completion boundaries implemented."
+    },
+    {
+      "adr_number": "ADR-053",
+      "num": 53,
+      "path": "docs/adr/ADR-053-latest-plan-coordination-authority.md",
+      "filename_standard": true,
+      "title": "ADR-053 \u2014 Latest-Plan Coordination Authority",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 204,
+      "packages": [
+        "arion/orchestration",
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-016",
+        "ADR-021",
+        "ADR-038",
+        "ADR-049",
+        "ADR-050",
+        "ADR-051",
+        "ADR-052"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._reconcile_superseded_coordination",
+        "arion.cognition.goals.GoalManager.pending_task"
+      ],
+      "verified_tests": [
+        "tests/test_latest_plan_coordination_authority.py"
+      ],
+      "evidence_note": "Canonical latest-plan coordination scoping and superseded approval/waiter reconciliation implemented (minor doc typo: line 27 cites 'arion goal rollback' instead of 'arion goals rollback')."
+    },
+    {
+      "adr_number": "ADR-054",
+      "num": 54,
+      "path": "docs/adr/ADR-054-plan-version-fenced-goal-completion.md",
+      "filename_standard": true,
+      "title": "ADR-054 \u2014 Plan-Version-Fenced Goal Completion",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-23)",
+      "declared_date": "2026-08-23",
+      "line_count": 189,
+      "packages": [
+        "arion/cognition",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-048",
+        "ADR-049",
+        "ADR-050",
+        "ADR-052",
+        "ADR-053",
+        "ADR-056"
+      ],
+      "s1a_classification": "SUPERSEDED-OR-AMENDED",
+      "verified_symbols": [
+        "arion.cognition.goals.GoalManager.complete_goal",
+        "arion.cognition.goals.GoalPlanLineageError"
+      ],
+      "verified_tests": [
+        "tests/test_plan_version_completion_fencing.py"
+      ],
+      "evidence_note": "Completion lineage fence implemented; \u00a7'Concurrency limitations' explicitly marked 'Superseded by ADR-056' after SQLiteStorage.cas_goal_terminal_fenced closed the cross-connection timing gap."
+    },
+    {
+      "adr_number": "ADR-055",
+      "num": 55,
+      "path": "docs/adr/ADR-055-plan-version-fenced-goal-failure.md",
+      "filename_standard": true,
+      "title": "ADR-055 \u2014 Plan-Version-Fenced Goal Failure",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-24)",
+      "declared_date": "2026-08-24",
+      "line_count": 138,
+      "packages": [
+        "arion/cognition",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-015",
+        "ADR-049",
+        "ADR-050",
+        "ADR-051",
+        "ADR-052",
+        "ADR-053",
+        "ADR-054",
+        "ADR-056"
+      ],
+      "s1a_classification": "SUPERSEDED-OR-AMENDED",
+      "verified_symbols": [
+        "arion.cognition.goals.GoalManager.fail_goal",
+        "arion.cognition.goals.GoalPlanLineageError"
+      ],
+      "verified_tests": [
+        "tests/test_plan_version_failure_fencing.py"
+      ],
+      "evidence_note": "Evaluation-driven failure lineage fence implemented; cross-connection timing note explicitly struck through and marked 'Superseded by ADR-056'."
+    },
+    {
+      "adr_number": "ADR-056",
+      "num": 56,
+      "path": "docs/adr/ADR-056-atomic-terminal-transition-lineage-fence.md",
+      "filename_standard": true,
+      "title": "ADR-056 \u2014 Atomic Terminal-Transition Lineage Fence",
+      "declared_status": "- **Status:** Approved and implemented (2026-08-26)",
+      "declared_date": "2026-08-26",
+      "line_count": 242,
+      "packages": [
+        "arion/state",
+        "arion/cognition"
+      ],
+      "adr_cross_references": [
+        "ADR-015",
+        "ADR-048",
+        "ADR-049",
+        "ADR-052",
+        "ADR-053",
+        "ADR-054",
+        "ADR-055"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.state.store.SQLiteStorage.cas_goal_terminal_fenced",
+        "arion.cognition.goals.GoalManager.transition"
+      ],
+      "verified_tests": [
+        "tests/test_plan_version_completion_fencing.py",
+        "tests/test_plan_version_failure_fencing.py",
+        "tests/test_goal_transition_invariant.py"
+      ],
+      "evidence_note": "Single BEGIN IMMEDIATE cross-table (goal_plans + goals) terminal lineage fence implemented and verified."
+    },
+    {
+      "adr_number": "ADR-057",
+      "num": 57,
+      "path": "docs/adr/057-model-backed-intelligence-path.md",
+      "filename_standard": false,
+      "title": "ADR-057 \u2014 Model-Backed Intelligence Path",
+      "declared_status": "- **Status:** Approved (2026-08-29) \u2014 M1 (Provider Configuration + Bounded",
+      "declared_date": "2026-08-29",
+      "line_count": 672,
+      "packages": [
+        "arion/intelligence",
+        "arion/memory",
+        "arion/bootstrap"
+      ],
+      "adr_cross_references": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-005",
+        "ADR-008",
+        "ADR-011",
+        "ADR-012",
+        "ADR-013",
+        "ADR-016",
+        "ADR-018",
+        "ADR-025",
+        "ADR-032",
+        "ADR-033",
+        "ADR-034",
+        "ADR-035",
+        "ADR-037",
+        "ADR-040",
+        "ADR-048",
+        "ADR-050",
+        "ADR-051",
+        "ADR-054"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.intelligence.config.ModelProviderConfig",
+        "arion.intelligence.providers.openai_compat.OpenAICompatModelRouter",
+        "arion.intelligence.model_planner.RealModelPlanner",
+        "arion.memory.model_reflector.ModelReflector"
+      ],
+      "verified_tests": [
+        "tests/test_model_config.py",
+        "tests/test_transport_retry.py",
+        "tests/test_model_output_limits.py",
+        "tests/test_model_fallback.py",
+        "tests/test_model_reflection_wiring.py",
+        "tests/test_model_runtime_wiring.py"
+      ],
+      "evidence_note": "M1-M5 wired, except M2's MAX_MODEL_RESPONSE_BYTES check runs AFTER resp.read() with no byte bound in openai_compat._default_transport, leaving OOM/DoS defect F09-provider-read-bound open on main@77dad38 (non-standard filename 057-...)."
+    },
+    {
+      "adr_number": "ADR-058",
+      "num": 58,
+      "path": "docs/adr/058-m6a-authenticated-approval-api.md",
+      "filename_standard": false,
+      "title": "ADR-058 \u2014 Authenticated Human-in-the-Loop Approval API (M6-A)",
+      "declared_status": "- **Status:** Approved (M6-A)",
+      "declared_date": "undated",
+      "line_count": 36,
+      "packages": [
+        "arion/interfaces"
+      ],
+      "adr_cross_references": [
+        "ADR-009",
+        "ADR-018",
+        "ADR-038"
+      ],
+      "s1a_classification": "SUPERSEDED-OR-AMENDED",
+      "verified_symbols": [
+        "arion.interfaces.approval_api.ApprovalHTTPServer",
+        "arion.interfaces.api_authz.TokenRegistry"
+      ],
+      "verified_tests": [
+        "tests/test_approval_api.py",
+        "tests/test_api_authz_unification.py"
+      ],
+      "evidence_note": "HTTP approval server implemented, but flat ARION_API_TOKENS single-tier auth in ADR-058 was amended/extended by M6-A.1 scoped ARION_API_TOKEN_SCOPES + ADR-059 webhook endpoints on the same server. Also Context line 8 cites non-existent 'arion approvals resolve' CLI command."
+    },
+    {
+      "adr_number": "ADR-059",
+      "num": 59,
+      "path": "docs/adr/059-m6b-durable-webhook-notifications.md",
+      "filename_standard": false,
+      "title": "ADR-059: M6-B \u2014 Durable Webhook Notifications",
+      "declared_status": "- **Status:** Accepted (Revision 3), implemented in M6-B",
+      "declared_date": "2026-09-05",
+      "line_count": 284,
+      "packages": [
+        "arion/notifications",
+        "arion/interfaces",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-007",
+        "ADR-028",
+        "ADR-032",
+        "ADR-033",
+        "ADR-034",
+        "ADR-038",
+        "ADR-058"
+      ],
+      "s1a_classification": "ACTIVE-VERIFIED",
+      "verified_symbols": [
+        "arion.notifications.outbox.WebhookOutboxSink",
+        "arion.notifications.worker.WebhookDeliveryWorker",
+        "arion.notifications.signing.sign_webhook_payload",
+        "arion.interfaces.webhook_api.WebhookAPIHandlerMixin"
+      ],
+      "verified_tests": [
+        "tests/test_webhook_notifications.py",
+        "tests/test_webhook_api.py",
+        "tests/test_webhook_transport.py"
+      ],
+      "evidence_note": "Durable webhook outbox, HMAC secret versioning, delivery worker, and /api/v1/webhooks admin API implemented (non-standard filename 059-..., omitted completely from docs/architecture.md)."
+    },
+    {
+      "adr_number": "ADR-060",
+      "num": 60,
+      "path": "docs/adr/060-m7-verified-outcome-execution.md",
+      "filename_standard": false,
+      "title": "ADR-060 \u2014 M7: Verified Outcome Execution",
+      "declared_status": "- **Status:** M7-A implemented (uncommitted). **M7-B deliberately not",
+      "declared_date": "2026-09-05",
+      "line_count": 543,
+      "packages": [
+        "arion/orchestration",
+        "arion/capabilities",
+        "arion/intelligence",
+        "arion/memory",
+        "arion/state"
+      ],
+      "adr_cross_references": [
+        "ADR-006",
+        "ADR-009",
+        "ADR-010",
+        "ADR-011",
+        "ADR-013",
+        "ADR-018",
+        "ADR-019",
+        "ADR-020",
+        "ADR-021",
+        "ADR-035",
+        "ADR-040",
+        "ADR-054",
+        "ADR-056",
+        "ADR-061"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.capabilities.registry.resolve_verification_policy",
+        "arion.orchestration.engine.ArionEngine._normalize_step_verification",
+        "arion.intelligence.plan_validator.PlanValidator"
+      ],
+      "verified_tests": [
+        "tests/test_verification_authority.py",
+        "tests/test_verification_engine_authority.py"
+      ],
+      "evidence_note": "M7-A (registry verification normalization + provenance) is committed on main despite stale Status header 'M7-A implemented (uncommitted)' and unreachable baseline SHA 6d8e477. M7-B (arion/capabilities/move.py, move_verified, D10 rename regression test_move_capability.py, D11 deterministic refusal) is NOT implemented; F01/F02 remain open."
+    },
+    {
+      "adr_number": "ADR-061",
+      "num": 61,
+      "path": "docs/adr/ADR-061-resource-role-declaration-boundary-check.md",
+      "filename_standard": true,
+      "title": "ADR-061 \u2014 Resource-role declaration and boundary check (M8 C1\u2013C4)",
+      "declared_status": "- **Status:** Approved \u2014 implemented in M8 C1 (`0221eb4`) \u2192 C2 (`c72d5b2`) \u2192 C3 (`b00ecc7`) \u2192 C4 (`bf4ea05`); merged to `main` via PR #13 (`64a7332`, 2026-09-06).",
+      "declared_date": "2026-09-06",
+      "line_count": 89,
+      "packages": [
+        "arion/capabilities",
+        "arion/orchestration"
+      ],
+      "adr_cross_references": [
+        "ADR-009",
+        "ADR-060"
+      ],
+      "s1a_classification": "SUPERSEDED-OR-AMENDED",
+      "verified_symbols": [
+        "arion.capabilities.registry.ResourceRole",
+        "arion.orchestration.resource_set.resolve_resources",
+        "arion.orchestration.resource_set.canonical_identities",
+        "arion.orchestration.authz.PermissionPolicy._resource_allowed"
+      ],
+      "verified_tests": [
+        "tests/test_resource_declaration.py",
+        "tests/test_resource_views.py",
+        "tests/test_authz_resource_set.py",
+        "tests/test_boundary_every_resource.py"
+      ],
+      "evidence_note": "M8 C1-C4 implemented, but D1's assignment of canonical_identities() to approval fingerprinting and 'never approve one view and lock another' is direction-blind (a->b == b->a) and explicitly corrected/superseded by ADR-063; canonical_identities() has 0 production callers in arion/ on main@77dad38."
+    },
+    {
+      "adr_number": "ADR-062",
+      "num": 62,
+      "path": "docs/adr/ADR-062-capability-declaration-contract.md",
+      "filename_standard": true,
+      "title": "ADR-062 \u2014 Capability declaration contract enforced at registration (M9-B.2)",
+      "declared_status": "- **Status:** Approved \u2014 implemented in M9-B.2 on `arena/01a09aaa-arion`.",
+      "declared_date": "undated",
+      "line_count": 440,
+      "packages": [
+        "arion/capabilities"
+      ],
+      "adr_cross_references": [
+        "ADR-006",
+        "ADR-009",
+        "ADR-020",
+        "ADR-021",
+        "ADR-022",
+        "ADR-023",
+        "ADR-024",
+        "ADR-034",
+        "ADR-037",
+        "ADR-060",
+        "ADR-061"
+      ],
+      "s1a_classification": "PARTIALLY-IMPLEMENTED",
+      "verified_symbols": [
+        "arion.capabilities.registry.CapabilityDeclarationError",
+        "arion.capabilities.registry.validate_capability_declaration",
+        "arion.capabilities.registry.CapabilityRegistry.register",
+        "arion.capabilities.search.FilesystemSearchCapability"
+      ],
+      "verified_tests": [
+        "tests/test_capability_declaration_contract.py",
+        "tests/test_capability_boundary_transit.py",
+        "tests/test_bootstrap_registry_invariant.py"
+      ],
+      "evidence_note": "Registration-time structural contract and search ActionSpec implemented; however validate_capability_declaration checks non-empty strings only and does NOT validate closed risk/side_effects taxonomy values, leaving F11-declaration-taxonomy open on main@77dad38 (and omitted retry_safe still defaults to True)."
+    },
+    {
+      "adr_number": "ADR-063",
+      "num": 63,
+      "path": "docs/adr/ADR-063-approval-and-lock-identity-projections.md",
+      "filename_standard": true,
+      "title": "ADR-063 \u2014 Approval identity and lock identity are different projections of one declaration (M9-B.3 L1/A1)",
+      "declared_status": "- **Status:** **Proposed \u2014 awaiting review. Nothing in this ADR is implemented.** No source, test or schema change accompanies it. L1, A1, V1, R1, V2, C1 and T1 all remain unimplemented; P0 (`7d8f167`) is landed.",
+      "declared_date": "undated",
+      "line_count": 548,
+      "packages": [
+        "arion/orchestration",
+        "arion/capabilities",
+        "arion/state",
+        "arion/intelligence"
+      ],
+      "adr_cross_references": [
+        "ADR-018",
+        "ADR-021",
+        "ADR-022",
+        "ADR-023",
+        "ADR-037",
+        "ADR-038",
+        "ADR-039",
+        "ADR-044",
+        "ADR-060",
+        "ADR-061",
+        "ADR-062"
+      ],
+      "s1a_classification": "PROPOSED-UNIMPLEMENTED",
+      "verified_symbols": [
+        "arion.orchestration.engine.ArionEngine._authz_fingerprint",
+        "arion.orchestration.engine.ArionEngine._acquire_mutation_lock",
+        "arion.capabilities.registry.ActionSpec._validate_resources",
+        "arion.intelligence.plan_validator.PlanValidator._validate_resource"
+      ],
+      "verified_tests": [
+        "tests/test_fingerprint_hardening.py",
+        "tests/test_resource_views.py"
+      ],
+      "evidence_note": "Explicitly 'Proposed \u2014 awaiting review. Nothing in this ADR is implemented.' Verified on main@77dad38 (and still unimplemented on candidate@5c505a4): _authz_fingerprint binds primary role only, _acquire_mutation_lock locks primary role only, PlanValidator validates primary role only, and ActionSpec allows resource roles inside security_relevant_params."
+    }
+  ],
+  "candidate_and_post_063_adr_ledger": [
+    {
+      "artifact": "docs/adr/ADR-064-in-doubt-mutation-fencing.md",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "CANDIDATE-ONLY (present in tree 5410763bd0b46dab426bc28cceed0862cefd1d25)",
+      "classification": "CANDIDATE-ONLY",
+      "candidate_symbols": [
+        "arion/state/intents.py:MutationIntent",
+        "arion/state/store.py:mutation_intents",
+        "arion/orchestration/engine.py:_fence_task_on_in_doubt_mutation",
+        "arion/orchestration/engine.py:_persist_mutation_intent"
+      ],
+      "candidate_tests": [
+        "tests/test_mutation_crash_integrity.py",
+        "tests/test_mutation_recovery_invariant.py",
+        "tests/test_f10_crash_recovery_verification.py",
+        "tests/test_recovery_ack_fresh_authorization.py"
+      ],
+      "residual_drift_on_candidate": "Candidate engine.py:886 checks getattr(spec, 'retry_safe', False), while ActionSpec.__post_init__ still resolves omitted retry_safe to True (Issue #79 P0-2 / Agent 6 S1-A Task 4); also does not prevent completed-effect replay across replanning (Issue #79 P0-1)."
+    },
+    {
+      "artifact": "docs/adr/ADR-070 (canonical step outcome and task achievement)",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "ABSENT-ON-CANDIDATE (undrafted; reserved in Issue #79 & PR #63 Round 6 \u00a75.1)",
+      "classification": "INCONCLUSIVE",
+      "candidate_symbols": [],
+      "candidate_tests": [],
+      "residual_drift_on_candidate": "Not drafted on any ref in repository (verified across main, candidate@5c505a4, and PRs #1-#91). Note historical numbering collision with PR #39 proposing ADR-070 for PR #42 DRAFT-bounded-multi-agent-collaboration.md; PR #63 \u00a75.2 ruled 070/071/072 belong to Issue #79 reliability subjects."
+    },
+    {
+      "artifact": "docs/adr/ADR-071 (memory promotion and belief quarantine)",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "ABSENT-ON-CANDIDATE (undrafted; reserved in Issue #79 & PR #63 Round 6 \u00a75.1)",
+      "classification": "INCONCLUSIVE",
+      "candidate_symbols": [
+        "arion/memory/promotion.py (candidate-only partial module)"
+      ],
+      "candidate_tests": [
+        "tests/test_false_success_memory_invariant.py (candidate-only)"
+      ],
+      "residual_drift_on_candidate": "ADR file not drafted on any ref; candidate has arion/memory/promotion.py, while Issue #79 item 6 records memory provenance/polarity/fail-open revalidation still open."
+    },
+    {
+      "artifact": "docs/adr/ADR-072 (explicit execution-semantics declarations)",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "ABSENT-ON-CANDIDATE (undrafted; reserved in Issue #79 & PR #63 Round 6 \u00a75.1)",
+      "classification": "INCONCLUSIVE",
+      "candidate_symbols": [
+        "arion/capabilities/registry.py:UNDECLARED (candidate-only partial)"
+      ],
+      "candidate_tests": [
+        "tests/test_f11_closed_declaration_taxonomy.py (candidate-only)"
+      ],
+      "residual_drift_on_candidate": "ADR file not drafted on any ref; candidate adds UNDECLARED sentinel for risk/side_effects (F11) but still defaults omitted retry_safe to True."
+    },
+    {
+      "artifact": "docs/adr/ADR-073 (effect receipts and preservation \u2014 PR #63 \u00a75.1 allocation)",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "ABSENT-ON-CANDIDATE (allocated in PR #63 Round 6, undrafted)",
+      "classification": "INCONCLUSIVE",
+      "candidate_symbols": [],
+      "candidate_tests": [],
+      "residual_drift_on_candidate": "Allocated only in historical PR #63 coordination lock; no ADR file or effect-receipt table exists on main or candidate."
+    },
+    {
+      "artifact": "Unmerged historical branch drafts (PR #28/#47 ADR-PENDING-safe-self-improvement-boundary.md, PR #29/#56 ADR-PENDING-resource-governor-budgeting.md, PR #42 DRAFT-bounded-multi-agent-collaboration.md, PR #49 withdrawn-ADR-064-predictive-world-model.md)",
+      "status_on_main_77dad38": "ABSENT-ON-MAIN",
+      "status_on_candidate_5c505a4": "ABSENT-ON-CANDIDATE (exist only on unmerged historical feature PRs)",
+      "classification": "PROPOSED-UNIMPLEMENTED",
+      "candidate_symbols": [],
+      "candidate_tests": [],
+      "residual_drift_on_candidate": "Out-of-scope feature drafts frozen under Issue #80 feature freeze."
+    }
+  ],
+  "broken_references_main_77dad38": [
+    {
+      "kind": "directory_markdown_link",
+      "source": "README.md:10",
+      "target": "docs/adr/",
+      "resolved": "docs/adr",
+      "in_candidate": false,
+      "detail": "Directory link rather than file target; no index file in docs/adr/"
+    },
+    {
+      "kind": "invalid_cli_subcommand",
+      "source": "docs/adr/058-m6a-authenticated-approval-api.md:8",
+      "target": "arion approvals resolve",
+      "in_candidate": false,
+      "detail": "Unknown subcommand 'resolve' under 'arion approvals'"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/adr/060-m7-verified-outcome-execution.md:427",
+      "target": "arion/capabilities/move.py",
+      "in_candidate": false,
+      "detail": "| `arion/capabilities/move.py` | **new** (M7-B) \u2014 `FilesystemMoveCapability` (~120 LOC) |"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/adr/060-m7-verified-outcome-execution.md:435",
+      "target": "tests/test_move_capability.py",
+      "in_candidate": false,
+      "detail": "| `tests/test_move_capability.py` | **new** \u2014 success, lying capability, false-success regression |"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/adr/ADR-016-durable-goal-management.md:229",
+      "target": "docs/design.md",
+      "in_candidate": false,
+      "detail": "approves each step; the task hits a RACE (docs/design.md turned binary) and"
+    },
+    {
+      "kind": "invalid_cli_command",
+      "source": "docs/adr/ADR-053-latest-plan-coordination-authority.md:27",
+      "target": "arion goal rollback",
+      "in_candidate": false,
+      "detail": "Unknown top-level command 'goal'"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/m0-completion-report-2026-08-29.md:30",
+      "target": "docs/design.md",
+      "in_candidate": false,
+      "detail": "fragments (`docs/design.md`) and versions (`v1.2.3`) no longer get the"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/m9-architecture-sequencing-proposal.md:233",
+      "target": "tests/test_model_integration.py",
+      "in_candidate": false,
+      "detail": "- Add `tests/test_model_integration.py` (new) with fake transport (injectable `Transport`) to test full `RealModelPlanner` \u2192 adapter \u2192 valid"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/m9-architecture-sequencing-proposal.md:356",
+      "target": "docs/ADR-009-resource-aware-authorization.md",
+      "in_candidate": false,
+      "detail": "- Documents: `docs/ADR-009-resource-aware-authorization.md`, `docs/ADR-057-model-backed-intelligence-path.md`, `docs/ADR-060-m7-verified-out"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/m9-architecture-sequencing-proposal.md:356",
+      "target": "docs/ADR-057-model-backed-intelligence-path.md",
+      "in_candidate": false,
+      "detail": "- Documents: `docs/ADR-009-resource-aware-authorization.md`, `docs/ADR-057-model-backed-intelligence-path.md`, `docs/ADR-060-m7-verified-out"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/m9-architecture-sequencing-proposal.md:356",
+      "target": "docs/ADR-060-m7-verified-outcome-execution.md",
+      "in_candidate": false,
+      "detail": "- Documents: `docs/ADR-009-resource-aware-authorization.md`, `docs/ADR-057-model-backed-intelligence-path.md`, `docs/ADR-060-m7-verified-out"
+    },
+    {
+      "kind": "missing_tree_path",
+      "source": "docs/phase-transition-audit-2026-08-29.md:302",
+      "target": "docs/design.md",
+      "in_candidate": false,
+      "detail": "`missing_capabilities: [\"readme.md\"]`; `\"read docs/design.md\"` \u2192 `direct`"
+    }
+  ]
+}
