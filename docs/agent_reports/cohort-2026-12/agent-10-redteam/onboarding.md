@@ -20,6 +20,12 @@ this report and its evidence on `arena/160af830-arion` under the role-owned path
 PR **against `coordination/30-agent-work-orders-2026-12-05`**. That is the closest compliant
 submission available; the coordinator may re-home the files without changing their content.
 
+**Issue-comment permission error (exact).** Issue #81 §7 also requires linking the PR in a comment
+on the issue. That write is **not** available to this session: `gh issue comment 81` returns
+`Resource not accessible by integration` (PR creation and PR comments do work). The link record and
+the exact source/report SHAs are therefore posted as a comment on the PR itself
+(https://github.com/yashmitvats1-hash/Arion/pull/88). No one is asked to relay this.
+
 Scope ledger for this submission (all verified with `git status` / `git diff --stat` before
 publishing):
 
