@@ -1,0 +1,112 @@
+{
+  "round": "Round 5 Phase A (Issue #78)",
+  "frozen_lineage_verification": {
+    "is_shallow_repository": false,
+    "remote_candidate_ref_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "remote_main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "frozen_tree_sha": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+    "frozen_arion_subtree_sha": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+    "frozen_tests_subtree_sha": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335",
+    "arion_resource_files_at_pin": 0,
+    "github_workflow_files_at_pin": 0,
+    "behind_main": 0,
+    "ahead_main_all_ancestors": 61,
+    "ahead_main_first_parent": 6,
+    "candidate_second_parent_tip": "8ba63203e23cff5d7526536d614249ae5067d75b",
+    "ahead_main_via_candidate_lineage_tip_8ba6320": 55,
+    "after_d03f4b0_via_candidate_lineage_tip_8ba6320": 7,
+    "after_d03f4b0_all_ancestors": 13,
+    "after_d03f4b0_first_parent": 6
+  },
+  "fresh11_13case_reproduction": {
+    "fresh11_suite_sha": "7bc4f8f438c88ae3fdf03ee8938d0c8c667c4691",
+    "tested_source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "returncode": 1,
+    "summary": "========================= 4 failed, 9 passed in 0.50s ==========================",
+    "log_file": "pytest-frozen-5c505a4-fresh11-13cases.txt"
+  },
+  "fresh11_18case_reproduction": {
+    "fresh11_suite_sha": "26df9db369e6f14897f662ef304e3b5e6c62c668",
+    "tested_source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "returncode": 1,
+    "summary": "========================= 8 failed, 10 passed in 0.68s =========================",
+    "log_file": "pytest-frozen-5c505a4-fresh11-18cases.txt"
+  },
+  "agent11_round5_suite_execution": {
+    "tested_source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "returncode": 1,
+    "summary": "========================= 4 failed, 6 passed in 0.62s ==========================",
+    "log_file": "pytest-frozen-5c505a4-agent11-round5.txt"
+  },
+  "actionspec_blast_radius_and_engine_sites": {
+    "arion_actionspec_calls": 8,
+    "tests_actionspec_calls": 108,
+    "counts": {
+      "tests_omitting_retry_safe": 60,
+      "tests_omitting_idempotent": 73,
+      "tests_omitting_reversible": 74,
+      "tests_omitting_side_effects": 31,
+      "tests_explicit_mutating_and_retry_safe_true": 5,
+      "tests_mutating_omitting_reversible_or_reversible_true": 11,
+      "tests_read_only_omitting_reversible": 67
+    },
+    "samples": {
+      "tests_explicit_mutating_and_retry_safe_true": [
+        "tests/test_mutation_crash_integrity.py:121",
+        "tests/test_mutation_recovery_invariant.py:72",
+        "tests/test_round3_release_gates.py:788",
+        "tests/test_round3_release_gates.py:1258",
+        "tests/test_verification_engine_authority.py:68"
+      ],
+      "tests_mutating_omitting_reversible_or_reversible_true": [
+        "tests/test_approval.py:38",
+        "tests/test_authz_resource_set.py:24",
+        "tests/test_boundary_every_resource.py:34",
+        "tests/test_boundary_every_resource.py:145",
+        "tests/test_mutation_crash_integrity.py:121",
+        "tests/test_mutation_recovery_invariant.py:72",
+        "tests/test_resource_views.py:22",
+        "tests/test_round3_release_gates.py:788",
+        "tests/test_round3_release_gates.py:1258",
+        "tests/test_task_lifecycle_fencing.py:96",
+        "tests/test_verification_engine_authority.py:68"
+      ],
+      "tests_omitting_retry_safe_sample": [
+        "tests/test_authz_resource_set.py:35",
+        "tests/test_authz_resource_set.py:86",
+        "tests/test_boundary_every_resource.py:34",
+        "tests/test_boundary_every_resource.py:45",
+        "tests/test_boundary_every_resource.py:145",
+        "tests/test_canonical_outcome_contract.py:647",
+        "tests/test_canonical_outcome_contract.py:738",
+        "tests/test_canonical_outcome_contract.py:779",
+        "tests/test_canonical_outcome_contract.py:1059",
+        "tests/test_capability_declaration_contract.py:40",
+        "tests/test_checkpoint_retention.py:31",
+        "tests/test_f04_http_status_verification.py:159",
+        "tests/test_f07_approval_payload_binding.py:286",
+        "tests/test_f12_finite_observation_contract.py:209",
+        "tests/test_false_success_end_to_end.py:469",
+        "tests/test_false_success_end_to_end.py:502",
+        "tests/test_false_success_memory_invariant.py:250",
+        "tests/test_false_success_memory_invariant.py:433",
+        "tests/test_false_success_memory_invariant.py:583",
+        "tests/test_guidance_hardening.py:93"
+      ]
+    },
+    "engine_retry_safe_call_sites": [
+      "arion/orchestration/engine.py:887: if getattr(spec, \"retry_safe\", False):",
+      "arion/orchestration/engine.py:1814: retry_safe=spec.retry_safe,",
+      "arion/orchestration/engine.py:3369: ``retry_safe`` governs a REPORTED failure (the capability returned, so",
+      "arion/orchestration/engine.py:5737: if not getattr(spec, \"retry_safe\", False):",
+      "arion/orchestration/engine.py:5782: if mutating and not spec.retry_safe:",
+      "arion/orchestration/engine.py:5899: if step.attempts >= step.max_attempts or not spec.retry_safe:",
+      "arion/orchestration/engine.py:5912: in_doubt = mutating and not spec.retry_safe",
+      "arion/orchestration/engine.py:5927: if not spec.retry_safe:",
+      "arion/orchestration/engine.py:5964: if step.attempts < step.max_attempts and spec.retry_safe:",
+      "arion/orchestration/engine.py:5978: in_doubt = mutating and not spec.retry_safe",
+      "arion/orchestration/engine.py:6005: if mutating and not spec.retry_safe and exec_error is not None:",
+      "arion/orchestration/engine.py:6034: recovery_needed = mutating and not spec.retry_safe and (exec_error is not None or verify_failed)"
+    ]
+  }
+}

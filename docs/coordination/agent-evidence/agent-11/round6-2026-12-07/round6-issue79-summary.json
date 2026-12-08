@@ -1,0 +1,183 @@
+{
+  "round": "Round 6 / Issue #79 (December 7 Work Orders)",
+  "canonical_round6_remediation_verdict": "NOT RUN \u2014 awaiting Agent 1 verified remediation descendant SHA",
+  "proposal_958511d_verdict": "FAIL (partial fix: closes _execute_attempts in-step mutating retry, leaves R6-A11-01..04 & R6-A11-05 cross-replan replay open)",
+  "lineage_and_refs": {
+    "is_shallow_repository": false,
+    "remote_main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "remote_candidate_refs": {
+      "refs/heads/candidate/reliability-2026-12-05": "5c505a413de867d485a53ad8d66da5bd097cb9c2"
+    },
+    "canonical_round6_remediation_ref_published": false,
+    "frozen_baseline": {
+      "sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "tree": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+      "arion_subtree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709",
+      "tests_subtree": "bba9a3b9de9310f3cd79cc826ae6cd0d73ce9335",
+      "arion_resource_files": 0
+    },
+    "agent6_scoped_proposal": {
+      "sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "parents": [
+        "5c505a413de867d485a53ad8d66da5bd097cb9c2"
+      ],
+      "is_direct_descendant_of_frozen_5c505a4": true,
+      "merge_base_with_5c505a4": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "merge_base_with_main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+      "ahead_behind_vs_5c505a4": "0\t1",
+      "tree": "f4d65477b36204362df01b11101303a3cfd1886e",
+      "arion_subtree": "c8a503ce6be44bc1a4603026fb60a22c73d4a4c0",
+      "tests_subtree": "c30187e6a89daa30387f33fcf58b60ad53a8e13f",
+      "changed_files_from_5c505a4": [
+        "arion/capabilities/registry.py",
+        "arion/orchestration/engine.py",
+        "tests/test_round5_retry_declaration_gates.py"
+      ],
+      "arion_resource_files": 0,
+      "approval_status": "PROPOSAL ONLY \u2014 NOT Agent-1-approved Round 6 canonical remediation ref"
+    }
+  },
+  "frozen_5c505a4_results": {
+    "agent6_17_gates_on_5c505a4": {
+      "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "target": "tests/test_round5_retry_declaration_gates.py",
+      "exit_code": 1,
+      "counts": {
+        "collected": 17,
+        "passed": 5,
+        "failed": 12,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-5c505a4-agent6-17gates.txt"
+    },
+    "fresh11_18_cases_on_5c505a4": {
+      "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "target": "tests/independent/fresh-agent-11",
+      "exit_code": 1,
+      "counts": {
+        "collected": 18,
+        "passed": 10,
+        "failed": 8,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-5c505a4-fresh11-18cases.txt"
+    },
+    "agent11_r5_10_cases_on_5c505a4": {
+      "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "target": "tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py",
+      "exit_code": 1,
+      "counts": {
+        "collected": 10,
+        "passed": 6,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-5c505a4-agent11-r5-10cases.txt"
+    },
+    "agent11_r6_10_cases_on_5c505a4": {
+      "source_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+      "target": "tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py",
+      "exit_code": 1,
+      "counts": {
+        "collected": 10,
+        "passed": 4,
+        "failed": 6,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-5c505a4-agent11-r6-10cases.txt"
+    }
+  },
+  "proposal_958511d_results": {
+    "agent6_17_gates_on_958511d": {
+      "source_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "target": "tests/test_round5_retry_declaration_gates.py",
+      "exit_code": 0,
+      "counts": {
+        "collected": 17,
+        "passed": 17,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-958511d-agent6-17gates.txt"
+    },
+    "fresh11_18_cases_on_958511d": {
+      "source_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "target": "tests/independent/fresh-agent-11",
+      "exit_code": 1,
+      "counts": {
+        "collected": 18,
+        "passed": 12,
+        "failed": 6,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-958511d-fresh11-18cases.txt"
+    },
+    "agent11_r5_10_cases_on_958511d": {
+      "source_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "target": "tests/independent/agent-11/test_agent11_round5_retry_declaration_audit.py",
+      "exit_code": 1,
+      "counts": {
+        "collected": 10,
+        "passed": 8,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-958511d-agent11-r5-10cases.txt"
+    },
+    "agent11_r6_10_cases_on_958511d": {
+      "source_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+      "target": "tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py",
+      "exit_code": 1,
+      "counts": {
+        "collected": 10,
+        "passed": 5,
+        "failed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "xfailed": 0
+      },
+      "log_file": "pytest-958511d-agent11-r6-10cases.txt"
+    }
+  },
+  "resource_governor_isolation_check": {
+    "base_sha": "958511d37117dbfac5761b2165d9e03073e31ac6",
+    "overlaid_resource_sha": "fd3af58206869c1648d871aaacb11a41eef462af",
+    "exit_code": 0,
+    "summary": "172 passed in 0.67s"
+  },
+  "three_non_shared_test_compatibility_verification": {
+    "non_shared_test_files_updated": [
+      "tests/test_irreversible_mutation_locking.py",
+      "tests/test_round21_outcome_truth.py",
+      "tests/test_semantics.py"
+    ],
+    "shared_gate_files_edited": [],
+    "suites_verified": [
+      "tests/test_irreversible_mutation_locking.py",
+      "tests/test_round21_outcome_truth.py",
+      "tests/test_semantics.py",
+      "tests/test_capabilities.py",
+      "tests/test_round3_coordination_gates.py",
+      "tests/test_round3_release_gates.py",
+      "tests/test_mutation_crash_integrity.py",
+      "tests/test_mutation_recovery_invariant.py",
+      "tests/test_verification_engine_authority.py"
+    ],
+    "exit_code": 0,
+    "summary": "142 passed, 1 skipped in 16.27s"
+  }
+}

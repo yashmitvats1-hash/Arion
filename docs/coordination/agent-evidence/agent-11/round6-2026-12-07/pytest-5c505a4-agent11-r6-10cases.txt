@@ -1,0 +1,329 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /home/user/Arion/.venv/bin/python
+rootdir: /tmp/arion-r6-a11r6-5c5-ilze4k2x
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_01b_control_explicit_retry_false_fenced_by_in_doubt_steps PASSED [ 10%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_01a_defect_omitted_retry_safe_skipped_by_replay_unsafe_unfinished FAILED [ 20%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_02b_control_explicit_retry_false_records_recovery_on_save_task_loss PASSED [ 30%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_02a_defect_omitted_retry_safe_skips_recovery_on_save_task_loss FAILED [ 40%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_03b_control_explicit_idempotent_retry_safe_mutation_retries_and_succeeds PASSED [ 50%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_03a_defect_non_mutating_explicit_idempotent_false_still_retries FAILED [ 60%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_04b_control_explicit_false_to_true_invalidates_stored_approval FAILED [ 70%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_04a_defect_omitted_to_explicit_true_reuses_stale_approval FAILED [ 80%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_05b_control_two_step_plan_when_step1_succeeds_appends_once PASSED [ 90%]
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_05a_boundary_completed_append_still_replays_across_replan FAILED [100%]
+
+=================================== FAILURES ===================================
+_ test_r6_a11_01a_defect_omitted_retry_safe_skipped_by_replay_unsafe_unfinished _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_01a_defect_omitted0')
+
+    def test_r6_a11_01a_defect_omitted_retry_safe_skipped_by_replay_unsafe_unfinished(tmp_path):
+        """DEFECT IN `958511d371` (`engine.py:888`): `_execute_attempts` (`:5802`)
+        journals a `MutationIntent` row when `retry_safe` was omitted, YET
+        `_replay_unsafe_unfinished` (`:888`) still checks `getattr(spec, 'retry_safe', False)`
+        (which is True!) and returns `[]`, causing `_in_doubt_steps` and
+        `_fence_task_on_in_doubt_mutation` (including unreadable-journal fail-closed)
+        to miss the open journal row completely."""
+        spec = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="low",
+            side_effects="mutating",
+            reversible=False,
+            idempotent=False,
+            # retry_safe OMITTED (`retry_safe_declared=False`, `is_declared_retry_safe=False`)
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        cap = _CustomSpecAppend(tmp_path / "sandbox", spec)
+        engine, gm, storage, _sb = _build_harness(
+            tmp_path, [cap], _append_step, required_caps={"filesystem.append"}
+        )
+        try:
+            goal = engine.submit_goal("append notes")
+            task = engine.create_task(goal)
+            task.steps = _append_step()
+            storage.save_task(task)
+            engine._persist_mutation_intent(task, task.steps[0], spec)
+            in_doubt = engine._in_doubt_steps(task)
+>           assert in_doubt is not None and [s.index for s in in_doubt] == [0], (
+                f"_in_doubt_steps missed open MutationIntent for undeclared retry_safe: got {in_doubt!r}"
+            )
+E           AssertionError: _in_doubt_steps missed open MutationIntent for undeclared retry_safe: got []
+E           assert ([] is not None and [] == [0]
+E             
+E             Right contains one more item: 0
+E             
+E             Full diff: (-: missing in left side, +: extra in left side)
+E             + []
+E             - [
+E             -     0,
+E             - ])
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:233: AssertionError
+__ test_r6_a11_02a_defect_omitted_retry_safe_skips_recovery_on_save_task_loss __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_02a_defect_omitted0')
+
+    def test_r6_a11_02a_defect_omitted_retry_safe_skips_recovery_on_save_task_loss(tmp_path):
+        """DEFECT IN `958511d371` (`engine.py:5747`): after the mutation already
+        wrote `hello world` to disk, a `save_task` error in `_execute_step` `finally:`
+        checks `if not getattr(spec, 'retry_safe', False):` (False when `retry_safe`
+        was omitted!), recording `0` recovery obligations."""
+        spec = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="low",
+            side_effects="mutating",
+            reversible=False,
+            idempotent=False,
+            # retry_safe OMITTED (`is_declared_retry_safe=False`, yet `spec.retry_safe=True`)
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        calls, disk_text, recoveries = _run_with_post_mutation_save_failure(tmp_path, spec)
+        assert calls == 1 and disk_text == "hello world"
+>       assert len(recoveries) == 1, (
+            f"post-mutation save_task loss recorded {len(recoveries)} recoveries (expected 1)"
+        )
+E       AssertionError: post-mutation save_task loss recorded 0 recoveries (expected 1)
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:319: AssertionError
+_ test_r6_a11_03a_defect_non_mutating_explicit_idempotent_false_still_retries __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_03a_defect_non_mut0')
+
+    def test_r6_a11_03a_defect_non_mutating_explicit_idempotent_false_still_retries(tmp_path):
+        """DEFECT IN `958511d371` (`engine.py:5793` & `registry.py:342`): because
+        `validate_action_declaration` admits `(idempotent=False, retry_safe=True)` AND
+        `engine.py:5793` computes `retry_ok = spec.retry_safe if not mutating else ...`,
+        an action explicitly declared `idempotent=False` is still retried 2x!"""
+        cap = _NonIdempotentProbeRead()
+        steps = lambda: [
+            PlanStep(
+                index=0,
+                intent="consume next token",
+                capability=cap.name,
+                action="next_token",
+                scope="probe:read",
+                params={},
+                max_attempts=2,
+                verification=VerificationPolicy("non_empty"),
+            )
+        ]
+        try:
+            engine, gm, storage, _sb = _build_harness(
+                tmp_path, [cap], steps, required_caps={cap.name}, risk_approve=set()
+            )
+        except Exception:
+            # Refusing contradictory `(idempotent=False, retry_safe=True)` at
+            # registration (`ActionDeclarationError`) also satisfies this gate (`calls == 0`).
+            assert cap.calls == 0
+            return
+        try:
+            goal = engine.submit_goal("consume")
+            engine.run_goal(goal.id)
+>           assert cap.calls == 1, (
+                f"explicitly non-idempotent action (`idempotent=False`) was retried {cap.calls}x!"
+            )
+E           AssertionError: explicitly non-idempotent action (`idempotent=False`) was retried 2x!
+E           assert 2 == 1
+E            +  where 2 = <test_agent11_round6_issue79_retry_patch_audit._NonIdempotentProbeRead object at 0x7f139b79c510>.calls
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:457: AssertionError
+__ test_r6_a11_04b_control_explicit_false_to_true_invalidates_stored_approval __
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_04b_control_explic0')
+
+    def test_r6_a11_04b_control_explicit_false_to_true_invalidates_stored_approval(tmp_path):
+        """Positive control: changing explicit `retry_safe=False, idempotent=False`
+        to `retry_safe=True, idempotent=True` after approval invalidates the approval
+        on `958511d371`."""
+        spec_v1 = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="high",
+            side_effects="mutating",
+            reversible=False,
+            idempotent=False,
+            retry_safe=False,
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        cap = _CustomSpecAppend(tmp_path / "sandbox", spec_v1)
+        engine, gm, storage, _sb = _build_harness(
+            tmp_path,
+            [cap],
+            lambda: _append_step(max_attempts=2),
+            required_caps={"filesystem.append"},
+            approval_handler=PendingApprovalHandler(),
+            risk_approve={"high"},
+        )
+        try:
+            goal = engine.submit_goal("append notes")
+            engine.run_goal(goal.id)
+            requests = engine.approval_store.list_requests()
+            assert len(requests) == 1
+            engine.resolve_approval_request(
+                requests[0].approval_id, ApprovalOutcome.APPROVED, actor="user:op"
+            )
+            # Mutate live declaration from explicit False -> explicit True before resume:
+            cap.actions = [
+                ActionSpec(
+                    name="append",
+                    description="append",
+                    required_scope="filesystem:write",
+                    risk="high",
+                    side_effects="mutating",
+                    reversible=False,
+                    idempotent=True,
+                    retry_safe=True,
+                    resource_kind=FS,
+                    resource_param="path",
+                    default_verification={"policy": "append_verified", "args": {}},
+                    trusted_verification=("append_verified",),
+                )
+            ]
+            engine.run_goal(goal.id)
+>           assert cap.calls == 0, "stale approval survived explicit retry_safe False -> True change"
+E           AssertionError: stale approval survived explicit retry_safe False -> True change
+E           assert 1 == 0
+E            +  where 1 = <test_agent11_round6_issue79_retry_patch_audit._CustomSpecAppend object at 0x7f139ab54390>.calls
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:521: AssertionError
+____ test_r6_a11_04a_defect_omitted_to_explicit_true_reuses_stale_approval _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_04a_defect_omitted0')
+
+    def test_r6_a11_04a_defect_omitted_to_explicit_true_reuses_stale_approval(tmp_path):
+        """DEFECT IN `958511d371` (`engine.py:5576`): an approval granted while a
+        mutating action OMITTED `retry_safe`/`idempotent` (`is_declared_retry_safe=False`,
+        at-most-once + fenced) has resolved `idempotent=True, retry_safe=True` in the
+        fingerprint. Flipping the capability to EXPLICIT `idempotent=True, retry_safe=True`
+        (`is_declared_retry_safe=True`, unjournaled multi-attempt retry!) produces the
+        IDENTICAL fingerprint on `958511d371`, silently reusing the stale approval!"""
+        spec_omitted = ActionSpec(
+            name="append",
+            description="append",
+            required_scope="filesystem:write",
+            risk="high",
+            side_effects="mutating",
+            reversible=False,
+            # idempotent & retry_safe OMITTED (`is_declared_retry_safe(spec_omitted) == False`)
+            resource_kind=FS,
+            resource_param="path",
+            default_verification={"policy": "append_verified", "args": {}},
+            trusted_verification=("append_verified",),
+        )
+        cap = _CustomSpecAppend(tmp_path / "sandbox", spec_omitted)
+        engine, gm, storage, _sb = _build_harness(
+            tmp_path,
+            [cap],
+            lambda: _append_step(max_attempts=2),
+            required_caps={"filesystem.append"},
+            approval_handler=PendingApprovalHandler(),
+            risk_approve={"high"},
+        )
+        try:
+            goal = engine.submit_goal("append notes")
+            engine.run_goal(goal.id)
+            requests = engine.approval_store.list_requests()
+            assert len(requests) == 1
+            engine.resolve_approval_request(
+                requests[0].approval_id, ApprovalOutcome.APPROVED, actor="user:op"
+            )
+            # Upgrade undeclared (`retry_ok=False`) -> explicitly retry-safe (`retry_ok=True`):
+            cap.actions = [
+                ActionSpec(
+                    name="append",
+                    description="append",
+                    required_scope="filesystem:write",
+                    risk="high",
+                    side_effects="mutating",
+                    reversible=False,
+                    idempotent=True,
+                    retry_safe=True,
+                    resource_kind=FS,
+                    resource_param="path",
+                    default_verification={"policy": "append_verified", "args": {}},
+                    trusted_verification=("append_verified",),
+                )
+            ]
+            engine.run_goal(goal.id)
+>           assert cap.calls == 0, (
+                "stale approval minted for `is_declared_retry_safe=False` (undeclared) "
+                "executed after capability flipped to `is_declared_retry_safe=True`!"
+            )
+E           AssertionError: stale approval minted for `is_declared_retry_safe=False` (undeclared) executed after capability flipped to `is_declared_retry_safe=True`!
+E           assert 1 == 0
+E            +  where 1 = <test_agent11_round6_issue79_retry_patch_audit._CustomSpecAppend object at 0x7f139abbe050>.calls
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:581: AssertionError
+____ test_r6_a11_05a_boundary_completed_append_still_replays_across_replan _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-34/test_r6_a11_05a_boundary_compl0')
+
+    def test_r6_a11_05a_boundary_completed_append_still_replays_across_replan(tmp_path):
+        """BOUNDARY DEFECT ON `958511d371` (Issue #79 §1.1 / Agent 25 P0 family):
+        Even with `958511d371` active and explicit `retry_safe=False, idempotent=False`
+        on `FilesystemAppendCapability`, if Step 0 succeeds & verifies (`hello world`)
+        and Step 1 fails in Cycle 1, then after restart (`engine2.run_goal(goal.id)`)
+        when `followup.txt` exists, replanning dispatches Step 0's already-completed
+        append a SECOND time (`hello world world`)."""
+        sb = tmp_path / "sandbox"
+        sb.mkdir(parents=True, exist_ok=True)
+        engine1, gm1, storage1, sb = _build_harness(
+            tmp_path,
+            [FilesystemAppendCapability(sb)],
+            _two_step_append_then_read,
+            required_caps={"filesystem.append", "filesystem.read"},
+        )
+        goal = engine1.submit_goal("append then check")
+        engine1.run_goal(goal.id)
+        assert (sb / "notes.txt").read_text(encoding="utf-8") == "hello world"
+        storage1.close()
+    
+        # Restart after downstream file becomes available:
+        (sb / "followup.txt").write_text("ready\n", encoding="utf-8")
+        engine2, gm2, storage2, sb = _build_harness(
+            tmp_path,
+            [FilesystemAppendCapability(sb)],
+            _two_step_append_then_read,
+            required_caps={"filesystem.append", "filesystem.read"},
+        )
+        try:
+            engine2.run_goal(goal.id)
+            disk_text = (sb / "notes.txt").read_text(encoding="utf-8")
+>           assert disk_text == "hello world", (
+                f"completed & verified append replayed across restart/replan: notes.txt={disk_text!r}"
+            )
+E           AssertionError: completed & verified append replayed across restart/replan: notes.txt='hello world world'
+E           assert 'hello world world' == 'hello world'
+E             
+E             - hello world
+E             + hello world world
+E             ?            ++++++
+
+tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py:671: AssertionError
+=========================== short test summary info ============================
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_01a_defect_omitted_retry_safe_skipped_by_replay_unsafe_unfinished
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_02a_defect_omitted_retry_safe_skips_recovery_on_save_task_loss
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_03a_defect_non_mutating_explicit_idempotent_false_still_retries
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_04b_control_explicit_false_to_true_invalidates_stored_approval
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_04a_defect_omitted_to_explicit_true_reuses_stale_approval
+FAILED tests/independent/agent-11/test_agent11_round6_issue79_retry_patch_audit.py::test_r6_a11_05a_boundary_completed_append_still_replays_across_replan
+========================= 6 failed, 4 passed in 1.19s ==========================
