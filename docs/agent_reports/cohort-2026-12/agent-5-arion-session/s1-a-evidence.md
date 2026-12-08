@@ -1,7 +1,7 @@
 # Agent 5 S1-A evidence update — Issue #92
 
 **Role:** Agent 5 — Intelligence, cognition & learning
-**Report/source commit:** `68904a374a6026463bf12c505074e528184b0b4b`
+**Evidence execution SHA:** `68904a374a6026463bf12c505074e528184b0b4b` (report-only child of the inspected source)
 **Inspected source baseline:** `main@77dad38ed05e4992a471f86c205a626e96ab81a0`
 **Evidence type:** SOURCE inspection + LOCAL pytest + LOCAL synthetic disposable probes. No CI was run.
 **Release:** HOLD / NOT READY.
