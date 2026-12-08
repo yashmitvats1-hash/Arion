@@ -1,0 +1,144 @@
+AGENT 24 / ISSUE #79 ROUND 6 — ORDERED MEMORY-INTEGRITY MATRIX (42 rows, 23 controls+guards, 19 open)
+export=/tmp/a24-r6/exp-working
+command=run_memory_matrix.sh /tmp/a24-r6/exp-working
+---------------------------------------------------------------
+tree under test : /tmp/a24-r6/exp-working
+imported arion  : /tmp/a24-r6/exp-working/arion/__init__.py
+python          : Python 3.11.2
+matrix          : /home/user/Arion/docs/coordination/agent-evidence/agent-24/memory-integrity-ordered-matrix.json
+mode            : --runxfail (ordinary execution)
+
+FFFFFF.F.........FFFF..FFF...FF......FFF..                               [100%]
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE ValueError
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_memory_admission_provenance.py:903: Failed: DID NOT RAISE ValueError
+E   AssertionError: store write boundary admitted ungrounded polarity claim(s): ["filesystem.read/read on 'README.md' is achievable", "filesystem.write/write on 'report.txt' is not permitted by current policy", "filesystem.read/read on 'missing.txt' failed before (execution)"]
+    assert (['filesystem.... (execution)'] == []
+      
+      Left contains 3 more items, first extra item: "filesystem.read/read on 'README.md' is achievable"
+      Use -v to get more diff)
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:246: AssertionError: store write boundary admitted ungrounded polarity claim(s): ["filesystem.read/read on 'README.md' is achievable", "filesystem.write/write on 'report.txt' is not permitted by current policy", "filesystem.read/read on 'missing.txt' failed before (execution)"]
+E   AssertionError: write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}
+    assert not True
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:410: AssertionError: write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}
+E   AssertionError: facade write boundary durably admitted a polarity claim with fabricated episode provenance (returned=True, active=["filesystem.write/write on 'report.txt' is not permitted by current policy"])
+    assert (not True)
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:342: AssertionError: facade write boundary durably admitted a polarity claim with fabricated episode provenance (returned=True, active=["filesystem.write/write on 'report.txt' is not permitted by current policy"])
+E   AssertionError: failure-polarity claim with a fabricated episode id was admitted (returned=True, active=[])
+    assert (not True)
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round6_memory_matrix.py:269: AssertionError: failure-polarity claim with a fabricated episode id was admitted (returned=True, active=[])
+E   AssertionError: achievability claim citing a FAILED episode was admitted (returned=True, active=[])
+    assert (not True)
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round6_memory_matrix.py:233: AssertionError: achievability claim citing a FAILED episode was admitted (returned=True, active=[])
+E   AssertionError: read boundary failed OPEN: revalidation error admitted unsupported achievable belief(s) ["filesystem.read/read on 'README.md' is achievable"]
+    assert [Belief(belie...10641+00:00')] == []
+      
+      Left contains one more item: Belief(belief_id='b_r4_poison', category='semantic', statement="filesystem.read/read on 'README.md' is achievable", co...on=1, superseded_at=None, created_at='2026-12-07T08:11:02.210583+00:00', updated_at='2026-12-07T08:11:02.210641+00:00')
+      Use -v to get more diff
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round4_candidate_gates.py:271: AssertionError: read boundary failed OPEN: revalidation error admitted unsupported achievable belief(s) ["filesystem.read/read on 'README.md' is achievable"]
+E   AssertionError: strategy boundary trusted a durably superseded optimistic belief: capability_verified
+    assert 'capability_verified' != 'capability_verified'
+     +  where 'capability_verified' = Strategy(strategy_id='strat_8a67e77bd1b7', name='capability_verified', description='a prior belief confirms the approa...ef_ids': ['b_retired_positive'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-07T08:11:02.813846+00:00').name
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round4_candidate_gates.py:369: AssertionError: strategy boundary trusted a durably superseded optimistic belief: capability_verified
+E   AssertionError: Rule 2 trusted a durably superseded negative belief -> defer_retry
+    assert 'defer_retry' != 'defer_retry'
+     +  where 'defer_retry' = Strategy(strategy_id='strat_a26a3257249e', name='defer_retry', description='beliefs indicate the goal is currently blo...ids': ['belief_r5_retired_neg'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-07T08:11:02.815143+00:00').name
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:277: AssertionError: Rule 2 trusted a durably superseded negative belief -> defer_retry
+E   AssertionError: Rule 4 trusted a durably superseded optimistic belief -> capability_verified
+    assert 'capability_verified' != 'capability_verified'
+     +  where 'capability_verified' = Strategy(strategy_id='strat_7e6db1ede6e4', name='capability_verified', description='a prior belief confirms the approa...ids': ['belief_r5_retired_pos'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-07T08:11:02.815952+00:00').name
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round5_acceptance_gates.py:305: AssertionError: Rule 4 trusted a durably superseded optimistic belief -> capability_verified
+E   AssertionError: belief about 'alpha.txt' hijacked unrelated goal via stop-word 'on' -> 'defer_retry'
+    assert 'defer_retry' == 'direct'
+      
+      - direct
+      + defer_retry
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_memory_admission_provenance.py:1244: AssertionError: belief about 'alpha.txt' hijacked unrelated goal via stop-word 'on' -> 'defer_retry'
+E   AssertionError: 5 older failed episodes crowded out the newer verified success in MemoryRetriever (outcomes=['failed', 'failed', 'failed', 'failed', 'failed'])
+    assert False
+     +  where False = any(<generator object test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval.<locals>.<genexpr> at 0x7f84bbb4bd30>)
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_poisoning_and_correction.py:1323: AssertionError: 5 older failed episodes crowded out the newer verified success in MemoryRetriever (outcomes=['failed', 'failed', 'failed', 'failed', 'failed'])
+E   AssertionError: newer verified success failed to survive small retrieval window (budget=ContextBudget(max_episodes=2, max_reflections=2, max_chars=2000, recency_window=5)) and left stale avoid active: [MemoryGuidance(guidance_id='guide_a352db8ee0f4', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_9e91bb29e9b7', reflection_id='refl_386ab8cfe401', confidence='medium', importance=0.7)]
+    assert not [MemoryGuidance(guidance_id='guide_a352db8ee0f4', category='avoid', capability='filesystem.read', action='read', resou...uisites first.', episode_id='ep_9e91bb29e9b7', reflection_id='refl_386ab8cfe401', confidence='medium', importance=0.7)]
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:612: AssertionError: newer verified success failed to survive small retrieval window (budget=ContextBudget(max_episodes=2, max_reflections=2, max_chars=2000, recency_window=5)) and left stale avoid active: [MemoryGuidance(guidance_id='guide_a352db8ee0f4', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='Retry with adjusted parameters or a different approach; verify prerequisites first.', episode_id='ep_9e91bb29e9b7', reflection_id='refl_386ab8cfe401', confidence='medium', importance=0.7)]
+E   AssertionError: unrelated 'other.txt' successes crowded out newer verified 'README.md' episode and resurrected stale avoid('README.md'): [MemoryGuidance(guidance_id='guide_4df59fc4c04f', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='', episode_id='ep_a5ad589de797', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_4e4e4c10da40', category='prefer', capability='filesystem.read', action='read', resource='other.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_c7d7aa386c2d', reflection_id='refl_e8ec719db03a', confidence='high', importance=0.5)]
+    assert not [MemoryGuidance(guidance_id='guide_4df59fc4c04f', category='avoid', capability='filesystem.read', action='read', resou...README.md'", recommendation='', episode_id='ep_a5ad589de797', reflection_id=None, confidence='medium', importance=0.7)]
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:708: AssertionError: unrelated 'other.txt' successes crowded out newer verified 'README.md' episode and resurrected stale avoid('README.md'): [MemoryGuidance(guidance_id='guide_4df59fc4c04f', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='', episode_id='ep_a5ad589de797', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_4e4e4c10da40', category='prefer', capability='filesystem.read', action='read', resource='other.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_c7d7aa386c2d', reflection_id='refl_e8ec719db03a', confidence='high', importance=0.5)]
+E   AssertionError: reflection refl_6e49fc923cbb07d0 minted positive claim 'all planned steps succeeded': 'all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities. reuse this exact plan.'
+    assert 'all planned...ps succeeded' not in 'all planned... exact plan.'
+      
+      'all planned steps succeeded' is contained here:
+        all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities. reuse this exact plan.
+      ? +++++++++++++++++++++++++++
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_memory_admission_provenance.py:219: AssertionError: reflection refl_6e49fc923cbb07d0 minted positive claim 'all planned steps succeeded': 'all planned steps succeeded and passed verification. goal read secret.txt is achievable with current capabilities. reuse this exact plan.'
+E   AssertionError: hallucinated model reflection on a failed episode minted achievable belief(s): ['Goal read secret.txt is achievable with current capabilities.']
+    assert [Belief(belie...65253+00:00')] == []
+      
+      Left contains one more item: Belief(belief_id='belief_16b19975da59', category='procedural', statement='Goal read secret.txt is achievable with curr...on=1, superseded_at=None, created_at='2026-12-07T08:11:04.565251+00:00', updated_at='2026-12-07T08:11:04.565253+00:00')
+      Use -v to get more diff
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_round4_candidate_gates.py:327: AssertionError: hallucinated model reflection on a failed episode minted achievable belief(s): ['Goal read secret.txt is achievable with current capabilities.']
+E   AssertionError: cross-batch stale negative belief survived newer verified success: ["Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."]
+    assert ["Goal 'inspe...thorization."] == []
+      
+      Left contains one more item: "Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."
+      Use -v to get more diff
+/tmp/a24-matrix-gnzG9A/tests/independent/agent-24/test_agent24_issue45_canonical_gates.py:518: AssertionError: cross-batch stale negative belief survived newer verified success: ["Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."]
+E   AssertionError: episode.verification lost audit event provenance: {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': True, 'outcomes': {'0': 'succeeded'}, 'policies': {'0': 'non_empty'}}
+    assert None
+     +  where None = <built-in method get of dict object at 0x7f84bb0f50c0>('event_ids')
+     +    where <built-in method get of dict object at 0x7f84bb0f50c0> = {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], ...}.get
+     +      where {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], ...} = Episode(episode_id='ep_53f27c9f20d9', goal='read flaky.txt', outcome='completed', task_id='task_d3413c681b96', goal_id...lifecycle='consolidated', created_at='2026-12-07T08:11:05.155420+00:00', updated_at='2026-12-07T08:11:05.161256+00:00').verification
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_memory_admission_provenance.py:985: AssertionError: episode.verification lost audit event provenance: {'passed': [0], 'failed': [], 'skipped': [], 'denied': [], 'unverifiable': [], 'in_doubt': [], 'not_run': [], 'required': [0], 'optional': [], 'achieved': True, 'outcomes': {'0': 'succeeded'}, 'policies': {'0': 'non_empty'}}
+E   AssertionError: active belief belief_951909328311 retains dangling provenance to deleted episode ep_c8f8e0fca1fb
+    assert None is not None
+     +  where None = get_episode('ep_c8f8e0fca1fb')
+     +    where get_episode = <arion.memory.store.SQLiteMemoryStore object at 0x7f84bb2940d0>.get_episode
+     +      where <arion.memory.store.SQLiteMemoryStore object at 0x7f84bb2940d0> = <arion.orchestration.engine.ArionEngine object at 0x7f84bbc82bd0>.memory
+/tmp/a24-matrix-gnzG9A/tests/test_agent24_memory_admission_provenance.py:1031: AssertionError: active belief belief_951909328311 retains dangling provenance to deleted episode ep_c8f8e0fca1fb
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_r5_ctrl01_supported_denial_belief_is_admitted_and_selects_defer_retry
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined
+PASSED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_29_read_boundary_retires_permission_claim_without_denial
+PASSED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_30_read_boundary_retires_failure_claim_without_execution_failure
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m21_legacy_completed_episode_label_trusted_without_revalidation_poisons_post_restart_planning
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m22_legacy_poisoned_belief_trusted_without_episode_revalidation_drives_capability_verified
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_01_import_fingerprint_and_genuine_verified_belief_promotes_cleanly
+PASSED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_r6_ctrl01_cross_goal_separation_keeps_unrelated_goal_direct
+PASSED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_r6_ctrl02_supported_positive_belief_still_selects_capability_verified
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m15_later_genuine_success_must_supersede_prior_failure_and_unblock_planning
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m16_policy_grant_and_verified_success_must_retire_stale_denial_belief_and_avoid
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_02_newer_real_failure_after_prior_success_reinstates_avoid_across_restart
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m05_vacuous_schema_keys_on_error_observation_must_not_mint_positive_knowledge
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m06_completed_episode_without_succeeded_resource_must_not_fallback_to_prefer
+PASSED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl01_import_attestation_and_genuine_verified_success_is_admitted
+PASSED tests/test_agent24_memory_admission_provenance.py::test_m12_contradictory_beliefs_on_same_subject_coexist_without_contradiction_record
+PASSED tests/test_agent24_poisoning_and_correction.py::test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m09_belief_without_provenance_evidence_must_be_rejected
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance
+FAILED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_28_facade_rejects_failure_claim_with_fabricated_episode
+FAILED tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_27_facade_rejects_achievability_claim_citing_failed_episode
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_24_strategy_rule2_ignores_superseded_negative_belief
+FAILED tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_25_strategy_rule4_ignores_superseded_achievable_belief
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart
+FAILED tests/test_agent24_poisoning_and_correction.py::test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief
+FAILED tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m10_episode_retains_retry_verification_conflict_and_event_provenance
+FAILED tests/test_agent24_memory_admission_provenance.py::test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance
+19 failed, 23 passed in 3.90s
+
+exit=1  (0 = every matrix gate and control passed on /tmp/a24-r6/exp-working)

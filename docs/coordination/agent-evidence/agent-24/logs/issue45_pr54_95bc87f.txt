@@ -1,0 +1,31 @@
+# Agent 24 Isolated Clean-Venv Run (--runxfail)
+head_label: pr54_95bc87f
+tested_sha: 95bc87f5306503b8d23c8308b84f242378b72202
+arion_tree_sha: cd22b409fbf6f86037fbaa408024a6db219380c5
+verified_import_path: /tmp/iso-pr54_95bc87f/arion/__init__.py
+
+.....................FF.F                                                [100%]
+=================================== FAILURES ===================================
+_ test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries _
+tests/_a24_eval/test_p15_19.py:410: in test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+    assert not write_accepted_empty, (
+E   AssertionError: write boundary failed: SQLiteCognitiveStore.persist_belief accepted empty provenance={}
+E   assert not True
+_ test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success _
+tests/_a24_eval/test_p15_19.py:518: in test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+    assert readme_neg == [], (
+E   AssertionError: cross-batch stale negative belief survived newer verified success: ["Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."]
+E   assert ["Goal 'inspe...thorization."] == []
+E     
+E     Left contains one more item: "Goal 'inspect project docs' failed and may need a different plan, capability, or authorization."
+E     Use -v to get more diff
+_ test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction _
+tests/_a24_eval/test_p15_19.py:708: in test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+    assert not [
+E   AssertionError: unrelated 'other.txt' successes crowded out newer verified 'README.md' episode and resurrected stale avoid('README.md'): [MemoryGuidance(guidance_id='guide_9f2c52ee5242', category='avoid', capability='filesystem.read', action='read', resource='README.md', strategy='alternative_action', reason="prior failure (execution): not a file: 'README.md'", recommendation='', episode_id='ep_f53bd49efe1e', reflection_id=None, confidence='medium', importance=0.7), MemoryGuidance(guidance_id='guide_5c3228c36886', category='prefer', capability='filesystem.read', action='read', resource='other.txt', strategy=None, reason='prior success', recommendation='Reuse a similar plan for comparable goals.', episode_id='ep_bd499217431b', reflection_id='refl_372c9cdd4e64', confidence='high', importance=0.5)]
+E   assert not [MemoryGuidance(guidance_id='guide_9f2c52ee5242', category='avoid', capability='filesystem.read', action='read', resou...README.md'", recommendation='', episode_id='ep_f53bd49efe1e', reflection_id=None, confidence='medium', importance=0.7)]
+=========================== short test summary info ============================
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success
+FAILED tests/_a24_eval/test_p15_19.py::test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction
+3 failed, 22 passed in 2.62s

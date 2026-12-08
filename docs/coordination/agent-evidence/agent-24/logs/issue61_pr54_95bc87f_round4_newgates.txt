@@ -1,0 +1,69 @@
+AGENT 24 / ISSUE #61 ROUND 4 — SAME-SHA VALIDATION (mode=runxfail)
+commit=95bc87f5306503b8d23c8308b84f242378b72202
+arion_tree=cd22b409fbf6f86037fbaa408024a6db219380c5
+imported_arion=/home/user/Arion/arion/__init__.py
+python=Python 3.11.2
+cwd=/tmp/iso-pr54
+command=pytest --runxfail -p no:cacheprovider -rA tests/independent/agent-24/test_agent24_round4_candidate_gates.py
+---------------------------------------------------------------
+....F                                                                    [100%]
+=================================== FAILURES ===================================
+____ test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs _____
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-22 (Round 4, focus area 4): StrategySelector.select does not skip "
+            "durably superseded beliefs (superseded_at set), so a retired belief still "
+            "selects capability_verified/defer_retry at the strategy boundary."
+        ),
+    )
+    def test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs():
+        selector = StrategySelector()
+        retired_positive = Belief(
+            belief_id="b_retired_positive",
+            category="semantic",
+            statement="Goal 'inspect project docs' is achievable with current capabilities.",
+            confidence=0.99,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_retired_positive"]},
+            source="deterministic",
+            superseded_at="2026-12-05T00:00:00+00:00",
+        )
+        retired_negative = Belief(
+            belief_id="b_retired_negative",
+            category="semantic",
+            statement=(
+                "Goal 'inspect project docs' failed and may need a different plan, "
+                "capability, or authorization."
+            ),
+            confidence=0.99,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_retired_negative"]},
+            source="deterministic",
+            superseded_at="2026-12-05T00:00:00+00:00",
+        )
+    
+        positive = selector.select("inspect project docs", [retired_positive], {}, [], None, None)
+        negative = selector.select("inspect project docs", [retired_negative], {}, [], None, None)
+        assert positive.name != "capability_verified", (
+            "strategy boundary trusted a durably superseded optimistic belief: "
+            f"{positive.name}"
+        )
+>       assert negative.name != "defer_retry", (
+            "strategy boundary trusted a durably superseded negative belief: "
+            f"{negative.name}"
+        )
+E       AssertionError: strategy boundary trusted a durably superseded negative belief: defer_retry
+E       assert 'defer_retry' != 'defer_retry'
+E        +  where 'defer_retry' = Strategy(strategy_id='strat_1ec5a87e129f', name='defer_retry', description='beliefs indicate the goal is currently blo...ef_ids': ['b_retired_negative'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-05T10:22:02.644364+00:00').name
+
+tests/independent/agent-24/test_agent24_round4_candidate_gates.py:373: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl01_import_attestation_and_genuine_verified_success_is_admitted
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl02_memory_disabled_run_succeeds_after_prior_failure
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors
+PASSED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief
+FAILED tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs
+1 failed, 4 passed in 0.42s

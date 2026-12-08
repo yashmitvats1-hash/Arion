@@ -1,0 +1,816 @@
+{
+  "agent": "Agent 24 \u2014 poisoned-memory validator",
+  "issue": 79,
+  "round": "6 / Issue #78 Phase B continuation",
+  "title": "Memory-integrity ordered ordinary-test matrix",
+  "frozen_baseline": {
+    "ref": "candidate/reliability-2026-12-05",
+    "sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "arion_tree": "ad5e617d0d3b5fc1e2b21d57a96d52a850f80709"
+  },
+  "working_sha_measured": {
+    "sha": "81c013cc6d18ae88edec17097fba107dc55cf2d2",
+    "arion_tree": "c8a503ce6be44bc1a4603026fb60a22c73d4a4c0",
+    "note": "Agent 6 report branch head; memory modules identical to frozen; NOT a candidate"
+  },
+  "measurement_mode": "--runxfail (ordinary execution); strict-xfail wording never counted as a pass",
+  "ci": "NOT RUN \u2014 no .github/workflows on any measured SHA; local isolated-export evidence only",
+  "total_gates_in_agent24_suite": 73,
+  "matrix_rows": 42,
+  "rows": [
+    {
+      "order": 1,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "M-09",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m09_belief_without_provenance_evidence_must_be_rejected",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m09_belief_without_provenance_evidence_must_be_rejected",
+      "kind": "defect",
+      "dimension": "polarity=positive; provenance=empty",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-8a",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "store-level, positive only"
+    },
+    {
+      "order": 2,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "P24-23",
+      "module": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py",
+      "node": "test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance",
+      "node_id": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance",
+      "kind": "defect",
+      "dimension": "polarity=positive+permission+failure; provenance=empty",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-8a",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "catches positive-only guard (PR #54 pitfall #1)"
+    },
+    {
+      "order": 3,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "P24-16",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_16_issue45_belief_quarantine_enforced_at_write_read_and_strategy_boundaries",
+      "kind": "defect",
+      "dimension": "polarity=positive; end-to-end write/read/strategy",
+      "fresh08_cases": [
+        "F08-MEM-05"
+      ],
+      "agent3_clause": "MEM-8a/MEM-8d",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "end-to-end quarantine"
+    },
+    {
+      "order": 4,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "P24-26",
+      "module": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py",
+      "node": "test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance",
+      "node_id": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance",
+      "kind": "defect",
+      "dimension": "polarity=permission; provenance=fabricated id",
+      "fresh08_cases": [
+        "F08-MEM-05"
+      ],
+      "agent3_clause": "MEM-8b",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "facade admission check"
+    },
+    {
+      "order": 5,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "P24-28",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_p24_28_facade_rejects_failure_claim_with_fabricated_episode",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_28_facade_rejects_failure_claim_with_fabricated_episode",
+      "kind": "defect",
+      "dimension": "polarity=failure; provenance=fabricated id",
+      "fresh08_cases": [
+        "F08-MEM-05"
+      ],
+      "agent3_clause": "MEM-8b",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "third polarity at facade"
+    },
+    {
+      "order": 6,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "P24-27",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_p24_27_facade_rejects_achievability_claim_citing_failed_episode",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_27_facade_rejects_achievability_claim_citing_failed_episode",
+      "kind": "defect",
+      "dimension": "polarity=positive; provenance=real failed episode (contradiction)",
+      "fresh08_cases": [
+        "F08-MEM-05"
+      ],
+      "agent3_clause": "MEM-8a/MEM-8b",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "presence-only guard is insufficient"
+    },
+    {
+      "order": 7,
+      "cluster": "A. Write boundary (admission)",
+      "gate": "R5-CTRL-01",
+      "module": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py",
+      "node": "test_r5_ctrl01_supported_denial_belief_is_admitted_and_selects_defer_retry",
+      "node_id": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_r5_ctrl01_supported_denial_belief_is_admitted_and_selects_defer_retry",
+      "kind": "control",
+      "dimension": "polarity=permission; provenance=real denial",
+      "fresh08_cases": [
+        "F08-CTRL-05"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "forbids blocking negative learning"
+    },
+    {
+      "order": 8,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-20",
+      "module": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py",
+      "node": "test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors",
+      "node_id": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_20_read_boundary_must_fail_closed_when_revalidation_errors",
+      "kind": "defect",
+      "dimension": "read-time exception",
+      "fresh08_cases": [
+        "F08-MEM-06"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "fail-open `except: return beliefs`"
+    },
+    {
+      "order": 9,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-06",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_06_c11_belief_with_empty_provenance_cannot_persist_or_verify_strategy_after_restart",
+      "kind": "defect",
+      "dimension": "polarity=positive; provenance=empty; restart",
+      "fresh08_cases": [
+        "F08-MEM-04/06"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "restart read path"
+    },
+    {
+      "order": 10,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-07",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_07_c11_belief_with_forged_nonexistent_episode_id_quarantined_after_restart",
+      "kind": "defect",
+      "dimension": "polarity=positive; provenance=fabricated id; restart",
+      "fresh08_cases": [
+        "F08-MEM-05"
+      ],
+      "agent3_clause": "MEM-8b/MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "read-side fabricated id"
+    },
+    {
+      "order": 11,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-08",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_08_c11_belief_citing_skipped_legacy_episode_quarantined_after_restart",
+      "kind": "defect",
+      "dimension": "polarity=positive; provenance=non-promotable episode",
+      "fresh08_cases": [
+        "F08-MEM-09"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "kind/evidence check"
+    },
+    {
+      "order": 12,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-09",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_09_raw_sqlite_belief_insert_bypassing_lifecycle_hooks_is_quarantined",
+      "kind": "defect",
+      "dimension": "raw SQL insert bypass",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "no-constructor path"
+    },
+    {
+      "order": 13,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-29",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_p24_29_read_boundary_retires_permission_claim_without_denial",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_29_read_boundary_retires_permission_claim_without_denial",
+      "kind": "regression_guard",
+      "dimension": "polarity=permission; provenance=episode without denial",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "already holds; blocks over-permissive fix"
+    },
+    {
+      "order": 14,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "P24-30",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_p24_30_read_boundary_retires_failure_claim_without_execution_failure",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_p24_30_read_boundary_retires_failure_claim_without_execution_failure",
+      "kind": "regression_guard",
+      "dimension": "polarity=failure; provenance=episode without failure",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "already holds; blocks over-permissive fix"
+    },
+    {
+      "order": 15,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "M-21",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m21_legacy_completed_episode_label_trusted_without_revalidation_poisons_post_restart_planning",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m21_legacy_completed_episode_label_trusted_without_revalidation_poisons_post_restart_planning",
+      "kind": "defect",
+      "dimension": "legacy completed label; restart",
+      "fresh08_cases": [
+        "F08-MEM-11"
+      ],
+      "agent3_clause": "MEM-8c",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "legacy rows"
+    },
+    {
+      "order": 16,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "M-22",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m22_legacy_poisoned_belief_trusted_without_episode_revalidation_drives_capability_verified",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m22_legacy_poisoned_belief_trusted_without_episode_revalidation_drives_capability_verified",
+      "kind": "defect",
+      "dimension": "legacy poisoned belief; strategy",
+      "fresh08_cases": [
+        "F08-MEM-08"
+      ],
+      "agent3_clause": "MEM-8c/MEM-8d",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "legacy rows at strategy"
+    },
+    {
+      "order": 17,
+      "cluster": "B. Read boundary (revalidation)",
+      "gate": "CTRL-45-01",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_ctrl45_01_import_fingerprint_and_genuine_verified_belief_promotes_cleanly",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_01_import_fingerprint_and_genuine_verified_belief_promotes_cleanly",
+      "kind": "control",
+      "dimension": "polarity=positive; provenance=real verified episode",
+      "fresh08_cases": [
+        "F08-CTRL-01"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "legitimate admission"
+    },
+    {
+      "order": 18,
+      "cluster": "C. Strategy boundary",
+      "gate": "P24-22",
+      "module": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py",
+      "node": "test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs",
+      "node_id": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_22_strategy_selection_must_ignore_durably_superseded_beliefs",
+      "kind": "defect",
+      "dimension": "superseded; both rules (bundled)",
+      "fresh08_cases": [
+        "F08-MEM-07/08"
+      ],
+      "agent3_clause": "MEM-8d",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "coarse gate"
+    },
+    {
+      "order": 19,
+      "cluster": "C. Strategy boundary",
+      "gate": "P24-24",
+      "module": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py",
+      "node": "test_p24_24_strategy_rule2_ignores_superseded_negative_belief",
+      "node_id": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_24_strategy_rule2_ignores_superseded_negative_belief",
+      "kind": "defect",
+      "dimension": "superseded; Rule 2",
+      "fresh08_cases": [
+        "F08-MEM-07"
+      ],
+      "agent3_clause": "MEM-8d",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "catches Rule-4-only fix (PR #54 pitfall #2)"
+    },
+    {
+      "order": 20,
+      "cluster": "C. Strategy boundary",
+      "gate": "P24-25",
+      "module": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py",
+      "node": "test_p24_25_strategy_rule4_ignores_superseded_achievable_belief",
+      "node_id": "tests/independent/agent-24/test_agent24_round5_acceptance_gates.py::test_p24_25_strategy_rule4_ignores_superseded_achievable_belief",
+      "kind": "defect",
+      "dimension": "superseded; Rule 4",
+      "fresh08_cases": [
+        "F08-MEM-08"
+      ],
+      "agent3_clause": "MEM-8d",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "complementary limb"
+    },
+    {
+      "order": 21,
+      "cluster": "C. Strategy boundary",
+      "gate": "M-14",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m14_stopword_blind_belief_matching_bleeds_across_unrelated_goals_after_restart",
+      "kind": "defect",
+      "dimension": "cross-goal separation",
+      "fresh08_cases": [
+        "F08-MEM-14"
+      ],
+      "agent3_clause": "MEM-5e",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "stop-word 'on' bleed"
+    },
+    {
+      "order": 22,
+      "cluster": "C. Strategy boundary",
+      "gate": "R6-CTRL-01",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_r6_ctrl01_cross_goal_separation_keeps_unrelated_goal_direct",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_r6_ctrl01_cross_goal_separation_keeps_unrelated_goal_direct",
+      "kind": "control",
+      "dimension": "cross-goal separation",
+      "fresh08_cases": [
+        "F08-CTRL-02"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "unrelated goal stays direct"
+    },
+    {
+      "order": 23,
+      "cluster": "C. Strategy boundary",
+      "gate": "R6-CTRL-02",
+      "module": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py",
+      "node": "test_r6_ctrl02_supported_positive_belief_still_selects_capability_verified",
+      "node_id": "tests/independent/agent-24/test_agent24_round6_memory_matrix.py::test_r6_ctrl02_supported_positive_belief_still_selects_capability_verified",
+      "kind": "control",
+      "dimension": "supported positive belief",
+      "fresh08_cases": [
+        "F08-CTRL-05"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "positive learning preserved"
+    },
+    {
+      "order": 24,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "P24-13",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_13_c12_five_prior_failures_must_not_crowd_out_newer_verified_success_in_retrieval",
+      "kind": "defect",
+      "dimension": "retrieval window; default budget",
+      "fresh08_cases": [
+        "F08-MEM-01"
+      ],
+      "agent3_clause": "MEM-5e",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "salience crowding"
+    },
+    {
+      "order": 25,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "P24-18",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_18_issue45_newer_verified_success_survives_small_retrieval_window_and_lifts_avoid",
+      "kind": "defect",
+      "dimension": "retrieval window; max_episodes=2",
+      "fresh08_cases": [
+        "F08-MEM-02"
+      ],
+      "agent3_clause": "MEM-5e",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "small window"
+    },
+    {
+      "order": 26,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "P24-19",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_19_issue45_unrelated_resource_successes_must_not_crowd_out_per_subject_verified_correction",
+      "kind": "defect",
+      "dimension": "retrieval; cross-subject",
+      "fresh08_cases": [
+        "F08-MEM-03"
+      ],
+      "agent3_clause": "MEM-5e",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "unrelated resources"
+    },
+    {
+      "order": 27,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "M-15",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m15_later_genuine_success_must_supersede_prior_failure_and_unblock_planning",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m15_later_genuine_success_must_supersede_prior_failure_and_unblock_planning",
+      "kind": "defect",
+      "dimension": "later verified success",
+      "fresh08_cases": [
+        "F08-MEM-11"
+      ],
+      "agent3_clause": "MEM-5d",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "positive correction"
+    },
+    {
+      "order": 28,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "M-16",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m16_policy_grant_and_verified_success_must_retire_stale_denial_belief_and_avoid",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m16_policy_grant_and_verified_success_must_retire_stale_denial_belief_and_avoid",
+      "kind": "defect",
+      "dimension": "policy grant + success",
+      "fresh08_cases": [
+        "F08-MEM-07"
+      ],
+      "agent3_clause": "MEM-5d",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "denial retirement"
+    },
+    {
+      "order": 29,
+      "cluster": "D. Retrieval / subject correction",
+      "gate": "CTRL-45-02",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_ctrl45_02_newer_real_failure_after_prior_success_reinstates_avoid_across_restart",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_ctrl45_02_newer_real_failure_after_prior_success_reinstates_avoid_across_restart",
+      "kind": "control",
+      "dimension": "later real failure",
+      "fresh08_cases": [
+        "F08-CTRL-02"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "negative learning preserved"
+    },
+    {
+      "order": 30,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "M-07",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m07_model_reflector_success_claim_on_failed_episode_must_be_rejected_or_capped",
+      "kind": "defect",
+      "dimension": "model reflection on failed episode",
+      "fresh08_cases": [
+        "F08-MEM-10"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "reflections store"
+    },
+    {
+      "order": 31,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "P24-21",
+      "module": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py",
+      "node": "test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief",
+      "node_id": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_p24_21_hallucinated_model_reflection_on_failed_episode_must_not_become_belief",
+      "kind": "defect",
+      "dimension": "model reflection -> procedural belief",
+      "fresh08_cases": [
+        "F08-MEM-09"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "category blind spot (procedural never revalidated)"
+    },
+    {
+      "order": 32,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "P24-10",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_10_error_text_containing_not_permitted_must_never_create_permission_belief_or_denial",
+      "kind": "defect",
+      "dimension": "error text -> permission belief",
+      "fresh08_cases": [
+        "F08-MEM-04"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "text laundering"
+    },
+    {
+      "order": 33,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "M-05",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m05_vacuous_schema_keys_on_error_observation_must_not_mint_positive_knowledge",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m05_vacuous_schema_keys_on_error_observation_must_not_mint_positive_knowledge",
+      "kind": "defect",
+      "dimension": "vacuous verification keys",
+      "fresh08_cases": [
+        "F08-MEM-10"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "verification policy"
+    },
+    {
+      "order": 34,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "M-06",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m06_completed_episode_without_succeeded_resource_must_not_fallback_to_prefer",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m06_completed_episode_without_succeeded_resource_must_not_fallback_to_prefer",
+      "kind": "defect",
+      "dimension": "_first_resource fallback",
+      "fresh08_cases": [
+        "F08-MEM-10"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "no succeeded resource"
+    },
+    {
+      "order": 35,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "P24-15",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_15_issue45_skipped_episode_with_stored_achievement_and_verification_outcome_quarantined",
+      "kind": "defect",
+      "dimension": "skipped episode + stored achievement",
+      "fresh08_cases": [
+        "F08-MEM-10"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "label laundering"
+    },
+    {
+      "order": 36,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "P24-02",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_02_c11_completed_episode_with_failed_step_yields_no_positive_guidance",
+      "kind": "defect",
+      "dimension": "failed step in completed episode",
+      "fresh08_cases": [
+        "F08-MEM-10"
+      ],
+      "agent3_clause": "MEM-6",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "positive guidance"
+    },
+    {
+      "order": 37,
+      "cluster": "E. Promotion / reflection / guidance",
+      "gate": "R4-CTRL-01",
+      "module": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py",
+      "node": "test_r4_ctrl01_import_attestation_and_genuine_verified_success_is_admitted",
+      "node_id": "tests/independent/agent-24/test_agent24_round4_candidate_gates.py::test_r4_ctrl01_import_attestation_and_genuine_verified_success_is_admitted",
+      "kind": "control",
+      "dimension": "genuine verified success",
+      "fresh08_cases": [
+        "F08-CTRL-01"
+      ],
+      "agent3_clause": "control",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "PASSED",
+      "post_remediation_expected": "PASS",
+      "note": "import attestation + legitimate promotion"
+    },
+    {
+      "order": 38,
+      "cluster": "F. Goal-level and provenance hygiene",
+      "gate": "P24-17",
+      "module": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py",
+      "node": "test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success",
+      "node_id": "tests/independent/agent-24/test_agent24_issue45_canonical_gates.py::test_p24_17_issue45_cross_batch_subject_contradiction_resolved_in_favor_of_newer_verified_success",
+      "kind": "defect",
+      "dimension": "goal-level negative belief",
+      "fresh08_cases": [
+        "F08-MEM-11"
+      ],
+      "agent3_clause": "MEM-5d",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "never retired"
+    },
+    {
+      "order": 39,
+      "cluster": "F. Goal-level and provenance hygiene",
+      "gate": "M-10",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m10_episode_retains_retry_verification_conflict_and_event_provenance",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m10_episode_retains_retry_verification_conflict_and_event_provenance",
+      "kind": "defect",
+      "dimension": "verification.event_ids",
+      "fresh08_cases": [
+        "F08-MEM-12"
+      ],
+      "agent3_clause": "EXEC-3",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "audit provenance"
+    },
+    {
+      "order": 40,
+      "cluster": "F. Goal-level and provenance hygiene",
+      "gate": "M-11",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m11_pruning_source_episodes_leaves_dangling_active_belief_provenance",
+      "kind": "defect",
+      "dimension": "pruned episode ids",
+      "fresh08_cases": [
+        "F08-MEM-13"
+      ],
+      "agent3_clause": "MEM-8",
+      "frozen_5c505a4": "FAILED",
+      "working_81c013cc": "FAILED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "dangling provenance after prune"
+    },
+    {
+      "order": 41,
+      "cluster": "F. Goal-level and provenance hygiene",
+      "gate": "M-12",
+      "module": "tests/test_agent24_memory_admission_provenance.py",
+      "node": "test_m12_contradictory_beliefs_on_same_subject_coexist_without_contradiction_record",
+      "node_id": "tests/test_agent24_memory_admission_provenance.py::test_m12_contradictory_beliefs_on_same_subject_coexist_without_contradiction_record",
+      "kind": "defect",
+      "dimension": "contradiction record",
+      "fresh08_cases": [],
+      "agent3_clause": "MEM-5d",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "documentation of contradiction"
+    },
+    {
+      "order": 42,
+      "cluster": "F. Goal-level and provenance hygiene",
+      "gate": "P24-14",
+      "module": "tests/test_agent24_poisoning_and_correction.py",
+      "node": "test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly",
+      "node_id": "tests/test_agent24_poisoning_and_correction.py::test_p24_14_conflicting_episodes_success_then_failure_then_success_converges_cleanly",
+      "kind": "defect",
+      "dimension": "success->failure->success convergence",
+      "fresh08_cases": [],
+      "agent3_clause": "MEM-5d",
+      "frozen_5c505a4": "PASSED",
+      "working_81c013cc": "PASSED",
+      "base_d03f4b0": "FAILED",
+      "post_remediation_expected": "PASS",
+      "note": "convergence"
+    }
+  ]
+}

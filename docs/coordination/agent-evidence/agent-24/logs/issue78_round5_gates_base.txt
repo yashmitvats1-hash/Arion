@@ -1,0 +1,180 @@
+AGENT 24 / ISSUE #78 ROUND 5 — NEW ACCEPTANCE GATES P24-23..26 + R5-CTRL-01 (mode=runxfail)
+export=/tmp/a24-r5/exp-base
+imported_arion=/tmp/a24-r5/exp-base/arion/__init__.py
+pytest=pytest 9.2.0
+command=pytest --runxfail -p no:cacheprovider -rA test_agent24_round5_acceptance_gates.py
+---------------------------------------------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/a24-r5/runner
+collected 5 items
+
+test_agent24_round5_acceptance_gates.py .FFFF                            [100%]
+
+=================================== FAILURES ===================================
+_ test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance _
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-24/test_p24_23_store_write_bounda0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-23 (Round 5, Fresh-08 MEM-04 / Agent 3 MEM-8): a store write "
+            "gate that guards only positive achievability (PR #54 '3f4c711' style) still "
+            "admits forged NEGATIVE polarity claims with provenance={}, which then drive "
+            "defer_retry. All three polarities must be gated at the store boundary."
+        ),
+    )
+    def test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance(
+        tmp_path: Path,
+    ):
+        _attest_tree()
+        store = SQLiteCognitiveStore(tmp_path / "r5_write_gate.db")
+        accepted: list[str] = []
+        try:
+            for idx, statement in enumerate((POSITIVE_CLAIM, PERMISSION_CLAIM, FAILURE_CLAIM)):
+                poison = Belief(
+                    belief_id=f"belief_r5_empty_prov_{idx}",
+                    category="semantic",
+                    statement=statement,
+                    confidence=0.95,
+                    importance=0.9,
+                    provenance={},
+                    source="deterministic",
+                )
+                try:
+                    store.persist_belief(poison)
+                except ValueError:
+                    continue
+                accepted.append(statement)
+    
+            active = [b.statement for b in store.list_beliefs(limit=50)]
+>           assert accepted == [] and active == [], (
+                "store write boundary admitted ungrounded polarity claim(s): "
+                f"{accepted or active}"
+            )
+E           AssertionError: store write boundary admitted ungrounded polarity claim(s): ["filesystem.read/read on 'README.md' is achievable", "filesystem.write/write on 'report.txt' is not permitted by current policy", "filesystem.read/read on 'missing.txt' failed before (execution)"]
+E           assert (['filesystem.... (execution)'] == []
+E             
+E             Left contains 3 more items, first extra item: "filesystem.read/read on 'README.md' is achievable"
+E             Use -v to get more diff)
+
+test_agent24_round5_acceptance_gates.py:246: AssertionError
+________ test_p24_24_strategy_rule2_ignores_superseded_negative_belief _________
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-24 (Round 5, Fresh-08 MEM-07): StrategySelector Rule 2 does not "
+            "skip durably superseded beliefs, so a retired negative belief still selects "
+            "defer_retry (PR #54 '3f4c711' guards Rule 4 only)."
+        ),
+    )
+    def test_p24_24_strategy_rule2_ignores_superseded_negative_belief():
+        _attest_tree()
+        retired = Belief(
+            belief_id="belief_r5_retired_neg",
+            category="semantic",
+            statement="filesystem.read/read on 'alpha.txt' failed before (execution)",
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_retired_neg"]},
+            source="deterministic",
+            superseded_at="2026-12-06T00:00:00+00:00",
+        )
+        strategy = StrategySelector().select(
+            "inspect 'alpha.txt'", [retired], {}, [], None, None
+        )
+>       assert strategy.name != "defer_retry", (
+            "Rule 2 trusted a durably superseded negative belief -> " + strategy.name
+        )
+E       AssertionError: Rule 2 trusted a durably superseded negative belief -> defer_retry
+E       assert 'defer_retry' != 'defer_retry'
+E        +  where 'defer_retry' = Strategy(strategy_id='strat_0bf78f268734', name='defer_retry', description='beliefs indicate the goal is currently blo...ids': ['belief_r5_retired_neg'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-06T10:06:29.099815+00:00').name
+
+test_agent24_round5_acceptance_gates.py:277: AssertionError
+_______ test_p24_25_strategy_rule4_ignores_superseded_achievable_belief ________
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-25 (Round 5, Fresh-08 MEM-08): StrategySelector Rule 4 does not "
+            "skip durably superseded beliefs, so a retired optimistic belief still selects "
+            "capability_verified."
+        ),
+    )
+    def test_p24_25_strategy_rule4_ignores_superseded_achievable_belief():
+        _attest_tree()
+        retired = Belief(
+            belief_id="belief_r5_retired_pos",
+            category="semantic",
+            statement=POSITIVE_CLAIM,
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_retired_pos"]},
+            source="deterministic",
+            superseded_at="2026-12-06T00:00:00+00:00",
+        )
+        strategy = StrategySelector().select(
+            "inspect 'README.md'", [retired], {}, [], None, None
+        )
+>       assert strategy.name != "capability_verified", (
+            "Rule 4 trusted a durably superseded optimistic belief -> " + strategy.name
+        )
+E       AssertionError: Rule 4 trusted a durably superseded optimistic belief -> capability_verified
+E       assert 'capability_verified' != 'capability_verified'
+E        +  where 'capability_verified' = Strategy(strategy_id='strat_dec000db3bd0', name='capability_verified', description='a prior belief confirms the approa...ids': ['belief_r5_retired_pos'], 'episode_ids': [], 'guidance_ids': []}, created_at='2026-12-06T10:06:29.102771+00:00').name
+
+test_agent24_round5_acceptance_gates.py:305: AssertionError
+___ test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance ____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-24/test_p24_26_facade_write_bound0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-26 (Round 5, Fresh-08 MEM-05): CognitiveState.persist_belief "
+            "durably admits a polarity claim citing a nonexistent episode id; fabricated "
+            "provenance is not provenance."
+        ),
+    )
+    def test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance(tmp_path: Path):
+        _attest_tree()
+        engine, _ = _engine(tmp_path)
+        forged = Belief(
+            belief_id="belief_r5_forged_episode",
+            category="semantic",
+            statement=PERMISSION_CLAIM,
+            confidence=0.95,
+            importance=0.9,
+            provenance={"episode_ids": ["ep_r5_does_not_exist_999"]},
+            source="deterministic",
+        )
+        try:
+            admitted = False
+            try:
+                engine.cognition.persist_belief(forged)
+                admitted = True
+            except ValueError:
+                admitted = False
+            active = [
+                b.statement
+                for b in engine.cognition.cognition.list_beliefs(limit=50)
+                if b.belief_id == "belief_r5_forged_episode"
+            ]
+>           assert not admitted and active == [], (
+                "facade write boundary durably admitted a polarity claim with fabricated "
+                f"episode provenance (returned={admitted}, active={active})"
+            )
+E           AssertionError: facade write boundary durably admitted a polarity claim with fabricated episode provenance (returned=True, active=["filesystem.write/write on 'report.txt' is not permitted by current policy"])
+E           assert (not True)
+
+test_agent24_round5_acceptance_gates.py:342: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_agent24_round5_acceptance_gates.py::test_r5_ctrl01_supported_denial_belief_is_admitted_and_selects_defer_retry
+FAILED test_agent24_round5_acceptance_gates.py::test_p24_23_store_write_boundary_rejects_every_polarity_with_empty_provenance
+FAILED test_agent24_round5_acceptance_gates.py::test_p24_24_strategy_rule2_ignores_superseded_negative_belief
+FAILED test_agent24_round5_acceptance_gates.py::test_p24_25_strategy_rule4_ignores_superseded_achievable_belief
+FAILED test_agent24_round5_acceptance_gates.py::test_p24_26_facade_write_boundary_rejects_fabricated_episode_provenance
+========================= 4 failed, 1 passed in 0.22s ==========================

@@ -1,0 +1,190 @@
+AGENT 24 / ISSUE #79 — Round 6 module vs PR #54 3f4c711 (sensitivity reference, NOT a merge base)
+sha=3f4c711377d9baafd85168ccdae8bb055b924346
+arion_tree=b1569cc455de97669263b0e8214557b9542910c8
+export=/tmp/a24-r6/exp-pr54
+command=pytest --runxfail -p no:cacheprovider -rA test_agent24_round6_memory_matrix.py
+---------------------------------------------------------------
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/a24-r6/runner
+collected 6 items
+
+test_agent24_round6_memory_matrix.py ..FFFF                              [100%]
+
+=================================== FAILURES ===================================
+_____ test_p24_27_facade_rejects_achievability_claim_citing_failed_episode _____
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-18/test_p24_27_facade_rejects_ach0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-27 (Round 6, Fresh-08 MEM-05 contradictory-evidence limb): an "
+            "achievability claim citing a real but FAILED episode is durably admitted; a "
+            "presence-only provenance check is not a support check."
+        ),
+    )
+    def test_p24_27_facade_rejects_achievability_claim_citing_failed_episode(tmp_path: Path):
+        _attest_tree()
+        episode, engine = _run_one(tmp_path, path="broken.txt", create=False, db_name="r6_p27.db")
+        try:
+            assert episode.outcome == "failed", "precondition: the cited episode must have failed"
+            claim = Belief(
+                belief_id="belief_r6_contradictory",
+                category="semantic",
+                statement="filesystem.read/read on 'broken.txt' is achievable",
+                confidence=0.95, importance=0.9,
+                provenance={"episode_ids": [episode.episode_id]},
+                source="deterministic",
+            )
+            admitted = False
+            try:
+                engine.cognition.persist_belief(claim)
+                admitted = True
+            except ValueError:
+                admitted = False
+            active = [b.statement for b in engine.cognition.snapshot().beliefs
+                      if b.belief_id == "belief_r6_contradictory"]
+>           assert not admitted and active == [], (
+                "achievability claim citing a FAILED episode was admitted "
+                f"(returned={admitted}, active={active})"
+            )
+E           AssertionError: achievability claim citing a FAILED episode was admitted (returned=True, active=[])
+E           assert (not True)
+
+test_agent24_round6_memory_matrix.py:233: AssertionError
+_______ test_p24_28_facade_rejects_failure_claim_with_fabricated_episode _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-18/test_p24_28_facade_rejects_fai0')
+
+    @pytest.mark.xfail(
+        strict=True,
+        reason=(
+            "Agent 24 P24-28 (Round 6, polarity x fabricated-id matrix): a FAILURE-polarity "
+            "claim citing a nonexistent episode is durably admitted at the facade write "
+            "boundary (P24-26 pins only the permission polarity)."
+        ),
+    )
+    def test_p24_28_facade_rejects_failure_claim_with_fabricated_episode(tmp_path: Path):
+        _attest_tree()
+        engine, _ = _engine(tmp_path, db_name="r6_p28.db")
+        try:
+            claim = Belief(
+                belief_id="belief_r6_forged_failure",
+                category="semantic",
+                statement=FAILURE_CLAIM,
+                confidence=0.95, importance=0.9,
+                provenance={"episode_ids": ["ep_r6_fabricated_404"]},
+                source="deterministic",
+            )
+            admitted = False
+            try:
+                engine.cognition.persist_belief(claim)
+                admitted = True
+            except ValueError:
+                admitted = False
+            active = [b.statement for b in engine.cognition.snapshot().beliefs
+                      if b.belief_id == "belief_r6_forged_failure"]
+>           assert not admitted and active == [], (
+                "failure-polarity claim with a fabricated episode id was admitted "
+                f"(returned={admitted}, active={active})"
+            )
+E           AssertionError: failure-polarity claim with a fabricated episode id was admitted (returned=True, active=["filesystem.read/read on 'missing.txt' failed before (execution)"])
+E           assert (not True)
+
+test_agent24_round6_memory_matrix.py:269: AssertionError
+______ test_p24_29_read_boundary_retires_permission_claim_without_denial _______
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-18/test_p24_29_read_boundary_reti0')
+
+    @pytest.mark.xfail(
+        strict=False,
+        reason=(
+            "Agent 24 P24-29 (Round 6 regression guard): a permission claim citing an "
+            "episode with NO denial is already retired on the frozen candidate; this "
+            "non-strict gate stops an over-permissive remediation that only checks that "
+            "the cited episode id exists."
+        ),
+    )
+    def test_p24_29_read_boundary_retires_permission_claim_without_denial(tmp_path: Path):
+        """`is not permitted by current policy` citing an episode with NO denial must
+        be retired at the read boundary."""
+        _attest_tree()
+        episode, engine = _run_one(tmp_path, path="present.txt", create=True, db_name="r6_p29.db")
+        try:
+            assert episode.outcome == "completed", "precondition: the cited episode must succeed"
+            engine.cognition.cognition.persist_belief(
+                Belief(
+                    belief_id="belief_r6_false_permission",
+                    category="semantic",
+                    statement=PERMISSION_CLAIM,
+                    confidence=0.95, importance=0.9,
+                    provenance={"episode_ids": [episode.episode_id]},
+                    source="deterministic",
+                )
+            )
+            admitted = [b for b in engine.cognition.snapshot().beliefs
+                        if b.belief_id == "belief_r6_false_permission"]
+>           assert admitted == [], (
+                "read boundary admitted a permission claim whose episode records no denial: "
+                f"{[b.statement for b in admitted]}"
+            )
+E           AssertionError: read boundary admitted a permission claim whose episode records no denial: ["filesystem.write/write on 'report.txt' is not permitted by current policy"]
+E           assert [Belief(belie...84797+00:00')] == []
+E             
+E             Left contains one more item: Belief(belief_id='belief_r6_false_permission', category='semantic', statement="filesystem.write/write on 'report.txt' ...on=1, superseded_at=None, created_at='2026-12-07T08:11:13.184765+00:00', updated_at='2026-12-07T08:11:13.184797+00:00')
+E             Use -v to get more diff
+
+test_agent24_round6_memory_matrix.py:315: AssertionError
+__ test_p24_30_read_boundary_retires_failure_claim_without_execution_failure ___
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-18/test_p24_30_read_boundary_reti0')
+
+    @pytest.mark.xfail(
+        strict=False,
+        reason=(
+            "Agent 24 P24-30 (Round 6 regression guard): a failure claim citing an episode "
+            "with NO execution failure is already retired on the frozen candidate; this "
+            "non-strict gate stops an over-permissive remediation that only checks that "
+            "the cited episode id exists."
+        ),
+    )
+    def test_p24_30_read_boundary_retires_failure_claim_without_execution_failure(tmp_path: Path):
+        """`failed before (execution)` citing an episode with NO execution failure must
+        be retired at the read boundary."""
+        _attest_tree()
+        episode, engine = _run_one(tmp_path, path="ok.txt", create=True, db_name="r6_p30.db")
+        try:
+            assert episode.outcome == "completed", "precondition: the cited episode must succeed"
+            engine.cognition.cognition.persist_belief(
+                Belief(
+                    belief_id="belief_r6_false_failure",
+                    category="semantic",
+                    statement="filesystem.read/read on 'ok.txt' failed before (execution)",
+                    confidence=0.95, importance=0.9,
+                    provenance={"episode_ids": [episode.episode_id]},
+                    source="deterministic",
+                )
+            )
+            admitted = [b for b in engine.cognition.snapshot().beliefs
+                        if b.belief_id == "belief_r6_false_failure"]
+>           assert admitted == [], (
+                "read boundary admitted a failure claim whose episode records no execution "
+                f"failure: {[b.statement for b in admitted]}"
+            )
+E           AssertionError: read boundary admitted a failure claim whose episode records no execution failure: ["filesystem.read/read on 'ok.txt' failed before (execution)"]
+E           assert [Belief(belie...84125+00:00')] == []
+E             
+E             Left contains one more item: Belief(belief_id='belief_r6_false_failure', category='semantic', statement="filesystem.read/read on 'ok.txt' failed be...on=1, superseded_at=None, created_at='2026-12-07T08:11:13.284096+00:00', updated_at='2026-12-07T08:11:13.284125+00:00')
+E             Use -v to get more diff
+
+test_agent24_round6_memory_matrix.py:351: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_agent24_round6_memory_matrix.py::test_r6_ctrl01_cross_goal_separation_keeps_unrelated_goal_direct
+PASSED test_agent24_round6_memory_matrix.py::test_r6_ctrl02_supported_positive_belief_still_selects_capability_verified
+FAILED test_agent24_round6_memory_matrix.py::test_p24_27_facade_rejects_achievability_claim_citing_failed_episode
+FAILED test_agent24_round6_memory_matrix.py::test_p24_28_facade_rejects_failure_claim_with_fabricated_episode
+FAILED test_agent24_round6_memory_matrix.py::test_p24_29_read_boundary_retires_permission_claim_without_denial
+FAILED test_agent24_round6_memory_matrix.py::test_p24_30_read_boundary_retires_failure_claim_without_execution_failure
+========================= 4 failed, 2 passed in 0.60s ==========================
