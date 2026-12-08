@@ -64,9 +64,10 @@ Implement C2 in the `arion/orchestration/engine.py` task-finalization/completion
 
 ## 7. Publication
 
-- Issue #79 comments blocked for this integration token (HTTP 403 `Resource not accessible by integration`). Fallback: committed report + evidence, published to PR #41 conversation.
+- Issue #79 comments blocked for this integration token (HTTP 403 `Resource not accessible by integration`). `gh issue comment 79` → `Message: Resource not accessible by integration`. Fallback used.
+- Registry entry published to **PR #41 conversation**: [issuecomment-7510351850](https://github.com/yashmitvats1-hash/Arion/pull/41#issuecomment-7510351850)
+- Registry file: `docs/coordination/agent-evidence/agent-15/issue79-registry-entry.md`
 - Evidence: `docs/coordination/agent-evidence/agent-15/round6-outcome-contract-5c505a4.txt`
-- Test: `tests/test_agent15_outcome_contract_round6.py`
-- Report commit on `arena/dcdd596d-arion` (PR #41, open/unmerged).
+- Report commit: `a9f84cf8269bad58ee51aa12f8b031cd280479c9`; final branch commit `d59a814a0b2da24ba44d1d91caa207b816d88f41` on `arena/dcdd596d-arion` (PR #41, open/unmerged).
 
 **Next action:** Agent 1/6 publish the verified remediation descendant of `5c505a4`; Agent 6 implements C2; Agent 15 reruns `test_agent15_outcome_contract_round6.py` + the full `a15opt` truth table on the exact descendant SHA; Agent 27 provides a real Actions run; Agent 28 judges. **HOLD / NOT READY.**
