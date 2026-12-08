@@ -1,0 +1,228 @@
+name: CI
+
+# Independent Linux / Python 3.11 verification lane for Arion (Agent 27, 2026-12-05).
+#
+# SUPPORTED PLATFORM: Linux x86_64 + CPython 3.11 ONLY.
+# Identity-bound mutation publication (PR #25 / PR #30 `dirfs.py`) requires
+# Linux `/proc/self/fd` plus `O_NOFOLLOW`/`O_DIRECTORY`/`dir_fd` primitives.
+# This workflow makes NO macOS or Windows claim and fails closed if any
+# required OS primitive, symlink support, SQLite WAL mode, or pinned tool
+# version is missing.
+#
+# Security & reproducibility invariants:
+#   * Least privilege: top-level `permissions: contents: read` only.
+#   * Fork-safe: `pull_request` (NEVER `pull_request_target`), no secrets.
+#   * Immutable third-party actions pinned by verified 40-char commit SHA.
+#   * `persist-credentials: false` on checkout so test code cannot read tokens.
+#   * Hash-locked wheel-only installs (`--require-hashes --only-binary :all: --no-deps`).
+#   * Zero `|| true` / `continue-on-error` masking on test or gate steps.
+#   * Honest defect visibility: `scripts/ci_check_junit_gates.py` separates
+#     `pytest.skip` from `pytest.xfail` (which JUnit XML otherwise collapses
+#     into `skipped="N"`), rejects unexpected silent skips, writes explicit
+#     unresolved-defect warnings into `$GITHUB_STEP_SUMMARY`, and hard-fails
+#     (exit 2) when `workflow_dispatch` runs with `release_gate=true` while any
+#     strict-xfail defect gate remains.
+
+on:
+  pull_request:
+    branches: [main, coordination/30-agent-work-orders-2026-12-05]
+  push:
+    branches: [main, coordination/30-agent-work-orders-2026-12-05]
+  workflow_dispatch:
+    inputs:
+      release_gate:
+        description: "Strict release mode: UNCONDITIONALLY forces strict_skips, require_candidate_suites, F10 --require-fixed, exact gate-manifest enforcement, and fail-on-xfail (cannot run lenient)"
+        required: false
+        default: false
+        type: boolean
+      require_candidate_suites:
+        description: "Audit-mode toggle: fail closed if candidate remediation suites (PR #25/#30) are absent (always forced true when release_gate=true)"
+        required: false
+        default: false
+        type: boolean
+      strict_skips:
+        description: "Audit-mode toggle: drop legacy [NOTSET] and test_escape_via_symlink_blocked allowlist entries (always forced true when release_gate=true)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONUNBUFFERED: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+  ARION_CI_SUPPORTED_PLATFORM: "linux-x86_64-python3.11"
+
+jobs:
+  test:
+    name: pytest (ubuntu-24.04, Python 3.11)
+    # GitHub-hosted runner only — never attach a self-hosted runner to untrusted PRs.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+          cache: ""
+
+      - name: Record exact commit, interpreter, and platform
+        run: |
+          set -eu
+          git rev-parse HEAD
+          python --version
+          python -c 'import platform, sqlite3, sys; print(platform.platform()); print(sys.implementation.name, sys.version_info); print("sqlite:", sqlite3.sqlite_version)'
+          uname -a
+          ls -ld /proc/self/fd
+
+      - name: Install hash-locked wheel-only test dependencies
+        run: |
+          set -eu
+          python -m pip install --require-hashes --only-binary :all: --no-deps -r requirements-dev.lock
+
+      - name: Install Arion (editable, no build isolation, no network resolution)
+        run: |
+          set -eu
+          python -m pip install --editable . --no-deps --no-build-isolation
+          # Verify import from /tmp so subprocesses do not rely on repo-root cwd.
+          (cd /tmp && python -c 'import arion; print("arion:", arion.__file__)')
+
+      - name: Enforce Linux / Python 3.11 platform, import fingerprint & dependency contract
+        run: |
+          set -eu
+          python scripts/ci_platform_guard.py \
+            --lockfile requirements-dev.lock \
+            --json-out ci-import-fingerprint.json
+
+      - name: Verify F10 subprocess crash reachability (no false-green import error)
+        env:
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+        run: |
+          set -eu
+          fix_flag=""
+          if [ "$RELEASE_GATE" = "1" ]; then
+            fix_flag="--require-fixed"
+          fi
+          python scripts/ci_verify_subprocess_gates.py \
+            --json-out ci-f10-subprocess-probe.json \
+            $fix_flag
+
+      - name: Hostile-input negative boundary controls
+        run: |
+          set -eu
+          python scripts/audit_issue18_controls.py
+
+      - name: Focused security, recovery, and outcome-truth suites
+        env:
+          # release_gate=true UNCONDITIONALLY forces require_candidate_suites=1
+          REQUIRE_CANDIDATE: ${{ (inputs.release_gate == true || inputs.require_candidate_suites == true) && '1' || '0' }}
+        run: |
+          set -eu
+          extra=""
+          if [ "$REQUIRE_CANDIDATE" = "1" ]; then
+            extra="--require-candidate-suites"
+          fi
+          python scripts/ci_run_focused_suites.py --junitxml=pytest-focused.xml $extra
+
+      - name: Verify focused-suite skip allowlist & record defect summary
+        if: always()
+        env:
+          # release_gate=true UNCONDITIONALLY forces strict skip enforcement
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+          STRICT_SKIPS: ${{ (inputs.release_gate == true || inputs.strict_skips == true) && '1' || '0' }}
+        run: |
+          set -eu
+          if [ "$RELEASE_GATE" = "1" ] && [ "$STRICT_SKIPS" != "1" ]; then
+            echo "CONFIGURATION ERROR: release_gate=true cannot run with lenient skips" >&2
+            exit 1
+          fi
+          if [ "$STRICT_SKIPS" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-focused.xml \
+              --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+              --fail-on-xfail \
+              --json-out ci-gate-report-focused.json
+          else
+            python scripts/ci_check_junit_gates.py pytest-focused.xml \
+              --label "Focused Suites (ubuntu-24.04, Python 3.11)" \
+              --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
+              --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+              --json-out ci-gate-report-focused.json
+          fi
+
+      - name: Full test suite (pytest -ra)
+        run: |
+          set -eu
+          python -m pytest -ra -p no:cacheprovider --junitxml=pytest-full.xml
+
+      - name: Verify skip allowlist, exact gate manifest & strict-xfail defect report
+        if: always()
+        # When release_gate=true:
+        #   * `--release-gate` is passed unconditionally (strict skips forced;
+        #     `[NOTSET]` and `test_escape_via_symlink_blocked` are FORBIDDEN;
+        #     ONLY `test_live_provider_full_path` may skip).
+        #   * Every required node ID in `docs/ci/gate-manifest.json` MUST be
+        #     collected, executed, and PASSED (missing, pending, skipped,
+        #     xfailed, or failed gates exit 1).
+        #   * Any strict xfail exits 2.
+        # In non-release audit mode (pull_request / push / release_gate=false),
+        # the exact gate manifest is still evaluated and reported in JSON and
+        # `$GITHUB_STEP_SUMMARY` for full defect visibility.
+        env:
+          RELEASE_GATE: ${{ inputs.release_gate == true && '1' || '0' }}
+          STRICT_SKIPS: ${{ (inputs.release_gate == true || inputs.strict_skips == true) && '1' || '0' }}
+        run: |
+          set -eu
+          if [ "$RELEASE_GATE" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite RELEASE GATE (ubuntu-24.04, Python 3.11)" \
+              --release-gate \
+              --gate-manifest docs/ci/gate-manifest.json \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations
+          elif [ "$STRICT_SKIPS" = "1" ]; then
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite STRICT SKIPS (ubuntu-24.04, Python 3.11)" \
+              --gate-manifest docs/ci/gate-manifest.json \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations
+          else
+            python scripts/ci_check_junit_gates.py pytest-full.xml \
+              --label "Full Suite AUDIT (ubuntu-24.04, Python 3.11)" \
+              --gate-manifest docs/ci/gate-manifest.json \
+              --allow-skip "tests.smoke.test_live_provider::test_live_provider_full_path" \
+              --allow-skip "tests.test_issue18_audit_regressions::test_issue18_desired_invariant[NOTSET]" \
+              --allow-skip "tests.test_capabilities::test_escape_via_symlink_blocked" \
+              --json-out ci-gate-report-full.json \
+              --github-annotations
+          fi
+
+      - name: Upload JUnit XML, import fingerprint, F10 probe, gate manifest & defect reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pytest-reports-py3.11-ubuntu-24.04
+          path: |
+            pytest-focused.xml
+            pytest-full.xml
+            ci-import-fingerprint.json
+            ci-f10-subprocess-probe.json
+            ci-gate-report-focused.json
+            ci-gate-report-full.json
+            docs/ci/gate-manifest.json
+          if-no-files-found: warn
+          retention-days: 14

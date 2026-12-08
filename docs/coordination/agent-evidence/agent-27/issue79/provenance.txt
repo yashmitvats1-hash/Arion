@@ -1,0 +1,26 @@
+Environment: Linux-6.1.158+-x86_64-with-glibc2.36 Python 3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0]
+Source materialization: git archive 5c505a413de867d485a53ad8d66da5bd097cb9c2 | tar -x -C .arena/baseline (unmodified source; editable install metadata only)
+
+$ git rev-parse --is-shallow-repository
+exit=0
+false
+
+$ git show -s --format=%H%n%P%n%T 5c505a413de867d485a53ad8d66da5bd097cb9c2
+exit=0
+5c505a413de867d485a53ad8d66da5bd097cb9c2
+2538aba9ff0f0fda1c30c2fd31fc0c2647beeee6 8ba63203e23cff5d7526536d614249ae5067d75b
+5410763bd0b46dab426bc28cceed0862cefd1d25
+
+$ git merge-base 5c505a413de867d485a53ad8d66da5bd097cb9c2 HEAD
+exit=0
+77dad38ed05e4992a471f86c205a626e96ab81a0
+
+$ git diff --name-only HEAD
+exit=0
+docs/ci/ci.yml
+docs/ci/gate-manifest.json
+scripts/ci_check_junit_gates.py
+
+$ git ls-remote origin refs/heads/candidate/reliability-2026-12-05
+exit=0
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
