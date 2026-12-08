@@ -6,7 +6,7 @@
 **Branch:** `arena/2c36b931-arion`, based on `origin/coordination/30-agent-work-orders-2026-12-05`  
 **Report path:** `docs/agent_reports/cohort-2026-12/agent-6-2c36b931/onboarding.md`
 
-Evidence files in this directory:
+Evidence files in this directory (all evidence is from `main@77dad38ed05e4992a471f86c205a626e96ab81a0` unless a line explicitly names the frozen candidate):
 
 - `attestation_env.txt` — environment and exact SHA/tree attestation.
 - `local_pytest_agent6_domain_77dad38.log` — focused local pytest log for the Agent 6 domain on `main@77dad38ed05e4992a471f86c205a626e96ab81a0`.
@@ -266,7 +266,7 @@ Full log: `local_pytest_agent6_domain_77dad38.log`.
 
 ### R3 — Capability containment, declaration taxonomy, and mid-run mutation retry semantics
 
-- **Risk:** On `main@77dad38ed05e4992a471f86c205a626e96ab81a0`, `F04`–`F09` and `F11`–`F12` are live containment/declaration/payload-swap vulnerabilities. Additionally, `tests/test_capabilities.py:53::test_escape_via_symlink_blocked` false-skips on Linux because `tests/conftest.py:68` pre-creates `escape.txt`, causing `FileExistsError` caught by `except (OSError, NotImplementedError): pytest.skip(...)`. Even on frozen `candidate@5c505a4`, `ActionSpec.__post_init__` resolves omitted `retry_safe` / `idempotent` to `True` (`arion/capabilities/registry.py`), so a `side_effects="mutating"` action that omits `retry_safe` can still retry mid-run after failure and skip pre-dispatch mutation journaling on `5c505a4`.
+- **Risk:** On `main@77dad38ed05e4992a471f86c205a626e96ab81a0`, `F04`–`F09` and `F11`–`F12` are live containment/declaration/payload-swap vulnerabilities. Separately, `tests/test_capabilities.py:53::test_escape_via_symlink_blocked` false-skips on Linux: `tests/conftest.py:68` already creates `sandbox/escape.txt` as a symlink, so the test body's own `link.symlink_to(outside)` raises `FileExistsError` (an `OSError`) and the test takes the `pytest.skip("symlinks not supported on this platform")` branch. **This is a coverage gap, not a confirmed boundary failure** — see the positive control below. Even on frozen `candidate@5c505a4`, `ActionSpec.__post_init__` resolves omitted `retry_safe` / `idempotent` to `True` (`arion/capabilities/registry.py`), so a `side_effects="mutating"` action that omits `retry_safe` can still retry mid-run after failure and skip pre-dispatch mutation journaling on `5c505a4`.
 - **Exact SHA / paths / symbols:**
   - `main@77dad38ed05e4992a471f86c205a626e96ab81a0`: `arion/capabilities/registry.py` (`ActionSpec`), `arion/capabilities/filesystem.py`, `arion/capabilities/git.py`, `arion/capabilities/http.py`, `arion/capabilities/observations.py` (`normalize_observation`), `arion/intelligence/providers/openai_compat.py` (`OpenAICompatModelRouter`), `tests/test_capabilities.py:53`, `tests/conftest.py:68`, `tests/test_issue18_audit_regressions.py` (`F04`–`F12` strict xfails).
   - Frozen `candidate@5c505a413de867d485a53ad8d66da5bd097cb9c2`: adds `dirfs.py`, `redirects.py`, `http_status_ok`, `params_digest`, bounded provider read, closed taxonomy + `UNDECLARED`, `allow_nan=False`, and crash-fencing; former Agent 6's `958511d` retry_safe provenance work is non-canonical/unmerged.
@@ -274,7 +274,9 @@ Full log: `local_pytest_agent6_domain_77dad38.log`.
   - `scripts/audit_issue18_repro.py` reproduced Agent 6-domain cases: `http_500`, `git_dotgit_symlink`, `write_temp_symlink`, `approval_payload_swap`, `redirect_allowlist_mismatch`, `provider_unbounded_read`, `crash_append_duplicate`, `declaration_taxonomy_fail_open`, `observation_non_finite` (all `reproduced: true`).
   - `scripts/audit_issue18_controls.py`: all 9 negative controls `rejected: true` (`model_forbidden_authority_field`, `model_extra_param`, `model_omitted_resource`, `model_oversized_param`, `model_deep_nesting`, `tool_output_non_mapping`, `tool_output_non_string_key`, `tool_output_cyclic`, `tool_output_oversize`).
   - Focused pytest: `1 skipped` at `tests/test_capabilities.py:53` with message `symlinks not supported on this platform` on Linux (false skip), plus 12 strict xfails for `F01`–`F12`.
-- **Confidence:** High for `main@77dad38` (reproduction scripts + strict-xfail gates + false-skip node ID). Medium for candidate residual retry_safe semantics (source inspection only in this onboarding).
+  - False-skip root-cause probe (`probes_and_controls_77dad38.log`, last block): replaying the fixture state then the test body reproduces `second_symlink_raised: FileExistsError | test_would_skip: True`, confirming the skip is spurious rather than a platform limitation.
+  - **Positive control for the boundary the skipped test intended to cover:** in that same probe, `FilesystemReadCapability(sandbox).execute("read", {"path": "escape.txt"})` raised `CapabilityError: path escapes sandbox: 'escape.txt'` (`BOUNDARY_HELD`). The symlink containment boundary itself holds on `main@77dad38`; what is missing is durable regression coverage, not the enforcement.
+- **Confidence:** High for `main@77dad38` (reproduction scripts + strict-xfail gates + false-skip node ID). Medium for candidate residual retry_safe semantics (source inspection only in this onboarding). The symlink-containment boundary is **not** claimed broken: the covered defect is the false skip masking coverage.
 - **What is not claimed:** No test weakening, gate disabling, permission relaxation, or production fix is proposed or implemented here.
 
 ---

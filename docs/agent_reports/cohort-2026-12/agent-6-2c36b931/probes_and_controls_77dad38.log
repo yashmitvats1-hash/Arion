@@ -23,3 +23,8 @@
 {"goal_status": "completed", "leaks_in_sinks": {"audit_events": false, "episode": false, "jsonl": false, "step_result_url": false}, "probe": "http_200_positive_control_neutral_goal", "result_url": "https://allowed.example.invalid/item?[query omitted]#[fragment omitted]"}
 === Multi-role capability validation / fingerprint / lock probe ===
 {"fp_resource_keys": ["resource", "resource_fingerprint", "resource_kind", "resource_redacted"], "lock_canonical_binds_only_primary": ["filesystem:path", "safe.txt"], "negative_concurrent_secondary_destination_lock_acquired_without_conflict": true, "negative_fingerprint_identical_after_secondary_role_swap_on_main": true, "negative_plan_validator_accepts_empty_secondary_role": true, "positive_authz_denies_secondary_escape": true, "positive_plan_validator_rejects_empty_primary_role": true, "probe": "multi_role_binding_gap"}
+=== False-skip root cause + boundary positive control: tests/test_capabilities.py:53 (main@77dad38ed05e4992a471f86c205a626e96ab81a0) ===
+conftest.py:68 pre-creates sandbox/escape.txt as a symlink; test body at test_capabilities.py:50-52 calls link.symlink_to(outside) again, which raises FileExistsError (an OSError), so the test hits pytest.skip(...) at line 53 and never executes the assertion.
+Probe emulates the fixture state, then evaluates the boundary the skipped test was meant to check:
+second_symlink_raised: FileExistsError | test_would_skip: True
+BOUNDARY_HELD: CapabilityError: path escapes sandbox: 'escape.txt'
