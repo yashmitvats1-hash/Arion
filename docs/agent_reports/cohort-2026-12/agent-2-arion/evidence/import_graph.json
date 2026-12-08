@@ -1,0 +1,2786 @@
+{
+  "toplevel_imports": {
+    "arion.bootstrap": [
+      {
+        "line": 17,
+        "target": "arion.capabilities.append.FilesystemAppendCapability"
+      },
+      {
+        "line": 18,
+        "target": "arion.capabilities.search.FilesystemSearchCapability"
+      },
+      {
+        "line": 19,
+        "target": "arion.capabilities.filesystem.FilesystemReadCapability"
+      },
+      {
+        "line": 20,
+        "target": "arion.capabilities.write.FilesystemWriteCapability"
+      },
+      {
+        "line": 21,
+        "target": "arion.capabilities.git.GitLogCapability"
+      },
+      {
+        "line": 22,
+        "target": "arion.capabilities.http.HttpGetCapability"
+      },
+      {
+        "line": 23,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      },
+      {
+        "line": 24,
+        "target": "arion.cognition.deriver.DeterministicBeliefDeriver"
+      },
+      {
+        "line": 25,
+        "target": "arion.cognition.goals.GoalManager"
+      },
+      {
+        "line": 26,
+        "target": "arion.cognition.progress.DeterministicProgressEvaluator"
+      },
+      {
+        "line": 27,
+        "target": "arion.cognition.state.CognitiveState"
+      },
+      {
+        "line": 28,
+        "target": "arion.cognition.store.SQLiteCognitiveStore"
+      },
+      {
+        "line": 29,
+        "target": "arion.cognition.strategy.StrategySelector"
+      },
+      {
+        "line": 30,
+        "target": "arion.cognition.world_state.WorldStateMonitor"
+      },
+      {
+        "line": 31,
+        "target": "arion.intelligence.planner.DeterministicPlanner"
+      },
+      {
+        "line": 32,
+        "target": "arion.intelligence.config.load_model_config"
+      },
+      {
+        "line": 33,
+        "target": "arion.intelligence.model_planner.RealModelPlanner"
+      },
+      {
+        "line": 34,
+        "target": "arion.intelligence.providers.build_router"
+      },
+      {
+        "line": 35,
+        "target": "arion.intelligence.router.DeterministicRouter"
+      },
+      {
+        "line": 36,
+        "target": "arion.observability.events.EventLogger"
+      },
+      {
+        "line": 36,
+        "target": "arion.observability.events.JsonlFileSink"
+      },
+      {
+        "line": 37,
+        "target": "arion.memory.model_reflector.ModelReflector"
+      },
+      {
+        "line": 38,
+        "target": "arion.memory.reflector.DeterministicReflector"
+      },
+      {
+        "line": 39,
+        "target": "arion.memory.store.SQLiteMemoryStore"
+      },
+      {
+        "line": 40,
+        "target": "arion.orchestration.authz.ApprovalHandler"
+      },
+      {
+        "line": 40,
+        "target": "arion.orchestration.authz.PermissionPolicy"
+      },
+      {
+        "line": 40,
+        "target": "arion.orchestration.authz.RelativePathBoundary"
+      },
+      {
+        "line": 40,
+        "target": "arion.orchestration.authz.ResourcePolicy"
+      },
+      {
+        "line": 46,
+        "target": "arion.orchestration.engine.ArionEngine"
+      },
+      {
+        "line": 47,
+        "target": "arion.notifications.config.load_webhook_config"
+      },
+      {
+        "line": 48,
+        "target": "arion.notifications.outbox.WebhookOutboxSink"
+      },
+      {
+        "line": 49,
+        "target": "arion.notifications.transport.StdlibWebhookTransport"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.worker.WebhookDeliveryWorker"
+      },
+      {
+        "line": 51,
+        "target": "arion.runtime.lifecycle.ResourceLifecycle"
+      },
+      {
+        "line": 52,
+        "target": "arion.state.store.SQLiteStorage"
+      }
+    ],
+    "arion.capabilities.__init__": [
+      {
+        "line": 3,
+        "target": "arion.capabilities.filesystem.FilesystemReadCapability"
+      },
+      {
+        "line": 4,
+        "target": "arion.capabilities.observations.MAX_DURABLE_OBSERVATION_BYTES"
+      },
+      {
+        "line": 4,
+        "target": "arion.capabilities.observations.ObservationContractError"
+      },
+      {
+        "line": 4,
+        "target": "arion.capabilities.observations.normalize_observation"
+      },
+      {
+        "line": 9,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 9,
+        "target": "arion.capabilities.registry.Capability"
+      },
+      {
+        "line": 9,
+        "target": "arion.capabilities.registry.CapabilityError"
+      },
+      {
+        "line": 9,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      }
+    ],
+    "arion.capabilities.append": [
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.CapabilityError"
+      }
+    ],
+    "arion.capabilities.filesystem": [
+      {
+        "line": 19,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 19,
+        "target": "arion.capabilities.registry.CapabilityError"
+      }
+    ],
+    "arion.capabilities.git": [
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.CapabilityError"
+      }
+    ],
+    "arion.capabilities.http": [
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.CapabilityError"
+      },
+      {
+        "line": 26,
+        "target": "arion.resource_identifiers.present_resource"
+      }
+    ],
+    "arion.capabilities.observations": [
+      {
+        "line": 14,
+        "target": "arion.capabilities.registry.CapabilityError"
+      }
+    ],
+    "arion.capabilities.search": [
+      {
+        "line": 21,
+        "target": "arion.capabilities.registry.ActionSpec"
+      }
+    ],
+    "arion.capabilities.write": [
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 25,
+        "target": "arion.capabilities.registry.CapabilityError"
+      }
+    ],
+    "arion.cognition.__init__": [
+      {
+        "line": 12,
+        "target": "arion.cognition.deriver.BeliefDeriver"
+      },
+      {
+        "line": 12,
+        "target": "arion.cognition.deriver.DeterministicBeliefDeriver"
+      },
+      {
+        "line": 13,
+        "target": "arion.cognition.goals.GoalManager"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.BELIEF_CATEGORIES"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.BELIEF_SOURCES"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.Belief"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.CognitiveSnapshot"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.EnvironmentFact"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.Preference"
+      },
+      {
+        "line": 14,
+        "target": "arion.cognition.models.PREFERENCE_SOURCES"
+      },
+      {
+        "line": 23,
+        "target": "arion.cognition.progress.DeterministicProgressEvaluator"
+      },
+      {
+        "line": 23,
+        "target": "arion.cognition.progress.ProgressEvaluator"
+      },
+      {
+        "line": 23,
+        "target": "arion.cognition.progress.ProgressResult"
+      },
+      {
+        "line": 28,
+        "target": "arion.cognition.state.CognitiveState"
+      },
+      {
+        "line": 29,
+        "target": "arion.cognition.store.SQLiteCognitiveStore"
+      },
+      {
+        "line": 30,
+        "target": "arion.cognition.strategy.Strategy"
+      },
+      {
+        "line": 30,
+        "target": "arion.cognition.strategy.StrategySelector"
+      },
+      {
+        "line": 31,
+        "target": "arion.cognition.world_state.WorldStateChange"
+      },
+      {
+        "line": 31,
+        "target": "arion.cognition.world_state.WorldStateMonitor"
+      }
+    ],
+    "arion.cognition.deriver": [
+      {
+        "line": 23,
+        "target": "arion.cognition.models.Belief"
+      },
+      {
+        "line": 24,
+        "target": "arion.memory.guidance.MemoryGuidance"
+      },
+      {
+        "line": 25,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 25,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 26,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 26,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.cognition.goals": [
+      {
+        "line": 28,
+        "target": "arion.cognition.progress.DeterministicProgressEvaluator"
+      },
+      {
+        "line": 28,
+        "target": "arion.cognition.progress.ProgressEvaluator"
+      },
+      {
+        "line": 28,
+        "target": "arion.cognition.progress.ProgressResult"
+      },
+      {
+        "line": 28,
+        "target": "arion.cognition.progress.canonical_exact_task"
+      },
+      {
+        "line": 34,
+        "target": "arion.cognition.strategy.STRATEGY_NAMES"
+      },
+      {
+        "line": 34,
+        "target": "arion.cognition.strategy.StrategySelector"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.GOAL_TRANSITIONS"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.Goal"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.GoalStateError"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.GoalStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.Task"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.cognition.models": [
+      {
+        "line": 23,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 23,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.cognition.progress": [
+      {
+        "line": 35,
+        "target": "arion.state.models.Goal"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.GoalStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.StepStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.state.models.TaskStatus"
+      }
+    ],
+    "arion.cognition.state": [
+      {
+        "line": 20,
+        "target": "arion.cognition.deriver.BeliefDeriver"
+      },
+      {
+        "line": 20,
+        "target": "arion.cognition.deriver.DeterministicBeliefDeriver"
+      },
+      {
+        "line": 21,
+        "target": "arion.cognition.models.Belief"
+      },
+      {
+        "line": 21,
+        "target": "arion.cognition.models.CognitiveSnapshot"
+      },
+      {
+        "line": 22,
+        "target": "arion.cognition.store.SQLiteCognitiveStore"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.retrieval.MemoryRetriever"
+      }
+    ],
+    "arion.cognition.store": [
+      {
+        "line": 23,
+        "target": "arion.cognition.models.Belief"
+      },
+      {
+        "line": 23,
+        "target": "arion.cognition.models.EnvironmentFact"
+      },
+      {
+        "line": 23,
+        "target": "arion.cognition.models.Preference"
+      },
+      {
+        "line": 24,
+        "target": "arion.cognition.strategy.STRATEGY_NAMES"
+      },
+      {
+        "line": 24,
+        "target": "arion.cognition.strategy.STRATEGY_OUTCOME_STATES"
+      },
+      {
+        "line": 25,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 25,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.cognition.strategy": [
+      {
+        "line": 28,
+        "target": "arion.memory.guidance.MemoryGuidance"
+      },
+      {
+        "line": 29,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 29,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.cognition.world_state": [
+      {
+        "line": 25,
+        "target": "arion.cognition.models.EnvironmentFact"
+      },
+      {
+        "line": 26,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 26,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.intelligence.__init__": [
+      {
+        "line": 3,
+        "target": "arion.intelligence.config.ModelProviderConfig"
+      },
+      {
+        "line": 3,
+        "target": "arion.intelligence.config.load_model_config"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.MalformedProviderResponseError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.ModelPlanError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.PlanCapabilityValidationError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.PlanSchemaValidationError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.PlanValidationError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.PlanningError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.ProviderAuthenticationError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.ProviderConfigurationError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.ProviderRateLimitError"
+      },
+      {
+        "line": 4,
+        "target": "arion.intelligence.errors.ProviderUnavailableError"
+      },
+      {
+        "line": 16,
+        "target": "arion.intelligence.model_planner.RealModelPlanner"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.MAX_JSON_DEPTH"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.MAX_MODEL_RESPONSE_BYTES"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.MAX_PARAMS_PER_STEP"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.MAX_PLAN_STEPS"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.MAX_STEP_STRING"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.PLAN_SCHEMA_VERSION"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.PlanSchema"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.StructuredStep"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.json_depth"
+      },
+      {
+        "line": 17,
+        "target": "arion.intelligence.plan_schema.json_text_depth"
+      },
+      {
+        "line": 29,
+        "target": "arion.intelligence.plan_validator.PlanValidator"
+      },
+      {
+        "line": 29,
+        "target": "arion.intelligence.plan_validator.topo_sort_steps"
+      },
+      {
+        "line": 30,
+        "target": "arion.intelligence.planner.DeterministicPlanner"
+      },
+      {
+        "line": 30,
+        "target": "arion.intelligence.planner.Planner"
+      },
+      {
+        "line": 31,
+        "target": "arion.intelligence.router.ModelRouter"
+      },
+      {
+        "line": 31,
+        "target": "arion.intelligence.router.DeterministicRouter"
+      },
+      {
+        "line": 32,
+        "target": "arion.intelligence.providers.OpenAICompatModelRouter"
+      },
+      {
+        "line": 32,
+        "target": "arion.intelligence.providers.build_router"
+      }
+    ],
+    "arion.intelligence.config": [
+      {
+        "line": 27,
+        "target": "arion.intelligence.errors.ProviderConfigurationError"
+      },
+      {
+        "line": 28,
+        "target": "arion.intelligence.plan_schema.MAX_JSON_DEPTH"
+      },
+      {
+        "line": 28,
+        "target": "arion.intelligence.plan_schema.MAX_MODEL_RESPONSE_BYTES"
+      },
+      {
+        "line": 28,
+        "target": "arion.intelligence.plan_schema.MAX_PARAMS_PER_STEP"
+      },
+      {
+        "line": 28,
+        "target": "arion.intelligence.plan_schema.MAX_PLAN_STEPS"
+      },
+      {
+        "line": 28,
+        "target": "arion.intelligence.plan_schema.MAX_STEP_STRING"
+      }
+    ],
+    "arion.intelligence.model_planner": [
+      {
+        "line": 50,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      },
+      {
+        "line": 51,
+        "target": "arion.intelligence.errors.PlanValidationError"
+      },
+      {
+        "line": 51,
+        "target": "arion.intelligence.errors.PlanningError"
+      },
+      {
+        "line": 52,
+        "target": "arion.intelligence.plan_schema.PlanSchema"
+      },
+      {
+        "line": 53,
+        "target": "arion.intelligence.plan_validator.PlanValidator"
+      },
+      {
+        "line": 54,
+        "target": "arion.intelligence.planner.DeterministicPlanner"
+      },
+      {
+        "line": 55,
+        "target": "arion.intelligence.router.ModelRouter"
+      },
+      {
+        "line": 56,
+        "target": "arion.observability.error_boundary.ErrorSource"
+      },
+      {
+        "line": 56,
+        "target": "arion.observability.error_boundary.classify_error_source"
+      },
+      {
+        "line": 56,
+        "target": "arion.observability.error_boundary.summarize_error"
+      },
+      {
+        "line": 61,
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 62,
+        "target": "arion.state.models.PlanStep"
+      }
+    ],
+    "arion.intelligence.plan_schema": [
+      {
+        "line": 30,
+        "target": "arion.intelligence.errors.PlanSchemaValidationError"
+      },
+      {
+        "line": 30,
+        "target": "arion.intelligence.errors.PlanValidationError"
+      },
+      {
+        "line": 34,
+        "target": "arion.state.models.VerificationPolicy"
+      }
+    ],
+    "arion.intelligence.plan_validator": [
+      {
+        "line": 31,
+        "target": "arion.capabilities.registry.ActionSpec"
+      },
+      {
+        "line": 31,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      },
+      {
+        "line": 31,
+        "target": "arion.capabilities.registry.VerificationResolutionError"
+      },
+      {
+        "line": 31,
+        "target": "arion.capabilities.registry.is_mutating"
+      },
+      {
+        "line": 31,
+        "target": "arion.capabilities.registry.resolve_verification_policy"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.PlanCapabilityValidationError"
+      },
+      {
+        "line": 39,
+        "target": "arion.intelligence.plan_schema.PlanSchema"
+      },
+      {
+        "line": 39,
+        "target": "arion.intelligence.plan_schema.PlanValidationError"
+      },
+      {
+        "line": 39,
+        "target": "arion.intelligence.plan_schema.StructuredStep"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.models.VerificationPolicy"
+      }
+    ],
+    "arion.intelligence.planner": [
+      {
+        "line": 14,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      },
+      {
+        "line": 15,
+        "target": "arion.intelligence.router.ModelRouter"
+      },
+      {
+        "line": 16,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 16,
+        "target": "arion.state.models.VerificationPolicy"
+      }
+    ],
+    "arion.intelligence.router": [
+      {
+        "line": 18,
+        "target": "arion.intelligence.errors.ModelPlanError"
+      },
+      {
+        "line": 19,
+        "target": "arion.intelligence.plan_schema.PLAN_SCHEMA_VERSION"
+      },
+      {
+        "line": 19,
+        "target": "arion.intelligence.plan_schema.PlanSchema"
+      },
+      {
+        "line": 19,
+        "target": "arion.intelligence.plan_schema.StructuredStep"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.VerificationPolicy"
+      }
+    ],
+    "arion.intelligence.providers.__init__": [
+      {
+        "line": 18,
+        "target": "arion.intelligence.config.ModelProviderConfig"
+      },
+      {
+        "line": 19,
+        "target": "arion.intelligence.errors.ProviderConfigurationError"
+      },
+      {
+        "line": 20,
+        "target": "arion.intelligence.providers.openai_compat.DEFAULT_BASE_URL"
+      },
+      {
+        "line": 20,
+        "target": "arion.intelligence.providers.openai_compat.PLANNING_SYSTEM_PROMPT"
+      },
+      {
+        "line": 20,
+        "target": "arion.intelligence.providers.openai_compat.OpenAICompatModelRouter"
+      },
+      {
+        "line": 25,
+        "target": "arion.intelligence.router.ModelRouter"
+      }
+    ],
+    "arion.intelligence.providers.openai_compat": [
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.MalformedProviderResponseError"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.PlanSchemaValidationError"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.ProviderAuthenticationError"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.ProviderConfigurationError"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.ProviderRateLimitError"
+      },
+      {
+        "line": 38,
+        "target": "arion.intelligence.errors.ProviderUnavailableError"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.MAX_JSON_DEPTH"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.MAX_MODEL_RESPONSE_BYTES"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.MAX_PARAMS_PER_STEP"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.MAX_PLAN_STEPS"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.MAX_STEP_STRING"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.PLAN_SCHEMA_VERSION"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.PlanSchema"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.PlanValidationError"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_schema.json_text_depth"
+      },
+      {
+        "line": 57,
+        "target": "arion.observability.error_boundary.ErrorSource"
+      },
+      {
+        "line": 57,
+        "target": "arion.observability.error_boundary.ErrorSummary"
+      },
+      {
+        "line": 57,
+        "target": "arion.observability.error_boundary.summarize_error"
+      },
+      {
+        "line": 62,
+        "target": "arion.observability.events.AuditEvent"
+      }
+    ],
+    "arion.interfaces.api_authz": [
+      {
+        "line": 34,
+        "target": "arion.orchestration.authz.Actor"
+      }
+    ],
+    "arion.interfaces.approval_api": [
+      {
+        "line": 7,
+        "target": "arion.orchestration.engine.ArionEngine"
+      },
+      {
+        "line": 8,
+        "target": "arion.orchestration.authz.Actor"
+      },
+      {
+        "line": 8,
+        "target": "arion.orchestration.authz.ApprovalOutcome"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz.APIConfigError"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz.ENV_API_TOKENS"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz.Privilege"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz.TokenRegistry"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz._parse_token_map"
+      },
+      {
+        "line": 9,
+        "target": "arion.interfaces.api_authz.authorize"
+      }
+    ],
+    "arion.interfaces.cli": [
+      {
+        "line": 14,
+        "target": "arion.bootstrap.build_engine"
+      },
+      {
+        "line": 15,
+        "target": "arion.orchestration.engine.ArionEngine"
+      }
+    ],
+    "arion.interfaces.webhook_api": [
+      {
+        "line": 26,
+        "target": "arion.interfaces.api_authz.AuthContext"
+      },
+      {
+        "line": 26,
+        "target": "arion.interfaces.api_authz.Privilege"
+      },
+      {
+        "line": 26,
+        "target": "arion.interfaces.api_authz.TokenRegistry"
+      },
+      {
+        "line": 26,
+        "target": "arion.interfaces.api_authz.authorize"
+      },
+      {
+        "line": 27,
+        "target": "arion.notifications.config.WebhookConfig"
+      },
+      {
+        "line": 28,
+        "target": "arion.notifications.eligibility.WEBHOOK_ELIGIBLE_EVENT_KINDS"
+      },
+      {
+        "line": 28,
+        "target": "arion.notifications.eligibility.validate_event_kinds"
+      },
+      {
+        "line": 32,
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 32,
+        "target": "arion.notifications.models.WebhookStateError"
+      },
+      {
+        "line": 32,
+        "target": "arion.notifications.models.WebhookSubscription"
+      },
+      {
+        "line": 32,
+        "target": "arion.notifications.models.new_subscription_id"
+      },
+      {
+        "line": 38,
+        "target": "arion.notifications.transport.validate_webhook_url"
+      },
+      {
+        "line": 39,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      }
+    ],
+    "arion.memory.__init__": [
+      {
+        "line": 9,
+        "target": "arion.memory.consolidation.MemoryConsolidator"
+      },
+      {
+        "line": 9,
+        "target": "arion.memory.consolidation.decayed_importance"
+      },
+      {
+        "line": 9,
+        "target": "arion.memory.consolidation.find_consolidation_candidates"
+      },
+      {
+        "line": 14,
+        "target": "arion.memory.guidance.DeterministicMemoryGuidance"
+      },
+      {
+        "line": 14,
+        "target": "arion.memory.guidance.MemoryGuidance"
+      },
+      {
+        "line": 14,
+        "target": "arion.memory.guidance.apply_guidance_to_steps"
+      },
+      {
+        "line": 14,
+        "target": "arion.memory.guidance.build_guidance_for_episode"
+      },
+      {
+        "line": 20,
+        "target": "arion.memory.interface.MemoryStore"
+      },
+      {
+        "line": 21,
+        "target": "arion.memory.lifecycle.build_episode_from_task"
+      },
+      {
+        "line": 21,
+        "target": "arion.memory.lifecycle.episode_outcome_for"
+      },
+      {
+        "line": 22,
+        "target": "arion.memory.model_reflector.ModelReflector"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.ContextBudget"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.EpisodeFilter"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.PlanningContext"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 30,
+        "target": "arion.memory.reflection_schema.ReflectionValidationError"
+      },
+      {
+        "line": 30,
+        "target": "arion.memory.reflection_schema.reflection_from_json"
+      },
+      {
+        "line": 30,
+        "target": "arion.memory.reflection_schema.validate_reflection_dict"
+      },
+      {
+        "line": 35,
+        "target": "arion.memory.reflector.DeterministicReflector"
+      },
+      {
+        "line": 35,
+        "target": "arion.memory.reflector.Reflector"
+      },
+      {
+        "line": 36,
+        "target": "arion.memory.retrieval.MemoryRetriever"
+      },
+      {
+        "line": 36,
+        "target": "arion.memory.retrieval.build_planning_context"
+      },
+      {
+        "line": 37,
+        "target": "arion.memory.store.ConsolidationRecord"
+      },
+      {
+        "line": 37,
+        "target": "arion.memory.store.SQLiteMemoryStore"
+      }
+    ],
+    "arion.memory.consolidation": [
+      {
+        "line": 23,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 24,
+        "target": "arion.memory.store.ConsolidationRecord"
+      },
+      {
+        "line": 24,
+        "target": "arion.memory.store.canonical_source_key"
+      },
+      {
+        "line": 25,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 25,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.guidance": [
+      {
+        "line": 41,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 41,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 42,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 42,
+        "target": "arion.state.models.new_id"
+      }
+    ],
+    "arion.memory.interface": [
+      {
+        "line": 16,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 16,
+        "target": "arion.memory.models.EpisodeFilter"
+      },
+      {
+        "line": 16,
+        "target": "arion.memory.models.Reflection"
+      }
+    ],
+    "arion.memory.lifecycle": [
+      {
+        "line": 17,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 17,
+        "target": "arion.memory.models.EPISODE_OUTCOMES"
+      },
+      {
+        "line": 18,
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 19,
+        "target": "arion.resource_identifiers.present_resource"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.StepStatus"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.Task"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.model_reflector": [
+      {
+        "line": 22,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 22,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.reflection_schema.REFLECTION_SCHEMA_VERSION"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.reflection_schema.ReflectionValidationError"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.reflection_schema.validate_reflection_dict"
+      },
+      {
+        "line": 28,
+        "target": "arion.observability.error_boundary.ErrorSource"
+      },
+      {
+        "line": 28,
+        "target": "arion.observability.error_boundary.summarize_error"
+      },
+      {
+        "line": 29,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.models": [
+      {
+        "line": 20,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 20,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.reflection_schema": [
+      {
+        "line": 20,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 21,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.reflector": [
+      {
+        "line": 16,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 16,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.memory.retrieval": [
+      {
+        "line": 21,
+        "target": "arion.memory.guidance.DeterministicMemoryGuidance"
+      },
+      {
+        "line": 22,
+        "target": "arion.memory.interface.MemoryStore"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.ContextBudget"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.EpisodeFilter"
+      },
+      {
+        "line": 23,
+        "target": "arion.memory.models.PlanningContext"
+      }
+    ],
+    "arion.memory.store": [
+      {
+        "line": 21,
+        "target": "arion.memory.models.Episode"
+      },
+      {
+        "line": 21,
+        "target": "arion.memory.models.EpisodeFilter"
+      },
+      {
+        "line": 21,
+        "target": "arion.memory.models.Reflection"
+      },
+      {
+        "line": 22,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.notifications.__init__": [
+      {
+        "line": 24,
+        "target": "arion.notifications.config.WebhookConfig"
+      },
+      {
+        "line": 24,
+        "target": "arion.notifications.config.WebhookConfigError"
+      },
+      {
+        "line": 24,
+        "target": "arion.notifications.config.load_webhook_config"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.eligibility.WEBHOOK_ELIGIBLE_EVENT_KINDS"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.eligibility.WEBHOOK_RESERVED_KIND_PREFIX"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.eligibility.is_eligible_kind"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.eligibility.is_reserved_kind"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.SecretVersionStatus"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.WebhookDelivery"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.WebhookSecretVersion"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.WebhookStateError"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.WebhookSubscription"
+      },
+      {
+        "line": 35,
+        "target": "arion.notifications.models.legal_delivery_transition"
+      },
+      {
+        "line": 44,
+        "target": "arion.notifications.outbox.WebhookOutboxSink"
+      },
+      {
+        "line": 45,
+        "target": "arion.notifications.payload.WEBHOOK_SCHEMA_VERSION"
+      },
+      {
+        "line": 45,
+        "target": "arion.notifications.payload.build_envelope"
+      },
+      {
+        "line": 45,
+        "target": "arion.notifications.payload.serialize_envelope"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.transport.FakeWebhookTransport"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.transport.StdlibWebhookTransport"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.transport.WebhookResponse"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.transport.WebhookTransport"
+      },
+      {
+        "line": 50,
+        "target": "arion.notifications.transport.WebhookTransportError"
+      },
+      {
+        "line": 57,
+        "target": "arion.notifications.worker.WebhookDeliveryWorker"
+      }
+    ],
+    "arion.notifications.eligibility": [
+      {
+        "line": 17,
+        "target": "arion.observability.events.EVENT_KINDS"
+      }
+    ],
+    "arion.notifications.models": [
+      {
+        "line": 19,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 19,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.notifications.outbox": [
+      {
+        "line": 22,
+        "target": "arion.notifications.eligibility.is_eligible_kind"
+      },
+      {
+        "line": 22,
+        "target": "arion.notifications.eligibility.is_reserved_kind"
+      },
+      {
+        "line": 23,
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 23,
+        "target": "arion.notifications.models.WebhookDelivery"
+      },
+      {
+        "line": 23,
+        "target": "arion.notifications.models.iso_plus_days"
+      },
+      {
+        "line": 23,
+        "target": "arion.notifications.models.new_delivery_id"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.payload.build_envelope"
+      },
+      {
+        "line": 29,
+        "target": "arion.notifications.payload.serialize_envelope"
+      },
+      {
+        "line": 30,
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 31,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.notifications.payload": [
+      {
+        "line": 24,
+        "target": "arion.notifications.eligibility.WEBHOOK_ELIGIBLE_EVENT_KINDS"
+      }
+    ],
+    "arion.notifications.transport": [
+      {
+        "line": 38,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      }
+    ],
+    "arion.notifications.worker": [
+      {
+        "line": 30,
+        "target": "arion.notifications.config.WebhookConfig"
+      },
+      {
+        "line": 31,
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 31,
+        "target": "arion.notifications.models.WebhookDelivery"
+      },
+      {
+        "line": 31,
+        "target": "arion.notifications.models.iso_plus"
+      },
+      {
+        "line": 36,
+        "target": "arion.notifications.transport.WebhookTransport"
+      },
+      {
+        "line": 36,
+        "target": "arion.notifications.transport.WebhookTransportError"
+      },
+      {
+        "line": 36,
+        "target": "arion.notifications.transport.build_headers"
+      },
+      {
+        "line": 36,
+        "target": "arion.notifications.transport.validate_webhook_url"
+      },
+      {
+        "line": 42,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      },
+      {
+        "line": 43,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 43,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.observability.__init__": [
+      {
+        "line": 3,
+        "target": "arion.observability.error_boundary.ErrorSource"
+      },
+      {
+        "line": 3,
+        "target": "arion.observability.error_boundary.ErrorSummary"
+      },
+      {
+        "line": 3,
+        "target": "arion.observability.error_boundary.classify_error_source"
+      },
+      {
+        "line": 3,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      },
+      {
+        "line": 3,
+        "target": "arion.observability.error_boundary.summarize_error"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.EVENT_KINDS"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.AuthorizationEventDetails"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.EventContractError"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.EventDetails"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.EventLogger"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.EventSink"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.JsonlFileSink"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.SinkFailure"
+      },
+      {
+        "line": 10,
+        "target": "arion.observability.events.normalize_event_detail"
+      }
+    ],
+    "arion.observability.events": [
+      {
+        "line": 19,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      },
+      {
+        "line": 20,
+        "target": "arion.resource_identifiers.present_resource"
+      },
+      {
+        "line": 20,
+        "target": "arion.resource_identifiers.present_resource_reason"
+      },
+      {
+        "line": 21,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 21,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.orchestration.__init__": [
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.Actor"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.ApprovalHandler"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.ApprovalOutcome"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.AuthorizationRequest"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.AutoApproveHandler"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.AutoDenyHandler"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.PathPrefixBoundary"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.PendingApprovalHandler"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.PermissionPolicy"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.PolicyDecision"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.PolicyOutcome"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.RelativePathBoundary"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.ResourceBoundary"
+      },
+      {
+        "line": 3,
+        "target": "arion.orchestration.authz.ResourcePolicy"
+      },
+      {
+        "line": 19,
+        "target": "arion.orchestration.engine.ArionEngine"
+      }
+    ],
+    "arion.orchestration.authz": [
+      {
+        "line": 37,
+        "target": "arion.orchestration.resource_set.ResolvedResource"
+      }
+    ],
+    "arion.orchestration.engine": [
+      {
+        "line": 32,
+        "target": "arion.capabilities.observations.normalize_observation"
+      },
+      {
+        "line": 33,
+        "target": "arion.capabilities.registry.CapabilityError"
+      },
+      {
+        "line": 33,
+        "target": "arion.capabilities.registry.CapabilityRegistry"
+      },
+      {
+        "line": 33,
+        "target": "arion.capabilities.registry.VerificationResolutionError"
+      },
+      {
+        "line": 33,
+        "target": "arion.capabilities.registry.is_mutating"
+      },
+      {
+        "line": 33,
+        "target": "arion.capabilities.registry.resolve_verification_policy"
+      },
+      {
+        "line": 40,
+        "target": "arion.cognition.goals.GoalPlanLineageError"
+      },
+      {
+        "line": 41,
+        "target": "arion.state.approvals.ApprovalError"
+      },
+      {
+        "line": 41,
+        "target": "arion.state.approvals.ApprovalRequest"
+      },
+      {
+        "line": 41,
+        "target": "arion.state.approvals.ApprovalStatus"
+      },
+      {
+        "line": 41,
+        "target": "arion.state.approvals.ApprovalStore"
+      },
+      {
+        "line": 42,
+        "target": "arion.state.locks.GOAL_RUN_RESOURCE_KIND"
+      },
+      {
+        "line": 43,
+        "target": "arion.state.recovery.MutationRecovery"
+      },
+      {
+        "line": 43,
+        "target": "arion.state.recovery.RecoveryError"
+      },
+      {
+        "line": 43,
+        "target": "arion.state.recovery.RecoveryStatus"
+      },
+      {
+        "line": 44,
+        "target": "arion.state.scheduler_work.SchedulerStateError"
+      },
+      {
+        "line": 44,
+        "target": "arion.state.scheduler_work.SchedulerWorkStatus"
+      },
+      {
+        "line": 45,
+        "target": "arion.intelligence.plan_schema.PlanValidationError"
+      },
+      {
+        "line": 46,
+        "target": "arion.intelligence.plan_validator.topo_sort_steps"
+      },
+      {
+        "line": 47,
+        "target": "arion.intelligence.planner.Planner"
+      },
+      {
+        "line": 48,
+        "target": "arion.intelligence.router.ModelRouter"
+      },
+      {
+        "line": 49,
+        "target": "arion.observability.error_boundary.ErrorSource"
+      },
+      {
+        "line": 49,
+        "target": "arion.observability.error_boundary.classify_error_source"
+      },
+      {
+        "line": 49,
+        "target": "arion.observability.error_boundary.sanitize_error_text"
+      },
+      {
+        "line": 49,
+        "target": "arion.observability.error_boundary.summarize_error"
+      },
+      {
+        "line": 55,
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 55,
+        "target": "arion.observability.events.AuthorizationEventDetails"
+      },
+      {
+        "line": 55,
+        "target": "arion.observability.events.EventDetails"
+      },
+      {
+        "line": 55,
+        "target": "arion.observability.events.EventLogger"
+      },
+      {
+        "line": 61,
+        "target": "arion.resource_identifiers.present_resource"
+      },
+      {
+        "line": 61,
+        "target": "arion.resource_identifiers.present_resource_reason"
+      },
+      {
+        "line": 65,
+        "target": "arion.runtime.lifecycle.ComponentHealth"
+      },
+      {
+        "line": 65,
+        "target": "arion.runtime.lifecycle.HealthReport"
+      },
+      {
+        "line": 65,
+        "target": "arion.runtime.lifecycle.HealthStatus"
+      },
+      {
+        "line": 65,
+        "target": "arion.runtime.lifecycle.LifecycleState"
+      },
+      {
+        "line": 65,
+        "target": "arion.runtime.lifecycle.ResourceLifecycle"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.Actor"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.ApprovalHandler"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.ApprovalOutcome"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.AuthorizationRequest"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.PermissionPolicy"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.PendingApprovalHandler"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.PolicyDecision"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.PolicyOutcome"
+      },
+      {
+        "line": 72,
+        "target": "arion.orchestration.authz.ResourcePolicy"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.Checkpoint"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.Goal"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.GoalStateError"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.GoalStatus"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.StepStatus"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.VerificationPolicy"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.TASK_TERMINAL_STATUSES"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.Task"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.TaskStateError"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 83,
+        "target": "arion.state.models.utcnow"
+      },
+      {
+        "line": 98,
+        "target": "arion.state.store.DEFAULT_CHECKPOINT_RETENTION"
+      },
+      {
+        "line": 98,
+        "target": "arion.state.store.Storage"
+      }
+    ],
+    "arion.orchestration.resource_set": [
+      {
+        "line": 30,
+        "target": "arion.state.locks.canonical_resource"
+      }
+    ],
+    "arion.orchestration.scheduler": [
+      {
+        "line": 44,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 44,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.runtime.__init__": [
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.ComponentHealth"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.HealthReport"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.HealthStatus"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.Lifecycle"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.LifecycleError"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.LifecycleState"
+      },
+      {
+        "line": 3,
+        "target": "arion.runtime.lifecycle.ResourceLifecycle"
+      }
+    ],
+    "arion.state.__init__": [
+      {
+        "line": 3,
+        "target": "arion.state.models.Checkpoint"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.Goal"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.PlanStep"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.StepStatus"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.TASK_TERMINAL_STATUSES"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.TASK_TRANSITIONS"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.Task"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.TaskStateError"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.VerificationPolicy"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 3,
+        "target": "arion.state.models.utcnow"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.store.DEFAULT_CHECKPOINT_RETENTION"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.store.CheckpointRetentionStore"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.store.SQLiteStorage"
+      },
+      {
+        "line": 17,
+        "target": "arion.state.store.Storage"
+      }
+    ],
+    "arion.state.approvals": [
+      {
+        "line": 24,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 24,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.state.locks": [
+      {
+        "line": 36,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 36,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.state.recovery": [
+      {
+        "line": 30,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 30,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.state.scheduler_work": [
+      {
+        "line": 41,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 41,
+        "target": "arion.state.models.utcnow"
+      }
+    ],
+    "arion.state.store": [
+      {
+        "line": 28,
+        "target": "arion.state.models.Checkpoint"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.Goal"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.TASK_TERMINAL_STATUSES"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.TASK_TRANSITIONS"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.Task"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.TaskStateError"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 28,
+        "target": "arion.state.models.utcnow"
+      },
+      {
+        "line": 39,
+        "target": "arion.state.recovery.MutationRecovery"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.locks.INTERNAL_LOCK_RESOURCE_KINDS"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.locks.LockWaiter"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.locks.LockWaiterStatus"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.locks.MutationLock"
+      },
+      {
+        "line": 40,
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 47,
+        "target": "arion.state.scheduler_work.SchedulerRegistryError"
+      },
+      {
+        "line": 47,
+        "target": "arion.state.scheduler_work.SchedulerStateError"
+      },
+      {
+        "line": 47,
+        "target": "arion.state.scheduler_work.SchedulerWork"
+      },
+      {
+        "line": 47,
+        "target": "arion.state.scheduler_work.SchedulerWorkStatus"
+      },
+      {
+        "line": 47,
+        "target": "arion.state.scheduler_work.legal_transition"
+      }
+    ]
+  },
+  "inline_imports": {
+    "arion.cognition.goals": [
+      {
+        "line": 1120,
+        "func": "_emit",
+        "target": "arion.observability.events.AuditEvent"
+      }
+    ],
+    "arion.cognition.state": [
+      {
+        "line": 93,
+        "func": "refresh_from_memory",
+        "target": "arion.memory.guidance.DeterministicMemoryGuidance"
+      },
+      {
+        "line": 118,
+        "func": "_consolidation_beliefs",
+        "target": "arion.state.models.new_id"
+      },
+      {
+        "line": 161,
+        "func": "retrieve",
+        "target": "arion.cognition.models.Belief"
+      }
+    ],
+    "arion.cognition.store": [
+      {
+        "line": 224,
+        "func": "supersede_belief",
+        "target": "arion.state.models.utcnow"
+      },
+      {
+        "line": 1053,
+        "func": "snapshot",
+        "target": "arion.cognition.models.CognitiveSnapshot"
+      }
+    ],
+    "arion.cognition.world_state": [
+      {
+        "line": 137,
+        "func": "_emit",
+        "target": "arion.observability.events.AuditEvent"
+      }
+    ],
+    "arion.intelligence.model_planner": [
+      {
+        "line": 182,
+        "func": "plan",
+        "target": "arion.memory.guidance.apply_guidance_to_steps"
+      },
+      {
+        "line": 182,
+        "func": "plan",
+        "target": "arion.memory.guidance.registry_resource_param"
+      },
+      {
+        "line": 237,
+        "func": "required_capabilities",
+        "target": "arion.intelligence.planner.planner_requirements"
+      }
+    ],
+    "arion.intelligence.planner": [
+      {
+        "line": 164,
+        "func": "plan",
+        "target": "arion.memory.guidance.apply_guidance_to_steps"
+      },
+      {
+        "line": 164,
+        "func": "plan",
+        "target": "arion.memory.guidance.registry_resource_param"
+      }
+    ],
+    "arion.interfaces.cli": [
+      {
+        "line": 447,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerWorkStatus"
+      },
+      {
+        "line": 512,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerWorkStatus"
+      },
+      {
+        "line": 525,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerWorkStatus"
+      },
+      {
+        "line": 545,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerStateError"
+      },
+      {
+        "line": 560,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerRegistryError"
+      },
+      {
+        "line": 576,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerRegistryError"
+      },
+      {
+        "line": 653,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerRegistryError"
+      },
+      {
+        "line": 736,
+        "func": "_scheduler_command",
+        "target": "arion.state.scheduler_work.SchedulerRegistryError"
+      },
+      {
+        "line": 1151,
+        "func": "_approvals_command",
+        "target": "arion.orchestration.authz.ApprovalOutcome"
+      },
+      {
+        "line": 1308,
+        "func": "_goals_command",
+        "target": "arion.state.models.GoalStateError"
+      },
+      {
+        "line": 1327,
+        "func": "_goals_command",
+        "target": "arion.orchestration.authz.ApprovalOutcome"
+      },
+      {
+        "line": 1477,
+        "func": "_cognition_command",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 1517,
+        "func": "_cognition_command",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 1601,
+        "func": "_memory_command",
+        "target": "arion.memory.models.EpisodeFilter"
+      },
+      {
+        "line": 1629,
+        "func": "_memory_command",
+        "target": "arion.memory.retrieval.MemoryRetriever"
+      },
+      {
+        "line": 1662,
+        "func": "_memory_command",
+        "target": "arion.memory.consolidation.MemoryConsolidator"
+      },
+      {
+        "line": 1677,
+        "func": "_memory_command",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 1728,
+        "func": "_api_command",
+        "target": "arion.interfaces.approval_api.ApprovalAPIHandler"
+      },
+      {
+        "line": 1728,
+        "func": "_api_command",
+        "target": "arion.interfaces.approval_api.load_api_tokens"
+      },
+      {
+        "line": 1729,
+        "func": "_api_command",
+        "target": "arion.interfaces.api_authz.APIConfigError"
+      },
+      {
+        "line": 1744,
+        "func": "_api_command",
+        "target": "arion.interfaces.api_authz.TokenRegistry"
+      },
+      {
+        "line": 1745,
+        "func": "_api_command",
+        "target": "arion.interfaces.webhook_api.WebhookAPI"
+      },
+      {
+        "line": 1745,
+        "func": "_api_command",
+        "target": "arion.interfaces.webhook_api.WebhookAPIHandlerMixin"
+      },
+      {
+        "line": 1746,
+        "func": "_api_command",
+        "target": "arion.notifications.config.WebhookConfigError"
+      },
+      {
+        "line": 1746,
+        "func": "_api_command",
+        "target": "arion.notifications.config.load_webhook_config"
+      }
+    ],
+    "arion.memory.guidance": [
+      {
+        "line": 450,
+        "func": "apply_guidance_to_steps",
+        "target": "arion.state.models.StepStatus"
+      },
+      {
+        "line": 420,
+        "func": "apply_guidance_to_steps",
+        "target": "arion.state.models.VerificationPolicy"
+      }
+    ],
+    "arion.orchestration.engine": [
+      {
+        "line": 238,
+        "func": "__init__",
+        "target": "arion.orchestration.scheduler.StepScheduler"
+      },
+      {
+        "line": 711,
+        "func": "_acquire_goal_run_lease",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 895,
+        "func": "_lock_canonical",
+        "target": "arion.state.locks.canonical_resource"
+      },
+      {
+        "line": 954,
+        "func": "_acquire_mutation_lock",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 954,
+        "func": "_acquire_mutation_lock",
+        "target": "arion.state.locks.MutationLockTimeoutError"
+      },
+      {
+        "line": 1324,
+        "func": "_revalidate_before_mutation",
+        "target": "arion.orchestration.authz.PolicyOutcome"
+      },
+      {
+        "line": 1372,
+        "func": "_build_authz_request",
+        "target": "arion.orchestration.resource_set.resolve_resources"
+      },
+      {
+        "line": 1473,
+        "func": "reclaim_lock",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 2749,
+        "func": "_plan_for_goal",
+        "target": "arion.cognition.strategy.STRATEGY_NAMES"
+      },
+      {
+        "line": 4708,
+        "func": "_extract_resource",
+        "target": "arion.orchestration.resource_set.primary_resource"
+      },
+      {
+        "line": 4708,
+        "func": "_extract_resource",
+        "target": "arion.orchestration.resource_set.resolve_resources"
+      },
+      {
+        "line": 4745,
+        "func": "_execute_with_retries",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 4745,
+        "func": "_execute_with_retries",
+        "target": "arion.state.locks.MutationLockTimeoutError"
+      },
+      {
+        "line": 4840,
+        "func": "_execute_attempts",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 5160,
+        "func": "_build_planning_context",
+        "target": "arion.memory.models.ContextBudget"
+      },
+      {
+        "line": 5161,
+        "func": "_build_planning_context",
+        "target": "arion.memory.retrieval.MemoryRetriever"
+      },
+      {
+        "line": 5161,
+        "func": "_build_planning_context",
+        "target": "arion.memory.retrieval.build_planning_context"
+      },
+      {
+        "line": 5315,
+        "func": "_record_memory",
+        "target": "arion.memory.lifecycle.build_episode_from_task"
+      },
+      {
+        "line": 5316,
+        "func": "_record_memory",
+        "target": "arion.memory.reflector.DeterministicReflector"
+      },
+      {
+        "line": 5467,
+        "func": "learn_from_terminal_tasks",
+        "target": "arion.state.models.TaskStatus"
+      },
+      {
+        "line": 5524,
+        "func": "_derive_beliefs",
+        "target": "arion.memory.guidance.DeterministicMemoryGuidance"
+      },
+      {
+        "line": 5564,
+        "func": "_consolidate",
+        "target": "arion.memory.consolidation.MemoryConsolidator"
+      }
+    ],
+    "arion.state.store": [
+      {
+        "line": 63,
+        "func": "_audit_event",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 5121,
+        "func": "_approval_from_row",
+        "target": "arion.state.approvals.ApprovalRequest"
+      },
+      {
+        "line": 5148,
+        "func": "_wh_sub_from_row",
+        "target": "arion.notifications.models.WebhookSubscription"
+      },
+      {
+        "line": 5160,
+        "func": "_wh_secret_from_row",
+        "target": "arion.notifications.models.SecretVersionStatus"
+      },
+      {
+        "line": 5160,
+        "func": "_wh_secret_from_row",
+        "target": "arion.notifications.models.WebhookSecretVersion"
+      },
+      {
+        "line": 5191,
+        "func": "_wh_delivery_from_row",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 5191,
+        "func": "_wh_delivery_from_row",
+        "target": "arion.notifications.models.WebhookDelivery"
+      },
+      {
+        "line": 5227,
+        "func": "_recovery_from_row",
+        "target": "arion.state.recovery.MutationRecovery"
+      },
+      {
+        "line": 5241,
+        "func": "_lock_from_row",
+        "target": "arion.state.locks.MutationLock"
+      },
+      {
+        "line": 5257,
+        "func": "_waiter_from_row",
+        "target": "arion.state.locks.LockWaiter"
+      },
+      {
+        "line": 1038,
+        "func": "list_events",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 1060,
+        "func": "create_request",
+        "target": "arion.state.approvals.ApprovalStatus"
+      },
+      {
+        "line": 1109,
+        "func": "update_request",
+        "target": "arion.state.approvals.ApprovalError"
+      },
+      {
+        "line": 1151,
+        "func": "transition_request",
+        "target": "arion.state.approvals.ApprovalError"
+      },
+      {
+        "line": 1151,
+        "func": "transition_request",
+        "target": "arion.state.approvals.ApprovalStatus"
+      },
+      {
+        "line": 1194,
+        "func": "commit_approval_decision",
+        "target": "arion.state.approvals.ApprovalStatus"
+      },
+      {
+        "line": 1309,
+        "func": "create_recovery",
+        "target": "arion.state.recovery.RecoveryStatus"
+      },
+      {
+        "line": 1350,
+        "func": "commit_recovery_requirement",
+        "target": "arion.state.recovery.RecoveryStatus"
+      },
+      {
+        "line": 1452,
+        "func": "update_recovery",
+        "target": "arion.state.recovery.RecoveryError"
+      },
+      {
+        "line": 1482,
+        "func": "transition_recovery",
+        "target": "arion.state.recovery.RecoveryError"
+      },
+      {
+        "line": 1482,
+        "func": "transition_recovery",
+        "target": "arion.state.recovery.RecoveryStatus"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "target": "arion.state.locks.LockWaiter"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "target": "arion.state.locks.LockWaiterStatus"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "target": "arion.state.locks.MutationLock"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 1538,
+        "func": "acquire",
+        "target": "arion.state.locks._add_seconds"
+      },
+      {
+        "line": 1638,
+        "func": "renew",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 1638,
+        "func": "renew",
+        "target": "arion.state.locks._add_seconds"
+      },
+      {
+        "line": 1638,
+        "func": "renew",
+        "target": "arion.state.locks._parse_iso"
+      },
+      {
+        "line": 1698,
+        "func": "release",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 1816,
+        "func": "enqueue_waiter",
+        "target": "arion.state.locks.LockWaiter"
+      },
+      {
+        "line": 1816,
+        "func": "enqueue_waiter",
+        "target": "arion.state.locks.LockWaiterStatus"
+      },
+      {
+        "line": 1922,
+        "func": "dequeue_waiter",
+        "target": "arion.state.locks.LockWaiterStatus"
+      },
+      {
+        "line": 1936,
+        "func": "cancel_waiter_for_task",
+        "target": "arion.state.locks.LockWaiterStatus"
+      },
+      {
+        "line": 2011,
+        "func": "release_and_select_next",
+        "target": "arion.state.locks.MutationLockError"
+      },
+      {
+        "line": 3182,
+        "func": "_sech_insert_in_tx",
+        "target": "arion.observability.events.AuditEvent"
+      },
+      {
+        "line": 4469,
+        "func": "create_webhook_subscription",
+        "target": "arion.notifications.models.SecretVersionStatus"
+      },
+      {
+        "line": 4591,
+        "func": "delete_webhook_subscription",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4591,
+        "func": "delete_webhook_subscription",
+        "target": "arion.notifications.models.SecretVersionStatus"
+      },
+      {
+        "line": 4637,
+        "func": "rotate_webhook_secret",
+        "target": "arion.notifications.models.SecretVersionStatus"
+      },
+      {
+        "line": 4637,
+        "func": "rotate_webhook_secret",
+        "target": "arion.notifications.models.WebhookStateError"
+      },
+      {
+        "line": 4779,
+        "func": "claim_next_webhook_delivery",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4830,
+        "func": "finalize_webhook_delivery",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4830,
+        "func": "finalize_webhook_delivery",
+        "target": "arion.notifications.models.MANUALLY_RETRYABLE_STATUSES"
+      },
+      {
+        "line": 4830,
+        "func": "finalize_webhook_delivery",
+        "target": "arion.notifications.models.iso_plus_days"
+      },
+      {
+        "line": 4864,
+        "func": "reschedule_webhook_delivery",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4890,
+        "func": "reclaim_stale_webhook_deliveries",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4970,
+        "func": "manual_retry_webhook_delivery",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4998,
+        "func": "prune_webhook_deliveries",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 4998,
+        "func": "prune_webhook_deliveries",
+        "target": "arion.notifications.models.iso_plus_days"
+      },
+      {
+        "line": 5032,
+        "func": "count_retry_capable_deliveries_for_secret",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 5057,
+        "func": "retire_webhook_secret_versions",
+        "target": "arion.notifications.models.DeliveryStatus"
+      },
+      {
+        "line": 5057,
+        "func": "retire_webhook_secret_versions",
+        "target": "arion.notifications.models.SecretVersionStatus"
+      }
+    ]
+  },
+  "package_cycles": [
+    "state -> notifications -> state",
+    "state -> notifications -> observability -> state"
+  ]
+}

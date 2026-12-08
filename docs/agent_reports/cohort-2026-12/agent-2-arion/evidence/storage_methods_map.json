@@ -1,0 +1,1413 @@
+[
+  {
+    "name": "__init__",
+    "line": 360,
+    "args": [
+      "self",
+      "db_path"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_migrate_goals",
+    "line": 378,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_migrate_tasks",
+    "line": 396,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_migrate_approvals",
+    "line": 417,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "save_goal",
+    "line": 428,
+    "args": [
+      "self",
+      "goal"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "cas_goal",
+    "line": 460,
+    "args": [
+      "self",
+      "goal",
+      "expected_version"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "cas_goal_fields",
+    "line": 526,
+    "args": [
+      "self",
+      "goal_id",
+      "expected_version",
+      "fields"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "cas_goal_terminal_fenced",
+    "line": 589,
+    "args": [
+      "self",
+      "goal_id",
+      "expected_goal_version",
+      "expect_plan_version",
+      "fields"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "load_goal",
+    "line": 716,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_goals",
+    "line": 723,
+    "args": [
+      "self",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "save_task",
+    "line": 736,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "claim_task_for_plan",
+    "line": 816,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_task_from_storage_row",
+    "line": 917,
+    "args": [
+      "row"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "load_task",
+    "line": 926,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_tasks",
+    "line": 934,
+    "args": [
+      "self",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "save_checkpoint",
+    "line": 950,
+    "args": [
+      "self",
+      "checkpoint"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "latest_checkpoint",
+    "line": 967,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_checkpoints",
+    "line": 976,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "prune_checkpoints",
+    "line": 985,
+    "args": [
+      "self",
+      "task_id",
+      "keep_last"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "append_event",
+    "line": 1019,
+    "args": [
+      "self",
+      "event"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_events",
+    "line": 1027,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "emit",
+    "line": 1044,
+    "args": [
+      "self",
+      "event"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "create_request",
+    "line": 1058,
+    "args": [
+      "self",
+      "request"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_request",
+    "line": 1088,
+    "args": [
+      "self",
+      "approval_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_requests",
+    "line": 1096,
+    "args": [
+      "self",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "update_request",
+    "line": 1107,
+    "args": [
+      "self",
+      "request"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "transition_request",
+    "line": 1145,
+    "args": [
+      "self",
+      "request",
+      "expected_status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "commit_approval_decision",
+    "line": 1187,
+    "args": [
+      "self",
+      "request",
+      "task",
+      "expected_task_updated_at"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reconcile_approval_task",
+    "line": 1242,
+    "args": [
+      "self",
+      "request",
+      "task",
+      "expected_task_updated_at",
+      "expected_task_statuses"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "latest_request_for_step",
+    "line": 1291,
+    "args": [
+      "self",
+      "task_id",
+      "step_index"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "create_recovery",
+    "line": 1307,
+    "args": [
+      "self",
+      "recovery"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "commit_recovery_requirement",
+    "line": 1337,
+    "args": [
+      "self",
+      "recovery",
+      "task",
+      "expected_task_revision"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_recovery",
+    "line": 1415,
+    "args": [
+      "self",
+      "recovery_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_recoveries",
+    "line": 1423,
+    "args": [
+      "self",
+      "status",
+      "goal_id",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "update_recovery",
+    "line": 1445,
+    "args": [
+      "self",
+      "recovery"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "transition_recovery",
+    "line": 1476,
+    "args": [
+      "self",
+      "recovery",
+      "expected_status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "acquire",
+    "line": 1517,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource",
+      "capability",
+      "action",
+      "owner_id",
+      "lease_seconds",
+      "now",
+      "waiter_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "renew",
+    "line": 1635,
+    "args": [
+      "self",
+      "lock_id",
+      "owner_id",
+      "lease_seconds",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "release",
+    "line": 1691,
+    "args": [
+      "self",
+      "lock_id",
+      "owner_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get",
+    "line": 1726,
+    "args": [
+      "self",
+      "lock_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list",
+    "line": 1734,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_expired",
+    "line": 1759,
+    "args": [
+      "self",
+      "now",
+      "resource_kind",
+      "resource"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "enqueue_waiter",
+    "line": 1806,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource",
+      "task_id",
+      "goal_id",
+      "step_index",
+      "deadline",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_waiter",
+    "line": 1868,
+    "args": [
+      "self",
+      "waiter_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "peek_waiter",
+    "line": 1876,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "update_waiter",
+    "line": 1899,
+    "args": [
+      "self",
+      "waiter_id",
+      "attempts",
+      "next_retry"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "dequeue_waiter",
+    "line": 1918,
+    "args": [
+      "self",
+      "waiter_id",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "cancel_waiter_for_task",
+    "line": 1934,
+    "args": [
+      "self",
+      "task_id",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_stale_waiters",
+    "line": 1948,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_waiters",
+    "line": 1978,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "release_and_select_next",
+    "line": 2000,
+    "args": [
+      "self",
+      "lock_id",
+      "owner_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "close",
+    "line": 2062,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sys_assert_transition",
+    "line": 2073,
+    "args": [
+      "self",
+      "work_id",
+      "target",
+      "actual"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "create",
+    "line": 2084,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "mark_running",
+    "line": 2117,
+    "args": [
+      "self",
+      "work_id",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "mark_terminal",
+    "line": 2144,
+    "args": [
+      "self",
+      "work_id",
+      "status",
+      "error",
+      "now",
+      "owner_worker_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sys_terminal_sources",
+    "line": 2241,
+    "args": [
+      "status"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "get_work",
+    "line": 2254,
+    "args": [
+      "self",
+      "work_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_work",
+    "line": 2261,
+    "args": [
+      "self",
+      "status",
+      "scheduler_id",
+      "task_id",
+      "goal_id",
+      "step_index"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_work",
+    "line": 2290,
+    "args": [
+      "self",
+      "work_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_stale",
+    "line": 2342,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "abandon_foreign_queued",
+    "line": 2378,
+    "args": [
+      "self",
+      "scheduler_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sys_row",
+    "line": 2418,
+    "args": [
+      "self",
+      "work_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "register_scheduler",
+    "line": 2429,
+    "args": [
+      "self",
+      "scheduler_id",
+      "pid",
+      "lease_seconds",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "heartbeat_scheduler",
+    "line": 2450,
+    "args": [
+      "self",
+      "scheduler_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "unregister_scheduler",
+    "line": 2502,
+    "args": [
+      "self",
+      "scheduler_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "scheduler_registration_live",
+    "line": 2513,
+    "args": [
+      "self",
+      "scheduler_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_scheduler_global_max",
+    "line": 2522,
+    "args": [
+      "self",
+      "n"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_scheduler_global_max",
+    "line": 2547,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sys_reclaim_stale_in_tx",
+    "line": 2560,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_capacity_ok_in_tx",
+    "line": 2571,
+    "args": [
+      "self",
+      "claiming_scheduler_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_goal_admission_in_tx",
+    "line": 2611,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sech_claim_denied_event",
+    "line": 2723,
+    "args": [
+      "self",
+      "reason",
+      "work_id",
+      "goal_id",
+      "scheduler_id",
+      "worker_id",
+      "now",
+      "extra"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_reservation_gate_in_tx",
+    "line": 2746,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_ceiling_denied_in_tx",
+    "line": 2812,
+    "args": [
+      "self",
+      "goal_id",
+      "work_id",
+      "scheduler_id",
+      "worker_id",
+      "now",
+      "running",
+      "ceiling"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_establish_claim_in_tx",
+    "line": 2835,
+    "args": [
+      "self",
+      "work_id",
+      "goal_id",
+      "worker_id",
+      "lease",
+      "now",
+      "scheduler_id",
+      "floor_tele"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_claim_in_tx",
+    "line": 2871,
+    "args": [
+      "self",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds",
+      "work_id",
+      "scheduler_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "claim",
+    "line": 2992,
+    "args": [
+      "self",
+      "work_id",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds",
+      "scheduler_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "claim_next",
+    "line": 3013,
+    "args": [
+      "self",
+      "scheduler_id",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "heartbeat",
+    "line": 3030,
+    "args": [
+      "self",
+      "work_id",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "release_and_claim_next",
+    "line": 3088,
+    "args": [
+      "self",
+      "work_id",
+      "owner_worker_id",
+      "status",
+      "error",
+      "scheduler_id",
+      "worker_id",
+      "lease_seconds",
+      "now",
+      "max_lease_seconds"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sech_sanitize_detail",
+    "line": 3163,
+    "args": [
+      "detail"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sech_insert_in_tx",
+    "line": 3177,
+    "args": [
+      "self",
+      "event"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "append_scheduler_event",
+    "line": 3197,
+    "args": [
+      "self",
+      "event"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sech_events_sql",
+    "line": 3217,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sech_from_row",
+    "line": 3223,
+    "args": [
+      "row"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "recent_scheduler_events",
+    "line": 3237,
+    "args": [
+      "self",
+      "limit"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "scheduler_events",
+    "line": 3249,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "scheduler_event_count",
+    "line": 3284,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "oldest_scheduler_event",
+    "line": 3290,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "scheduler_status",
+    "line": 3296,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_sys_credit_for_goal",
+    "line": 3367,
+    "args": [
+      "self",
+      "goal_id",
+      "cap"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_share_projection",
+    "line": 3379,
+    "args": [
+      "self",
+      "cap",
+      "active_schedulers"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_sys_goal_state_projection",
+    "line": 3388,
+    "args": [
+      "self",
+      "goal_id",
+      "cap",
+      "running_count",
+      "queued_count_g",
+      "running_g",
+      "reservation",
+      "res_enabled",
+      "weight_enabled",
+      "credit",
+      "queued_schedulers",
+      "active_schedulers"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_reservation_pressure_projection",
+    "line": 3460,
+    "args": [
+      "self",
+      "override"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "capacity_snapshot",
+    "line": 3487,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "explain_goal_eligibility",
+    "line": 3625,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reservation_feasibility",
+    "line": 3659,
+    "args": [
+      "self",
+      "proposed"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "simulate_reservation_change",
+    "line": 3735,
+    "args": [
+      "self",
+      "goal_id",
+      "new_reservation"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "simulate_ceiling_change",
+    "line": 3803,
+    "args": [
+      "self",
+      "goal_id",
+      "new_ceiling"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "simulate_goal_policy",
+    "line": 3868,
+    "args": [
+      "self",
+      "goal_id",
+      "reservation",
+      "ceiling",
+      "weight"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reservation_check",
+    "line": 3941,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "simulate_reservation_config",
+    "line": 3967,
+    "args": [
+      "self",
+      "proposed"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "prune_scheduler_events",
+    "line": 3997,
+    "args": [
+      "self",
+      "cutoff",
+      "batch_size"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_goal_weight",
+    "line": 4027,
+    "args": [
+      "self",
+      "goal_id",
+      "weight"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_weight",
+    "line": 4054,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_weight_config",
+    "line": 4066,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_goal_weights",
+    "line": 4082,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "remove_goal_weight",
+    "line": 4092,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_goal_weight_enabled",
+    "line": 4104,
+    "args": [
+      "self",
+      "goal_id",
+      "enabled"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_reservation_total_enabled_in_tx",
+    "line": 4123,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "set_goal_reservation",
+    "line": 4130,
+    "args": [
+      "self",
+      "goal_id",
+      "reservation"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_reservation",
+    "line": 4197,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_reservation_config",
+    "line": 4209,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_goal_reservations",
+    "line": 4225,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "remove_goal_reservation",
+    "line": 4235,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_goal_reservation_enabled",
+    "line": 4249,
+    "args": [
+      "self",
+      "goal_id",
+      "enabled"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_goal_ceiling",
+    "line": 4298,
+    "args": [
+      "self",
+      "goal_id",
+      "ceiling"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_ceiling",
+    "line": 4349,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_goal_ceiling_config",
+    "line": 4361,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_goal_ceilings",
+    "line": 4377,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "remove_goal_ceiling",
+    "line": 4387,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "set_goal_ceiling_enabled",
+    "line": 4400,
+    "args": [
+      "self",
+      "goal_id",
+      "enabled"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "create_webhook_subscription",
+    "line": 4463,
+    "args": [
+      "self",
+      "subscription",
+      "secret"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_webhook_subscription",
+    "line": 4493,
+    "args": [
+      "self",
+      "subscription_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_webhook_subscriptions",
+    "line": 4505,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "update_webhook_subscription",
+    "line": 4534,
+    "args": [
+      "self",
+      "subscription_id",
+      "fields",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "delete_webhook_subscription",
+    "line": 4578,
+    "args": [
+      "self",
+      "subscription_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "rotate_webhook_secret",
+    "line": 4627,
+    "args": [
+      "self",
+      "subscription_id",
+      "secret"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_webhook_secret_version",
+    "line": 4700,
+    "args": [
+      "self",
+      "subscription_id",
+      "version"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_webhook_secret_versions",
+    "line": 4711,
+    "args": [
+      "self",
+      "subscription_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "enqueue_webhook_deliveries",
+    "line": 4723,
+    "args": [
+      "self",
+      "deliveries",
+      "body_builder"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "claim_next_webhook_delivery",
+    "line": 4771,
+    "args": [
+      "self",
+      "worker_id",
+      "lease_seconds",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "finalize_webhook_delivery",
+    "line": 4817,
+    "args": [
+      "self",
+      "delivery_id",
+      "owner_worker_id",
+      "status"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reschedule_webhook_delivery",
+    "line": 4856,
+    "args": [
+      "self",
+      "delivery_id",
+      "owner_worker_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_stale_webhook_deliveries",
+    "line": 4881,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "get_webhook_delivery",
+    "line": 4918,
+    "args": [
+      "self",
+      "delivery_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "list_webhook_deliveries",
+    "line": 4927,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "manual_retry_webhook_delivery",
+    "line": 4961,
+    "args": [
+      "self",
+      "delivery_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "prune_webhook_deliveries",
+    "line": 4987,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "count_retry_capable_deliveries_for_secret",
+    "line": 5022,
+    "args": [
+      "self",
+      "subscription_id",
+      "version",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "retire_webhook_secret_versions",
+    "line": 5049,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  }
+]

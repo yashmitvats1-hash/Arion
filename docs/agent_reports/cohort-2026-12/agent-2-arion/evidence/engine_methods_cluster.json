@@ -1,0 +1,1240 @@
+[
+  {
+    "name": "__init__",
+    "line": 141,
+    "args": [
+      "self",
+      "storage",
+      "registry",
+      "planner",
+      "router",
+      "events",
+      "policy",
+      "approval_handler",
+      "actor",
+      "memory",
+      "reflector",
+      "cognition",
+      "belief_deriver",
+      "world_monitor",
+      "strategy_selector",
+      "goal_manager",
+      "approval_store",
+      "approval_ttl_seconds",
+      "recovery_store",
+      "mutation_lock_store",
+      "mutation_lock_lease_seconds",
+      "lock_clock",
+      "lock_wait_max_seconds",
+      "lock_wait_backoff_base",
+      "lock_wait_backoff_max",
+      "lock_sleeper",
+      "lock_wait_observer",
+      "max_concurrency",
+      "scheduler",
+      "scheduler_registry",
+      "scheduler_lease_seconds",
+      "scheduler_reclaim_on_start",
+      "scheduler_global_max_concurrency",
+      "scheduler_max_lease_seconds",
+      "lifecycle"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_has_open_recovery",
+    "line": 313,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_recovery_blocker_resolver",
+    "line": 327,
+    "args": [
+      "self",
+      "blocker"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_reconcile_missing_recovery_records",
+    "line": 348,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_fence_task_on_open_recovery",
+    "line": 369,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_record_recovery_required",
+    "line": 413,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec",
+      "reason"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "acknowledge_recovery",
+    "line": 553,
+    "args": [
+      "self",
+      "recovery_id",
+      "actor"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_goal_run_claim_parts",
+    "line": 613,
+    "args": [
+      "claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_emit_goal_run_ownership_lost",
+    "line": 618,
+    "args": [
+      "self",
+      "goal_id",
+      "claim",
+      "phase",
+      "error"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_goal_run_lease_current",
+    "line": 647,
+    "args": [
+      "self",
+      "goal_id",
+      "claim",
+      "phase"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_goal_run_allows_task",
+    "line": 692,
+    "args": [
+      "self",
+      "task",
+      "claim",
+      "phase"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_acquire_goal_run_lease",
+    "line": 700,
+    "args": [
+      "self",
+      "goal_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_release_goal_run_lease",
+    "line": 751,
+    "args": [
+      "self",
+      "goal_id",
+      "claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_now",
+    "line": 792,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_sleep",
+    "line": 799,
+    "args": [
+      "self",
+      "seconds"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_owner",
+    "line": 810,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_renew_mutation_lock",
+    "line": 814,
+    "args": [
+      "self",
+      "lock",
+      "lease_seconds"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_start_lock_heartbeat",
+    "line": 830,
+    "args": [
+      "self",
+      "lock",
+      "lease_seconds"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_stop_lock_heartbeat",
+    "line": 862,
+    "args": [
+      "heartbeat"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_wait_cancelled",
+    "line": 870,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_canonical",
+    "line": 881,
+    "args": [
+      "self",
+      "spec",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_is_active",
+    "line": 899,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_lock_contention_resolver",
+    "line": 915,
+    "args": [
+      "self",
+      "blocker"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_acquire_mutation_lock",
+    "line": 924,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_cancel_waiters_for_task",
+    "line": 1166,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_notify_lock_wait_observer",
+    "line": 1176,
+    "args": [
+      "self",
+      "waiter_id",
+      "position",
+      "kind",
+      "resource",
+      "task_id",
+      "goal_id",
+      "attempts",
+      "deadline",
+      "next_retry"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_persist_lock_wait",
+    "line": 1199,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "kind",
+      "resource",
+      "deadline",
+      "attempts",
+      "next_retry",
+      "waiter_id",
+      "position"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_fail_lock_wait_timeout",
+    "line": 1230,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "kind",
+      "resource",
+      "deadline",
+      "attempts",
+      "owner",
+      "waiter_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_track_inflight_lock",
+    "line": 1268,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource",
+      "acquired"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_inflight_lock_held",
+    "line": 1282,
+    "args": [
+      "self",
+      "resource_kind",
+      "resource"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_revalidate_before_mutation",
+    "line": 1286,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec",
+      "waited",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_build_authz_request",
+    "line": 1362,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_release_mutation_lock",
+    "line": 1392,
+    "args": [
+      "self",
+      "lock",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_set_lock_contention_blocker",
+    "line": 1422,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_set_lock_blocker",
+    "line": 1436,
+    "args": [
+      "self",
+      "goal_id",
+      "fields"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "reclaim_stale_locks",
+    "line": 1454,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "reclaim_lock",
+    "line": 1468,
+    "args": [
+      "self",
+      "lock_id",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_block_on_lock_contention",
+    "line": 1500,
+    "args": [
+      "self",
+      "goal_id",
+      "gm"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "shutdown",
+    "line": 1527,
+    "args": [
+      "self",
+      "timeout"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "close",
+    "line": 1570,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "__enter__",
+    "line": 1574,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "__exit__",
+    "line": 1577,
+    "args": [
+      "self",
+      "exc_type",
+      "exc",
+      "traceback"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "health",
+    "line": 1580,
+    "args": [
+      "self"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "expire_stale_approvals",
+    "line": 1629,
+    "args": [
+      "self",
+      "now"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "submit_goal",
+    "line": 1664,
+    "args": [
+      "self",
+      "description",
+      "source"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "create_task",
+    "line": 1675,
+    "args": [
+      "self",
+      "goal",
+      "plan_version"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "execute_goal",
+    "line": 1682,
+    "args": [
+      "self",
+      "description",
+      "source"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "run_goal",
+    "line": 1691,
+    "args": [
+      "self",
+      "goal_id",
+      "max_replans"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_run_goal_owned",
+    "line": 1709,
+    "args": [
+      "self",
+      "goal_id",
+      "max_replans",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_block_on_open_recovery",
+    "line": 1920,
+    "args": [
+      "self",
+      "goal_id",
+      "gm"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_block_on_missing_capability",
+    "line": 1950,
+    "args": [
+      "self",
+      "goal_id",
+      "gm"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_planner_requirements",
+    "line": 1991,
+    "args": [
+      "self",
+      "goal_description"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "resolve_approval",
+    "line": 2009,
+    "args": [
+      "self",
+      "task_id",
+      "outcome",
+      "actor"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_approval_request_is_expired",
+    "line": 2046,
+    "args": [
+      "self",
+      "req",
+      "now"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_terminal_goal_status",
+    "line": 2066,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_goal_is_terminal_for_approval",
+    "line": 2080,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_step_execution_definition",
+    "line": 2084,
+    "args": [
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_task_matches_latest_plan",
+    "line": 2108,
+    "args": [
+      "self",
+      "task",
+      "latest"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_task_implements_latest_plan",
+    "line": 2125,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_fence_task_for_superseded_plan",
+    "line": 2165,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_reconcile_superseded_coordination",
+    "line": 2209,
+    "args": [
+      "self",
+      "goal_id",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_goal_is_paused",
+    "line": 2267,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_observe_goal_pause",
+    "line": 2277,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_consume_goal_pause",
+    "line": 2286,
+    "args": [
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_fail_task_for_terminal_goal",
+    "line": 2295,
+    "args": [
+      "self",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "resolve_approval_request",
+    "line": 2334,
+    "args": [
+      "self",
+      "approval_id",
+      "outcome",
+      "actor"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_resolve_request",
+    "line": 2406,
+    "args": [
+      "self",
+      "req",
+      "outcome",
+      "actor"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_approval_mirror",
+    "line": 2415,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "req",
+      "actor"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_apply_approval_status",
+    "line": 2427,
+    "args": [
+      "self",
+      "req",
+      "target",
+      "actor",
+      "reason",
+      "decision_time"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_after_approval_commit",
+    "line": 2483,
+    "args": [
+      "self",
+      "req",
+      "task",
+      "step",
+      "target",
+      "actor",
+      "reason"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_reconcile_decided_request",
+    "line": 2532,
+    "args": [
+      "self",
+      "req"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_resolve_legacy",
+    "line": 2578,
+    "args": [
+      "self",
+      "task",
+      "rec",
+      "outcome",
+      "actor"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_pending_request_for_step",
+    "line": 2628,
+    "args": [
+      "self",
+      "task_id",
+      "step_index"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_pending_queue_request",
+    "line": 2635,
+    "args": [
+      "self",
+      "task_id",
+      "step_index",
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_queue_request_from_auth",
+    "line": 2649,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "request",
+      "decision"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_mirror_from_request",
+    "line": 2677,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "req"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_plan_for_goal",
+    "line": 2704,
+    "args": [
+      "self",
+      "goal_id",
+      "replan_reason",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "run_task",
+    "line": 2812,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_run_task_owned",
+    "line": 2827,
+    "args": [
+      "self",
+      "task_id",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "run_tasks",
+    "line": 3122,
+    "args": [
+      "self",
+      "task_ids"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_run_tasks_owned",
+    "line": 3162,
+    "args": [
+      "self",
+      "task_ids",
+      "goal_run_claims"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_cursor_lock_parked",
+    "line": 3392,
+    "args": [
+      "self",
+      "task",
+      "cursor",
+      "spec",
+      "kind",
+      "resource"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_step_dispatchable",
+    "line": 3409,
+    "args": [
+      "self",
+      "task",
+      "i",
+      "chosen_resources",
+      "lock_gate"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_park_on_lock",
+    "line": 3439,
+    "args": [
+      "self",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_admit_step",
+    "line": 3533,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_heartbeat_registration",
+    "line": 3622,
+    "args": [
+      "self"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_complete_task_shared",
+    "line": 3638,
+    "args": [
+      "self",
+      "task",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "run_goals",
+    "line": 3662,
+    "args": [
+      "self",
+      "goal_ids",
+      "max_replans"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_run_goals_owned",
+    "line": 3690,
+    "args": [
+      "self",
+      "goal_ids",
+      "max_replans",
+      "goal_run_claims"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_plan_steps_for_audit",
+    "line": 3879,
+    "args": [
+      "self",
+      "steps"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_plan",
+    "line": 3907,
+    "args": [
+      "self",
+      "task",
+      "replan_reason",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_step_deps_terminal",
+    "line": 4106,
+    "args": [
+      "self",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_step_has_approved_record",
+    "line": 4118,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_task_step_is_current",
+    "line": 4130,
+    "args": [
+      "self",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_start_scheduler_heartbeat",
+    "line": 4148,
+    "args": [
+      "self",
+      "work_id",
+      "worker_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_run_step_worker",
+    "line": 4188,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "work_id",
+      "worker_id",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_execute_step",
+    "line": 4315,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_handle_approval",
+    "line": 4414,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "request",
+      "decision"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_resources_metadata",
+    "line": 4578,
+    "args": [
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_append_approval_record",
+    "line": 4596,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "request",
+      "decision",
+      "outcome",
+      "actor"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_approved_record_for",
+    "line": 4632,
+    "args": [
+      "self",
+      "task",
+      "step_index"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_authz_fingerprint_base",
+    "line": 4646,
+    "args": [
+      "self",
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_authz_fingerprint",
+    "line": 4667,
+    "args": [
+      "self",
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_legacy_authz_fingerprint",
+    "line": 4679,
+    "args": [
+      "self",
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_fingerprint_matches",
+    "line": 4685,
+    "args": [
+      "self",
+      "stored",
+      "request"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_extract_resource",
+    "line": 4696,
+    "args": [
+      "spec",
+      "params"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_execute_with_retries",
+    "line": 4719,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "capability",
+      "spec",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_execute_attempts",
+    "line": 4828,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "capability",
+      "spec",
+      "mutating",
+      "verify_failed",
+      "exec_error",
+      "lock",
+      "goal_run_claim"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_normalize_step_verification",
+    "line": 5000,
+    "args": [
+      "self",
+      "task",
+      "step",
+      "spec"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_verify",
+    "line": 5070,
+    "args": [
+      "self",
+      "task",
+      "step"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_checkpoint",
+    "line": 5128,
+    "args": [
+      "self",
+      "task",
+      "reason"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_build_planning_context",
+    "line": 5154,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_record_memory",
+    "line": 5294,
+    "args": [
+      "self",
+      "task"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "learn_from_terminal_tasks",
+    "line": 5453,
+    "args": [
+      "self",
+      "limit"
+    ],
+    "is_public": true
+  },
+  {
+    "name": "_derive_beliefs",
+    "line": 5502,
+    "args": [
+      "self",
+      "episode",
+      "reflection"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_consolidate",
+    "line": 5554,
+    "args": [
+      "self",
+      "task_id"
+    ],
+    "is_public": false
+  },
+  {
+    "name": "_emit",
+    "line": 5582,
+    "args": [
+      "self",
+      "kind",
+      "task_id",
+      "step_id",
+      "success",
+      "detail"
+    ],
+    "is_public": false
+  }
+]
