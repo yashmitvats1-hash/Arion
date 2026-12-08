@@ -1,0 +1,216 @@
+# Agent 28 — Issue #79 immutable-reference and ancestry verification. Raw command output.
+# captured: 2026-12-07T08:11:20Z
+# State verification only. No acceptance test was run; no verdict is issued.
+
+## Environment
+
+$ uname -srm
+Linux 6.1.158+ x86_64
+EXIT=0
+
+$ git --version
+git version 2.39.5
+EXIT=0
+
+$ gh --version
+gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+https://github.com/cli/cli/releases/tag/v2.23.0
+EXIT=0
+
+$ .venv/bin/python --version
+environment: line 8: .venv/bin/python: No such file or directory
+EXIT=127
+
+## 1. Session state
+
+$ git rev-parse --abbrev-ref HEAD
+arena/8f8b0796-arion
+EXIT=0
+
+$ git rev-parse HEAD
+234073e5633f2f3746e90c148a35ae5e6087eebc
+EXIT=0
+
+$ git status --porcelain
+?? docs/coordination/agent-evidence/agent-28/agent-28-issue79-reference-verification-2026-12-07.txt
+EXIT=0
+
+$ git rev-parse --is-shallow-repository
+true
+EXIT=0
+shallow boundary file:
+77dad38ed05e4992a471f86c205a626e96ab81a0
+EXIT=0
+
+## 2. Immutable references (Issue #79 §0)
+
+$ git ls-remote origin refs/heads/main refs/heads/candidate/reliability-2026-12-05 refs/heads/coordination/30-agent-work-orders-2026-12-05 refs/heads/arena/8f8b0796-arion
+234073e5633f2f3746e90c148a35ae5e6087eebc	refs/heads/arena/8f8b0796-arion
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+f32afa2071c35321d62768f81c99d7ce01073d94	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+EXIT=0
+
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2^{tree}
+5410763bd0b46dab426bc28cceed0862cefd1d25
+EXIT=0
+
+$ git rev-parse 5c505a413de867d485a53ad8d66da5bd097cb9c2:arion
+ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+EXIT=0
+
+$ git cat-file -t 5c505a413de867d485a53ad8d66da5bd097cb9c2
+commit
+EXIT=0
+
+## 3. Server-side ancestry of the Agent 6 reference commits (GitHub compare API)
+
+### frozen -> 958511d371
+
+$ gh api repos/{owner}/{repo}/compare/5c505a413de867d485a53ad8d66da5bd097cb9c2...958511d37117dbfac5761b2165d9e03073e31ac6 --jq {status,ahead_by,behind_by,total_commits,merge_base:.merge_base_commit.sha,head_tree:(.commits[-1].commit.tree.sha)}
+{"ahead_by":1,"behind_by":0,"head_tree":"f4d65477b36204362df01b11101303a3cfd1886e","merge_base":"5c505a413de867d485a53ad8d66da5bd097cb9c2","status":"ahead","total_commits":1}
+EXIT=0
+
+### frozen -> 81c013cc6d
+
+$ gh api repos/{owner}/{repo}/compare/5c505a413de867d485a53ad8d66da5bd097cb9c2...81c013cc6d18ae88edec17097fba107dc55cf2d2 --jq {status,ahead_by,behind_by,total_commits,merge_base:.merge_base_commit.sha,head_tree:(.commits[-1].commit.tree.sha)}
+{"ahead_by":2,"behind_by":0,"head_tree":"7dc780ff344c1b40318f86c61d918f8e6d6ea818","merge_base":"5c505a413de867d485a53ad8d66da5bd097cb9c2","status":"ahead","total_commits":2}
+EXIT=0
+
+### frozen -> 3fd5c037fd
+
+$ gh api repos/{owner}/{repo}/compare/5c505a413de867d485a53ad8d66da5bd097cb9c2...3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf --jq {status,ahead_by,behind_by,total_commits,merge_base:.merge_base_commit.sha,head_tree:(.commits[-1].commit.tree.sha)}
+{"ahead_by":18,"behind_by":64,"head_tree":"813a9e1f620de9e78c55a0372a5b44d15a02f577","merge_base":"8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7","status":"diverged","total_commits":18}
+EXIT=0
+
+### frozen -> ba3308ec83
+
+$ gh api repos/{owner}/{repo}/compare/5c505a413de867d485a53ad8d66da5bd097cb9c2...ba3308ec8330b32e11da87ba2dfa44f3bbd49424 --jq {status,ahead_by,behind_by,total_commits,merge_base:.merge_base_commit.sha,head_tree:(.commits[-1].commit.tree.sha)}
+{"ahead_by":17,"behind_by":64,"head_tree":"5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb","merge_base":"8e490eff8faf3c84ca8730174a8a3c7f5a9e91a7","status":"diverged","total_commits":17}
+EXIT=0
+
+## 4. Commit parents and exact changed paths (GitHub commits API)
+
+### 958511d371
+
+$ gh api repos/{owner}/{repo}/commits/958511d37117dbfac5761b2165d9e03073e31ac6 --jq {sha:.sha,parents:[.parents[].sha],tree:.commit.tree.sha,subject:(.commit.message|split("\n")[0]),paths:[.files[].filename]}
+{"parents":["5c505a413de867d485a53ad8d66da5bd097cb9c2"],"paths":["arion/capabilities/registry.py","arion/orchestration/engine.py","tests/test_round5_retry_declaration_gates.py"],"sha":"958511d37117dbfac5761b2165d9e03073e31ac6","subject":"Round 5: a mutation is repeated only on an explicit retry_safe + idempotent declaration","tree":"f4d65477b36204362df01b11101303a3cfd1886e"}
+EXIT=0
+
+### 81c013cc6d
+
+$ gh api repos/{owner}/{repo}/commits/81c013cc6d18ae88edec17097fba107dc55cf2d2 --jq {sha:.sha,parents:[.parents[].sha],tree:.commit.tree.sha,subject:(.commit.message|split("\n")[0]),paths:[.files[].filename]}
+{"parents":["958511d37117dbfac5761b2165d9e03073e31ac6"],"paths":["docs/coordination/agent-evidence/agent-06/round5_ac4_default_flip_probe_5c505a4.log","docs/coordination/agent-evidence/agent-06/round5_apply_scoped_patch.py","docs/coordination/agent-evidence/agent-06/round5_broad_variant_failed_nodes_5c505a4.txt","docs/coordination/agent-evidence/agent-06/round5_crash_probe_base_5c505a4.txt","docs/coordination/agent-evidence/agent-06/round5_f11_and_focused_958511d.log","docs/coordination/agent-evidence/agent-06/round5_f11_phase_a_5c505a4.log","docs/coordination/agent-evidence/agent-06/round5_focused_negative_control_5c505a4.log","docs/coordination/agent-evidence/agent-06/round5_full_5c505a4_plus_scoped_variant.log","docs/coordination/agent-evidence/agent-06/round5_full_tracked_5c505a4_baseline.log","docs/coordination/agent-evidence/agent-06/round5_full_tracked_958511d.log","docs/coordination/agent-reports/agent-06-reliability-candidate.md","docs/coordination/agent-reports/agent-06-round5-retry-declaration-remediation-2026-12-06.md"],"sha":"81c013cc6d18ae88edec17097fba107dc55cf2d2","subject":"Agent 6 Round 5 report and evidence: Fresh-11 Phase A verdicts, scoped remediation on 958511d","tree":"7dc780ff344c1b40318f86c61d918f8e6d6ea818"}
+EXIT=0
+
+### 3fd5c037fd
+
+$ gh api repos/{owner}/{repo}/commits/3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf --jq {sha:.sha,parents:[.parents[].sha],tree:.commit.tree.sha,subject:(.commit.message|split("\n")[0]),paths:[.files[].filename]}
+{"parents":["ba3308ec8330b32e11da87ba2dfa44f3bbd49424"],"paths":["arion/capabilities/http.py","docs/coordination/agent-evidence/agent-06/r5-frozen-base-suite.txt","docs/coordination/agent-evidence/agent-06/r5-full-suite.txt","docs/coordination/agent-evidence/agent-06/r5-goal-terminality-frozen.txt","docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-after.txt","docs/coordination/agent-evidence/agent-06/r5-redirect-redaction-before.txt","docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url-before.txt","docs/coordination/agent-evidence/agent-06/r5-redirect-requested-url.txt","scripts/probe_round5_goal_terminality.py","scripts/probe_round5_redirect_redaction.py","tests/test_round5_http_error_redaction.py"],"sha":"3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf","subject":"R5-A6-01: a refusal message must not carry the exact URL (Fresh-03, HIGH, source)","tree":"813a9e1f620de9e78c55a0372a5b44d15a02f577"}
+EXIT=0
+
+### ba3308ec83
+
+$ gh api repos/{owner}/{repo}/commits/ba3308ec8330b32e11da87ba2dfa44f3bbd49424 --jq {sha:.sha,parents:[.parents[].sha],tree:.commit.tree.sha,subject:(.commit.message|split("\n")[0]),paths:[.files[].filename]}
+{"parents":["55c9f768afa31696134d4c76a9c83fdce5cc943a"],"paths":["arion/capabilities/append.py","arion/capabilities/git.py","arion/capabilities/http.py","arion/capabilities/registry.py","arion/capabilities/search.py","arion/capabilities/write.py","arion/cognition/deriver.py","arion/cognition/progress.py","arion/cognition/state.py","arion/intelligence/goal_coverage.py","arion/intelligence/plan_schema.py","arion/interfaces/cli.py","arion/memory/guidance.py","arion/memory/lifecycle.py","arion/memory/promotion.py","arion/memory/reflector.py","arion/observability/events.py","arion/orchestration/engine.py","arion/state/models.py","arion/state/outcomes.py","docs/agent6-round3-implementation-report.md","docs/canonical-outcome-truth.md","docs/canonical-outcome-truth/interface-dependency-map.md","docs/canonical-outcome-truth/results/contract_9589780.json","docs/canonical-outcome-truth/results/contract_agent10.json","docs/canonical-outcome-truth/results/contract_agent12.json","docs/canonical-outcome-truth/results/contract_agent4.json","docs/canonical-outcome-truth/results/contract_main.json","docs/canonical-outcome-truth/results/contract_matrix.md","docs/canonical-outcome-truth/results/contract_pr21.json","docs/canonical-outcome-truth/results/contract_pr25.json","docs/canonical-outcome-truth/results/contract_pr27.json","docs/canonical-outcome-truth/results/contract_pr28.json","docs/canonical-outcome-truth/results/contract_pr29.json","docs/canonical-outcome-truth/results/contract_pr30.json","docs/canonical-outcome-truth/results/interface_dependencies.json","docs/canonical-outcome-truth/round1-reaudit.md","docs/canonical-outcome-truth/scripts/contract_probe.py","docs/canonical-outcome-truth/scripts/contract_report_plugin.py","docs/canonical-outcome-truth/scripts/interface_map.py","docs/central-integration-audit.md","docs/central-integration-audit/results/audit_baseline.json","docs/central-integration-audit/results/audit_f03_12.json","docs/central-integration-audit/results/audit_issue18_controls_pr30.txt","docs/central-integration-audit/results/audit_pr25.json","docs/central-integration-audit/results/audit_pr30.json","docs/central-integration-audit/results/indep2_baseline.json","docs/central-integration-audit/results/indep2_f03_12.json","docs/central-integration-audit/results/indep2_pr25.json","docs/central-integration-audit/results/indep2_pr30.json","docs/central-integration-audit/results/indep_baseline.json","docs/central-integration-audit/results/indep_f03_12.json","docs/central-integration-audit/results/indep_pr25.json","docs/central-integration-audit/results/indep_pr27.json","docs/central-integration-audit/results/indep_pr29.json","docs/central-integration-audit/results/indep_pr30.json","docs/central-integration-audit/scripts/indep_probe.py","docs/central-integration-audit/scripts/indep_probe2.py","docs/central-integration-audit/scripts/retention_probe.py","docs/coordination/agent-evidence/agent-06/attestation_83f42ce_2026-12-05.txt","docs/coordination/agent-evidence/agent-06/attestation_83f42ce_controls.log","docs/coordination/agent-evidence/agent-06/attestation_83f42ce_focused.log","docs/coordination/agent-evidence/agent-06/attestation_83f42ce_full.log","docs/coordination/agent-evidence/agent-06/attestation_83f42ce_repro_all.log","docs/coordination/agent-evidence/agent-06/full_51d3e91.log","docs/coordination/agent-evidence/agent-06/full_51d3e91_clean.log","docs/coordination/agent-evidence/agent-06/full_51d3e91_probe.log","docs/coordination/agent-evidence/agent-06/full_daf7ed1.log","docs/coordination/agent-evidence/agent-06/full_daf7ed1_rs.log","docs/coordination/agent-evidence/agent-06/port_audit_issue18_controls_c850715.log","docs/coordination/agent-evidence/agent-06/port_audit_issue18_repro_c850715.log","docs/coordination/agent-evidence/agent-06/port_focused_gates_c850715.log","docs/coordination/agent-evidence/agent-06/port_full_c850715.log","docs/coordination/agent-evidence/agent-06/port_skip_reasons_c850715.log","docs/coordination/agent-evidence/agent-06/port_tree_identity_3f8957a_vs_c850715.txt","docs/coordination/agent-evidence/agent-06/prefix_cli_keyerror.log","docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_gate.log","docs/coordination/agent-evidence/agent-06/prefix_f10_base_d03f4b0_probe.log","docs/coordination/agent-evidence/agent-06/prefix_f10_controls_on_d03f4b0.log","docs/coordination/agent-evidence/agent-06/prefix_fs2_8870e84.log","docs/coordination/agent-evidence/agent-06/probe_flaky_concurrency_test.py","docs/coordination/agent-evidence/agent-06/probe_lockwait_base.log","docs/coordination/agent-evidence/agent-06/probe_lockwait_candidate.log","docs/coordination/agent-evidence/agent-06/probe_lockwait_slot_race.py","docs/coordination/agent-evidence/agent-06/registry-entry-2026-12-05.md","docs/coordination/agent-evidence/agent-06/repro_cli_status_keyerror.py","docs/coordination/agent-evidence/agent-06/step1_canonical_base_2026-12-05.txt","docs/coordination/agent-evidence/agent-06/step1_full_d03f4b0.log","docs/coordination/agent-evidence/agent-06/step1_rebase_d03f4b0.log","docs/coordination/agent-evidence/agent-06/t_canon.log","docs/coordination/agent-evidence/agent-06/t_fs2.log","docs/coordination/agent-evidence/agent-06/t_fs2_gate.log","docs/coordination/agent-evidence/agent-06/t_i18.log","docs/coordination/agent-evidence/agent-06/t_model.log","docs/coordination/agent-evidence/agent-06/t_r21r22r3.log","docs/coordination/agent-reports/agent-06-reliability-candidate.md","docs/false-success-fix.md","docs/false-success-fix/results/repro_after.json","docs/false-success-fix/results/repro_after.log","docs/false-success-fix/results/repro_before.json","docs/false-success-fix/results/repro_before.log","docs/false-success-fix/scripts/repro_chains.py","docs/oversight/01-control-audit.md","docs/oversight/02-autonomy-levels-and-permission-model.md","docs/oversight/03-autonomy-policy-configuration.md","docs/oversight/04-action-brief-and-approval-binding.md","docs/oversight/05-approval-and-audit-schema.md","docs/oversight/06-user-control-interface.md","docs/oversight/07-notifications.md","docs/oversight/08-approval-fatigue.md","docs/oversight/09-oversight-scenarios.md","docs/oversight/10-usability-and-safety-metrics.md","docs/oversight/11-architecture-and-integration.md","docs/oversight/README.md","docs/oversight/examples/action-brief-write.json","docs/oversight/examples/approval-decision-approve.json","docs/oversight/examples/approval-decision-deny.json","docs/oversight/examples/approval-request-v2-write.json","docs/oversight/examples/attention-item-policy-violation.json","docs/oversight/examples/attention-item-verification-failed.json","docs/oversight/examples/audit-event-01-permission-checked.json","docs/oversight/examples/audit-event-02-approval-requested.json","docs/oversight/examples/audit-event-03-approval-granted.json","docs/oversight/examples/audit-event-04-approval-consumed.json","docs/oversight/examples/audit-event-permission-denied.json","docs/oversight/examples/control-command-halt.json","docs/oversight/examples/control-command-pause-goal.json","docs/oversight/examples/control-state-halted.json","docs/oversight/examples/control-state-running.json","docs/oversight/examples/grant-drafts-write.json","docs/oversight/examples/policy-A1-read.json","docs/oversight/examples/policy-A2-approved-action.json","docs/oversight/examples/policy-A3-verified-workflow.json","docs/oversight/schemas/action-brief.schema.json","docs/oversight/schemas/approval-decision-v1.schema.json","docs/oversight/schemas/approval-request-v2.schema.json","docs/oversight/schemas/attention-item-v1.schema.json","docs/oversight/schemas/audit-event-v2.schema.json","docs/oversight/schemas/autonomy-policy.schema.json","docs/oversight/schemas/control-command-v1.schema.json","docs/oversight/schemas/control-state-v1.schema.json","docs/oversight/schemas/grant-v1.schema.json","pyproject.toml","scripts/_scheduler_restart_worker.py","scripts/audit_issue18_repro.py","scripts/probe_candidate_gates.py","tests/test_approval.py","tests/test_approval_queue.py","tests/test_atomic_approval.py","tests/test_authz.py","tests/test_candidate_required_work_truth.py","tests/test_canonical_outcome_contract.py","tests/test_checkpoint_retention.py","tests/test_cli.py","tests/test_cli_approvals.py","tests/test_cli_scheduler.py","tests/test_cognition_authority.py","tests/test_concurrency_adversarial.py","tests/test_concurrency_model.py","tests/test_cross_goal_concurrency.py","tests/test_dependencies.py","tests/test_f02_goal_plan_coverage.py","tests/test_f03_skipped_work.py","tests/test_f10_child_attestation.py","tests/test_f10_child_import_attestation.py","tests/test_f10_crash_recovery_verification.py","tests/test_false_success_end_to_end.py","tests/test_false_success_memory_invariant.py","tests/test_fingerprint_hardening.py","tests/test_goal_approval.py","tests/test_goal_run_lease.py","tests/test_irreversible_mutation_locking.py","tests/test_issue18_audit_regressions.py","tests/test_latest_plan_execution_authority.py","tests/test_memory_reflection.py","tests/test_multi_process_scheduler.py","tests/test_mutation_crash_integrity.py","tests/test_mutation_lock_lease_renewal.py","tests/test_mutation_recovery_invariant.py","tests/test_persistence.py","tests/test_persistence_crash_consistency.py","tests/test_replanning.py","tests/test_resource_presentation.py","tests/test_round21_outcome_truth.py","tests/test_round22_false_success_loop.py","tests/test_round3_coordination_gates.py","tests/test_round3_release_gates.py","tests/test_scheduler_adversarial.py","tests/test_scheduler_restart.py","tests/test_semantics.py","tests/test_state_machine.py","tests/test_step_skipped.py","tests/test_task_lifecycle_fencing.py","tests/test_verification_authority.py","tests/test_verification_engine_authority.py","tests/test_weighted_adversarial.py"],"sha":"ba3308ec8330b32e11da87ba2dfa44f3bbd49424","subject":"Round 5 remediation base: frozen candidate 5c505a4, tree-equivalent","tree":"5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb"}
+EXIT=0
+
+## 5. Direct tree comparison against the frozen baseline (two-dot diff; needs only the two trees)
+
+### frozen -> 958511d371
+tree(frozen)=5410763bd0b46dab426bc28cceed0862cefd1d25 tree(target)=f4d65477b36204362df01b11101303a3cfd1886e
+arion(frozen)=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 arion(target)=c8a503ce6be44bc1a4603026fb60a22c73d4a4c0
+
+$ git diff --shortstat 5c505a413de867d485a53ad8d66da5bd097cb9c2 958511d37117dbfac5761b2165d9e03073e31ac6
+ 3 files changed, 650 insertions(+), 9 deletions(-)
+EXIT=0
+
+$ git diff --name-status 5c505a413de867d485a53ad8d66da5bd097cb9c2 958511d37117dbfac5761b2165d9e03073e31ac6 -- arion
+M	arion/capabilities/registry.py
+M	arion/orchestration/engine.py
+EXIT=0
+$ git diff --name-only frozen target | grep -v '^arion/' | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head
+      1 tests/test_round5_retry_declaration_gates.py
+EXIT=0
+
+### frozen -> ba3308ec83
+tree(frozen)=5410763bd0b46dab426bc28cceed0862cefd1d25 tree(target)=5f703f9b347c7ad6a60afb4a6a8844e031fa7bbb
+arion(frozen)=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 arion(target)=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709
+
+$ git diff --shortstat 5c505a413de867d485a53ad8d66da5bd097cb9c2 ba3308ec8330b32e11da87ba2dfa44f3bbd49424
+ 15 files changed, 946 insertions(+)
+EXIT=0
+
+$ git diff --name-status 5c505a413de867d485a53ad8d66da5bd097cb9c2 ba3308ec8330b32e11da87ba2dfa44f3bbd49424 -- arion
+EXIT=0
+$ git diff --name-only frozen target | grep -v '^arion/' | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head
+     15 docs/coordination
+EXIT=0
+
+### frozen -> 3fd5c037fd
+tree(frozen)=5410763bd0b46dab426bc28cceed0862cefd1d25 tree(target)=813a9e1f620de9e78c55a0372a5b44d15a02f577
+arion(frozen)=ad5e617d0d3b5fc1e2b21d57a96d52a850f80709 arion(target)=3e0fd098840a4499d0517332589d7a70deddde88
+
+$ git diff --shortstat 5c505a413de867d485a53ad8d66da5bd097cb9c2 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf
+ 26 files changed, 1564 insertions(+), 6 deletions(-)
+EXIT=0
+
+$ git diff --name-status 5c505a413de867d485a53ad8d66da5bd097cb9c2 3fd5c037fd56fff493bf2ee8dfff0e26e98fadcf -- arion
+M	arion/capabilities/http.py
+EXIT=0
+$ git diff --name-only frozen target | grep -v '^arion/' | cut -d/ -f1-2 | sort | uniq -c | sort -rn | head
+     22 docs/coordination
+      1 tests/test_round5_http_error_redaction.py
+      1 scripts/probe_round5_redirect_redaction.py
+      1 scripts/probe_round5_goal_terminality.py
+EXIT=0
+
+## 6. Commit status, check runs, workflows and runs
+5c505a413d status=pending n=0 checks=0
+EXIT=0
+958511d371 status=pending n=0 checks=0
+EXIT=0
+81c013cc6d status=pending n=0 checks=0
+EXIT=0
+3fd5c037fd status=pending n=0 checks=0
+EXIT=0
+ba3308ec83 status=pending n=0 checks=0
+EXIT=0
+
+$ gh api repos/{owner}/{repo}/actions/workflows --jq .total_count
+0
+EXIT=0
+
+$ gh run list --limit 20 --json headSha,status,conclusion,workflowName,url
+[]
+EXIT=0
+
+## 7. Pull request state
+
+$ gh pr view 55 --json number,state,isDraft,baseRefName,headRefName,headRefOid --jq [.number,.state,(if .isDraft then "draft" else "ready" end),.baseRefName,.headRefName,.headRefOid]|@tsv
+55	OPEN	ready	coordination/30-agent-work-orders-2026-12-05	arena/8f8b0796-arion	234073e5633f2f3746e90c148a35ae5e6087eebc
+EXIT=0
+
+$ gh pr view 62 --json number,state,isDraft,baseRefName,headRefName,headRefOid --jq [.number,.state,(if .isDraft then "draft" else "ready" end),.baseRefName,.headRefName,.headRefOid]|@tsv
+62	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/59278080-arion	81c013cc6d18ae88edec17097fba107dc55cf2d2
+EXIT=0
+
+$ gh pr view 63 --json number,state,isDraft,baseRefName,headRefName,headRefOid --jq [.number,.state,(if .isDraft then "draft" else "ready" end),.baseRefName,.headRefName,.headRefOid]|@tsv
+63	OPEN	draft	coordination/30-agent-work-orders-2026-12-05	arena/851b650e-arion	87a985e353e7c7d1a3859d760ab79b5b9f93c782
+EXIT=0
+
+## 8. Remote branches matching candidate / remediation / reliability
+$ git ls-remote origin 'refs/heads/*' | grep -Ei 'candidate|remedi|reliab|dec-?7|2026-12-07' || echo none
+5c505a413de867d485a53ad8d66da5bd097cb9c2	refs/heads/candidate/reliability-2026-12-05
+EXIT=0
+
+## 9. Issue #79 comment count at capture time
+
+$ gh issue view 79 --json comments --jq .comments | length
+0
+EXIT=0
+
+## Notes (written by Agent 28; not command output)
+- No pytest command was run. Issue #79 §4: 'Agent 28 evaluates only after a new SHA is frozen.'
+- Section 3 is authoritative for ancestry. A local 'git merge-base' in this shallow sandbox (boundary: main itself) is not.
+- Section 5 is a tree comparison only. Equal or near-equal trees do not establish ancestry.

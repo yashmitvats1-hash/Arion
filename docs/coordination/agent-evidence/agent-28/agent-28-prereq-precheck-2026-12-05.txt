@@ -1,0 +1,90 @@
+# Agent 28 prerequisite pre-check (Issue #45) — raw command output
+# captured: 2026-12-05T07:02:51Z
+
+## 1. Local session state
+$ git rev-parse --abbrev-ref HEAD; git rev-parse HEAD; git status --porcelain; git rev-parse --is-shallow-repository
+arena/8f8b0796-arion
+8eef0ff823b1aaff95ead37fcc8baf42272e44c6
+ M tests/test_agent28_denial_provenance.py
+?? docs/coordination/
+true
+
+## 2. Pinned remote refs
+$ git ls-remote origin refs/heads/main refs/heads/arena/851b650e-arion refs/heads/arena/37d122c8-arion refs/heads/coordination/30-agent-work-orders-2026-12-05 refs/heads/arena/8f8b0796-arion
+9ad860fa1b02ddf68c517257c70806ffd1d8d8e7	refs/heads/arena/37d122c8-arion
+97d94d2cc78ebcb517dabb91442d4a4e9627dd5b	refs/heads/arena/851b650e-arion
+8eef0ff823b1aaff95ead37fcc8baf42272e44c6	refs/heads/arena/8f8b0796-arion
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb	refs/heads/coordination/30-agent-work-orders-2026-12-05
+77dad38ed05e4992a471f86c205a626e96ab81a0	refs/heads/main
+
+## 3. Canonical candidate branch search
+$ git ls-remote origin "refs/heads/*" | grep -Ei "candidate|canonical|reliab" || echo none
+none
+
+## 4. Live PR metadata
+$ gh pr view 30 --json number,state,headRefName,headRefOid,baseRefName,mergeStateStatus,url
+{"baseRefName":"main","headRefName":"arena/851b650e-arion","headRefOid":"97d94d2cc78ebcb517dabb91442d4a4e9627dd5b","mergeStateStatus":"DIRTY","number":30,"state":"OPEN","url":"https://github.com/yashmitvats1-hash/Arion/pull/30"}
+$ gh pr view 31 --json number,state,headRefName,headRefOid,baseRefName,mergeStateStatus,url
+{"baseRefName":"main","headRefName":"arena/37d122c8-arion","headRefOid":"9ad860fa1b02ddf68c517257c70806ffd1d8d8e7","mergeStateStatus":"UNKNOWN","number":31,"state":"OPEN","url":"https://github.com/yashmitvats1-hash/Arion/pull/31"}
+
+## 5. GitHub Actions state
+$ gh api repos/{owner}/{repo}/actions/workflows --jq .total_count
+0
+$ gh run list --limit 20 --json headSha,status,conclusion,workflowName,url
+[]
+(exit 0)
+$ for c in <main> <pr30-head> <pr31-head> <coordination>; do git ls-tree -r --name-only $c -- .github; done
+77dad38ed05e4992a471f86c205a626e96ab81a0: (end of list)
+97d94d2cc78ebcb517dabb91442d4a4e9627dd5b: (end of list)
+4346f1fa5223dbbed5c26e135fb01a17b38148c4: (end of list)
+a4e3fa4b8a6de86d5f56903e54281d2ca54950eb: (end of list)
+
+## 6. PR #30 refreshed head versus previously reviewed head (independent check of Agent 1's docs-only claim)
+$ git diff --name-status 3309d2c 97d94d2
+A	docs/coordination/agent-reports/agent-01-integration-lead-2026-12-05.md
+A	docs/coordination/agent-reports/evidence/agent-01-a3r3-gate-diagnostics-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-audit-asset-deltas-2026-12-05.diff
+A	docs/coordination/agent-reports/evidence/agent-01-branch-dag-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-conflict-matrix-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-f10-false-green-repro-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-generate-dag.py
+A	docs/coordination/agent-reports/evidence/agent-01-pr30-gate-control-2026-12-05.txt
+A	docs/coordination/agent-reports/evidence/agent-01-probe-f10-crash-append.py
+A	docs/coordination/agent-reports/evidence/agent-01-rebase-simulation-2026-12-05.txt
+tree(97d94d2)=22121b00ed3ad173716c789ac7ab2dfbba47abb5
+tree(3309d2c)=8ceab15f01fc39c1e3184af5830d14c446735d48
+arion(97d94d2)=906776843295cac07afa3b498dbe8af851086911
+arion(3309d2c)=906776843295cac07afa3b498dbe8af851086911
+$ git merge-base --is-ancestor 77dad38 97d94d2; echo $?
+exit=1 (1 => main is NOT an ancestor of the PR #30 head)
+$ git cat-file -p 97d94d2 | head -2
+tree 22121b00ed3ad173716c789ac7ab2dfbba47abb5
+parent 3309d2cc4eb3da5e045891b411a125542179762c
+
+## 7. Environment
+$ .venv/bin/python --version; .venv/bin/python -m pytest --version; uname -srm
+Python 3.11.2
+pytest 8.3.5
+Linux 6.1.158+ x86_64
+
+## 8. Addendum — PR #31 head moved again during this check
+# PR #31 headRefOid was 4346f1fa5223dbbed5c26e135fb01a17b38148c4 at the previous check and 9ad860fa1b02ddf68c517257c70806ffd1d8d8e7 in section 4 above.
+$ git fetch --no-tags origin 9ad860fa1b02ddf68c517257c70806ffd1d8d8e7; git log --oneline -3 9ad860f
+9ad860f probe: task/episode agreement across success, denial, failure and skip (NOT REPRODUCED)
+5c87781 docs(coordination): registry entry + issue #32 publication failure (HTTP 403) recorded
+5e8ac2b docs(coordination): Agent 6 interim status, port queue and gate evidence
+$ git diff --name-status 4346f1f 9ad860f
+A	docs/coordination/agent-evidence/agent-06/issue32-comment-attempt.txt
+A	docs/coordination/agent-evidence/agent-06/pytest-full-suite.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-after.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g03-probe-before.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-after.txt
+A	docs/coordination/agent-evidence/agent-06/r3-g04-goal-terminality-before.txt
+A	docs/coordination/agent-evidence/agent-06/task-episode-agreement.txt
+A	docs/coordination/agent-reports/agent-06-interim-status-2026-12-05.md
+A	docs/coordination/agent-reports/agent-06-issue32-entry.md
+A	docs/coordination/agent-reports/agent-06-port-queue.md
+A	scripts/probe_r3_g04_goal_terminality.py
+A	scripts/probe_task_episode_agreement.py
+$ git ls-tree -r --name-only 9ad860f -- .github
+(end of list)
