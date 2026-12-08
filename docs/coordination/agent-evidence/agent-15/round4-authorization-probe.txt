@@ -1,0 +1,19 @@
+=== F07b resource-retarget probe (approval bound to A.txt, step retargeted to B.txt) ===
+REQUIRED {'optional': False, 'approvals': 1, 'A_before': 'target A\n', 'B_before': 'target B\n', 'A': 'target A\n', 'B': 'target B\n', 'step_status': 'pending', 'task': 'awaiting_approval', 'path_now': 'B.txt'}
+OPTIONAL {'optional': True, 'approvals': 1, 'A_before': 'target A\n', 'B_before': 'target B\n', 'A': 'target A\n', 'B': 'target B\n', 'step_status': 'pending', 'task': 'awaiting_approval', 'path_now': 'B.txt'}
+
+=== approval fingerprint identity ===
+identical: True | differing keys: set()
+
+[optional denial] task=failed goal=active progress=0.50
+  steps=[('read', 'succeeded'), ('write', 'failed')]
+  episodes=['denied']
+  events=['task.created', 'task.planning', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'approval.requested', 'approval.denied', 'task.failed', 'memory.episode.recorded', 'reflection.created', 'belief.derived', 'belief.derived']
+  extra={'refused': None, 'required_flags': [True, True], 'skipped_reasons': [None, None], 'errors': [None, 'approval denied'], 'pending_approvals': 0, 'approval_statuses': []}
+
+[optional awaiting] task=awaiting_approval goal=blocked progress=0.50
+  steps=[('read', 'succeeded'), ('write', 'pending')]
+  episodes=[]
+  events=['task.created', 'task.planning', 'step.started', 'capability.discovered', 'permission.checked', 'capability.executed', 'observation.recorded', 'verification.passed', 'checkpoint.persisted', 'step.started', 'capability.discovered', 'permission.checked', 'approval.requested', 'approval.queued', 'goal.approval.pending', 'checkpoint.persisted']
+  extra={'refused': None, 'required_flags': [True, True], 'skipped_reasons': [None, None], 'errors': [None, None], 'pending_approvals': 1, 'approval_statuses': ['pending']}
+

@@ -1,0 +1,31 @@
+FFFFFFF...F.FF......F.F.FF.....F.....F.F...F....F..F....F.               [100%]
+=============================== warnings summary ===============================
+tests/test_redteam_round3_agent15.py:59
+  /tmp/r3/tests/test_redteam_round3_agent15.py:59: PytestUnknownMarkWarning: Unknown pytest.mark.rt3 - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.rt3
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_01_self_attested_write_that_writes_nothing
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_02_self_attested_write_to_a_different_file
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_03_same_length_different_bytes
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_04_forged_append_arithmetic
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_05_mutating_spec_declares_a_shape_only_default
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_06_schema_keys_with_an_empty_key_list
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_07_schema_keys_present_but_error_valued
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_11_observation_from_a_different_target
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_13_read_goal_satisfied_by_a_different_file
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_14_resource_param_confusion_bypasses_the_boundary
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_21_empty_resource_is_refused
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_23_two_goals_on_similar_resources_do_not_cross_complete
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_25_read_only_declaration_that_actually_mutates
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_26_scope_declaration_does_not_match_the_effect
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_32_action_without_a_resource_declaration
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_38_recovery_ack_default_actor_is_operator
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_40_ordinary_error_is_not_a_permission_belief
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_44_durable_running_step_is_not_terminal
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_49_injected_verified_flag_does_not_become_verified_knowledge
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_52_memory_disabled_control_on_the_same_chain
+FAILED tests/test_redteam_round3_agent15.py::test_rt3_57_skipped_required_step_never_completes_the_task
+21 failed, 37 passed, 2661 deselected, 1 warning in 5.60s
+EXIT=1

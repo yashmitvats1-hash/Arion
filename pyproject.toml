@@ -25,4 +25,14 @@ testpaths = ["tests"]
 addopts = "-q"
 markers = [
     "smoke: live-provider smoke test (requires ARION_LLM_BASE_URL or ARION_LLM_API_KEY)",
+    "a15opt: Agent 15 round-4 optionality/authorization addendum (never xfail)",
+    "a15cons: Agent 15 issue-45 task/goal/episode consistency and optionality (never xfail)",
+    "a15req: Agent 15 required/optional work and partial-achievement test proposal (never xfail)",
+    "rt3: Round-3 Agent-15 independent adversarial red team (new attacks, never xfail)",
+    "r22chain: ROUND 2.2 Agent 15 multi-cycle false-success chains (never xfail)",
+    "outcome_truth: ROUND 2.1 canonical outcome-truth reproduction suite (never xfail)",
+    "false_success_gate: permanent end-to-end release gate — false success must not become reliable knowledge (never xfail)",
+    "redteam: Agent 15 adversarial robustness suite (local simulations only)",
+    "rtguard: red-team guard test - a defense that holds today (auto-applied)",
+    "rtgap: red-team gap test - a documented vulnerability, xfail(strict=True) (auto-applied)",
 ]

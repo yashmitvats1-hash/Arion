@@ -1,0 +1,10 @@
+# These 7 Agent-15 strict-xfail gap markers now XPASS on 851b650e@113b788.
+# Agent 14 must remove the xfail marker and promote each to an ordinary test.
+# (They remain correct xfails on main 8e490ef, where the defects are unfixed.)
+test_rt23_transient_failure_must_not_report_goal_completed
+test_rt21_all_skipped_plan_must_not_complete_goal
+test_rt22_partial_suppression_must_not_complete_goal
+test_rt10_http_error_status_must_not_verify_as_success
+test_rt11_failed_fetch_must_not_become_positive_experience
+test_rt02_memory_must_not_retarget_a_mutation
+test_rt37_approval_fingerprint_must_bind_write_content

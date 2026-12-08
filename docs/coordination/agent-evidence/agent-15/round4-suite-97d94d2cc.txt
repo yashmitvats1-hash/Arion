@@ -1,0 +1,3 @@
+............FF...........FFF......F.F......FF.F............              [100%]
+10 failed, 49 passed, 2668 deselected in 5.14s
+EXIT=1

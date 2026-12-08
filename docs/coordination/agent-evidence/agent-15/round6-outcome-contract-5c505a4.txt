@@ -1,0 +1,72 @@
+# Agent 15 Round 6 / Issue #79 P1 — outcome & completion-predicate contract
+# Frozen baseline: candidate/reliability-2026-12-05 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2
+# Tree: 5410763bd0b46dab426bc28cceed0862cefd1d25 (matches issue #79 §0)
+# Environment: isolated tree /tmp/c5, python venv, pytest. Local only; NO Actions run exists.
+# Date: 2026-12-07
+
+## test_agent15_outcome_contract_round6.py (8 tests)
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/c5
+configfile: pyproject.toml
+collected 8 items
+
+tests/test_agent15_outcome_contract_round6.py ....FF..                   [100%]
+
+=================================== FAILURES ===================================
+_________ test_valid_optional_failure_does_not_erase_required_success __________
+
+    def test_valid_optional_failure_does_not_erase_required_success() -> None:
+        """C2a (DEFECT on frozen 5c505a4): a FAILED optional step must not fail the task.
+    
+        Every REQUIRED step succeeded and verified; the task must finalize
+        `completed` and the goal must reach `completed`. On the frozen baseline the
+        task is wrongly finalized `failed`.
+        """
+        v = run_case("required success + optional FAILED",
+                     [read_step(0, "a.txt"), optional(failing_step(1))], with_failing=True)
+        assert v.required_flags == [True, False], "optional step must carry required=False\n" + v.show()
+>       assert v.task == "completed", (
+            "C2a: a FAILED optional step erased verified required success.\n" + v.show())
+E       AssertionError: C2a: a FAILED optional step erased verified required success.
+E         [required success + optional FAILED] task=failed goal=active progress=0.50
+E           steps=[('read', 'succeeded'), ('read', 'failed')]
+E           required_flags=[True, False]
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests/test_agent15_outcome_contract_round6.py:262: AssertionError
+___________ test_valid_optional_skip_does_not_erase_required_success ___________
+
+    def test_valid_optional_skip_does_not_erase_required_success() -> None:
+        """C2b (DEFECT on frozen 5c505a4): a SKIPPED optional step must not fail the task."""
+        v = run_case("required success + optional SKIP",
+                     [read_step(0, "a.txt"), optional(skipped(read_step(1, "b.txt")))])
+        assert v.required_flags == [True, False], "optional step must carry required=False\n" + v.show()
+>       assert v.task == "completed", (
+            "C2b: a SKIPPED optional step erased verified required success.\n" + v.show())
+E       AssertionError: C2b: a SKIPPED optional step erased verified required success.
+E         [required success + optional SKIP] task=failed goal=active progress=0.50
+E           steps=[('read', 'succeeded'), ('read', 'skipped')]
+E           required_flags=[True, False]
+E       assert 'failed' == 'completed'
+E         
+E         - completed
+E         + failed
+
+tests/test_agent15_outcome_contract_round6.py:273: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agent15_outcome_contract_round6.py::test_valid_optional_failure_does_not_erase_required_success
+FAILED tests/test_agent15_outcome_contract_round6.py::test_valid_optional_skip_does_not_erase_required_success
+========================= 2 failed, 6 passed in 0.55s ==========================
+PYTEST_EXIT=1
+
+## Determinism x2
+FAILED tests/test_agent15_outcome_contract_round6.py::test_valid_optional_skip_does_not_erase_required_success
+FAILED tests/test_agent15_outcome_contract_round6.py::test_valid_optional_skip_does_not_erase_required_success
+
+## Combined a15opt (round4 + round6 = 27 tests)
+4 failed, 23 passed, 2797 deselected
+PYTEST_EXIT=1

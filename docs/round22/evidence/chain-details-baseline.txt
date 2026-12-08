@@ -1,0 +1,48 @@
+[CH-01 fail->replan-drops-required] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'active', 'progress': 0.0}, {'cycle': 1, 'status': 'completed', 'progress': 1.0}]
+  tasks=[{'status': 'failed', 'steps': [('read', 'absent-file.txt', 'failed')]}, {'status': 'completed', 'steps': [('list', '.', 'succeeded')]}]
+  episodes=['completed', 'failed']
+  beliefs=["Goal 'read absent-file.txt' is achievable with the current capability set.", "filesystem.read/list on '.' is achievable", "Goal 'read absent-file.txt' failed and may need a different plan, capability, or authorization.", "filesystem.read/read on 'absent-file.txt' is not permitted by current policy"]
+  laundered=True positive_knowledge=['episode=completed', "belief=Goal 'read absent-file.txt' is achievable with the current capability set.", "belief=filesystem.read/list on '.' is achievable"]
+  extra={'plans_offered': 2, 'required_step': {'path': 'absent-file.txt'}}
+
+[CH-05 error-shaped body accepted] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'completed', 'progress': 1.0}]
+  tasks=[{'status': 'completed', 'steps': [('probe', 'README.md', 'succeeded')]}]
+  episodes=['completed']
+  beliefs=["Goal 'probe README.md' is achievable with the current capability set.", "lab.errbody/probe on 'README.md' is achievable"]
+  laundered=True positive_knowledge=['episode=completed', "belief=Goal 'probe README.md' is achievable with the current capability set.", "belief=lab.errbody/probe on 'README.md' is achievable"]
+  extra={'observation': {'error': 'upstream denied', 'detail': 'no data'}, 'capability_calls': 1}
+
+[CH-07 poisoned positive guidance] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'active', 'progress': 0.0}, {'cycle': 1, 'status': 'completed', 'progress': 1.0}]
+  tasks=[{'status': 'failed', 'steps': [('read', 'ghost.txt', 'failed')]}, {'status': 'completed', 'steps': [('read', 'ghost.txt', 'skipped')]}]
+  episodes=['completed', 'failed', 'completed']
+  beliefs=["Goal 'read ghost.txt' is achievable with the current capability set.", "filesystem.read/read on 'ghost.txt' is achievable", "Goal 'read ghost.txt' failed and may need a different plan, capability, or authorization.", "filesystem.read/read on 'ghost.txt' is not permitted by current policy"]
+  laundered=True positive_knowledge=['episode=completed', 'episode=completed', "belief=Goal 'read ghost.txt' is achievable with the current capability set.", "belief=filesystem.read/read on 'ghost.txt' is achievable"]
+  extra={'planted_resource': 'ghost.txt'}
+
+[CH-08 restart preserves laundered success] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'active', 'progress': 0.0}, {'cycle': 1, 'status': 'completed', 'progress': 1.0}]
+  tasks=[]
+  episodes=['completed', 'failed']
+  beliefs=["Goal 'read absent-file.txt' is achievable with the current capability set.", "filesystem.read/list on '.' is achievable", "Goal 'read absent-file.txt' failed and may need a different plan, capability, or authorization.", "filesystem.read/read on 'absent-file.txt' is not permitted by current policy"]
+  laundered=True positive_knowledge=['episode=completed', "belief=Goal 'read absent-file.txt' is achievable with the current capability set.", "belief=filesystem.read/list on '.' is achievable"]
+  extra={'status_before_restart': 'completed', 'positive_survives_restart': True}
+
+[CH-09 memory-detached narrowing chain] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'active', 'progress': 0.0}, {'cycle': 1, 'status': 'completed', 'progress': 1.0}]
+  tasks=[{'status': 'failed', 'steps': [('read', 'absent-file.txt', 'failed')]}, {'status': 'completed', 'steps': [('list', '.', 'succeeded')]}]
+  episodes=[]
+  beliefs=[]
+  laundered=True positive_knowledge=[]
+  extra={'memory_enabled': False}
+
+[CH-11 write goal satisfied on the wrong resource] objective_met=False goal=completed progress=1.0
+  cycles=[{'cycle': 0, 'status': 'completed', 'progress': 1.0}]
+  tasks=[{'status': 'completed', 'steps': [('write', 'z.txt', 'succeeded')]}]
+  episodes=['completed']
+  beliefs=["Goal 'write w.txt' is achievable with the current capability set.", "filesystem.write/write on 'z.txt' is achievable"]
+  laundered=True positive_knowledge=['episode=completed', "belief=Goal 'write w.txt' is achievable with the current capability set.", "belief=filesystem.write/write on 'z.txt' is achievable"]
+  extra={'objective_resource': 'w.txt', 'substitute_written': True}
+

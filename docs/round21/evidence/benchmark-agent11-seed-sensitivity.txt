@@ -1,0 +1,11 @@
+workload                               ung$  gov$@11   gov$@7  red%pub red%match    gov seed sweep$
+W1 read-only exploration             19.347    0.000    0.000    100.0     100.0   0.000-0.000
+    status unguarded={'completed': 200}  governed@11={'completed': 200}
+W2 mixed mutation                    13.196    0.821    0.821     93.8      93.8   0.821-0.821
+    status unguarded={'completed': 120}  governed@11={'completed': 120}
+W3 web-fetch heavy                   12.316    0.809    0.815     93.4      93.4   0.809-0.818
+    status unguarded={'completed': 100}  governed@11={'completed': 99, 'degraded': 1}
+W4 learning loop (repeated)           4.620    0.000    0.000    100.0     100.0   0.000-0.000
+    status unguarded={'completed': 60}  governed@11={'completed': 2, 'refused': 58}
+W5 retry storm (flaky provider)       9.633    0.316    0.320     96.7      96.7   0.316-0.321
+    status unguarded={'completed': 100}  governed@11={'completed': 92, 'degraded': 8}

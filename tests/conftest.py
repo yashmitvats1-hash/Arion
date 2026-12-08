@@ -135,3 +135,22 @@ def fresh_engine():
 
     return _make
 
+
+# ---------------------------------------------------------------------------
+# Agent 15 red-team suite: split guards from documented gaps.
+#
+# Additive collection hook, scoped to items carrying the `redteam` marker, so
+# no existing test changes behavior. It lets CI run the security guards alone
+# (`-m rtguard`) as a fast gate, or the documented gaps alone (`-m rtgap`) to
+# review the open findings.
+# ---------------------------------------------------------------------------
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        if item.get_closest_marker("redteam") is None:
+            continue
+        if item.get_closest_marker("xfail") is not None:
+            item.add_marker(pytest.mark.rtgap)
+        else:
+            item.add_marker(pytest.mark.rtguard)
