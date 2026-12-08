@@ -1,0 +1,316 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/user/Arion
+configfile: pyproject.toml
+testpaths: tests
+collected 2077 items
+
+tests/smoke/test_live_provider.py ....s                                  [  0%]
+tests/test_api_authz_unification.py ..........................           [  1%]
+tests/test_append_authorization.py ..............                        [  2%]
+tests/test_append_capability.py ...........                              [  2%]
+tests/test_append_execution.py .....                                     [  2%]
+tests/test_append_sequential_lock_coordination.py ...                    [  3%]
+tests/test_approval.py ....                                              [  3%]
+tests/test_approval_api.py ..........                                    [  3%]
+tests/test_approval_compatibility_fencing.py ........                    [  4%]
+tests/test_approval_expiry.py ........                                   [  4%]
+tests/test_approval_queue.py ............                                [  5%]
+tests/test_atomic_approval.py ...........                                [  5%]
+tests/test_atomic_recovery_acknowledgement.py .....                      [  5%]
+tests/test_atomic_scheduler_reclaim.py .........                         [  6%]
+tests/test_audit.py .....                                                [  6%]
+tests/test_authz.py ....................                                 [  7%]
+tests/test_authz_resource_set.py ...............                         [  8%]
+tests/test_belief_invariant.py ..............                            [  8%]
+tests/test_bootstrap_registry_invariant.py ........                      [  9%]
+tests/test_boundary_every_resource.py ...................                [ 10%]
+tests/test_capabilities.py .....s....                                    [ 10%]
+tests/test_capability_boundary_transit.py ...............                [ 11%]
+tests/test_capability_declaration_contract.py .......................... [ 12%]
+..............                                                           [ 13%]
+tests/test_capacity_explanations.py ..........                           [ 13%]
+tests/test_capacity_planning.py ...........                              [ 14%]
+tests/test_capacity_planning_adversarial.py ........                     [ 14%]
+tests/test_capacity_planning_cross_process.py ....                       [ 14%]
+tests/test_capacity_snapshot.py .........                                [ 15%]
+tests/test_ceiling_admission.py ..........                               [ 15%]
+tests/test_ceiling_adversarial.py ...........                            [ 16%]
+tests/test_ceiling_cross_process.py ......                               [ 16%]
+tests/test_ceiling_status_planning.py .............                      [ 17%]
+tests/test_checkpoint_retention.py .....                                 [ 17%]
+tests/test_cli.py .....                                                  [ 17%]
+tests/test_cli_approvals.py ....                                         [ 17%]
+tests/test_cli_capacity_planning.py .......                              [ 18%]
+tests/test_cli_ceilings.py .......                                       [ 18%]
+tests/test_cli_durable_goals.py ....                                     [ 18%]
+tests/test_cli_locks.py ......                                           [ 19%]
+tests/test_cli_recovery.py ...                                           [ 19%]
+tests/test_cli_reservations.py .......                                   [ 19%]
+tests/test_cli_scheduler.py ......                                       [ 19%]
+tests/test_cli_scheduler_watch.py .....                                  [ 20%]
+tests/test_cli_scheduler_weights.py ......                               [ 20%]
+tests/test_cognition.py .....                                            [ 20%]
+tests/test_cognition_authority.py ...............                        [ 21%]
+tests/test_cognitive_prune.py .......................                    [ 22%]
+tests/test_concurrency_adversarial.py .............                      [ 23%]
+tests/test_concurrency_model.py .................                        [ 23%]
+tests/test_consolidation.py .......                                      [ 24%]
+tests/test_consolidation_invariant.py ............                       [ 24%]
+tests/test_cross_goal_concurrency.py ................                    [ 25%]
+tests/test_dependencies.py ............                                  [ 26%]
+tests/test_event_contracts.py ..............                             [ 26%]
+tests/test_exact_plan_task_claim.py .....                                [ 27%]
+tests/test_fingerprint_hardening.py ...                                  [ 27%]
+tests/test_gitlog_capability.py ........                                 [ 27%]
+tests/test_goal_approval.py ...............                              [ 28%]
+tests/test_goal_blocked_capability.py ....                               [ 28%]
+tests/test_goal_ceilings.py ............                                 [ 29%]
+tests/test_goal_lifecycle.py ........                                    [ 29%]
+tests/test_goal_manager.py ......                                        [ 29%]
+tests/test_goal_pause_execution_boundary.py ....                         [ 29%]
+tests/test_goal_reservations.py .................                        [ 30%]
+tests/test_goal_run_lease.py ...                                         [ 30%]
+tests/test_goal_run_ownership_fencing.py ......                          [ 31%]
+tests/test_goal_transition_invariant.py ............                     [ 31%]
+tests/test_goal_weight_registry.py ....................                  [ 32%]
+tests/test_guidance_authority.py .....                                   [ 33%]
+tests/test_guidance_hardening.py .........                               [ 33%]
+tests/test_http_engine_path.py ....                                      [ 33%]
+tests/test_irreversible_mutation_locking.py .............                [ 34%]
+tests/test_issue18_audit_regressions.py xxxxxxxxxxxx..........           [ 35%]
+tests/test_latest_plan_completion_authority.py ....                      [ 35%]
+tests/test_latest_plan_coordination_authority.py ......                  [ 35%]
+tests/test_latest_plan_execution_authority.py ....                       [ 36%]
+tests/test_learning.py ....                                              [ 36%]
+tests/test_learning_authority.py ...........                             [ 36%]
+tests/test_learning_lifecycle.py ..........                              [ 37%]
+tests/test_learning_restart.py .....                                     [ 37%]
+tests/test_lock_adversarial.py ......                                    [ 37%]
+tests/test_lock_fairness.py .........                                    [ 38%]
+tests/test_lock_fairness_subprocess.py ..                                [ 38%]
+tests/test_lock_waiter_queue.py .............                            [ 38%]
+tests/test_lock_waiting.py ...............                               [ 39%]
+tests/test_lock_waiting_subprocess.py ..                                 [ 39%]
+tests/test_m9a_model_integration.py ...........                          [ 40%]
+tests/test_m9a_observability.py ..                                       [ 40%]
+tests/test_m9a_output_bounds.py .                                        [ 40%]
+tests/test_m9a_transport_injectable.py ..                                [ 40%]
+tests/test_memory.py ............                                        [ 41%]
+tests/test_memory_cli.py ........                                        [ 41%]
+tests/test_memory_context.py ...                                         [ 41%]
+tests/test_memory_inspect_cli.py ...                                     [ 41%]
+tests/test_memory_lifecycle.py .......                                   [ 42%]
+tests/test_memory_prune.py ..............                                [ 42%]
+tests/test_memory_reflection.py ......                                   [ 43%]
+tests/test_memory_security.py ......                                     [ 43%]
+tests/test_model_backed_planner.py .                                     [ 43%]
+tests/test_model_config.py ............................................. [ 45%]
+.....................                                                    [ 46%]
+tests/test_model_fallback.py ................................            [ 48%]
+tests/test_model_output_limits.py ...................................... [ 49%]
+.........                                                                [ 50%]
+tests/test_model_planner.py ............                                 [ 50%]
+tests/test_model_reflection_wiring.py .................                  [ 51%]
+tests/test_model_router.py ...........                                   [ 52%]
+tests/test_model_runtime_wiring.py ................                      [ 53%]
+tests/test_multi_process_scheduler.py ..........                         [ 53%]
+tests/test_mutation_lock_engine.py ................                      [ 54%]
+tests/test_mutation_lock_lease_renewal.py .....                          [ 54%]
+tests/test_mutation_lock_store.py .................                      [ 55%]
+tests/test_observation_retention.py ........                             [ 55%]
+tests/test_persistence.py .....                                          [ 55%]
+tests/test_persistence_crash_consistency.py .........                    [ 56%]
+tests/test_plan_cli.py ................                                  [ 57%]
+tests/test_plan_hardening.py ..............                              [ 57%]
+tests/test_plan_invariant.py ............                                [ 58%]
+tests/test_plan_publication_ordering.py ....                             [ 58%]
+tests/test_plan_schema.py ........................                       [ 59%]
+tests/test_plan_validator.py ...........                                 [ 60%]
+tests/test_plan_version_completion_fencing.py ......                     [ 60%]
+tests/test_plan_version_failure_fencing.py .....                         [ 60%]
+tests/test_planner_contract.py ....                                      [ 61%]
+tests/test_planning_errors.py .............                              [ 61%]
+tests/test_poisoning.py ....                                             [ 61%]
+tests/test_progress_evaluator.py ..........                              [ 62%]
+tests/test_prune_authority.py ........                                   [ 62%]
+tests/test_prune_cli.py ...........                                      [ 63%]
+tests/test_prune_restart.py ......                                       [ 63%]
+tests/test_readopt_plan.py ...................                           [ 64%]
+tests/test_recovery_fencing.py ............                              [ 65%]
+tests/test_reflection_invariant.py .........                             [ 65%]
+tests/test_reflection_validation.py .........................            [ 66%]
+tests/test_refresh_consolidations.py ..........                          [ 67%]
+tests/test_replanning.py .........                                       [ 67%]
+tests/test_reservation_admission.py .................                    [ 68%]
+tests/test_reservation_adversarial.py ..........                         [ 68%]
+tests/test_reservation_cross_process.py .......                          [ 69%]
+tests/test_reservation_dynamic.py ........                               [ 69%]
+tests/test_reservation_observability.py .....                            [ 69%]
+tests/test_reservation_restart.py .....                                  [ 70%]
+tests/test_resource_declaration.py ...............                       [ 70%]
+tests/test_resource_presentation.py .......                              [ 71%]
+tests/test_resource_views.py ................                            [ 71%]
+tests/test_runtime_lifecycle.py .......                                  [ 72%]
+tests/test_scheduler_adversarial.py .............                        [ 72%]
+tests/test_scheduler_events.py ..........                                [ 73%]
+tests/test_scheduler_lease_adversarial.py ...........                    [ 73%]
+tests/test_scheduler_leases.py ..........................                [ 75%]
+tests/test_scheduler_registry.py .............................           [ 76%]
+tests/test_scheduler_restart.py .........                                [ 76%]
+tests/test_scheduler_status.py .....                                     [ 77%]
+tests/test_search.py ........                                            [ 77%]
+tests/test_semantics.py ....                                             [ 77%]
+tests/test_sensitive_error_boundary.py .........                         [ 78%]
+tests/test_state_machine.py .......                                      [ 78%]
+tests/test_step_skipped.py ......                                        [ 78%]
+tests/test_stored_plan_execution.py ............                         [ 79%]
+tests/test_strategy_dotted_tokens.py ...................                 [ 80%]
+tests/test_strategy_learning.py ..                                       [ 80%]
+tests/test_strategy_outcome_crossprocess.py ....                         [ 80%]
+tests/test_strategy_outcome_final.py .........................           [ 81%]
+tests/test_strategy_outcome_observability.py ..................          [ 82%]
+tests/test_strategy_outcome_restart.py ...................               [ 83%]
+tests/test_strategy_outcome_selection.py ..................              [ 84%]
+tests/test_strategy_outcomes.py ...................                      [ 85%]
+tests/test_task_lifecycle_fencing.py ...........                         [ 85%]
+tests/test_task_resume_goal_lease.py ...                                 [ 86%]
+tests/test_telemetry_adversarial.py .........                            [ 86%]
+tests/test_telemetry_restart.py ......                                   [ 86%]
+tests/test_transport_retry.py .......................                    [ 87%]
+tests/test_url_boundary.py ................                              [ 88%]
+tests/test_verification_authority.py .................                   [ 89%]
+tests/test_verification_engine_authority.py ........                     [ 89%]
+tests/test_webhook_api.py .............................................. [ 92%]
+.                                                                        [ 92%]
+tests/test_webhook_notifications.py .................................... [ 93%]
+...................................                                      [ 95%]
+tests/test_webhook_transport.py ..........................               [ 96%]
+tests/test_weighted_admission.py ...............                         [ 97%]
+tests/test_weighted_adversarial.py .........                             [ 97%]
+tests/test_weighted_cross_process.py ......                              [ 98%]
+tests/test_weighted_restart_dynamic.py ......                            [ 98%]
+tests/test_write_authorization.py ..............                         [ 99%]
+tests/test_write_capability.py ..........                                [ 99%]
+tests/test_write_execution.py ......                                     [100%]
+
+==================================== PASSES ====================================
+________________ test_plan_repeated_runs_leave_state_identical _________________
+----------------------------- Captured stdout call -----------------------------
+goal=goal-x reservation 0 -> 2 (enabled=True)
+totals: 5 -> 7 (global cap 8)
+feasible=yes overflow=0 remaining=1
+pressure: unchanged (2 -> 2)
+dry-run only: nothing was persisted
+Global capacity:      8
+Configured total:     5
+Active reservation:   2
+Reservation pressure: 2
+Unreserved capacity:  3
+Feasible:             yes
+Goals below floor:    goal-b, goal-c
+Idle reserved goals:  goal-c
+Goals at ceiling:     -
+Global capacity:      8
+Running:              3
+Available:            5
+Configured reserved:  5
+Active reservation:   2
+Unreserved capacity:  3
+
+Goals:
+  goal-a     weight=8 reservation=0 ceiling=- running=3 queued=3 satisfied=yes state=eligible
+  goal-b     weight=1 reservation=2 ceiling=- running=0 queued=4 satisfied=no state=reserved_floor
+  goal-c     weight=1 reservation=3 ceiling=- running=0 queued=0 satisfied=no state=idle
+goal=goal-x reservation 0 -> 2 (enabled=True)
+totals: 5 -> 7 (global cap 8)
+feasible=yes overflow=0 remaining=1
+pressure: unchanged (2 -> 2)
+dry-run only: nothing was persisted
+Global capacity:      8
+Configured total:     5
+Active reservation:   2
+Reservation pressure: 2
+Unreserved capacity:  3
+Feasible:             yes
+Goals below floor:    goal-b, goal-c
+Idle reserved goals:  goal-c
+Goals at ceiling:     -
+Global capacity:      8
+Running:              3
+Available:            5
+Configured reserved:  5
+Active reservation:   2
+Unreserved capacity:  3
+
+Goals:
+  goal-a     weight=8 reservation=0 ceiling=- running=3 queued=3 satisfied=yes state=eligible
+  goal-b     weight=1 reservation=2 ceiling=- running=0 queued=4 satisfied=no state=reserved_floor
+  goal-c     weight=1 reservation=3 ceiling=- running=0 queued=0 satisfied=no state=idle
+goal=goal-x reservation 0 -> 2 (enabled=True)
+totals: 5 -> 7 (global cap 8)
+feasible=yes overflow=0 remaining=1
+pressure: unchanged (2 -> 2)
+dry-run only: nothing was persisted
+Global capacity:      8
+Configured total:     5
+Active reservation:   2
+Reservation pressure: 2
+Unreserved capacity:  3
+Feasible:             yes
+Goals below floor:    goal-b, goal-c
+Idle reserved goals:  goal-c
+Goals at ceiling:     -
+Global capacity:      8
+Running:              3
+Available:            5
+Configured reserved:  5
+Active reservation:   2
+Unreserved capacity:  3
+
+Goals:
+  goal-a     weight=8 reservation=0 ceiling=- running=3 queued=3 satisfied=yes state=eligible
+  goal-b     weight=1 reservation=2 ceiling=- running=0 queued=4 satisfied=no state=reserved_floor
+  goal-c     weight=1 reservation=3 ceiling=- running=0 queued=0 satisfied=no state=idle
+___________ test_reservation_config_persists_across_cli_invocations ____________
+----------------------------- Captured stdout call -----------------------------
+goal-b: reservation=2 enabled (by cli-operator)
+[
+  {
+    "goal_id": "goal-b",
+    "reservation": 2,
+    "enabled": true,
+    "updated_at": "2026-12-08T09:56:04.549727+00:00",
+    "updated_by": "cli-operator"
+  }
+]
+_________________ test_cli_weight_set_validation_fails_closed __________________
+----------------------------- Captured stderr call -----------------------------
+usage: arion scheduler weight set [-h] [--db DB] [--json] [--disable]
+                                  [--by BY]
+                                  goal_id weight
+arion scheduler weight set: error: argument weight: invalid int value: 'abc'
+usage: arion scheduler weight set [-h] [--db DB] [--json] [--disable]
+                                  [--by BY]
+                                  goal_id weight
+arion scheduler weight set: error: argument weight: invalid int value: '1.5'
+_______________________ test_cli_weight_set_disable_flag _______________________
+----------------------------- Captured stdout call -----------------------------
+goal-a: weight=2 disabled (by cli-operator)
+=========================== short test summary info ============================
+SKIPPED [1] tests/smoke/test_live_provider.py:265: ARION_LLM_BASE_URL / ARION_LLM_API_KEY not set - live-provider smoke test skipped. Set ARION_LLM_BASE_URL (e.g. to a local OpenAI-compatible endpoint) to run it.
+SKIPPED [1] tests/test_capabilities.py:53: symlinks not supported on this platform
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01-deterministic-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F02-model-rename] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F03-memory-skip] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F04-http-500] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F05-git-dotgit-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F06-write-temp-symlink] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F07-approval-payload] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F08-redirect-boundary] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F09-provider-read-bound] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F10-crash-append] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F11-declaration-taxonomy] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+XFAIL tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F12-observation-non-finite] - Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR
+=========== 2063 passed, 2 skipped, 12 xfailed in 206.16s (0:03:26) ============
+EXITCODE=0

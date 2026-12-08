@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/wt877
+configfile: pyproject.toml
+testpaths: tests
+collected 2847 items
+
+tests/smoke/test_live_provider.py ....s                                  [  0%]
+tests/test_api_authz_unification.py ..........................           [  1%]
+tests/test_append_authorization.py ..............                        [  1%]
+tests/test_append_capability.py ...........                              [  1%]
+tests/test_append_execution.py .....                                     [  2%]
+tests/test_append_sequential_lock_coordination.py ...                    [  2%]
+tests/test_approval.py ....                                              [  2%]
+tests/test_approval_api.py ..........                                    [  2%]
+tests/test_approval_compatibility_fencing.py ........                    [  3%]
+tests/test_approval_expiry.py ........                                   [  3%]
+tests/test_approval_queue.py ............                                [  3%]
+tests/test_atomic_approval.py ...........                                [  4%]
+tests/test_atomic_recovery_acknowledgement.py .....                      [  4%]
+...
+=================================== FAILURES ===================================
+__________ test_f10_standalone_script_that_cannot_import_fails_loudly __________
+
+tmp_path = PosixPath('/tmp/pytest-of-user/pytest-10/test_f10_standalone_script_tha0')
+
+    def test_f10_standalone_script_that_cannot_import_fails_loudly(tmp_path):
+        """A standalone run that cannot import the candidate must not print a verdict."""
+        env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}
+        out = subprocess.run(
+            [sys.executable, str(REPO / "scripts" / "audit_issue18_repro.py"),
+             "--case", "crash_append_duplicate"],
+            capture_output=True, text=True, timeout=180, cwd=str(tmp_path), env=env,
+        )
+        assert out.returncode != 0
+>       assert "reproduced" not in out.stdout
+E       assert 'reproduced' not in '{"after_cra... "failed"}\n'
+E         
+E         'reproduced' is contained here:
+E           rds": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+E         ?           ++++++++++
+
+tests/test_f10_child_import_attestation.py:89: AssertionError
+============ 1 failed, 2843 passed, 3 skipped in 257.68s (0:04:17) =============
+...
+E           rds": 1, "reproduced": false, "resumed_task_status": "failed", "task_status": "failed"}
+E         ?           ++++++++++
+
+tests/test_f10_child_import_attestation.py:89: AssertionError
+============ 1 failed, 2843 passed, 3 skipped in 257.68s (0:04:17) =============
+EXITCODE=1
