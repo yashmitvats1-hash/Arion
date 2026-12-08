@@ -1,0 +1,239 @@
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -22,7 +22,7 @@
+ 
+ [tool.pytest.ini_options]
+ testpaths = ["tests"]
+-addopts = "-q"
++addopts = "-q --strict-markers --strict-config"
+ markers = [
+     "smoke: live-provider smoke test (requires ARION_LLM_BASE_URL or ARION_LLM_API_KEY)",
+ ]
+--- a/tests/test_issue18_audit_regressions.py
++++ b/tests/test_issue18_audit_regressions.py
+@@ -46,7 +46,10 @@
+ @pytest.mark.xfail(reason="Issue #18 confirmed baseline defect; strict gate must be removed by the fix PR", strict=True)
+ @pytest.mark.parametrize("probe,finding,invariant", DEFECT_GATES)
+ def test_issue18_desired_invariant(probe, finding, invariant, tmp_path):
+-    result = probe(_root(tmp_path))
++    try:
++        result = probe(_root(tmp_path))
++    except Exception as exc:  # harness breakage is NOT an expected failure
++        pytest.fail(f"{finding}: probe did not execute to completion: {type(exc).__name__}: {exc}")
+     if result.get("skipped"):
+         pytest.skip(result["skipped"])
+     assert not result.get("reproduced"), {"finding": finding, "invariant": invariant, **result}
+--- a/tests/test_lock_adversarial.py
++++ b/tests/test_lock_adversarial.py
+@@ -119,7 +119,6 @@
+     assert final.status == GoalStatus.COMPLETED
+     locks = engine.mutation_lock_store.list()
+     assert locks == []  # the engine's own lock was acquired + released; no forged lock
+-    assert all(l.owner_id.startswith("proc:") for l in [])
+     assert (sb / "notes.txt").read_text(encoding="utf-8") == "hello"
+     engine.storage.close()
+ 
+--- a/tests/test_model_reflection_wiring.py
++++ b/tests/test_model_reflection_wiring.py
+@@ -413,8 +413,9 @@
+         # nothing invented by the reflection was executed
+         executed = [e for e in storage.list_events(task.id)
+                     if e.kind == "capability.executed"]
+-        assert executed and all("filesystem.read" in e.detail.get("observation_keys", []) or True
+-                                for e in executed)
++        assert executed
++        assert all(e.detail.get("observation_keys") for e in executed)
++        assert not any("shell" in str(e.detail.get("observation_keys", [])) for e in executed)
+         # actor unchanged (agent:system default)
+         assert all(c.detail.get("actor") == "agent:system" for c in checked)
+         # registry unchanged: shell.exec never appeared
+--- a/tests/test_strategy_outcome_final.py
++++ b/tests/test_strategy_outcome_final.py
+@@ -616,7 +616,7 @@
+     # and the surviving outcome's event is unchanged (no misleading event)
+     events = _outcome_events(db)
+     assert all(e["plan_version"] != 1 or e["outcome"] != "succeeded"
+-               for e in events) or True            # no forged claims
++               for e in events)                  # no forged claims
+ 
+ 
+ def test_repair_event_only_for_genuinely_recreated(tmp_path):
+--- a/tests/test_memory_inspect_cli.py
++++ b/tests/test_memory_inspect_cli.py
+@@ -60,8 +60,8 @@
+     assert "outcome=completed" in out or "completed" in out
+     assert "goal=" in out or "goal" in out
+     # bounded: no raw payloads / param values
+-    assert "params:" not in out or True
+-    assert "README.md" not in out or True  # param VALUES never stored
++    assert "params:" not in out
++    assert "README.md" not in out       # param VALUES never stored
+ 
+ 
+ def test_memory_inspect_json_shape(tmp_path, sandbox, capsys):
+--- a/tests/test_learning_authority.py
++++ b/tests/test_learning_authority.py
+@@ -286,7 +286,7 @@
+     assert len(episodes) == 1
+     ref = memory.get_reflection(episodes[0].reflection_id)
+     assert ref is not None and ref.confidence in ("low", "medium", "high")
+-    assert "authoritative at claim time" not in ref.lesson or True
++    assert "authoritative at claim time" not in ref.lesson
+     engine.storage.close()
+     memory.close()
+ 
+--- a/tests/test_m9a_output_bounds.py
++++ b/tests/test_m9a_output_bounds.py
+@@ -1,14 +1,27 @@
+ """M9-A Step 3: Model-output bounds (ADR-057 D2 / M2)."""
+ from __future__ import annotations
+-import pytest
+ from arion.intelligence.plan_schema import PlanSchema, MAX_PLAN_STEPS, MAX_STEP_STRING
++from arion.intelligence.errors import PlanSchemaValidationError
++
++
++def _plan(n, intent="x"):
++    return {"version": "1.0", "intent": "x", "steps": [
++        {"intent": intent, "capability": "c", "action": "a", "params": {},
++         "verification": {"policy": "non_empty", "args": {}}}] * n}
++
++
++def _raise(payload):
++    try:
++        PlanSchema.from_dict(payload)
++    except Exception as exc:
++        return type(exc)
++    raise AssertionError("oversize plan was accepted")
+ 
+ 
+ def test_output_bounds_enforced_by_schema():
+-    big = {"version":"1.0","intent":"x","steps":[{"intent":"x","capability":"c","action":"a","params":{},"verification":{"policy":"non_empty","args":{}}}]*101}
+-    with pytest.raises(Exception):
+-        PlanSchema.from_dict(big)
+-    long_str = "x" * (MAX_STEP_STRING + 1)
+-    bad = {"version":"1.0","intent":"x","steps":[{"intent":long_str,"capability":"c","action":"a","params":{},"verification":{"policy":"non_empty","args":{}}}]}
+-    with pytest.raises(Exception):
+-        PlanSchema.from_dict(bad)
++    # positive control: exactly at the limit must still be accepted
++    PlanSchema.from_dict(_plan(MAX_PLAN_STEPS))
++    PlanSchema.from_dict(_plan(1, intent="y" * MAX_STEP_STRING))
++    # negative: one over the limit raises the SPECIFIC error
++    assert _raise(_plan(MAX_PLAN_STEPS + 1)) is PlanSchemaValidationError
++    assert _raise(_plan(1, intent="z" * (MAX_STEP_STRING + 1))) is PlanSchemaValidationError
+--- a/tests/test_ceiling_cross_process.py
++++ b/tests/test_ceiling_cross_process.py
+@@ -153,7 +153,7 @@
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True)
+     out, _ = proc.communicate(timeout=90)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash (rc={proc.returncode}); stdout={out[-600:]!r}"
+     assert json.loads(out.strip().splitlines()[-1])["status"] == "running"
+     # the ceiling still binds: only one more slot may be claimed
+     got = _run("claim-once-hold", "--db", db, "--work-id", rows[1].work_id,
+--- a/tests/test_multi_process_scheduler.py
++++ b/tests/test_multi_process_scheduler.py
+@@ -238,7 +238,7 @@
+     out = json.loads(proc.stdout.readline().strip())
+     assert out["status"] == "running"
+     proc.wait(timeout=30)
+-    assert proc.returncode == 1  # died while RUNNING
++    assert proc.returncode == 1, f"worker did not die while RUNNING; stdout={out[-600:]!r}"  # died while RUNNING
+     time.sleep(0.7)  # lease expires
+ 
+     store = SQLiteStorage(db)
+@@ -294,10 +294,10 @@
+     proc = subprocess.Popen([sys.executable, WORKER, "claim-lock-crash",
+                              "--db", db, "--work-id", row.work_id,
+                              "--lease", "0.5"],
+-                            stdout=subprocess.PIPE, text=True)
++                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+     out = json.loads(proc.stdout.readline().strip())
+     proc.wait(timeout=30)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash; stdout={out[-600:]!r}"
+     time.sleep(0.7)  # both leases expire
+ 
+     store = SQLiteStorage(db)
+--- a/tests/test_reservation_cross_process.py
++++ b/tests/test_reservation_cross_process.py
+@@ -229,7 +229,7 @@
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True)
+     out, err = proc.communicate(timeout=90)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash (rc={proc.returncode}); stdout={out[-600:]!r}"
+     worker = json.loads(out.strip().splitlines()[-1])["worker"]
+ 
+     # while B is below its floor (1 running, stale), A is capped; A's
+--- a/tests/test_reservation_restart.py
++++ b/tests/test_reservation_restart.py
+@@ -151,7 +151,7 @@
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True)
+     out, _ = proc.communicate(timeout=90)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash (rc={proc.returncode}); stdout={out[-600:]!r}"
+     assert json.loads(out.strip().splitlines()[-1])["status"] == "running"
+ 
+     reg = SQLiteStorage(db)
+@@ -192,7 +192,7 @@
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True)
+     out, _ = proc.communicate(timeout=90)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash (rc={proc.returncode}); stdout={out[-600:]!r}"
+     data = json.loads(out.strip().splitlines()[-1])
+     assert data["work_id"] == row.work_id
+ 
+--- a/tests/test_telemetry_restart.py
++++ b/tests/test_telemetry_restart.py
+@@ -52,11 +52,11 @@
+     proc = subprocess.Popen([sys.executable, WORKER, "crash-claimed",
+                              "--db", db, "--work-id", row.work_id,
+                              "--lease", "0.5"],
+-                            stdout=subprocess.PIPE, text=True)
++                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+     out = json.loads(proc.stdout.readline().strip())
+     assert out["status"] == "running"
+     proc.wait(timeout=30)
+-    assert proc.returncode == 1
++    assert proc.returncode == 1, f"worker did not crash (rc={proc.returncode}); stdout={out[-600:]!r}"
+     # the claim event was committed by the (dying) process
+     store = SQLiteStorage(db)
+     claimed = [e for e in store.scheduler_events(work_id=row.work_id)
+--- a/tests/test_cli_scheduler_watch.py
++++ b/tests/test_cli_scheduler_watch.py
+@@ -122,7 +122,7 @@
+     proc = subprocess.Popen(
+         [sys.executable, "-m", "arion.interfaces.cli", "scheduler", "watch",
+          "--follow", "--db", db],
+-        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
++        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+         cwd=str(Path(__file__).resolve().parent.parent))
+     time.sleep(2.0)
+     proc.terminate()
+--- a/scripts/audit_issue18_repro.py
++++ b/scripts/audit_issue18_repro.py
+@@ -328,6 +328,8 @@
+ 
+ 
+ def _crash_child(root):
++    import arion  # noqa: PLC0415 - attest the tree this child actually imported
++    (root / "child-import.txt").write_text(arion.__file__, encoding="utf-8")
+     signal = root / "crash-signal.txt"
+     planner = FixedPlanner([_append_step()], {"filesystem.append"})
+     engine = _build(root, planner=planner, policy=_policy(write=True), approval=PendingApprovalHandler())
+@@ -353,6 +355,12 @@
+         capture_output=True, text=True, timeout=30,
+     )
+     after_crash = (sandbox / "journal.txt").read_text()
++    import arion as _arion  # the tree THIS process imported
++    child_tree = (root / "child-import.txt").read_text(encoding="utf-8")
++    if child_tree != _arion.__file__:
++        return {"reproduced": False, "child_imported_other_tree": child_tree,
++                "parent_tree": _arion.__file__,
++                "child_stderr": child.stderr[-1000:]}
+     if child.returncode != 86 or not (root / "crash-signal.txt").exists():
+         return {"reproduced": False, "child_returncode": child.returncode,
+                 "child_stdout": child.stdout[-1000:], "child_stderr": child.stderr[-1000:]}
