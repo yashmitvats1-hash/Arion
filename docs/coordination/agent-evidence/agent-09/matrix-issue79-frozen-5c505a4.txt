@@ -1,0 +1,528 @@
+================ main  (origin/main @ 77dad38ed05e4992a471f86c205a626e96ab81a0)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ pr30  (origin/arena/851b650e-arion @ 87a985e353e7c7d1a3859d760ab79b5b9f93c782)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> REFUSED (CapabilityError: refusing to write Git metadata (path component '.git'); repository metadata is read-only f)
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=False
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.failed', 'mutation.requires_recovery', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ pr31  (origin/arena/37d122c8-arion @ d0fc3f33c847a955b28c5fd8caf4c2af70b52d3d)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   C1_RUNNING_crash_in_mutation_window: observed=not_run expected=IN_DOUBT (docstring rule) MATCH=False
+   C2_control_FAILED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C3_control_SUCCEEDED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C4_control_RUNNING_no_dispatch: observed=not_run expected=NOT_RUN MATCH=True
+   C1_DEFECT_PRESENT=True
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> REFUSED (CapabilityError: refusing to write Git metadata (path component '.git'); repository metadata is read-only f)
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=False
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.failed', 'mutation.requires_recovery', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ pr29  (origin/arena/9ec54f5d-arion @ 4ed538983b1536516cc8a15d05b5908d1440b01c)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ agent3  (origin/arena/b359d664-arion @ 1e7121833ae585055185d6a7ca1859dca3856303)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   C1_RUNNING_crash_in_mutation_window: observed=not_run expected=IN_DOUBT (docstring rule) MATCH=False
+   C2_control_FAILED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C3_control_SUCCEEDED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C4_control_RUNNING_no_dispatch: observed=not_run expected=NOT_RUN MATCH=True
+   C1_DEFECT_PRESENT=True
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ agent27  (origin/arena/d5a28be7-arion @ d635a517c8ec38233027859b257fa7b59c26a0f7)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ pr54  (origin/arena/493ae8e6-arion @ 3f4c711377d9baafd85168ccdae8bb055b924346)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   C1_RUNNING_crash_in_mutation_window: observed=in_doubt expected=IN_DOUBT (docstring rule) MATCH=True
+   C2_control_FAILED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C3_control_SUCCEEDED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C4_control_RUNNING_no_dispatch: observed=not_run expected=NOT_RUN MATCH=True
+   C1_DEFECT_PRESENT=False
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> REFUSED (CapabilityError: refusing to write Git metadata (path component '.git'); repository metadata is read-only f)
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=1 GOAL_STATUS_AFTER=blocked
+   TASK_STATUSES=['failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=1 GOAL_STATUS_AFTER=blocked
+   TASK_STATUSES=['failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=blocked
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=False
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.failed', 'mutation.requires_recovery', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+================ candidate  (origin/candidate/reliability-2026-12-05 @ 5c505a413de867d485a53ad8d66da5bd097cb9c2)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   C1_RUNNING_crash_in_mutation_window: observed=not_run expected=IN_DOUBT (docstring rule) MATCH=False
+   C2_control_FAILED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C3_control_SUCCEEDED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C4_control_RUNNING_no_dispatch: observed=not_run expected=NOT_RUN MATCH=True
+   C1_DEFECT_PRESENT=True
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> REFUSED (CapabilityError: refusing to write Git metadata (path component '.git'); repository metadata is read-only f)
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'permission.denied']
+   MUTATION_EVENTS=[]
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+   PERMISSION_EVENTS=['permission.checked', 'approval.requested', 'approval.queued']
+   MUTATION_EVENTS=[]
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- repeated run_goal, 10 repeats (plateau check: bounded by replan budget?)
+   REPEAT_CALLS=10 TASKS_AFTER=6 GOAL_STATUS_AFTER=failed
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed', 'failed', 'failed']
+-- single call, denied goal: goal status after FIRST call (first-call terminality)
+   GOAL_STATUS=active
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=False
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.failed', 'mutation.requires_recovery', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   PERMISSION_EVENTS=['permission.checked']
+   MUTATION_EVENTS=['mutation.lock.requested', 'mutation.lock.queued', 'mutation.lock.acquired', 'mutation.attempted', 'mutation.succeeded', 'mutation.lock.released']

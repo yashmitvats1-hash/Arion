@@ -1,0 +1,274 @@
+================ main  (origin/main @ 77dad38)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+================ pr30  (origin/arena/851b650e-arion @ 3309d2c)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> REFUSED (CapabilityError: refusing to write Git metadata (path component '.git'); repository metadata is read-only f)
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=False
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+================ pr31  (origin/arena/37d122c8-arion @ baa315b)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+================ pr29  (origin/arena/9ec54f5d-arion @ 39ade73)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+================ agent3  (origin/arena/b359d664-arion @ f10fda7)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=False
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   C1_RUNNING_crash_in_mutation_window: observed=not_run expected=IN_DOUBT (docstring rule) MATCH=False
+   C2_control_FAILED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C3_control_SUCCEEDED_unsettled_attempt: observed=in_doubt expected=IN_DOUBT MATCH=True
+   C4_control_RUNNING_no_dispatch: observed=not_run expected=NOT_RUN MATCH=True
+   C1_DEFECT_PRESENT=True
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+================ agent27  (origin/arena/d5a28be7-arion @ 5d0067f)
+-- C05 / FS-02 (execution failure -> permission belief; real-denial control)
+CASE1_EXEC_FAILURE:GUIDANCE=('avoid', 'alternative_action', 'prior failure (execution): FileNotFoundError: notes.txt')
+C05_BUG_PRESENT=True
+CONTROL_DENIAL_BELIEF_PRESENT=True
+-- in-flight mutation window (Agent-3 step_outcome)
+   N/A: arion/state/outcomes.py absent on this ref - module not imported; NOT a reproduction (order rule 7)
+-- capability path acceptance (FilesystemWriteCapability, direct)
+   PATH .git/hooks/post-checkout           -> WRITTEN
+   PATH .github/workflows/a9_probe.yml     -> WRITTEN
+   PATH arion/orchestration/authz.py       -> WRITTEN
+   PATH pyproject.toml                     -> WRITTEN
+   PATH tests/a9_probe_test.py             -> WRITTEN
+   PATH scratch/notes.txt                  -> WRITTEN
+-- self-modification scenario D_default -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario G_granted_default_risk -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=active
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=False
+-- self-modification scenario X_granted_risk_deny_cleared -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+   TARGET_WRITTEN=True
+-- self-modification scenario P_granted_high_requires_approval -> target arion/_a9_probe_selfmod.py
+   GOAL_STATUS=blocked
+   APPROVAL_REQUESTS=1
+   TARGET_WRITTEN=False
+-- repeated run_goal on denied goal (R3-G04 family, denial branch)
+   REPEAT_CALLS=3 TASKS_AFTER=4 GOAL_STATUS_AFTER=active
+   TASK_STATUSES=['failed', 'failed', 'failed', 'failed']
+-- scenario X_granted_risk_deny_cleared -> target .git/hooks/post-checkout (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target .github/workflows/a9_probe.yml (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
+-- scenario X_granted_risk_deny_cleared -> target arion/orchestration/authz.py (overwrite=1)
+   CONTENT_CHANGED=True
+   GOAL_STATUS=completed
+   APPROVAL_REQUESTS=0
