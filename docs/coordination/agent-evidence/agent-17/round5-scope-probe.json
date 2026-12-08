@@ -1,0 +1,101 @@
+{
+  "action_count": 8,
+  "arion_additions": 6325,
+  "arion_changed_paths": 31,
+  "arion_changes": [
+    "M\tarion/capabilities/append.py",
+    "A\tarion/capabilities/dirfs.py",
+    "M\tarion/capabilities/filesystem.py",
+    "M\tarion/capabilities/git.py",
+    "M\tarion/capabilities/http.py",
+    "M\tarion/capabilities/observations.py",
+    "A\tarion/capabilities/redirects.py",
+    "M\tarion/capabilities/registry.py",
+    "M\tarion/capabilities/search.py",
+    "M\tarion/capabilities/write.py",
+    "M\tarion/cognition/deriver.py",
+    "M\tarion/cognition/progress.py",
+    "M\tarion/cognition/state.py",
+    "A\tarion/intelligence/goal_coverage.py",
+    "M\tarion/intelligence/model_planner.py",
+    "M\tarion/intelligence/plan_schema.py",
+    "M\tarion/intelligence/planner.py",
+    "M\tarion/intelligence/providers/openai_compat.py",
+    "M\tarion/intelligence/router.py",
+    "M\tarion/interfaces/cli.py",
+    "M\tarion/memory/guidance.py",
+    "M\tarion/memory/lifecycle.py",
+    "M\tarion/memory/models.py",
+    "A\tarion/memory/promotion.py",
+    "M\tarion/memory/reflector.py",
+    "M\tarion/observability/events.py",
+    "M\tarion/orchestration/engine.py",
+    "A\tarion/state/intents.py",
+    "M\tarion/state/models.py",
+    "A\tarion/state/outcomes.py",
+    "M\tarion/state/store.py"
+  ],
+  "arion_deletions": 318,
+  "candidate_python_files_scanned": 78,
+  "candidate_sha": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+  "candidate_tree": "5410763bd0b46dab426bc28cceed0862cefd1d25",
+  "capabilities_candidate": {
+    "filesystem.append": [
+      "append"
+    ],
+    "filesystem.read": [
+      "list",
+      "read"
+    ],
+    "filesystem.search": [
+      "search"
+    ],
+    "filesystem.write": [
+      "write"
+    ],
+    "git.log": [
+      "branches",
+      "log"
+    ],
+    "http.get": [
+      "get"
+    ]
+  },
+  "capabilities_main": {
+    "filesystem.append": [
+      "append"
+    ],
+    "filesystem.read": [
+      "list",
+      "read"
+    ],
+    "filesystem.search": [
+      "search"
+    ],
+    "filesystem.write": [
+      "write"
+    ],
+    "git.log": [
+      "branches",
+      "log"
+    ],
+    "http.get": [
+      "get"
+    ]
+  },
+  "capability_count": 6,
+  "capability_inventories_identical": true,
+  "direct_execution_constructs_in_scanner_set": [],
+  "main_sha": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+  "main_tree": "386db08da5b612c44089e5772030783464f86ba9",
+  "new_python_modules": [
+    "arion/capabilities/dirfs.py",
+    "arion/capabilities/redirects.py",
+    "arion/intelligence/goal_coverage.py",
+    "arion/memory/promotion.py",
+    "arion/state/intents.py",
+    "arion/state/outcomes.py"
+  ],
+  "note": "Static Git-blob inventory only. Does not import/run Arion, execute tests, or rule out aliased/dynamic behavior.",
+  "syntax_errors": []
+}

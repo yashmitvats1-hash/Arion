@@ -1,0 +1,20 @@
+{
+  "arion_imported_from": "/tmp/v4/pr30/arion/__init__.py",
+  "canonical_spelling_over_reprompts": true,
+  "canonical_spelling_same_digest": false,
+  "destination_bound": true,
+  "direction_bound": true,
+  "engine_lock_sites": {
+    "mentions_acquire_many": false,
+    "mentions_canonical_identities": false,
+    "mentions_resolve_resources": true
+  },
+  "locks_module": {
+    "has_acquire_many": false,
+    "lock_dataclass_resource_scalar": true
+  },
+  "nan_fails_closed": true,
+  "probe": "agent17-a1-residual",
+  "python": "3.11.2",
+  "unencodable_fails_closed": true
+}

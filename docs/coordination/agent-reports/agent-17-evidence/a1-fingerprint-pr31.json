@@ -1,0 +1,129 @@
+{
+  "arion_imported_from": "/tmp/v4/pr31/arion/__init__.py",
+  "direction": {
+    "ab_equals_ba": false,
+    "fingerprint_ba": {
+      "action": "transfer",
+      "capability": "fixture.tworole",
+      "resource": "b.txt",
+      "resource_fingerprint": "c8d22a63bb2d9125102f61fdd8fb5a2b9ec1dbcdead5d65c403d35d0eeda699e",
+      "resource_kind": "filesystem:path",
+      "resource_redacted": false,
+      "risk": "high",
+      "scope": "filesystem:write",
+      "security_relevant_params": {},
+      "side_effects": "mutating"
+    }
+  },
+  "positive_control": {
+    "differ": true,
+    "fingerprint_read_a": {
+      "action": "read",
+      "capability": "filesystem.read",
+      "resource": "a.txt",
+      "resource_fingerprint": "65b55ee7bd489ed96310a81b4abd69c58e8af7db04e4f6105e424c4bb64d1266",
+      "resource_kind": "filesystem:path",
+      "resource_redacted": false,
+      "risk": "low",
+      "scope": "filesystem:read",
+      "security_relevant_params": {},
+      "side_effects": "read_only"
+    },
+    "fingerprint_read_b": {
+      "action": "read",
+      "capability": "filesystem.read",
+      "resource": "b.txt",
+      "resource_fingerprint": "c8d22a63bb2d9125102f61fdd8fb5a2b9ec1dbcdead5d65c403d35d0eeda699e",
+      "resource_kind": "filesystem:path",
+      "resource_redacted": false,
+      "risk": "low",
+      "scope": "filesystem:read",
+      "security_relevant_params": {},
+      "side_effects": "read_only"
+    },
+    "meaning": "the fingerprint mechanism IS live and resource-sensitive for single-resource actions; equality above is therefore a real binding gap, not a dead probe"
+  },
+  "probe": "agent17-a1-fingerprint",
+  "python": "3.11.2",
+  "r1_recovery": {
+    "fields": [
+      "acknowledged_at",
+      "acknowledged_by",
+      "action",
+      "capability",
+      "created_at",
+      "goal_id",
+      "reason",
+      "recovery_id",
+      "resource",
+      "status",
+      "step_index",
+      "task_id"
+    ],
+    "has_role_aware_field": false,
+    "resource_field_scalar": true
+  },
+  "reachability": {
+    "exploitable_in_shipped_capability_set": false,
+    "production_multi_role_actions": []
+  },
+  "two_role": {
+    "destination_present_in_fingerprint": false,
+    "fingerprint_ab": {
+      "action": "transfer",
+      "capability": "fixture.tworole",
+      "resource": "a.txt",
+      "resource_fingerprint": "65b55ee7bd489ed96310a81b4abd69c58e8af7db04e4f6105e424c4bb64d1266",
+      "resource_kind": "filesystem:path",
+      "resource_redacted": false,
+      "risk": "high",
+      "scope": "filesystem:write",
+      "security_relevant_params": {},
+      "side_effects": "mutating"
+    },
+    "fingerprint_ac": {
+      "action": "transfer",
+      "capability": "fixture.tworole",
+      "resource": "a.txt",
+      "resource_fingerprint": "65b55ee7bd489ed96310a81b4abd69c58e8af7db04e4f6105e424c4bb64d1266",
+      "resource_kind": "filesystem:path",
+      "resource_redacted": false,
+      "risk": "high",
+      "scope": "filesystem:write",
+      "security_relevant_params": {},
+      "side_effects": "mutating"
+    },
+    "fingerprints_identical": true,
+    "roles_declared": [
+      "source",
+      "dest"
+    ],
+    "roles_resolved_ab": [
+      [
+        "source",
+        "a.txt"
+      ],
+      [
+        "dest",
+        "b.txt"
+      ]
+    ],
+    "roles_resolved_ac": [
+      [
+        "source",
+        "a.txt"
+      ],
+      [
+        "dest",
+        "c.txt"
+      ]
+    ],
+    "stored_ab_approval_matches_ac_request": true
+  },
+  "verdict": {
+    "A1_gap_confirmed": true,
+    "R1_scalar_confirmed": true,
+    "approval_would_be_reused_across_destinations": true,
+    "positive_control_live": true
+  }
+}

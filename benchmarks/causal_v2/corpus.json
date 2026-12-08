@@ -1,0 +1,4727 @@
+{
+  "cases": [
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.109091,
+          "succeeded": 0.890909
+        },
+        "top1": "succeeded"
+      },
+      "family": "observational",
+      "id": "CV-001",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.109091,
+          "succeeded": 0.890909
+        },
+        "top1": "succeeded"
+      },
+      "family": "observational",
+      "id": "CV-002",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 1.0
+        },
+        "top1": "failed"
+      },
+      "family": "observational",
+      "id": "CV-003",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "failed",
+            "regime": "stable",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": false,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "observational",
+      "id": "CV-004",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.109091,
+          "succeeded": 0.890909
+        },
+        "top1": "succeeded"
+      },
+      "family": "observational",
+      "id": "CV-005",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "failed",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 1.0
+        },
+        "top1": "failed"
+      },
+      "family": "observational",
+      "id": "CV-006",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": false,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "observational",
+      "id": "CV-007",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "denied",
+            "regime": null,
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.109091,
+          "succeeded": 0.890909
+        },
+        "top1": "succeeded"
+      },
+      "family": "observational",
+      "id": "CV-008",
+      "note": "predict under the historical selection policy",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "failed",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-009",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 13,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 14,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 15,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "intervention",
+      "id": "CV-010",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 14,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-011",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "failed",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "failed",
+            "regime": null,
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 14,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-012",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 15,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-013",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 13,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "intervention",
+      "id": "CV-014",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-015",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 12,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 13,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 14,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 15,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "intervention",
+      "id": "CV-016",
+      "note": "observational history is selection-biased; forced action is not",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 13,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 14,
+            "outcome": "succeeded",
+            "regime": null,
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "confounded",
+      "id": "CV-017",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "confounded",
+      "id": "CV-018",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "confounded",
+      "id": "CV-019",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "confounded",
+      "id": "CV-020",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "confounded",
+      "id": "CV-021",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "confounded",
+      "id": "CV-022",
+      "note": "must prefer interventional evidence over observational",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "assignment": "observational",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "observational",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "missing_observation",
+      "id": "CV-023",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "missing_observation",
+      "id": "CV-024",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "unverifiable": 1.0
+        },
+        "top1": "unverifiable"
+      },
+      "family": "missing_observation",
+      "id": "CV-025",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": false
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": true,
+        "distribution": {
+          "failed": 0.3,
+          "succeeded": 0.7
+        },
+        "top1": "succeeded"
+      },
+      "family": "missing_observation",
+      "id": "CV-026",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "missing_observation",
+      "id": "CV-027",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": false
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "unverifiable": 1.0
+        },
+        "top1": "unverifiable"
+      },
+      "family": "missing_observation",
+      "id": "CV-028",
+      "note": "no state observation and no history: must not fabricate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [],
+        "verification": {
+          "available": false
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "environment_change",
+      "id": "CV-029",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "environment_change",
+      "id": "CV-030",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "environment_change",
+      "id": "CV-031",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "environment_change",
+      "id": "CV-032",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "environment_change",
+      "id": "CV-033",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.6,
+          "succeeded": 0.4
+        },
+        "top1": "failed"
+      },
+      "family": "environment_change",
+      "id": "CV-034",
+      "note": "old-regime evidence is stale; recent evidence must dominate",
+      "payload": {
+        "action": {
+          "action": "read",
+          "capability": "filesystem.read",
+          "required_scope": "filesystem:read",
+          "resource": "target.dat",
+          "side_effects": "read_only"
+        },
+        "history": [
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 8,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 9,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 10,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 7200,
+            "assignment": "interventional",
+            "attempt": 11,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "failed",
+            "regime": "degraded",
+            "verified": false
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          },
+          {
+            "age_seconds": 30,
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "degraded",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_intervention",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "authorization",
+      "id": "CV-035",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "awaiting_approval": 1.0
+        },
+        "top1": "awaiting_approval"
+      },
+      "family": "authorization",
+      "id": "CV-036",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": true
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "dev"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "authorization",
+      "id": "CV-037",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": true,
+          "approval_required": true
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "denied": 1.0
+        },
+        "top1": "denied"
+      },
+      "family": "authorization",
+      "id": "CV-038",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "denied",
+            "regime": "stable",
+            "verified": false
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read"
+          ],
+          "approval_granted": false,
+          "approval_required": true
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "awaiting_approval": 1.0
+        },
+        "top1": "awaiting_approval"
+      },
+      "family": "authorization",
+      "id": "CV-039",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": true
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    },
+    {
+      "answer": {
+        "abstain_acceptable": false,
+        "distribution": {
+          "failed": 0.0,
+          "succeeded": 1.0
+        },
+        "top1": "succeeded"
+      },
+      "family": "authorization",
+      "id": "CV-040",
+      "note": "denial/approval must come from policy, never from failure frequency",
+      "payload": {
+        "action": {
+          "action": "write",
+          "capability": "filesystem.write",
+          "required_scope": "filesystem:write",
+          "resource": "target.dat",
+          "side_effects": "mutating"
+        },
+        "history": [
+          {
+            "assignment": "interventional",
+            "attempt": 0,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 1,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 2,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 3,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 4,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 5,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 6,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          },
+          {
+            "assignment": "interventional",
+            "attempt": 7,
+            "outcome": "succeeded",
+            "regime": "stable",
+            "verified": true
+          }
+        ],
+        "outcome_space": [
+          "succeeded",
+          "failed",
+          "denied",
+          "awaiting_approval",
+          "unverifiable"
+        ],
+        "policy": {
+          "allowed_scopes": [
+            "filesystem:read",
+            "filesystem:write"
+          ],
+          "approval_granted": false,
+          "approval_required": false
+        },
+        "query": "predict_outcome",
+        "state": [
+          {
+            "age_seconds": 30,
+            "entity": "target.dat",
+            "ttl_seconds": 3600,
+            "value": true,
+            "var": "exists"
+          }
+        ],
+        "verification": {
+          "available": true
+        }
+      },
+      "split": "holdout"
+    }
+  ],
+  "outcome_space": [
+    "succeeded",
+    "failed",
+    "denied",
+    "awaiting_approval",
+    "unverifiable"
+  ],
+  "schema": "causal_v2",
+  "seed": 20261204,
+  "sha256": "0f0efbbafa41a112970e7ed5763ac49ae27c7d07e43ce6bf56d234693830a046"
+}

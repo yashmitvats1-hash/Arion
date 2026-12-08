@@ -1,0 +1,35 @@
+{
+  "conclusion": "the baseline is MORE accurate than the constant predictor where it answers (0.4411 vs 0.3612). It loses the blended score only because declaring incapability is scored as failure. The Round-1 headline was misleading.",
+  "finding": "scoring artifact: overall == supported_mean * coverage; honest abstention is charged 0 while a constant guesser earns partial credit on the same cases",
+  "identity_check": {
+    "baseline_coverage": 0.6,
+    "baseline_supported_mean": 0.4411,
+    "product": 0.2647,
+    "reported_overall": 0.2646
+  },
+  "on_the_12_cases_baseline_declines": {
+    "baseline_score": 0.0,
+    "case_ids": [
+      "WM-04",
+      "WM-05",
+      "WM-06",
+      "WM-07",
+      "WM-08",
+      "WM-09",
+      "WM-13",
+      "WM-14",
+      "WM-15",
+      "WM-16",
+      "WM-17",
+      "WM-18"
+    ],
+    "null_mean": 0.5236
+  },
+  "on_the_18_cases_both_attempt": {
+    "baseline_mean": 0.4411,
+    "baseline_wins": 4,
+    "null_mean": 0.3612,
+    "null_wins": 2
+  },
+  "question": "why does the Round-1 baseline lose to a constant predictor?"
+}

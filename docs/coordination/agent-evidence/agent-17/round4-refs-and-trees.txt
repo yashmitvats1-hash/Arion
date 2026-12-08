@@ -1,0 +1,42 @@
+Agent 17 — Round 4 (Issue #61) live refs, tree IDs, candidate absence
+Date: 2026-12-05 (UTC)
+
+== exact live SHAs ==
+main                                             77dad38ed05e4992a471f86c205a626e96ab81a0
+arena/851b650e-arion                             97d94d2cc78ebcb517dabb91442d4a4e9627dd5b
+arena/37d122c8-arion                             0464924eb1425f5621c9afae4c63a1375aec3abe
+coordination/30-agent-work-orders-2026-12-05     a4e3fa4b8a6de86d5f56903e54281d2ca54950eb
+
+== canonical candidate branch ==
+git ls-remote --heads origin | grep -E 'candidate|reliability' -> NO MATCH
+
+== PR31 arion tree across three heads (production realigned to PR30) ==
+baa315b885c3 arion=3ac71990399dcc0cb8db3bad9cee05e17752fac9 tests=a9f2940e3bbbd376a336c3367777af0ec799f387
+4346f1fa5223 arion=3806060e4905583d486795f3baddd07c6051a28f tests=fdb3153c1f56ec579612fef90371e59b0d931216
+0464924eb142 arion=906776843295cac07afa3b498dbe8af851086911 tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+PR30@97d94d2c arion=906776843295cac07afa3b498dbe8af851086911 tests=6108f81647cbaa8aee0e4e7901d03a2510893056
+
+== production diff PR30 -> PR31 ==
+git diff --name-only 97d94d2c 0464924e -- arion/ | wc -l -> 0
+total differing files: 12 (all docs/coordination)
+
+== excluded subsystems at PR31@0464924e ==
+arion/state/outcome.py           ABSENT
+arion/identity                   ABSENT
+arion/initiative                 ABSENT
+arion/state/outcomes.py          ABSENT
+arion/memory/promotion.py        ABSENT
+(same paths at prior head 4346f1fa:)
+arion/state/outcome.py           PRESENT
+arion/identity                   PRESENT
+arion/initiative                 PRESENT
+
+== Issue #61 PR31 citation is malformed ==
+cited: 4346f1fa5223dbbed5c26e135fb01a17b38148c  (39 hex chars)
+real prior head: 4346f1fa5223dbbed5c26e135fb01a17b38148c4 (40)
+current head:    0464924eb1425f5621c9afae4c63a1375aec3abe
+
+== CI ==
+main workflows=0
+97d94d2cc78e workflows=0
+0464924eb142 workflows=0
