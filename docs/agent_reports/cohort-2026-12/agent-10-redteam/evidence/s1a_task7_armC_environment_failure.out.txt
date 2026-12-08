@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/agent10-unwritable/http_500/sandbox'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/agent10-unwritable/http_500'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/agent10-unwritable'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/Arion/scripts/audit_issue18_repro.py", line 534, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/user/Arion/scripts/audit_issue18_repro.py", line 520, in main
+    (root / "sandbox").mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.11/pathlib.py", line 1121, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.11/pathlib.py", line 1121, in mkdir
+    self.parent.mkdir(parents=True, exist_ok=True)
+  File "/usr/lib/python3.11/pathlib.py", line 1122, in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/agent10-unwritable'

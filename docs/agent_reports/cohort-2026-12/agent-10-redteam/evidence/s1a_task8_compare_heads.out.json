@@ -1,0 +1,54 @@
+{
+  "heads": {
+    "candidate": "5c505a413de867d485a53ad8d66da5bd097cb9c2",
+    "main": "77dad38ed05e4992a471f86c205a626e96ab81a0",
+    "pr62": "877ead85928b5052dd1e68ac9b9118391da6dbcb"
+  },
+  "markers": {
+    "engine.journal_before_dispatch": {
+      "candidate": true,
+      "main": false,
+      "pr62": true
+    },
+    "engine.replay_unsafe_uses_declared": {
+      "candidate": false,
+      "main": false,
+      "pr62": true
+    },
+    "engine.retry_ok_centralized": {
+      "candidate": false,
+      "main": false,
+      "pr62": true
+    },
+    "registry.UNDECLARED_sentinel": {
+      "candidate": true,
+      "main": false,
+      "pr62": true
+    },
+    "registry.bool_type_validation": {
+      "candidate": true,
+      "main": false,
+      "pr62": true
+    },
+    "registry.is_declared_retry_safe": {
+      "candidate": false,
+      "main": false,
+      "pr62": true
+    },
+    "registry.retry_safe_declared_flag": {
+      "candidate": true,
+      "main": false,
+      "pr62": true
+    }
+  },
+  "notes": [
+    "candidate already carries the UNDECLARED sentinel and the *_declared flags, so a comparison that credits those to PR #62 double-counts frozen-baseline work",
+    "PR #62 is the first tree where an engine retry decision consults declaration explicitness (is_declared_retry_safe / retry_ok)",
+    "resolved-value decision sites survive on the PR head: verify each one before claiming full adoption"
+  ],
+  "resolved_retry_safe_decision_sites": {
+    "candidate": 8,
+    "main": 5,
+    "pr62": 1
+  }
+}

@@ -1,0 +1,7 @@
+xxsF                                                                     [100%]
+=================================== FAILURES ===================================
+____________________________ test_arm_D_genuine_fix ____________________________
+[XPASS(strict)] Issue #18 confirmed baseline defect
+=========================== short test summary info ============================
+XFAIL docs/agent_reports/cohort-2026-12/agent-10-redteam/evidence/s1a_xfail_arms.py::test_arm_A_genuine_defect - Issue #18 confirmed baseline defect
+XFAIL docs/agent_reports/cohort-2026-12/agent-10-redteam/evidence/s1a_xfail_arms.py::test_arm_B_harness_exception - Issue #18 confirmed baseline defect

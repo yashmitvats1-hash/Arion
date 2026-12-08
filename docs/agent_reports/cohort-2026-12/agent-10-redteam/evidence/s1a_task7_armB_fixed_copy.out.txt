@@ -1,0 +1,14 @@
+{"case": "deterministic_rename", "episode_outcome": "completed", "executed": [["filesystem.read", "read", {"path": "source.txt"}]], "goal_status": "completed", "reflection_confidence": "high", "reproduced": true, "source_unchanged": true, "target_exists": false, "task_status": "completed"}
+{"case": "model_rename", "executed": [["filesystem.read", "read"]], "goal_status": "completed", "plan_source": "model", "reproduced": true, "target_exists": false}
+{"capability_executions": 0, "case": "memory_skip", "goal_status": "completed", "last_step_statuses": ["skipped"], "reproduced": true, "skipped_reason": "prior failure (execution): not a file: 'notes.txt'", "task_statuses": ["failed", "completed"]}
+Traceback (most recent call last):
+  File "/tmp/arion18fixed/scripts/audit_issue18_repro.py", line 534, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/tmp/arion18fixed/scripts/audit_issue18_repro.py", line 526, in main
+    result = CASES[name](root)
+             ^^^^^^^^^^^^^^^^^
+  File "/tmp/arion18fixed/scripts/audit_issue18_repro.py", line 191, in http_500
+    "goal_status": _status(final.status), "http_status": task.steps[0].result["status"],
+                                                         ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable

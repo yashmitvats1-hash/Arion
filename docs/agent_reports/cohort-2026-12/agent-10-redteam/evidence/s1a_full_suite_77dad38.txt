@@ -1,0 +1,26 @@
+# Agent 10 S1-A full local suite run, main = 77dad38ed05e4992a471f86c205a626e96ab81a0
+# Container/Linux x86_64, Python 3.11.2, pytest 9.2.0 (installed outside the tree).
+# No ARION_* env vars, no network, no provider credentials. LOCAL RUN - NOT CI
+# (main has no .github/ at all; 0 check-runs / 0 statuses / 0 Actions runs on this SHA).
+
+COMMAND
+  PYTHONPATH=. python -m pytest -p no:cacheprovider -q --junit-xml=/tmp/junit-s1a.xml
+
+RESULT
+  collected 2077 | passed 2063 | failed 0 | errors 0 | skipped 2 | xfailed 12 | xpassed 0
+  exit code 0 | duration 202.357 s (JUnitXml time attribute)
+  JunitXML counts the 12 strict xfails inside "skipped" (=14).
+
+SKIPS (2)
+  tests/smoke/test_live_provider.py:265   live-provider smoke test (no credentials)
+  tests/test_capabilities.py:53           "symlinks not supported on this platform"
+                                          -> FALSE SKIP, see task 2 / N-01
+
+XFAILS (12) - OPEN DEFECTS, NOT PASSES
+  tests/test_issue18_audit_regressions.py::test_issue18_desired_invariant[F01..F12]
+  scripts/audit_issue18_repro.py reproduces all 12 on this SHA (task 7, arm A).
+
+CONTROLS RUN SEPARATELY IN THIS SESSION
+  tests/test_atomic_approval.py tests/test_atomic_recovery_acknowledgement.py
+  tests/test_atomic_scheduler_reclaim.py -> 25 passed (validates the coupled
+  multi-table transactions cited in task 9 item 1)
