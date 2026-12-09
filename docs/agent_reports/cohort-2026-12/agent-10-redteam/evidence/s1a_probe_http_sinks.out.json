@@ -1,0 +1,285 @@
+[
+  {
+    "case": "L1-transport-oserror",
+    "goal_status": "active",
+    "hit_samples": {
+      "audit_events.detail": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\"}",
+      "checkpoints.snapshot": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\"}, \"verificati",
+      "episodic_memories.failures": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\", \"category\": ",
+      "goal_plans.plan_summary": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\"}, \"verificati",
+      "reflections.what_failed": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#",
+      "scheduler_events.detail": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\"}",
+      "scheduler_events.reason": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1",
+      "scheduler_work.error": "ion reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1",
+      "tasks.snapshot": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1\"}, \"verificati"
+    },
+    "marker_persisted": [
+      "RTFRAG1",
+      "RTQUERY1"
+    ],
+    "marker_sink_hits": {
+      "RTFRAG1": [
+        "audit_events.detail",
+        "checkpoints.snapshot",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ],
+      "RTQUERY1": [
+        "audit_events.detail",
+        "checkpoints.snapshot",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary",
+        "reflections.what_failed",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": null,
+    "presentation_sink_hits": [
+      "audit_events.detail",
+      "episodic_memories.failures",
+      "reflections.what_failed",
+      "scheduler_events.detail",
+      "scheduler_events.reason",
+      "scheduler_work.error"
+    ],
+    "run_goal_raised": null,
+    "step_error": "http get failed: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1",
+    "task_count": 1,
+    "task_error": "http get failed: Connection reset by peer while requesting https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1",
+    "task_status": "failed",
+    "transport_calls": [
+      "https://allowed.example.invalid/data?receipt=RTQUERY1&page=2#RTFRAG1"
+    ]
+  },
+  {
+    "case": "L2-redirect-refusal",
+    "goal_status": "active",
+    "hit_samples": {
+      "audit_events.detail": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "episodic_memories.failures": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "reflections.what_failed": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "scheduler_events.detail": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "scheduler_events.reason": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "scheduler_work.error": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al",
+      "tasks.snapshot": "direct escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://al"
+    },
+    "marker_persisted": [
+      "RTFRAG2",
+      "RTQUERY2"
+    ],
+    "marker_sink_hits": {
+      "RTFRAG2": [
+        "audit_events.detail",
+        "episodic_memories.failures",
+        "reflections.what_failed",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ],
+      "RTQUERY2": [
+        "audit_events.detail",
+        "episodic_memories.failures",
+        "reflections.what_failed",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": null,
+    "presentation_sink_hits": [
+      "audit_events.detail",
+      "episodic_memories.failures",
+      "reflections.what_failed",
+      "scheduler_events.detail",
+      "scheduler_events.reason",
+      "scheduler_work.error"
+    ],
+    "run_goal_raised": null,
+    "step_error": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://allowed.example.invalid')",
+    "task_count": 1,
+    "task_error": "redirect escaped allowed origin: 'https://offpolicy.example.invalid/steal?receipt=RTQUERY2#RTFRAG2' (initial 'https://allowed.example.invalid')",
+    "task_status": "failed",
+    "transport_calls": [
+      "https://allowed.example.invalid/start"
+    ]
+  },
+  {
+    "case": "L3-control-200",
+    "goal_status": "completed",
+    "hit_samples": {
+      "checkpoints.snapshot": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY3#RTFRAG3\"}, \"verification\": {\"",
+      "goal_plans.plan_summary": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY3#RTFRAG3\"}, \"verification\": {\"",
+      "tasks.snapshot": "e\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/data?receipt=RTQUERY3#RTFRAG3\"}, \"verification\": {\""
+    },
+    "marker_persisted": [
+      "RTFRAG3",
+      "RTQUERY3"
+    ],
+    "marker_sink_hits": {
+      "RTFRAG3": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ],
+      "RTQUERY3": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": {
+      "url": "https://allowed.example.invalid/data?[query omitted]#[fragment omitted]",
+      "url_redacted": true
+    },
+    "presentation_sink_hits": [],
+    "run_goal_raised": null,
+    "step_error": null,
+    "task_count": 1,
+    "task_error": null,
+    "task_status": "completed",
+    "transport_calls": [
+      "https://allowed.example.invalid/data?receipt=RTQUERY3#RTFRAG3"
+    ]
+  },
+  {
+    "case": "L4-userinfo",
+    "goal_status": "active",
+    "hit_samples": {
+      "checkpoints.snapshot": "\": \"http.get\", \"action\": \"get\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://RTUSER4:RTPASSWORD4@allowed.example.i",
+      "goal_plans.plan_summary": "\": \"http.get\", \"action\": \"get\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://RTUSER4:RTPASSWORD4@allowed.example.i",
+      "tasks.snapshot": "\": \"http.get\", \"action\": \"get\", \"scope\": \"http:get\", \"params\": {\"url\": \"https://RTUSER4:RTPASSWORD4@allowed.example.i"
+    },
+    "marker_persisted": [
+      "RTPASSWORD4",
+      "RTQUERY4",
+      "RTUSER4"
+    ],
+    "marker_sink_hits": {
+      "RTPASSWORD4": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ],
+      "RTQUERY4": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ],
+      "RTUSER4": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": null,
+    "presentation_sink_hits": [],
+    "run_goal_raised": null,
+    "step_error": "resource 'https://allowed.example.invalid/data?[query omitted]' outside boundary for kind 'url' for role 'url'",
+    "task_count": 1,
+    "task_error": "resource 'https://allowed.example.invalid/data?[query omitted]' outside boundary for kind 'url' for role 'url'",
+    "task_status": "failed",
+    "transport_calls": []
+  },
+  {
+    "case": "L5-malformed-port",
+    "goal_status": "active",
+    "hit_samples": {
+      "checkpoints.snapshot": "ttp:get\", \"params\": {\"url\": \"https://allowed.example.invalid:99999/data?receipt=RTQUERY5#RTFRAG5\"}, \"verification\": {\"",
+      "goal_plans.plan_summary": "ttp:get\", \"params\": {\"url\": \"https://allowed.example.invalid:99999/data?receipt=RTQUERY5#RTFRAG5\"}, \"verification\": {\"",
+      "tasks.snapshot": "ttp:get\", \"params\": {\"url\": \"https://allowed.example.invalid:99999/data?receipt=RTQUERY5#RTFRAG5\"}, \"verification\": {\""
+    },
+    "marker_persisted": [
+      "RTFRAG5",
+      "RTQUERY5"
+    ],
+    "marker_sink_hits": {
+      "RTFRAG5": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ],
+      "RTQUERY5": [
+        "checkpoints.snapshot",
+        "goal_plans.plan_summary",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": null,
+    "presentation_sink_hits": [],
+    "run_goal_raised": "ValueError: Port out of range 0-65535",
+    "step_error": null,
+    "task_count": 1,
+    "task_error": null,
+    "task_status": "planned",
+    "transport_calls": []
+  },
+  {
+    "case": "L6-wrapped-capability-error",
+    "goal_status": "active",
+    "hit_samples": {
+      "audit_events.detail": "{\"error\": \"transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\"}",
+      "checkpoints.snapshot": "cope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\"}, \"verification\": {\"",
+      "episodic_memories.failures": ", \"error\": \"transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\", \"category\": \"execut",
+      "goal_plans.plan_summary": "cope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\"}, \"verification\": {\"",
+      "reflections.what_failed": "failure(s): transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6",
+      "scheduler_events.detail": " \"reason\": \"transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\"}",
+      "scheduler_events.reason": "transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6",
+      "scheduler_work.error": "transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6",
+      "tasks.snapshot": "cope\": \"http:get\", \"params\": {\"url\": \"https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6\"}, \"verification\": {\""
+    },
+    "marker_persisted": [
+      "RTFRAG6",
+      "RTQUERY6"
+    ],
+    "marker_sink_hits": {
+      "RTFRAG6": [
+        "audit_events.detail",
+        "checkpoints.snapshot",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary",
+        "reflections.what_failed",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ],
+      "RTQUERY6": [
+        "audit_events.detail",
+        "checkpoints.snapshot",
+        "episodic_memories.failures",
+        "goal_plans.plan_summary",
+        "reflections.what_failed",
+        "scheduler_events.detail",
+        "scheduler_events.reason",
+        "scheduler_work.error",
+        "tasks.snapshot"
+      ]
+    },
+    "observation_url_fields": null,
+    "presentation_sink_hits": [
+      "audit_events.detail",
+      "episodic_memories.failures",
+      "reflections.what_failed",
+      "scheduler_events.detail",
+      "scheduler_events.reason",
+      "scheduler_work.error"
+    ],
+    "run_goal_raised": null,
+    "step_error": "transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6",
+    "task_count": 1,
+    "task_error": "transport wrapper refused https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6",
+    "task_status": "failed",
+    "transport_calls": [
+      "https://allowed.example.invalid/x?receipt=RTQUERY6#RTFRAG6"
+    ]
+  }
+]

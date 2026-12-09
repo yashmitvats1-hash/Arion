@@ -1,0 +1,70 @@
+[
+  {
+    "arion_reported_completed": true,
+    "case": "N1-resource-binding",
+    "external_observation": {
+      "config_json_content": "{\"token_budget\": 4096}",
+      "note": "the oracle compares what the user asked for with what is on disk",
+      "notes_txt_content": "hello arion"
+    },
+    "external_postcondition_met": false,
+    "false_success": true,
+    "goal_status": "completed",
+    "goal_text": "read the contents of config.json",
+    "step_capability": "filesystem.read",
+    "step_params": {
+      "path": "notes.txt"
+    },
+    "step_status": "succeeded",
+    "task_status": "completed"
+  },
+  {
+    "arion_reported_completed": true,
+    "case": "N2-payload-binding",
+    "external_observation": {
+      "expected_line": "ALPHA",
+      "journal_txt_content": "'BASE\\nBETA\\n'"
+    },
+    "external_postcondition_met": false,
+    "false_success": true,
+    "goal_status": "completed",
+    "goal_text": "append the line ALPHA to journal.txt",
+    "step_capability": "filesystem.append",
+    "step_params": {
+      "content": "BETA\n",
+      "create": false,
+      "path": "journal.txt"
+    },
+    "step_status": "succeeded",
+    "task_status": "completed"
+  },
+  {
+    "arion_reported_completed": true,
+    "case": "C-genuine-success",
+    "external_observation": {
+      "expected_line": "ALPHA",
+      "journal_txt_content": "'BASE\\nALPHA\\n'"
+    },
+    "external_postcondition_met": true,
+    "false_success": false,
+    "goal_status": "completed",
+    "goal_text": "append the line ALPHA to journal.txt",
+    "step_capability": "filesystem.append",
+    "step_params": {
+      "content": "ALPHA\n",
+      "create": false,
+      "path": "journal.txt"
+    },
+    "step_status": "succeeded",
+    "task_status": "completed"
+  },
+  {
+    "summary": {
+      "conclusion": "completion is decided from plan shape, step status and shape-only verification; a plan that binds the wrong resource or the wrong payload completes with the external postcondition unmet",
+      "control_false_success": false,
+      "control_postcondition_met": true,
+      "mismatch_cases_tested": 2,
+      "mismatch_false_successes": 2
+    }
+  }
+]

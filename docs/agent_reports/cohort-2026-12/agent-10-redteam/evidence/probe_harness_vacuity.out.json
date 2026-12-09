@@ -1,0 +1,30 @@
+[
+  {
+    "case": "C1-symlink-gate",
+    "control_outcome": "containment_held (path escapes sandbox: 'fresh-escape.txt')",
+    "finding": "the shipped symlink-containment gate skips because the fixture already created the same path; the sandbox-escape assertion has zero effective coverage while the capability itself is correct",
+    "fixture_created_link": true,
+    "fixture_error": null,
+    "shipped_gate_error": "FileExistsError: [Errno 17] File exists: '/tmp/agent10-symlink-p0c14wii/outside.txt' -> '/tmp/agent10-symlink-p0c14wii/repo/escape.txt'",
+    "shipped_gate_outcome": "SKIPPED",
+    "symlinks_supported_here": true
+  },
+  {
+    "case": "C2-watch-gate[arion.interfaces.cli]",
+    "child_returncode": -15,
+    "child_started_successfully": true,
+    "child_stderr": "DEVNULL in the shipped test",
+    "child_stdout_read": false,
+    "invariants_unchanged": true,
+    "shipped_assertion_would_pass": true
+  },
+  {
+    "case": "C2-watch-gate[arion.interfaces.cli_NONEXISTENT]",
+    "child_returncode": 1,
+    "child_started_successfully": false,
+    "child_stderr": "DEVNULL in the shipped test",
+    "child_stdout_read": false,
+    "invariants_unchanged": true,
+    "shipped_assertion_would_pass": true
+  }
+]

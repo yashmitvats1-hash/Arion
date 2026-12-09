@@ -1,0 +1,49 @@
+[
+  {
+    "fixture_created_the_colliding_path": true,
+    "intended_assertion_vs_shipped_capability": "PASS (containment raised)",
+    "intended_assertion_vs_vulnerable_control": "FAIL (escaped the sandbox: no CapabilityError)",
+    "shipped_gate_outcome": "SKIPPED",
+    "shipped_skip_reason": "FileExistsError: [Errno 17] File exists: '/tmp/agent10-symlink-gate-9qg1yb4c/outside.txt' -> '/tmp/agent10-symlink-gate-9qg1yb4c/repo/escape.txt'",
+    "task": "2-symlink-false-skip",
+    "verdict": "the shipped gate cannot distinguish a containment regression from a working capability, because it never executes the assertion"
+  },
+  {
+    "child": "A-real-cli",
+    "child_proved_functional": true,
+    "child_returncode": -15,
+    "child_stderr_head": [],
+    "child_was_running_at_marker_time": true,
+    "correct_verdict": "PASS",
+    "marker_observed_on_child_stdout": true,
+    "shipped_assertion_verdict": "PASS",
+    "shipped_gate_is_false_green": false,
+    "task": "3-cli-watch-false-green"
+  },
+  {
+    "child": "B-early-exit",
+    "child_proved_functional": false,
+    "child_returncode": 7,
+    "child_stderr_head": [],
+    "child_was_running_at_marker_time": false,
+    "correct_verdict": "FAIL (child never became functional)",
+    "marker_observed_on_child_stdout": false,
+    "shipped_assertion_verdict": "PASS",
+    "shipped_gate_is_false_green": true,
+    "task": "3-cli-watch-false-green"
+  },
+  {
+    "child": "C-missing-module",
+    "child_proved_functional": false,
+    "child_returncode": 1,
+    "child_stderr_head": [
+      "/home/user/.venvs/arion/bin/python: No module named arion.interfaces.cli_NONEXISTENT"
+    ],
+    "child_was_running_at_marker_time": false,
+    "correct_verdict": "FAIL (child never became functional)",
+    "marker_observed_on_child_stdout": false,
+    "shipped_assertion_verdict": "PASS",
+    "shipped_gate_is_false_green": true,
+    "task": "3-cli-watch-false-green"
+  }
+]
