@@ -1,0 +1,77 @@
+SQLiteStorage
+TABLE approval_requests PK ['approval_id']
+  CREATE INDEX idx_approvals_task ON approval_requests(task_id, step_index)
+TABLE audit_events PK ['id']
+  CREATE INDEX idx_events_task ON audit_events(task_id, ts)
+TABLE checkpoints PK ['id']
+  CREATE INDEX idx_checkpoints_task ON checkpoints(task_id, created_at)
+TABLE goals PK ['id']
+TABLE mutation_lock_waiters PK ['waiter_id']
+  CREATE INDEX idx_waiters_resource ON mutation_lock_waiters(resource_kind, resource, status, seq)
+  CREATE INDEX idx_waiters_task ON mutation_lock_waiters(task_id)
+TABLE mutation_locks PK ['lock_id']
+  UNIQUE ['resource_kind', 'resource']
+  CREATE INDEX idx_locks_resource ON mutation_locks(resource_kind, resource)
+TABLE mutation_recoveries PK ['recovery_id']
+  CREATE INDEX idx_recoveries_goal ON mutation_recoveries(goal_id, status)
+  CREATE INDEX idx_recoveries_task ON mutation_recoveries(task_id, step_index)
+TABLE scheduler_config PK ['key']
+TABLE scheduler_events PK ['id']
+  CREATE INDEX idx_sched_events_goal ON scheduler_events(goal_id)
+  CREATE INDEX idx_sched_events_sched ON scheduler_events(scheduler_id)
+  CREATE INDEX idx_sched_events_ts ON scheduler_events(ts)
+  CREATE INDEX idx_sched_events_type ON scheduler_events(event_type)
+  CREATE INDEX idx_sched_events_work ON scheduler_events(work_id)
+TABLE scheduler_goal_ceilings PK ['goal_id']
+TABLE scheduler_goal_reservations PK ['goal_id']
+TABLE scheduler_goal_state PK ['goal_id']
+TABLE scheduler_goal_weights PK ['goal_id']
+TABLE scheduler_instances PK ['scheduler_id']
+TABLE scheduler_work PK ['work_id']
+  CREATE INDEX idx_sched_work_status ON scheduler_work(status, scheduler_id)
+  CREATE INDEX idx_sched_work_task ON scheduler_work(task_id, step_index)
+TABLE tasks PK ['id']
+TABLE webhook_deliveries PK ['delivery_id']
+  CREATE INDEX idx_webhook_deliveries_claim ON webhook_deliveries(status, next_attempt_at)
+  CREATE INDEX idx_webhook_deliveries_secret ON webhook_deliveries(subscription_id, secret_version, status)
+  CREATE INDEX idx_webhook_deliveries_sub ON webhook_deliveries(subscription_id, sequence)
+TABLE webhook_secret_versions PK ['subscription_id', 'version']
+  CREATE INDEX idx_webhook_secrets_status ON webhook_secret_versions(subscription_id, status)
+TABLE webhook_sequence PK ['id']
+TABLE webhook_subscriptions PK ['subscription_id']
+  CREATE INDEX idx_webhook_subs_enabled ON webhook_subscriptions(enabled)
+SQLiteCognitiveStore
+TABLE beliefs PK ['belief_id']
+  CREATE UNIQUE INDEX idx_beliefs_active_identity ON beliefs(category, statement) WHERE superseded_at IS NULL
+  CREATE INDEX idx_beliefs_category ON beliefs(category)
+  CREATE INDEX idx_beliefs_created ON beliefs(created_at)
+TABLE environment_facts PK ['fact_id']
+  CREATE UNIQUE INDEX idx_facts_key ON environment_facts(key)
+TABLE goal_plans PK ['goal_id', 'plan_version']
+  CREATE INDEX idx_goal_plans_goal ON goal_plans(goal_id)
+TABLE preferences PK ['preference_id']
+  CREATE UNIQUE INDEX idx_preferences_key_user ON preferences(key, user)
+TABLE strategy_outcomes PK ['outcome_id']
+  UNIQUE ['goal_id', 'plan_version']
+  CREATE INDEX idx_strategy_outcomes_goal ON strategy_outcomes(goal_id)
+SQLiteMemoryStore
+TABLE consolidations PK ['consolidation_id']
+  CREATE UNIQUE INDEX idx_consolidations_source_key ON consolidations(source_key)
+TABLE episodic_memories PK ['episode_id']
+  CREATE INDEX idx_episodes_created ON episodic_memories(created_at)
+  CREATE INDEX idx_episodes_outcome ON episodic_memories(outcome)
+  CREATE INDEX idx_episodes_tags ON episodic_memories(tags)
+  CREATE INDEX idx_episodes_task ON episodic_memories(task_id)
+  CREATE UNIQUE INDEX idx_episodes_task_unique ON episodic_memories(task_id)
+TABLE reflections PK ['reflection_id']
+  CREATE INDEX idx_reflections_created ON reflections(created_at)
+  CREATE INDEX idx_reflections_episode ON reflections(episode_id)
+  CREATE UNIQUE INDEX idx_reflections_episode_unique ON reflections(episode_id)
+PASS current-schema repeated opens (all three adapters; schema equality)
+PASS single opener and repeated open preserve legacy sentinel
+PASS injected denial on second ALTER leaves first committed; reopen completes and preserves sentinel
+PASS synchronized race detection and reopen row preservation: ['duplicate column name: version', 'opened']
+
+real	0m0.289s
+user	0m0.151s
+sys	0m0.030s
