@@ -1,0 +1,11 @@
+canonical_id	root_family	triggers_or_symptoms	evidence_owners	status	primary_owner
+F-REPLAY	no durable proof a verified effect completed before later dispatch	5 issue79 triggers + restart windows	Agent25/#50, Agent3, Agent10	LOCAL on main (A1 Run F)	Agent3
+F-RETRYDECL	ActionSpec defaults retry_safe=True idempotent=True	mid-run mutation retry; skipped pre-dispatch journal	Agent10 F-10.4, Agent6/#91, prior 958511d	LOCAL on main; improved on 877ead8 (unmeasured)	Agent6
+F-URLLEAK	raw URL interpolated into exception text before any sink	8 non-execution sinks; wrapped OSError; CapabilityError	Agent6/#91, Agent10 F-10.3, prior 547bdac	LOCAL on main AND candidate; fixed on 877ead8 (author claim)	Agent6
+F-TERMINAL	multiple completion predicates across step/attempt/task/plan/goal	rename/count/500 false success; A10 underclaim; work_skipped	Agent21/#44, Agent30/#52, Agent9/#85, Agent3	LOCAL on main (A1 Run F)	Agent3
+F-VERIFYSHAPE	all shipped verification policies shape-based	mechanism behind F-TERMINAL	Agent9/#85, Agent3, Agent10	SOURCE+LOCAL	Agent3
+F-MEMPROMO	memory admission without verified provenance; fail-open revalidation	Fresh-08 14 findings; MEM-8a..d	Agent24/#40#60, Fresh-08/#71, Agent5	INCONCLUSIVE on main (not reproduced)	Agent5
+F-APPROVALBIND	fingerprint projects primary role only (ADR-063 proposed)	F07 payload swap; 17/41 Fresh-03 cases	Agent6/#91, prior 547bdac section 7	LOCAL on main; STILL FAILING on 877ead8	Agent6
+F-HARNESSGREEN	green gate that cannot fail	symlink skip; CLI-watch dead child; xfail absorption; F10 substring	Agent7/#84, Agent10/#88, Agent6/#91, A1-N1	LOCAL reproduced	Agent7
+F-CIABSENT	no CI at all	all release evidence is local	Agent10 F-10.2, Agent7, A1	API-verified	Agent7
+F-DRIFT	docs assert what code does not do	ADR-060 status + nonexistent move.py/test_move_capability.py; ADR-063	Agent8/#89, A1 re-verified	SOURCE	Agent8

@@ -1,0 +1,12 @@
+artifact	primary_owner	necessary_cross_reviews	collision
+counts (files/LOC/ADR/scripts/nodes)	Agent1	Agent2 rule check	resolved in register v3 section 4
+package/import graph and call paths	Agent2	Agent8	-
+runtime lifecycle and completion semantics	Agent3	Agent4,Agent5,Agent9	Agent9 also reports completion truth
+tables/transactions/migrations	Agent4	Agent3	Agent2 maps Storage protocols too
+planners/memory/cognition/provenance	Agent5	Agent3	-
+ActionSpec/authz/boundaries/secrets	Agent6	Agent10,Agent7	Agent6 is NOT the historical writer
+tests/CI/gates/harness	Agent7	Agent10,Agent6	A1 measured A1-N1 (belongs to Agent7)
+ADRs and doc drift	Agent8	Agent2	-
+user-visible capability truth	Agent9	Agent3	overlaps Agent3 Task 4 oracle
+falsification verdicts	Agent10	Agent7	-
+register/index	Agent1	all (SHA handoff)	-
